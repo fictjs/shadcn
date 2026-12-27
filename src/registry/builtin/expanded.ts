@@ -784,7 +784,7 @@ export function CarouselNext(props: ButtonProps) {
 }
 `
 
-const chartTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+const chartTemplate: TemplateFn = context => `import { createMemo, type JSX } from 'fict'
 import { cn } from '${context.imports.cn}'
 
 export interface ChartPoint {
@@ -836,21 +836,19 @@ export function ChartContainer(props: DivProps) {
 }
 
 export function BarSparkline(props: SparklineProps) {
-  return () => {
-    const data = readData(props.data)
-    const max = maxValue(data.flatMap(point => [point, { ...point, value: point.secondaryValue ?? 0 }]))
-    return (
-      <div data-slot='bar-sparkline' class={cn('relative flex h-40 items-end gap-2', props.showGrid && 'bg-[linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:100%_25%]', props.class)} dir={props.dir}>
-        {data.map(point => (
-          <div class='group relative flex h-full flex-1 items-end justify-center gap-1' title={props.showTooltip ? point.label + ': ' + (props.primaryLabel ?? 'Value') + ' ' + String(point.value) + (point.secondaryValue === undefined ? '' : ', ' + (props.secondaryLabel ?? 'Secondary') + ' ' + String(point.secondaryValue)) : undefined}>
-            <div class='w-full max-w-8 rounded-t-sm bg-primary transition-[height]' style={{ height: String(Math.max((point.value / max) * 128, 4)) + 'px' }} />
-            {point.secondaryValue === undefined ? null : <div class='w-full max-w-8 rounded-t-sm bg-primary/45 transition-[height]' style={{ height: String(Math.max((point.secondaryValue / max) * 128, 4)) + 'px' }} />}
-            {props.showAxis ? <span class='absolute -bottom-6 text-xs text-muted-foreground'>{point.label}</span> : null}
-          </div>
-        ))}
-      </div>
-    )
-  }
+  const data = createMemo(() => readData(props.data))
+  const max = createMemo(() => maxValue(data().flatMap(point => [point, { ...point, value: point.secondaryValue ?? 0 }])))
+  return (
+    <div data-slot='bar-sparkline' class={cn('relative flex h-40 items-end gap-2', props.showGrid && 'bg-[linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:100%_25%]', props.class)} dir={props.dir}>
+      {data().map((point, index) => (
+        <div key={point.label + '-' + index} class='group relative flex h-full flex-1 items-end justify-center gap-1' title={props.showTooltip ? point.label + ': ' + (props.primaryLabel ?? 'Value') + ' ' + String(point.value) + (point.secondaryValue === undefined ? '' : ', ' + (props.secondaryLabel ?? 'Secondary') + ' ' + String(point.secondaryValue)) : undefined}>
+          <div class='w-full max-w-8 rounded-t-sm bg-primary transition-[height]' style={{ height: String(Math.max((point.value / max()) * 128, 4)) + 'px' }} />
+          {point.secondaryValue === undefined ? null : <div class='w-full max-w-8 rounded-t-sm bg-primary/45 transition-[height]' style={{ height: String(Math.max((point.secondaryValue / max()) * 128, 4)) + 'px' }} />}
+          {props.showAxis ? <span class='absolute -bottom-6 text-xs text-muted-foreground'>{point.label}</span> : null}
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export function ChartLegend(props: LegendProps) {
@@ -858,8 +856,8 @@ export function ChartLegend(props: LegendProps) {
 
   return (
     <div class={cn('mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground', className)} {...rest}>
-      {items.map(item => (
-        <span class='inline-flex items-center gap-2'>
+      {items.map((item, index) => (
+        <span key={item.label + '-' + index} class='inline-flex items-center gap-2'>
           <span class={cn('h-2.5 w-2.5 rounded-full bg-primary', item.colorClass)} />
           {item.label}
         </span>
@@ -873,7 +871,7 @@ export function ChartTooltipContent(props: TooltipContentProps) {
   return (
     <div role='tooltip' class={cn('grid min-w-32 gap-1.5 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl', className)} {...rest}>
       {label ? <strong>{label}</strong> : null}
-      {items.map(item => <span class='flex items-center justify-between gap-4'><span class='inline-flex items-center gap-2'><i class={cn('h-2 w-2 rounded-sm bg-primary', item.colorClass)} />{item.label}</span><b>{item.value}</b></span>)}
+      {items.map((item, index) => <span key={item.label + '-' + index} class='flex items-center justify-between gap-4'><span class='inline-flex items-center gap-2'><i class={cn('h-2 w-2 rounded-sm bg-primary', item.colorClass)} />{item.label}</span><b>{item.value}</b></span>)}
     </div>
   )
 }
