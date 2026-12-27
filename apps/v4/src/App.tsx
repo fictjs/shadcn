@@ -3835,10 +3835,7 @@ function ThemeCodeControl(props: { themeName: string; triggerClass: string; icon
 }
 
 function ThemeCodeSource(props: { themeName: string; format: ThemeCodeFormat }) {
-  const themeName = untrack(() => props.themeName)
-  const format = untrack(() => props.format)
-
-  return <pre><code>{buildThemeCode(themeName, format)}</code></pre>
+  return <pre><code>{buildThemeCode(props.themeName, props.format)}</code></pre>
 }
 
 function AnnouncementBadge() {
