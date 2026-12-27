@@ -150,7 +150,7 @@ export function Toast(props: GenericProps & { id?: string; title?: string; descr
       data-state='open'
       data-variant={variant}
       class={cn(
-        'group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border bg-background p-4 pr-6 shadow-lg',
+        'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-md border bg-background p-4 shadow-lg',
         variant === 'success' && 'border-emerald-500/50',
         variant === 'info' && 'border-sky-500/50',
         variant === 'warning' && 'border-amber-500/50',
@@ -159,7 +159,7 @@ export function Toast(props: GenericProps & { id?: string; title?: string; descr
       )}
       {...rest}
     >
-      <div class='grid gap-1'>
+      <div class='grid min-w-0 flex-1 gap-1 [overflow-wrap:anywhere]'>
         {title ? <ToastTitle>{title}</ToastTitle> : null}
         {description ? <ToastDescription>{description}</ToastDescription> : null}
         {children}
@@ -175,7 +175,11 @@ export function Toast(props: GenericProps & { id?: string; title?: string; descr
           {action.label}
         </ToastAction>
       ) : null}
-      {id && context ? <ToastClose onClick={() => context.dismiss(id)}>Dismiss</ToastClose> : null}
+      {id && context ? (
+        <ToastClose aria-label='Dismiss' onClick={() => context.dismiss(id)}>
+          <span aria-hidden='true'>×</span>
+        </ToastClose>
+      ) : null}
     </div>
   )
 }
@@ -197,7 +201,7 @@ export function ToastAction(props: GenericProps & { altText?: string }) {
 
 export function ToastClose(props: GenericProps) {
   const { class: className, ...rest } = props
-  return <button type='button' data-slot='toast-close' class={cn('absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 group-hover:opacity-100', className)} {...rest} />
+  return <button type='button' data-slot='toast-close' class={cn('inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-md p-1 text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)} {...rest} />
 }
 
 export function Toaster() {

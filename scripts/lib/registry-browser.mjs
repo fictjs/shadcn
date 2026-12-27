@@ -118,9 +118,20 @@ async function checkInteractions(page, mount) {
   await expect(carousel).toHaveAttribute('data-carousel-index', '0')
 
   await mount('sonner-demo')
-  await button('Show Toast').click()
   const message = page.getByText('Event has been created')
-  await expect(message).toBeVisible()
-  await button('Undo').click()
-  await expect(message).toBeHidden()
+  const undo = button('Undo')
+  const dismiss = button('Dismiss')
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 720 })
+    await button('Show Toast').click()
+    await expect(message).toBeVisible()
+    const actionBox = await undo.boundingBox()
+    const closeBox = await dismiss.boundingBox()
+    expect(actionBox.x + actionBox.width).toBeLessThanOrEqual(closeBox.x)
+    await undo.click()
+    await expect(message).toBeHidden()
+    await button('Show Toast').click()
+    await dismiss.click()
+    await expect(message).toBeHidden()
+  }
 }
