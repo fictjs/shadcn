@@ -3288,6 +3288,7 @@ test.describe("Fict shadcn website", () => {
     await expect(started.locator("a").nth(0)).toHaveCSS("height", "54px")
     await expect(started.getByRole("link", { name: /Introduction/ })).toHaveAttribute("href", "/docs")
     await expect(started.getByRole("link", { name: /Installation/ })).toHaveAttribute("href", "/docs/installation")
+    await expect(started.getByRole("link", { name: /Typography/ })).toHaveAttribute("href", "/docs/components/fict/typography")
 
     await triggers.nth(1).hover()
     const components = demo.locator(".doc-navigation-panel.is-components:visible")
@@ -3298,6 +3299,7 @@ test.describe("Fict shadcn website", () => {
     await expect(components.locator("a").nth(0)).toHaveCSS("height", "74px")
     await expect(components).toContainText("Alert Dialog")
     await expect(components).toContainText("Tooltip")
+    await expect(components.getByRole("link", { name: /Alert Dialog/ })).toHaveAttribute("href", "/docs/components/fict/alert-dialog")
     await page.keyboard.press("Escape")
     await expect(demo.locator("[data-doc-navigation-panel]:visible")).toHaveCount(0)
     await expect(triggers.nth(1)).toBeFocused()
