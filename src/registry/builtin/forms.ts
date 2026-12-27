@@ -236,7 +236,7 @@ export function SelectItem(props: Parameters<typeof SelectPrimitive.Item>[0]) {
       {
         path: '{{componentsDir}}/combobox.tsx',
         content: context => `import { createContext, useContext } from 'fict'
-import type { FictNode } from 'fict'
+import type { FictNode, JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
@@ -358,8 +358,8 @@ export function ComboboxInput(props: GenericProps) {
     type='text'
     role='combobox'
     aria-autocomplete='list'
-    aria-expanded={() => context.open()}
-    value={() => context.query() || (context.multiple ? '' : context.values()[0] ?? '')}
+    aria-expanded={context.open()}
+    value={context.query() || (context.multiple ? '' : context.values()[0] ?? '')}
     data-slot='combobox-input-control'
     class='min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50'
     onFocus={(event: FocusEvent) => {
@@ -398,23 +398,22 @@ export function ComboboxInput(props: GenericProps) {
 export function ComboboxList(props: GenericProps) {
   const context = useCombobox()
   const { class: className, children, forceMount, ...rest } = props
-  return () =>
-    context.open() || forceMount ? (
-      <div
-        role='listbox'
-        data-slot='combobox-list'
-        class={cn('mt-1 max-h-64 overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
-        {...rest}
-      >
-        {children}
-      </div>
-    ) : null
+  return context.open() || forceMount ? (
+    <div
+      role='listbox'
+      data-slot='combobox-list'
+      class={cn('mt-1 max-h-64 overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
+      {...rest}
+    >
+      {children}
+    </div>
+  ) : null
 }
 
 export function ComboboxContent(props: GenericProps) {
   const context = useCombobox()
   const { class: className, children, forceMount, ...rest } = props
-  return () => context.open() || forceMount ? <div data-slot='combobox-content' class={cn('absolute z-50 mt-1 w-full rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)} {...rest}>{children}</div> : null
+  return context.open() || forceMount ? <div data-slot='combobox-content' class={cn('absolute z-50 mt-1 w-full rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)} {...rest}>{children}</div> : null
 }
 
 export function ComboboxEmpty(props: GenericProps) {
@@ -457,19 +456,23 @@ export function ComboboxChip(props: ComboboxItemProps) {
 export function ComboboxChipsInput(props: GenericProps) {
   const context = useCombobox()
   const { class: className, onInput, ...rest } = props
-  return <input role='combobox' aria-expanded={() => context.open()} value={() => context.query()} class={cn('min-w-20 flex-1 bg-transparent py-1 text-sm outline-none', className)} onFocus={() => context.setOpen(true)} onInput={(event: Event) => { ;(onInput as ((event: Event) => void) | undefined)?.(event); context.setQuery((event.currentTarget as HTMLInputElement).value); context.setOpen(true) }} {...rest} />
+  return <input role='combobox' aria-expanded={context.open()} value={context.query()} class={cn('min-w-20 flex-1 bg-transparent py-1 text-sm outline-none', className)} onFocus={() => context.setOpen(true)} onInput={(event: Event) => { ;(onInput as ((event: Event) => void) | undefined)?.(event); context.setQuery((event.currentTarget as HTMLInputElement).value); context.setOpen(true) }} {...rest} />
 }
 
-export function ComboboxValue(props: GenericProps) {
+type ComboboxValueProps = Omit<JSX.IntrinsicElements['span'], 'children'> & {
+  children?: FictNode | ((values: string[]) => FictNode)
+}
+
+export function ComboboxValue(props: ComboboxValueProps) {
   const context = useCombobox()
   const { children, ...rest } = props
-  return () => <span data-slot='combobox-value' {...rest}>{typeof children === 'function' ? children(context.values()) : children ?? context.values().join(', ')}</span>
+  return <span data-slot='combobox-value' {...rest}>{typeof children === 'function' ? children(context.values()) : children ?? context.values().join(', ')}</span>
 }
 
 export function ComboboxTrigger(props: GenericProps) {
   const context = useCombobox()
   const { class: className, children, onClick, ...rest } = props
-  return <button type='button' role='combobox' aria-expanded={() => context.open()} data-slot='combobox-trigger' class={cn('flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className)} onClick={(event: MouseEvent) => { ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event); if (!event.defaultPrevented) context.setOpen(!context.open()) }} {...rest}>{children}<span aria-hidden='true'>⌄</span></button>
+  return <button type='button' role='combobox' aria-expanded={context.open()} data-slot='combobox-trigger' class={cn('flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className)} onClick={(event: MouseEvent) => { ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event); if (!event.defaultPrevented) context.setOpen(!context.open()) }} {...rest}>{children}<span aria-hidden='true'>⌄</span></button>
 }
 
 export function ComboboxItem(props: ComboboxItemProps) {
@@ -481,28 +484,27 @@ export function ComboboxItem(props: ComboboxItemProps) {
     return !query || label.toLowerCase().includes(query)
   }
 
-  return () =>
-    matches() ? (
-      <button
-        type='button'
-        role='option'
-        aria-selected={() => context.values().includes(value)}
-        data-slot='combobox-item'
-        data-state={() => (context.values().includes(value) ? 'selected' : 'idle')}
-        data-highlighted={() => context.autoHighlight && !context.query() ? 'true' : undefined}
-        class={cn('relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground', className)}
-        onClick={(event: MouseEvent) => {
-          ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
-          if (event.defaultPrevented) return
-          context.selectValue(value)
-          context.setQuery(context.multiple ? '' : value)
-          if (!context.multiple) context.setOpen(false)
-        }}
-        {...rest}
-      >
-        {children}
-      </button>
-    ) : null
+  return matches() ? (
+    <button
+      type='button'
+      role='option'
+      aria-selected={context.values().includes(value)}
+      data-slot='combobox-item'
+      data-state={context.values().includes(value) ? 'selected' : 'idle'}
+      data-highlighted={context.autoHighlight && !context.query() ? 'true' : undefined}
+      class={cn('relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground', className)}
+      onClick={(event: MouseEvent) => {
+        ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
+        if (event.defaultPrevented) return
+        context.selectValue(value)
+        context.setQuery(context.multiple ? '' : value)
+        if (!context.multiple) context.setOpen(false)
+      }}
+      {...rest}
+    >
+      {children}
+    </button>
+  ) : null
 }
 `,
       },
