@@ -1001,7 +1001,7 @@ export function Command(props: CommandProps) {
 export function CommandDialog(props: GenericProps) {
   const context = useCommand()
   const { class: className, onKeyDown, ...rest } = props
-  return () => context.open() ? (
+  return context.open() ? (
     <div
       role='dialog'
       aria-modal='true'
@@ -1023,7 +1023,7 @@ export function CommandTrigger(props: GenericProps) {
     <button
       type='button'
       aria-haspopup='dialog'
-      aria-expanded={() => context.open()}
+      aria-expanded={context.open()}
       onClick={(event: MouseEvent) => {
         ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
         if (!event.defaultPrevented) context.setOpen(true)
@@ -1056,7 +1056,7 @@ export function CommandInput(props: GenericProps) {
       type='text'
       role='combobox'
       aria-autocomplete='list'
-      value={() => context.query()}
+      value={context.query()}
       data-slot='command-input'
       class={cn('flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none placeholder:text-muted-foreground', className)}
       onInput={(event: Event) => {
@@ -1088,30 +1088,29 @@ export function CommandItem(props: CommandItemProps) {
   })
   onDestroy(() => unregister?.())
 
-  return () =>
-    context.matches(record) ? (
-      <button
-        type='button'
-        role='option'
-        aria-selected={() => context.value() === value}
-        data-slot='command-item'
-        data-state={() => (context.value() === value ? 'selected' : 'idle')}
-        class={cn('flex w-full cursor-default items-center rounded-sm px-2 py-1.5 text-left text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground', className)}
-        onClick={(event: MouseEvent) => {
-          ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
-          onSelect?.(value, event)
-          if (event.defaultPrevented) return
-          context.setValue(value)
-          if (!keepOpen) context.setOpen(false)
-        }}
-        {...rest}
-      >
-        {children}
-      </button>
-    ) : null
+  return context.matches(record) ? (
+    <button
+      type='button'
+      role='option'
+      aria-selected={context.value() === value}
+      data-slot='command-item'
+      data-state={context.value() === value ? 'selected' : 'idle'}
+      class={cn('flex w-full cursor-default items-center rounded-sm px-2 py-1.5 text-left text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground', className)}
+      onClick={(event: MouseEvent) => {
+        ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
+        onSelect?.(value, event)
+        if (event.defaultPrevented) return
+        context.setValue(value)
+        if (!keepOpen) context.setOpen(false)
+      }}
+      {...rest}
+    >
+      {children}
+    </button>
+  ) : null
 }
 
-export function CommandGroup(props: GenericProps) {
+export function CommandGroup(props: GenericProps & { heading?: FictNode }) {
   const { class: className, children, heading, ...rest } = props
   return (
     <div role='group' data-slot='command-group' class={cn('overflow-hidden p-1 text-foreground', className)} {...rest}>
@@ -1129,10 +1128,9 @@ export function CommandSeparator(props: GenericProps) {
 export function CommandEmpty(props: GenericProps) {
   const context = useCommand()
   const { class: className, ...rest } = props
-  return () =>
-    context.hasMatches() ? null : (
-      <div data-slot='command-empty' class={cn('py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
-    )
+  return context.hasMatches() ? null : (
+    <div data-slot='command-empty' class={cn('py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
+  )
 }
 
 export function CommandContent(props: GenericProps) {

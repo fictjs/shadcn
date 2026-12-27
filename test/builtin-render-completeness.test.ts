@@ -239,7 +239,7 @@ describe('builtin registry render completeness', () => {
   it('renders the Command dialog API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('command')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
     expect(source).toContain('const open = createSignal(false)')
-    expect(source).toContain('return () => context.open() ? (')
+    expect(source).toContain('return context.open() ? (')
     expect(source).toContain("if (!event.defaultPrevented && event.key === 'Escape') context.setOpen(false)")
   })
 
