@@ -1503,25 +1503,24 @@ export function InputOTPSlot(props: SlotProps) {
       autoComplete='one-time-code'
       data-otp-index={index}
       data-slot='input-otp-slot'
-      value={() => context.value()[index] ?? ''}
+      value={context.value()[index] ?? ''}
       disabled={context.disabled || disabled}
       required={context.required}
       class={cn('h-10 w-10 rounded-md border border-input bg-background text-center text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring', className)}
-      onInput={(event: Event) => {
+      onInput={event => {
         onInput?.(event)
-        const target = event.currentTarget as HTMLInputElement | null
-        if (!target) return
+        if (event.defaultPrevented) return
+        const target = event.currentTarget
         context.update(index, target.value.slice(-1))
         if (target.value.length >= 1) {
           focusSibling(target, index + 1, total)
         }
       }}
-      onKeyDown={(event: KeyboardEvent) => {
+      onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented) return
 
-        const target = event.currentTarget as HTMLInputElement | null
-        if (!target) return
+        const target = event.currentTarget
 
         if (event.key === 'Backspace' && target.value.length === 0) {
           context.update(index, '')

@@ -354,7 +354,7 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain('required?: boolean')
     expect(source).toContain('const InputOTPContext = createContext<InputOTPContextValue | null>(null)')
     expect(source).toContain("const nextCharacter = [...character].find(candidate => !props.pattern || props.pattern.test(candidate)) ?? ''")
-    expect(source).toContain("value={() => context.value()[index] ?? ''}")
+    expect(source).toContain("value={context.value()[index] ?? ''}")
     expect(source).toContain('disabled={context.disabled || disabled}')
     expect(source).toContain('required={context.required}')
   })
