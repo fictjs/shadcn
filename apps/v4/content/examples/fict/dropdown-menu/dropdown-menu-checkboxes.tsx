@@ -22,18 +22,18 @@ export default function DropdownMenuCheckboxesExample() {
         <DropdownMenuLabel>Appearance</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem
-          checked={() => statusBar}
+          checked={statusBar}
           onCheckedChange={value => {
             statusBar = value === true
           }}
         >
           Status Bar
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={() => activityBar} disabled>
+        <DropdownMenuCheckboxItem checked={activityBar} disabled>
           Activity Bar
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
-          checked={() => panel}
+          checked={panel}
           onCheckedChange={value => {
             panel = value === true
           }}

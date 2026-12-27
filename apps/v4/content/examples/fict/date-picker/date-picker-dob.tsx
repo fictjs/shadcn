@@ -17,7 +17,7 @@ export default function DatePickerDobExample() {
             captionLayout="dropdown"
             fromYear={1900}
             toYear={new Date().getFullYear()}
-            value={() => date}
+            value={date}
             onValueChange={value => {
               date = value as Date
             }}

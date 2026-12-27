@@ -8,7 +8,7 @@ export default function CalendarHijriExample() {
     <Calendar
       mode="single"
       defaultMonth={date}
-      selected={() => date}
+      selected={date}
       onSelect={next => { if (next instanceof Date) date = next }}
       locale="fa-IR-u-ca-persian"
       dir="rtl"

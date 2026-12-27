@@ -13,7 +13,7 @@ export default function CalendarTimeExample() {
 
   return (
     <Card size="sm" class="mx-auto w-fit">
-      <CardContent><Calendar mode="single" selected={() => date} onSelect={next => { if (next instanceof Date) date = next }} class="border-0 p-0" /></CardContent>
+      <CardContent><Calendar mode="single" selected={date} onSelect={next => { if (next instanceof Date) date = next }} class="border-0 p-0" /></CardContent>
       <CardFooter class="border-t bg-card">
         <FieldGroup>
           <Field><FieldLabel for="time-from">Start Time</FieldLabel><InputGroup><InputGroupInput id="time-from" type="time" step="1" value="10:30:00" /><InputGroupAddon><ClockIcon /></InputGroupAddon></InputGroup></Field>

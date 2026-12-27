@@ -14,9 +14,9 @@ export default function DropdownMenuCheckboxesIconsExample() {
       <DropdownMenuContent class="w-48">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Notification Preferences</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem checked={() => notifications.email} onCheckedChange={email => { notifications = { ...notifications, email: email === true } }}><NotificationIcon kind="mail" />Email notifications</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={() => notifications.sms} onCheckedChange={sms => { notifications = { ...notifications, sms: sms === true } }}><NotificationIcon kind="message" />SMS notifications</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={() => notifications.push} onCheckedChange={push => { notifications = { ...notifications, push: push === true } }}><NotificationIcon kind="bell" />Push notifications</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={notifications.email} onCheckedChange={email => { notifications = { ...notifications, email: email === true } }}><NotificationIcon kind="mail" />Email notifications</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={notifications.sms} onCheckedChange={sms => { notifications = { ...notifications, sms: sms === true } }}><NotificationIcon kind="message" />SMS notifications</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={notifications.push} onCheckedChange={push => { notifications = { ...notifications, push: push === true } }}><NotificationIcon kind="bell" />Push notifications</DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

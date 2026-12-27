@@ -18,7 +18,7 @@ export default function CalendarPresetsExample() {
   return (
     <Card class="mx-auto w-fit max-w-[300px]" size="sm">
       <CardContent>
-        <Calendar mode="single" selected={() => date} onSelect={next => { if (next instanceof Date) date = next }} month={() => month} onMonthChange={next => { month = next }} fixedWeeks class="border-0 p-0" />
+        <Calendar mode="single" selected={date} onSelect={next => { if (next instanceof Date) date = next }} month={month} onMonthChange={next => { month = next }} fixedWeeks class="border-0 p-0" />
       </CardContent>
       <CardFooter class="flex flex-wrap gap-2 border-t">
         {presets.map(([label, offset]) => <Button key={label} variant="outline" size="sm" class="flex-1" onClick={() => { const next = new Date(); next.setDate(next.getDate() + offset); date = next; month = new Date(next.getFullYear(), next.getMonth(), 1) }}>{label}</Button>)}

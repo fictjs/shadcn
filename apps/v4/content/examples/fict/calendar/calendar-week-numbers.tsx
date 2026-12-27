@@ -9,7 +9,7 @@ export default function CalendarWeekNumbersExample() {
   return (
     <Card class="mx-auto w-fit p-0">
       <CardContent class="p-0">
-        <Calendar mode="single" defaultMonth={date} selected={() => date} onSelect={next => { if (next instanceof Date) date = next }} showWeekNumber />
+        <Calendar mode="single" defaultMonth={date} selected={date} onSelect={next => { if (next instanceof Date) date = next }} showWeekNumber />
       </CardContent>
     </Card>
   )

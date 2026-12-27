@@ -12,7 +12,7 @@ export default function DatePickerDemoExample() {
       </PopoverTrigger>
       <PopoverContent class="w-auto p-0">
         <Calendar
-          value={() => date}
+          value={date}
           onValueChange={value => {
             date = value as Date
           }}

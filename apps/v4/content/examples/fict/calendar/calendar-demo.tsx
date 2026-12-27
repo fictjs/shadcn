@@ -7,7 +7,7 @@ export default function CalendarDemoExample() {
   return (
     <Calendar
       mode="single"
-      selected={() => date}
+      selected={date}
       onSelect={next => { if (next instanceof Date) date = next }}
       captionLayout="dropdown"
       class="rounded-lg border"

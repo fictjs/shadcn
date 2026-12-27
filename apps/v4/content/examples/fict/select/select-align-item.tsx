@@ -20,7 +20,7 @@ export default function SelectAlignItemExample() {
         </div>
         <Switch
           id="align-item"
-          checked={() => aligned}
+          checked={aligned}
           onCheckedChange={value => {
             aligned = value
           }}

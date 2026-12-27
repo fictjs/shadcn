@@ -21,7 +21,7 @@ export default function DropdownMenuRadioGroupExample() {
         <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup
-          value={() => position}
+          value={position}
           onValueChange={value => {
             position = value
           }}

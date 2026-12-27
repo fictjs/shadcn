@@ -20,7 +20,7 @@ export default function ContextMenuRadioExample() {
         <ContextMenuLabel>People</ContextMenuLabel>
         <ContextMenuSeparator />
         <ContextMenuRadioGroup
-          value={() => person}
+          value={person}
           onValueChange={value => {
             person = value
           }}

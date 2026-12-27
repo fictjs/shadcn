@@ -10,7 +10,7 @@ export default function CalendarBookedDatesExample() {
   return (
     <Card class="mx-auto w-fit p-0">
       <CardContent class="p-0">
-        <Calendar mode="single" defaultMonth={date} selected={() => date} onSelect={next => { if (next instanceof Date) date = next }} disabled={bookedDates} />
+        <Calendar mode="single" defaultMonth={date} selected={date} onSelect={next => { if (next instanceof Date) date = next }} disabled={bookedDates} />
       </CardContent>
     </Card>
   )

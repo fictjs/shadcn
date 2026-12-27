@@ -14,7 +14,7 @@ export default function DropdownMenuRadioIconsExample() {
       <DropdownMenuContent class="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={() => paymentMethod} onValueChange={value => { paymentMethod = value }}>
+          <DropdownMenuRadioGroup value={paymentMethod} onValueChange={value => { paymentMethod = value }}>
             <DropdownMenuRadioItem value="card"><PaymentIcon kind="card" />Credit Card</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="paypal"><PaymentIcon kind="wallet" />PayPal</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="bank"><PaymentIcon kind="bank" />Bank Transfer</DropdownMenuRadioItem>

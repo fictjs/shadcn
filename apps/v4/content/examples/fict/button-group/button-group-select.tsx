@@ -15,7 +15,7 @@ export default function ButtonGroupSelectExample() {
   return (
     <ButtonGroup>
       <Select
-        value={() => currency}
+        value={currency}
         onValueChange={value => {
           currency = value
         }}

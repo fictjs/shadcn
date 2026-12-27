@@ -1146,12 +1146,12 @@ test.describe("Fict shadcn website", () => {
       ["calendar-basic", '<Calendar mode="single"'],
       ["calendar-range", "type CalendarDateRange", "numberOfMonths={2}"],
       ["calendar-caption", 'captionLayout="dropdown"'],
-      ["calendar-presets", "['In a week', 7]", "month={() => month}"],
+      ["calendar-presets", "['In a week', 7]", "month={month}"],
       ["calendar-time", 'value="10:30:00"', 'value="12:30:00"'],
       ["calendar-booked-dates", "Array.from({ length: 15 }", "disabled={bookedDates}"],
-      ["calendar-custom-days", "dayContent={(day, modifiers) =>", "$120"],
+      ["calendar-custom-days", "dayContent={renderDay}", "$120"],
       ["calendar-week-numbers", "showWeekNumber"],
-      ["calendar-rtl", "$state<keyof typeof languages>", "locale={() => settings().locale}"],
+      ["calendar-rtl", "$state<keyof typeof languages>", "locale={settings().locale}"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
       const preview = page.locator(`[data-doc-preview-name="${previewName}"]`)
@@ -2784,11 +2784,11 @@ test.describe("Fict shadcn website", () => {
       ["input-otp-pattern", "pattern={/^[0-9]$/}"],
       ["input-otp-separator", "<InputOTPSeparator />"],
       ["input-otp-disabled", '<InputOTP disabled defaultValue="123456"'],
-      ["input-otp-controlled", "$state('')", "value={() => value}", "You entered: ${value}"],
+      ["input-otp-controlled", "$state('')", "value={value}", "You entered: ${value}"],
       ["input-otp-invalid", 'aria-invalid="true"'],
       ["input-otp-four-digits", "maxLength={4}"],
       ["input-otp-alphanumeric", "pattern={/^[a-zA-Z0-9]$/}"],
-      ["input-otp-form", "<CardTitle>Verify your login</CardTitle>", "sent to your email address:", "<InputOTP required value={() => code}"],
+      ["input-otp-form", "<CardTitle>Verify your login</CardTitle>", "sent to your email address:", "<InputOTP required value={code}"],
       ["input-otp-rtl", "$state<keyof typeof translations>", "dir={text().dir}"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
@@ -5257,7 +5257,7 @@ test.describe("Fict shadcn website", () => {
       ["checkbox-disabled", "disabled"],
       ["checkbox-invalid", 'aria-invalid="true"'],
       ["checkbox-group", "['hard-disks', 'Hard disks', true]"],
-      ["checkbox-table", "let selected = $state(new Set([0]))", "checked={() => selected.has(index)}"],
+      ["checkbox-table", "let selected = $state(new Set([0]))", "checked={selected.has(index)}"],
       ["checkbox-rtl", "$state<keyof typeof translations>('ar')", "dir={text().dir}"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {

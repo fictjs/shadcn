@@ -15,7 +15,7 @@ export default function CalendarRangeExample() {
         <Calendar
           mode="range"
           defaultMonth={range.from}
-          selected={() => range}
+          selected={range}
           onSelect={next => { if (next && !(next instanceof Date)) range = next }}
           numberOfMonths={2}
         />

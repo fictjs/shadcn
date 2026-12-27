@@ -102,7 +102,7 @@ export default function SelectRtlExample() {
         <option value="en">English</option>
       </select>
       <Select
-        value={() => value}
+        value={value}
         onValueChange={next => {
           value = next
         }}

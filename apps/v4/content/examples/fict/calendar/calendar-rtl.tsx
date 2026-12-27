@@ -19,7 +19,7 @@ export default function CalendarRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <Calendar mode="single" selected={() => date} onSelect={next => { if (next instanceof Date) date = next }} captionLayout="dropdown" dir={settings().dir} locale={() => settings().locale} />
+      <Calendar mode="single" selected={date} onSelect={next => { if (next instanceof Date) date = next }} captionLayout="dropdown" dir={settings().dir} locale={settings().locale} />
     </div>
   )
 }
