@@ -19,20 +19,20 @@
   "dependencies": {
     "@fictjs/runtime": "0.39.0",
     "@fictjs/ssr": "0.39.0",
-    "@fontsource-variable/noto-sans-arabic": "5.3.0",
-    "@fontsource-variable/noto-sans-hebrew": "5.3.0",
-    "express": "^5.1.0",
+    "@fontsource-variable/noto-sans-arabic": "5.3.1",
+    "@fontsource-variable/noto-sans-hebrew": "5.3.1",
+    "express": "^5.3.0",
     "fict": "0.39.0",
-    "shiki": "3.19.0"
+    "shiki": "3.23.0"
   },
   "devDependencies": {
     "@fictjs/compiler": "0.39.0",
     "@fictjs/hooks": "0.31.0",
     "@fictjs/vite-plugin": "0.39.0",
     "@playwright/test": "1.66.1",
-    "@types/express": "^5.0.5",
-    "@types/node": "^24.3.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
     "typescript": "^5.9.3",
-    "vite": "^7.3.1"
+    "vite": "^7.3.8"
   }
 }
