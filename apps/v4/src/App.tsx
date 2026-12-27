@@ -13,6 +13,7 @@ import type {
   ThemeEntry,
 } from "./types"
 import { LiveExamplePage } from "./example-pages"
+import { withSiteBasePath } from "./site-path"
 
 interface AppProps {
   route: ResolvedRoute
@@ -780,8 +781,8 @@ function ColorModeImage(props: { lightSrc: string; darkSrc: string; alt: string;
 
   return (
     <>
-      <img src={props.lightSrc} alt={props.alt} loading={props.loading || "lazy"} class={lightClassName} />
-      <img src={props.darkSrc} alt={props.alt} loading={props.loading || "lazy"} class={darkClassName} />
+      <img src={withSiteBasePath(props.lightSrc)} alt={props.alt} loading={props.loading || "lazy"} class={lightClassName} />
+      <img src={withSiteBasePath(props.darkSrc)} alt={props.alt} loading={props.loading || "lazy"} class={darkClassName} />
     </>
   )
 }
@@ -1042,7 +1043,7 @@ export function App(props: AppProps) {
                 </span>
                 <span>Menu</span>
               </button>
-              <a href="/" class="brand-link desktop-brand-link" aria-label="Fict shadcn home">
+              <a href={withSiteBasePath("/")} class="brand-link desktop-brand-link" aria-label="Fict shadcn home">
                 <SiteLogoIcon />
                 <span class="sr-only">Fict shadcn</span>
               </a>
@@ -1051,7 +1052,7 @@ export function App(props: AppProps) {
                   <a
                     key={link.href}
                     class={isPrimaryNavActive(route.pathname, link.href) ? "active-nav-link" : ""}
-                    href={link.href}
+                    href={withSiteBasePath(link.href)}
                   >
                     {link.label}
                   </a>
@@ -1095,11 +1096,11 @@ export function App(props: AppProps) {
               <span class="header-divider header-divider-layout" aria-hidden="true"></span>
               <ModeToggleControl />
               <span class="header-divider header-divider-create" aria-hidden="true"></span>
-              <a class="header-create-link header-create-link-desktop" href="/create">
+              <a class="header-create-link header-create-link-desktop" href={withSiteBasePath("/create")}>
                 <PlusIcon />
                 New Project
               </a>
-              <a class="header-create-link header-create-link-mobile" href="/create">
+              <a class="header-create-link header-create-link-mobile" href={withSiteBasePath("/create")}>
                 <PlusIcon />
                 New
               </a>
@@ -1140,13 +1141,13 @@ export function App(props: AppProps) {
               <div class="mobile-nav-section">
                 <p id="mobile-nav-title" class="eyebrow">Menu</p>
                 <div class="mobile-nav-links">
-                  <a href="/" onClick$={() => { isMobileNavOpen = false }}>Home</a>
+                  <a href={withSiteBasePath("/")} onClick$={() => { isMobileNavOpen = false }}>Home</a>
                   {primaryNavLinks.map((link) => (
-                    <a key={`mobile-${link.href}`} href={link.href} onClick={() => { isMobileNavOpen = false }}>
+                    <a key={`mobile-${link.href}`} href={withSiteBasePath(link.href)} onClick={() => { isMobileNavOpen = false }}>
                       {link.label}
                     </a>
                   ))}
-                  <a href="/create" onClick$={() => { isMobileNavOpen = false }}>New Project</a>
+                  <a href={withSiteBasePath("/create")} onClick$={() => { isMobileNavOpen = false }}>New Project</a>
                 </div>
               </div>
 
@@ -1154,7 +1155,7 @@ export function App(props: AppProps) {
                 <p class="eyebrow">Sections</p>
                 <div class="mobile-nav-links">
                   {mobileDocLinks.map((link) => (
-                    <a key={`doc-${link.href}`} href={link.href} onClick={() => { isMobileNavOpen = false }}>
+                    <a key={`doc-${link.href}`} href={withSiteBasePath(link.href)} onClick={() => { isMobileNavOpen = false }}>
                       {link.label}
                     </a>
                   ))}
@@ -1219,7 +1220,7 @@ export function App(props: AppProps) {
                       hidden={index >= 10}
                       data-search-title={entry.title.toLowerCase()}
                       data-search-text={`${entry.title} ${entry.kind} ${entry.description} ${entry.keywords}`.toLowerCase()}
-                      href={entry.href}
+                      href={withSiteBasePath(entry.href)}
                     >
                       <div class="site-search-result-copy">
                         <div class="site-search-result-topline">
@@ -1335,17 +1336,17 @@ function CreatePage() {
       <header class="create-header">
         <div class="create-header-bar">
           <div class="create-header-main">
-            <a href="/" class="brand-link" aria-label="Fict shadcn home">
+            <a href={withSiteBasePath("/")} class="brand-link" aria-label="Fict shadcn home">
               <SiteLogoIcon />
               <span class="sr-only">Fict shadcn</span>
             </a>
             <nav class="site-nav create-nav" aria-label="Create navigation">
-              <a href="/docs">Docs</a>
-              <a href="/docs/components">Components</a>
-              <a href="/blocks">Blocks</a>
-              <a href="/charts/area">Charts</a>
-              <a href="/themes">Themes</a>
-              <a href="/colors">Colors</a>
+              <a href={withSiteBasePath("/docs")}>Docs</a>
+              <a href={withSiteBasePath("/docs/components")}>Components</a>
+              <a href={withSiteBasePath("/blocks")}>Blocks</a>
+              <a href={withSiteBasePath("/charts/area")}>Charts</a>
+              <a href={withSiteBasePath("/themes")}>Themes</a>
+              <a href={withSiteBasePath("/colors")}>Colors</a>
             </nav>
           </div>
 
@@ -1381,7 +1382,7 @@ function CreatePage() {
             >
               {copiedLabel}
             </button>
-            <a class="button" href="/docs/installation">
+            <a class="button" href={withSiteBasePath("/docs/installation")}>
               Install
             </a>
           </div>
@@ -1535,7 +1536,7 @@ function CreatePage() {
                 >
                   {copiedCommandLabel}
                 </button>
-                <a class="button button-ghost" href="/docs/installation">
+                <a class="button button-ghost" href={withSiteBasePath("/docs/installation")}>
                   View Docs
                 </a>
               </div>
@@ -1691,17 +1692,17 @@ function CreateHeader(props: { copiedLabel: string; onReset: () => void; onShare
     <header class="create-header">
       <div class="create-header-bar">
         <div class="create-header-main">
-          <a href="/" class="brand-link" aria-label="Fict shadcn home">
+          <a href={withSiteBasePath("/")} class="brand-link" aria-label="Fict shadcn home">
             <SiteLogoIcon />
             <span class="sr-only">Fict shadcn</span>
           </a>
           <nav class="site-nav create-nav" aria-label="Create navigation">
-            <a href="/docs">Docs</a>
-            <a href="/docs/components">Components</a>
-            <a href="/blocks">Blocks</a>
-            <a href="/charts/area">Charts</a>
-            <a href="/themes">Themes</a>
-            <a href="/colors">Colors</a>
+            <a href={withSiteBasePath("/docs")}>Docs</a>
+            <a href={withSiteBasePath("/docs/components")}>Components</a>
+            <a href={withSiteBasePath("/blocks")}>Blocks</a>
+            <a href={withSiteBasePath("/charts/area")}>Charts</a>
+            <a href={withSiteBasePath("/themes")}>Themes</a>
+            <a href={withSiteBasePath("/colors")}>Colors</a>
           </nav>
         </div>
 
@@ -1712,7 +1713,7 @@ function CreateHeader(props: { copiedLabel: string; onReset: () => void; onShare
           <button type="button" class="button button-ghost" onClick={() => props.onShare()}>
             {props.copiedLabel}
           </button>
-          <a class="button" href="/docs/installation">
+          <a class="button" href={withSiteBasePath("/docs/installation")}>
             Install
           </a>
         </div>
@@ -1857,7 +1858,7 @@ function CreatePreviewPanel(props: {
           <button type="button" class="button button-ghost" onClick={(event: MouseEvent) => props.onCopyCommand(event)}>
             {props.copiedCommandLabel}
           </button>
-          <a class="button button-ghost" href="/docs/installation">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/installation")}>
             View Docs
           </a>
         </div>
@@ -2069,10 +2070,10 @@ function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThem
           Start here then make it your own. Open Source. Open Code.
         </p>
         <div class="cta-row">
-          <a class="button button-sm" href="/docs/installation">
+          <a class="button button-sm" href={withSiteBasePath("/docs/installation")}>
             Get Started
           </a>
-          <a class="button button-ghost" href="/docs/components">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/components")}>
             View Components
           </a>
         </div>
@@ -2080,11 +2081,11 @@ function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThem
 
       <div class="route-nav-row container">
         <nav class="section-nav" aria-label="Home examples navigation">
-          <a class="section-nav-link-active" href="/">
+          <a class="section-nav-link-active" href={withSiteBasePath("/")}>
             Examples
           </a>
           {props.route.examplePages.map((showcase) => (
-            <a key={showcase.slug} href={`/examples/${showcase.slug}`}>
+            <a key={showcase.slug} href={withSiteBasePath(`/examples/${showcase.slug}`)}>
               {showcase.title}
               {showcase.slug === "rtl" ? <span class="section-nav-badge" title="New" aria-label="New"></span> : null}
             </a>
@@ -2988,7 +2989,7 @@ function RootPromptPreview(props: { rtl?: boolean }) {
                         data-mention-avatar={item.image}
                       >
                         <span class="ui-avatar root-command-avatar">
-                          <img src={item.image} alt="" />
+                          <img src={withSiteBasePath(item.image)} alt="" />
                         </span>
                         {item.title}
                       </button>
@@ -3094,7 +3095,7 @@ function RootPromptPreview(props: { rtl?: boolean }) {
                   aria-expanded="false"
                 >
                   <span class="ui-avatar root-menu-avatar">
-                    <img src="/avatars/01.png" alt="" />
+                    <img src={withSiteBasePath("/avatars/01.png")} alt="" />
                   </span>
                   shadcn
                   <ChevronRightIcon class="root-menu-trailing-icon" />
@@ -3134,7 +3135,7 @@ function RootPromptPreview(props: { rtl?: boolean }) {
                             data-mention-avatar={user.image}
                           >
                             <span class="ui-avatar root-command-avatar">
-                              <img src={user.image} alt="" />
+                              <img src={withSiteBasePath(user.image)} alt="" />
                             </span>
                             {user.title}
                             <span class="root-command-item-hint">- Workspace</span>
@@ -3840,7 +3841,7 @@ function ThemeCodeSource(props: { themeName: string; format: ThemeCodeFormat }) 
 
 function AnnouncementBadge() {
   return (
-    <a class="announcement-chip" href="/docs/installation">
+    <a class="announcement-chip" href={withSiteBasePath("/docs/installation")}>
       <span>Fict components, blocks, themes and more</span>
       <svg
         class="announcement-chip-arrow"
@@ -3914,7 +3915,7 @@ function DocsIndexPage(props: { docs: DocSummary[] }) {
           <li class="card list-item" key={doc.slug || "index"}>
             <p class="eyebrow">{doc.section || "overview"}</p>
             <h3>
-              <a href={doc.slug ? `/docs/${doc.slug}` : "/docs"}>{doc.title}</a>
+              <a href={withSiteBasePath(doc.slug ? `/docs/${doc.slug}` : "/docs")}>{doc.title}</a>
             </h3>
             <p>{doc.description || "No description."}</p>
             <p class="slug">{doc.slug ? `/docs/${doc.slug}` : "/docs"}</p>
@@ -3938,7 +3939,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
               {section.items.map((item) => (
                 <li key={item.slug || "index"}>
                   <a
-                    href={item.href}
+                    href={withSiteBasePath(item.href)}
                     class={item.slug === doc.slug ? "docs-link-active" : ""}
                   >
                     {item.title}
@@ -3975,7 +3976,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
               {props.route.docPrev ? (
                 <a
                   class="button doc-icon-button"
-                  href={props.route.docPrev.slug ? `/docs/${props.route.docPrev.slug}` : "/docs"}
+                  href={withSiteBasePath(props.route.docPrev.slug ? `/docs/${props.route.docPrev.slug}` : "/docs")}
                   aria-label="Previous page"
                 >
                   <ArrowLeftIcon />
@@ -3984,7 +3985,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
               {props.route.docNext ? (
                 <a
                   class="button doc-icon-button"
-                  href={props.route.docNext.slug ? `/docs/${props.route.docNext.slug}` : "/docs"}
+                  href={withSiteBasePath(props.route.docNext.slug ? `/docs/${props.route.docNext.slug}` : "/docs")}
                   aria-label="Next page"
                 >
                   <ArrowRightIcon />
@@ -4003,7 +4004,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
             {props.route.docPrev ? (
               <a
                 class="button button-secondary"
-                href={props.route.docPrev.slug ? `/docs/${props.route.docPrev.slug}` : "/docs"}
+                href={withSiteBasePath(props.route.docPrev.slug ? `/docs/${props.route.docPrev.slug}` : "/docs")}
               >
                 <ArrowLeftIcon />
                 {props.route.docPrev.title}
@@ -4014,7 +4015,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
             {props.route.docNext ? (
               <a
                 class="button button-secondary"
-                href={props.route.docNext.slug ? `/docs/${props.route.docNext.slug}` : "/docs"}
+                href={withSiteBasePath(props.route.docNext.slug ? `/docs/${props.route.docNext.slug}` : "/docs")}
               >
                 {props.route.docNext.title}
                 <ArrowRightIcon />
@@ -4042,7 +4043,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
           <p class="docs-cta-copy">Own the Fict source for every component you install.</p>
           <a
             class="button docs-cta-button"
-            href="/docs/installation"
+            href={withSiteBasePath("/docs/installation")}
           >
             Get Started
           </a>
@@ -4068,7 +4069,7 @@ function DocInline(props: { nodes?: DocInlineNode[]; text: string }) {
     ) : node.kind === "code" ? (
       <code key={`inline-${index}`}>{node.text}</code>
     ) : node.kind === "link" ? (
-      <a key={`inline-${index}`} href={node.href || "#"}>
+      <a key={`inline-${index}`} href={withSiteBasePath(node.href || "#")}>
         {node.text}
       </a>
     ) : (
@@ -4123,7 +4124,7 @@ function renderDocBlock(block: DocContentBlock, key: string) {
     </blockquote>
   ) : block.kind === "image" ? (
     <figure class="doc-image" key={key}>
-      <img src={block.src || ""} alt={block.alt || block.text || "Documentation image"} loading="lazy" />
+      <img src={withSiteBasePath(block.src || "")} alt={block.alt || block.text || "Documentation image"} loading="lazy" />
     </figure>
   ) : block.kind === "hr" ? (
     <hr key={key} />
@@ -4147,7 +4148,7 @@ function renderDocBlock(block: DocContentBlock, key: string) {
   ) : block.kind === "component-list" ? (
     <div class="doc-component-list" key={key}>
       {(block.links || []).map((link) => (
-        <a class="doc-component-list-item" href={link.href} key={link.href}>
+        <a class="doc-component-list-item" href={withSiteBasePath(link.href)} key={link.href}>
           {link.title}
         </a>
       ))}
@@ -4806,7 +4807,7 @@ function DocItemPreview(props: { name: string }) {
   const actions = (children: any) => <div data-slot="item-actions" class="doc-item-actions">{children}</div>
   const item = (children: any, options: { variant?: "default" | "outline" | "muted"; size?: "default" | "sm" | "xs"; href?: string; target?: string; className?: string; dir?: "ltr" | "rtl"; rtl?: boolean } = {}) => {
     const className = `doc-item is-${options.variant || "default"} is-${options.size || "default"}${options.className ? ` ${options.className}` : ""}`
-    return options.href ? <a data-slot="item" class={className} href={options.href} target={options.target} rel={options.target ? "noopener noreferrer" : undefined} data-doc-rtl-direction={options.rtl ? "true" : undefined} dir={options.dir}>{children}</a> : <div data-slot="item" class={className} data-doc-rtl-direction={options.rtl ? "true" : undefined} dir={options.dir}>{children}</div>
+    return options.href ? <a data-slot="item" class={className} href={withSiteBasePath(options.href)} target={options.target} rel={options.target ? "noopener noreferrer" : undefined} data-doc-rtl-direction={options.rtl ? "true" : undefined} dir={options.dir}>{children}</a> : <div data-slot="item" class={className} data-doc-rtl-direction={options.rtl ? "true" : undefined} dir={options.dir}>{children}</div>
   }
   const inboxItem = (title: string, description: string, options: { variant?: "default" | "outline" | "muted"; size?: "default" | "sm" | "xs" } = {}) => item(<>{media(icon("inbox"), "is-icon")}{content(title, description, { compact: options.size === "xs" })}</>, options)
   if (variant === "demo") return <div class="doc-item-stack is-md">{item(<>{content("Basic Item", "A simple item with title and description.")}{actions(<button type="button" class="doc-button is-outline is-sm">Action</button>)}</>, { variant: "outline" })}{item(<>{media(icon("check"), "is-verified")}{content("Your profile has been verified.")}{actions(icon("chevron"))}</>, { variant: "outline", size: "sm", href: "#" })}</div>
@@ -4820,16 +4821,16 @@ function DocItemPreview(props: { name: string }) {
   }
   if (variant === "group") {
     const people = [["shadcn", "shadcn@vercel.com", "https://github.com/shadcn.png"], ["maxleiter", "maxleiter@vercel.com", "https://github.com/maxleiter.png"], ["evilrabbit", "evilrabbit@vercel.com", "https://github.com/evilrabbit.png"]]
-    return <div class="doc-item-stack is-sm is-group-list">{people.map((person) => item(<>{media(<img class="doc-item-avatar" src={person[2]} alt={person[0]} />)}{content(person[0], person[1])}{actions(<button type="button" class="doc-button is-ghost is-icon is-rounded" aria-label={`Add ${person[0]}`}>{icon("plus")}</button>)}</>, { variant: "outline" }))}</div>
+    return <div class="doc-item-stack is-sm is-group-list">{people.map((person) => item(<>{media(<img class="doc-item-avatar" src={withSiteBasePath(person[2])} alt={person[0]} />)}{content(person[0], person[1])}{actions(<button type="button" class="doc-button is-ghost is-icon is-rounded" aria-label={`Add ${person[0]}`}>{icon("plus")}</button>)}</>, { variant: "outline" }))}</div>
   }
   if (variant === "header") {
     const models = [["v0-1.5-sm", "Everyday tasks and UI generation.", "https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop"], ["v0-1.5-lg", "Advanced thinking or reasoning.", "https://images.unsplash.com/photo-1610280777472-54133d004c8c?q=80&w=640&auto=format&fit=crop"], ["v0-2.0-mini", "Open Source model for everyone.", "https://images.unsplash.com/photo-1602146057681-08560aee8cde?q=80&w=640&auto=format&fit=crop"]]
-    return <div class="doc-item-header-grid">{models.map((model) => item(<><div data-slot="item-header" class="doc-item-header"><img src={model[2]} alt={model[0]} /></div>{content(model[0], model[1])}</>, { variant: "outline", className: "is-header" }))}</div>
+    return <div class="doc-item-header-grid">{models.map((model) => item(<><div data-slot="item-header" class="doc-item-header"><img src={withSiteBasePath(model[2])} alt={model[0]} /></div>{content(model[0], model[1])}</>, { variant: "outline", className: "is-header" }))}</div>
   }
   if (variant === "link") return <div class="doc-item-stack is-md is-link-list">{item(<>{content("Visit our documentation", "Learn how to get started with our components.")}{actions(icon("chevron"))}</>, { href: "#" })}{item(<>{content("External resource", "Opens in a new tab with security attributes.")}{actions(icon("external"))}</>, { variant: "outline", href: "#", target: "_blank" })}</div>
   if (variant === "dropdown") {
     const people = [["shadcn", "shadcn@vercel.com", "https://github.com/shadcn.png"], ["maxleiter", "maxleiter@vercel.com", "https://github.com/maxleiter.png"], ["evilrabbit", "evilrabbit@vercel.com", "https://github.com/evilrabbit.png"]]
-    return <span class="ui-menu doc-item-dropdown" data-menu><button type="button" class="doc-button is-outline" data-menu-trigger aria-haspopup="menu" aria-expanded="false">Select {icon("down")}</button><div class="ui-menu-panel doc-item-dropdown-panel" data-menu-panel data-menu-side="bottom" data-menu-align="end" role="menu" hidden>{people.map((person) => <button key={person[1]} type="button" class="ui-menu-item doc-item-dropdown-option" role="menuitem" data-menu-item>{item(<>{media(<img class="doc-item-avatar is-dropdown" src={person[2]} alt={person[0]} />)}{content(person[0], person[1], { compact: true })}</>, { size: "xs" })}</button>)}</div></span>
+    return <span class="ui-menu doc-item-dropdown" data-menu><button type="button" class="doc-button is-outline" data-menu-trigger aria-haspopup="menu" aria-expanded="false">Select {icon("down")}</button><div class="ui-menu-panel doc-item-dropdown-panel" data-menu-panel data-menu-side="bottom" data-menu-align="end" role="menu" hidden>{people.map((person) => <button key={person[1]} type="button" class="ui-menu-item doc-item-dropdown-option" role="menuitem" data-menu-item>{item(<>{media(<img class="doc-item-avatar is-dropdown" src={withSiteBasePath(person[2])} alt={person[0]} />)}{content(person[0], person[1], { compact: true })}</>, { size: "xs" })}</button>)}</div></span>
   }
   if (variant === "rtl") return <div class="doc-rtl-preview-shell"><div class="doc-rtl-preview-toolbar" dir="ltr"><select aria-label="Preview language" value="ar" data-doc-rtl-language><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><button type="button" class="doc-rtl-info-button" aria-label="Toggle language information"><RtlInfoIcon /></button></div><div class="doc-rtl-preview doc-item-rtl-preview" dir="rtl" data-lang="ar"><div class="doc-item-stack is-md" data-doc-rtl-direction dir="rtl">{item(<>{content(<DocFieldText ar="عنصر أساسي" he="פריט בסיסי" en="Basic Item" />, <DocFieldText ar="عنصر بسيط يحتوي على عنوان ووصف." he="פריט פשוט עם כותרת ותיאור." en="A simple item with title and description." />)}{actions(<button type="button" class="doc-button is-outline is-sm"><DocFieldText ar="إجراء" he="פעולה" en="Action" /></button>)}</>, { variant: "outline", dir: "rtl", rtl: true })}{item(<>{media(icon("check"), "is-verified")}{content(<DocFieldText ar="تم التحقق من ملفك الشخصي." he="הפרופיל שלך אומת." en="Your profile has been verified." />)}{actions(icon("chevron"))}</>, { variant: "outline", size: "sm", href: "#", dir: "rtl", rtl: true })}</div></div></div>
   return <div class="doc-item-stack is-md">{item(content("Basic Item", "A simple item with title and description."), { variant: "outline" })}</div>
@@ -4996,8 +4997,8 @@ function DocNavigationMenuPreview(props: { name: string }) {
     ["التبويبات", "כרטיסיות", "Tabs", "مجموعة من أقسام المحتوى المتعددة الطبقات—المعروفة بألواح التبويب—التي يتم عرضها واحدة في كل مرة.", "קבוצה של חלקי תוכן מרובדים—המכונים לוחות כרטיסיות—המוצגים אחד בכל פעם.", "A set of layered sections of content—known as tab panels—that are displayed one at a time.", "/docs/primitives/tabs"],
     ["تلميح", "טולטיפ", "Tooltip", "نافذة منبثقة تعرض معلومات متعلقة بعنصر عندما يتلقى العنصر التركيز على لوحة المفاتيح أو عند تحويم الماوس فوقه.", "חלון קופץ המציג מידע הקשור לאלמנט כאשר האלמנט מקבל מיקוד מקלדת או כאשר העכבר מרחף מעליו.", "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.", "/docs/primitives/tooltip"],
   ]
-  const links = (entries: string[][], kind: "started" | "components") => <ul class={`doc-navigation-grid is-${kind}`}>{entries.map((entry) => <li key={entry[0]}><a href={entry[6]} data-doc-navigation-link><span class="doc-navigation-title">{text(entry[0], entry[1], entry[2])}</span><span class="doc-navigation-description">{text(entry[3], entry[4], entry[5])}</span></a></li>)}</ul>
-  const nav = <nav class="doc-navigation-menu" data-slot="navigation-menu" data-doc-navigation-menu data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}><ul class="doc-navigation-list" data-slot="navigation-menu-list"><li><button type="button" class="doc-navigation-trigger" data-slot="navigation-menu-trigger" data-doc-navigation-trigger aria-expanded="false">{text("البدء", "התחלה", "Getting started")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="doc-navigation-panel is-started" data-slot="navigation-menu-content" data-doc-navigation-panel hidden>{links(started, "started")}</div></li><li><button type="button" class="doc-navigation-trigger" data-slot="navigation-menu-trigger" data-doc-navigation-trigger aria-expanded="false">{text("المكونات", "רכיבים", "Components")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="doc-navigation-panel is-components" data-slot="navigation-menu-content" data-doc-navigation-panel hidden>{links(components, "components")}</div></li><li><a class="doc-navigation-direct-link" href="/docs" data-slot="navigation-menu-link">{text("الوثائق", "תיעוד", "Docs")}</a></li></ul></nav>
+  const links = (entries: string[][], kind: "started" | "components") => <ul class={`doc-navigation-grid is-${kind}`}>{entries.map((entry) => <li key={entry[0]}><a href={withSiteBasePath(entry[6])} data-doc-navigation-link><span class="doc-navigation-title">{text(entry[0], entry[1], entry[2])}</span><span class="doc-navigation-description">{text(entry[3], entry[4], entry[5])}</span></a></li>)}</ul>
+  const nav = <nav class="doc-navigation-menu" data-slot="navigation-menu" data-doc-navigation-menu data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}><ul class="doc-navigation-list" data-slot="navigation-menu-list"><li><button type="button" class="doc-navigation-trigger" data-slot="navigation-menu-trigger" data-doc-navigation-trigger aria-expanded="false">{text("البدء", "התחלה", "Getting started")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="doc-navigation-panel is-started" data-slot="navigation-menu-content" data-doc-navigation-panel hidden>{links(started, "started")}</div></li><li><button type="button" class="doc-navigation-trigger" data-slot="navigation-menu-trigger" data-doc-navigation-trigger aria-expanded="false">{text("المكونات", "רכיבים", "Components")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="doc-navigation-panel is-components" data-slot="navigation-menu-content" data-doc-navigation-panel hidden>{links(components, "components")}</div></li><li><a class="doc-navigation-direct-link" href={withSiteBasePath("/docs")} data-slot="navigation-menu-link">{text("الوثائق", "תיעוד", "Docs")}</a></li></ul></nav>
   return rtl ? <div class="doc-rtl-preview-shell"><div class="doc-rtl-preview-toolbar" dir="ltr"><select aria-label="Preview language" value="ar" data-doc-rtl-language><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><button type="button" class="doc-rtl-info-button" aria-label="Toggle language information"><RtlInfoIcon /></button></div><div class="doc-rtl-preview doc-navigation-rtl-preview" dir="rtl" data-lang="ar">{nav}</div></div> : nav
 }
 
@@ -5101,7 +5102,7 @@ function DocScrollAreaPreview(props: { name: string }) {
   const tags = Array.from({ length: 50 }, (_, index) => `v1.2.0-beta.${50 - index}`)
   const vertical = <div class="doc-scroll-area is-vertical" data-doc-scroll-area data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}><div class="doc-scroll-viewport" data-doc-scroll-viewport><div class="doc-scroll-tags"><h4 data-doc-rtl-text={rtl ? "true" : undefined} data-text-ar={rtl ? "العلامات" : undefined} data-text-he={rtl ? "תגיות" : undefined} data-text-en={rtl ? "Tags" : undefined}>{rtl ? "العلامات" : "Tags"}</h4>{tags.map((tag) => <Fragment key={tag}><div>{tag}</div><span class="doc-scroll-separator"></span></Fragment>)}</div></div><span class="doc-scrollbar is-vertical" aria-hidden="true"><span></span></span></div>
   const works = [["Ornella Binni", "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80"], ["Tom Byrom", "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=300&q=80"], ["Vladimir Malyavko", "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80"]]
-  const horizontal = <div class="doc-scroll-area is-horizontal" data-doc-scroll-area><div class="doc-scroll-viewport" data-doc-scroll-viewport><div class="doc-scroll-works">{works.map(([artist, art]) => <figure key={art}><div><img src={art} alt={`Photo by ${artist}`} width="300" height="400" /></div><figcaption>Photo by <strong>{artist}</strong></figcaption></figure>)}</div></div><span class="doc-scrollbar is-horizontal" aria-hidden="true"><span></span></span></div>
+  const horizontal = <div class="doc-scroll-area is-horizontal" data-doc-scroll-area><div class="doc-scroll-viewport" data-doc-scroll-viewport><div class="doc-scroll-works">{works.map(([artist, art]) => <figure key={art}><div><img src={withSiteBasePath(art)} alt={`Photo by ${artist}`} width="300" height="400" /></div><figcaption>Photo by <strong>{artist}</strong></figcaption></figure>)}</div></div><span class="doc-scrollbar is-horizontal" aria-hidden="true"><span></span></span></div>
   const content = name === "scroll-area-horizontal-demo" ? horizontal : vertical
   return rtl ? <div class="doc-rtl-preview-shell"><div class="doc-rtl-preview-toolbar" dir="ltr"><select aria-label="Preview language" value="ar" data-doc-rtl-language><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><button type="button" class="doc-rtl-info-button" aria-label="Toggle language information"><RtlInfoIcon /></button></div><div class="doc-rtl-preview doc-scroll-rtl-preview" dir="rtl" data-lang="ar">{content}</div></div> : content
 }
@@ -5192,7 +5193,7 @@ function DocSidebarPreview(props: { name: string }) {
           </nav>
         </div>
         <button type="button" class="doc-sidebar-user" aria-label="User menu">
-          <img src="/avatars/shadcn.jpg" alt="shadcn" /><span class="doc-sidebar-copy"><strong>shadcn</strong><small>m@example.com</small></span><span class="doc-sidebar-chevrons">⌃<br />⌄</span>
+          <img src={withSiteBasePath("/avatars/shadcn.jpg")} alt="shadcn" /><span class="doc-sidebar-copy"><strong>shadcn</strong><small>m@example.com</small></span><span class="doc-sidebar-chevrons">⌃<br />⌄</span>
         </button>
       </aside>
       <main class="doc-sidebar-inset">
@@ -5496,7 +5497,7 @@ function DocEmptyPreview(props: { name: string }) {
   const rtl = variant === "rtl"
   const title = rtl ? "لا توجد مشاريع بعد" : variant === "outline" ? "Cloud Storage Empty" : variant === "background" ? "No Notifications" : variant === "avatar" ? "User Offline" : variant === "avatar-group" ? "No Team Members" : variant === "input-group" ? "404 - Not Found" : "No Projects Yet"
   const description = rtl ? "لم تقم بإنشاء أي مشاريع بعد. ابدأ بإنشاء مشروعك الأول." : variant === "outline" ? "Upload files to your cloud storage to access them anywhere." : variant === "background" ? "You're all caught up. New notifications will appear here." : variant === "avatar" ? "This user is currently offline. You can leave a message to notify them or try again later." : variant === "avatar-group" ? "Invite your team to collaborate on this project." : variant === "input-group" ? "The page you're looking for doesn't exist. Try searching for what you need below." : "You haven't created any projects yet. Get started by creating your first project."
-  const icon = variant === "avatar" ? <div class="doc-empty-avatar"><img src="/avatars/shadcn.jpg" alt="shadcn" /></div> : variant === "avatar-group" ? <div class="doc-empty-avatar-group"><img src="/avatars/shadcn.jpg" alt="shadcn" /><img src="/avatars/02.png" alt="maxleiter" /><img src="/avatars/03.png" alt="evilrabbit" /></div> : variant === "input-group" ? null : <div class="doc-empty-media" data-variant="icon">{renderDocDropdownIcon(variant === "background" ? "bell" : variant === "outline" ? "cloud" : "folder")}</div>
+  const icon = variant === "avatar" ? <div class="doc-empty-avatar"><img src={withSiteBasePath("/avatars/shadcn.jpg")} alt="shadcn" /></div> : variant === "avatar-group" ? <div class="doc-empty-avatar-group"><img src={withSiteBasePath("/avatars/shadcn.jpg")} alt="shadcn" /><img src={withSiteBasePath("/avatars/02.png")} alt="maxleiter" /><img src={withSiteBasePath("/avatars/03.png")} alt="evilrabbit" /></div> : variant === "input-group" ? null : <div class="doc-empty-media" data-variant="icon">{renderDocDropdownIcon(variant === "background" ? "bell" : variant === "outline" ? "cloud" : "folder")}</div>
   const empty = (
     <div class={`doc-empty is-${variant}`} data-slot="empty" data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}>
       <div class="doc-empty-header">
@@ -5619,7 +5620,7 @@ function DocDropdownMenuPreview(props: { name: string }) {
   const rtl = variant === "rtl"
   const trigger = variant === "checkboxes-icons" ? "Notifications" : variant === "radio-icons" ? "Payment Method" : variant === "destructive" ? "Actions" : variant === "complex" ? "Complex Menu" : rtl ? "افتح القائمة" : "Open"
   const width = variant === "demo" || variant === "checkboxes" ? "is-160" : variant === "checkboxes-icons" ? "is-192" : variant === "radio-icons" ? "is-224" : variant === "complex" ? "is-176" : rtl ? "is-144" : "is-128"
-  const menu = <span class="ui-menu doc-dropdown-menu" data-menu data-doc-dropdown-root data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}><button type="button" class={variant === "avatar" ? "doc-dropdown-avatar-trigger" : "doc-button is-outline"} data-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label={variant === "avatar" ? "Open account menu" : undefined}>{variant === "avatar" ? <img src="/avatars/shadcn.jpg" alt="shadcn" /> : <span data-doc-rtl-text={rtl ? "true" : undefined} data-text-ar={rtl ? "افتح القائمة" : undefined} data-text-he={rtl ? "פתח תפריט" : undefined} data-text-en={rtl ? "Open" : undefined}>{trigger}</span>}</button><div class={`ui-menu-panel doc-dropdown-panel ${width}`} data-menu-panel data-menu-side="bottom" data-menu-align={rtl ? "end" : variant === "avatar" ? "end" : "start"} role="menu" data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"} hidden><DocDropdownEntries entries={getDocDropdownEntries(variant, rtl)} rtl={rtl} /></div></span>
+  const menu = <span class="ui-menu doc-dropdown-menu" data-menu data-doc-dropdown-root data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"}><button type="button" class={variant === "avatar" ? "doc-dropdown-avatar-trigger" : "doc-button is-outline"} data-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label={variant === "avatar" ? "Open account menu" : undefined}>{variant === "avatar" ? <img src={withSiteBasePath("/avatars/shadcn.jpg")} alt="shadcn" /> : <span data-doc-rtl-text={rtl ? "true" : undefined} data-text-ar={rtl ? "افتح القائمة" : undefined} data-text-he={rtl ? "פתח תפריט" : undefined} data-text-en={rtl ? "Open" : undefined}>{trigger}</span>}</button><div class={`ui-menu-panel doc-dropdown-panel ${width}`} data-menu-panel data-menu-side="bottom" data-menu-align={rtl ? "end" : variant === "avatar" ? "end" : "start"} role="menu" data-doc-rtl-direction={rtl ? "true" : undefined} dir={rtl ? "rtl" : "ltr"} hidden><DocDropdownEntries entries={getDocDropdownEntries(variant, rtl)} rtl={rtl} /></div></span>
   return rtl ? <div class="doc-rtl-preview-shell"><div class="doc-rtl-preview-toolbar" dir="ltr"><select aria-label="Preview language" value="ar" data-doc-rtl-language><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><button type="button" class="doc-rtl-info-button" aria-label="Toggle language information"><RtlInfoIcon /></button></div><div class="doc-rtl-preview doc-dropdown-rtl-preview" dir="rtl" data-lang="ar">{menu}</div></div> : menu
 }
 
@@ -6521,7 +6522,7 @@ function DocButton(props: {
     ? <span data-doc-rtl-text data-text-ar={props.label} data-text-he={props.labelHe} data-text-en={props.labelEn}>{props.label}</span>
     : props.label
   return props.asLink ? (
-    <a class={className} data-slot="button" data-variant={props.variant} data-size={size} href={props.href}>{label}</a>
+    <a class={className} data-slot="button" data-variant={props.variant} data-size={size} href={props.href ? withSiteBasePath(props.href) : undefined}>{label}</a>
   ) : (
     <button type="button" class={className} data-slot="button" data-variant={props.variant} data-size={size} aria-label={props.ariaLabel} disabled={props.disabled}>
       {icon ? renderDocButtonIcon(icon) : null}{label}{endIcon ? renderDocButtonIcon(endIcon) : null}
@@ -6886,7 +6887,7 @@ function DocAvatar(props: DocAvatarProps) {
   return (
     <span class={`doc-avatar${sizeClass}${props.grayscale ? " is-grayscale" : ""}`} data-slot="avatar">
       <span class="doc-avatar-fallback" data-slot="avatar-fallback">{props.fallback}</span>
-      <img class="doc-avatar-image" data-slot="avatar-image" src={props.src} alt={props.alt} />
+      <img class="doc-avatar-image" data-slot="avatar-image" src={withSiteBasePath(props.src)} alt={props.alt} />
       {props.badge ? (
         <span class={`doc-avatar-badge is-${props.badge}`} data-slot="avatar-badge" aria-hidden="true">
           {props.badge === "plus" ? (
@@ -7923,10 +7924,10 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
           Start here then make it your own. Open Source. Open Code.
         </p>
         <div class="cta-row">
-          <a class="button" href="/docs/installation">
+          <a class="button" href={withSiteBasePath("/docs/installation")}>
             Get Started
           </a>
-          <a class="button button-ghost" href="/docs/components">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/components")}>
             View Components
           </a>
         </div>
@@ -7934,14 +7935,14 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
 
       <div class="route-nav-row container">
         <nav class="section-nav" aria-label="Examples navigation">
-          <a class={props.route.exampleSlug === null ? "section-nav-link-active" : ""} href="/">
+          <a class={props.route.exampleSlug === null ? "section-nav-link-active" : ""} href={withSiteBasePath("/")}>
             Examples
           </a>
           {routeSnapshot.examplePages.map((showcase) => (
             <a
               key={showcase.slug}
               class={routeSnapshot.exampleSlug === showcase.slug ? "section-nav-link-active" : ""}
-              href={`/examples/${showcase.slug}`}
+              href={withSiteBasePath(`/examples/${showcase.slug}`)}
             >
               {showcase.title}
               {showcase.slug === "rtl" ? <span class="section-nav-badge" title="New" aria-label="New"></span> : null}
@@ -7985,7 +7986,7 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
             {props.route.examplePages.map((showcase) => (
               <li class="card list-item" key={showcase.slug}>
                 <h3>
-                  <a href={`/examples/${showcase.slug}`}>{showcase.title}</a>
+                  <a href={withSiteBasePath(`/examples/${showcase.slug}`)}>{showcase.title}</a>
                 </h3>
                 <p>{showcase.description}</p>
                 <p class="slug">/examples/{showcase.slug}</p>
@@ -8299,7 +8300,7 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
           <a class="button" href="#charts">
             Browse Charts
           </a>
-          <a class="button button-ghost" href="/docs/components/fict/chart">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/components/fict/chart")}>
             Documentation
           </a>
         </div>
@@ -8311,7 +8312,7 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
             <a
               key={type}
               class={activeType === type ? "section-nav-link-active" : ""}
-              href={`/charts/${type}#charts`}
+              href={withSiteBasePath(`/charts/${type}#charts`)}
             >
               {type === "tooltip"
                 ? "Tooltips"
@@ -8450,7 +8451,7 @@ function BlocksPage(props: { route: ResolvedRoute }) {
           <a class="button" href="#blocks">
             Browse Blocks
           </a>
-          <a class="button button-ghost" href="/docs/blocks">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/blocks")}>
             Add a block
           </a>
         </div>
@@ -8458,20 +8459,20 @@ function BlocksPage(props: { route: ResolvedRoute }) {
 
       <div class="section-nav-row">
         <nav class="section-nav" aria-label="Blocks navigation">
-          <a class={activeBlockCategory === null ? "section-nav-link-active" : ""} href="/blocks">
+          <a class={activeBlockCategory === null ? "section-nav-link-active" : ""} href={withSiteBasePath("/blocks")}>
             Featured
           </a>
           {categories.map((category) => (
             <a
               key={category}
               class={activeBlockCategory === category ? "section-nav-link-active" : ""}
-              href={`/blocks/${category}`}
+              href={withSiteBasePath(`/blocks/${category}`)}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
             </a>
           ))}
         </nav>
-        <a class="button button-secondary section-nav-action" href="/blocks/sidebar">
+        <a class="button button-secondary section-nav-action" href={withSiteBasePath("/blocks/sidebar")}>
           Browse all blocks
         </a>
       </div>
@@ -8568,7 +8569,7 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                   <span>npx fictcn add {block.name}</span>
                 </button>
                 <span class="block-display-divider" aria-hidden="true"></span>
-                <a class="button block-display-open" href="/docs/blocks">
+                <a class="button block-display-open" href={withSiteBasePath("/docs/blocks")}>
                   Open in Docs
                 </a>
               </div>
@@ -8586,7 +8587,7 @@ function BlocksPage(props: { route: ResolvedRoute }) {
 
       {isFeaturedRoute ? (
         <div class="blocks-browse-more">
-          <a class="button button-ghost" href="/blocks/sidebar">
+          <a class="button button-ghost" href={withSiteBasePath("/blocks/sidebar")}>
             Browse more blocks
           </a>
         </div>
@@ -8714,7 +8715,7 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
           <a class="button" href="#themes">
             Browse Themes
           </a>
-          <a class="button button-ghost" href="/docs/theming">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/theming")}>
             Documentation
           </a>
         </div>
@@ -8808,7 +8809,7 @@ function ColorsPage() {
           <a class="button" href="#colors">
             Browse Colors
           </a>
-          <a class="button button-ghost" href="/docs/theming">
+          <a class="button button-ghost" href={withSiteBasePath("/docs/theming")}>
             Documentation
           </a>
         </div>
@@ -8979,10 +8980,10 @@ function NotFoundPage(props: { pathname: string }) {
       <h1>Page not found</h1>
       <p class="lead">No route matched: {props.pathname}</p>
       <div class="cta-row">
-        <a class="button" href="/">
+        <a class="button" href={withSiteBasePath("/")}>
           Go Home
         </a>
-        <a class="button button-ghost" href="/docs">
+        <a class="button button-ghost" href={withSiteBasePath("/docs")}>
           Open Docs
         </a>
       </div>

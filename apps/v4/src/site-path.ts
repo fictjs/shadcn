@@ -30,14 +30,3 @@ export function stripSiteBasePath(pathname: string): string {
 
   return pathname
 }
-
-export function prefixSitePathsInMarkup(markup: string): string {
-  if (!siteBasePath) {
-    return markup
-  }
-
-  return markup.replace(
-    /(\s(?:href|src|action)=["'])\/(?!\/)/g,
-    (_match, attribute: string) => `${attribute}${siteBasePath}/`,
-  )
-}

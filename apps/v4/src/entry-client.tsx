@@ -5276,7 +5276,7 @@ function wireShowcaseMentions(): void {
     if (item.dataset.mentionAvatar) {
       media.className = "ui-avatar root-command-avatar"
       const image = document.createElement("img")
-      image.src = item.dataset.mentionAvatar
+      image.src = withSiteBasePath(item.dataset.mentionAvatar)
       image.alt = ""
       media.append(image)
     } else {

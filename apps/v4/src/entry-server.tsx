@@ -3,7 +3,6 @@ import { renderToString } from "@fictjs/ssr"
 import { App } from "./App"
 import { localizeRtlMarkup } from "./rtl-localization"
 import { resolveRoute } from "./server-data"
-import { prefixSitePathsInMarkup } from "./site-path"
 import "./styles.css"
 
 // SSR and static export both load the build manifest before importing this module.
@@ -31,7 +30,7 @@ export function render(url: string): RenderResult {
   }
 
   return {
-    html: manifestMarkup + prefixSitePathsInMarkup(html),
+    html: manifestMarkup + html,
     status: route.status,
     title: route.pageTitle,
   }

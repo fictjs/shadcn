@@ -14,7 +14,8 @@
     "verify:build": "node scripts/verify-build.mjs",
     "verify:compiler": "node scripts/verify-compiler.mjs",
     "verify:published": "node scripts/verify-published-packages.mjs",
-    "test:e2e": "playwright test -c playwright.config.ts"
+    "test:e2e": "playwright test -c playwright.config.ts",
+    "test:pages": "pnpm build:pages && node scripts/verify-pages.mjs"
   },
   "dependencies": {
     "@fictjs/runtime": "0.39.0",

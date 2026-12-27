@@ -48,6 +48,8 @@ jobs:
         run: pnpm --dir apps/v4 exec playwright install --with-deps chromium
       - name: Test isolated consumer
         run: pnpm --dir apps/v4 test:e2e
+      - name: Test GitHub Pages navigation under the deployed base path
+        run: pnpm --dir apps/v4 test:pages
 
   registry-consumer:
     name: Generated registry consumer

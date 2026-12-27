@@ -56,6 +56,7 @@ import {
   LucideXIcon,
 } from "./example-icons"
 import { dashboardTableRows, taskRows, visitorChartData } from "./example-data"
+import { withSiteBasePath } from "./site-path"
 
 interface LiveExamplePageProps {
   slug: string
@@ -834,7 +835,7 @@ function DashboardExample() {
               aria-expanded="false"
               aria-label="Open user menu"
             >
-              <img class="dashboard-user-avatar" src="/avatars/shadcn.jpg" alt="shadcn" width="32" height="32" />
+              <img class="dashboard-user-avatar" src={withSiteBasePath("/avatars/shadcn.jpg")} alt="shadcn" width="32" height="32" />
               <span class="dashboard-user-meta">
                 <span class="dashboard-user-name">shadcn</span>
                 <span class="dashboard-user-email">m@example.com</span>
@@ -851,7 +852,7 @@ function DashboardExample() {
               hidden
             >
               <div class="dashboard-user-menu-label">
-                <img class="dashboard-user-avatar" src="/avatars/shadcn.jpg" alt="" width="32" height="32" />
+                <img class="dashboard-user-avatar" src={withSiteBasePath("/avatars/shadcn.jpg")} alt="" width="32" height="32" />
                 <span class="dashboard-user-meta">
                   <span class="dashboard-user-name">shadcn</span>
                   <span class="dashboard-user-email">m@example.com</span>
@@ -1717,7 +1718,7 @@ function TasksExample() {
             aria-haspopup="menu"
             aria-expanded="false"
           >
-            <img class="tasks-user-avatar" src="/avatars/03.png" alt="@shadcn" width="36" height="36" />
+            <img class="tasks-user-avatar" src={withSiteBasePath("/avatars/03.png")} alt="@shadcn" width="36" height="36" />
           </button>
           <div
             class="ui-menu-panel tasks-user-menu-panel"
@@ -2468,7 +2469,7 @@ function PlaygroundExample() {
 function AuthenticationExample() {
   return (
     <div class="live-example auth-example">
-      <a class="auth-login-link" href="/examples/authentication">
+      <a class="auth-login-link" href={withSiteBasePath("/examples/authentication")}>
         Login
       </a>
       <section class="auth-brand-panel">
@@ -2523,7 +2524,7 @@ function AuthenticationExample() {
           </div>
 
           <p class="auth-footnote">
-            By clicking continue, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.
+            By clicking continue, you agree to our <a href={withSiteBasePath("/terms")}>Terms of Service</a> and <a href={withSiteBasePath("/privacy")}>Privacy Policy</a>.
           </p>
         </div>
       </section>
