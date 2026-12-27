@@ -241,7 +241,11 @@ test.describe("Fict shadcn website", () => {
     await expect(page.getByPlaceholder("Filter tasks...")).toBeVisible()
   })
 
-  test("mobile header opens a dedicated menu overlay", async ({ page }) => {
+  test("mobile header opens on the first click without a manifest round trip", async ({ page }) => {
+    const manifestRequests: string[] = []
+    page.on("request", request => {
+      if (new URL(request.url()).pathname.endsWith("/fict.manifest.json")) manifestRequests.push(request.url())
+    })
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto("/")
 
@@ -249,6 +253,7 @@ test.describe("Fict shadcn website", () => {
     await page.getByRole("button", { name: "Toggle menu" }).click()
 
     await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible()
+    expect(manifestRequests).toEqual([])
     await page.getByRole("link", { name: "Installation" }).click()
 
     await expect(page).toHaveURL(/\/docs\/installation$/)

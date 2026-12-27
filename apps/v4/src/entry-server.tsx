@@ -6,6 +6,13 @@ import { resolveRoute } from "./server-data"
 import { prefixSitePathsInMarkup } from "./site-path"
 import "./styles.css"
 
+// SSR and static export both load the build manifest before importing this module.
+// Keep the loader ready for the first click without waiting for another request.
+const manifest = (globalThis as Record<string, unknown>).__FICT_MANIFEST__
+const manifestMarkup = manifest
+  ? `<script type="application/json" id="fict-client-manifest">${JSON.stringify(manifest).replace(/</g, "\\u003c")}</script>`
+  : ""
+
 export interface RenderResult {
   html: string
   status: number
@@ -24,7 +31,7 @@ export function render(url: string): RenderResult {
   }
 
   return {
-    html: prefixSitePathsInMarkup(html),
+    html: manifestMarkup + prefixSitePathsInMarkup(html),
     status: route.status,
     title: route.pageTitle,
   }

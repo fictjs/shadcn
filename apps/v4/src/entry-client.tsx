@@ -5,24 +5,12 @@ import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
 
-async function loadManifest(): Promise<void> {
-  if (!import.meta.env.PROD) {
-    return
+function initResumableClient(): void {
+  const manifest = document.getElementById("fict-client-manifest")?.textContent
+  if (manifest) {
+    ;(globalThis as Record<string, unknown>).__FICT_MANIFEST__ = JSON.parse(manifest)
   }
 
-  try {
-    const response = await fetch(withSiteBasePath("/fict.manifest.json"))
-    if (!response.ok) {
-      return
-    }
-    const manifest = await response.json()
-    ;(globalThis as Record<string, unknown>).__FICT_MANIFEST__ = manifest
-  } catch {
-    return
-  }
-}
-
-async function initResumableClient(): Promise<void> {
   wireColorModeManager()
   wireLayoutManager()
   wireSiteChrome()
@@ -78,7 +66,6 @@ async function initResumableClient(): Promise<void> {
   wireBlockViewer()
   wireChartViewer()
 
-  await loadManifest()
   installResumableLoader({
     document,
     events: ["click", "input", "change", "submit"],
@@ -5921,7 +5908,7 @@ const createDefaultItemIds: Record<CreateCatalogKind, string> = {
   chart: "chart-area-interactive",
 }
 
-void initResumableClient()
+initResumableClient()
 
 function wireColorModeManager(): void {
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
