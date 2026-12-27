@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const basicComponentRegistry: RegistryEntry[] = [
   {
     name: 'button',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Accessible button with variants',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -71,7 +71,7 @@ export { buttonVariants }
   },
   {
     name: 'badge',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Small status badge with variants',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -128,7 +128,7 @@ export { badgeVariants }
   },
   {
     name: 'card',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Card layout primitives',
     dependencies: [],
@@ -220,7 +220,7 @@ export function Separator(props: SeparatorProps) {
   },
   {
     name: 'avatar',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Avatar primitives with badges, sizes, and groups',
     dependencies: ['@fictjs/radix-ui'],
@@ -306,7 +306,7 @@ export const AspectRatio = AspectRatioPrimitive.Root
   },
   {
     name: 'skeleton',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Skeleton placeholder',
     dependencies: [],
@@ -336,7 +336,7 @@ export function Skeleton(props: SkeletonProps) {
   },
   {
     name: 'label',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Form label wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -360,7 +360,7 @@ export function Label(props: LabelProps) {
   },
   {
     name: 'input',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Styled text input',
     dependencies: [],
@@ -392,7 +392,7 @@ export function Input(props: InputProps) {
   },
   {
     name: 'textarea',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Styled textarea',
     dependencies: [],

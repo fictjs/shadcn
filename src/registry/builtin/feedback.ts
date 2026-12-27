@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const feedbackComponentRegistry: RegistryEntry[] = [
   {
     name: 'toast',
-    version: '0.3.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Accessible toast queue and presentation components',
     dependencies: [],
@@ -213,7 +213,7 @@ export function Toaster() {
   },
   {
     name: 'progress',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Progress primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],

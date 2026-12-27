@@ -13,6 +13,7 @@ import { runRemove } from '../src/commands/remove'
 import { runThemeApply } from '../src/commands/theme'
 import { runUpdate } from '../src/commands/update'
 import { LOCK_FILE } from '../src/core/constants'
+import { getBuiltinComponent } from '../src/registry'
 
 describe('expanded registry entries', () => {
   it('installs expanded components, blocks, and themes with usable templates', async () => {
@@ -139,7 +140,7 @@ describe('expanded registry entries', () => {
 
     const diff = await runDiff({ cwd, components: ['alert'] })
     expect(diff.changed).toContain('alert')
-    expect(diff.patches.join('\n')).toContain('registry/alert@0.4.0')
+    expect(diff.patches.join('\n')).toContain(`registry/alert@${getBuiltinComponent('alert')!.version}`)
 
     const guardedUpdate = await runUpdate({ cwd, components: ['alert'], skipInstall: true })
     expect(guardedUpdate.skipped).toContain('alert')

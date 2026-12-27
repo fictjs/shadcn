@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const dataComponentRegistry: RegistryEntry[] = [
   {
     name: 'table',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Table composition primitives',
     dependencies: [],

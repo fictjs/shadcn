@@ -205,7 +205,7 @@ export function DashboardLayoutBlock() {
   },
   {
     name: 'dashboard/sidebar',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'block',
     description: 'Dashboard sidebar navigation',
     dependencies: [],
@@ -242,7 +242,7 @@ export function DashboardSidebarBlock() {
   },
   {
     name: 'tables/users-table',
-    version: '0.1.0',
+    version: '0.5.0',
     type: 'block',
     description: 'Users table with filter and row actions',
     dependencies: [],

@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const navigationComponentRegistry: RegistryEntry[] = [
   {
     name: 'dropdown-menu',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -119,7 +119,7 @@ export function DropdownMenuSubContent(props: GenericProps) {
   },
   {
     name: 'context-menu',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -215,7 +215,7 @@ export function ContextMenuSubContent(props: GenericProps) {
   },
   {
     name: 'menubar',
-    version: '0.3.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Menubar wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -308,7 +308,7 @@ export function MenubarSubContent(props: GenericProps) {
   },
   {
     name: 'tabs',
-    version: '0.3.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Tabs wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -364,7 +364,7 @@ export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) 
   },
   {
     name: 'accordion',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Accordion wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -410,7 +410,7 @@ export function AccordionContent(props: GenericProps) {
   },
   {
     name: 'collapsible',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Collapsible wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -446,7 +446,7 @@ export function CollapsibleContent(props: GenericProps) {
   },
   {
     name: 'navigation-menu',
-    version: '0.2.0',
+    version: '0.5.0',
     type: 'ui-component',
     description: 'Navigation menu wrappers',
     dependencies: ['@fictjs/radix-ui'],

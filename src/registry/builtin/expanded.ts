@@ -1,6 +1,5 @@
 import type { RegistryEntry, TemplateContext } from '../types'
 
-const EXPANDED_COMPONENT_VERSION = '0.4.0'
 const EXPANDED_BLOCK_VERSION = '0.3.0'
 const EXPANDED_THEME_VERSION = '0.3.0'
 
@@ -8,6 +7,7 @@ type TemplateFn = (context: TemplateContext) => string
 
 function createComponentEntry(options: {
   name: string
+  version: string
   description: string
   path?: string
   dependencies?: string[]
@@ -16,7 +16,7 @@ function createComponentEntry(options: {
 }): RegistryEntry {
   return {
     name: options.name,
-    version: EXPANDED_COMPONENT_VERSION,
+    version: options.version,
     type: 'ui-component',
     description: options.description,
     dependencies: options.dependencies ?? [],
@@ -2071,139 +2071,164 @@ export function formatNumber(value: number, locale = 'en-US'): string {
 export const expandedComponentRegistry: RegistryEntry[] = [
   createComponentEntry({
     name: 'alert',
+    version: '0.5.0',
     description: 'Alert component with semantic variants',
     dependencies: ['class-variance-authority'],
     content: alertTemplate,
   }),
   createComponentEntry({
     name: 'breadcrumb',
+    version: '0.5.0',
     description: 'Composable breadcrumb navigation primitives',
     content: breadcrumbTemplate,
   }),
   createComponentEntry({
     name: 'button-group',
+    version: '0.5.0',
     description: 'Button grouping container with orientation support',
     dependencies: ['class-variance-authority'],
     content: buttonGroupTemplate,
   }),
   createComponentEntry({
     name: 'calendar',
+    version: '0.5.0',
     description: 'Accessible date grid with controlled selection and month navigation',
     content: calendarTemplate,
   }),
   createComponentEntry({
     name: 'carousel',
+    version: '0.5.0',
     description: 'Scroll-snap carousel building blocks',
     content: carouselTemplate,
   }),
   createComponentEntry({
     name: 'chart',
+    version: '0.5.0',
     description: 'Chart container and lightweight sparkline helpers',
     content: chartTemplate,
   }),
   createComponentEntry({
     name: 'command',
+    version: '0.5.0',
     description: 'Filterable command palette with controlled selection',
     content: commandTemplate,
   }),
   createComponentEntry({
     name: 'data-table',
+    version: '0.5.0',
     description: 'Headless data table renderer over table primitives',
     registryDependencies: ['table'],
     content: dataTableTemplate,
   }),
   createComponentEntry({
     name: 'drawer',
+    version: '0.5.0',
     description: 'Directional drawer primitives powered by sheet components',
     registryDependencies: ['sheet'],
     content: drawerTemplate,
   }),
   createComponentEntry({
     name: 'empty',
+    version: '0.5.0',
     description: 'Empty-state layout primitives',
     content: emptyTemplate,
   }),
   createComponentEntry({
     name: 'field',
+    version: '0.5.0',
     description: 'Field composition primitives for labels and messages',
     registryDependencies: ['label'],
     content: fieldTemplate,
   }),
   createComponentEntry({
     name: 'input-group',
+    version: '0.5.0',
     description: 'Input groups with addons and embedded controls',
     registryDependencies: ['button', 'input', 'textarea'],
     content: inputGroupTemplate,
   }),
   createComponentEntry({
     name: 'input-otp',
+    version: '0.5.0',
     description: 'OTP input slots with keyboard-aware focus behavior',
     content: inputOtpTemplate,
   }),
   createComponentEntry({
     name: 'item',
+    version: '0.5.0',
     description: 'List item layout primitives for rich rows',
     dependencies: ['@fictjs/radix-ui'],
     content: itemTemplate,
   }),
   createComponentEntry({
     name: 'kbd',
+    version: '0.5.0',
     description: 'Keyboard keycap component',
     content: kbdTemplate,
   }),
   createComponentEntry({
     name: 'native-select',
+    version: '0.5.0',
     description: 'Styled native select control',
     content: nativeSelectTemplate,
   }),
   createComponentEntry({
     name: 'pagination',
+    version: '0.5.0',
     description: 'Pagination primitives aligned with button variants',
     registryDependencies: ['button'],
     content: paginationTemplate,
   }),
   createComponentEntry({
     name: 'range-calendar',
+    version: '0.4.0',
     description: 'Two-month range calendar composition',
     registryDependencies: ['calendar'],
     content: rangeCalendarTemplate,
   }),
   createComponentEntry({
     name: 'resizable',
+    version: '0.5.0',
     description: 'Pointer-resizable panel group with size constraints',
     content: resizableTemplate,
   }),
   createComponentEntry({
     name: 'scroll-area',
+    version: '0.5.0',
     description: 'Scroll area wrappers with themed scrollbar',
     dependencies: ['@fictjs/radix-ui'],
     content: scrollAreaTemplate,
   }),
   createComponentEntry({
     name: 'sidebar',
+    version: '0.5.0',
     description: 'Sidebar layout primitives for app navigation',
     content: sidebarTemplate,
   }),
   createComponentEntry({
     name: 'sonner',
+    version: '0.4.0',
     description: 'Sonner-style aliases on top of toast primitives',
     registryDependencies: ['toast'],
     content: sonnerTemplate,
   }),
   createComponentEntry({
     name: 'spinner',
+    version: '0.5.0',
     description: 'Animated spinner indicator with size variants',
     dependencies: ['class-variance-authority'],
     content: spinnerTemplate,
   }),
   createComponentEntry({
     name: 'is-mobile',
+    version: '0.4.0',
     description: 'Viewport mobile helpers and subscription utility',
     path: '{{libDir}}/hooks/is-mobile.ts',
     content: isMobileTemplate,
   }),
   createComponentEntry({
     name: 'utils',
+    version: '0.4.0',
     description: 'Shared utility helpers for classes and formatting',
     path: '{{libDir}}/utils.ts',
     dependencies: ['clsx', 'tailwind-merge'],

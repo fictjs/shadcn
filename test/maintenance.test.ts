@@ -15,6 +15,7 @@ import { runSearch } from '../src/commands/search'
 import { runThemeApply } from '../src/commands/theme'
 import { runUpdate } from '../src/commands/update'
 import { LOCK_FILE } from '../src/core/constants'
+import { getBuiltinComponent } from '../src/registry'
 
 describe('maintenance commands', () => {
   it('supports dry-run across mutation commands without writing files', async () => {
@@ -77,7 +78,7 @@ describe('maintenance commands', () => {
 
     const diff = await runDiff({ cwd, components: ['button'] })
     expect(diff.changed).toContain('button')
-    expect(diff.patches.join('\n')).toContain('registry/button@0.1.0')
+    expect(diff.patches.join('\n')).toContain(`registry/button@${getBuiltinComponent('button')!.version}`)
 
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     const guardedUpdate = await runUpdate({ cwd, components: ['button'], skipInstall: true })
