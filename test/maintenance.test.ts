@@ -481,7 +481,7 @@ describe('maintenance commands', () => {
     const doctor = await runDoctor(cwd)
 
     expect(tsconfig).toContain('"~/*"')
-    expect(tsconfig).toContain('"*"')
+    expect(tsconfig).toContain('"./*"')
     expect(button).toContain("from '~/custom/lib/cn'")
     expect(doctor.issues.some(issue => issue.code === 'alias-paths')).toBe(false)
     expect(doctor.issues.some(issue => issue.code === 'tailwind-content')).toBe(false)

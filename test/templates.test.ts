@@ -28,9 +28,19 @@ describe('template helpers', () => {
     const patched = createTsconfigPathPatch('{}', '~/*', '*')
     expect(patched).not.toBeNull()
     expect(patched).toContain('"compilerOptions"')
-    expect(patched).toContain('"baseUrl": "."')
+    expect(patched).not.toContain('"baseUrl"')
     expect(patched).toContain('"~/*"')
-    expect(patched).toContain('"*"')
+    expect(patched).toContain('"./*"')
+  })
+
+  it('respects an existing baseUrl and leaves other aliases intact', () => {
+    const original = '{"compilerOptions":{"baseUrl":"./src","paths":{"lib/*":["libs/*"]}}}'
+    const next = createTsconfigPathPatch(original)!
+    expect(JSON.parse(next).compilerOptions).toEqual({
+      baseUrl: './src',
+      paths: { 'lib/*': ['libs/*'], '@/*': ['./*'] },
+    })
+    expect(createTsconfigPathPatch(next)).toBe(next)
   })
 
   it('returns null for invalid tsconfig JSON', () => {

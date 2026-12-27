@@ -16,6 +16,12 @@ export function getAliasPathTarget(config: FictcnConfig): string {
   return shouldUseSrcAliasTarget(config) ? 'src/*' : '*'
 }
 
+// TS 7 removed baseUrl. Use explicit relative paths, respecting a legacy project's baseUrl.
+export function getTsconfigTarget(target: string, baseUrl = '.'): string {
+  const relative = path.posix.relative(baseUrl.replaceAll('\\', '/'), target)
+  return relative.startsWith('../') ? relative : `./${relative}`
+}
+
 export function getTailwindContentGlobs(config: FictcnConfig): string[] {
   const directories = [config.componentsDir, getBlocksDir(config), config.libDir]
   return Array.from(new Set(directories.map(directory => `./${normalizeRelativePath(directory)}/**/*.{ts,tsx}`)))

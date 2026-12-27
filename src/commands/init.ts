@@ -5,7 +5,7 @@ import colors from 'picocolors'
 import { DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig } from '../core/config'
 import { exists, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
-import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs } from '../core/layout'
+import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import {
   createCnUtility,
@@ -81,9 +81,15 @@ async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dr
   if (existing === null) {
     const fallback = {
       compilerOptions: {
-        baseUrl: '.',
+        target: 'ES2022',
+        module: 'ESNext',
+        moduleResolution: 'Bundler',
+        jsx: 'preserve',
+        jsxImportSource: 'fict',
+        strict: true,
+        noEmit: true,
         paths: {
-          [aliasPathKey]: [aliasPathTarget],
+          [aliasPathKey]: [getTsconfigTarget(aliasPathTarget)],
         },
       },
     }

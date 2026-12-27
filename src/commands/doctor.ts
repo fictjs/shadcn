@@ -6,7 +6,7 @@ import colors from 'picocolors'
 import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { loadConfig, loadLock } from '../core/config'
 import { exists, readJsonFile, readTextIfExists } from '../core/io'
-import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs } from '../core/layout'
+import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { findProjectRoot } from '../core/project'
 
 export interface DoctorIssue {
@@ -102,13 +102,18 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
 
       const tsconfig = parsed as {
         compilerOptions?: {
+          baseUrl?: string
           paths?: Record<string, string[]>
         }
       }
       const aliasPathKey = getAliasPathKey(config.aliases.base)
-      const aliasPathTarget = getAliasPathTarget(config)
+      const baseUrl = tsconfig.compilerOptions?.baseUrl
+      const aliasPathTarget = getTsconfigTarget(getAliasPathTarget(config), baseUrl)
       const alias = tsconfig.compilerOptions?.paths?.[aliasPathKey]
-      if (!alias || !alias.includes(aliasPathTarget)) {
+      const matches = alias?.some(value =>
+        value === aliasPathTarget || (baseUrl !== undefined && path.posix.normalize(value) === path.posix.normalize(aliasPathTarget)),
+      )
+      if (!matches) {
         issues.push({
           level: 'error',
           code: 'alias-paths',

@@ -1,4 +1,6 @@
-import { parse, type ParseError } from 'jsonc-parser'
+import { applyEdits, modify, parse, type ParseError } from 'jsonc-parser'
+
+import { getTsconfigTarget } from './layout'
 
 const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
 :root {
@@ -236,25 +238,15 @@ export function createTsconfigPathPatch(
       return null
     }
 
-    const tsconfig = parsed as {
-      compilerOptions?: {
-        baseUrl?: string
-        paths?: Record<string, string[]>
-      }
-    }
+    const options = parsed.compilerOptions
+    const target = getTsconfigTarget(aliasPathTarget, options?.baseUrl)
+    const existing = options?.paths?.[aliasPathKey]
+    if (existing?.length === 1 && existing[0] === target) return tsconfigContent
 
-    if (!tsconfig.compilerOptions) {
-      tsconfig.compilerOptions = {}
-    }
-    tsconfig.compilerOptions.baseUrl = tsconfig.compilerOptions.baseUrl ?? '.'
-
-    if (!tsconfig.compilerOptions.paths) {
-      tsconfig.compilerOptions.paths = {}
-    }
-
-    tsconfig.compilerOptions.paths[aliasPathKey] = [aliasPathTarget]
-
-    return `${JSON.stringify(tsconfig, null, 2)}\n`
+    const edits = modify(tsconfigContent, ['compilerOptions', 'paths', aliasPathKey], [target], {
+      formattingOptions: { tabSize: 2, insertSpaces: true },
+    })
+    return applyEdits(tsconfigContent, edits)
   } catch {
     return null
   }
