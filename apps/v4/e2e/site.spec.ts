@@ -1475,7 +1475,7 @@ test.describe("Fict shadcn website", () => {
     const expectedSources = [
       ["combobox-demo", "['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']"],
       ["combobox-basic", '<ComboboxInput placeholder="Select a framework" />'],
-      ["combobox-multiple", "multiple autoHighlight", "<ComboboxChip value={value}>"],
+      ["combobox-multiple", "multiple autoHighlight", "<ComboboxChip key={value} value={value}>"],
       ["combobox-clear", "showClear"],
       ["combobox-groups", "<ComboboxLabel>{group}</ComboboxLabel>", "<ComboboxSeparator />", "(GMT-3) São Paulo"],
       ["combobox-custom", "<ItemDescription>{description}</ItemDescription>", "South Korea", "Asia (kr)"],
@@ -1955,7 +1955,7 @@ test.describe("Fict shadcn website", () => {
     const expectedSources = [
       ["drawer-demo", "let goal = $state(350)", "activity.map"],
       ["drawer-scrollable-content", '<Drawer direction="right">', "Array.from({ length: 10 }"],
-      ["drawer-sides", "const sides = ['top', 'right', 'bottom', 'left'] as const", "<Drawer direction={side}>"],
+      ["drawer-sides", "const sides = ['top', 'right', 'bottom', 'left'] as const", "<Drawer key={side} direction={side}>"],
       ["drawer-dialog", '<div class="hidden md:block">', '<div class="md:hidden">'],
       ["drawer-rtl", "$state<keyof typeof translations>('ar')", "goal.toLocaleString(text().locale)"],
     ] as const
