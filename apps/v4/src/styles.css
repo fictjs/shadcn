@@ -12854,11 +12854,6 @@ body[data-dashboard-drawer-open="true"] {
   text-align: center;
 }
 
-.auth-footnote a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .auth-form-shell {
   display: flex;
   flex-direction: column;

@@ -2501,6 +2501,7 @@ function AuthenticationExample() {
                 placeholder="name@example.com"
                 autoCapitalize="none"
                 autoComplete="email"
+                aria-describedby="auth-demo-note"
               />
               <button class="auth-submit-button" type="submit">
                 <span class="auth-spinner" data-auth-spinner hidden aria-hidden="true"></span>
@@ -2523,8 +2524,8 @@ function AuthenticationExample() {
             </button>
           </div>
 
-          <p class="auth-footnote">
-            By clicking continue, you agree to our <a href={withSiteBasePath("/terms")}>Terms of Service</a> and <a href={withSiteBasePath("/privacy")}>Privacy Policy</a>.
+          <p class="auth-footnote" id="auth-demo-note">
+            Try a sample email address. This demo won’t create an account or send email.
           </p>
         </div>
       </section>

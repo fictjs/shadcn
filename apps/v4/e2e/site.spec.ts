@@ -6474,6 +6474,7 @@ test.describe("Fict shadcn website", () => {
 
     await expect(page.locator(".auth-login-link")).toContainText("Login")
     await expect(page.locator(".auth-form-shell h1")).toContainText("Create an account")
+    await expect(page.getByLabel("Email")).toHaveAccessibleDescription(/This demo won’t create an account/)
     await expect(page.locator(".auth-provider-button")).toHaveCount(1)
     await expect(page.locator(".auth-provider-button")).toContainText("GitHub")
     await expect(page.getByPlaceholder("name@example.com")).toBeVisible()
