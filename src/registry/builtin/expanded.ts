@@ -695,7 +695,7 @@ export function Carousel(props: CarouselProps) {
   }
 
   onMount(() => {
-    if (!root) return
+    if (typeof window === 'undefined' || !root) return
     api = createCarouselApi(root)
     root.dataset.carouselCount = String(carouselItems(root).length)
     setApi?.(api)

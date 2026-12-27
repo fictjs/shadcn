@@ -324,6 +324,7 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain('setApi?: (api: CarouselApi) => void')
     expect(source).toContain('onSlideChange?: (index: number, count: number) => void')
     expect(source).toContain('autoplayMs?: number')
+    expect(source).toContain("if (typeof window === 'undefined' || !root) return")
     expect(source).toContain("root.dispatchEvent(new CustomEvent('carousel:select'")
     expect(source).toContain("else if (event.key === 'End') api.scrollTo")
     expect(source).toContain('group-data-[orientation=vertical]/carousel:flex-col')
