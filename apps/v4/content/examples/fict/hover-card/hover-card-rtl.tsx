@@ -9,8 +9,14 @@ const translations = {
 } as const
 const positions = ['left', 'top', 'bottom', 'right', 'inline-start', 'inline-end'] as const
 
+function resolveSide(side: typeof positions[number], dir: 'rtl' | 'ltr') {
+  if (side === 'inline-start') return dir === 'rtl' ? 'right' : 'left'
+  if (side === 'inline-end') return dir === 'rtl' ? 'left' : 'right'
+  return side
+}
+
 export default function HoverCardRtlExample() {
   let language = $state<keyof typeof translations>('ar')
   const text = () => translations[language]
-  return <div class="grid gap-4"><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><div class="flex flex-wrap gap-2" dir={text().dir}>{positions.map((side, index) => <HoverCard openDelay={10} closeDelay={100}><HoverCardTriggerEl asChild><Button variant="outline">{text().sides[index]}</Button></HoverCardTriggerEl><HoverCardContent side={side} dir={text().dir}><strong>{text().product}</strong><p>{text().price}</p></HoverCardContent></HoverCard>)}</div></div>
+  return <div class="grid gap-4"><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><div class="flex flex-wrap gap-2" dir={text().dir}>{positions.map((side, index) => <HoverCard openDelay={10} closeDelay={100}><HoverCardTriggerEl asChild><Button variant="outline">{text().sides[index]}</Button></HoverCardTriggerEl><HoverCardContent side={resolveSide(side, text().dir)} dir={text().dir}><strong>{text().product}</strong><p>{text().price}</p></HoverCardContent></HoverCard>)}</div></div>
 }

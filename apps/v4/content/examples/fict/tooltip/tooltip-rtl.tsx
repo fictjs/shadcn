@@ -18,12 +18,12 @@ export default function TooltipRtlExample() {
       <select aria-label="Preview language" value={language} onChange={event => language = event.currentTarget.value as keyof typeof translations}>
         <option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option>
       </select>
-      <TooltipProvider dir={t.dir}>
+      <TooltipProvider>
         <div class="flex flex-wrap gap-2" dir={t.dir}>
           {sides.map(side => (
             <Tooltip>
               <TooltipTrigger asChild><Button variant="outline" class="w-fit capitalize">{t[side]}</Button></TooltipTrigger>
-              <TooltipContent side={side}>{t.content}</TooltipContent>
+              <TooltipContent side={side} dir={t.dir}>{t.content}</TooltipContent>
             </Tooltip>
           ))}
         </div>
