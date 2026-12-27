@@ -126,12 +126,12 @@ export function ToastViewport(props: GenericProps) {
       {...rest}
     >
       {children}
-      {() => positions.map(position => (
-        <div data-slot='toast-position' data-position={position} class={cn('fixed flex max-h-screen w-full flex-col gap-2 p-4 md:max-w-[420px]', positionClasses[position])}>
+      {positions.map(position => (
+        <div key={position} data-slot='toast-position' data-position={position} class={cn('fixed flex max-h-screen w-full flex-col gap-2 p-4 md:max-w-[420px]', positionClasses[position])}>
           {context.toasts()
             .filter(toast => (toast.position ?? 'bottom-right') === position)
             .map(toast => (
-              <Toast id={toast.id} title={toast.title} description={toast.description} variant={toast.variant} action={toast.action} />
+              <Toast key={toast.id} id={toast.id} title={toast.title} description={toast.description} variant={toast.variant} action={toast.action} />
             ))}
         </div>
       ))}
@@ -190,7 +190,7 @@ export function ToastDescription(props: GenericProps) {
   return <div data-slot='toast-description' class={cn('text-sm opacity-90', className)} {...rest} />
 }
 
-export function ToastAction(props: GenericProps) {
+export function ToastAction(props: GenericProps & { altText?: string }) {
   const { class: className, altText, ...rest } = props
   return <button type='button' aria-label={altText} data-slot='toast-action' class={cn('inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-xs font-medium transition-colors hover:bg-secondary', className)} {...rest} />
 }
