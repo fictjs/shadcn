@@ -954,6 +954,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expectCuratedFamily('form')
     const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form', previewName: 'form-demo' })!
     expect(source).toContain('<FormField name="username">')
+    expect(source).toContain('<FormControl name="username" placeholder="fict-user" />')
     expect(source).toContain('This is your public display name.')
     expect(source).toContain('<FormMessage />')
   })

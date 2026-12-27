@@ -12,7 +12,7 @@ export default function FormDemoExample() {
     <Form>
       <FormField name="username">
         <FormLabel>Username</FormLabel>
-        <FormControl><input name="username" placeholder="fict-user" /></FormControl>
+        <FormControl name="username" placeholder="fict-user" />
         <FormDescription>This is your public display name.</FormDescription>
         <FormMessage />
       </FormField>
