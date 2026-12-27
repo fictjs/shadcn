@@ -343,6 +343,8 @@ describe('builtin registry render completeness', () => {
     }
     expect(source).toContain('props.multiple ? next : next[0]')
     expect(source).toContain('context.values().includes(value)')
+    expect(source).toContain('context.register(matches)')
+    expect(source).toContain('context.hasMatches() ? null :')
   })
 
   it('renders the Input OTP controlled value, pattern, length, disabled, and required API used by website examples', () => {

@@ -235,7 +235,7 @@ export function SelectItem(props: Parameters<typeof SelectPrimitive.Item>[0]) {
     files: [
       {
         path: '{{componentsDir}}/combobox.tsx',
-        content: context => `import { createContext, useContext } from 'fict'
+        content: context => `import { createContext, onDestroy, onMount, useContext } from 'fict'
 import type { FictNode, JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 
@@ -273,6 +273,8 @@ type ComboboxContextValue = {
   setOpen: (open: boolean) => void
   query: () => string
   setQuery: (query: string) => void
+  register: (matches: () => boolean) => () => void
+  hasMatches: () => boolean
   multiple: boolean
   autoHighlight: boolean
 }
@@ -295,6 +297,7 @@ export function Combobox(props: ComboboxProps) {
   const internalValues = createSignal<string[]>(initialValues)
   const internalOpen = createSignal(props.defaultOpen ?? false)
   const query = createSignal('')
+  const filters = createSignal<Array<() => boolean>>([])
 
   const values = () => {
     const controlled = read(props.value, props.multiple ? [] : '')
@@ -324,6 +327,11 @@ export function Combobox(props: ComboboxProps) {
     setQuery: value => {
       query(value)
     },
+    register: matches => {
+      filters([...filters(), matches])
+      return () => { filters(filters().filter(filter => filter !== matches)) }
+    },
+    hasMatches: () => filters().some(matches => matches()),
     multiple: props.multiple ?? false,
     autoHighlight: props.autoHighlight ?? false,
   }
@@ -417,8 +425,9 @@ export function ComboboxContent(props: GenericProps) {
 }
 
 export function ComboboxEmpty(props: GenericProps) {
+  const context = useCombobox()
   const { class: className, ...rest } = props
-  return <div data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
+  return context.hasMatches() ? null : <div data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function ComboboxGroup(props: GenericProps) {
@@ -484,6 +493,10 @@ export function ComboboxItem(props: ComboboxItemProps) {
     return !query || label.toLowerCase().includes(query)
   }
 
+  let unregister: (() => void) | undefined
+  onMount(() => { unregister = context.register(matches) })
+  onDestroy(() => unregister?.())
+
   return matches() ? (
     <button
       type='button'
@@ -497,7 +510,7 @@ export function ComboboxItem(props: ComboboxItemProps) {
         ;(onClick as ((event: MouseEvent) => void) | undefined)?.(event)
         if (event.defaultPrevented) return
         context.selectValue(value)
-        context.setQuery(context.multiple ? '' : value)
+        context.setQuery('')
         if (!context.multiple) context.setOpen(false)
       }}
       {...rest}
