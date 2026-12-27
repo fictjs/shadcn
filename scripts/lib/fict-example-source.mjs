@@ -78,7 +78,7 @@ export function validateFictExampleSource(content, sourcePath = 'Fict example so
     [/\bfrom\s+["'](?:recharts|react-day-picker(?:\/[^"']*)?|input-otp|@tanstack\/react-table|react-textarea-autosize)["']/, 'React-only package import'],
     [/\bfrom\s+["']@\/(?:examples|registry)\//, 'upstream website import'],
     [/\bfrom\s+["']@\/components\/(?!ui\/)/, 'website-internal component import'],
-    [/\bfrom\s+["'](?!@\/components\/ui\/|\.\.?\/)[^"']+["']/, 'non-registry package import'],
+    [/\bfrom\s+["'](?!fict["']|@\/components\/ui\/|\.\.?\/)[^"']+["']/, 'non-registry package import'],
     [/\bclassName=/, 'React className attribute'],
     [/\b(?:useState|useEffect|useMemo|useCallback)\s*\(/, 'React hook'],
   ]

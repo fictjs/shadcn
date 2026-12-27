@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 
 const translations = {

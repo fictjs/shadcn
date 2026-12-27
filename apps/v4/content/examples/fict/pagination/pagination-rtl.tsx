@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink } from '@/components/ui/pagination'
 
 const translations = {

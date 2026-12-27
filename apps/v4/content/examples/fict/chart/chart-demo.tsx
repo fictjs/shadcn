@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { BarSparkline, ChartContainer } from '@/components/ui/chart'
 
 const visitors = [

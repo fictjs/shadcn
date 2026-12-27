@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarTrigger } from '@/components/ui/menubar'
 
 export default function MenubarRadioExample() {

@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Separator } from '@/components/ui/separator'
 
 const translations = { ar: ['الأساس لنظام التصميم الخاص بك', 'مجموعة من المكونات المصممة بشكل جميل يمكنك تخصيصها وتوسيعها والبناء عليها.'], he: ['הבסיס למערכת העיצוב שלך', 'סט של רכיבים מעוצבים בצורה יפה שאתה יכול להתאים אישית, להרחיב ולבנות עליהם.'], en: ['The Foundation for your Design System', 'A set of beautifully designed Fict components that you can customize, extend, and build on.'] } as const

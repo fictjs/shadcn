@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Slider } from '@/components/ui/slider'
 
 export default function SliderControlledExample() {

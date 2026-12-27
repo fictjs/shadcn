@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 const translations = {

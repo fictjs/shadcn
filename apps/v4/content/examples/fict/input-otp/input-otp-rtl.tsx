@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
 
 const translations = {

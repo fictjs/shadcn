@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Spinner } from '@/components/ui/spinner'
 
 const translations = { ar: ['جاري معالجة الدفع...', '١٠٠.٠٠ دولار'], he: ['מעבד תשלום...', '$100.00'], en: ['Processing payment...', '$100.00'] } as const

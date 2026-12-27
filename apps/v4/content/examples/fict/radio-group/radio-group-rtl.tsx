@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 const translations = {

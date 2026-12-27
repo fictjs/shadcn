@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
 
 const translations = {

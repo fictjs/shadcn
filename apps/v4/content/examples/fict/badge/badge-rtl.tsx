@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Badge } from '@/components/ui/badge'
 
 const translations = {

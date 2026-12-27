@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 
 const translations = {

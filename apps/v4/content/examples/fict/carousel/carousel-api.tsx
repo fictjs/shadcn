@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel'
 import { Card, CardContent } from '@/components/ui/card'
 

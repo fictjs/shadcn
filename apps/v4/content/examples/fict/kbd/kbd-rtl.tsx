@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
 
 export default function KbdRtlExample() {

@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Skeleton } from '@/components/ui/skeleton'
 
 const directions = { ar: 'rtl', he: 'rtl', en: 'ltr' } as const

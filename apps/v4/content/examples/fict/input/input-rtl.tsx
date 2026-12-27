@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Input } from '@/components/ui/input'
 
 const translations = {

@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Slider } from '@/components/ui/slider'
 
 const directions = { ar: 'rtl', he: 'rtl', en: 'ltr' } as const

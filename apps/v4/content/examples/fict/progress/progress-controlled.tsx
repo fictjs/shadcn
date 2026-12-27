@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Progress } from '@/components/ui/progress'
 import { Slider } from '@/components/ui/slider'
 

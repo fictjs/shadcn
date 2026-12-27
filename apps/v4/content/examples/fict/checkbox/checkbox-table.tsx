@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Checkbox } from '@/components/ui/checkbox'
 
 const people = [['Sarah Chen', 'sarah.chen@example.com', 'Admin'], ['Marcus Rodriguez', 'marcus.rodriguez@example.com', 'User'], ['Priya Patel', 'priya.patel@example.com', 'User'], ['David Kim', 'david.kim@example.com', 'Editor']] as const

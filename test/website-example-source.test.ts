@@ -88,6 +88,13 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect([...coveredFamilies].sort()).toEqual(Object.keys(previewCatalog).sort())
   })
 
+  it('allows public Fict macros without allowing internal or unrelated packages', () => {
+    const example = "import { $state } from 'fict'\nexport default function Demo() { return $state(1) }"
+    expect(() => validateFictExampleSource(example)).not.toThrow()
+    expect(() => validateFictExampleSource(example.replace("'fict'", "'fict/internal'"))).toThrow('non-registry')
+    expect(() => validateFictExampleSource(example.replace("'fict'", "'fict-extra'"))).toThrow('non-registry')
+  })
+
   it('only imports symbols exported by the Fict registry', () => {
     const registryExports = new Map(
       listBuiltinComponentNames().map(componentName => {

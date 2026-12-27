@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Progress } from '@/components/ui/progress'
 
 const translations = {

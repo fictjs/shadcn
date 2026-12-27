@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 
 const translations = { ar: '+٣', he: '+3', en: '+3' } as const

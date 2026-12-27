@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { ScrollArea, ScrollAreaViewport, ScrollBar } from '@/components/ui/scroll-area'
 
 const translations = {
