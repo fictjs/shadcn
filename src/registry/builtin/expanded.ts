@@ -1141,14 +1141,15 @@ export function CommandContent(props: GenericProps) {
 }
 `
 
-const dataTableTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const dataTableTemplate: TemplateFn = context => `import type { FictNode } from 'fict'
+import { cn } from '${context.imports.cn}'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '${context.uiImport('table')}'
 
 export interface DataTableColumn<Row extends Record<string, unknown>> {
   key: keyof Row | string
   header: string
   class?: string
-  cell?: (row: Row) => unknown
+  cell?: (row: Row) => FictNode
 }
 
 export interface DataTableProps<Row extends Record<string, unknown>> {
@@ -1158,11 +1159,9 @@ export interface DataTableProps<Row extends Record<string, unknown>> {
   class?: string
 }
 
-function readCellValue<Row extends Record<string, unknown>>(row: Row, key: keyof Row | string): unknown {
-  if (typeof key === 'string' && key in row) {
-    return row[key as keyof Row]
-  }
-  return undefined
+function readCellValue<Row extends Record<string, unknown>>(row: Row, key: keyof Row | string): string {
+  const value = typeof key === 'string' && Object.hasOwn(row, key) ? row[key] : undefined
+  return value == null ? '' : String(value)
 }
 
 export function DataTable<Row extends Record<string, unknown>>(props: DataTableProps<Row>) {
@@ -1174,16 +1173,16 @@ export function DataTable<Row extends Record<string, unknown>>(props: DataTableP
         <TableHeader>
           <TableRow>
             {columns.map(column => (
-              <TableHead class={column.class}>{column.header}</TableHead>
+              <TableHead key={String(column.key)} class={column.class}>{column.header}</TableHead>
             ))}
           </TableRow>
         </TableHeader>
         <TableBody>
           {data.length > 0 ? (
-            data.map(row => (
-              <TableRow>
+            data.map((row, index) => (
+              <TableRow key={typeof row.id === 'string' || typeof row.id === 'number' ? row.id : index}>
                 {columns.map(column => (
-                  <TableCell class={column.class}>{column.cell ? column.cell(row) : readCellValue(row, column.key)}</TableCell>
+                  <TableCell key={String(column.key)} class={column.class}>{column.cell ? column.cell(row) : readCellValue(row, column.key)}</TableCell>
                 ))}
               </TableRow>
             ))

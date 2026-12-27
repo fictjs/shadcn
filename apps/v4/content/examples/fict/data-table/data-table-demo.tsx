@@ -22,11 +22,11 @@ export default function DataTableDemoExample() {
   const rows = () => payments.filter(payment => payment.email.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => (descending ? b.email.localeCompare(a.email) : a.email.localeCompare(b.email)))
   const toggleRow = (id: string) => { selected = selected.includes(id) ? selected.filter(value => value !== id) : [...selected, id] }
   const columns = (): DataTableColumn<Payment>[] => [
-    { key: 'select', header: '', cell: row => <Checkbox aria-label="Select row" checked={selected.includes(row.id)} onCheckedChange={() => toggleRow(row.id)} /> },
+    { key: 'select', header: '', cell: (row: Payment) => <Checkbox aria-label="Select row" checked={selected.includes(row.id)} onCheckedChange={() => toggleRow(row.id)} /> },
     ...(visible.status ? [{ key: 'status', header: 'Status' }] : []),
-    ...(visible.email ? [{ key: 'email', header: 'Email', cell: row => <Button variant="ghost" onClick={() => { descending = !descending }}>↕ {row.email}</Button> }] : []),
-    ...(visible.amount ? [{ key: 'amount', header: 'Amount', cell: row => <span class="block text-right">${row.amount.toFixed(2)}</span> }] : []),
-    { key: 'actions', header: '', cell: row => <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Open menu">•••</Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuLabel>Actions</DropdownMenuLabel><DropdownMenuItem onSelect={() => navigator.clipboard.writeText(row.id)}>Copy payment ID</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem>View customer</DropdownMenuItem><DropdownMenuItem>View payment details</DropdownMenuItem></DropdownMenuContent></DropdownMenu> },
+    ...(visible.email ? [{ key: 'email', header: 'Email', cell: (row: Payment) => <Button variant="ghost" onClick={() => { descending = !descending }}>↕ {row.email}</Button> }] : []),
+    ...(visible.amount ? [{ key: 'amount', header: 'Amount', cell: (row: Payment) => <span class="block text-right">${row.amount.toFixed(2)}</span> }] : []),
+    { key: 'actions', header: '', cell: (row: Payment) => <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Open menu">•••</Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuLabel>Actions</DropdownMenuLabel><DropdownMenuItem onSelect={() => navigator.clipboard.writeText(row.id)}>Copy payment ID</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem>View customer</DropdownMenuItem><DropdownMenuItem>View payment details</DropdownMenuItem></DropdownMenuContent></DropdownMenu> },
   ]
 
   return (
