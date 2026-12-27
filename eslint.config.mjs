@@ -43,6 +43,9 @@ export default tseslint.config(
       'playwright-report/**',
       'stories/generated/**',
       'apps/**',
+      // Optional reference checkouts are separate projects.
+      'shadcn-react/**',
+      'shadcn-vue/**',
       'node_modules/**',
     ],
   },
