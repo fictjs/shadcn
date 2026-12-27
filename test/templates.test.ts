@@ -64,6 +64,13 @@ describe('template helpers', () => {
     }
   })
 
+  it('repairs the old generated dark mode option without removing custom selectors', () => {
+    const legacy = createTailwindConfig().replace("darkMode: 'class'", "darkMode: ['class']")
+    expect(patchTailwindConfig(legacy)).toBe(createTailwindConfig())
+    const custom = legacy.replace("['class']", "['class', '.night']")
+    expect(patchTailwindConfig(custom)).toBe(custom)
+  })
+
   it('injects plugins array when missing from tailwind config', () => {
     const patchedEsm = patchTailwindConfig(
       "const config = { content: ['./src/**/*.{ts,tsx}'], theme: { extend: {} }, darkMode: ['class'] }",

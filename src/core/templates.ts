@@ -257,7 +257,8 @@ export function patchTailwindConfig(
   requiredContentGlobs: string[] = ['./src/**/*.{ts,tsx}'],
   moduleFormat: TailwindConfigModuleFormat = 'esm',
 ): string {
-  let patched = current
+  // A single-item class tuple was emitted by earlier fictcn versions. Keep custom selectors intact.
+  let patched = current.replace(/^(\s*darkMode\s*:\s*)\[\s*(['"])class\2\s*\]/m, "$1'class'")
   const pluginExpression = moduleFormat === 'esm' ? 'animate' : "require('tailwindcss-animate')"
 
   const missingContentGlobs = requiredContentGlobs.filter(glob => !containsContentGlob(patched, glob))
