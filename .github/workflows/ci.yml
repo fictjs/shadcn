@@ -95,6 +95,8 @@ jobs:
           CI: true
       - name: Verify Fict website sources
         run: pnpm verify:website
+      - name: Check generated docs and registry files
+        run: git diff --exit-code -- apps/v4/content/docs apps/v4/public/r/fict
 
   test:
     runs-on: ubuntu-latest

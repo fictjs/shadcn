@@ -34,15 +34,15 @@ const components = registryIndex
   .filter(entry => entry.payload.files.some(file => file.path.startsWith('src/components/ui/')))
   .sort((left, right) => left.name.localeCompare(right.name))
 
-const generatedNames = new Set(components.map(entry => `${entry.name}.mdx`))
-for (const fileName of fs.readdirSync(outputRoot)) {
-  if (fileName.endsWith('.mdx') && !generatedNames.has(fileName)) {
-    fs.rmSync(path.join(outputRoot, fileName))
-  }
-}
-
+// Some guides (such as Typography) have examples but no installable component.
+// Only update the pages owned by the component registry.
 for (const entry of components) {
   const title = humanize(entry.name)
+  const targetPath = path.join(outputRoot, `${entry.name}.mdx`)
+  // Usage imports are curated. Keep their chosen exports and formatting on regeneration.
+  const existing = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : ''
+  const usage = existing.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
+    ?? `import * as ${toIdentifier(title)} from "@/components/ui/${entry.name}"`
   const previews = Array.from(new Set(
     previewCatalog[entry.name]?.length
       ? previewCatalog[entry.name]
@@ -97,12 +97,12 @@ ${dependencyStep}
 ## Usage
 
 \`\`\`tsx
-import * as ${toIdentifier(title)} from "@/components/ui/${entry.name}"
+${usage}
 \`\`\`
 
 ${examplesSection}
 `
-  fs.writeFileSync(path.join(outputRoot, `${entry.name}.mdx`), source.replace(/\n{2,}$/, '\n'), 'utf8')
+  fs.writeFileSync(targetPath, source.replace(/\n{2,}$/, '\n'), 'utf8')
 }
 
 fs.writeFileSync(

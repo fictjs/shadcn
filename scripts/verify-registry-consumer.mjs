@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { execPath, stdout } from 'node:process'
@@ -50,6 +50,14 @@ async function prepareConsumer() {
 
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
+  const docs = path.join(root, 'apps/v4/content/docs/components/fict')
+  const { pages } = JSON.parse(readFileSync(path.join(docs, 'meta.json'), 'utf8'))
+  for (const name of pages) {
+    const guide = readFileSync(path.join(docs, `${name}.mdx`), 'utf8')
+    const usage = guide.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
+    assert.ok(usage, `No Usage example for ${name}`)
+    write(`usage-${name}.tsx`, usage)
+  }
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--verbatimModuleSyntax', '--types', 'node',
   ], { cwd, stdio: 'inherit' })
