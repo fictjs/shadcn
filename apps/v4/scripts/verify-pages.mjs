@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -9,6 +9,35 @@ import express from 'express'
 
 const site = '/shadcn'
 const root = fileURLToPath(new URL('../dist/static/', import.meta.url))
+
+const files = new Set(
+  readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join('/')),
+)
+
+function checkTarget(value, source) {
+  if (!value?.startsWith('/') || value.startsWith('//')) return
+  const pathname = decodeURIComponent(new URL(value, 'https://fictjs.github.io').pathname)
+  assert.ok(pathname.startsWith(site + '/') && !pathname.startsWith(site + site + '/'), `${source}: ${value}`)
+  const relative = pathname.slice(site.length + 1)
+  assert.ok(files.has(relative) || files.has(path.posix.join(relative, 'index.html')), `${source}: missing ${value}`)
+}
+
+const documents = new Map()
+const expectedPreviews = new Set()
+for (const file of files) {
+  if (!file.endsWith('.html')) continue
+  const html = readFileSync(path.join(root, file), 'utf8')
+  for (const [, value] of html.matchAll(/\s(?:href|src|action)="(\/[^"]*)"/g)) checkTarget(value, file)
+  const ids = new Set(Array.from(html.matchAll(/ id="(example-[^"]+)"/g), match => match[1]))
+  for (const [, name] of html.matchAll(/ data-doc-preview-name="([^"]+)"/g)) {
+    assert.ok(ids.has('example-' + name), `${file}: missing anchor for ${name}`)
+    expectedPreviews.add('example-' + name)
+  }
+  documents.set(file, ids)
+}
+
 const server = express().use(site, express.static(root)).listen(0, '127.0.0.1')
 await once(server, 'listening')
 const origin = `http://127.0.0.1:${server.address().port}`
@@ -34,10 +63,7 @@ try {
     const paths = await page.locator('[href], [src], [action]').evaluateAll(elements =>
       elements.flatMap(element => ['href', 'src', 'action'].map(key => element.getAttribute(key))),
     )
-    for (const value of paths) {
-      if (!value?.startsWith('/') || value.startsWith('//')) continue
-      assert.ok(value.startsWith(site + '/') && !value.startsWith(site + site + '/'), value)
-    }
+    for (const value of paths) checkTarget(value, page.url())
   }
 
   await page.goto(origin + site + '/')
@@ -58,21 +84,18 @@ try {
     links.map(link => ({ pathname: link.pathname, hash: link.hash })),
   )
   const previews = new Set()
-  const documents = new Map()
   for (const { pathname, hash } of results) {
-    const relative = pathname.slice(site.length + 1)
-    if (!documents.has(relative)) {
-      const html = readFileSync(path.join(root, relative, 'index.html'), 'utf8')
-      documents.set(relative, new Set(Array.from(html.matchAll(/ id="(example-[^"]+)"/g), match => match[1])))
-    }
+    const file = path.posix.join(pathname.slice(site.length + 1), 'index.html')
+    assert.ok(documents.has(file), pathname)
     if (hash.startsWith('#example-')) {
       const id = hash.slice(1)
-      assert.ok(documents.get(relative).has(id), pathname + hash)
+      assert.ok(documents.get(file).has(id), pathname + hash)
       assert.ok(!previews.has(id), `Duplicate example in search: ${id}`)
       previews.add(id)
     }
   }
   assert.ok(previews.size > 0, 'No component examples in search')
+  assert.deepEqual(previews, expectedPreviews)
   await page.locator('#site-search-input').fill('tasks')
   await page.getByRole('link', { name: /Tasks/ }).click()
   await expect(page).toHaveURL(origin + site + '/examples/tasks/')
