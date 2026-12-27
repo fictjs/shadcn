@@ -228,7 +228,7 @@ export function DashboardSidebarBlock() {
       <Separator class='my-2' />
       <nav class='grid gap-1'>
         {items.map(item => (
-          <Button variant='ghost' class='justify-start'>
+          <Button key={item} variant='ghost' class='justify-start'>
             {item}
           </Button>
         ))}
@@ -280,7 +280,7 @@ export function UsersTableBlock() {
         </TableHeader>
         <TableBody>
           {rows.map(row => (
-            <TableRow>
+            <TableRow key={row.id}>
               <TableCell class='font-medium'>{row.name}</TableCell>
               <TableCell>{row.email}</TableCell>
               <TableCell>{row.role}</TableCell>
