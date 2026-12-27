@@ -4063,11 +4063,7 @@ function DocBlockList(props: { blocks: DocContentBlock[]; keyPrefix?: string }) 
 
 function DocInline(props: { nodes?: DocInlineNode[]; text: string }) {
   const nodes = props.nodes
-  if (!nodes || nodes.length === 0) {
-    return props.text
-  }
-
-  return nodes.map((node, index) =>
+  return nodes?.length ? nodes.map((node, index) =>
     node.kind === "strong" ? (
       <strong key={`inline-${index}`}>{node.text}</strong>
     ) : node.kind === "em" ? (
@@ -4081,7 +4077,7 @@ function DocInline(props: { nodes?: DocInlineNode[]; text: string }) {
     ) : (
       node.text
     ),
-  )
+  ) : props.text
 }
 
 function renderDocBlock(block: DocContentBlock, key: string) {
