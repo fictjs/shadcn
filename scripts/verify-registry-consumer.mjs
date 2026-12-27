@@ -26,6 +26,22 @@ const cwd = mkdtempSync(path.join(root, 'fictcn-consumer-'))
 const write = (file, source) => writeFileSync(path.join(cwd, file), source)
 const options = { cwd, skipInstall: true }
 
+function checkPackageTypes() {
+  // Before creating the fixture package.json, self-reference the CLI's real export map.
+  write('require.cts', `import cli = require('@fictjs/shadcn')
+    const components: string[] = cli.listBuiltinComponentNames()
+  `)
+  write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
+    const blocks: string[] = listBuiltinBlockNames()
+  `)
+  execFileSync(execPath, [
+    require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
+    '--module', 'Node16', '--target', 'ES2022', 'require.cts', 'import.mts',
+  ], { cwd, stdio: 'inherit' })
+  rmSync(path.join(cwd, 'require.cts'))
+  rmSync(path.join(cwd, 'import.mts'))
+}
+
 async function prepareConsumer() {
   write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
   await runInit(options)
@@ -114,6 +130,7 @@ async function checkClient(names) {
 }
 
 try {
+  checkPackageTypes()
   const names = await prepareConsumer()
   await checkSSR(names)
   await checkClient(names)
