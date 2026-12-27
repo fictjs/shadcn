@@ -2,6 +2,8 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
+import fict from '@fictjs/vite-plugin'
+
 const require = createRequire(import.meta.url)
 const htmlViteFrameworkPath = path.dirname(require.resolve('@storybook/html-vite/package.json'))
 const storybookDir = path.dirname(fileURLToPath(import.meta.url))
@@ -26,6 +28,10 @@ const config = {
 
     return {
       ...baseConfig,
+      plugins: [
+        ...(baseConfig.plugins ?? []),
+        fict({ include: ['stories/generated/runtime/src/**/*.{ts,tsx}'] }),
+      ],
       resolve: {
         ...(baseConfig.resolve ?? {}),
         alias: [...aliasArray, { find: '@', replacement: generatedRuntimeSrcPath }],

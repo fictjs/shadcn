@@ -56,3 +56,18 @@ for (const story of stories) {
     }
   })
 }
+
+test('the compiled Combobox story filters options and commits a selection', async ({ page }) => {
+  const story = stories.find(entry => entry.kind === 'component' && entry.name === 'combobox')!
+  await page.goto(`/iframe.html?id=${story.id}&viewMode=story`)
+  const root = page.locator('#storybook-root')
+  const input = root.getByRole('combobox')
+  const options = root.getByRole('option')
+  await input.click()
+  await expect(options).toHaveCount(3)
+  await input.fill('fic')
+  await expect(options).toHaveCount(1)
+  await options.click()
+  await expect(input).toHaveValue('fict')
+  await expect(options).toHaveCount(0)
+})
