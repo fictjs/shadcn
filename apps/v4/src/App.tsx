@@ -6441,7 +6441,7 @@ function DocButtonPreview(props: { name: string }) {
       </div>
     </div>
   ) : name === "button-aschild" ? (
-    <DocButton label="Login" variant="default" asLink href="/login" />
+    <DocButton label="Login" variant="default" asLink href="/examples/authentication" />
   ) : (
     <div class="doc-button-row" dir="rtl" data-doc-rtl-direction>
       <DocButton label="زر" labelHe="כפתור" labelEn="Button" variant="outline" />

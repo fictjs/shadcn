@@ -155,7 +155,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
       componentName: 'button',
       previewName: 'button-aschild',
     })
-    expect(asChildSource).toContain('<Button asChild><a href="/login">Login</a></Button>')
+    expect(asChildSource).toContain('<Button asChild><a href="/examples/authentication">Login</a></Button>')
   })
 
   it('provides curated Fict source for every Accordion preview', () => {

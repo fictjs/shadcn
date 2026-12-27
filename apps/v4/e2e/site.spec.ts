@@ -967,11 +967,11 @@ test.describe("Fict shadcn website", () => {
 
     const asChild = page.locator('[data-doc-preview-name="button-aschild"] [data-slot="button"]')
     await expect(asChild).toHaveJSProperty("tagName", "A")
-    await expect(asChild).toHaveAttribute("href", "/login")
+    await expect(asChild).toHaveAttribute("href", "/examples/authentication")
     await expect(asChild).toHaveCSS("color", "oklch(0.985 0 0)")
     const asChildCard = page.locator('[data-doc-preview-name="button-aschild"]')
     await asChildCard.getByRole("button", { name: "View Code" }).click()
-    await expect(asChildCard.locator("[data-doc-preview-full-code]")).toContainText('<Button asChild><a href="/login">Login</a></Button>')
+    await expect(asChildCard.locator("[data-doc-preview-full-code]")).toContainText('<Button asChild><a href="/examples/authentication">Login</a></Button>')
 
     const rtl = page.locator('[data-doc-preview-name="button-rtl"]')
     await expect(rtl.locator('[data-slot="button"]')).toHaveCount(5)
