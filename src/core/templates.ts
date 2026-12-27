@@ -47,14 +47,13 @@ const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
 }
 /* @fictcn tokens:end */`
 
-export function createGlobalsCss(): string {
-  return `@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-${DESIGN_TOKENS_BLOCK}
+export function createGlobalsCss(tailwindConfigPath: string): string {
+  return `@import "tailwindcss";
+@config ${JSON.stringify(tailwindConfigPath)};
 
 @layer base {
+${DESIGN_TOKENS_BLOCK.replace(/^(?=.)/gm, '  ')}
+
   * {
     border-color: hsl(var(--border));
   }
@@ -94,7 +93,7 @@ export function createTailwindConfig(
   if (moduleFormat === 'cjs') {
     return `/** @type {import('tailwindcss').Config} */
 const config = {
-  darkMode: ['class'],
+  darkMode: 'class',
   content: [${content}],
   theme: {
     extend: {
@@ -151,7 +150,7 @@ module.exports = config
 import animate from 'tailwindcss-animate'
 
 const config: Config = {
-  darkMode: ['class'],
+  darkMode: 'class',
   content: [${content}],
   theme: {
     extend: {

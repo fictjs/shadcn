@@ -25,6 +25,8 @@ describe('runInit', () => {
 
     expect(config).toContain('"style": "tailwind-css-vars"')
     expect(cnFile).toContain('twMerge')
+    expect(globals).toContain('@import "tailwindcss";')
+    expect(globals).toContain('@config "../../tailwind.config.ts";')
     expect(globals).toContain('@fictcn tokens:start')
     expect(postcss).toContain("'@tailwindcss/postcss'")
     expect(postcss).not.toContain('tailwindcss: {}')
@@ -69,6 +71,7 @@ describe('runInit', () => {
     expect(config).toContain('"aliases": {\n    "base": "~"\n  }')
     expect(cnFile).toContain('twMerge')
     expect(globals).toContain('@fictcn tokens:start')
+    expect(globals).toContain('@config "../tailwind.custom.ts";')
     expect(tailwindConfig).toContain('tailwindcss-animate')
     expect(tailwindConfig).not.toContain("'./src/**/*.{ts,tsx}'")
     expect(tailwindConfig).toContain("'./custom/ui/**/*.{ts,tsx}'")

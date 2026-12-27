@@ -31,7 +31,9 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   }
 
   if (!dryRun) {
-    await writeScaffoldFile(projectRoot, config.css, createGlobalsCss(), force)
+    const relativeConfig = path.posix.relative(path.posix.dirname(config.css), config.tailwindConfig)
+    const configImport = relativeConfig.startsWith('../') ? relativeConfig : `./${relativeConfig}`
+    await writeScaffoldFile(projectRoot, config.css, createGlobalsCss(configImport), force)
     await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force)
     await writeScaffoldFile(
       projectRoot,
