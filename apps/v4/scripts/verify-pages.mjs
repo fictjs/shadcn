@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { chromium, expect } from '@playwright/test'
@@ -52,11 +54,41 @@ try {
   await page.getByRole('button', { name: 'Search documentation...' }).click()
   await expect(page.getByRole('dialog', { name: 'Search documentation...' })).toBeVisible()
   await checkPaths()
+  const results = await page.locator('.site-search-result').evaluateAll(links =>
+    links.map(link => ({ pathname: link.pathname, hash: link.hash })),
+  )
+  const previews = new Set()
+  const documents = new Map()
+  for (const { pathname, hash } of results) {
+    const relative = pathname.slice(site.length + 1)
+    if (!documents.has(relative)) {
+      const html = readFileSync(path.join(root, relative, 'index.html'), 'utf8')
+      documents.set(relative, new Set(Array.from(html.matchAll(/ id="(example-[^"]+)"/g), match => match[1])))
+    }
+    if (hash.startsWith('#example-')) {
+      const id = hash.slice(1)
+      assert.ok(documents.get(relative).has(id), pathname + hash)
+      assert.ok(!previews.has(id), `Duplicate example in search: ${id}`)
+      previews.add(id)
+    }
+  }
+  assert.ok(previews.size > 0, 'No component examples in search')
   await page.locator('#site-search-input').fill('tasks')
   await page.getByRole('link', { name: /Tasks/ }).click()
   await expect(page).toHaveURL(origin + site + '/examples/tasks/')
   await expect(page.getByPlaceholder('Filter tasks...')).toBeVisible()
   await checkPaths()
+  await page.goto(origin + site + '/examples/')
+  const catalog = page.locator('.pill-grid .pill-item')
+  await expect(catalog).toHaveCount(previews.size)
+  const catalogTargets = await catalog.evaluateAll(links => links.map(link => link.pathname + link.hash))
+  const searchTargets = results.filter(link => link.hash.startsWith('#example-')).map(link => link.pathname + link.hash)
+  assert.deepEqual(catalogTargets.sort(), searchTargets.sort())
+  await page.getByLabel('Filter examples').fill('button-group-demo')
+  await page.getByRole('link', { name: /button-group-demo/ }).click()
+  await expect(page).toHaveURL(origin + site + '/docs/components/fict/button-group/#example-button-group-demo')
+  await expect(page.locator('#example-button-group-demo')).toBeInViewport()
+  console.log(`Verified ${results.length} search results and ${previews.size} component preview links`)
   assert.deepEqual(errors, [])
   console.log('Verified static navigation, search and assets under ' + site + '/')
 } finally {

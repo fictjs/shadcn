@@ -1947,6 +1947,7 @@ h1 {
 
 .doc-component-card:not(.doc-component-card-source) {
   display: block;
+  scroll-margin-top: 5rem;
   overflow: hidden;
   margin: 1rem 0 3rem;
   border: 1px solid var(--border);

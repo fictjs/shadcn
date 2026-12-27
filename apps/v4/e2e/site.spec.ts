@@ -241,6 +241,15 @@ test.describe("Fict shadcn website", () => {
     await expect(page.getByPlaceholder("Filter tasks...")).toBeVisible()
   })
 
+  test("component example search opens the preview in its own guide", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("button", { name: "Search documentation..." }).click()
+    await page.locator("#site-search-input").fill("field demo")
+    await page.getByRole("link", { name: /field demo/i }).click()
+    await expect(page).toHaveURL(/\/docs\/components\/fict\/field#example-field-demo$/)
+    await expect(page.locator('#example-field-demo[data-doc-preview-name="field-demo"]')).toBeInViewport()
+  })
+
   test("mobile header opens on the first click without a manifest round trip", async ({ page }) => {
     const manifestRequests: string[] = []
     page.on("request", request => {

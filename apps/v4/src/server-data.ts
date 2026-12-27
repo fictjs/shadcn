@@ -24,7 +24,7 @@ interface SiteCatalog {
   docNavigation: DocNavSection[]
   docOrder: string[]
   components: string[]
-  examples: string[]
+  examplesByDoc: ResolvedRoute["examplesByDoc"]
   charts: string[]
   blocks: BlockEntry[]
   themes: ThemeEntry[]
@@ -98,7 +98,7 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
     docPrev: null,
     docNext: null,
     components: catalog.components,
-    examples: catalog.examples,
+    examplesByDoc: catalog.examplesByDoc,
     examplePages: featuredExamplePages,
     activeExample: null,
     exampleSlug: null,
@@ -149,7 +149,7 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
         docPrev: previous,
         docNext: next,
         components: catalog.components,
-        examples: catalog.examples,
+        examplesByDoc: catalog.examplesByDoc,
         examplePages: featuredExamplePages,
         activeExample: null,
         exampleSlug: null,
@@ -189,7 +189,7 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
       docPrev: previous,
       docNext: next,
       components: catalog.components,
-      examples: catalog.examples,
+      examplesByDoc: catalog.examplesByDoc,
       examplePages: featuredExamplePages,
       activeExample: null,
       exampleSlug: null,
@@ -220,7 +220,7 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
         docPrev: previous,
         docNext: next,
         components: catalog.components,
-        examples: catalog.examples,
+        examplesByDoc: catalog.examplesByDoc,
         examplePages: featuredExamplePages,
         activeExample: null,
         exampleSlug: null,
@@ -393,7 +393,7 @@ function getSiteCatalog(): SiteCatalog {
     docNavigation,
     docOrder,
     components: loadComponents(),
-    examples: loadExamples(docs),
+    examplesByDoc: loadExamplesByDoc(docs),
     charts: loadCharts(),
     blocks: loadBlocks(),
     themes: loadThemes(),
@@ -843,25 +843,30 @@ function loadComponents(): string[] {
     .sort((a, b) => a.localeCompare(b))
 }
 
-function loadExamples(docs: DocPage[]): string[] {
-  const examples = new Set<string>()
-  const visit = (blocks: DocContentBlock[]): void => {
+function loadExamplesByDoc(docs: DocPage[]): ResolvedRoute["examplesByDoc"] {
+  const owners = new Map<string, string>()
+  const visit = (blocks: DocContentBlock[], slug: string): void => {
     for (const block of blocks) {
       if (block.kind === "component-preview" && block.name) {
-        examples.add(block.name)
+        // A guide can embed another component's demo. Prefer the component's own guide.
+        if (!owners.has(block.name) || block.name === `${slug.split("/").pop()}-demo`) {
+          owners.set(block.name, slug)
+        }
       }
-      if (block.children) {
-        visit(block.children)
-      }
-      for (const panel of block.panels ?? []) {
-        visit(panel.blocks)
-      }
+      if (block.children) visit(block.children, slug)
+      for (const panel of block.panels ?? []) visit(panel.blocks, slug)
     }
   }
-  for (const doc of docs) {
-    visit(doc.blocks)
+  for (const doc of docs) visit(doc.blocks, doc.slug)
+
+  // The route is serialized in each page, so store each guide path only once.
+  const groups: ResolvedRoute["examplesByDoc"] = {}
+  for (const [name, slug] of owners) {
+    const href = toDocHref(slug)
+    const names = groups[href] ??= []
+    names.push(name)
   }
-  return Array.from(examples).sort((a, b) => a.localeCompare(b))
+  return groups
 }
 
 function loadCharts(): string[] {

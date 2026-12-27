@@ -137,7 +137,7 @@ export interface ResolvedRoute {
   docPrev: DocSummary | null
   docNext: DocSummary | null
   components: string[]
-  examples: string[]
+  examplesByDoc: Record<string, string[]>
   examplePages: ExampleShowcase[]
   activeExample: ExampleShowcase | null
   exampleSlug: string | null

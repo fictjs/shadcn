@@ -833,6 +833,14 @@ const mobileDocLinks: SiteNavLink[] = [
   { href: "/docs/cli", label: "CLI" },
 ]
 
+function docExampleLinks(route: ResolvedRoute): Record<string, string> {
+  const links: Record<string, string> = {}
+  for (const [href, names] of Object.entries(route.examplesByDoc)) {
+    for (const name of names) links[name] = `${href}#example-${name}`
+  }
+  return links
+}
+
 function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] {
   const entries: SiteSearchEntry[] = []
   const seen = new Set<string>()
@@ -933,12 +941,13 @@ function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] {
     })
   }
 
-  for (const example of route.examples) {
+  const exampleLinks = docExampleLinks(route)
+  for (const example of Object.keys(exampleLinks).sort()) {
     pushEntry({
-      href: `/examples/${example}`,
+      href: exampleLinks[example],
       title: formatDisplayLabel(example),
       kind: "Example",
-      description: `Open the ${formatDisplayLabel(example)} example page.`,
+      description: `View ${formatDisplayLabel(example)} in the component documentation.`,
       keywords: `${example} example live demo`,
     })
   }
@@ -4220,6 +4229,7 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
   return (
     <section
       class={data.kind === "component-preview" ? "doc-component-card" : "doc-component-card doc-component-card-source"}
+      id={data.kind === "component-preview" ? `example-${data.name}` : undefined}
       data-doc-preview-name={data.kind === "component-preview" ? data.name : undefined}
     >
       {data.kind === "component-preview" ? (
@@ -7890,7 +7900,9 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
   const activeShowcase = routeSnapshot.activeExample
   const routeThemeStyle = routeThemeStyleLookup[props.activeThemeName] ?? ""
   let query = $state("")
-  let filtered = $state<string[]>(props.route.examples)
+  const exampleLinks = untrack(() => docExampleLinks(props.route))
+  const exampleNames = Object.keys(exampleLinks).sort()
+  let filtered = $state<string[]>(exampleNames)
 
   const updateFilter = (event: Event) => {
     const target = event.target as HTMLInputElement | null
@@ -7900,12 +7912,12 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
     query = nextQuery
 
     if (!normalizedQuery) {
-      filtered = props.route.examples
+      filtered = exampleNames
       return
     }
 
     const nextExamples: string[] = []
-    for (const example of props.route.examples) {
+    for (const example of exampleNames) {
       if (example.toLowerCase().includes(normalizedQuery)) {
         nextExamples.push(example)
       }
@@ -8008,10 +8020,10 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
           <ul class="pill-grid">
             {filtered.map((example) => (
               <li key={example}>
-                <div class="card pill-item">
+                <a class="card pill-item" href={withSiteBasePath(exampleLinks[example])}>
                   <p class="pill-name">{example}</p>
                   <p class="slug">Fict example · {getDocPreviewFamily(example)}</p>
-                </div>
+                </a>
               </li>
             ))}
           </ul>
