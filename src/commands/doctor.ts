@@ -197,6 +197,19 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
         }
       }
 
+      const tailwind = dependencies.tailwindcss
+      if (
+        tailwind && semver.validRange(tailwind) && semver.subset(tailwind, '^4.0.0') &&
+        globalsCss && /^\s*@tailwind\s+(?:base|components|utilities)\s*;/m.test(globalsCss) &&
+        !/^\s*@import\s+['"]tailwindcss(?:\/[^'"]+)?['"]/m.test(globalsCss)
+      ) {
+        issues.push({
+          level: 'warning',
+          code: 'legacy-tailwind-css',
+          message: `Tailwind 4 needs @import "tailwindcss" and @config for ${config.tailwindConfig} in ${config.css}. Run fictcn init for an unmodified scaffold or merge the directives manually.`,
+        })
+      }
+
       if (config.registry === 'builtin') {
         if (!dependencies.fict) {
           issues.push({

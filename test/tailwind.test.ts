@@ -6,6 +6,7 @@ import postcss from 'postcss'
 import { expect, it } from 'vitest'
 
 import { runAdd } from '../src/commands/add'
+import { runDoctor } from '../src/commands/doctor'
 import { runInit } from '../src/commands/init'
 import { runThemeApply } from '../src/commands/theme'
 
@@ -50,6 +51,7 @@ it('upgrades untouched 0.4.2 CSS for Tailwind 4 and preserves theme imports and 
     await writeFile(file, edited)
     await init()
     expect(await readFile(file, 'utf8')).toBe(edited)
+    expect((await runDoctor(cwd)).issues.some(issue => issue.code === 'legacy-tailwind-css')).toBe(true)
 
     const customImport = '@import "tailwindcss";\n' + legacy
     await writeFile(file, customImport)
@@ -60,6 +62,7 @@ it('upgrades untouched 0.4.2 CSS for Tailwind 4 and preserves theme imports and 
     await runThemeApply({ cwd, themes: ['theme-slate'] })
     await init()
     const upgraded = await readFile(file, 'utf8')
+    expect((await runDoctor(cwd)).issues.some(issue => issue.code === 'legacy-tailwind-css')).toBe(false)
     expect(upgraded).toBe('@import "./themes/theme-slate.css";\n' + expected)
     await init()
     expect(await readFile(file, 'utf8')).toBe(upgraded)
