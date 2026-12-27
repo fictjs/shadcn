@@ -5,7 +5,7 @@ description: Configure Fict shadcn and install your first component.
 
 ## Initialize a Fict project
 
-Run the CLI in an existing Fict application:
+Use Node.js 22.13 or later and an application configured with Fict 0.39 and its matching compiler. Run the following command from the application directory.
 
 ```bash
 npx @fictjs/shadcn@latest init
@@ -19,4 +19,8 @@ The command creates `fictcn.json`, installs the shared styling dependencies, and
 npx @fictjs/shadcn@latest add button dialog input
 ```
 
-Generated files use Fict JSX. Accessible primitives are imported from `@fictjs/radix-ui`, not the React `radix-ui` package.
+Generated files use Fict JSX and `@fictjs/radix-ui` 0.4. Import `src/styles/globals.css` in your application entry point to load Tailwind CSS 4 and the design tokens.
+
+## Upgrade an existing project
+
+Keep `fict`, `@fictjs/runtime` and the Fict build tools on the same 0.39 release. Upgrade `@fictjs/radix-ui` to 0.4 and, if installed, `@fictjs/hooks` to 0.31. Run `fictcn init` to refresh the scaffold, then review `fictcn diff` before applying `fictcn update`. The CLI skips locally edited components. Run `fictcn doctor` to check your configuration.

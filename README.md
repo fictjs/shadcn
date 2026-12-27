@@ -32,7 +32,7 @@ yarn add -D @fictjs/shadcn
 bun add -D @fictjs/shadcn
 ```
 
-> **Prerequisites**: Node.js 22.13+ and a Fict project. This matches the Node.js requirement of `@fictjs/radix-ui` installed by `fictcn init`. Tailwind baseline can be bootstrapped by `fictcn init`.
+> Use Node.js 22.13 or later with Fict 0.39 and the matching Fict compiler. The generated components use Radix UI 0.4. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
 
 > If `@fictjs/shadcn` is installed locally, run the CLI via your package manager:
 > `pnpm exec fictcn`, `npm exec fictcn`, `yarn fictcn`, or `bunx fictcn`.
@@ -70,11 +70,34 @@ export default function App() {
 }
 ```
 
+## Upgrading from 0.4.2
+
+Update the dependencies in your Fict app first. Keep all direct Fict runtime, compiler, SSR and Vite plugin dependencies on the same 0.39 release. If the app uses `@fictjs/hooks`, upgrade it to 0.31.
+
+```bash
+pnpm add fict@^0.39.0 @fictjs/runtime@^0.39.0 @fictjs/radix-ui@^0.4.0
+pnpm add -D @fictjs/shadcn@^0.5.0
+pnpm exec fictcn init
+pnpm exec fictcn diff
+pnpm exec fictcn update --dry-run
+pnpm exec fictcn update
+pnpm exec fictcn doctor
+```
+
+The CLI compares installed components, blocks and themes with the hashes in `fictcn.lock.json`. It skips files you have edited. Review those diffs and merge the changes you want.
+
+In a Tailwind 4 project, `init` upgrades an untouched 0.4.2 stylesheet and preserves theme imports. For a customized stylesheet, replace the three old `@tailwind` directives with the following lines and adjust the config path relative to the CSS file. Put the default tokens inside `@layer base` so theme selectors can override them.
+
+```css
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+```
+
 ## CLI Reference
 
 ### `fictcn init`
 
-Scaffolds the project baseline: `fictcn.json` config, `globals.css` with design tokens, Tailwind config (e.g. `tailwind.config.ts` / `tailwind.config.js` / `tailwind.config.mjs` / `tailwind.config.cjs`), PostCSS config, and utility files (`cn.ts`, `variants.ts`). Existing scaffold files are preserved by default; pass `--force` to overwrite. Installs required dependencies unless `--skip-install` is passed.
+Generates `fictcn.json`, `globals.css`, Tailwind and PostCSS configuration, and the `cn.ts` and `variants.ts` utilities. Local changes are preserved by default. Use `--force` to overwrite existing scaffold files. The CLI installs required dependencies unless you pass `--skip-install`.
 
 ```bash
 fictcn init [--force] [--skip-install] [--dry-run]
@@ -157,7 +180,7 @@ fictcn remove button --force
 
 ### `fictcn doctor`
 
-Validate that your project is correctly configured: checks for `fictcn.json`, `tsconfig.json` alias paths, `globals.css`, your configured Tailwind file (`tailwindConfig`), and required npm dependencies.
+Checks the project configuration, TypeScript aliases, CSS tokens, Tailwind settings and required npm dependencies. With the built-in registry, it also checks for missing Fict and incompatible dependency ranges.
 
 ```bash
 fictcn doctor
@@ -381,6 +404,10 @@ pnpm lint          # ESLint
 pnpm typecheck     # TypeScript validation
 pnpm test          # run all tests
 pnpm test:watch    # watch mode
+pnpm verify:website  # refresh and check the documentation and public registry
+pnpm exec playwright install chromium
+pnpm verify:registry # generate a consumer, typecheck, server render and test in Chromium
+pnpm test:e2e        # exercise the built Storybook site
 ```
 
 ## JSON Schemas
