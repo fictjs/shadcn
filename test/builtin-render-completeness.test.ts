@@ -305,7 +305,7 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain("captionLayout?: 'label' | 'dropdown'")
     expect(source).toContain('showWeekNumber?: boolean')
     expect(source).toContain('disabled?: ((date: Date) => boolean) | Date[]')
-    expect(source).toContain('dayContent?: (date: Date, modifiers: CalendarDayModifiers) => unknown')
+    expect(source).toContain('dayContent?: (date: Date, modifiers: CalendarDayModifiers) => FictNode')
     expect(source).toContain("if (mode === 'range')")
     expect(source).toContain("data-slot='calendar-months'")
     expect(source).toContain('monthOffset={monthOffset}')

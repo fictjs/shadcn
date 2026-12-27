@@ -173,7 +173,7 @@ export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div']) {
 }
 `
 
-const calendarTemplate: TemplateFn = context => `import { createContext, useContext } from 'fict'
+const calendarTemplate: TemplateFn = context => `import { createContext, Fragment, useContext } from 'fict'
 import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 
@@ -212,7 +212,7 @@ type CalendarProps = {
   showWeekNumber?: boolean
   fixedWeeks?: boolean
   disabled?: ((date: Date) => boolean) | Date[]
-  dayContent?: (date: Date, modifiers: CalendarDayModifiers) => unknown
+  dayContent?: (date: Date, modifiers: CalendarDayModifiers) => FictNode
   children?: FictNode
   [key: string]: unknown
 }
@@ -229,7 +229,7 @@ type CalendarContextValue = {
   showWeekNumber: boolean
   captionLayout: 'label' | 'dropdown'
   disabled: (date: Date) => boolean
-  dayContent?: (date: Date, modifiers: CalendarDayModifiers) => unknown
+  dayContent?: (date: Date, modifiers: CalendarDayModifiers) => FictNode
 }
 
 type GenericProps = {
@@ -424,7 +424,7 @@ export function Calendar(props: CalendarProps) {
         {children ?? (
           <div data-slot='calendar-months' class='flex flex-col gap-4 md:flex-row'>
             {Array.from({ length: Math.max(1, numberOfMonths) }, (_, monthOffset) => (
-              <section data-slot='calendar-month'>
+              <section key={monthOffset} data-slot='calendar-month'>
                 <CalendarHeader>
                   {monthOffset === 0 ? <CalendarPrevButton>Previous month</CalendarPrevButton> : <span />}
                   <CalendarTitle monthOffset={monthOffset} />
@@ -450,7 +450,7 @@ export function CalendarTitle(props: GenericProps) {
   const { class: className, children, monthOffset = 0, ...rest } = props
   const visibleMonth = () => addMonths(context.month(), Number(monthOffset))
   if (context.captionLayout === 'dropdown') {
-    return () => {
+    const renderDropdown = () => {
       const month = visibleMonth()
       return (
         <span data-slot='calendar-title' class={cn('flex items-center gap-1 text-sm font-medium', className)} {...rest}>
@@ -459,22 +459,23 @@ export function CalendarTitle(props: GenericProps) {
             value={String(month.getMonth())}
             onChange={(event: Event) => context.setMonth(new Date(month.getFullYear(), Number((event.currentTarget as HTMLSelectElement).value) - Number(monthOffset), 1))}
           >
-            {Array.from({ length: 12 }, (_, index) => <option value={String(index)}>{new Intl.DateTimeFormat(context.locale(), { month: 'short' }).format(new Date(2026, index, 1))}</option>)}
+            {Array.from({ length: 12 }, (_, index) => <option key={index} value={String(index)}>{new Intl.DateTimeFormat(context.locale(), { month: 'short' }).format(new Date(2026, index, 1))}</option>)}
           </select>
           <select
             aria-label='Choose the Year'
             value={String(month.getFullYear())}
             onChange={(event: Event) => context.setMonth(new Date(Number((event.currentTarget as HTMLSelectElement).value), month.getMonth() - Number(monthOffset), 1))}
           >
-            {Array.from({ length: 201 }, (_, index) => month.getFullYear() - 100 + index).map(year => <option value={String(year)}>{year}</option>)}
+            {Array.from({ length: 201 }, (_, index) => month.getFullYear() - 100 + index).map(year => <option key={year} value={String(year)}>{year}</option>)}
           </select>
         </span>
       )
     }
+    return <>{renderDropdown()}</>
   }
   return (
     <span data-slot='calendar-title' class={cn('text-sm font-medium', className)} {...rest}>
-      {children ?? (() => new Intl.DateTimeFormat(context.locale(), { month: 'long', year: 'numeric' }).format(visibleMonth()))}
+      {children ?? new Intl.DateTimeFormat(context.locale(), { month: 'long', year: 'numeric' }).format(visibleMonth())}
     </span>
   )
 }
@@ -522,7 +523,7 @@ export function CalendarNextButton(props: GenericProps) {
 export function CalendarGrid(props: CalendarGridProps) {
   const context = useCalendar()
   const { class: className, children, showOutsideDays, onDaySelect, monthOffset = 0, ...rest } = props
-  return () => {
+  const renderGrid = () => {
     if (children) {
       return <div role='grid' data-slot='calendar-grid' class={cn('grid grid-cols-7 gap-1', className)} {...rest}>{children}</div>
     }
@@ -537,8 +538,8 @@ export function CalendarGrid(props: CalendarGridProps) {
     return (
       <div role='grid' data-slot='calendar-grid' class={cn('grid gap-1', context.showWeekNumber ? 'grid-cols-8' : 'grid-cols-7', className)} {...rest}>
         {context.showWeekNumber ? <span role='columnheader' class='py-1 text-center text-xs text-muted-foreground'>#</span> : null}
-        {labels.map(label => (
-          <span role='columnheader' class='py-1 text-center text-xs text-muted-foreground'>{label}</span>
+        {labels.map((label, index) => (
+          <span key={index} role='columnheader' class='py-1 text-center text-xs text-muted-foreground'>{label}</span>
         ))}
         {visibleDays(month, weekStartsOn).map((day, index) => {
           const outside = !isSameMonth(day, month)
@@ -547,9 +548,9 @@ export function CalendarGrid(props: CalendarGridProps) {
           const modifiers = selectionModifiers(context.selection(), day, outside, dayDisabled)
 
           return hidden ? (
-            <>{context.showWeekNumber && index % 7 === 0 ? <span aria-hidden='true' /> : null}<span aria-hidden='true' /></>
+            <Fragment key={day.getTime()}>{context.showWeekNumber && index % 7 === 0 ? <span aria-hidden='true' /> : null}<span aria-hidden='true' /></Fragment>
           ) : (
-            <>
+            <Fragment key={day.getTime()}>
               {context.showWeekNumber && index % 7 === 0 ? <span data-slot='calendar-week-number' class='flex h-8 items-center justify-center text-xs text-muted-foreground'>{weekNumber(day)}</span> : null}
               <button
                 type='button'
@@ -576,12 +577,13 @@ export function CalendarGrid(props: CalendarGridProps) {
               >
                 {context.dayContent?.(day, modifiers) ?? String(day.getDate())}
               </button>
-            </>
+            </Fragment>
           )
         })}
       </div>
     )
   }
+  return <>{renderGrid()}</>
 }
 `
 
