@@ -46,7 +46,8 @@ function toTitleCase(value: string): string {
 }
 
 const alertTemplate: TemplateFn =
-  context => `import { cva, type VariantProps } from 'class-variance-authority'
+  context => `import type { JSX } from 'fict'
+import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
@@ -83,7 +84,8 @@ export function AlertDescription(props: AlertDescriptionProps) {
 }
 `
 
-const breadcrumbTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const breadcrumbTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type NavProps = JSX.IntrinsicElements['nav']
 type OlProps = JSX.IntrinsicElements['ol']
@@ -136,7 +138,8 @@ export function BreadcrumbEllipsis(props: SpanProps) {
 `
 
 const buttonGroupTemplate: TemplateFn =
-  context => `import { cva, type VariantProps } from 'class-variance-authority'
+  context => `import type { JSX } from 'fict'
+import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
@@ -171,6 +174,7 @@ export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div']) {
 `
 
 const calendarTemplate: TemplateFn = context => `import { createContext, useContext } from 'fict'
+import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
@@ -209,7 +213,7 @@ type CalendarProps = {
   fixedWeeks?: boolean
   disabled?: ((date: Date) => boolean) | Date[]
   dayContent?: (date: Date, modifiers: CalendarDayModifiers) => unknown
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -230,7 +234,7 @@ type CalendarContextValue = {
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -582,6 +586,7 @@ export function CalendarGrid(props: CalendarGridProps) {
 `
 
 const carouselTemplate: TemplateFn = context => `import { onDestroy, onMount } from 'fict'
+import type { JSX } from 'fict'
 
 import { cn } from '${context.imports.cn}'
 
@@ -779,7 +784,8 @@ export function CarouselNext(props: ButtonProps) {
 }
 `
 
-const chartTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const chartTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 export interface ChartPoint {
   label: string
@@ -875,13 +881,14 @@ export function ChartTooltipContent(props: TooltipContentProps) {
 
 const commandTemplate: TemplateFn =
   context => `import { createContext, onDestroy, onMount, useContext } from 'fict'
+import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -1197,6 +1204,7 @@ export function DataTable<Row extends Record<string, unknown>>(props: DataTableP
 `
 
 const drawerTemplate: TemplateFn = context => `import { createContext, useContext } from 'fict'
+import type { FictNode } from 'fict'
 
 import { cn } from '${context.imports.cn}'
 import {
@@ -1213,7 +1221,7 @@ import {
 type DrawerDirection = 'top' | 'right' | 'bottom' | 'left'
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 type DrawerProps = GenericProps & { direction?: DrawerDirection }
@@ -1261,7 +1269,8 @@ export function DrawerContent(props: GenericProps) {
 }
 `
 
-const emptyTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const emptyTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type DivProps = JSX.IntrinsicElements['div']
 type HeadingProps = JSX.IntrinsicElements['h3']
@@ -1303,7 +1312,8 @@ export function EmptyContent(props: DivProps) {
 }
 `
 
-const fieldTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const fieldTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 import { Label } from '${context.uiImport('label')}'
 
 type DivProps = JSX.IntrinsicElements['div']
@@ -1361,7 +1371,8 @@ export function FieldSeparator(props: DivProps) {
 }
 `
 
-const inputGroupTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const inputGroupTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 import { Button } from '${context.uiImport('button')}'
 import { Input } from '${context.uiImport('input')}'
 import { Textarea } from '${context.uiImport('textarea')}'
@@ -1407,6 +1418,7 @@ export function InputGroupTextarea(props: InputGroupInputProps) {
 `
 
 const inputOtpTemplate: TemplateFn = context => `import { createContext, useContext } from 'fict'
+import type { JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
@@ -1535,7 +1547,8 @@ export function InputOTPSeparator(props: DivProps) {
 }
 `
 
-const itemTemplate: TemplateFn = context => `import { Slot } from '@fictjs/radix-ui'
+const itemTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { Slot } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -1604,7 +1617,8 @@ export function ItemHeader(props: DivProps) {
 }
 `
 
-const kbdTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const kbdTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type KbdProps = JSX.IntrinsicElements['kbd']
 
@@ -1619,7 +1633,8 @@ export function KbdGroup(props: KbdProps) {
 }
 `
 
-const nativeSelectTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const nativeSelectTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type SelectProps = Omit<JSX.IntrinsicElements['select'], 'size'> & { size?: 'default' | 'sm' }
 type OptionProps = JSX.IntrinsicElements['option']
@@ -1651,7 +1666,8 @@ export function NativeSelectOptGroup(props: OptGroupProps) {
 }
 `
 
-const paginationTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const paginationTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
 
 type NavProps = JSX.IntrinsicElements['nav']
@@ -1740,11 +1756,12 @@ export function RangeCalendar(props: RangeCalendarProps) {
 }
 `
 
-const resizableTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const resizableTemplate: TemplateFn = context => `import type { FictNode } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -1864,13 +1881,14 @@ export function ResizableHandle(props: GenericProps) {
 `
 
 const scrollAreaTemplate: TemplateFn =
-  context => `import { ScrollArea as ScrollAreaPrimitive } from '@fictjs/radix-ui'
+  context => `import type { FictNode } from 'fict'
+import { ScrollArea as ScrollAreaPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -1902,7 +1920,8 @@ export function ScrollAreaViewport(props: GenericProps) {
 }
 `
 
-const sidebarTemplate: TemplateFn = context => `import { cn } from '${context.imports.cn}'
+const sidebarTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type DivProps = JSX.IntrinsicElements['div']
 type NavProps = JSX.IntrinsicElements['nav']
@@ -1976,7 +1995,8 @@ export type {
 `
 
 const spinnerTemplate: TemplateFn =
-  context => `import { cva, type VariantProps } from 'class-variance-authority'
+  context => `import type { JSX } from 'fict'
+import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 

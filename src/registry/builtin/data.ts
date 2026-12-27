@@ -11,7 +11,8 @@ export const dataComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/table.tsx',
-        content: context => `import { cn } from '${context.imports.cn}'
+        content: context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type DivProps = JSX.IntrinsicElements['div']
 type TableProps = JSX.IntrinsicElements['table']

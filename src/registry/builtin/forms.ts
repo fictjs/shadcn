@@ -11,14 +11,15 @@ export const formComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/checkbox.tsx',
-        content: context => `import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
 type CheckboxProps = {
   class?: string
   indicatorClass?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -53,7 +54,8 @@ export function Checkbox(props: CheckboxProps) {
     files: [
       {
         path: '{{componentsDir}}/radio-group.tsx',
-        content: context => `import { RadioGroup as RadioGroupPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { RadioGroup as RadioGroupPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -65,7 +67,7 @@ type GroupProps = {
 type ItemProps = {
   class?: string
   indicatorClass?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -153,7 +155,8 @@ export function Switch(props: SwitchProps) {
     files: [
       {
         path: '{{componentsDir}}/select.tsx',
-        content: context => `import { Select as SelectPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -161,7 +164,7 @@ export const Select = SelectPrimitive.Root
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -243,13 +246,14 @@ export function SelectItem(props: GenericProps) {
       {
         path: '{{componentsDir}}/combobox.tsx',
         content: context => `import { createContext, useContext } from 'fict'
+import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -524,13 +528,14 @@ export function ComboboxItem(props: ComboboxItemProps) {
     files: [
       {
         path: '{{componentsDir}}/slider.tsx',
-        content: context => `import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
 type SliderProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -566,7 +571,8 @@ export function Slider(props: SliderProps) {
     files: [
       {
         path: '{{componentsDir}}/toggle.tsx',
-        content: context => `import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -594,7 +600,7 @@ const toggleVariants = cva(
 
 type ToggleProps = VariantProps<typeof toggleVariants> & {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -624,13 +630,14 @@ export { toggleVariants }
         path: '{{componentsDir}}/toggle-group.tsx',
         content: context => `import { ToggleGroup as ToggleGroupPrimitive } from '@fictjs/radix-ui'
 import { createContext, useContext } from 'fict'
+import type { FictNode } from 'fict'
 
 import { cn } from '${context.imports.cn}'
 import { toggleVariants } from '${context.uiImport('toggle')}'
 
 type GroupProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
   spacing?: number
@@ -642,7 +649,7 @@ type ItemProps = {
   class?: string
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -717,7 +724,8 @@ export function ToggleGroupItem(props: ItemProps) {
     files: [
       {
         path: '{{componentsDir}}/form.tsx',
-        content: context => `import { Form as FormPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Form as FormPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -726,7 +734,7 @@ export const FormField = FormPrimitive.Field
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 

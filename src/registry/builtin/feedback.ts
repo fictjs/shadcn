@@ -12,13 +12,14 @@ export const feedbackComponentRegistry: RegistryEntry[] = [
       {
         path: '{{componentsDir}}/toast.tsx',
         content: context => `import { createContext, onDestroy, useContext } from 'fict'
+import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -220,7 +221,8 @@ export function Toaster() {
     files: [
       {
         path: '{{componentsDir}}/progress.tsx',
-        content: context => `import { Progress as ProgressPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Progress as ProgressPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -229,7 +231,7 @@ type ProgressProps = {
   indicatorClass?: string
   value?: number | null
   max?: number
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 

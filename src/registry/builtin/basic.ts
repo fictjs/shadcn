@@ -11,7 +11,8 @@ export const basicComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/button.tsx',
-        content: context => `import { Slot } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -76,7 +77,8 @@ export { buttonVariants }
     files: [
       {
         path: '{{componentsDir}}/badge.tsx',
-        content: context => `import { Slot } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -130,7 +132,8 @@ export { badgeVariants }
     files: [
       {
         path: '{{componentsDir}}/card.tsx',
-        content: context => `import { cn } from '${context.imports.cn}'
+        content: context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type DivProps = JSX.IntrinsicElements['div']
 type HeadingProps = JSX.IntrinsicElements['h3']
@@ -221,13 +224,14 @@ export function Separator(props: SeparatorProps) {
     files: [
       {
         path: '{{componentsDir}}/avatar.tsx',
-        content: context => `import { Avatar as AvatarPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Avatar as AvatarPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -306,7 +310,8 @@ export const AspectRatio = AspectRatioPrimitive.Root
     files: [
       {
         path: '{{componentsDir}}/skeleton.tsx',
-        content: context => `import { cn } from '${context.imports.cn}'
+        content: context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type SkeletonProps = JSX.IntrinsicElements['div']
 
@@ -362,7 +367,8 @@ export function Label(props: LabelProps) {
     files: [
       {
         path: '{{componentsDir}}/input.tsx',
-        content: context => `import { cn } from '${context.imports.cn}'
+        content: context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type InputProps = JSX.IntrinsicElements['input']
 
@@ -393,7 +399,8 @@ export function Input(props: InputProps) {
     files: [
       {
         path: '{{componentsDir}}/textarea.tsx',
-        content: context => `import { cn } from '${context.imports.cn}'
+        content: context => `import type { JSX } from 'fict'
+import { cn } from '${context.imports.cn}'
 
 type TextareaProps = JSX.IntrinsicElements['textarea']
 

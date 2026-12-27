@@ -12,7 +12,8 @@ export const navigationComponentRegistry: RegistryEntry[] = [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
         content:
-          context => `import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
+          context => `import type { FictNode, JSX } from 'fict'
+import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -26,7 +27,7 @@ export const DropdownMenuSub = DropdownMenuPrimitive.Sub
 type GenericProps = {
   class?: string
   inset?: boolean
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -126,7 +127,8 @@ export function DropdownMenuSubContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
-        content: context => `import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode, JSX } from 'fict'
+import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -139,7 +141,7 @@ export const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
 type GenericProps = {
   class?: string
   inset?: boolean
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -221,7 +223,8 @@ export function ContextMenuSubContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/menubar.tsx',
-        content: context => `import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -233,7 +236,7 @@ export const MenubarSub = MenubarPrimitive.Sub
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -311,7 +314,8 @@ export function MenubarSubContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/tabs.tsx',
-        content: context => `import { Tabs as TabsPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Tabs as TabsPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -319,7 +323,7 @@ export const Tabs = TabsPrimitive.Root
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -366,7 +370,8 @@ export function TabsContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/accordion.tsx',
-        content: context => `import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -374,7 +379,7 @@ export const Accordion = AccordionPrimitive.Root
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -411,7 +416,8 @@ export function AccordionContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/collapsible.tsx',
-        content: context => `import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -419,7 +425,7 @@ export const Collapsible = CollapsiblePrimitive.Root
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -447,7 +453,8 @@ export function CollapsibleContent(props: GenericProps) {
       {
         path: '{{componentsDir}}/navigation-menu.tsx',
         content:
-          context => `import { NavigationMenu as NavigationMenuPrimitive } from '@fictjs/radix-ui'
+          context => `import type { FictNode } from 'fict'
+import { NavigationMenu as NavigationMenuPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -456,7 +463,7 @@ export const NavigationMenuItem = NavigationMenuPrimitive.Item
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 

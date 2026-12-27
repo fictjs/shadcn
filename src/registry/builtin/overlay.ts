@@ -11,7 +11,8 @@ export const overlayComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/dialog.tsx',
-        content: context => `import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -21,7 +22,7 @@ export const DialogTrigger = DialogPrimitive.Trigger
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -86,7 +87,8 @@ export const DialogClose = DialogPrimitive.Close
     files: [
       {
         path: '{{componentsDir}}/alert-dialog.tsx',
-        content: context => `import { AlertDialog as AlertDialogPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { AlertDialog as AlertDialogPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
@@ -97,7 +99,7 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -181,7 +183,8 @@ export function AlertDialogCancel(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/popover.tsx',
-        content: context => `import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -191,7 +194,7 @@ export const PopoverClose = PopoverPrimitive.Close
 
 type PopoverContentProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -234,7 +237,8 @@ export function PopoverDescription(props: PopoverContentProps) {
     files: [
       {
         path: '{{componentsDir}}/tooltip.tsx',
-        content: context => `import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -245,7 +249,7 @@ export const TooltipTriggerEl = TooltipPrimitive.Trigger
 
 type TooltipContentProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -273,7 +277,8 @@ export function TooltipContent(props: TooltipContentProps) {
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
-        content: context => `import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -282,7 +287,7 @@ export const HoverCardTriggerEl = HoverCardPrimitive.Trigger
 
 type HoverCardContentProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
@@ -311,7 +316,8 @@ export function HoverCardContent(props: HoverCardContentProps) {
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
-        content: context => `import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { FictNode } from 'fict'
+import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -339,7 +345,7 @@ export const SheetClose = DialogPrimitive.Close
 
 type GenericProps = {
   class?: string
-  children?: unknown
+  children?: FictNode
   [key: string]: unknown
 }
 
