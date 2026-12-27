@@ -11,16 +11,12 @@ export const formComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/checkbox.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type CheckboxProps = {
-  class?: string
+type CheckboxProps = Parameters<typeof CheckboxPrimitive.Root>[0] & {
   indicatorClass?: string
-  children?: FictNode
-  [key: string]: unknown
 }
 
 export function Checkbox(props: CheckboxProps) {
@@ -106,11 +102,9 @@ export function RadioGroupItem(props: ItemProps) {
 
 import { cn } from '${context.imports.cn}'
 
-type SwitchProps = {
-  class?: string
+type SwitchProps = Parameters<typeof SwitchPrimitive.Root>[0] & {
   thumbClass?: string
   size?: 'default' | 'sm'
-  [key: string]: unknown
 }
 
 export function Switch(props: SwitchProps) {
@@ -524,16 +518,11 @@ export function ComboboxItem(props: ComboboxItemProps) {
     files: [
       {
         path: '{{componentsDir}}/slider.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type SliderProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type SliderProps = Parameters<typeof SliderPrimitive.Root>[0]
 
 export function Slider(props: SliderProps) {
   const { class: className, children, ...rest } = props
