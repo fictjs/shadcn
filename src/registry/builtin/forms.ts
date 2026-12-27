@@ -539,8 +539,13 @@ import { cn } from '${context.imports.cn}'
 
 type SliderProps = Parameters<typeof SliderPrimitive.Root>[0]
 
+function sliderValues(value: SliderProps['value']) {
+  return typeof value === 'function' ? value() : value
+}
+
 export function Slider(props: SliderProps) {
   const { class: className, children, ...rest } = props
+  const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
   return (
     <SliderPrimitive.Root
       class={cn('relative flex w-full touch-none select-none items-center', className)}
@@ -551,7 +556,9 @@ export function Slider(props: SliderProps) {
           <SliderPrimitive.Track class='relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20'>
             <SliderPrimitive.Range class='absolute h-full bg-primary' />
           </SliderPrimitive.Track>
-          <SliderPrimitive.Thumb class='block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50' />
+          {Array.from({ length: thumbCount() }, (_, index) => (
+            <SliderPrimitive.Thumb key={index} class='block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50' />
+          ))}
         </>
       )}
     </SliderPrimitive.Root>
