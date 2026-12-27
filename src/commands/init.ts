@@ -1,10 +1,11 @@
 import path from 'node:path'
 
 import colors from 'picocolors'
+import semver from 'semver'
 
 import { DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig } from '../core/config'
-import { exists, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import {
@@ -33,7 +34,10 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   if (!dryRun) {
     const relativeConfig = path.posix.relative(path.posix.dirname(config.css), config.tailwindConfig)
     const configImport = relativeConfig.startsWith('../') ? relativeConfig : `./${relativeConfig}`
-    await writeScaffoldFile(projectRoot, config.css, createGlobalsCss(configImport), force)
+    const css = createGlobalsCss(configImport)
+    await writeScaffoldFile(projectRoot, config.css, css, force, current =>
+      upgradeLegacyStylesheet(projectRoot, current, css),
+    )
     await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force)
     await writeScaffoldFile(
       projectRoot,
@@ -62,10 +66,45 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   }
 }
 
-async function writeScaffoldFile(projectRoot: string, relativePath: string, content: string, force: boolean): Promise<void> {
+// Match the published 0.4.2 scaffold exactly, apart from line endings and theme imports.
+const LEGACY_GLOBALS_HASH = '2ee44156ef524adadf79732f19c891ff3de31afee7cf2a15d5dd9d0d00c997ed'
+
+async function upgradeLegacyStylesheet(projectRoot: string, current: string, css: string): Promise<string | null> {
+  const normalized = current.replace(/\r\n/g, '\n')
+  const entry = '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n'
+  if (!normalized.startsWith(entry)) return null
+  const rest = normalized.slice(entry.length)
+  const imports = rest.match(/^(?:@import "\.{1,2}\/[^"\n]+";\n)+/)?.[0] ?? ''
+  if (hashContent(entry + rest.slice(imports.length)) !== LEGACY_GLOBALS_HASH) return null
+
+  // Only migrate the old directives if the project already opted into Tailwind 4.
+  const manifest = await readJsonFile<{
+    dependencies?: Record<string, string>
+    devDependencies?: Record<string, string>
+  }>(path.join(projectRoot, 'package.json')).catch(() => null)
+  const tailwind = manifest?.devDependencies?.tailwindcss ?? manifest?.dependencies?.tailwindcss
+  if (!tailwind || !semver.validRange(tailwind) || !semver.subset(tailwind, '^4.0.0')) return null
+
+  const next = imports + css
+  return current.includes('\r\n') ? next.replace(/\n/g, '\r\n') : next
+}
+
+async function writeScaffoldFile(
+  projectRoot: string,
+  relativePath: string,
+  content: string,
+  force: boolean,
+  upgrade?: (current: string) => Promise<string | null>,
+): Promise<void> {
   const current = await readTextIfExists(resolvePathWithinRoot(projectRoot, relativePath))
   if (!force && current !== null && current !== content) {
-    console.log(colors.yellow(`Skipped existing file ${relativePath}; rerun with --force to overwrite.`))
+    const next = await upgrade?.(current)
+    if (next) {
+      await upsertTextFile(projectRoot, relativePath, next)
+      console.log(colors.green(`Upgraded ${relativePath} for Tailwind 4.`))
+    } else {
+      console.log(colors.yellow(`Skipped existing file ${relativePath}; rerun with --force to overwrite.`))
+    }
     return
   }
 

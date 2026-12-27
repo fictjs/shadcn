@@ -30,3 +30,40 @@ it('compiles the generated Tailwind 4 entry, theme and component utilities', asy
     await rm(cwd, { recursive: true, force: true })
   }
 })
+
+it('upgrades untouched 0.4.2 CSS for Tailwind 4 and preserves theme imports and local edits', async () => {
+  const cwd = await mkdtemp(path.join(process.cwd(), '.fictcn-css-'))
+  const manifest = path.join(cwd, 'package.json')
+  const file = path.join(cwd, 'src/styles/globals.css')
+  const init = () => runInit({ cwd, skipInstall: true })
+  const legacy = await readFile(new URL('./fixtures/globals-0.4.2.css', import.meta.url), 'utf8')
+  try {
+    await writeFile(manifest, JSON.stringify({ name: 'upgrade', devDependencies: { tailwindcss: '^3.4.0' } }))
+    await init()
+    const expected = await readFile(file, 'utf8')
+    await writeFile(file, legacy)
+    await init()
+    expect(await readFile(file, 'utf8')).toBe(legacy)
+
+    await writeFile(manifest, JSON.stringify({ name: 'upgrade', devDependencies: { tailwindcss: '^4.3.5' } }))
+    const edited = legacy.replace('--background: 0 0% 100%', '--background: 0 0% 80%')
+    await writeFile(file, edited)
+    await init()
+    expect(await readFile(file, 'utf8')).toBe(edited)
+
+    const customImport = '@import "tailwindcss";\n' + legacy
+    await writeFile(file, customImport)
+    await init()
+    expect(await readFile(file, 'utf8')).toBe(customImport)
+
+    await writeFile(file, legacy)
+    await runThemeApply({ cwd, themes: ['theme-slate'] })
+    await init()
+    const upgraded = await readFile(file, 'utf8')
+    expect(upgraded).toBe('@import "./themes/theme-slate.css";\n' + expected)
+    await init()
+    expect(await readFile(file, 'utf8')).toBe(upgraded)
+  } finally {
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
