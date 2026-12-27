@@ -21,7 +21,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'pnpm storybook:prepare && pnpm exec storybook dev -p 6006 --ci --host 127.0.0.1',
+    // Compile the registry once before starting the browser workers.
+    command: 'pnpm storybook:build && pnpm exec vite preview --outDir storybook-static --port 6006 --strictPort --host 127.0.0.1',
     url: 'http://127.0.0.1:6006',
     reuseExistingServer: !isCI,
     timeout: 3 * 60 * 1000,
