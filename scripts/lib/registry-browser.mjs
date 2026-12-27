@@ -1,0 +1,126 @@
+import { chromium, expect } from '@playwright/test'
+
+export async function checkBrowserExamples(url, names) {
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage()
+    const errors = []
+    let current = 'startup'
+    page.on('pageerror', error => errors.push(`${current}: ${error.message}`))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(`${current}: ${message.text()}`)
+    })
+    // Example avatars and photos must not depend on third-party networks in CI.
+    const origin = new globalThis.URL(url).origin
+    await page.route(requestUrl => requestUrl.origin !== origin, route =>
+      route.request().resourceType() === 'image'
+        ? route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' })
+        : route.abort(),
+    )
+    await page.goto(url)
+    const mount = async name => {
+      current = name
+      await page.evaluate(example => globalThis.mountExample(example), name)
+    }
+
+    for (const name of names) {
+      await mount(name)
+      const populated = await page.evaluate(async () => {
+        await new Promise(resolve => globalThis.requestAnimationFrame(resolve))
+        const root = globalThis.document.getElementById('app')
+        const hasContent = Boolean(root.childElementCount || root.innerText.trim())
+        globalThis.unmountExample()
+        return hasContent
+      })
+      expect(populated, name).toBe(true)
+    }
+    expect(errors).toEqual([])
+    await checkInteractions(page, mount)
+    await page.evaluate(() => globalThis.unmountExample())
+    expect(errors).toEqual([])
+  } finally {
+    await browser.close()
+  }
+}
+
+async function checkInteractions(page, mount) {
+  const input = page.getByRole('combobox')
+  const options = page.getByRole('option')
+  const button = name => page.getByRole('button', { name })
+
+  await mount('command-demo')
+  await input.fill('emoji')
+  await expect(options).toHaveCount(1)
+  await expect(options).toContainText('Search Emoji')
+  await input.fill('no-such-command')
+  await expect(page.getByText(/No results/)).toBeVisible()
+
+  await mount('combobox-demo')
+  const empty = page.getByText('No items found.')
+  await input.click()
+  await expect(empty).toBeHidden()
+  await input.fill('no-such-framework')
+  await expect(empty).toBeVisible()
+  await input.fill('ast')
+  await expect(options).toHaveCount(1)
+  await expect(empty).toBeHidden()
+  await page.getByRole('option', { name: 'Astro' }).click()
+  await expect(input).toHaveValue('Astro')
+  await expect(options).toHaveCount(0)
+
+  await mount('combobox-multiple')
+  await input.click()
+  await page.getByRole('option', { name: 'Astro' }).click()
+  await button('Remove Next.js').click()
+  await expect(button('Remove Astro')).toBeVisible()
+  await expect(button('Remove Next.js')).toHaveCount(0)
+
+  await mount('input-otp-controlled')
+  await page.getByRole('textbox').first().click()
+  await page.keyboard.type('12')
+  await expect(page.getByText('You entered: 12')).toBeVisible()
+
+  await mount('date-picker-range')
+  const trigger = button('Date Picker Range')
+  await trigger.click()
+  for (const name of ['13', '15']) {
+    await page.getByRole('gridcell', { name, exact: true }).first().click()
+  }
+  await expect(trigger).toContainText(/Jan 13.*Jan 15/)
+  await page.keyboard.press('Escape')
+
+  await mount('slider-controlled')
+  const thumbs = page.getByRole('slider')
+  await expect(thumbs).toHaveCount(2)
+  await thumbs.first().press('ArrowRight')
+  await thumbs.last().press('ArrowRight')
+  await expect(page.locator('#app')).toContainText('0.4, 0.8')
+
+  await mount('slider-vertical')
+  const track = page.locator('[data-orientation="vertical"] > [data-orientation="vertical"]').first()
+  const range = track.locator('[data-orientation="vertical"]').first()
+  const height = (await track.boundingBox()).height
+  expect(height).toBeGreaterThan(0)
+  expect((await range.boundingBox()).height).toBeCloseTo(height / 2, 0)
+
+  await mount('form-demo')
+  await expect(page.getByRole('textbox', { name: 'Username' })).toHaveAttribute('placeholder', 'fict-user')
+
+  await mount('button-group-nested')
+  await button('Voice Mode').focus()
+  await expect(page.getByRole('tooltip')).toBeVisible()
+
+  await mount('carousel-plugin')
+  const carousel = page.locator('[data-slot="carousel"]')
+  await button('Next slide').click()
+  await expect(carousel).toHaveAttribute('data-carousel-index', '1')
+  await carousel.press('ArrowLeft')
+  await expect(carousel).toHaveAttribute('data-carousel-index', '0')
+
+  await mount('sonner-demo')
+  await button('Show Toast').click()
+  const message = page.getByText('Event has been created')
+  await expect(message).toBeVisible()
+  await button('Undo').click()
+  await expect(message).toBeHidden()
+}

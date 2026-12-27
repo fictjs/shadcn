@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+import { execPath, stdout } from 'node:process'
+import { pathToFileURL } from 'node:url'
+
+import fict from '@fictjs/vite-plugin'
+import { build, preview } from 'vite'
+
+import {
+  listBuiltinBlockNames,
+  listBuiltinComponentNames,
+  runAdd,
+  runBlocksInstall,
+  runInit,
+} from '../dist/index.js'
+import { checkBrowserExamples } from './lib/registry-browser.mjs'
+
+const root = path.resolve(import.meta.dirname, '..')
+const require = createRequire(import.meta.url)
+
+// A consumer below the repo resolves the locked npm packages without linking Fict sources.
+const cwd = mkdtempSync(path.join(root, 'fictcn-consumer-'))
+const write = (file, source) => writeFileSync(path.join(cwd, file), source)
+const options = { cwd, skipInstall: true }
+
+async function prepareConsumer() {
+  write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
+  await runInit(options)
+  await runAdd({ ...options, components: listBuiltinComponentNames() })
+  await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })
+
+  const examples = path.join(cwd, 'src/examples')
+  cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
+  execFileSync(execPath, [
+    require.resolve('typescript/bin/tsc'), '--noEmit', '--verbatimModuleSyntax', '--types', 'node',
+  ], { cwd, stdio: 'inherit' })
+
+  // Use explicit imports so the compiler can follow every example's local module graph.
+  const files = readdirSync(examples, { recursive: true }).filter(file => file.endsWith('.tsx')).sort()
+  const names = files.map(file => path.basename(file, '.tsx'))
+  assert.ok(names.length > 0, 'No Fict examples found')
+  assert.equal(new Set(names).size, names.length, 'Duplicate example names')
+  const imports = files.map((file, i) =>
+    `import Example${i} from ${JSON.stringify('./src/examples/' + file.split(path.sep).join('/'))}`)
+  const entries = names.map((name, i) => `  ${JSON.stringify(name)}: Example${i}`)
+  write('examples.ts', [...imports, 'export default {', entries.join(',\n'), '}'].join('\n'))
+  return names
+}
+
+function viteConfig() {
+  return {
+    root: cwd,
+    configFile: false,
+    plugins: [fict()],
+    resolve: { alias: { '@': path.join(cwd, 'src') } },
+    build: { minify: false, reportCompressedSize: false },
+  }
+}
+
+async function checkSSR(names) {
+  write('server.tsx', `
+    import { renderToString } from '@fictjs/ssr'
+    import examples from './examples'
+    export function renderExample(name) {
+      const Demo = examples[name]
+      return renderToString(() => <Demo />)
+    }
+  `)
+  const config = viteConfig()
+  await build({
+    ...config,
+    build: { ...config.build, ssr: path.join(cwd, 'server.tsx'), outDir: 'dist-ssr' },
+  })
+  const { renderExample } = await import(pathToFileURL(path.join(cwd, 'dist-ssr/server.js')).href)
+  for (const name of names) {
+    try {
+      assert.ok(renderExample(name).trim(), 'Empty SSR output')
+    } catch (cause) {
+      throw new Error(`SSR failed for ${name}`, { cause })
+    }
+  }
+  stdout.write(`Server rendered ${names.length} examples.\n`)
+}
+
+async function checkClient(names) {
+  write('index.html', '<!doctype html><div id="app"></div><script type="module" src="/client.tsx"></script>')
+  write('client.tsx', `
+    import { render } from 'fict'
+    import './src/styles/globals.css'
+    import examples from './examples'
+    const root = document.getElementById('app')
+    let dispose
+    window.mountExample = name => {
+      dispose?.()
+      root.replaceChildren()
+      const Demo = examples[name]
+      dispose = render(() => <Demo />, root)
+    }
+    window.unmountExample = () => {
+      dispose?.()
+      dispose = undefined
+    }
+  `)
+  await build(viteConfig())
+  const server = await preview({ root: cwd, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+  try {
+    await checkBrowserExamples(server.resolvedUrls.local[0], names)
+  } finally {
+    await server.close()
+  }
+}
+
+try {
+  const names = await prepareConsumer()
+  await checkSSR(names)
+  await checkClient(names)
+  stdout.write(`Verified ${names.length} Fict examples in Chromium.\n`)
+} finally {
+  rmSync(cwd, { recursive: true, force: true })
+}
