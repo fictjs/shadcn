@@ -11,7 +11,7 @@ export default defineConfig([
     clean: true,
     sourcemap: true,
     splitting: false,
-    target: 'node18',
+    target: 'node22',
     outDir: 'dist',
     shims: false,
     minify: false,

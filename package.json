@@ -31,7 +31,7 @@
     "schemas"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "tsup --config tsup.config.ts",

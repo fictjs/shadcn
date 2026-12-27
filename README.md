@@ -32,7 +32,7 @@ yarn add -D @fictjs/shadcn
 bun add -D @fictjs/shadcn
 ```
 
-> **Prerequisites**: Node.js 18+ and a Fict project. Tailwind baseline can be bootstrapped by `fictcn init`.
+> **Prerequisites**: Node.js 22.13+ and a Fict project. This matches the Node.js requirement of `@fictjs/radix-ui` installed by `fictcn init`. Tailwind baseline can be bootstrapped by `fictcn init`.
 
 > If `@fictjs/shadcn` is installed locally, run the CLI via your package manager:
 > `pnpm exec fictcn`, `npm exec fictcn`, `yarn fictcn`, or `bunx fictcn`.
