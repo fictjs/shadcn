@@ -17,7 +17,11 @@ describe('runDoctor edge coverage', () => {
       `${JSON.stringify(
         {
           name: 'sandbox',
-          dependencies: Object.fromEntries(RUNTIME_DEPENDENCIES.map(name => [name, '1.0.0'])),
+          dependencies: {
+            ...Object.fromEntries(RUNTIME_DEPENDENCIES.map(name => [name, '1.0.0'])),
+            '@fictjs/radix-ui': '^0.4.0',
+          },
+          peerDependencies: { fict: '^0.39.0' },
           devDependencies: Object.fromEntries(DEV_DEPENDENCIES.map(name => [name, '1.0.0'])),
         },
         null,
@@ -70,6 +74,27 @@ describe('runDoctor edge coverage', () => {
     expect(result.ok).toBe(true)
     expect(result.issues).toEqual([])
     expect(logs).toContain('Doctor check passed.')
+  })
+
+  it('detects missing Fict and incompatible declared package ranges without guessing workspace versions', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-doctor-versions-'))
+    const packageFile = path.join(cwd, 'package.json')
+    await writeFile(packageFile, JSON.stringify({ dependencies: { '@fictjs/radix-ui': '^0.4.0' } }))
+    const missing = await runDoctor(cwd)
+    expect(missing.issues).toContainEqual(expect.objectContaining({
+      code: 'missing-dependency', message: expect.stringContaining('fict@^0.39.0'),
+    }))
+
+    await writeFile(packageFile, JSON.stringify({
+      dependencies: { fict: '^0.38.0', '@fictjs/runtime': '0.38.1', '@fictjs/radix-ui': '~0.3.4' },
+      devDependencies: { '@fictjs/vite-plugin': 'workspace:*' },
+    }))
+    const result = await runDoctor(cwd)
+    const messages = result.issues.filter(issue => issue.code === 'incompatible-dependency').map(issue => issue.message)
+    expect(messages).toHaveLength(3)
+    expect(messages.join(' ')).toContain('fict >=0.39.0')
+    expect(messages.join(' ')).toContain('@fictjs/runtime >=0.39.0')
+    expect(messages.join(' ')).toContain('@fictjs/radix-ui >=0.4.0')
   })
 
   it('reports missing tsconfig, globals css, and tailwind config', async () => {

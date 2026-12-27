@@ -2,6 +2,7 @@ import path from 'node:path'
 
 import { parse, type ParseError } from 'jsonc-parser'
 import colors from 'picocolors'
+import semver from 'semver'
 
 import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { loadConfig, loadLock } from '../core/config'
@@ -177,9 +178,11 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
       const packageJson = await readJsonFile<{
         dependencies?: Record<string, string>
         devDependencies?: Record<string, string>
+        peerDependencies?: Record<string, string>
       }>(packageJsonPath)
 
       const dependencies = {
+        ...(packageJson.peerDependencies ?? {}),
         ...(packageJson.dependencies ?? {}),
         ...(packageJson.devDependencies ?? {}),
       }
@@ -191,6 +194,35 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
             code: 'missing-dependency',
             message: `Missing dependency ${dependency}.`,
           })
+        }
+      }
+
+      if (config.registry === 'builtin') {
+        if (!dependencies.fict) {
+          issues.push({
+            level: 'error',
+            code: 'missing-dependency',
+            message: 'Generated components import fict directly. Install fict@^0.39.0 in this project.',
+          })
+        }
+
+        const minimums = {
+          fict: '0.39.0',
+          '@fictjs/runtime': '0.39.0',
+          '@fictjs/vite-plugin': '0.39.0',
+          '@fictjs/radix-ui': '0.4.0',
+        }
+        for (const [name, minimum] of Object.entries(minimums)) {
+          const declared = dependencies[name]
+          // Workspace protocols, local paths and tags do not identify a semver range.
+          if (!declared || !semver.validRange(declared)) continue
+          if (!semver.intersects(declared, `>=${minimum}`)) {
+            issues.push({
+              level: 'error',
+              code: 'incompatible-dependency',
+              message: `The built-in registry requires ${name} >=${minimum}. Found ${declared}.`,
+            })
+          }
         }
       }
 
