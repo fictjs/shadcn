@@ -10,7 +10,7 @@ export default function RadioGroupDescriptionExample() {
   return (
     <RadioGroup defaultValue="comfortable" class="grid gap-4">
       {options.map(([value, label, description]) => (
-        <label class="flex items-start gap-3">
+        <label key={value} class="flex items-start gap-3">
           <RadioGroupItem value={value} />
           <span>
             <strong class="block">{label}</strong>

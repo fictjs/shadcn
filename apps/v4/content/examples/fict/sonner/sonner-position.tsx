@@ -15,7 +15,7 @@ function PositionButtons() {
   return (
     <div class="flex flex-wrap gap-2">
       {positions.map(([label, position]) => (
-        <Button variant="outline" onClick={() => show({ title: 'Event has been created', position })}>
+        <Button key={label} variant="outline" onClick={() => show({ title: 'Event has been created', position })}>
           {label}
         </Button>
       ))}

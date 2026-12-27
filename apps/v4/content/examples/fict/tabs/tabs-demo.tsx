@@ -12,10 +12,10 @@ export default function TabsDemoExample() {
   return (
     <Tabs defaultValue="overview" class="w-[400px]">
       <TabsList>
-        {tabs.map(([value, label]) => <TabsTrigger value={value}>{label}</TabsTrigger>)}
+        {tabs.map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}
       </TabsList>
       {tabs.map(([value, label, description, content]) => (
-        <TabsContent value={value}>
+        <TabsContent key={value} value={value}>
           <Card>
             <CardHeader><CardTitle>{label}</CardTitle><CardDescription>{description}</CardDescription></CardHeader>
             <CardContent class="text-sm text-muted-foreground">{content}</CardContent>

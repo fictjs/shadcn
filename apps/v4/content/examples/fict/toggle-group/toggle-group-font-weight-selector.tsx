@@ -12,7 +12,7 @@ export default function ToggleGroupFontWeightSelectorExample() {
       <FieldLabel>Font Weight</FieldLabel>
       <ToggleGroup type="single" value={fontWeight} onValueChange={value => { if (value) fontWeight = value as typeof fontWeight }} variant="outline" spacing={2} size="lg">
         {weights.map(value => (
-          <ToggleGroupItem value={value} aria-label={value[0].toUpperCase() + value.slice(1)} class="flex size-16 flex-col items-center justify-center rounded-xl">
+          <ToggleGroupItem key={value} value={value} aria-label={value[0].toUpperCase() + value.slice(1)} class="flex size-16 flex-col items-center justify-center rounded-xl">
             <span class={`text-2xl leading-none font-${value}`}>Aa</span>
             <span class="text-xs text-muted-foreground">{value[0].toUpperCase() + value.slice(1)}</span>
           </ToggleGroupItem>

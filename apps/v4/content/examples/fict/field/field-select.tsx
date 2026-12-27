@@ -5,6 +5,6 @@ const departments = ['Engineering', 'Design', 'Marketing', 'Sales', 'Customer Su
 
 export default function FieldSelectExample() {
   return (
-    <Field class="w-80"><FieldLabel for="department">Department</FieldLabel><Select><SelectTrigger id="department"><SelectValue placeholder="Choose department" /></SelectTrigger><SelectContent>{departments.map(department => <SelectItem value={department.toLowerCase().replaceAll(' ', '-')}>{department}</SelectItem>)}</SelectContent></Select><FieldDescription>Select your department or area of work.</FieldDescription></Field>
+    <Field class="w-80"><FieldLabel for="department">Department</FieldLabel><Select><SelectTrigger id="department"><SelectValue placeholder="Choose department" /></SelectTrigger><SelectContent>{departments.map(department => <SelectItem key={department} value={department.toLowerCase().replaceAll(' ', '-')}>{department}</SelectItem>)}</SelectContent></Select><FieldDescription>Select your department or area of work.</FieldDescription></Field>
   )
 }

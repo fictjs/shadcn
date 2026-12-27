@@ -25,6 +25,6 @@ const countries = [
 
 export default function ComboboxCustomExample() {
   return (
-    <Combobox><ComboboxInput placeholder="Search countries..." /><ComboboxContent><ComboboxEmpty>No countries found.</ComboboxEmpty><ComboboxList>{countries.map(([value, label, description]) => <ComboboxItem value={value}><Item size="xs" class="p-0"><ItemContent><ItemTitle>{label}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item></ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>
+    <Combobox><ComboboxInput placeholder="Search countries..." /><ComboboxContent><ComboboxEmpty>No countries found.</ComboboxEmpty><ComboboxList>{countries.map(([value, label, description]) => <ComboboxItem key={value} value={value}><Item size="xs" class="p-0"><ItemContent><ItemTitle>{label}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item></ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>
   )
 }

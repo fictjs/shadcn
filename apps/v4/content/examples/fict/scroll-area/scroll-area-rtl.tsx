@@ -18,7 +18,7 @@ export default function ScrollAreaRtlExample() {
       <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}>
         <option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option>
       </select>
-      <ScrollArea dir={text().dir} class="h-72 w-48"><ScrollAreaViewport><div class="p-4"><h4 class="mb-4 text-sm font-medium">{text().tags}</h4>{tags.map(tag => <div class="border-b py-2 text-sm">{tag}</div>)}</div></ScrollAreaViewport><ScrollBar /></ScrollArea>
+      <ScrollArea dir={text().dir} class="h-72 w-48"><ScrollAreaViewport><div class="p-4"><h4 class="mb-4 text-sm font-medium">{text().tags}</h4>{tags.map(tag => <div key={tag} class="border-b py-2 text-sm">{tag}</div>)}</div></ScrollAreaViewport><ScrollBar /></ScrollArea>
     </div>
   )
 }

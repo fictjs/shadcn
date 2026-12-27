@@ -51,10 +51,10 @@ export default function SelectScrollableExample() {
       </SelectTrigger>
       <SelectContent>
         {Object.entries(zones).map(([region, items]) => (
-          <SelectGroup>
+          <SelectGroup key={region}>
             <SelectLabel>{region}</SelectLabel>
             {items.map((item, index) => (
-              <SelectItem value={`${region}-${index}`}>{item}</SelectItem>
+              <SelectItem key={item} value={`${region}-${index}`}>{item}</SelectItem>
             ))}
           </SelectGroup>
         ))}

@@ -7,6 +7,6 @@ const people = [['shadcn', 'shadcn@vercel.com'], ['maxleiter', 'maxleiter@vercel
 
 export default function ItemDropdownExample() {
   return (
-    <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline">Select⌄</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{people.map(([name, email]) => <DropdownMenuItem><Item size="xs"><ItemMedia><Avatar><AvatarImage src={`https://github.com/${name}.png`} alt={name} /><AvatarFallback>{name.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>{name}</ItemTitle><ItemDescription>{email}</ItemDescription></ItemContent></Item></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
+    <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline">Select⌄</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{people.map(([name, email]) => <DropdownMenuItem key={email}><Item size="xs"><ItemMedia><Avatar><AvatarImage src={`https://github.com/${name}.png`} alt={name} /><AvatarFallback>{name.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>{name}</ItemTitle><ItemDescription>{email}</ItemDescription></ItemContent></Item></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
   )
 }

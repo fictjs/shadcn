@@ -41,7 +41,7 @@ function Links(props: { items: string[][] }) {
   return (
     <ul class="grid gap-3 p-4">
       {props.items.map(([title, description, href]) => (
-        <li>
+        <li key={href}>
           <NavigationMenuLink href={href}>
             <strong class="block">{title}</strong>
             <small>{description}</small>

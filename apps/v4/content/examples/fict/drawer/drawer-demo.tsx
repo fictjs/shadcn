@@ -21,7 +21,7 @@ export default function DrawerDemoExample() {
               <Button variant="outline" size="icon" onClick={() => adjust(10)} disabled={goal >= 400} aria-label="Increase">+</Button>
             </div>
             <div class="mt-3 flex h-[120px] items-end gap-1" aria-label="Recent activity">
-              {activity.map(value => <span class="flex-1 bg-primary" style={{ height: `${value / 4}%` }} />)}
+              {activity.map((value, index) => <span key={index} class="flex-1 bg-primary" style={{ height: `${value / 4}%` }} />)}
             </div>
           </div>
           <DrawerFooter><Button>Submit</Button><DrawerClose asChild><Button variant="outline">Cancel</Button></DrawerClose></DrawerFooter>

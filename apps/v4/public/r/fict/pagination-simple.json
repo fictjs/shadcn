@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/examples/pagination-simple.tsx",
-      "content": "import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination'\n\nexport default function PaginationSimpleExample() {\n  return <Pagination><PaginationContent>{[1, 2, 3, 4, 5].map(page => <PaginationItem><PaginationLink href=\"#\" isActive={page === 2}>{page}</PaginationLink></PaginationItem>)}</PaginationContent></Pagination>\n}\n",
+      "content": "import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination'\n\nexport default function PaginationSimpleExample() {\n  return <Pagination><PaginationContent>{[1, 2, 3, 4, 5].map(page => <PaginationItem key={page}><PaginationLink href=\"#\" isActive={page === 2}>{page}</PaginationLink></PaginationItem>)}</PaginationContent></Pagination>\n}\n",
       "type": "registry:page"
     }
   ]

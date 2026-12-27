@@ -13,7 +13,7 @@ export default function RadioGroupFieldsetExample() {
           ['yearly', 'Yearly ($99.99/year)'],
           ['lifetime', 'Lifetime ($299.99)'],
         ].map(([value, label]) => (
-          <label class="flex items-center gap-3">
+          <label key={value} class="flex items-center gap-3">
             <RadioGroupItem value={value} />
             {label}
           </label>

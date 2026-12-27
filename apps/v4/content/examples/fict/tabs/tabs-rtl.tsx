@@ -41,9 +41,9 @@ export default function TabsRtlExample() {
         <option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option>
       </select>
       <Tabs defaultValue="overview" class="w-full max-w-sm" dir={locale.dir}>
-        <TabsList>{locale.tabs.map(([value, label]) => <TabsTrigger value={value}>{label}</TabsTrigger>)}</TabsList>
+        <TabsList>{locale.tabs.map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}</TabsList>
         {locale.tabs.map(([value, label, description, content]) => (
-          <TabsContent value={value}>
+          <TabsContent key={value} value={value}>
             <Card dir={locale.dir}>
               <CardHeader><CardTitle>{label}</CardTitle><CardDescription>{description}</CardDescription></CardHeader>
               <CardContent class="text-sm text-muted-foreground">{content}</CardContent>

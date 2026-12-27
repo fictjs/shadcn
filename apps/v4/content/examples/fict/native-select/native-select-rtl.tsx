@@ -51,7 +51,7 @@ export default function NativeSelectRtlExample() {
       </select>
       <NativeSelect dir={text().dir}>
         {text().options.map(([value, label]) => (
-          <NativeSelectOption value={value}>{label}</NativeSelectOption>
+          <NativeSelectOption key={value} value={value}>{label}</NativeSelectOption>
         ))}
       </NativeSelect>
     </div>

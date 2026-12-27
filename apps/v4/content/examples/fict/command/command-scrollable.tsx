@@ -12,7 +12,7 @@ export default function CommandScrollableExample() {
   return (
     <Command>
       <CommandTrigger class="rounded-md border px-4 py-2">Open Menu</CommandTrigger>
-      <CommandDialog aria-label="Command Palette"><CommandInput placeholder="Type a command or search..." /><CommandList class="max-h-72"><CommandEmpty>No results found.</CommandEmpty>{groups.map(([heading, items]) => <CommandGroup heading={heading}>{items.map(item => <CommandItem value={item.toLowerCase().replaceAll(' ', '-')}>{item}</CommandItem>)}</CommandGroup>)}</CommandList></CommandDialog>
+      <CommandDialog aria-label="Command Palette"><CommandInput placeholder="Type a command or search..." /><CommandList class="max-h-72"><CommandEmpty>No results found.</CommandEmpty>{groups.map(([heading, items]) => <CommandGroup key={heading} heading={heading}>{items.map(item => <CommandItem key={item} value={item.toLowerCase().replaceAll(' ', '-')}>{item}</CommandItem>)}</CommandGroup>)}</CommandList></CommandDialog>
     </Command>
   )
 }

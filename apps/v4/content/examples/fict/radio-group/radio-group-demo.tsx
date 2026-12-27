@@ -8,7 +8,7 @@ export default function RadioGroupDemoExample() {
         ['comfortable', 'Comfortable'],
         ['compact', 'Compact'],
       ].map(([value, label]) => (
-        <label class="flex items-center gap-3">
+        <label key={value} class="flex items-center gap-3">
           <RadioGroupItem value={value} />
           {label}
         </label>

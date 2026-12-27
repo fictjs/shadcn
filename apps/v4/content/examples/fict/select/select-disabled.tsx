@@ -16,7 +16,7 @@ export default function SelectDisabledExample() {
       <SelectContent>
         <SelectGroup>
           {['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple'].map(fruit => (
-            <SelectItem value={fruit.toLowerCase()} disabled={fruit === 'Grapes'}>
+            <SelectItem key={fruit} value={fruit.toLowerCase()} disabled={fruit === 'Grapes'}>
               {fruit}
             </SelectItem>
           ))}

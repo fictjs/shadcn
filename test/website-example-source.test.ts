@@ -453,7 +453,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect(loadDrawer('drawer-scrollable-content')).toContain('<Drawer direction="right">')
     expect(loadDrawer('drawer-scrollable-content')).toContain('Array.from({ length: 10 }')
     expect(loadDrawer('drawer-sides')).toContain("const sides = ['top', 'right', 'bottom', 'left'] as const")
-    expect(loadDrawer('drawer-sides')).toContain('<Drawer direction={side}>')
+    expect(loadDrawer('drawer-sides')).toContain('<Drawer key={side} direction={side}>')
     expect(loadDrawer('drawer-dialog')).toContain('<div class="hidden md:block">')
     expect(loadDrawer('drawer-dialog')).toContain('<div class="md:hidden">')
     expect(loadDrawer('drawer-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
@@ -702,7 +702,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     const loadCombobox = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'combobox', previewName })!
     for (const previewName of ['combobox-demo', 'combobox-basic']) expect(loadCombobox(previewName)).toContain("['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']")
     expect(loadCombobox('combobox-multiple')).toContain("multiple autoHighlight defaultValue={['Next.js']}")
-    expect(loadCombobox('combobox-multiple')).toContain('<ComboboxChip value={value}>')
+    expect(loadCombobox('combobox-multiple')).toContain('<ComboboxChip key={value} value={value}>')
     expect(loadCombobox('combobox-clear')).toContain('showClear')
     expect(loadCombobox('combobox-groups')).toContain('<ComboboxLabel>{group}</ComboboxLabel>')
     expect(loadCombobox('combobox-groups')).toContain('<ComboboxSeparator />')
@@ -1024,7 +1024,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect(source).toContain("{ title: 'Models', items: ['Genesis', 'Explorer', 'Quantum'] }")
     expect(source).toContain("event.ctrlKey && event.key === 'b'")
     expect(source).toContain('Acme Inc')
-    expect(source).toContain('<SidebarLink href="#">{item}</SidebarLink>')
+    expect(source).toContain('<SidebarLink key={item} href="#">{item}</SidebarLink>')
   })
 
   it('keeps every Typography source aligned with its rendered preview', () => {

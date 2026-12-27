@@ -69,7 +69,7 @@ export default function NavigationMenuRtlExample() {
             <NavigationMenuContent>
               <ul class="grid gap-3 p-4">
                 {text().links.map(([title, description]) => (
-                  <li>
+                  <li key={title}>
                     <NavigationMenuLink href="/docs">
                       <strong class="block">{title}</strong>
                       <small>{description}</small>
@@ -81,7 +81,7 @@ export default function NavigationMenuRtlExample() {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>{text().components}</NavigationMenuTrigger>
-            <NavigationMenuContent><ul class="grid gap-3 p-4">{text().componentLinks.map(([title, description]) => <li><NavigationMenuLink href="/docs/components"><strong class="block">{title}</strong><small>{description}</small></NavigationMenuLink></li>)}</ul></NavigationMenuContent>
+            <NavigationMenuContent><ul class="grid gap-3 p-4">{text().componentLinks.map(([title, description]) => <li key={title}><NavigationMenuLink href="/docs/components"><strong class="block">{title}</strong><small>{description}</small></NavigationMenuLink></li>)}</ul></NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink href="/docs">{text().docs}</NavigationMenuLink>

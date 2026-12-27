@@ -5,7 +5,7 @@ export default function PopoverAlignmentsExample() {
   return (
     <div class="flex gap-6">
       {(['start', 'center', 'end'] as const).map(align => (
-        <Popover>
+        <Popover key={align}>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm">
               {align[0].toUpperCase() + align.slice(1)}

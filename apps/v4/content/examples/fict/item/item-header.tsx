@@ -4,6 +4,6 @@ const models = [['v0-1.5-sm', 'Everyday tasks and UI generation.', 'https://imag
 
 export default function ItemHeaderExample() {
   return (
-    <div class="grid grid-cols-3 gap-3">{models.map(([name, description, image]) => <Item variant="outline" class="block p-0"><ItemHeader><img class="aspect-video w-full object-cover" src={image} alt={name} /></ItemHeader><ItemContent class="p-4"><ItemTitle>{name}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</div>
+    <div class="grid grid-cols-3 gap-3">{models.map(([name, description, image]) => <Item key={name} variant="outline" class="block p-0"><ItemHeader><img class="aspect-video w-full object-cover" src={image} alt={name} /></ItemHeader><ItemContent class="p-4"><ItemTitle>{name}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</div>
   )
 }

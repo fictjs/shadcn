@@ -47,7 +47,7 @@ export default function PopoverRtlExample() {
       </select>
       <div class="flex flex-wrap justify-center gap-2" dir={text().dir}>
         {(['left', 'top', 'bottom', 'right'] as const).map(side => (
-          <Popover>
+          <Popover key={side}>
             <PopoverTrigger asChild>
               <Button variant="outline">{text().sides[side]}</Button>
             </PopoverTrigger>

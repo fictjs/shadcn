@@ -22,8 +22,8 @@ export default function TableRtlExample() {
       </select>
       <Table dir={t.dir}>
         <TableCaption>{t.caption}</TableCaption>
-        <TableHeader><TableRow>{t.headings.map(heading => <TableHead>{heading}</TableHead>)}</TableRow></TableHeader>
-        <TableBody>{invoices.map(invoice => <TableRow><TableCell class="font-medium">{invoice[0]}</TableCell><TableCell>{t.statuses[invoice[1]]}</TableCell><TableCell>{t.methods[invoice[2]]}</TableCell><TableCell class="text-right">{invoice[3]}</TableCell></TableRow>)}</TableBody>
+        <TableHeader><TableRow>{t.headings.map(heading => <TableHead key={heading}>{heading}</TableHead>)}</TableRow></TableHeader>
+        <TableBody>{invoices.map(invoice => <TableRow key={invoice[0]}><TableCell class="font-medium">{invoice[0]}</TableCell><TableCell>{t.statuses[invoice[1]]}</TableCell><TableCell>{t.methods[invoice[2]]}</TableCell><TableCell class="text-right">{invoice[3]}</TableCell></TableRow>)}</TableBody>
         <TableFooter><TableRow><TableCell colSpan={3}>{t.total}</TableCell><TableCell class="text-right">$2,500.00</TableCell></TableRow></TableFooter>
       </Table>
     </div>

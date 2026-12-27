@@ -21,7 +21,7 @@ export default function TooltipRtlExample() {
       <TooltipProvider>
         <div class="flex flex-wrap gap-2" dir={t.dir}>
           {sides.map(side => (
-            <Tooltip>
+            <Tooltip key={side}>
               <TooltipTrigger asChild><Button variant="outline" class="w-fit capitalize">{t[side]}</Button></TooltipTrigger>
               <TooltipContent side={side} dir={t.dir}>{t.content}</TooltipContent>
             </Tooltip>

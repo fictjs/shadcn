@@ -45,7 +45,7 @@ export default function RadioGroupRtlExample() {
       </select>
       <RadioGroup defaultValue="comfortable" class="grid gap-4" dir={text().dir}>
         {text().options.map(([value, label, description]) => (
-          <label class="flex items-start gap-3">
+          <label key={value} class="flex items-start gap-3">
             <RadioGroupItem value={value} dir={text().dir} />
             <span>
               <strong class="block">{label}</strong>

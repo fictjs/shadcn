@@ -33,7 +33,7 @@ export default function SelectAlignItemExample() {
         <SelectContent position={aligned ? 'item-aligned' : 'popper'}>
           <SelectGroup>
             {['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple'].map(fruit => (
-              <SelectItem value={fruit.toLowerCase()}>{fruit}</SelectItem>
+              <SelectItem key={fruit} value={fruit.toLowerCase()}>{fruit}</SelectItem>
             ))}
           </SelectGroup>
         </SelectContent>

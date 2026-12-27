@@ -37,7 +37,7 @@ export default function AccordionRtlExample() {
       </select>
       <Accordion type="single" collapsible defaultValue="item-1" dir={direction()} class="max-w-md">
         {translations[language].map((item, index) => (
-          <AccordionItem value={`item-${index + 1}`}>
+          <AccordionItem key={item[0]} value={`item-${index + 1}`}>
             <AccordionTrigger>{item[0]}</AccordionTrigger>
             <AccordionContent>{item[1]}</AccordionContent>
           </AccordionItem>

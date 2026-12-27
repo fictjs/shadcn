@@ -17,8 +17,8 @@ export default function ComboboxRtlExample() {
       <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <FieldLabel>{text().label}</FieldLabel>
       <Combobox multiple autoHighlight defaultValue={['technology']}>
-        <ComboboxChips><ComboboxValue>{values => <>{values.map(value => <ComboboxChip value={value}>{text().values[['technology', 'design', 'business'].indexOf(value)]}</ComboboxChip>)}<ComboboxChipsInput placeholder={text().placeholder} /></>}</ComboboxValue></ComboboxChips>
-        <ComboboxContent dir={text().dir}><ComboboxEmpty>{text().empty}</ComboboxEmpty><ComboboxList>{['technology', 'design', 'business'].map((value, index) => <ComboboxItem value={value}>{text().values[index]}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+        <ComboboxChips><ComboboxValue>{values => <>{values.map(value => <ComboboxChip key={value} value={value}>{text().values[['technology', 'design', 'business'].indexOf(value)]}</ComboboxChip>)}<ComboboxChipsInput placeholder={text().placeholder} /></>}</ComboboxValue></ComboboxChips>
+        <ComboboxContent dir={text().dir}><ComboboxEmpty>{text().empty}</ComboboxEmpty><ComboboxList>{['technology', 'design', 'business'].map((value, index) => <ComboboxItem key={value} value={value}>{text().values[index]}</ComboboxItem>)}</ComboboxList></ComboboxContent>
       </Combobox>
     </Field>
   )

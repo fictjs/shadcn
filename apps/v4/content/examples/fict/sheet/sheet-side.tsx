@@ -16,7 +16,7 @@ export default function SheetSideExample() {
   return (
     <div class="flex flex-wrap gap-2">
       {sides.map(side => (
-        <Sheet>
+        <Sheet key={side}>
           <SheetTrigger asChild><Button variant="outline" class="capitalize">{side}</Button></SheetTrigger>
           <SheetContent side={side} class="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]">
             <SheetClose class="absolute right-4 top-4" aria-label="Close">×</SheetClose>

@@ -7,7 +7,7 @@ export default function DrawerSidesExample() {
   return (
     <div class="flex flex-wrap gap-2">
       {sides.map(side => (
-        <Drawer direction={side}>
+        <Drawer key={side} direction={side}>
           <DrawerTrigger asChild><Button variant="outline" class="capitalize">{side}</Button></DrawerTrigger>
           <DrawerContent>
             <DrawerHeader><DrawerTitle>Move Goal</DrawerTitle><DrawerDescription>Set your daily activity goal.</DrawerDescription></DrawerHeader>

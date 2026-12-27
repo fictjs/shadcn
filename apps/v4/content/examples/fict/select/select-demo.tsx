@@ -18,7 +18,7 @@ export default function SelectDemoExample() {
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple'].map(fruit => (
-            <SelectItem value={fruit.toLowerCase()}>{fruit}</SelectItem>
+            <SelectItem key={fruit} value={fruit.toLowerCase()}>{fruit}</SelectItem>
           ))}
         </SelectGroup>
       </SelectContent>

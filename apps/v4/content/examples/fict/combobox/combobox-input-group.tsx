@@ -12,6 +12,6 @@ function GlobeIcon() {
 
 export default function ComboboxInputGroupExample() {
   return (
-    <Combobox><ComboboxInput placeholder="Select a timezone"><GlobeIcon /></ComboboxInput><ComboboxContent class="w-60"><ComboboxList>{timezones.map(([group, items]) => <ComboboxGroup><ComboboxLabel>{group}</ComboboxLabel>{items.map(item => <ComboboxItem value={item}>{item}</ComboboxItem>)}</ComboboxGroup>)}</ComboboxList></ComboboxContent></Combobox>
+    <Combobox><ComboboxInput placeholder="Select a timezone"><GlobeIcon /></ComboboxInput><ComboboxContent class="w-60"><ComboboxList>{timezones.map(([group, items]) => <ComboboxGroup key={group}><ComboboxLabel>{group}</ComboboxLabel>{items.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxGroup>)}</ComboboxList></ComboboxContent></Combobox>
   )
 }

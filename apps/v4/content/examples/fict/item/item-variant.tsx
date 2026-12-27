@@ -4,6 +4,6 @@ const variants = [['default', 'Default Variant', 'Transparent background with no
 
 export default function ItemVariantExample() {
   return (
-    <ItemGroup class="w-md">{variants.map(([variant, title, description]) => <Item variant={variant}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>
+    <ItemGroup class="w-md">{variants.map(([variant, title, description]) => <Item key={variant} variant={variant}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>
   )
 }

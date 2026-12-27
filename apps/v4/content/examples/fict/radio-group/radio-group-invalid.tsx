@@ -13,7 +13,7 @@ export default function RadioGroupInvalidExample() {
           ['sms', 'SMS only'],
           ['both', 'Both Email & SMS'],
         ].map(([value, label]) => (
-          <label class="flex items-center gap-3 text-destructive">
+          <label key={value} class="flex items-center gap-3 text-destructive">
             <RadioGroupItem value={value} aria-invalid="true" />
             {label}
           </label>

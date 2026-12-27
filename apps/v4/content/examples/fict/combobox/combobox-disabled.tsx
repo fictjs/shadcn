@@ -4,6 +4,6 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as cons
 
 export default function ComboboxDisabledExample() {
   return (
-    <Combobox><ComboboxInput placeholder="Select a framework" disabled /><ComboboxContent><ComboboxList>{frameworks.map(item => <ComboboxItem value={item}>{item}</ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>
+    <Combobox><ComboboxInput placeholder="Select a framework" disabled /><ComboboxContent><ComboboxList>{frameworks.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>
   )
 }

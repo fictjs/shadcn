@@ -43,7 +43,7 @@ export default function AlertRtlExample() {
       </select>
       <div class="grid gap-4" dir={direction()}>
         {translations[language].map(([title, description]) => (
-          <Alert>
+          <Alert key={title}>
             <AlertTitle>{title}</AlertTitle>
             <AlertDescription>{description}</AlertDescription>
           </Alert>

@@ -19,11 +19,11 @@ export default function TypographyRtlExample() {
         <h2 class="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">{t.plan}</h2>
         <blockquote class="mt-6 border-s-2 ps-6 italic">{t.quote}</blockquote>
         <h3 class="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">{t.jokeTax}</h3>
-        <ul class="my-6 ms-6 list-disc [&>li]:mt-2">{t.levels.map(level => <li>{level}</li>)}</ul>
+        <ul class="my-6 ms-6 list-disc [&>li]:mt-2">{t.levels.map(level => <li key={level}>{level}</li>)}</ul>
         <h3 class="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">{t.revolt}</h3>
         <p class="leading-7 [&:not(:first-child)]:mt-6">{t.lead}</p>
         <h3 class="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">{t.people}</h3>
-        <div class="my-6 w-full overflow-y-auto"><table class="w-full"><thead><tr><th class="border px-4 py-2 text-start font-bold">{t.treasury[0]}</th><th class="border px-4 py-2 text-start font-bold">{t.happiness[0]}</th></tr></thead><tbody>{[1, 2, 3].map(index => <tr><td class="border px-4 py-2 text-start">{t.treasury[index]}</td><td class="border px-4 py-2 text-start">{t.happiness[index]}</td></tr>)}</tbody></table></div>
+        <div class="my-6 w-full overflow-y-auto"><table class="w-full"><thead><tr><th class="border px-4 py-2 text-start font-bold">{t.treasury[0]}</th><th class="border px-4 py-2 text-start font-bold">{t.happiness[0]}</th></tr></thead><tbody>{[1, 2, 3].map(index => <tr key={index}><td class="border px-4 py-2 text-start">{t.treasury[index]}</td><td class="border px-4 py-2 text-start">{t.happiness[index]}</td></tr>)}</tbody></table></div>
       </article>
     </div>
   )

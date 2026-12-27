@@ -1,4 +1,4 @@
-import { $state } from 'fict'
+import { $state, Fragment } from 'fict'
 import {
   Select,
   SelectContent,
@@ -112,15 +112,15 @@ export default function SelectRtlExample() {
         </SelectTrigger>
         <SelectContent dir={text().dir}>
           {text().groups.map(([label, items], groupIndex) => (
-            <>
+            <Fragment key={label}>
               <SelectGroup>
                 <SelectLabel>{label}</SelectLabel>
                 {items.map(([itemValue, itemLabel]) => (
-                  <SelectItem value={itemValue}>{itemLabel}</SelectItem>
+                  <SelectItem key={itemValue} value={itemValue}>{itemLabel}</SelectItem>
                 ))}
               </SelectGroup>
               {groupIndex === 0 ? <SelectSeparator /> : null}
-            </>
+            </Fragment>
           ))}
         </SelectContent>
       </Select>

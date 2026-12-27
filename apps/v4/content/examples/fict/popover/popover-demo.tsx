@@ -27,7 +27,7 @@ export default function PopoverDemoExample() {
             ['height', 'Height', '25px'],
             ['max-height', 'Max. height', 'none'],
           ].map(([id, label, value]) => (
-            <label for={id} class="grid grid-cols-3 items-center gap-4">
+            <label key={id} for={id} class="grid grid-cols-3 items-center gap-4">
               {label}
               <Input id={id} defaultValue={value} class="col-span-2 h-8" />
             </label>

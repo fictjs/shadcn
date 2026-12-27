@@ -13,7 +13,7 @@ export default function TableActionsExample() {
     <Table>
       <TableHeader><TableRow><TableHead>Product</TableHead><TableHead>Price</TableHead><TableHead class="text-right">Actions</TableHead></TableRow></TableHeader>
       <TableBody>{products.map(([product, price]) => (
-        <TableRow>
+        <TableRow key={product}>
           <TableCell class="font-medium">{product}</TableCell><TableCell>{price}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>

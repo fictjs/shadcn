@@ -30,7 +30,7 @@ export default function AlertDialogRtlExample() {
       <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <div class="flex gap-2">
         {translations[language].map(([trigger, title, description, cancel, action, small]) => (
-          <AlertDialog>
+          <AlertDialog key={trigger}>
             <AlertDialogTrigger asChild><Button variant="outline">{trigger}</Button></AlertDialogTrigger>
             <AlertDialogContent size={small ? 'sm' : 'default'} dir={direction()}>
               <AlertDialogHeader>{small ? <AlertDialogMedia><BluetoothIcon /></AlertDialogMedia> : null}<AlertDialogTitle>{title}</AlertDialogTitle><AlertDialogDescription>{description}</AlertDialogDescription></AlertDialogHeader>

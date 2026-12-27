@@ -19,14 +19,14 @@ export default function SelectGroupsExample() {
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple'].map(item => (
-            <SelectItem value={item.toLowerCase()}>{item}</SelectItem>
+            <SelectItem key={item} value={item.toLowerCase()}>{item}</SelectItem>
           ))}
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
           <SelectLabel>Vegetables</SelectLabel>
           {['Carrot', 'Broccoli', 'Spinach'].map(item => (
-            <SelectItem value={item.toLowerCase()}>{item}</SelectItem>
+            <SelectItem key={item} value={item.toLowerCase()}>{item}</SelectItem>
           ))}
         </SelectGroup>
       </SelectContent>
