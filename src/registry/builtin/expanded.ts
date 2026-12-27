@@ -721,7 +721,7 @@ export function Carousel(props: CarouselProps) {
       aria-roledescription='carousel'
       tabIndex={0}
       class={cn('group/carousel relative w-full', className)}
-      onKeyDown={(event: KeyboardEvent) => {
+      onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented || !api) return
         const previousKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft'
@@ -731,8 +731,8 @@ export function Carousel(props: CarouselProps) {
         else if (event.key === 'Home') api.scrollTo(0)
         else if (event.key === 'End') api.scrollTo(api.scrollSnapList().length - 1)
       }}
-      onMouseEnter={(event: MouseEvent) => { onMouseEnter?.(event); if (stopOnInteraction) stopAutoplay() }}
-      onMouseLeave={(event: MouseEvent) => { onMouseLeave?.(event); if (stopOnInteraction) startAutoplay() }}
+      onMouseEnter={event => { onMouseEnter?.(event); if (stopOnInteraction) stopAutoplay() }}
+      onMouseLeave={event => { onMouseLeave?.(event); if (stopOnInteraction) startAutoplay() }}
       {...rest}
     />
   )
@@ -762,7 +762,7 @@ function carouselButton(props: ButtonProps, direction: -1 | 1) {
         previous ? 'group-data-[orientation=vertical]/carousel:top-2' : 'group-data-[orientation=vertical]/carousel:bottom-2 group-data-[orientation=vertical]/carousel:top-auto',
         className,
       )}
-      onClick={(event: MouseEvent) => {
+      onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
         const root = carouselRoot(event.currentTarget)
