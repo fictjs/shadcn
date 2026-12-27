@@ -47,18 +47,20 @@ const buttonVariants = cva(
   },
 )
 
-type ButtonProps = JSX.IntrinsicElements['button'] & VariantProps<typeof buttonVariants> & {
-  asChild?: boolean
-}
+type ButtonProps = VariantProps<typeof buttonVariants> & (
+  | (JSX.IntrinsicElements['button'] & { asChild?: false })
+  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
+)
 
 export function Button(props: ButtonProps) {
-  const { asChild, class: className, variant, size, ...rest } = props
-  const classValue = cn(buttonVariants({ variant, size }), className)
-
-  if (asChild) {
+  if (props.asChild) {
+    const { asChild, class: className, variant, size, ...rest } = props
+    const classValue = cn(buttonVariants({ variant, size }), className)
     return <Slot.Root class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
   }
 
+  const { asChild, class: className, variant, size, ...rest } = props
+  const classValue = cn(buttonVariants({ variant, size }), className)
   return <button class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
 }
 
@@ -102,18 +104,20 @@ const badgeVariants = cva(
   },
 )
 
-type BadgeProps = JSX.IntrinsicElements['span'] & VariantProps<typeof badgeVariants> & {
-  asChild?: boolean
-}
+type BadgeProps = VariantProps<typeof badgeVariants> & (
+  | (JSX.IntrinsicElements['span'] & { asChild?: false })
+  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
+)
 
 export function Badge(props: BadgeProps) {
-  const { asChild, class: className, variant = 'default', ...rest } = props
-  const classValue = cn(badgeVariants({ variant }), className)
-
-  if (asChild) {
+  if (props.asChild) {
+    const { asChild, class: className, variant = 'default', ...rest } = props
+    const classValue = cn(badgeVariants({ variant }), className)
     return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest} />
   }
 
+  const { asChild, class: className, variant = 'default', ...rest } = props
+  const classValue = cn(badgeVariants({ variant }), className)
   return <span class={classValue} data-slot='badge' data-variant={variant} {...rest} />
 }
 
@@ -344,10 +348,7 @@ export function Skeleton(props: SkeletonProps) {
 
 import { cn } from '${context.imports.cn}'
 
-type LabelProps = {
-  class?: string
-  [key: string]: unknown
-}
+type LabelProps = Parameters<typeof LabelPrimitive.Root>[0]
 
 export function Label(props: LabelProps) {
   const { class: className, ...rest } = props

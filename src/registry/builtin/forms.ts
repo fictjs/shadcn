@@ -54,8 +54,7 @@ export function Checkbox(props: CheckboxProps) {
     files: [
       {
         path: '{{componentsDir}}/radio-group.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { RadioGroup as RadioGroupPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { RadioGroup as RadioGroupPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -64,11 +63,8 @@ type GroupProps = {
   [key: string]: unknown
 }
 
-type ItemProps = {
-  class?: string
+type ItemProps = Parameters<typeof RadioGroupPrimitive.Item>[0] & {
   indicatorClass?: string
-  children?: FictNode
-  [key: string]: unknown
 }
 
 export function RadioGroup(props: GroupProps) {
@@ -216,7 +212,7 @@ export function SelectSeparator(props: GenericProps) {
   return <SelectPrimitive.Separator class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
 }
 
-export function SelectItem(props: GenericProps) {
+export function SelectItem(props: Parameters<typeof SelectPrimitive.Item>[0]) {
   const { class: className, children, ...rest } = props
   return (
     <SelectPrimitive.Item
@@ -630,27 +626,25 @@ export { toggleVariants }
         path: '{{componentsDir}}/toggle-group.tsx',
         content: context => `import { ToggleGroup as ToggleGroupPrimitive } from '@fictjs/radix-ui'
 import { createContext, useContext } from 'fict'
-import type { FictNode } from 'fict'
 
 import { cn } from '${context.imports.cn}'
 import { toggleVariants } from '${context.uiImport('toggle')}'
 
-type GroupProps = {
+type GroupProps = (
+  | Omit<ToggleGroupPrimitive.ToggleGroupSingleProps, 'style'>
+  | Omit<ToggleGroupPrimitive.ToggleGroupMultipleProps, 'style'>
+) & {
   class?: string
-  children?: FictNode
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
   spacing?: number
   style?: Record<string, string | number>
-  [key: string]: unknown
 }
 
-type ItemProps = {
+type ItemProps = Parameters<typeof ToggleGroupPrimitive.Item>[0] & {
   class?: string
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
-  children?: FictNode
-  [key: string]: unknown
 }
 
 type ToggleGroupContextValue = Pick<GroupProps, 'variant' | 'size' | 'spacing'>

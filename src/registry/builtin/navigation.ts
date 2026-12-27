@@ -67,7 +67,7 @@ export function DropdownMenuCheckboxItem(props: GenericProps) {
   )
 }
 
-export function DropdownMenuRadioItem(props: GenericProps) {
+export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
   const { class: className, children, ...rest } = props
   return (
     <DropdownMenuPrimitive.RadioItem
@@ -170,7 +170,7 @@ export function ContextMenuCheckboxItem(props: GenericProps) {
   return <ContextMenuPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }
 
-export function ContextMenuRadioItem(props: GenericProps) {
+export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
   const { class: className, ...rest } = props
   return <ContextMenuPrimitive.RadioItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }
@@ -236,6 +236,8 @@ export const MenubarSub = MenubarPrimitive.Sub
 
 type GenericProps = {
   class?: string
+  inset?: boolean
+  variant?: 'default' | 'destructive'
   children?: FictNode
   [key: string]: unknown
 }
@@ -276,7 +278,7 @@ export function MenubarCheckboxItem(props: GenericProps) {
   return <MenubarPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }
 
-export function MenubarRadioItem(props: GenericProps) {
+export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0]) {
   const { class: className, ...rest } = props
   return <MenubarPrimitive.RadioItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }
@@ -342,7 +344,7 @@ export function TabsList(props: GenericProps & { variant?: 'default' | 'line' })
   )
 }
 
-export function TabsTrigger(props: GenericProps) {
+export function TabsTrigger(props: Parameters<typeof TabsPrimitive.Trigger>[0]) {
   const { class: className, ...rest } = props
   return (
     <TabsPrimitive.Trigger
@@ -352,7 +354,7 @@ export function TabsTrigger(props: GenericProps) {
   )
 }
 
-export function TabsContent(props: GenericProps) {
+export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) {
   const { class: className, ...rest } = props
   return <TabsPrimitive.Content class={cn('mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', className)} {...rest} />
 }
@@ -383,7 +385,7 @@ type GenericProps = {
   [key: string]: unknown
 }
 
-export function AccordionItem(props: GenericProps) {
+export function AccordionItem(props: Parameters<typeof AccordionPrimitive.Item>[0]) {
   const { class: className, ...rest } = props
   return <AccordionPrimitive.Item class={cn('border-b', className)} {...rest} />
 }

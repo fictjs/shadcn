@@ -183,8 +183,7 @@ export function AlertDialogCancel(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/popover.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -192,11 +191,7 @@ export const Popover = PopoverPrimitive.Root
 export const PopoverTrigger = PopoverPrimitive.Trigger
 export const PopoverClose = PopoverPrimitive.Close
 
-type PopoverContentProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type PopoverContentProps = Parameters<typeof PopoverPrimitive.Content>[0]
 
 export function PopoverContent(props: PopoverContentProps) {
   const { class: className, sideOffset = 4, ...rest } = props
@@ -237,8 +232,7 @@ export function PopoverDescription(props: PopoverContentProps) {
     files: [
       {
         path: '{{componentsDir}}/tooltip.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -247,11 +241,7 @@ export const Tooltip = TooltipPrimitive.Root
 export const TooltipTrigger = TooltipPrimitive.Trigger
 export const TooltipTriggerEl = TooltipPrimitive.Trigger
 
-type TooltipContentProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type TooltipContentProps = Parameters<typeof TooltipPrimitive.Content>[0]
 
 export function TooltipContent(props: TooltipContentProps) {
   const { class: className, sideOffset = 4, ...rest } = props
@@ -277,19 +267,14 @@ export function TooltipContent(props: TooltipContentProps) {
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
 export const HoverCard = HoverCardPrimitive.Root
 export const HoverCardTriggerEl = HoverCardPrimitive.Trigger
 
-type HoverCardContentProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type HoverCardContentProps = Parameters<typeof HoverCardPrimitive.Content>[0]
 
 export function HoverCardContent(props: HoverCardContentProps) {
   const { class: className, align = 'center', sideOffset = 4, ...rest } = props

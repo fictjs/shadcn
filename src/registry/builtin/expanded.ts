@@ -1897,7 +1897,11 @@ export function ScrollArea(props: GenericProps) {
   return <ScrollAreaPrimitive.Root class={cn('relative overflow-hidden rounded-md border', className)} {...rest} />
 }
 
-export function ScrollBar(props: GenericProps) {
+type ScrollBarProps = Omit<ScrollAreaPrimitive.ScrollAreaScrollbarProps, 'orientation'> & {
+  orientation?: 'horizontal' | 'vertical'
+}
+
+export function ScrollBar(props: ScrollBarProps) {
   const { class: className, orientation = 'vertical', ...rest } = props
   return (
     <ScrollAreaPrimitive.Scrollbar
@@ -1928,7 +1932,7 @@ type NavProps = JSX.IntrinsicElements['nav']
 type ButtonProps = JSX.IntrinsicElements['button']
 type AnchorProps = JSX.IntrinsicElements['a']
 
-export function Sidebar(props: DivProps) {
+export function Sidebar(props: JSX.IntrinsicElements['aside']) {
   const { class: className, ...rest } = props
   return <aside class={cn('flex h-full w-72 flex-col border-r bg-background', className)} {...rest} />
 }
@@ -1948,7 +1952,7 @@ export function SidebarFooter(props: DivProps) {
   return <div class={cn('border-t p-3', className)} {...rest} />
 }
 
-export function SidebarSection(props: DivProps) {
+export function SidebarSection(props: JSX.IntrinsicElements['section']) {
   const { class: className, ...rest } = props
   return <section class={cn('space-y-1', className)} {...rest} />
 }

@@ -65,7 +65,8 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain("import { Slot } from '@fictjs/radix-ui'")
     expect(source).toContain("ghost: 'border-transparent")
     expect(source).toContain("link: 'border-transparent")
-    expect(source).toContain('asChild?: boolean')
+    expect(source).toContain('asChild?: false')
+    expect(source).toContain('asChild: true')
     expect(source).toContain("return <span class={classValue} data-slot='badge'")
   })
 
@@ -389,7 +390,8 @@ describe('builtin registry render completeness', () => {
     for (const size of ['xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg']) {
       expect(source).toContain(`${size.includes('-') ? `'${size}'` : size}:`)
     }
-    expect(source).toContain('asChild?: boolean')
+    expect(source).toContain('asChild?: false')
+    expect(source).toContain('asChild: true')
     expect(source).toContain('<Slot.Root')
     expect(source).toContain("data-slot='button'")
   })
