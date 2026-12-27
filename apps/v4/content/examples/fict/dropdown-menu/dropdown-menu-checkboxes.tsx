@@ -24,7 +24,7 @@ export default function DropdownMenuCheckboxesExample() {
         <DropdownMenuCheckboxItem
           checked={() => statusBar}
           onCheckedChange={value => {
-            statusBar = value
+            statusBar = value === true
           }}
         >
           Status Bar
@@ -35,7 +35,7 @@ export default function DropdownMenuCheckboxesExample() {
         <DropdownMenuCheckboxItem
           checked={() => panel}
           onCheckedChange={value => {
-            panel = value
+            panel = value === true
           }}
         >
           Panel

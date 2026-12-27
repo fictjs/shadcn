@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -7,6 +8,10 @@ import {
 } from '@/components/ui/context-menu'
 
 export default function ContextMenuCheckboxesExample() {
+  let bookmarks = $state(true)
+  let fullUrls = $state(false)
+  let developerTools = $state(true)
+
   return (
     <ContextMenu>
       <ContextMenuTrigger class="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -15,9 +20,15 @@ export default function ContextMenuCheckboxesExample() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuCheckboxItem defaultChecked>Show Bookmarks Bar</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem defaultChecked>Show Developer Tools</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem checked={bookmarks} onCheckedChange={value => { bookmarks = value === true }}>
+            Show Bookmarks Bar
+          </ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem checked={fullUrls} onCheckedChange={value => { fullUrls = value === true }}>
+            Show Full URLs
+          </ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem checked={developerTools} onCheckedChange={value => { developerTools = value === true }}>
+            Show Developer Tools
+          </ContextMenuCheckboxItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

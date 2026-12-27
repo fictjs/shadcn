@@ -55,7 +55,7 @@ export function DropdownMenuItem(props: GenericProps) {
   )
 }
 
-export function DropdownMenuCheckboxItem(props: GenericProps) {
+export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0]) {
   const { class: className, children, ...rest } = props
   return (
     <DropdownMenuPrimitive.CheckboxItem
@@ -165,7 +165,7 @@ export function ContextMenuItem(props: GenericProps) {
   )
 }
 
-export function ContextMenuCheckboxItem(props: GenericProps) {
+export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0]) {
   const { class: className, ...rest } = props
   return <ContextMenuPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }
@@ -273,7 +273,7 @@ export function MenubarItem(props: GenericProps) {
   )
 }
 
-export function MenubarCheckboxItem(props: GenericProps) {
+export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0]) {
   const { class: className, ...rest } = props
   return <MenubarPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
 }

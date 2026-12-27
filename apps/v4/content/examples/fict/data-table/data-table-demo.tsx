@@ -31,7 +31,7 @@ export default function DataTableDemoExample() {
 
   return (
     <div class="grid gap-4">
-      <div class="flex items-center gap-2"><Input aria-label="Filter emails" placeholder="Filter emails..." value={filter} onInput={event => { filter = event.currentTarget.value }} /><DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline">Columns</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{(['status', 'email', 'amount'] as const).map(column => <DropdownMenuCheckboxItem checked={visible[column]} onCheckedChange={checked => { visible = { ...visible, [column]: checked } }}>{column}</DropdownMenuCheckboxItem>)}</DropdownMenuContent></DropdownMenu></div>
+      <div class="flex items-center gap-2"><Input aria-label="Filter emails" placeholder="Filter emails..." value={filter} onInput={event => { filter = event.currentTarget.value }} /><DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline">Columns</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{(['status', 'email', 'amount'] as const).map(column => <DropdownMenuCheckboxItem checked={visible[column]} onCheckedChange={checked => { visible = { ...visible, [column]: checked === true } }}>{column}</DropdownMenuCheckboxItem>)}</DropdownMenuContent></DropdownMenu></div>
       <DataTable columns={columns()} data={rows()} emptyText="No results." />
       <div class="flex items-center justify-between text-sm text-muted-foreground"><span>{selected.length} of {rows().length} row(s) selected.</span><div class="space-x-2"><Button variant="outline" size="sm" disabled>Previous</Button><Button variant="outline" size="sm" disabled>Next</Button></div></div>
     </div>
