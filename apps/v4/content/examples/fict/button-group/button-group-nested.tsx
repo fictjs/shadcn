@@ -1,30 +1,33 @@
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
-import { Input } from '@/components/ui/input'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 export default function ButtonGroupNestedExample() {
   return (
-    <ButtonGroup>
+    <TooltipProvider>
       <ButtonGroup>
-        <Button variant="outline" size="icon">
-          <span aria-hidden="true">•</span>
-        </Button>
+        <ButtonGroup>
+          <Button variant="outline" size="icon" aria-label="Add attachment">
+            <span aria-hidden="true">+</span>
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <InputGroup>
+            <InputGroupInput placeholder="Send a message..." />
+            <InputGroupAddon align="inline-end">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <InputGroupButton aria-label="Voice Mode">
+                    <span aria-hidden="true">•</span>
+                  </InputGroupButton>
+                </TooltipTrigger>
+                <TooltipContent>Voice Mode</TooltipContent>
+              </Tooltip>
+            </InputGroupAddon>
+          </InputGroup>
+        </ButtonGroup>
       </ButtonGroup>
-      <ButtonGroup>
-        <InputGroup>
-          <InputGroupInput placeholder="Send a message..." />
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <InputGroupAddon align="inline-end">
-                <span aria-hidden="true">•</span>
-              </InputGroupAddon>
-            </TooltipTrigger>
-            <TooltipContent>Voice Mode</TooltipContent>
-          </Tooltip>
-        </InputGroup>
-      </ButtonGroup>
-    </ButtonGroup>
+    </TooltipProvider>
   )
 }

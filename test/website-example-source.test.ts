@@ -879,6 +879,8 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
   it('keeps every Button Group source aligned with its rendered preview', () => {
     expectCuratedFamily('button-group')
     const loadButtonGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'button-group', previewName })!
+    expect(loadButtonGroup('button-group-nested')).toContain('<TooltipProvider>')
+    expect(loadButtonGroup('button-group-nested')).toContain('<InputGroupButton aria-label="Voice Mode">')
     expect(loadButtonGroup('button-group-orientation')).toContain('orientation="vertical"')
     expect(loadButtonGroup('button-group-size')).toContain('size="lg"')
     expect(loadButtonGroup('button-group-separator')).toContain('<ButtonGroupSeparator />')

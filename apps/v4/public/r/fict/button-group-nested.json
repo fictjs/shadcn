@@ -7,14 +7,13 @@
   "registryDependencies": [
     "button",
     "button-group",
-    "input",
     "input-group",
     "tooltip"
   ],
   "files": [
     {
       "path": "src/examples/button-group-nested.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Input } from '@/components/ui/input'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function ButtonGroupNestedExample() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"outline\" size=\"icon\">\n          <span aria-hidden=\"true\">•</span>\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <InputGroup>\n          <InputGroupInput placeholder=\"Send a message...\" />\n          <Tooltip>\n            <TooltipTrigger asChild>\n              <InputGroupAddon align=\"inline-end\">\n                <span aria-hidden=\"true\">•</span>\n              </InputGroupAddon>\n            </TooltipTrigger>\n            <TooltipContent>Voice Mode</TooltipContent>\n          </Tooltip>\n        </InputGroup>\n      </ButtonGroup>\n    </ButtonGroup>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function ButtonGroupNestedExample() {\n  return (\n    <TooltipProvider>\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon\" aria-label=\"Add attachment\">\n            <span aria-hidden=\"true\">+</span>\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <InputGroup>\n            <InputGroupInput placeholder=\"Send a message...\" />\n            <InputGroupAddon align=\"inline-end\">\n              <Tooltip>\n                <TooltipTrigger asChild>\n                  <InputGroupButton aria-label=\"Voice Mode\">\n                    <span aria-hidden=\"true\">•</span>\n                  </InputGroupButton>\n                </TooltipTrigger>\n                <TooltipContent>Voice Mode</TooltipContent>\n              </Tooltip>\n            </InputGroupAddon>\n          </InputGroup>\n        </ButtonGroup>\n      </ButtonGroup>\n    </TooltipProvider>\n  )\n}\n",
       "type": "registry:page"
     }
   ]
