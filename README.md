@@ -44,16 +44,17 @@ bun add -D @fictjs/shadcn
 pnpm fictcn init
 
 # 2. Add components — dependencies are resolved automatically
-pnpm fictcn add button dialog tabs table
+pnpm fictcn add button card
 
 # 3. Import and use in your Fict components
 ```
 
 ```tsx
+import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
-function App() {
+export default function App() {
   let count = $state(0)
 
   return (
