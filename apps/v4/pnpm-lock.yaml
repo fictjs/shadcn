@@ -4,21 +4,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  '@fictjs/runtime@0.33.0':
-    hash: e7zo6jlcjhdxmagt7lhbuwm2zu
-    path: patches/@fictjs__runtime@0.33.0.patch
-
 importers:
 
   .:
     dependencies:
       '@fictjs/runtime':
-        specifier: 0.33.0
-        version: 0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu)
+        specifier: 0.39.0
+        version: 0.39.0
       '@fictjs/ssr':
-        specifier: 0.33.0
-        version: 0.33.0
+        specifier: 0.39.0
+        version: 0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)
       '@fontsource-variable/noto-sans-arabic':
         specifier: 5.3.0
         version: 5.3.0
@@ -29,21 +24,21 @@ importers:
         specifier: ^5.1.0
         version: 5.2.1
       fict:
-        specifier: 0.33.0
-        version: 0.33.0
+        specifier: 0.39.0
+        version: 0.39.0(@fictjs/ssr@0.39.0)
       shiki:
         specifier: 3.19.0
         version: 3.19.0
     devDependencies:
       '@fictjs/compiler':
-        specifier: 0.33.0
-        version: 0.33.0
+        specifier: 0.39.0
+        version: 0.39.0
       '@fictjs/hooks':
-        specifier: 0.30.0
-        version: 0.30.0(@fictjs/runtime@0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu))
+        specifier: 0.31.0
+        version: 0.31.0(@fictjs/runtime@0.39.0)
       '@fictjs/vite-plugin':
-        specifier: 0.33.0
-        version: 0.33.0(vite@7.3.1(@types/node@24.11.0)(jiti@2.6.1)(lightningcss@1.31.1))
+        specifier: 0.39.0
+        version: 0.39.0(vite@7.3.1(@types/node@24.11.0)(jiti@2.6.1)(lightningcss@1.31.1))
       '@playwright/test':
         specifier: 1.58.2
         version: 1.58.2
@@ -218,71 +213,80 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fictjs/compiler-darwin-arm64@0.33.0':
-    resolution: {integrity: sha512-n1ofjzocHasKn/ty4Ctx93FkyRZ+Su/6/vTuPrvs7vepI7nu4D1NoHLB9or7qrpzB3jSIOzrueQ7OYToQC1dOQ==}
+  '@fictjs/compiler-darwin-arm64@0.39.0':
+    resolution: {integrity: sha512-XCTZ2QQtjmkFWPSTExBTvo9dlVud4sReoZueiVeyiKj+dQb/B8NhvRELhdBDhdWrO5qLWv+QUSiavOOe+v1E8Q==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@fictjs/compiler-darwin-x64@0.33.0':
-    resolution: {integrity: sha512-qaXhfGJw8Nt2lkBWLNhjBWdELe8vxtg22gKMgXdC4ogOrGCzPbMKex3NaU7FTp8X/hfOGkR499td9kgKfhvk0A==}
+  '@fictjs/compiler-darwin-x64@0.39.0':
+    resolution: {integrity: sha512-euoHIB6ormaIo60D+mBREpMh0xdVwxKQfGuc4CxzLk6v7i7zlkvayRFKg1a0Ka4BuEX+AjHJehqi73JdcBmOVA==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@fictjs/compiler-linux-arm64-gnu@0.33.0':
-    resolution: {integrity: sha512-cmbUqAWoBc91eXLbChDaC0C1McO/povJPKMaEXeX53UZMduB/NrOHvZnU30uNAIxzURYnTamuT6TNvbxXR/d0w==}
+  '@fictjs/compiler-linux-arm64-gnu@0.39.0':
+    resolution: {integrity: sha512-mfFSKgOF0oPLp+pBIiboT/AC7dCKtgUq2ceotyNXKD7qtF+ufbcEzjZS9Jh2M4FeU4nzF9GMOkhilJOxLIc8+w==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@fictjs/compiler-linux-arm64-musl@0.33.0':
-    resolution: {integrity: sha512-VZPYVlgZMyhm/FsycR1qYQ1Vl1qdPdp2i7exk3Gec0nx5IMgUuqhaKiiJ8NsgtHH9MdepZhTupT8qmGcYl3BCA==}
+  '@fictjs/compiler-linux-arm64-musl@0.39.0':
+    resolution: {integrity: sha512-NaOdertli9mDBGvzmjGUbvsc0y2SJvqzS9Z9PBUASjHN6issu87S/s7NTQ7dy7hGzMc4CK3r1xYMwmNi1nId/A==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@fictjs/compiler-linux-x64-gnu@0.33.0':
-    resolution: {integrity: sha512-aSs+rqg+rZaDgt8/Nzz7jxWsn8LFtRmSNzxR9pLQo+8zRIh52LPSB7b9HKPuQD0SY3VQISgzycmLe6k/r7+ezQ==}
+  '@fictjs/compiler-linux-x64-gnu@0.39.0':
+    resolution: {integrity: sha512-MqwyD54Xh72/DF51UsNSiTX+I00BF/tsS8TV3+QZodU/kkPjV5NGomhJjpiOpyfVdrqHL5LkptaZ4RE0UgjmMQ==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
 
-  '@fictjs/compiler-linux-x64-musl@0.33.0':
-    resolution: {integrity: sha512-jus4mONTJvr3VLfGZR50BCh5WJb9h/H5VdRE5namibhdJo/983+jygyQ+Nvrgbbpg06eYs4rLA2G7ghibOVotw==}
+  '@fictjs/compiler-linux-x64-musl@0.39.0':
+    resolution: {integrity: sha512-rLB1xaKId9vea9wMHxNlegxKIxMAftOhTE8gekIb05v5yQweJAsoUIuS0yun/2AjpJdAQNlAcLyrii/BXXAM8w==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
 
-  '@fictjs/compiler-win32-arm64-msvc@0.33.0':
-    resolution: {integrity: sha512-ny9OnOtO28e9Rd6gbK4DE7utiU7I5BrgXcp5tUN3b9D7dMuIJ02NaQxb7+aS82/fWzbuZvXjNGYfRhldrXdIQg==}
+  '@fictjs/compiler-win32-arm64-msvc@0.39.0':
+    resolution: {integrity: sha512-Rb+6mcZjncgT6NvqmctC/08PKt8+i0FibUBM3Vb22qtkvPWH+2oMEYIgckHq0Bs8Kl/Nj5hzCxqEXQ4u4Ayapg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@fictjs/compiler-win32-x64-msvc@0.33.0':
-    resolution: {integrity: sha512-eDIdCR7aSywouwpxEEtFtyO7MxDc4wjYSkNDFdVooFYOymSPCyyUWEX4+w+nMFtA+4JSI3eIvn/3hEXAJLsgEQ==}
+  '@fictjs/compiler-win32-x64-msvc@0.39.0':
+    resolution: {integrity: sha512-kdvPgHe+N96eB3PMRHUaMh7bIV213pHkJcsHGZtsczHOAOCscSiWI2RwH269EWv/4dHlG/HP3OLHFjVIwSAhSw==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [win32]
 
-  '@fictjs/compiler@0.33.0':
-    resolution: {integrity: sha512-FBMt7L4j8fz709BKYaMR15JXdcsUMB9Qlco8QWAqbbpCzWGKUgYy3ae8fajnVefPnmbXU1M0dj6PG/Avh1dm+A==}
+  '@fictjs/compiler@0.39.0':
+    resolution: {integrity: sha512-U2f4MlSrRnBfESrQelN2/BTJusV7AU0RV8st5crUXJTcLquPOn/op/9zaJRh5UaAP6c5425w5Sb8VZiIBbNHzw==}
 
-  '@fictjs/hooks@0.30.0':
-    resolution: {integrity: sha512-gHELOJPU9tTkEdY5eC+hExmrl8Xsaj7edCZ4NRMfxM1bwqWPgKISfLxcx2AWsk2zFBHpSe49Vyieha9UcY/qHA==}
+  '@fictjs/hooks@0.31.0':
+    resolution: {integrity: sha512-TqQoVRWUFirlbrlMFTTVg3UtgVq0Ial1NBY/uV/FTscZRVDEjiQRPHCdqhMj/k8N+mUswsmmwp5eZJAOav2lHQ==}
     engines: {node: '>=18'}
     peerDependencies:
-      '@fictjs/runtime': ^0.33.0
+      '@fictjs/runtime': ^0.39.0
 
-  '@fictjs/runtime@0.33.0':
-    resolution: {integrity: sha512-5i0h+psf1Ew2dN3qEYG19iFFsb/IJGdNp8jqwVd+5ypi+FER3vGUREXJZ4vsr83t9T5VFgkQe12kDnVf4eAUeQ==}
+  '@fictjs/runtime@0.39.0':
+    resolution: {integrity: sha512-I+LdvCIhDismTceqXSp60CgGee11q53WBtbIWfmXsCr+fZBJoHyjT3uqQ8MKaDQC/iQgd6FFioUbOkxQBc0HVw==}
 
-  '@fictjs/ssr@0.33.0':
-    resolution: {integrity: sha512-I+nIfzUiJ2jRSBvKvXAdWlH02/t9RTaeT/LuOJLwtEVVwyknMsKejaqFbu9WNPT0lryGE01DXv1aKdl5YL7WlQ==}
+  '@fictjs/ssr@0.39.0':
+    resolution: {integrity: sha512-dkFdqbdc9e5dbyGA7bs+Zy73WSynawJh8lq5srwrLctomJqjGuSA/S/2YkHHaeoPuFpkLK2mPUXVDU7wQKW7hw==}
+    peerDependencies:
+      '@fictjs/runtime': ^0.39.0
+      canvas: '>=2'
+      fict: ^0.39.0
+    peerDependenciesMeta:
+      canvas:
+        optional: true
+      fict:
+        optional: true
 
-  '@fictjs/vite-plugin@0.33.0':
-    resolution: {integrity: sha512-itTGmex7KleTLzOkeASNXRhC5M7lccPaBUe/Myp1VNKoZn5u7qtT2FzFuInpuTwaifvxs4G5xdzqjo9vDAIsKg==}
+  '@fictjs/vite-plugin@0.39.0':
+    resolution: {integrity: sha512-eb4720bGIrJQ5h/DJ9GDrbRoqNzvo0uyo64sjX0XtFVa23fD2rfQoFUx0+06e1ELgxQPHdYwOWgQVyXNRXFHTw==}
     peerDependencies:
       vite: '>=7.0.0'
 
@@ -516,8 +520,9 @@ packages:
     resolution: {integrity: sha512-oP5VkATKlNwcgvxi0vM0p/D3n2C3EReYVX+DNYs5TjZFn/oQt2j+4sVJtSMr18pdRr8wjTcBl6LoV+FUwzPmNA==}
     engines: {node: '>=18'}
 
-  boolbase@1.0.0:
-    resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
+  boolbase@2.0.0:
+    resolution: {integrity: sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==}
+    engines: {node: '>=20.19.0'}
 
   bytes@3.1.2:
     resolution: {integrity: sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==}
@@ -559,15 +564,17 @@ packages:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
 
-  css-select@5.2.2:
-    resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
+  css-select@7.0.0:
+    resolution: {integrity: sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==}
+    engines: {node: '>=20.19.0'}
 
-  css-what@6.2.2:
-    resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
-    engines: {node: '>= 6'}
+  css-what@8.1.0:
+    resolution: {integrity: sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==}
+    engines: {node: '>=20.19.0'}
 
-  cssom@0.5.0:
-    resolution: {integrity: sha512-iKuQcq+NdHqlAcwUY0o/HL69XQrUaQdMjmStJ8JFmUaiiQErlhrmuigkg/CU4E2J0IyUKUrMAgl36TvN67MqTw==}
+  cssomnom@0.1.13:
+    resolution: {integrity: sha512-vK9QTnTYcibHYRZACA+IQXonlEkhuEvngdSqKFS3h2ZWMlV83sgbUvLgFFC+sPq7MRCEi9JlYbFHgwTYK2oXUg==}
+    engines: {node: '>=20.0.0'}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -593,18 +600,21 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  dom-serializer@2.0.0:
-    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
+    engines: {node: '>=20.19.0'}
 
-  domelementtype@2.3.0:
-    resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
+  domelementtype@3.0.0:
+    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
+    engines: {node: '>=20.19.0'}
 
-  domhandler@5.0.3:
-    resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
-    engines: {node: '>= 4'}
+  domhandler@6.0.1:
+    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
+    engines: {node: '>=20.19.0'}
 
-  domutils@3.2.2:
-    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
+  domutils@4.1.2:
+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
+    engines: {node: '>=20.19.0'}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -617,13 +627,13 @@ packages:
     resolution: {integrity: sha512-Q0n9HRi4m6JuGIV1eFlmvJB7ZEVxu93IrMyiMsGC0lrMJMWzRgx6WGquyfQgZVb31vhGgXnfmPNNXmxnOkRBrg==}
     engines: {node: '>= 0.8'}
 
-  entities@4.5.0:
-    resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
-    engines: {node: '>=0.12'}
+  entities@8.1.0:
+    resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
+    engines: {node: '>=20.19.0'}
 
-  entities@7.0.1:
-    resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
-    engines: {node: '>=0.12'}
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+    engines: {node: '>=20.19.0'}
 
   es-define-property@1.0.1:
     resolution: {integrity: sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==}
@@ -662,8 +672,16 @@ packages:
       picomatch:
         optional: true
 
-  fict@0.33.0:
-    resolution: {integrity: sha512-QUK/KlFa/NTUHYL1DTSTeAbwQeSyZ8GVPgT/ZYPYYYMhImc8CocKelARPa9LiMHWnCnwM4RtQvVO8VF20HC96w==}
+  fict@0.39.0:
+    resolution: {integrity: sha512-pLrLy3o/Qu+OptR0cGS0HFze9GspYDeJ0w6q3b50wETEKw7V2tUpCgWfCGhSwDnTHHyhkjqANa33oWLSNAtRZg==}
+    peerDependencies:
+      '@fictjs/router': '>=0.39.0'
+      '@fictjs/ssr': '>=0.39.0'
+    peerDependenciesMeta:
+      '@fictjs/router':
+        optional: true
+      '@fictjs/ssr':
+        optional: true
 
   finalhandler@2.1.1:
     resolution: {integrity: sha512-S8KoZgRZN+a5rNwqTxlZZePjT/4cnm0ROV70LedRHZ0p8u9fRID0hJUZQpkKLzro8LfmC8sx23bY6tVNxv8pQA==}
@@ -716,14 +734,12 @@ packages:
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
 
-  html-escaper@3.0.3:
-    resolution: {integrity: sha512-RuMffC89BOWQoY0WKGpIhn5gX3iI54O6nRA0yC124NYVtzjmFWBIiFd8M0x+ZdX0P9R4lADg1mgP8C7PxGOWuQ==}
-
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
 
-  htmlparser2@10.1.0:
-    resolution: {integrity: sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==}
+  htmlparser2@12.0.0:
+    resolution: {integrity: sha512-Tz7u1i95/g2x2jz81+x0FBVhBhY5aRTvD3tXXdFaljuNdzDLJ8UGNRrTcj2cgQvAg3iW/h77Fz15nLW0L0CrZw==}
+    engines: {node: '>=20.19.0'}
 
   http-errors@2.0.1:
     resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
@@ -817,15 +833,6 @@ packages:
     resolution: {integrity: sha512-l51N2r93WmGUye3WuFoN5k10zyvrVs0qfKBhyC5ogUQ6Ew6JUSswh78mbSO+IU3nTWsyOArqPCcShdQSadghBQ==}
     engines: {node: '>= 12.0.0'}
 
-  linkedom@0.18.12:
-    resolution: {integrity: sha512-jalJsOwIKuQJSeTvsgzPe9iJzyfVaEJiEXl+25EkKevsULHvMJzpNqwvj1jOESWdmgKDiXObyjOYwlUqG7wo1Q==}
-    engines: {node: '>=16'}
-    peerDependencies:
-      canvas: '>= 2'
-    peerDependenciesMeta:
-      canvas:
-        optional: true
-
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
@@ -879,8 +886,9 @@ packages:
     resolution: {integrity: sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==}
     engines: {node: '>= 0.6'}
 
-  nth-check@2.1.1:
-    resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
+  nth-check@3.0.1:
+    resolution: {integrity: sha512-GX0gsdbGVCgnRgbeGaubfjpBXyYRWOOCVeYh08bSQvDZqxz5ndXs1OTfAt/h36G1xvI94YIspsI0sVFqAV9+RQ==}
+    engines: {node: '>=20.19.0'}
 
   object-inspect@1.13.4:
     resolution: {integrity: sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew==}
@@ -1192,59 +1200,62 @@ snapshots:
   '@esbuild/win32-x64@0.27.3':
     optional: true
 
-  '@fictjs/compiler-darwin-arm64@0.33.0':
+  '@fictjs/compiler-darwin-arm64@0.39.0':
     optional: true
 
-  '@fictjs/compiler-darwin-x64@0.33.0':
+  '@fictjs/compiler-darwin-x64@0.39.0':
     optional: true
 
-  '@fictjs/compiler-linux-arm64-gnu@0.33.0':
+  '@fictjs/compiler-linux-arm64-gnu@0.39.0':
     optional: true
 
-  '@fictjs/compiler-linux-arm64-musl@0.33.0':
+  '@fictjs/compiler-linux-arm64-musl@0.39.0':
     optional: true
 
-  '@fictjs/compiler-linux-x64-gnu@0.33.0':
+  '@fictjs/compiler-linux-x64-gnu@0.39.0':
     optional: true
 
-  '@fictjs/compiler-linux-x64-musl@0.33.0':
+  '@fictjs/compiler-linux-x64-musl@0.39.0':
     optional: true
 
-  '@fictjs/compiler-win32-arm64-msvc@0.33.0':
+  '@fictjs/compiler-win32-arm64-msvc@0.39.0':
     optional: true
 
-  '@fictjs/compiler-win32-x64-msvc@0.33.0':
+  '@fictjs/compiler-win32-x64-msvc@0.39.0':
     optional: true
 
-  '@fictjs/compiler@0.33.0':
+  '@fictjs/compiler@0.39.0':
     dependencies:
       '@oxc-project/runtime': 0.139.0
     optionalDependencies:
-      '@fictjs/compiler-darwin-arm64': 0.33.0
-      '@fictjs/compiler-darwin-x64': 0.33.0
-      '@fictjs/compiler-linux-arm64-gnu': 0.33.0
-      '@fictjs/compiler-linux-arm64-musl': 0.33.0
-      '@fictjs/compiler-linux-x64-gnu': 0.33.0
-      '@fictjs/compiler-linux-x64-musl': 0.33.0
-      '@fictjs/compiler-win32-arm64-msvc': 0.33.0
-      '@fictjs/compiler-win32-x64-msvc': 0.33.0
+      '@fictjs/compiler-darwin-arm64': 0.39.0
+      '@fictjs/compiler-darwin-x64': 0.39.0
+      '@fictjs/compiler-linux-arm64-gnu': 0.39.0
+      '@fictjs/compiler-linux-arm64-musl': 0.39.0
+      '@fictjs/compiler-linux-x64-gnu': 0.39.0
+      '@fictjs/compiler-linux-x64-musl': 0.39.0
+      '@fictjs/compiler-win32-arm64-msvc': 0.39.0
+      '@fictjs/compiler-win32-x64-msvc': 0.39.0
 
-  '@fictjs/hooks@0.30.0(@fictjs/runtime@0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu))':
+  '@fictjs/hooks@0.31.0(@fictjs/runtime@0.39.0)':
     dependencies:
-      '@fictjs/runtime': 0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu)
+      '@fictjs/runtime': 0.39.0
 
-  '@fictjs/runtime@0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu)': {}
+  '@fictjs/runtime@0.39.0': {}
 
-  '@fictjs/ssr@0.33.0':
+  '@fictjs/ssr@0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)':
     dependencies:
-      '@fictjs/runtime': 0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu)
-      linkedom: 0.18.12
-    transitivePeerDependencies:
-      - canvas
+      '@fictjs/runtime': 0.39.0
+      css-select: 7.0.0
+      cssomnom: 0.1.13
+      htmlparser2: 12.0.0
+      uhyphen: 0.2.0
+    optionalDependencies:
+      fict: 0.39.0(@fictjs/ssr@0.39.0)
 
-  '@fictjs/vite-plugin@0.33.0(vite@7.3.1(@types/node@24.11.0)(jiti@2.6.1)(lightningcss@1.31.1))':
+  '@fictjs/vite-plugin@0.39.0(vite@7.3.1(@types/node@24.11.0)(jiti@2.6.1)(lightningcss@1.31.1))':
     dependencies:
-      '@fictjs/compiler': 0.33.0
+      '@fictjs/compiler': 0.39.0
       '@jridgewell/remapping': 2.3.5
       magic-string: 0.30.21
       vite: 7.3.1(@types/node@24.11.0)(jiti@2.6.1)(lightningcss@1.31.1)
@@ -1460,7 +1471,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  boolbase@1.0.0: {}
+  boolbase@2.0.0: {}
 
   bytes@3.1.2: {}
 
@@ -1490,17 +1501,17 @@ snapshots:
 
   cookie@0.7.2: {}
 
-  css-select@5.2.2:
+  css-select@7.0.0:
     dependencies:
-      boolbase: 1.0.0
-      css-what: 6.2.2
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      nth-check: 2.1.1
+      boolbase: 2.0.0
+      css-what: 8.1.0
+      domhandler: 6.0.1
+      domutils: 4.1.2
+      nth-check: 3.0.1
 
-  css-what@6.2.2: {}
+  css-what@8.1.0: {}
 
-  cssom@0.5.0: {}
+  cssomnom@0.1.13: {}
 
   debug@4.4.3:
     dependencies:
@@ -1517,23 +1528,23 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  dom-serializer@2.0.0:
+  dom-serializer@3.2.0:
     dependencies:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      entities: 4.5.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      entities: 9.0.0
 
-  domelementtype@2.3.0: {}
+  domelementtype@3.0.0: {}
 
-  domhandler@5.0.3:
+  domhandler@6.0.1:
     dependencies:
-      domelementtype: 2.3.0
+      domelementtype: 3.0.0
 
-  domutils@3.2.2:
+  domutils@4.1.2:
     dependencies:
-      dom-serializer: 2.0.0
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
+      dom-serializer: 3.2.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
 
   dunder-proto@1.0.1:
     dependencies:
@@ -1545,9 +1556,9 @@ snapshots:
 
   encodeurl@2.0.0: {}
 
-  entities@4.5.0: {}
+  entities@8.1.0: {}
 
-  entities@7.0.1: {}
+  entities@9.0.0: {}
 
   es-define-property@1.0.1: {}
 
@@ -1627,9 +1638,11 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.3
 
-  fict@0.33.0:
+  fict@0.39.0(@fictjs/ssr@0.39.0):
     dependencies:
-      '@fictjs/runtime': 0.33.0(patch_hash=e7zo6jlcjhdxmagt7lhbuwm2zu)
+      '@fictjs/runtime': 0.39.0
+    optionalDependencies:
+      '@fictjs/ssr': 0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)
 
   finalhandler@2.1.1:
     dependencies:
@@ -1698,16 +1711,14 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
 
-  html-escaper@3.0.3: {}
-
   html-void-elements@3.0.0: {}
 
-  htmlparser2@10.1.0:
+  htmlparser2@12.0.0:
     dependencies:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      entities: 7.0.1
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      domutils: 4.1.2
+      entities: 8.1.0
 
   http-errors@2.0.1:
     dependencies:
@@ -1780,14 +1791,6 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.31.1
     optional: true
 
-  linkedom@0.18.12:
-    dependencies:
-      css-select: 5.2.2
-      cssom: 0.5.0
-      html-escaper: 3.0.3
-      htmlparser2: 10.1.0
-      uhyphen: 0.2.0
-
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
@@ -1839,9 +1842,9 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  nth-check@2.1.1:
+  nth-check@3.0.1:
     dependencies:
-      boolbase: 1.0.0
+      boolbase: 2.0.0
 
   object-inspect@1.13.4: {}
 

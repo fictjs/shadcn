@@ -13,4 +13,4 @@ pnpm --dir apps/v4 build
 pnpm --dir apps/v4 test:e2e
 ```
 
-`verify:published` requires exact Fict package versions, rejects local dependency protocols in the app lockfile, and confirms every installed Fict package resolves inside `apps/v4/node_modules`.
+`verify:published` requires exact Fict package versions, rejects patches and local dependency protocols in the app lockfile, and confirms every installed Fict package resolves inside `apps/v4/node_modules`.

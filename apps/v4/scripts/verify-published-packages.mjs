@@ -25,6 +25,12 @@ assert.doesNotMatch(
   'apps/v4 lockfile must not contain local dependency protocols',
 )
 
+assert.doesNotMatch(
+  lockfile,
+  /^patchedDependencies:|patch_hash=/m,
+  'apps/v4 must exercise the unmodified published packages',
+)
+
 const installedVersions = new Map()
 
 for (const dependency of publishedPackages) {
@@ -53,7 +59,7 @@ for (const dependency of publishedPackages) {
 }
 
 const coreVersion = installedVersions.get('fict')
-for (const dependencyName of ['@fictjs/runtime', '@fictjs/compiler', '@fictjs/vite-plugin']) {
+for (const dependencyName of ['@fictjs/runtime', '@fictjs/ssr', '@fictjs/compiler', '@fictjs/vite-plugin']) {
   assert.equal(
     installedVersions.get(dependencyName),
     coreVersion,

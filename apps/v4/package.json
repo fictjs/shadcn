@@ -17,27 +17,22 @@
     "test:e2e": "playwright test -c playwright.config.ts"
   },
   "dependencies": {
-    "@fictjs/runtime": "0.33.0",
-    "@fictjs/ssr": "0.33.0",
+    "@fictjs/runtime": "0.39.0",
+    "@fictjs/ssr": "0.39.0",
     "@fontsource-variable/noto-sans-arabic": "5.3.0",
     "@fontsource-variable/noto-sans-hebrew": "5.3.0",
     "express": "^5.1.0",
-    "fict": "0.33.0",
+    "fict": "0.39.0",
     "shiki": "3.19.0"
   },
   "devDependencies": {
-    "@fictjs/compiler": "0.33.0",
-    "@fictjs/hooks": "0.30.0",
-    "@fictjs/vite-plugin": "0.33.0",
+    "@fictjs/compiler": "0.39.0",
+    "@fictjs/hooks": "0.31.0",
+    "@fictjs/vite-plugin": "0.39.0",
     "@playwright/test": "1.58.2",
     "@types/express": "^5.0.5",
     "@types/node": "^24.3.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.1"
-  },
-  "pnpm": {
-    "patchedDependencies": {
-      "@fictjs/runtime@0.33.0": "patches/@fictjs__runtime@0.33.0.patch"
-    }
   }
 }
