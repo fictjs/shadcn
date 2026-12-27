@@ -1175,12 +1175,12 @@ function DashboardExample() {
                   class="dashboard-table-selection-scope"
                   data-dashboard-selected-rows="|"
                 >
-                  <DashboardTablePage
-                    pageIndex={dashboardPageIndex}
-                    pageSize={dashboardPageSize}
-                    rowOrder={dashboardRowOrder}
-                    hiddenColumns={hiddenDashboardColumns}
-                  />
+                  {renderDashboardTablePage({
+                    pageIndex: dashboardPageIndex,
+                    pageSize: dashboardPageSize,
+                    rowOrder: dashboardRowOrder,
+                    hiddenColumns: hiddenDashboardColumns,
+                  })}
                 </div>
               </div>
 
@@ -1215,7 +1215,9 @@ function DashboardExample() {
                       <TablerChevronDownIcon class="dashboard-select-chevron" />
                     </label>
                   </div>
-                  <DashboardPaginationLabel pageIndex={dashboardPageIndex} pageSize={dashboardPageSize} />
+                  <p class="dashboard-pagination-label">
+                    Page {dashboardPageIndex + 1} of {Math.ceil(dashboardTableRows.length / dashboardPageSize)}
+                  </p>
                   <div class="dashboard-pagination-buttons">
                     <button
                       type="button"
@@ -1294,20 +1296,19 @@ function DashboardExample() {
   )
 }
 
-function DashboardTablePage(props: {
+const dashboardRowsById = new Map(dashboardTableRows.map((row) => [String(row.id), row]))
+
+// Keep the table in the dashboard's resumable scope so the first action can update SSR rows.
+function renderDashboardTablePage(props: {
   pageIndex: number
   pageSize: DashboardPageSize
   rowOrder: string
   hiddenColumns: number
 }) {
-  const pageIndex = untrack(() => props.pageIndex)
-  const pageSize = untrack(() => props.pageSize)
-  const rowOrder = untrack(() => props.rowOrder)
-  const hiddenColumns = untrack(() => props.hiddenColumns)
-  const rowsById = new Map(dashboardTableRows.map((row) => [String(row.id), row]))
+  const { pageIndex, pageSize, rowOrder, hiddenColumns } = props
   const orderedRows = rowOrder
     .split(",")
-    .map((rowId) => rowsById.get(rowId))
+    .map((rowId) => dashboardRowsById.get(rowId))
     .filter((row): row is (typeof dashboardTableRows)[number] => Boolean(row))
   const start = pageIndex * pageSize
   const rows = orderedRows.slice(start, start + pageSize)
@@ -1430,17 +1431,6 @@ function DashboardTablePage(props: {
         ))}
       </tbody>
     </table>
-  )
-}
-
-function DashboardPaginationLabel(props: { pageIndex: number; pageSize: DashboardPageSize }) {
-  const pageIndex = untrack(() => props.pageIndex)
-  const pageSize = untrack(() => props.pageSize)
-
-  return (
-    <p class="dashboard-pagination-label">
-      Page {pageIndex + 1} of {Math.ceil(dashboardTableRows.length / pageSize)}
-    </p>
   )
 }
 

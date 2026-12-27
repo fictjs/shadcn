@@ -5397,7 +5397,9 @@ test.describe("Fict shadcn website", () => {
         run: async () => {
           await page.getByRole("button", { name: "Go to next page" }).click()
           await expect(page.locator(".dashboard-table-pagination")).toContainText("Page 2 of 7")
-          await expect(page.locator(".dashboard-data-table tbody tr")).toHaveCount(10)
+          const rows = page.locator(".dashboard-data-table tbody tr")
+          await expect(rows).toHaveCount(10)
+          await expect(rows.first()).toContainText("Adaptive Communication Protocols")
         },
       },
       {
