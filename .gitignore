@@ -5,3 +5,5 @@ coverage/
 *.log
 storybook-static/
 stories/generated/
+/test-results/
+/playwright-report/

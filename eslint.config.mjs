@@ -39,6 +39,8 @@ export default tseslint.config(
       'dist/**',
       'coverage/**',
       'storybook-static/**',
+      'test-results/**',
+      'playwright-report/**',
       'stories/generated/**',
       'apps/**',
       'node_modules/**',
