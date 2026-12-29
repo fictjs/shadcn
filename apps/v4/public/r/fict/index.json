@@ -1070,6 +1070,11 @@
     "description": "A gallery of project, development, productivity, profile and analytics panels"
   },
   {
+    "name": "preview-02",
+    "type": "block",
+    "description": "Finance, home and publishing controls in a responsive gallery."
+  },
+  {
     "name": "settings/profile",
     "type": "block",
     "description": "Profile settings block"

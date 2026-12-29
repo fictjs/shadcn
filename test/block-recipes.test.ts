@@ -129,3 +129,12 @@ describe('preview gallery', () => {
     }
   })
 })
+
+describe('preview-02 gallery', () => {
+  it('includes every card mounted by the reference page', () => {
+    const source = recipe('preview-02')
+    for (const card of reference.previews['preview-02']) {
+      expect(source, card).toContain('name="' + card + '"')
+    }
+  })
+})
