@@ -71,3 +71,6 @@ describe('Select controls', () => {
 describe('Combobox collections', () => {
   it.each(['combobox'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Carousel controller', () => {
+  it.each(['carousel'] as const)('exposes the %s composition API', verifyModule)
+})

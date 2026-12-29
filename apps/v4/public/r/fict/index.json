@@ -67,7 +67,7 @@
   {
     "name": "carousel",
     "type": "ui-component",
-    "description": "Scroll-snap carousel building blocks"
+    "description": "Draggable carousel with responsive slides, external controls and autoplay"
   },
   {
     "name": "chart",

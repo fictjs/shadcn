@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-controller",
+  "type": "registry:example",
+  "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "carousel"
+  ],
+  "files": [
+    {
+      "path": "src/examples/carousel-controller.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, createCarouselController,\n} from '@/components/ui/carousel'\n\nexport default function CarouselControllerDemo() {\n  const controller = createCarouselController()\n  return (\n    <div class=\"grid w-72 gap-3\">\n      <Carousel controller={controller} aria-label=\"Destinations\">\n        <CarouselContent>\n          {['Berlin', 'Seoul', 'Cairo'].map(city => (\n            <CarouselItem key={city}><div class=\"grid h-40 place-items-center rounded-xl border bg-muted text-xl\">{city}</div></CarouselItem>\n          ))}\n        </CarouselContent>\n        <CarouselPrevious />\n        <CarouselNext />\n      </Carousel>\n      <div class=\"flex items-center justify-between gap-4\">\n        <Button variant=\"outline\" size=\"sm\" onClick={() => controller.setPage(1)}>First</Button>\n        <output>{controller.getPage()} / {controller.getPageCount() ?? 3}</output>\n        <Button variant=\"outline\" size=\"sm\" onClick={() => controller.setPage(3)}>Last</Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

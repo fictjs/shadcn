@@ -317,18 +317,19 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Carousel orientation, API, keyboard, autoplay, and RTL API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('carousel')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain("import { onDestroy, onMount } from 'fict'")
+    expect(source).toContain("from 'embla-carousel'")
     expect(source).toContain('export interface CarouselApi')
     expect(source).toContain("orientation?: 'horizontal' | 'vertical'")
-    expect(source).toContain("opts?: { align?: 'start' | 'center' | 'end'; direction?: 'ltr' | 'rtl'; loop?: boolean }")
+    expect(source).toContain('opts?: EmblaOptionsType')
+    expect(source).toContain('plugins?: EmblaPluginType[]')
     expect(source).toContain('setApi?: (api: CarouselApi) => void')
     expect(source).toContain('onSlideChange?: (index: number, count: number) => void')
     expect(source).toContain('autoplayMs?: number')
-    expect(source).toContain("if (typeof window === 'undefined' || !root) return")
+    expect(source).toContain("if (typeof window === 'undefined' || !root || !viewport.current || disposed) return")
     expect(source).toContain("root.dispatchEvent(new CustomEvent('carousel:select'")
-    expect(source).toContain("else if (event.key === 'End') api.scrollTo")
+    expect(source).toContain("else if (event.key === 'End') state.controller.setPage")
     expect(source).toContain('group-data-[orientation=vertical]/carousel:flex-col')
-    expect(source).toContain("dir={opts?.direction}")
+    expect(source).toContain("dir={state.direction()}")
   })
 
   it('renders the Combobox multiple, chips, clear, group, content, and popup API used by website examples', () => {

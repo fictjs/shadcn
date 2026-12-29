@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: Scroll-snap carousel building blocks
+description: Draggable carousel with responsive slides, external controls and autoplay
 component: true
 ---
 
@@ -24,6 +24,12 @@ npx @fictjs/shadcn@latest add carousel
 <TabsContent value="manual">
 
 <Steps>
+
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install embla-carousel@8.5.2
+```
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -65,3 +71,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 ### Rtl
 
 <ComponentPreview name="carousel-rtl" />
+
+### Controller
+
+<ComponentPreview name="carousel-controller" />

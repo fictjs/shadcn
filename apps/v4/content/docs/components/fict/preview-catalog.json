@@ -118,7 +118,8 @@
     "carousel-orientation",
     "carousel-api",
     "carousel-plugin",
-    "carousel-rtl"
+    "carousel-rtl",
+    "carousel-controller"
   ],
   "chart": [
     "chart-demo",

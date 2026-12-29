@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel-spacing",
   "type": "registry:example",
-  "description": "Scroll-snap carousel building blocks example for Fict",
+  "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "card",
