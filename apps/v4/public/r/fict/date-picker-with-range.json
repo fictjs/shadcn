@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-with-range",
+  "type": "registry:example",
+  "description": "A calendar popover for single dates and date ranges with form values example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "date-picker",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "src/examples/date-picker-with-range.tsx",
+      "content": "import { DateRangePicker } from '@/components/ui/date-picker'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerWithRangeExample() {\n  const today = new Date()\n  const later = new Date(today)\n  later.setDate(today.getDate() + 7)\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"trip\">Trip dates</Label>\n      <DateRangePicker id=\"trip\" name=\"departure\" endName=\"return\"\n        defaultValue={{ from: today, to: later }} calendarProps={{ numberOfMonths: 2 }} />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

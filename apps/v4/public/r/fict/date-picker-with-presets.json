@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-with-presets",
+  "type": "registry:example",
+  "description": "A calendar popover for single dates and date ranges with form values example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "date-picker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/date-picker-with-presets.tsx",
+      "content": "import { $state } from 'fict'\nimport { DatePicker } from '@/components/ui/date-picker'\nimport { Button } from '@/components/ui/button'\n\nexport default function DatePickerWithPresetsExample() {\n  let day = $state<Date | undefined>(undefined)\n  const presets = [{ label: 'Today', days: 0 }, { label: 'Tomorrow', days: 1 }, { label: 'Next week', days: 7 }]\n  function choose(days: number) {\n    const next = new Date()\n    next.setDate(next.getDate() + days)\n    day = next\n  }\n  return (\n    <div class=\"grid gap-3\">\n      <DatePicker value={day} onValueChange={next => { day = next }} aria-label=\"Reminder date\" />\n      <div class=\"flex flex-wrap gap-2\">\n        {presets.map(preset => (\n          <Button key={preset.days} variant=\"outline\" size=\"sm\" onClick={() => choose(preset.days)}>{preset.label}</Button>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -208,7 +208,10 @@
     "date-picker-time",
     "date-picker-natural-language",
     "date-picker-rtl",
-    "date-picker-composed"
+    "date-picker-composed",
+    "data-picker-with-dropdowns",
+    "date-picker-with-presets",
+    "date-picker-with-range"
   ],
   "dialog": [
     "dialog-demo",
