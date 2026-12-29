@@ -808,5 +808,11 @@
   ],
   "markdown": [
     "markdown-demo"
+  ],
+  "ai-sdk-helper": [
+    "ai-sdk-helper-demo"
+  ],
+  "tanstack-ai-helper": [
+    "tanstack-ai-helper-demo"
   ]
 }

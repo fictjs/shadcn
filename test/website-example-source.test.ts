@@ -1285,3 +1285,13 @@ it('uses the markdown building blocks in the live examples', () => {
   expectCuratedFamily('markdown')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'markdown', previewName: 'markdown-demo' })).toContain("<Markdown")
 })
+
+it('uses the ai-sdk-helper building blocks in the live examples', () => {
+  expectCuratedFamily('ai-sdk-helper')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'ai-sdk-helper', previewName: 'ai-sdk-helper-demo' })).toContain("@shadcn/helpers/ai-sdk")
+})
+
+it('uses the tanstack-ai-helper building blocks in the live examples', () => {
+  expectCuratedFamily('tanstack-ai-helper')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tanstack-ai-helper', previewName: 'tanstack-ai-helper-demo' })).toContain("@/lib/hooks/create-tanstack-chat")
+})
