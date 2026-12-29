@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-responsive",
+  "type": "registry:example",
+  "description": "Composable breadcrumb navigation primitives example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "breadcrumb",
+    "button",
+    "drawer",
+    "dropdown-menu",
+    "use-mobile"
+  ],
+  "files": [
+    {
+      "path": "src/examples/breadcrumb-responsive.tsx",
+      "content": "import { useIsMobile } from '@/lib/hooks/use-mobile'\nimport { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'\nimport { Button } from '@/components/ui/button'\n\nexport default function BreadcrumbResponsiveExample() {\n  const mobile = useIsMobile()\n  const parents = ['Library', 'Design', 'Components']\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem><BreadcrumbLink href=\"#home\">Home</BreadcrumbLink></BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          {mobile() ? (\n            <Drawer>\n              <DrawerTrigger asChild>\n                <Button size=\"icon-sm\" variant=\"ghost\" aria-label=\"Show path\"><BreadcrumbEllipsis /></Button>\n              </DrawerTrigger>\n              <DrawerContent>\n                <DrawerHeader>\n                  <DrawerTitle>Navigate to</DrawerTitle>\n                  <DrawerDescription>Choose a parent folder.</DrawerDescription>\n                </DrawerHeader>\n                <nav class=\"grid gap-2 px-5\">\n                  {parents.map(item => (\n                    <DrawerClose key={item} asChild>\n                      <BreadcrumbLink href={'#' + item.toLowerCase()} class=\"py-2\">{item}</BreadcrumbLink>\n                    </DrawerClose>\n                  ))}\n                </nav>\n                <DrawerFooter><DrawerClose asChild><Button variant=\"outline\">Close</Button></DrawerClose></DrawerFooter>\n              </DrawerContent>\n            </Drawer>\n          ) : (\n            <DropdownMenu>\n              <DropdownMenuTrigger asChild>\n                <Button size=\"icon-sm\" variant=\"ghost\" aria-label=\"Show path\"><BreadcrumbEllipsis /></Button>\n              </DropdownMenuTrigger>\n              <DropdownMenuContent align=\"start\">\n                {parents.map(item => (\n                  <DropdownMenuItem key={item} asChild>\n                    <BreadcrumbLink href={'#' + item.toLowerCase()}>{item}</BreadcrumbLink>\n                  </DropdownMenuItem>\n                ))}\n              </DropdownMenuContent>\n            </DropdownMenu>\n          )}\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem><BreadcrumbPage>Buttons</BreadcrumbPage></BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

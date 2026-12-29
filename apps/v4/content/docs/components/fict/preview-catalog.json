@@ -62,7 +62,8 @@
     "breadcrumb-dropdown",
     "breadcrumb-ellipsis",
     "breadcrumb-link",
-    "breadcrumb-rtl"
+    "breadcrumb-rtl",
+    "breadcrumb-responsive"
   ],
   "button-group": [
     "button-group-demo",
