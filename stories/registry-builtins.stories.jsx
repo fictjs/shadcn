@@ -238,6 +238,7 @@ import * as ComponentModuleTooltip from './generated/runtime/src/components/ui/t
 import * as ComponentModuleTrace from './generated/runtime/src/components/ui/trace.tsx'
 import * as ComponentModuleUseChat from './generated/runtime/src/lib/hooks/use-chat.ts'
 import * as ComponentModuleUseForm from './generated/runtime/src/lib/hooks/use-form.ts'
+import * as ComponentModuleUseFormAction from './generated/runtime/src/lib/hooks/use-form-action.ts'
 import * as ComponentModuleUseHighlightedCode from './generated/runtime/src/lib/hooks/use-highlighted-code.ts'
 import * as ComponentModuleUseMobile from './generated/runtime/src/lib/hooks/use-mobile.ts'
 import * as ComponentModuleUseSortable from './generated/runtime/src/lib/hooks/use-sortable.ts'
@@ -355,6 +356,7 @@ const liveModules = {
     'tooltip': ComponentModuleTooltip,
     'trace': ComponentModuleTrace,
     'use-chat': ComponentModuleUseChat,
+    'use-form-action': ComponentModuleUseFormAction,
     'use-form': ComponentModuleUseForm,
     'use-highlighted-code': ComponentModuleUseHighlightedCode,
     'use-mobile': ComponentModuleUseMobile,
@@ -619,6 +621,7 @@ export const ComponentTooltip = createRegistryStory('component', 'tooltip')
 export const ComponentTrace = createRegistryStory('component', 'trace')
 export const ComponentUseChat = createRegistryStory('component', 'use-chat')
 export const ComponentUseForm = createRegistryStory('component', 'use-form')
+export const ComponentUseFormAction = createRegistryStory('component', 'use-form-action')
 export const ComponentUseHighlightedCode = createRegistryStory('component', 'use-highlighted-code')
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
 export const ComponentUseSortable = createRegistryStory('component', 'use-sortable')
@@ -896,6 +899,7 @@ export const __namedExportsOrder = [
   'ComponentTrace',
   'ComponentUseChat',
   'ComponentUseForm',
+  'ComponentUseFormAction',
   'ComponentUseHighlightedCode',
   'ComponentUseMobile',
   'ComponentUseSortable',

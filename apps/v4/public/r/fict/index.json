@@ -375,6 +375,11 @@
     "description": "Typed TanStack Form fields and Standard Schema validation for Fict"
   },
   {
+    "name": "use-form-action",
+    "type": "ui-component",
+    "description": "Abortable FormData submissions with pending, error and reset state"
+  },
+  {
     "name": "use-highlighted-code",
     "type": "ui-component",
     "description": "Lazy syntax highlighting with incremental line updates and plain text fallback"

@@ -30,6 +30,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import actions = require('@fictjs/shadcn-form/action')
+    actions.createFormAction(previous => previous, { done: false }).dispose()
     import forms = require('@fictjs/shadcn-form')
     const model = forms.createForm({ defaultValues: { title: '' } })
     model.setValue('title', 'Updated')
@@ -47,6 +49,9 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { createFormAction } from '@fictjs/shadcn-form/action'
+    const action = createFormAction(previous => previous + 1, 0)
+    const count: number = action.state()
     import { createForm } from '@fictjs/shadcn-form'
     const form = createForm({ defaultValues: { emails: [{ address: '' }] } })
     const address: string = form.value('emails[0].address')

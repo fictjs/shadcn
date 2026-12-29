@@ -1,3 +1,4 @@
+import formActionSource from '../../../packages/form/src/action.ts?raw'
 import formSource from '../../../packages/form/src/index.ts?raw'
 import chatSource from '../../../packages/chat/src/index.ts?raw'
 import qrCodeSource from '../../../packages/primitives/src/qr-code.tsx?raw'
@@ -25,6 +26,9 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('use-form-action', 'Abortable FormData submissions with pending, error and reset state', formActionSource, {
+    path: '{{libDir}}/hooks/use-form-action.ts',
+  }),
   componentSource('use-form', 'Typed TanStack Form fields and Standard Schema validation for Fict', formSource, {
     dependencies: ['@tanstack/form-core@1.20.0'],
     path: '{{libDir}}/hooks/use-form.ts',

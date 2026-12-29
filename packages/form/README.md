@@ -52,3 +52,33 @@ export function Contact() {
   `failure()` exposes a rejected submission.
 - `useForm` releases its subscription on component disposal. Call `dispose()`
   yourself if you start a standalone binding with `createForm`.
+
+## Form actions
+
+Import `useFormAction` or `createFormAction` from `@fictjs/shadcn-form/action`.
+The registry also distributes this entry separately as `use-form-action`.
+It has no schema or form-core imports.
+
+```tsx
+import { useFormAction } from '@fictjs/shadcn-form/action'
+
+export function Survey() {
+  const action = useFormAction(async (previous, data, signal) => {
+    const response = await fetch('/survey', { method: 'POST', body: data, signal })
+    if (!response.ok) throw new Error('Try again')
+    return previous + 1
+  }, 0)
+  return (
+    <form onSubmit={event => { void action.submit(event) }} onReset={action.reset}>
+      <input name="feedback" required />
+      <button name="intent" value="send" disabled={action.pending()}>Send</button>
+      <output>{action.error() ? 'Please retry' : action.state()}</output>
+    </form>
+  )
+}
+```
+
+An application supplies the action and any server endpoint. The binding captures
+the submitter and repeated values in `FormData`. It ignores duplicate submits
+while a request is pending. Reset and disposal abort the current action and
+prevent later responses from overwriting newer results.

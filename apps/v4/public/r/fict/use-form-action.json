@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-form-action",
+  "type": "registry:hook",
+  "description": "Abortable FormData submissions with pending, error and reset state",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/lib/hooks/use-form-action.ts",
+      "content": "import { batch, onDestroy, untrack } from 'fict'\nimport { createSignal } from 'fict/advanced'\n\nexport type FormAction<S> = (previous: S, data: FormData, signal: AbortSignal) => S | Promise<S>\n\ntype FormSubmitEvent = {\n  currentTarget: HTMLFormElement\n  preventDefault: () => void\n  submitter?: HTMLElement | null\n}\n\n/** Runs an application action with a snapshot of the successful form controls. */\nexport function createFormAction<S>(action: FormAction<S>, initial: S) {\n  const state = createSignal(initial)\n  const pending = createSignal(false)\n  const error = createSignal<unknown>(undefined)\n  let active: AbortController | undefined\n  let disposed = false\n\n  async function dispatch(data: FormData) {\n    if (active || disposed) return\n    const request = new AbortController()\n    active = request\n    batch(() => {\n      error(undefined)\n      pending(true)\n    })\n    try {\n      const result = await action(untrack(state), data, request.signal)\n      if (active === request) state(result)\n    } catch (cause) {\n      if (active === request) error(cause)\n    } finally {\n      if (active === request) {\n        active = undefined\n        pending(false)\n      }\n    }\n  }\n\n  function submit(event: FormSubmitEvent) {\n    event.preventDefault()\n    return dispatch(new FormData(event.currentTarget, event.submitter))\n  }\n\n  function cancel() {\n    const request = active\n    active = undefined\n    request?.abort()\n  }\n\n  function reset() {\n    if (disposed) return\n    cancel()\n    batch(() => {\n      state(initial)\n      error(undefined)\n      pending(false)\n    })\n  }\n\n  function dispose() {\n    disposed = true\n    cancel()\n  }\n\n  return {\n    state: () => state(),\n    pending: () => !disposed && pending(),\n    error: () => error(),\n    dispatch, submit, reset, dispose,\n  }\n}\n\nexport function useFormAction<S>(action: FormAction<S>, initial: S) {\n  const binding = untrack(() => createFormAction(action, initial))\n  onDestroy(binding.dispose)\n  return binding\n}\n",
+      "type": "registry:hook"
+    }
+  ]
+}
