@@ -1,3 +1,6 @@
+import chartsSource from '../../../packages/charts/src/index.tsx?raw'
+import chartLayout from '../../../packages/charts/src/layout.ts?raw'
+import chartSource from '../../../templates/chart.tsx?raw'
 import carouselPrimitive from '../../../packages/primitives/src/carousel.ts?raw'
 import carouselSource from '../../../templates/carousel.tsx?raw'
 import inputOtpSource from '../../../templates/input-otp.tsx?raw'
@@ -601,99 +604,6 @@ export function CalendarGrid(props: CalendarGridProps) {
     )
   }
   return <>{renderGrid()}</>
-}
-`
-
-const chartTemplate: TemplateFn = context => `import { createMemo, type JSX } from 'fict'
-import { cn } from '${context.imports.cn}'
-
-export interface ChartPoint {
-  label: string
-  value: number
-  secondaryValue?: number
-}
-
-export interface ChartLegendItem {
-  label: string
-  colorClass?: string
-}
-
-type DivProps = JSX.IntrinsicElements['div']
-
-type SparklineProps = {
-  data: ChartPoint[] | (() => ChartPoint[])
-  class?: string
-  dir?: 'ltr' | 'rtl'
-  showGrid?: boolean
-  showAxis?: boolean
-  showTooltip?: boolean
-  primaryLabel?: string
-  secondaryLabel?: string
-}
-
-type LegendProps = DivProps & {
-  items: ChartLegendItem[]
-}
-
-type TooltipContentProps = DivProps & {
-  label?: string
-  items: Array<{ label: string; value: string | number; colorClass?: string }>
-}
-
-function readData(data: SparklineProps['data']): ChartPoint[] {
-  return typeof data === 'function' ? data() : data
-}
-
-function maxValue(data: ChartPoint[]): number {
-  const values = data.map(point => point.value)
-  const next = Math.max(...values, 1)
-  return Number.isFinite(next) ? next : 1
-}
-
-export function ChartContainer(props: DivProps) {
-  const { class: className, ...rest } = props
-  return <div data-slot='chart-container' class={cn('rounded-lg border bg-card p-4 text-card-foreground', className)} {...rest} />
-}
-
-export function BarSparkline(props: SparklineProps) {
-  const data = createMemo(() => readData(props.data))
-  const max = createMemo(() => maxValue(data().flatMap(point => [point, { ...point, value: point.secondaryValue ?? 0 }])))
-  return (
-    <div data-slot='bar-sparkline' class={cn('relative flex h-40 items-end gap-2', props.showGrid && 'bg-[linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:100%_25%]', props.class)} dir={props.dir}>
-      {data().map((point, index) => (
-        <div key={point.label + '-' + index} class='group relative flex h-full flex-1 items-end justify-center gap-1' title={props.showTooltip ? point.label + ': ' + (props.primaryLabel ?? 'Value') + ' ' + String(point.value) + (point.secondaryValue === undefined ? '' : ', ' + (props.secondaryLabel ?? 'Secondary') + ' ' + String(point.secondaryValue)) : undefined}>
-          <div class='w-full max-w-8 rounded-t-sm bg-primary transition-[height]' style={{ height: String(Math.max((point.value / max()) * 128, 4)) + 'px' }} />
-          {point.secondaryValue === undefined ? null : <div class='w-full max-w-8 rounded-t-sm bg-primary/45 transition-[height]' style={{ height: String(Math.max((point.secondaryValue / max()) * 128, 4)) + 'px' }} />}
-          {props.showAxis ? <span class='absolute -bottom-6 text-xs text-muted-foreground'>{point.label}</span> : null}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-export function ChartLegend(props: LegendProps) {
-  const { class: className, items, ...rest } = props
-
-  return (
-    <div class={cn('mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground', className)} {...rest}>
-      {items.map((item, index) => (
-        <span key={item.label + '-' + index} class='inline-flex items-center gap-2'>
-          <span class={cn('h-2.5 w-2.5 rounded-full bg-primary', item.colorClass)} />
-          {item.label}
-        </span>
-      ))}
-    </div>
-  )
-}
-
-export function ChartTooltipContent(props: TooltipContentProps) {
-  const { class: className, label, items, ...rest } = props
-  return (
-    <div role='tooltip' class={cn('grid min-w-32 gap-1.5 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl', className)} {...rest}>
-      {label ? <strong>{label}</strong> : null}
-      {items.map((item, index) => <span key={item.label + '-' + index} class='flex items-center justify-between gap-4'><span class='inline-flex items-center gap-2'><i class={cn('h-2 w-2 rounded-sm bg-primary', item.colorClass)} />{item.label}</span><b>{item.value}</b></span>)}
-    </div>
-  )
 }
 `
 
@@ -1878,11 +1788,12 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     dependencies: ['embla-carousel@8.5.2'],
     files: [sourceFile('{{libDir}}/primitives/carousel.ts', carouselPrimitive)],
   }),
-  createComponentEntry({
-    name: 'chart',
-    version: '0.5.0',
-    description: 'Chart container and lightweight sparkline helpers',
-    content: chartTemplate,
+  componentSource('chart', 'Themed SVG charts with accessible legends, series and tooltips', chartSource, {
+    dependencies: ['@fictjs/id'],
+    files: [
+      sourceFile('{{libDir}}/charts/index.tsx', chartsSource),
+      sourceFile('{{libDir}}/charts/layout.ts', chartLayout),
+    ],
   }),
   createComponentEntry({
     name: 'command',

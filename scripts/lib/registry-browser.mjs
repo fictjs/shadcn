@@ -1,3 +1,4 @@
+import { checkChart } from './chart-browser.mjs'
 import { checkCharts } from './charts-browser.mjs'
 import { checkCarousel } from './carousel-browser.mjs'
 import { checkCombobox } from './combobox-browser.mjs'
@@ -46,6 +47,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkChart(page, mount, 'registry-chart')
     await checkCharts(page, mount, 'registry-charts')
     await checkCarousel(page, mount, 'registry-carousel')
     await checkCombobox(page, mount, 'registry-combobox')

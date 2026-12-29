@@ -1,0 +1,27 @@
+import { expect } from '@playwright/test'
+
+export async function checkChart(page, mount, example) {
+  await mount(example)
+  const main = page.locator('[data-chart=chart-access]')
+  const plot = page.getByRole('group', { name: 'Visits' })
+  const bars = plot.locator('rect[data-series="0"]')
+  const points = plot.locator('[data-chart-point]')
+  await expect(bars).toHaveCount(2)
+  await expect(bars.first()).toHaveCSS('fill', 'rgb(255, 17, 17)')
+  await page.getByRole('button', { name: 'Theme' }).click()
+  await expect(bars.first()).toHaveCSS('fill', 'rgb(17, 255, 255)')
+  await expect(page.locator('[data-chart=chart-other] style')).toHaveCount(0)
+  await expect(main.locator('[data-slot=chart-legend-content]')).toContainText('Desktop')
+  await points.nth(1).focus()
+  const tooltip = page.getByRole('tooltip')
+  await expect(tooltip).toContainText('May')
+  await expect(tooltip).toContainText('Mobile37')
+  await expect(tooltip.locator('[data-indicator=line]')).toHaveCount(2)
+  await points.nth(1).press('Escape')
+  await expect(tooltip).toHaveCount(0)
+  await page.getByRole('button', { name: 'Refresh' }).click()
+  await expect(bars).toHaveCount(1)
+  await bars.first().hover()
+  await expect(tooltip).toContainText('June')
+  await expect(tooltip).toContainText('Desktop30')
+}

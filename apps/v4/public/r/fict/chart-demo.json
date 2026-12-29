@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-demo",
   "type": "registry:example",
-  "description": "Chart container and lightweight sparkline helpers example for Fict",
+  "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "chart"

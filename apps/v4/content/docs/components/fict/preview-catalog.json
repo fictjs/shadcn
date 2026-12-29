@@ -129,7 +129,8 @@
     "chart-example-tooltip",
     "chart-example-legend",
     "chart-tooltip",
-    "chart-rtl"
+    "chart-rtl",
+    "chart-series"
   ],
   "checkbox": [
     "checkbox-demo",

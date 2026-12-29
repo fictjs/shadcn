@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-series",
+  "type": "registry:example",
+  "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "chart"
+  ],
+  "files": [
+    {
+      "path": "src/examples/chart-series.tsx",
+      "content": "import { ChartContainer, ChartLegend, ChartPlot, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'\n\nconst config = {\n  desktop: { label: 'Desktop', theme: { light: '#2563eb', dark: '#93c5fd' } },\n  mobile: { label: 'Mobile', color: '#0d9488' },\n} satisfies ChartConfig\n\nconst data = [\n  { label: 'Mon', desktop: 92, mobile: 50 },\n  { label: 'Tue', desktop: 65, mobile: 68 },\n  { label: 'Wed', desktop: 114, mobile: 53 },\n  { label: 'Thu', desktop: 104, mobile: 74 },\n  { label: 'Fri', desktop: 145, mobile: 81 },\n]\n\nexport default function ChartSeriesDemo() {\n  return (\n    <ChartContainer config={config} class=\"max-w-xl\">\n      <ChartPlot type=\"area\" data={data} gradient dots label=\"Visitors by device\" />\n      <ChartTooltip content={<ChartTooltipContent indicator=\"line\" />} />\n      <ChartLegend />\n    </ChartContainer>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

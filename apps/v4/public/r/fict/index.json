@@ -72,7 +72,7 @@
   {
     "name": "chart",
     "type": "ui-component",
-    "description": "Chart container and lightweight sparkline helpers"
+    "description": "Themed SVG charts with accessible legends, series and tooltips"
   },
   {
     "name": "checkbox",
