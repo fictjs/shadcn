@@ -170,7 +170,8 @@
     "command-shortcuts",
     "command-groups",
     "command-scrollable",
-    "command-rtl"
+    "command-rtl",
+    "command-dialog"
   ],
   "context-menu": [
     "context-menu-demo",
