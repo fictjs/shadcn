@@ -384,7 +384,7 @@ export function SidebarMenuButton(props: MenuButtonProps) {
     shown(enabled() && next)
   }
   const settings = typeof tooltip === 'string' ? { children: tooltip } : tooltip ?? {}
-  return !tooltip ? control : (
+  return !tooltip || !context ? control : (
     <Tooltip open={isOpen} onOpenChange={change}>
       <TooltipTrigger asChild>{control}</TooltipTrigger>
       <TooltipContent side="right" align="center" {...settings} />

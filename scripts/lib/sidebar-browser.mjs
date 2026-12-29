@@ -12,6 +12,7 @@ export async function checkSidebar(page, mount, example) {
     await page.setViewportSize({ width: 1200, height: 740 })
     await expect(status).toHaveText('expanded/desktop/closed')
     await expect(sidebar).toHaveAttribute('data-side', 'right')
+    await expect(page.getByRole('button', { name: 'Standalone' })).toBeVisible()
     await expect(menu).toHaveAttribute('data-active', 'true')
     await expect(page.getByRole('link', { name: 'Unread' })).toBeVisible()
     await expect(sidebar.locator('[data-sidebar=menu-badge]')).toHaveText('3')

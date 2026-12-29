@@ -48,6 +48,7 @@ export default function SidebarFixture() {
   const frozen = createSignal(false)
   return (
     <div>
+      <SidebarMenuButton tooltip="Always expanded">Standalone</SidebarMenuButton>
       <button type="button" onClick={() => frozen(!frozen())}>Lock</button>
       <SidebarProvider open={expanded} onOpenChange={next => { if (!frozen()) expanded(next) }}>
         <Dashboard />
