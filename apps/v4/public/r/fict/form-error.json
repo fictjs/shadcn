@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-error",
+  "type": "registry:example",
+  "description": "Form field structure wrappers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "form",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-error.tsx",
+      "content": "import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'\nimport { Input } from '@/components/ui/input'\n\nexport default function FormErrorDemo() {\n  return (\n    <Form class=\"w-full max-w-sm\">\n      <FormField name=\"email\" error=\"This address is already in use.\">\n        <FormItem>\n          <FormLabel>Email address</FormLabel>\n          <FormControl><Input type=\"email\" placeholder=\"you@example.com\" /></FormControl>\n          <FormDescription>Use your work email.</FormDescription>\n          <FormMessage />\n        </FormItem>\n      </FormField>\n    </Form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

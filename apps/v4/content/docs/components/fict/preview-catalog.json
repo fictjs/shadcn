@@ -256,7 +256,8 @@
     "field-errors"
   ],
   "form": [
-    "form-demo"
+    "form-demo",
+    "form-error"
   ],
   "hover-card": [
     "hover-card-demo",

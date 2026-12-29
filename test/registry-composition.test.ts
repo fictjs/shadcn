@@ -56,3 +56,6 @@ describe('code-block', () => {
 describe('Field error and title', () => {
   it.each(['field'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Form control context', () => {
+  it.each(['form'] as const)('exposes the %s composition API', verifyModule)
+})
