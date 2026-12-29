@@ -45,6 +45,9 @@ importers:
       '@fictjs/shadcn-primitives':
         specifier: workspace:*
         version: link:packages/primitives
+      '@fictjs/shadcn-table':
+        specifier: workspace:*
+        version: link:packages/table
       '@fictjs/ssr':
         specifier: ^0.40.0
         version: 0.40.0(@fictjs/runtime@0.40.0)(fict@0.40.0)
@@ -69,6 +72,9 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
+      '@tanstack/table-core':
+        specifier: 9.0.0
+        version: 9.0.0
       '@types/node':
         specifier: ^25.9.13
         version: 25.9.13
@@ -157,6 +163,22 @@ importers:
       '@internationalized/date':
         specifier: 3.12.3
         version: 3.12.3
+    devDependencies:
+      fict:
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/table:
+    dependencies:
+      '@tanstack/table-core':
+        specifier: 9.0.0
+        version: 9.0.0
     devDependencies:
       fict:
         specifier: ^0.40.0
@@ -1428,6 +1450,13 @@ packages:
 
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
+
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
+  '@tanstack/table-core@9.0.0':
+    resolution: {integrity: sha512-IyKCc4D7d/+I9euQntlVDQ7lnilmFRKpIROBeI5/866adFy+65xWvCFPz76NZ5j2lXe/RFDvFVV7bfETmwHEMA==}
+    engines: {node: '>=20'}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -4029,6 +4058,12 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       postcss: 8.5.35
       tailwindcss: 4.3.5
+
+  '@tanstack/store@0.11.3': {}
+
+  '@tanstack/table-core@9.0.0':
+    dependencies:
+      '@tanstack/store': 0.11.3
 
   '@testing-library/dom@10.4.2':
     dependencies:

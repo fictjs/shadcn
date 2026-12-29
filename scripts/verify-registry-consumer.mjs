@@ -30,6 +30,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import table = require('@fictjs/shadcn-table')
+    table.fictReactivity().unmount?.()
     import charts = require('@fictjs/shadcn-charts')
     import calendar = require('@fictjs/shadcn-primitives/calendar')
     calendar.calendarSystem().days(new Date())
@@ -39,13 +41,14 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { FlexRender, useTable } from '@fictjs/shadcn-table'
     import { ChartPlot } from '@fictjs/shadcn-charts'
     import { createToaster } from '@fictjs/shadcn-primitives/toast'
     const notice: string = createToaster().success('Done')
     import { createCombobox } from '@fictjs/shadcn-primitives/combobox'
     import { MessageScroller } from '@fictjs/shadcn-primitives/message-scroller'
     import { Questionnaire } from '@fictjs/shadcn-primitives/questionnaire'
-    const parts = [ChartPlot, createCombobox, MessageScroller, Questionnaire]
+    const parts = [FlexRender, useTable, ChartPlot, createCombobox, MessageScroller, Questionnaire]
   `)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
