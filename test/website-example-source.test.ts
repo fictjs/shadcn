@@ -1359,3 +1359,10 @@ it('uses the tool building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-sheet' })).toContain("SheetTitle")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-approval' })).toContain("addToolApprovalResponse")
 })
+
+it('uses the terminal building blocks in the live examples', () => {
+  expectCuratedFamily('terminal')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'terminal', previewName: 'terminal-demo' })).toContain("data-logs")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'terminal', previewName: 'terminal-basic' })).toContain("Exit 0")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'terminal', previewName: 'terminal-error' })).toContain("Exit 1")
+})

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-error",
+  "type": "registry:example",
+  "description": "terminal example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/terminal-error.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TerminalErrorExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\"><TraceIcon>›_</TraceIcon><TraceTitle>pnpm build</TraceTitle><TraceDescription>Exit 1</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\" variant=\"destructive\">\n            <CodeBlockContent wrap>{\"Module not found\\nsrc/routes.tsx · 8:12\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

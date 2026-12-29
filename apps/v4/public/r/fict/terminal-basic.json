@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-basic",
+  "type": "registry:example",
+  "description": "terminal example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/terminal-basic.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TerminalBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>›_</TraceIcon><TraceTitle>pnpm lint</TraceTitle><TraceDescription>Exit 0</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>{\"Checking source\\nNo warnings\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

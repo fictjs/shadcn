@@ -857,5 +857,10 @@
     "tool-states",
     "tool-sheet",
     "tool-approval"
+  ],
+  "terminal": [
+    "terminal-demo",
+    "terminal-basic",
+    "terminal-error"
   ]
 }
