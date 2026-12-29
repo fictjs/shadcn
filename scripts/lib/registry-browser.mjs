@@ -1,3 +1,4 @@
+import { checkCommand } from './command-browser.mjs'
 import { checkUtilities } from './utilities-browser.mjs'
 import { checkConversations } from './conversations-browser.mjs'
 import { checkBusiness } from './business-browser.mjs'
@@ -71,6 +72,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCommand(page, mount, 'registry-command')
     await checkUtilities(page, mount)
     await checkConversations(page, mount, 'registry-conversations')
     await checkBusiness(page, mount, 'registry-business')
