@@ -1477,11 +1477,6 @@ const expandedBlockNames = [
   'demo-sidebar-menu',
   'demo-sidebar',
   'new-components-01',
-  'otp-01',
-  'otp-02',
-  'otp-03',
-  'otp-04',
-  'otp-05',
   'sidebar-01',
   'sidebar-02',
   'sidebar-03',
@@ -1494,14 +1489,12 @@ type ExpandedBlockKind =
   | 'chart'
   | 'dashboard'
   | 'sidebar'
-  | 'otp'
   | 'showcase'
 
 function getExpandedBlockKind(name: string): ExpandedBlockKind {
   if (name.startsWith('chart-')) return 'chart'
   if (name === 'dashboard-01') return 'dashboard'
   if (name.startsWith('demo-sidebar') || name.startsWith('sidebar-')) return 'sidebar'
-  if (name.startsWith('otp-')) return 'otp'
   return 'showcase'
 }
 
@@ -1509,7 +1502,6 @@ function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[]
   if (kind === 'chart') return ['card', 'chart']
   if (kind === 'dashboard') return ['badge', 'card', 'chart', 'sidebar']
   if (kind === 'sidebar') return ['button', 'sidebar']
-  if (kind === 'otp') return ['button', 'card', 'input-otp', 'label']
   return ['alert', 'button', 'button-group', 'kbd', 'spinner']
 }
 
@@ -1619,47 +1611,6 @@ export function ${functionName}() {
 `
 }
 
-function renderOtpBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-  const title = toTitleCase(name)
-
-  return `import { Button } from '${context.uiImport('button')}'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from '${context.uiImport('input-otp')}'
-import { Label } from '${context.uiImport('label')}'
-
-export function ${functionName}() {
-  return (
-    <Card class='mx-auto w-full max-w-md'>
-      <CardHeader>
-        <CardTitle>${title}</CardTitle>
-        <CardDescription>Enter the one-time passcode sent to your device.</CardDescription>
-      </CardHeader>
-      <CardContent class='grid gap-4'>
-        <Label>Verification code</Label>
-        <InputOTP>
-          <InputOTPGroup>
-            <InputOTPSlot index={0} total={6} />
-            <InputOTPSlot index={1} total={6} />
-            <InputOTPSlot index={2} total={6} />
-          </InputOTPGroup>
-          <InputOTPSeparator />
-          <InputOTPGroup>
-            <InputOTPSlot index={3} total={6} />
-            <InputOTPSlot index={4} total={6} />
-            <InputOTPSlot index={5} total={6} />
-          </InputOTPGroup>
-        </InputOTP>
-      </CardContent>
-      <CardFooter>
-        <Button class='w-full'>Verify</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-`
-}
-
 function renderShowcaseBlock(name: string, context: TemplateContext): string {
   const functionName = `${toPascalCase(name)}Block`
 
@@ -1699,7 +1650,6 @@ function renderExpandedBlockTemplate(name: string, context: TemplateContext): st
   if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
   if (kind === 'dashboard') return renderDashboardBlock(name, context)
   if (kind === 'sidebar') return renderSidebarBlock(name, context)
-  if (kind === 'otp') return renderOtpBlock(name, context)
 
   return renderShowcaseBlock(name, context)
 }

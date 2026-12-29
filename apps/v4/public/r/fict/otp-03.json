@@ -2,18 +2,20 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-03",
   "type": "registry:block",
-  "description": "Expanded otp block template for otp-03",
-  "dependencies": [],
+  "description": "6-digit verification with muted background",
+  "dependencies": [
+    "@fictjs/id"
+  ],
   "registryDependencies": [
     "button",
     "card",
-    "input-otp",
-    "label"
+    "field",
+    "input-otp"
   ],
   "files": [
     {
       "path": "src/components/blocks/otp-03.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from '@/components/ui/input-otp'\nimport { Label } from '@/components/ui/label'\n\nexport function Otp03Block() {\n  return (\n    <Card class='mx-auto w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Otp 03</CardTitle>\n        <CardDescription>Enter the one-time passcode sent to your device.</CardDescription>\n      </CardHeader>\n      <CardContent class='grid gap-4'>\n        <Label>Verification code</Label>\n        <InputOTP>\n          <InputOTPGroup>\n            <InputOTPSlot index={0} total={6} />\n            <InputOTPSlot index={1} total={6} />\n            <InputOTPSlot index={2} total={6} />\n          </InputOTPGroup>\n          <InputOTPSeparator />\n          <InputOTPGroup>\n            <InputOTPSlot index={3} total={6} />\n            <InputOTPSlot index={4} total={6} />\n            <InputOTPSlot index={5} total={6} />\n          </InputOTPGroup>\n        </InputOTP>\n      </CardContent>\n      <CardFooter>\n        <Button class='w-full'>Verify</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n",
+      "content": "import { useId } from '@fictjs/id'\nimport { createSignal } from 'fict/advanced'\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Field, FieldLabel } from \"@/components/ui/field\"\nimport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from \"@/components/ui/input-otp\"\n\ntype Options = {\n  onVerify?: (code: string) => Promise<void> | void\n  onResend?: () => Promise<void> | void\n}\n\nexport function Otp03Block(props: Options = {}) {\n  const id = useId()\n  const busy = createSignal(false)\n  const message = createSignal('')\n\n  async function verify(event: SubmitEvent) {\n    event.preventDefault()\n    if (busy()) return\n    const code = new FormData(event.currentTarget as HTMLFormElement).get('code')\n    if (typeof code !== 'string' || code.length !== 6 || !REGEXP_ONLY_DIGITS.test(code)) {\n      message('Enter all 6 digits.')\n      return\n    }\n    busy(true)\n    try {\n      if (props.onVerify) {\n        await props.onVerify(code)\n        message('Code verified.')\n      } else message('Demo only. Connect a verification handler.')\n    } catch {\n      message('Unable to verify. Please try again.')\n    } finally {\n      busy(false)\n    }\n  }\n\n  async function resend(event: MouseEvent) {\n    if (busy()) return\n    const form = (event.currentTarget as HTMLButtonElement).form\n    busy(true)\n    try {\n      if (props.onResend) {\n        await props.onResend()\n        form?.reset()\n        message('New code sent.')\n      } else message('Demo only. Connect a resend handler.')\n    } catch {\n      message('Unable to send. Please try again.')\n    } finally {\n      busy(false)\n    }\n  }\n\n  return (\n    <div class=\"grid min-h-svh w-full place-items-center p-5 bg-muted\">\n      <Card class=\"w-full max-w-sm p-6\">\n        <form method=\"post\" aria-label=\"Verify code\" class=\"grid w-full max-w-sm gap-5 text-center\" onSubmit={verify}>\n          <h2 class=\"text-2xl font-semibold tracking-tight\">Check your messages</h2>\n          <Field>\n            <FieldLabel class=\"justify-center\" for={id()}>Enter your 6-digit code</FieldLabel>\n            <InputOTP name=\"code\" class=\"justify-center gap-1\" required pattern={REGEXP_ONLY_DIGITS}\n              disabled={busy()} maxLength={6} onValueChange={value => { if (value) message('') }}>\n              <InputOTPGroup class=\"gap-1\">\n                {[0, 1, 2].map(i => <InputOTPSlot key={i} class=\"size-8 sm:size-10\" id={i === 0 ? id() : undefined} index={i} />)}\n              </InputOTPGroup>\n              <InputOTPSeparator />\n              <InputOTPGroup class=\"gap-1\">\n                {[3, 4, 5].map(i => <InputOTPSlot key={i} class=\"size-8 sm:size-10\" index={i} />)}\n              </InputOTPGroup>\n            </InputOTP>\n          </Field>\n          <Button type=\"submit\" disabled={busy()}>Verify</Button>\n          <Button type=\"button\" variant=\"link\" disabled={busy()} onClick={resend}>Resend code</Button>\n          <p role=\"status\" class=\"text-sm text-muted-foreground\">{message()}</p>\n        </form>\n      </Card>\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

@@ -1017,27 +1017,27 @@
   {
     "name": "otp-01",
     "type": "block",
-    "description": "Expanded otp block template for otp-01"
+    "description": "6-digit verification with centered card"
   },
   {
     "name": "otp-02",
     "type": "block",
-    "description": "Expanded otp block template for otp-02"
+    "description": "6-digit verification with split cover"
   },
   {
     "name": "otp-03",
     "type": "block",
-    "description": "Expanded otp block template for otp-03"
+    "description": "6-digit verification with muted background"
   },
   {
     "name": "otp-04",
     "type": "block",
-    "description": "Expanded otp block template for otp-04"
+    "description": "6-digit verification with illustrated card"
   },
   {
     "name": "otp-05",
     "type": "block",
-    "description": "Expanded otp block template for otp-05"
+    "description": "4-digit verification with compact entry"
   },
   {
     "name": "settings/profile",

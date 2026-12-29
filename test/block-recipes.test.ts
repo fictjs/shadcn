@@ -33,3 +33,16 @@ describe('Authentication forms', () => {
     }
   })
 })
+
+describe('Verification codes', () => {
+  it('guards submit and resend while a request is in progress', () => {
+    for (const id of [1, 2, 3, 4, 5]) {
+      const source = recipe('otp-0' + id)
+      expect(source).toContain('pattern={REGEXP_ONLY_DIGITS}')
+      expect(source).toContain('required')
+      expect(source).toContain('if (busy()) return')
+      expect(source).toContain('await props.onVerify(code)')
+      expect(source).toContain('await props.onResend()')
+    }
+  })
+})

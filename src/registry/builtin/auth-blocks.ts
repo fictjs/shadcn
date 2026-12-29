@@ -145,4 +145,93 @@ ${indent(frame(layout, form), 4)}
 export const authBlocks = [
   ...layouts.map(layout => auth('login', layout)),
   ...layouts.map(layout => auth('signup', layout)),
+  ...layouts.map(otp),
 ]
+
+function otp(layout: Layout) {
+  const grouped = layout === 1 || layout === 3 || layout === 4
+  const size = layout === 5 ? 4 : 6
+  const fields = grouped ? `<InputOTPGroup class="gap-1">
+  {[0, 1, 2].map(i => <InputOTPSlot key={i} class="size-8 sm:size-10" index={i} />)}
+</InputOTPGroup>
+<InputOTPSeparator />
+<InputOTPGroup class="gap-1">
+  {[3, 4, 5].map(i => <InputOTPSlot key={i} class="size-8 sm:size-10" index={i} />)}
+</InputOTPGroup>` : `<InputOTPGroup class="gap-1">
+  {Array.from({ length: ${size} }, (_, i) => <InputOTPSlot key={i} class="size-8 sm:size-10" index={i} />)}
+</InputOTPGroup>`
+  const form = `<form method="post" aria-label="Verify code" class="grid w-full max-w-sm gap-5 text-center" onSubmit={verify}>
+  <h2 class="text-2xl font-semibold tracking-tight">Check your messages</h2>
+  <Field>
+    <FieldLabel class="justify-center" for={id()}>Enter your ${size}-digit code</FieldLabel>
+    <InputOTP name="code" class="justify-center gap-1" required pattern={REGEXP_ONLY_DIGITS}
+      disabled={busy()} maxLength={${size}} onValueChange={value => { if (value) message('') }}>
+${indent(fields.replace('index={i}', "id={i === 0 ? id() : undefined} index={i}"), 6)}
+    </InputOTP>
+  </Field>
+  <Button type="submit" disabled={busy()}>Verify</Button>
+  <Button type="button" variant="link" disabled={busy()} onClick={resend}>Resend code</Button>
+  <p role="status" class="text-sm text-muted-foreground">{message()}</p>
+</form>`
+  const source = `import { useId } from '@fictjs/id'
+import { createSignal } from 'fict/advanced'
+import { Button } from '@/components/ui/button'
+${[1, 3, 4].includes(layout) ? "import { Card } from '@/components/ui/card'\n" : ''}import { Field, FieldLabel } from '@/components/ui/field'
+import { InputOTP, InputOTPGroup, ${grouped ? 'InputOTPSeparator, ' : ''}InputOTPSlot, REGEXP_ONLY_DIGITS } from '@/components/ui/input-otp'
+
+type Options = {
+  onVerify?: (code: string) => Promise<void> | void
+  onResend?: () => Promise<void> | void
+}
+
+export function Otp0${layout}Block(props: Options = {}) {
+  const id = useId()
+  const busy = createSignal(false)
+  const message = createSignal('')
+
+  async function verify(event: SubmitEvent) {
+    event.preventDefault()
+    if (busy()) return
+    const code = new FormData(event.currentTarget as HTMLFormElement).get('code')
+    if (typeof code !== 'string' || code.length !== ${size} || !REGEXP_ONLY_DIGITS.test(code)) {
+      message('Enter all ${size} digits.')
+      return
+    }
+    busy(true)
+    try {
+      if (props.onVerify) {
+        await props.onVerify(code)
+        message('Code verified.')
+      } else message('Demo only. Connect a verification handler.')
+    } catch {
+      message('Unable to verify. Please try again.')
+    } finally {
+      busy(false)
+    }
+  }
+
+  async function resend(event: MouseEvent) {
+    if (busy()) return
+    const form = (event.currentTarget as HTMLButtonElement).form
+    busy(true)
+    try {
+      if (props.onResend) {
+        await props.onResend()
+        form?.reset()
+        message('New code sent.')
+      } else message('Demo only. Connect a resend handler.')
+    } catch {
+      message('Unable to send. Please try again.')
+    } finally {
+      busy(false)
+    }
+  }
+
+  return (
+${indent(frame(layout, form), 4)}
+  )
+}
+`
+  const variant = layout === 5 ? 'compact entry' : descriptions[layout - 1]
+  return blockSource('otp-0' + layout, size + '-digit verification with ' + variant, source, ['@fictjs/id'])
+}
