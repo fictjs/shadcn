@@ -4,6 +4,7 @@ import "./App"
 import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
+import { writeClipboardText } from "./clipboard"
 
 function initResumableClient(): void {
   const manifest = document.getElementById("fict-client-manifest")?.textContent
@@ -63,6 +64,7 @@ function initResumableClient(): void {
   wireAuthenticationForm()
   wireColorFormatSelectors()
   wireShowcaseTooltips()
+  wireInstallCommands()
   wireBlockViewer()
   wireChartViewer()
 
@@ -5646,6 +5648,13 @@ function wireShowcaseTooltips(): void {
       }
     })
   }, true)
+}
+
+function wireInstallCommands(): void {
+  // Keep the clipboard write in the original user gesture, including the first click.
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy-install]").forEach((button) => {
+    button.addEventListener("click", () => writeClipboardText(button.title, button))
+  })
 }
 
 function wireBlockViewer(): void {

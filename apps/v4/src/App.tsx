@@ -14,6 +14,7 @@ import type {
 } from "./types"
 import { LiveExamplePage } from "./example-pages"
 import { withSiteBasePath } from "./site-path"
+import { writeClipboardText } from "./clipboard"
 
 interface AppProps {
   route: ResolvedRoute
@@ -8348,26 +8349,10 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
                 <button
                   type="button"
                   class="chart-display-copy"
-                  aria-label="Copy chart path"
-                  title="Copy chart path"
+                  aria-label={`Copy install command for ${chart.id}`}
+                  title={`npx @fictjs/shadcn@latest blocks add ${chart.id}`}
                   data-chart-id={chart.id}
-                  onClick$={(event: MouseEvent) => {
-                    if (typeof navigator === "undefined" || !navigator.clipboard) {
-                      return
-                    }
-
-                    const target = event.currentTarget
-                    if (!(target instanceof HTMLButtonElement)) {
-                      return
-                    }
-
-                    const chartId = target.dataset.chartId
-                    if (!chartId) {
-                      return
-                    }
-
-                    writeClipboardText(`npx @fictjs/shadcn@latest blocks add ${chartId}`, target)
-                  }}
+                  data-copy-install
                 >
                   <CopyIcon class="copy-icon-idle" />
                   <CheckIcon class="copy-icon-done" />
@@ -8557,28 +8542,14 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                 <button
                   type="button"
                   class="button button-outline block-display-button"
+                  aria-label={`Copy install command for ${block.name}`}
+                  title={`npx @fictjs/shadcn@latest blocks add ${block.name}`}
                   data-block-name={block.name}
-                  onClick$={(event: MouseEvent) => {
-                    if (typeof navigator === "undefined" || !navigator.clipboard) {
-                      return
-                    }
-
-                    const target = event.currentTarget
-                    if (!(target instanceof HTMLButtonElement)) {
-                      return
-                    }
-
-                    const blockName = target.dataset.blockName
-                    if (!blockName) {
-                      return
-                    }
-
-                    writeClipboardText(`npx @fictjs/shadcn@latest add ${blockName}`, target)
-                  }}
+                  data-copy-install
                 >
                   <TerminalIcon class="copy-icon-idle" />
                   <CheckIcon class="copy-icon-done" />
-                  <span>npx fictcn add {block.name}</span>
+                  <span>Copy command</span>
                 </button>
                 <span class="block-display-divider" aria-hidden="true"></span>
                 <a class="button block-display-open" href={withSiteBasePath("/docs/blocks")}>
@@ -8939,30 +8910,6 @@ function buildTailwindV3ThemeCode(palette: ThemeCodePalette): string {
   }
 
   return `@layer base {\n${formatSection(":root", palette.light, true)}\n\n${formatSection(".dark", palette.dark, false)}\n}\n`
-}
-
-function writeClipboardText(value: string, source?: EventTarget | null): void {
-  if (typeof navigator === "undefined" || !navigator.clipboard) {
-    return
-  }
-
-  const button = source instanceof HTMLElement ? source : null
-
-  navigator.clipboard.writeText(value).then(
-    () => {
-      if (!button) {
-        return
-      }
-
-      button.dataset.copied = "true"
-      window.setTimeout(() => {
-        button.dataset.copied = "false"
-      }, 2000)
-    },
-    () => {
-      // Clipboard access can be denied; keep the interaction silent.
-    },
-  )
 }
 
 function copyColorValue(event: MouseEvent) {

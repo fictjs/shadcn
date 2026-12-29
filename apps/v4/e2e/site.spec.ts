@@ -4,6 +4,18 @@ async function waitForClientReady(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-client-ready", "true")
 }
 
+async function captureClipboard(page: Page) {
+  await page.addInitScript(() => {
+    const writes: string[] = []
+    Object.assign(window, { __installCommands: writes })
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (value: string) => { writes.push(value) } },
+    })
+  })
+  return () => page.evaluate(() => (window as Window & { __installCommands?: string[] }).__installCommands)
+}
+
 async function expectDashboardChromeStable(page: Page) {
   const toolbar = page.locator(".dashboard-table-toolbar")
   const tabs = page.locator(".dashboard-tabs-trigger")
@@ -5316,6 +5328,22 @@ test.describe("Fict shadcn website", () => {
     await expect(page.locator(".chart-display-card .chart-preview-stage").first()).toBeVisible()
     await expect(page.locator(".chart-display-card .chart-preview-svg").first()).toBeVisible()
     await expect(page.locator(".chart-frame-placeholder")).toHaveCount(0)
+  })
+
+  test("block and chart controls copy an installable command on the first click", async ({ page }) => {
+    const clipboard = await captureClipboard(page)
+    for (const [route, name] of [["/blocks", "dashboard-01"], ["/charts", "chart-area-interactive"]]) {
+      await page.goto(route)
+      await waitForClientReady(page)
+      const control = page.getByRole("button", { name: `Copy install command for ${name}`, exact: true })
+      const command = `npx @fictjs/shadcn@latest blocks add ${name}`
+      await expect(control).toHaveAttribute("title", command)
+      await control.click()
+      await expect(control).toHaveAttribute("data-copied", "true")
+      await expect.poll(clipboard).toEqual([command])
+      await control.press("Enter")
+      await expect.poll(clipboard).toEqual([command, command])
+    }
   })
 
   test("blocks route renders featured preview displays instead of text lists", async ({ page }) => {
