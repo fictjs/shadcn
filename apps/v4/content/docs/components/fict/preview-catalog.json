@@ -119,7 +119,8 @@
     "card-image",
     "card-rtl",
     "card-spacing",
-    "card-edge-to-edge"
+    "card-edge-to-edge",
+    "card-with-form"
   ],
   "carousel": [
     "carousel-demo",

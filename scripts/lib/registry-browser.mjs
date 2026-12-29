@@ -1,3 +1,4 @@
+import { checkProjectForm } from './project-form-browser.mjs'
 import { checkMenuDialog } from './menu-dialog-browser.mjs'
 import { checkSubmenus } from './submenus-browser.mjs'
 import { checkComboboxSurfaces } from './combobox-surfaces-browser.mjs'
@@ -88,6 +89,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkProjectForm(page, mount)
     await checkMenuDialog(page, mount)
     await checkSubmenus(page, mount)
     await checkComboboxSurfaces(page, mount)
