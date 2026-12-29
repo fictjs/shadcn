@@ -844,5 +844,8 @@
   "chain-of-thought": [
     "chain-of-thought-demo",
     "chain-of-thought-basic"
+  ],
+  "checkpoint": [
+    "checkpoint-demo"
   ]
 }

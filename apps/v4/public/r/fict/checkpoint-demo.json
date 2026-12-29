@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkpoint-demo",
+  "type": "registry:example",
+  "description": "checkpoint example for Fict",
+  "dependencies": [
+    "@shadcn/helpers@0.3.0"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "item",
+    "message",
+    "use-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/checkpoint-demo.tsx",
+      "content": "import { createChat } from '@shadcn/helpers/ai-sdk'\nimport { useChat, getMessageText, type UIMessage } from '@/lib/hooks/use-chat'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemTitle } from '@/components/ui/item'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\n\ntype HistoryMessage = UIMessage<unknown, { checkpoint: { label: string } }>\n\nconst script = createChat<HistoryMessage>()\n  .user('Rename the palette to Lagoon.')\n  .assistant(({ writer }) => {\n    writer.text('Renamed the palette.')\n    writer.data({ type: 'data-checkpoint', id: 'palette', data: { label: 'Lagoon saved' } })\n  })\n  .user('Update the style guide too.')\n  .assistant('Added Lagoon to the style guide.')\n\nexport default function CheckpointDemoExample() {\n  const chat = useChat<HistoryMessage>({ messages: script.get(), transport: script.transport({ delayMs: 24 }) })\n  const busy = () => chat.status() === 'submitted' || chat.status() === 'streaming'\n  const next = () => script.next(chat.messages())\n  function restore(id: string) {\n    if (busy()) return\n    const rows = chat.messages()\n    const index = rows.findIndex(message => message.id === id)\n    if (index >= 0) chat.setMessages(rows.slice(0, index + 1))\n  }\n  function resume() {\n    const question = next()\n    if (question && !busy()) void chat.sendMessage(question)\n  }\n  return (\n    <MessageGroup class=\"w-full max-w-md gap-3 text-sm\">\n      {chat.messages().map(message => (\n        <Message key={message.id} align={message.role === 'user' ? 'end' : 'start'}>\n          <MessageContent>\n            <Bubble variant={message.role === 'user' ? 'muted' : 'outline'}>\n              <BubbleContent>{getMessageText(message)}</BubbleContent>\n            </Bubble>\n            {message.parts.map(part => part.type === 'data-checkpoint' ? (\n              <Item key={part.id} size=\"sm\" variant=\"outline\">\n                <ItemContent><ItemTitle>{part.data.label}</ItemTitle></ItemContent>\n                <ItemActions>\n                  <Button size=\"sm\" variant=\"outline\" disabled={busy() || chat.lastMessage()?.id === message.id} onClick={() => restore(message.id)}>\n                    Restore\n                  </Button>\n                </ItemActions>\n              </Item>\n            ) : null)}\n          </MessageContent>\n        </Message>\n      ))}\n      {next() && <Button class=\"w-fit\" size=\"sm\" onClick={resume} disabled={busy()}>Continue</Button>}\n      {chat.error() && <p role=\"alert\">{chat.error()?.message}</p>}\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

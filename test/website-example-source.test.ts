@@ -1339,3 +1339,8 @@ it('uses the chain-of-thought building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chain-of-thought', previewName: 'chain-of-thought-demo' })).toContain("toolCallId")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chain-of-thought', previewName: 'chain-of-thought-basic' })).toContain("Build activity")
 })
+
+it('uses the checkpoint building blocks in the live examples', () => {
+  expectCuratedFamily('checkpoint')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'checkpoint', previewName: 'checkpoint-demo' })).toContain("rows.slice(0, index + 1)")
+})
