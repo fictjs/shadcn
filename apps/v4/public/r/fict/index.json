@@ -172,7 +172,7 @@
   {
     "name": "input-group",
     "type": "ui-component",
-    "description": "Input groups with addons and embedded controls"
+    "description": "An accessible input or textarea grouped with inline and block controls"
   },
   {
     "name": "input-otp",

@@ -1,3 +1,4 @@
+import { checkInputGroup } from './input-group-browser.mjs'
 import { checkDashboard } from './dashboard-browser.mjs'
 import { checkSortable } from './sortable-browser.mjs'
 import { checkTableHook } from './table-hook-browser.mjs'
@@ -65,6 +66,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkInputGroup(page, mount, 'registry-input-group')
     await checkDashboard(page, mount, 'registry-dashboard')
     await checkSortable(page, mount, 'registry-sortable')
     await checkTableHook(page, mount, 'registry-table-hook')

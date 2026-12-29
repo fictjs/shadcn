@@ -31,8 +31,8 @@ export function NewComponents01Block() {
       <Field>
         <InputGroup>
           <InputGroupInput aria-label="Filter deployments" placeholder="Find a project" value={search()}
-            onInput={(event: Event) => search((event.currentTarget as HTMLInputElement).value)}
-            onKeyDown={(event: KeyboardEvent) => { if (event.key === 'Escape') search('') }} />
+            onInput={event => search(event.currentTarget.value)}
+            onKeyDown={event => { if (event.key === 'Escape') search('') }} />
           <InputGroupAddon align="inline-end"><Kbd>Esc</Kbd></InputGroupAddon>
         </InputGroup>
         <FieldDescription>{visible().length} of {projects.length} projects</FieldDescription>
