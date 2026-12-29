@@ -1060,6 +1060,11 @@
     "description": "4-digit verification with compact entry"
   },
   {
+    "name": "preview",
+    "type": "block",
+    "description": "A gallery of project, development, productivity, profile and analytics panels"
+  },
+  {
     "name": "settings/profile",
     "type": "block",
     "description": "Profile settings block"

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import reference from './fixtures/react-registry.json'
 import { DEFAULT_CONFIG } from '../src/core/constants'
 import { getBuiltinBlock } from '../src/registry'
 import { renderRegistryEntryFiles } from '../src/registry/render'
@@ -117,5 +118,14 @@ describe('Deployment list', () => {
     expect(source).toContain('<Empty>')
     expect(source).toContain('<ItemGroup>')
     expect(source).toContain("event.key === 'Escape'")
+  })
+})
+
+describe('preview gallery', () => {
+  it('includes every card mounted by the reference page', () => {
+    const source = recipe('preview')
+    for (const card of reference.previews['preview']) {
+      expect(source, card).toContain('name="' + card + '"')
+    }
   })
 })

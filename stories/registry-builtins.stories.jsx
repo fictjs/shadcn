@@ -136,6 +136,7 @@ import * as BlockModuleOtp02 from './generated/runtime/src/components/blocks/otp
 import * as BlockModuleOtp03 from './generated/runtime/src/components/blocks/otp-03.tsx'
 import * as BlockModuleOtp04 from './generated/runtime/src/components/blocks/otp-04.tsx'
 import * as BlockModuleOtp05 from './generated/runtime/src/components/blocks/otp-05.tsx'
+import * as BlockModulePreview from './generated/runtime/src/components/blocks/preview.tsx'
 import * as BlockModuleSettingsProfile from './generated/runtime/src/components/blocks/settings/profile.tsx'
 import * as BlockModuleSidebar01 from './generated/runtime/src/components/blocks/sidebar-01.tsx'
 import * as BlockModuleSidebar02 from './generated/runtime/src/components/blocks/sidebar-02.tsx'
@@ -465,6 +466,7 @@ const liveModules = {
     'otp-03': BlockModuleOtp03,
     'otp-04': BlockModuleOtp04,
     'otp-05': BlockModuleOtp05,
+    'preview': BlockModulePreview,
     'settings/profile': BlockModuleSettingsProfile,
     'sidebar-01': BlockModuleSidebar01,
     'sidebar-02': BlockModuleSidebar02,
@@ -720,6 +722,7 @@ export const BlockOtp02 = createRegistryStory('block', 'otp-02')
 export const BlockOtp03 = createRegistryStory('block', 'otp-03')
 export const BlockOtp04 = createRegistryStory('block', 'otp-04')
 export const BlockOtp05 = createRegistryStory('block', 'otp-05')
+export const BlockPreview = createRegistryStory('block', 'preview')
 export const BlockSettingsProfile = createRegistryStory('block', 'settings/profile')
 export const BlockSidebar01 = createRegistryStory('block', 'sidebar-01')
 export const BlockSidebar02 = createRegistryStory('block', 'sidebar-02')
@@ -967,6 +970,7 @@ export const __namedExportsOrder = [
   'BlockOtp03',
   'BlockOtp04',
   'BlockOtp05',
+  'BlockPreview',
   'BlockSettingsProfile',
   'BlockSidebar01',
   'BlockSidebar02',
