@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-tool-calls",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [
+    "@shadcn/helpers@0.3.0"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "code-block",
+    "message",
+    "trace",
+    "use-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-tool-calls.tsx",
+      "content": "import { createChat } from '@shadcn/helpers/ai-sdk'\nimport { useChat, type UIMessage } from '@/lib/hooks/use-chat'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nconst question = \"Check the preview build and screenshots.\"\nconst script = createChat().user(question).assistant(({ writer }) => {\n  writer.tool('build', { dynamic: true, input: { target: 'preview' } }).sleep(250).output('Built 12 pages')\n  writer.tool('capture', { dynamic: true, input: { viewport: 'mobile' } }).sleep(250).error('Preview server offline')\n  writer.text('The build passed. Start the preview server to retry the screenshots.')\n})\n\nfunction Part(props: { part: UIMessage['parts'][number] }) {\n  const part = props.part\n  if (part.type === 'text') return <p>{part.text}</p>\n  if (part.type === 'dynamic-tool') {\n    const status = () => part.state === 'output-error' ? 'error' : part.state === 'output-available' ? undefined : 'running'\n    return (\n      <Trace>\n        <TraceCollapsible>\n          <TraceCollapsibleTrigger>\n            <TraceLine status={status()}>\n              <TraceIcon>›_</TraceIcon>\n              <TraceTitle>{part.toolName}</TraceTitle>\n              <TraceDescription>{part.state}</TraceDescription>\n            </TraceLine>\n          </TraceCollapsibleTrigger>\n          <TraceCollapsibleContent>\n            <CodeBlock size=\"sm\">\n              <CodeBlockContent wrap>{part.state === 'output-error' ? part.errorText : String(part.output ?? 'Running')}</CodeBlockContent>\n            </CodeBlock>\n          </TraceCollapsibleContent>\n        </TraceCollapsible>\n      </Trace>\n    )\n  }\n  return null\n}\n\nexport default function TraceToolCallsExample() {\n  const chat = useChat({ transport: script.transport({ delayMs: 12 }) })\n  const busy = () => chat.status() === 'streaming' || chat.status() === 'submitted'\n  function send() {\n    if (busy()) return\n    chat.clearError()\n    if (chat.messages().length) chat.setMessages([])\n    else void chat.sendMessage({ text: question })\n  }\n  return (\n    <MessageGroup class=\"w-full max-w-md text-sm\">\n      <Message align=\"end\">\n        <MessageContent><Bubble align=\"end\"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>\n      </Message>\n      {chat.messages().map(message => message.role === 'assistant' ? (\n        <Message key={message.id}>\n          <MessageContent>\n            {message.parts.map((part, i) => <Part key={i} part={part} />)}\n          </MessageContent>\n        </Message>\n      ) : null)}\n      {chat.error() && <p role=\"alert\">{chat.error()?.message}</p>}\n      <Button class=\"w-fit\" size=\"sm\" variant=\"outline\" disabled={busy()} onClick={send}>\n        {busy() ? 'Receiving reply' : chat.messages().length ? 'Reset' : 'Send message'}\n      </Button>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

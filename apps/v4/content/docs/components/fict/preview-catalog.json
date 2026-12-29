@@ -675,7 +675,9 @@
     "trace-sheet",
     "trace-commit",
     "trace-steps",
-    "trace-turn"
+    "trace-turn",
+    "trace-thinking",
+    "trace-tool-calls"
   ],
   "message-scroller": [
     "message-scroller-demo",
