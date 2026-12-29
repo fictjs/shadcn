@@ -835,5 +835,10 @@
   ],
   "inline-citation": [
     "inline-citation-demo"
+  ],
+  "reasoning": [
+    "reasoning-demo",
+    "reasoning-basic",
+    "reasoning-duration"
   ]
 }

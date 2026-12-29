@@ -1326,3 +1326,10 @@ it('uses the inline-citation building blocks in the live examples', () => {
   expectCuratedFamily('inline-citation')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'inline-citation', previewName: 'inline-citation-demo' })).toContain("HoverCardTrigger")
 })
+
+it('uses the reasoning building blocks in the live examples', () => {
+  expectCuratedFamily('reasoning')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'reasoning', previewName: 'reasoning-demo' })).toContain("writer.reasoning")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'reasoning', previewName: 'reasoning-duration' })).toContain("1.7s")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'reasoning', previewName: 'reasoning-basic' })).toContain("Timing summary")
+})
