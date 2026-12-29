@@ -511,6 +511,11 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect(loadSonner('sonner-types')).toContain("variant: 'promise', duration: 0")
     expect(loadSonner('sonner-types')).toContain("variant: 'success'")
     for (const previewName of previewCatalog.sonner) {
+      if (previewName === 'sonner-toaster') {
+        expect(loadSonner(previewName)).toContain('<Toaster position="top-center" richColors>')
+        expect(loadSonner(previewName)).toContain("toast.success('Event created'")
+        continue
+      }
       expect(loadSonner(previewName)).toContain('useSonner()')
       expect(loadSonner(previewName)).toContain('<SonnerViewport />')
     }

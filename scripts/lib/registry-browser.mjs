@@ -175,6 +175,13 @@ async function checkInteractions(page, mount) {
   await carousel.press('ArrowLeft')
   await expect(carousel).toHaveAttribute('data-carousel-index', '0')
 
+  await mount('sonner-toaster')
+  await button('Create event').click()
+  const notice = page.locator('[data-position=top-center] [data-type=success]')
+  await expect(notice).toContainText('Event created')
+  await notice.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.locator('[data-type=info]')).toContainText('Event removed')
+
   await mount('sonner-demo')
   const message = page.getByText('Event has been created')
   const undo = button('Undo')

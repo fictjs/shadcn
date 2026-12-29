@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sonner-position",
   "type": "registry:example",
-  "description": "Sonner-style aliases on top of toast primitives example for Fict",
+  "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "button",

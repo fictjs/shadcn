@@ -1,3 +1,4 @@
+import sonnerSource from '../../../templates/sonner.tsx?raw'
 import sidebarSource from '../../../templates/sidebar.tsx?raw'
 import rangeCalendarSource from '../../../templates/range-calendar.tsx?raw'
 import calendarPrimitive from '../../../packages/primitives/src/calendar.ts?raw'
@@ -1165,25 +1166,6 @@ export function ScrollAreaViewport(props: GenericProps) {
 }
 `
 
-const sonnerTemplate: TemplateFn = context => `export {
-  Toast as Sonner,
-  ToastAction as SonnerAction,
-  ToastClose as SonnerClose,
-  ToastDescription as SonnerDescription,
-  ToastTitle as SonnerTitle,
-  ToastViewport as SonnerViewport,
-  ToastProvider as SonnerProvider,
-  useToast as useSonner,
-} from '${context.uiImport('toast')}'
-
-export type {
-  ToastActionRecord as SonnerActionRecord,
-  ToastPosition as SonnerPosition,
-  ToastRecord as SonnerRecord,
-  ToastVariant as SonnerVariant,
-} from '${context.uiImport('toast')}'
-`
-
 const spinnerTemplate: TemplateFn =
   context => `import type { JSX } from 'fict'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -1383,12 +1365,8 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     dependencies: ['@fictjs/radix-ui'],
     registryDependencies: ['button', 'input', 'separator', 'sheet', 'skeleton', 'tooltip', 'use-mobile'],
   }),
-  createComponentEntry({
-    name: 'sonner',
-    version: '0.4.0',
-    description: 'Sonner-style aliases on top of toast primitives',
+  componentSource('sonner', 'A drop-in notification surface with typed toast methods and provider aliases', sonnerSource, {
     registryDependencies: ['toast'],
-    content: sonnerTemplate,
   }),
   createComponentEntry({
     name: 'spinner',

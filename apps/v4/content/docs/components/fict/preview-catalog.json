@@ -451,7 +451,8 @@
     "sonner-demo",
     "sonner-types",
     "sonner-description",
-    "sonner-position"
+    "sonner-position",
+    "sonner-toaster"
   ],
   "spinner": [
     "spinner-demo",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sonner",
   "type": "registry:ui",
-  "description": "Sonner-style aliases on top of toast primitives",
+  "description": "A drop-in notification surface with typed toast methods and provider aliases",
   "dependencies": [],
   "registryDependencies": [
     "toast"
@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/ui/sonner.tsx",
-      "content": "export {\n  Toast as Sonner,\n  ToastAction as SonnerAction,\n  ToastClose as SonnerClose,\n  ToastDescription as SonnerDescription,\n  ToastTitle as SonnerTitle,\n  ToastViewport as SonnerViewport,\n  ToastProvider as SonnerProvider,\n  useToast as useSonner,\n} from '@/components/ui/toast'\n\nexport type {\n  ToastActionRecord as SonnerActionRecord,\n  ToastPosition as SonnerPosition,\n  ToastRecord as SonnerRecord,\n  ToastVariant as SonnerVariant,\n} from '@/components/ui/toast'\n",
+      "content": "export {\n  Toaster,\n  toast,\n  createToaster,\n  Toast as Sonner,\n  ToastAction as SonnerAction,\n  ToastClose as SonnerClose,\n  ToastDescription as SonnerDescription,\n  ToastTitle as SonnerTitle,\n  ToastViewport as SonnerViewport,\n  ToastProvider as SonnerProvider,\n  useToast as useSonner,\n} from \"@/components/ui/toast\"\n\nexport type {\n  ToasterProps,\n  ToastActionRecord as SonnerActionRecord,\n  ToastPosition as SonnerPosition,\n  ToastRecord as SonnerRecord,\n  ToastVariant as SonnerVariant,\n} from \"@/components/ui/toast\"\n",
       "type": "registry:ui"
     }
   ]

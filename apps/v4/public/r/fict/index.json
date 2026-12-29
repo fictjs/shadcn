@@ -297,7 +297,7 @@
   {
     "name": "sonner",
     "type": "ui-component",
-    "description": "Sonner-style aliases on top of toast primitives"
+    "description": "A drop-in notification surface with typed toast methods and provider aliases"
   },
   {
     "name": "spinner",

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner-toaster",
+  "type": "registry:example",
+  "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/sonner-toaster.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Toaster, toast } from '@/components/ui/sonner'\n\nexport default function SonnerToasterExample() {\n  return (\n    <Toaster position=\"top-center\" richColors>\n      <Button variant=\"outline\" onClick={() => toast.success('Event created', {\n        description: 'Monday at 9:00 AM',\n        action: { label: 'Undo', onClick: () => toast.info('Event removed') },\n      })}>Create event</Button>\n    </Toaster>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

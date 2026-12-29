@@ -86,3 +86,6 @@ describe('Responsive sidebar', () => {
 describe('Notification regions and queues', () => {
   it.each(['toast'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Sonner toaster', () => {
+  it.each(['sonner'] as const)('exposes the %s composition API', verifyModule)
+})
