@@ -14,6 +14,7 @@ import { runRemove } from '../src/commands/remove'
 import { runSearch } from '../src/commands/search'
 import { runThemeApply } from '../src/commands/theme'
 import { runUpdate } from '../src/commands/update'
+import { loadLock, saveLock } from '../src/core/config'
 import { LOCK_FILE } from '../src/core/constants'
 import { getBuiltinComponent } from '../src/registry'
 
@@ -197,6 +198,44 @@ describe('maintenance commands', () => {
     expect(guardedUpdate.skipped).toContain('button')
     expect(guardedLogs).toContain('lock metadata is missing for this file')
     expect(guardedLogs).toContain('fictcn diff button')
+  })
+
+  it('leaves matching install records intact and refreshes only changed registry metadata', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-lock-idempotent-'))
+    const options = { cwd, skipInstall: true }
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await runInit(options)
+    const install = async () => {
+      await runBlocksInstall({ ...options, blocks: ['auth/login-form'] })
+      await runThemeApply({ cwd, themes: ['theme-slate'] })
+    }
+    await install()
+
+    const lock = await loadLock(cwd)
+    const installedAt = '2025-01-01T00:00:00.000Z'
+    for (const group of [lock.components, lock.blocks, lock.themes]) {
+      for (const entry of Object.values(group)) entry.installedAt = installedAt
+    }
+    await saveLock(cwd, lock)
+    const readLock = () => readFile(path.join(cwd, LOCK_FILE), 'utf8')
+    const original = await readLock()
+    await install()
+    expect(await readLock()).toBe(original)
+    await runUpdate(options)
+    expect(await readLock()).toBe(original)
+
+    lock.components.button.version = '0.0.1'
+    lock.components.input.files['src/components/ui/input.tsx'] = 'stale'
+    lock.blocks['auth/login-form'].source = 'file:///old-registry.json'
+    await saveLock(cwd, lock)
+    await runUpdate(options)
+    const refreshed = await loadLock(cwd)
+    expect(refreshed.components.button.version).toBe(getBuiltinComponent('button')!.version)
+    expect(refreshed.components.input.files['src/components/ui/input.tsx']).toMatch(/^[a-f0-9]{64}$/)
+    expect(refreshed.blocks['auth/login-form'].source).toBe('builtin')
+    expect(refreshed.components.button.installedAt).not.toBe(installedAt)
+    expect(refreshed.components.card).toEqual(lock.components.card)
+    expect(refreshed.themes).toEqual(lock.themes)
   })
 
   it('previews and installs a targeted block with its components, preserving local edits', async () => {

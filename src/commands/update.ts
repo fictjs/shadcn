@@ -2,6 +2,7 @@ import colors from 'picocolors'
 
 import { loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnLock, LockEntry } from '../core/types'
 import { loadRegistryDataset, type RegistryCatalogKind } from '../registry/source'
@@ -47,6 +48,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
     return { updated: [], skipped: [] }
   }
 
+  let lockChanged = false
   const dependencies = new Set<string>()
   const updated = new Set<string>()
   const skipped = new Set<string>()
@@ -80,8 +82,6 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
           break
         }
       }
-
-      fileHashes[rendered.relativePath] = rendered.hash
     }
 
     if (conflict) {
@@ -99,21 +99,13 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       fileHashes[rendered.relativePath] = rendered.hash
     }
 
-    const nextLockEntry: LockEntry = {
-      name: target.entry.name,
-      version: target.entry.version,
-      source: registry.source,
-      installedAt: new Date().toISOString(),
-      files: fileHashes,
-    }
-
-    if (!dryRun) {
-      lockMap[target.entry.name] = nextLockEntry
+    if (!dryRun && recordInstallation(lockMap, target.entry, registry.source, fileHashes)) {
+      lockChanged = true
     }
     updated.add(target.entry.name)
   }
 
-  if (!dryRun && updated.size > 0) {
+  if (lockChanged) {
     await saveLock(projectRoot, lock)
   }
 

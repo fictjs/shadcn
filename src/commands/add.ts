@@ -2,9 +2,10 @@ import colors from 'picocolors'
 
 import { ensureConfigFile, loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { recordInstallation } from '../core/lock'
 import { ensureTrailingNewline } from '../core/text'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
-import type { AddResult, LockEntry } from '../core/types'
+import type { AddResult } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from '../registry/context'
 import { loadRegistryDataset, resolveComponentGraph } from '../registry/source'
 
@@ -84,22 +85,13 @@ export async function runAdd(options: AddOptions): Promise<AddResult> {
       fileHashes[file.relativePath] = hashContent(file.content)
     }
 
-    const lockEntry: LockEntry = {
-      name: entry.name,
-      version: entry.version,
-      source: registry.source,
-      installedAt: new Date().toISOString(),
-      files: fileHashes,
-    }
-
     if (lock.components[entry.name]) {
       updated.push(entry.name)
     } else {
       added.push(entry.name)
     }
 
-    if (!dryRun) {
-      lock.components[entry.name] = lockEntry
+    if (!dryRun && recordInstallation(lock.components, entry, registry.source, fileHashes)) {
       lockChanged = true
     }
   }

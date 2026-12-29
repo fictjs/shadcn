@@ -3,9 +3,10 @@ import colors from 'picocolors'
 import { runAdd } from './add'
 import { ensureConfigFile, loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { recordInstallation } from '../core/lock'
 import { ensureTrailingNewline } from '../core/text'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
-import type { AddResult, LockEntry } from '../core/types'
+import type { AddResult } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from '../registry/context'
 import { loadRegistryDataset, resolveBlockGraph } from '../registry/source'
 import { blockComponentNames } from '../registry/targets'
@@ -96,22 +97,13 @@ export async function runBlocksInstall(options: BlockInstallOptions): Promise<Ad
       fileHashes[file.relativePath] = hashContent(file.content)
     }
 
-    const lockEntry: LockEntry = {
-      name: entry.name,
-      version: entry.version,
-      source: registry.source,
-      installedAt: new Date().toISOString(),
-      files: fileHashes,
-    }
-
     if (lock.blocks[entry.name]) {
       updated.push(entry.name)
     } else {
       added.push(entry.name)
     }
 
-    if (!dryRun) {
-      lock.blocks[entry.name] = lockEntry
+    if (!dryRun && recordInstallation(lock.blocks, entry, registry.source, fileHashes)) {
       lockChanged = true
     }
   }

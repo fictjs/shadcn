@@ -4,9 +4,10 @@ import colors from 'picocolors'
 
 import { ensureConfigFile, loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { recordInstallation } from '../core/lock'
 import { ensureTrailingNewline } from '../core/text'
 import { findProjectRoot } from '../core/project'
-import type { AddResult, LockEntry } from '../core/types'
+import type { AddResult } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from '../registry/context'
 import { loadRegistryDataset } from '../registry/source'
 
@@ -93,22 +94,13 @@ export async function runThemeApply(options: ThemeApplyOptions): Promise<AddResu
       }
     }
 
-    const lockEntry: LockEntry = {
-      name: entry.name,
-      version: entry.version,
-      source: registry.source,
-      installedAt: new Date().toISOString(),
-      files: fileHashes,
-    }
-
     if (lock.themes[entry.name]) {
       updated.push(entry.name)
     } else {
       added.push(entry.name)
     }
 
-    if (!dryRun) {
-      lock.themes[entry.name] = lockEntry
+    if (!dryRun && recordInstallation(lock.themes, entry, registry.source, fileHashes)) {
       lockChanged = true
     }
   }
