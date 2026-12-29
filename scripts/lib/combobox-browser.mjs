@@ -12,6 +12,18 @@ export async function checkCombobox(page, mount, example) {
   await route.click()
   await expect(items).toHaveCount(3)
   await expect(page.locator('[data-slot=combobox-content]')).toHaveCSS('width', '240px')
+  const chips = page.locator('[data-slot=combobox-chips]')
+  const menu = page.locator('[data-slot=combobox-content]')
+  await expect(menu).toHaveAttribute('data-align', 'start')
+  const gap = async () => {
+    const a = await chips.boundingBox()
+    const b = await menu.boundingBox()
+    return [Math.round(b.x - a.x), Math.round(b.y - a.y - a.height)]
+  }
+  await expect.poll(gap).toEqual([6, 10])
+  await chips.evaluate(node => { node.style.width = '310px' })
+  await expect(menu).toHaveCSS('width', '310px')
+  await expect.poll(gap).toEqual([6, 10])
   await expect(active).toHaveText('Amsterdam')
   await route.press('ArrowDown')
   await expect(active).toHaveText('London')

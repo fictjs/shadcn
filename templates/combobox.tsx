@@ -1,4 +1,5 @@
 import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { autoUpdate, flip, offset, shift, size, useFloating, type Placement, type Side } from '@fictjs/floating-ui-dom'
 import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
 
@@ -261,38 +262,65 @@ export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & Col
 type ContentProps = DivProps & {
   forceMount?: boolean
   anchor?: ReturnType<typeof useComboboxAnchor> | HTMLElement | null
-  side?: 'top' | 'bottom'
+  side?: Side
   align?: 'start' | 'end' | 'center'
   sideOffset?: number
+  alignOffset?: number
+  placement?: Side | `${Side} ${'start' | 'end'}`
+  offset?: number
+  crossOffset?: number
+  avoidCollisions?: boolean
+}
+
+function placementFor(props: ContentProps): Placement {
+  const [base, edge] = props.placement?.split(' ') ?? []
+  const side = props.side ?? base ?? 'bottom'
+  const align = props.align ?? edge ?? (props.placement ? 'center' : 'start')
+  return (align === 'center' ? side : side + '-' + align) as Placement
 }
 
 export function ComboboxContent(props: ContentProps) {
-  const { model } = useCombobox()
-  const { class: className, children, forceMount, anchor, side = 'bottom', align = 'start', sideOffset = 4, style, ...rest } = props
-  let observer: ResizeObserver | undefined
+  const { model, root } = useCombobox()
+  const {
+    class: className, children, forceMount, anchor, side, align, sideOffset, alignOffset,
+    placement, offset: distance, crossOffset, avoidCollisions, ref, ...rest
+  } = props
+  const floating = useFloating({
+    placement: () => placementFor(props),
+    open: () => model.open(),
+    transform: false,
+    whileElementsMounted: autoUpdate,
+    middleware: () => [
+      offset({ mainAxis: sideOffset ?? distance ?? 4, crossAxis: alignOffset ?? crossOffset ?? 0 }),
+      ...(avoidCollisions === false ? [] : [flip({ padding: 4 }), shift({ padding: 4 })]),
+      size({
+        apply({ rects, elements, availableHeight, availableWidth }) {
+          const { style } = elements.floating
+          style.setProperty('--anchor-width', rects.reference.width + 'px')
+          style.setProperty('--available-height', Math.max(0, availableHeight) + 'px')
+          style.setProperty('--available-width', Math.max(0, availableWidth) + 'px')
+        },
+      }),
+    ],
+  })
   function bind(node: HTMLDivElement | null) {
-    observer?.disconnect()
+    attach(ref, node)
+    if (typeof window === 'undefined') return
     const target = anchor && 'current' in anchor ? anchor.current : anchor
-    if (!target || !node || typeof ResizeObserver === 'undefined') return
-    const size = () => { node.style.width = target.getBoundingClientRect().width + 'px' }
-    observer = new ResizeObserver(size)
-    observer.observe(target)
-    size()
+    floating.refs.setReference(node ? target ?? root.current ?? node.closest('[data-slot="combobox"]') : null)
+    floating.refs.setFloating(node)
   }
-  onDestroy(() => observer?.disconnect())
   return model.open() || forceMount ? (
     <div
       data-slot='combobox-content'
-      data-side={side}
-      data-align={align}
+      data-side={floating.placement().split('-')[0]}
+      data-align={floating.placement().split('-')[1] ?? 'center'}
+      data-chips={!!anchor}
       ref={bind}
       class={cn(
-        'absolute z-50 w-full rounded-md border bg-popover text-popover-foreground shadow-md',
-        side === 'top' ? 'bottom-full' : 'top-full',
-        align === 'end' ? 'end-0' : align === 'center' ? 'start-1/2 -translate-x-1/2' : 'start-0',
+        'absolute z-50 max-h-[var(--available-height)] w-[var(--anchor-width,100%)] max-w-[var(--available-width)] overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
         className,
       )}
-      style={style ?? { [side === 'top' ? 'marginBottom' : 'marginTop']: sideOffset + 'px' }}
       {...rest}
     >
       {children}

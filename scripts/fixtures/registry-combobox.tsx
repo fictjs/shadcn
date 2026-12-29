@@ -16,11 +16,11 @@ export default function ComboTest() {
   return (
     <form aria-label="Cities">
       <Combobox items={cities} name="route" multiple autoHighlight defaultValue={[cities[0]]}>
-        <ComboboxChips ref={anchor} style={{ width: '240px' }}>
+        <ComboboxChips ref={anchor} style={{ width: '240px', marginLeft: '64px', marginBottom: '30px' }}>
           <ComboboxChipList />
           <ComboboxChipsInput aria-label="Route" />
         </ComboboxChips>
-        <ComboboxContent anchor={anchor}>
+        <ComboboxContent anchor={anchor} placement="bottom start" offset={10} crossOffset={6}>
           <ComboboxEmpty>No matches</ComboboxEmpty>
           <ComboboxList>
             <ComboboxGroup items={cities}>
