@@ -371,7 +371,7 @@ ${indent(group('Settings', [item('Overview', 0), item('Notifications', 1), item(
             <h2 aria-live="polite" class="font-semibold">{selected()}</h2>
             <label class="flex items-center justify-between gap-2 text-sm">
               {selected() === 'Security' ? 'Login alerts' : selected() === 'Notifications' ? 'Daily digest' : 'Show profile'}
-              <Switch checked={() => preferences()[selected()] ?? false}
+              <Switch checked={isChecked}
                 onCheckedChange={value => preferences({ ...preferences(), [selected()]: value })} />
             </label>
           </section>
@@ -454,7 +454,8 @@ ${content}`,
   }),
   panel('sidebar-11', 'Folders and files in an expandable tree', tree, { bottom: '' }),
   panel('sidebar-12', 'Calendar and selectable schedules', schedules, { provider: "style={{ '--sidebar-width': '17rem' }}" }),
-  recipe('sidebar-13', 'Settings dialog with sidebar navigation', settings, 'const preferences = createSignal<Record<string, boolean>>({ Overview: true })'),
+  recipe('sidebar-13', 'Settings dialog with sidebar navigation', settings, `const preferences = createSignal<Record<string, boolean>>({ Overview: true })
+const isChecked = () => preferences()[selected()] ?? false`),
   panel('sidebar-14', 'Right-aligned sidebar', submenus('collapsible'), { props: 'side="right"', main: breadcrumb + '\n' + content }),
   panel('sidebar-15', 'Left workspace and right schedule sidebars', mainGroup + '\n' + projectGroup, {
     props: 'collapsible="icon"',
