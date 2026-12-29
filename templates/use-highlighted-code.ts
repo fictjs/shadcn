@@ -31,19 +31,20 @@ function streamingLines() {
   }
 }
 
+function subscribe(language: string, set: (next: { language: string; highlighter: CodeHighlighter }) => void) {
+  if (!language || typeof window === 'undefined') return
+  let alive = true
+  void loadHighlighter(language).then(highlighter => {
+    if (alive && highlighter) set({ language, highlighter })
+  }).catch(() => { /* Offline or unsupported grammars retain the plain text. */ })
+  return () => { alive = false }
+}
+
 /** Returns a line accessor with plain text on the server and during grammar loading. */
 export function useHighlightedCode(value: Source, language: Source) {
   const cache = streamingLines()
   const loaded = createSignal<{ language: string; highlighter: CodeHighlighter } | null>(null)
-  createEffect(() => {
-    const name = read(language)
-    if (!name || typeof window === 'undefined') return
-    let alive = true
-    void loadHighlighter(name).then(highlighter => {
-      if (alive && highlighter) loaded({ language: name, highlighter })
-    }).catch(() => { /* Offline or unsupported grammars retain the plain text. */ })
-    return () => { alive = false }
-  })
+  createEffect(() => subscribe(read(language), loaded))
   return () => {
     const current = loaded()
     const code = read(value).replace(/\r\n?/g, '\n').replace(/\n$/, '')
