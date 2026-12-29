@@ -1,3 +1,4 @@
+import { renderChartBlock } from './chart-blocks'
 import chartsSource from '../../../packages/charts/src/index.tsx?raw'
 import chartLayout from '../../../packages/charts/src/layout.ts?raw'
 import chartSource from '../../../templates/chart.tsx?raw'
@@ -2108,40 +2109,6 @@ export function ${functionName}() {
 `
 }
 
-function renderChartBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-  const title = toTitleCase(name)
-
-  return `import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { BarSparkline, ChartContainer, ChartLegend } from '${context.uiImport('chart')}'
-
-const data = [
-  { label: 'Mon', value: 24 },
-  { label: 'Tue', value: 32 },
-  { label: 'Wed', value: 18 },
-  { label: 'Thu', value: 41 },
-  { label: 'Fri', value: 36 },
-]
-
-export function ${functionName}() {
-  return (
-    <Card class='w-full'>
-      <CardHeader>
-        <CardTitle>${title}</CardTitle>
-        <CardDescription>Chart variation scaffold for rapid customization.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer>
-          <BarSparkline data={data} />
-          <ChartLegend items={[{ label: 'Visitors' }]} />
-        </ChartContainer>
-      </CardContent>
-    </Card>
-  )
-}
-`
-}
-
 function renderDashboardBlock(name: string, context: TemplateContext): string {
   const functionName = `${toPascalCase(name)}Block`
 
@@ -2361,7 +2328,7 @@ function renderExpandedBlockTemplate(name: string, context: TemplateContext): st
   const kind = getExpandedBlockKind(name)
 
   if (kind === 'calendar') return renderCalendarBlock(name, context)
-  if (kind === 'chart') return renderChartBlock(name, context)
+  if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
   if (kind === 'dashboard') return renderDashboardBlock(name, context)
   if (kind === 'sidebar') return renderSidebarBlock(name, context)
   if (kind === 'login') return renderLoginBlock(name, context)
@@ -2375,7 +2342,7 @@ function createExpandedBlockEntry(name: string): RegistryEntry {
 
   return {
     name,
-    version: EXPANDED_BLOCK_VERSION,
+    version: kind === 'chart' ? '0.7.0' : EXPANDED_BLOCK_VERSION,
     type: 'block',
     description: `Expanded ${kind} block template for ${name}`,
     dependencies: [],

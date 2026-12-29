@@ -32,7 +32,12 @@ for (const base of bases) {
   }
 }
 
+const charts = readdirSync(path.join(registry, 'new-york-v4/charts'))
+  .filter(file => /^chart-.+\.tsx$/.test(file))
+  .map(file => path.parse(file).name)
+  .sort()
 const snapshot = {
+  charts,
   revision,
   bases,
   modules: Object.fromEntries([...modules.keys()].sort().map(key => [key, [...modules.get(key)].sort()])),
