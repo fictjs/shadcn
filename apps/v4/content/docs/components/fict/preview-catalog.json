@@ -630,7 +630,12 @@
     "message-markdown"
   ],
   "attachment": [
-    "attachment-demo"
+    "attachment-demo",
+    "attachment-sizes",
+    "attachment-states",
+    "attachment-group",
+    "attachment-image",
+    "attachment-trigger"
   ],
   "marker": [
     "marker-demo"

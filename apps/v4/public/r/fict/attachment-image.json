@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-image",
+  "type": "registry:example",
+  "description": "Attachment cards with file states, media, triggers and independent actions example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "attachment"
+  ],
+  "files": [
+    {
+      "path": "src/examples/attachment-image.tsx",
+      "content": "import { Attachment, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from '@/components/ui/attachment'\n\nfunction landscape(sky: string) {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 160\">\n    <rect width=\"240\" height=\"160\" fill=\"${sky}\"/>\n    <circle cx=\"165\" cy=\"58\" r=\"31\" fill=\"#fff7ed\"/>\n    <path d=\"M0 144L70 48L150 120L185 88L240 136V160H0Z\" fill=\"#334155\"/>\n  </svg>`\n  return 'data:image/svg+xml,' + encodeURIComponent(svg)\n}\n\nexport default function AttachmentImageExample() {\n  const images = [\n    { name: 'Dawn.svg', src: landscape('#fecaca'), alt: 'Pink sunrise above the hills' },\n    { name: 'Dusk.svg', src: landscape('#a5b4fc'), alt: 'Hills under a violet evening sky' },\n  ]\n  return (\n    <AttachmentGroup class=\"w-full max-w-md\">\n      {images.map(image => (\n        <Attachment key={image.name} orientation=\"vertical\">\n          <AttachmentMedia variant=\"image\" class=\"h-24 w-36\">\n            <img src={image.src} alt={image.alt} />\n          </AttachmentMedia>\n          <AttachmentContent>\n            <AttachmentTitle>{image.name}</AttachmentTitle>\n            <AttachmentDescription>240 × 160</AttachmentDescription>\n          </AttachmentContent>\n          <AttachmentTrigger asChild>\n            <a href={image.src} download={image.name} aria-label={'Download ' + image.name} />\n          </AttachmentTrigger>\n        </Attachment>\n      ))}\n    </AttachmentGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

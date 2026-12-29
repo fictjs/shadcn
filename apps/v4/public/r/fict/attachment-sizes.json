@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-sizes",
+  "type": "registry:example",
+  "description": "Attachment cards with file states, media, triggers and independent actions example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "attachment"
+  ],
+  "files": [
+    {
+      "path": "src/examples/attachment-sizes.tsx",
+      "content": "import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from '@/components/ui/attachment'\n\nexport default function AttachmentSizesExample() {\n  const sizes = ['default', 'sm', 'xs'] as const\n  return (\n    <div class=\"grid w-full max-w-sm gap-3\">\n      {sizes.map(size => (\n        <Attachment key={size} size={size}>\n          <AttachmentMedia>PDF</AttachmentMedia>\n          <AttachmentContent>\n            <AttachmentTitle>Report.pdf</AttachmentTitle>\n            <AttachmentDescription>{size} · 2.4 MB</AttachmentDescription>\n          </AttachmentContent>\n        </Attachment>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

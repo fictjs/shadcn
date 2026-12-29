@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-group",
+  "type": "registry:example",
+  "description": "Attachment cards with file states, media, triggers and independent actions example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "attachment",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/examples/attachment-group.tsx",
+      "content": "import { $state } from 'fict'\nimport { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentGroup, AttachmentMedia, AttachmentTitle } from '@/components/ui/attachment'\nimport { Button } from '@/components/ui/button'\n\nexport default function AttachmentGroupExample() {\n  const original = ['Report.pdf', 'Design.svg', 'Data.csv', 'Readme.md']\n  let files = $state(original)\n  function remove(name: string) {\n    files = files.filter(file => file !== name)\n  }\n  return (\n    <div class=\"grid w-full max-w-md gap-2\">\n      <AttachmentGroup>\n        {files.map(name => (\n          <Attachment key={name} size=\"sm\" class=\"w-48\">\n            <AttachmentMedia>{name.split('.').at(-1)}</AttachmentMedia>\n            <AttachmentContent><AttachmentTitle>{name}</AttachmentTitle></AttachmentContent>\n            <AttachmentActions>\n              <AttachmentAction aria-label={'Remove ' + name} onClick={() => remove(name)}>×</AttachmentAction>\n            </AttachmentActions>\n          </Attachment>\n        ))}\n      </AttachmentGroup>\n      <Button size=\"sm\" variant=\"outline\" disabled={files.length === original.length} onClick={() => { files = original }}>Restore files</Button>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

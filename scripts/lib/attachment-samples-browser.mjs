@@ -1,0 +1,27 @@
+import { expect } from '@playwright/test'
+
+export async function checkAttachmentSamples(page, mount) {
+  const button = name => page.getByRole('button', { name })
+  await mount('attachment-group')
+  const items = page.locator('[data-slot=attachment]')
+  await button('Remove Report.pdf').click()
+  await expect(items).toHaveCount(3)
+  await button('Restore files').click()
+  await expect(items).toHaveCount(4)
+  await mount('attachment-image')
+  await expect(page.getByRole('img')).toHaveCount(2)
+  await expect(page.getByRole('link').first()).toHaveAttribute('download', 'Dawn.svg')
+  await mount('attachment-states')
+  await expect(page.locator('[data-slot=attachment][aria-busy=true]')).toHaveCount(2)
+  await button('Retry upload').click()
+  await expect(page.locator('[data-slot=attachment][data-state=error]')).toHaveCount(0)
+  await mount('attachment-trigger')
+  await button('Preview research report').press('Enter')
+  await expect(page.getByRole('dialog')).toContainText('six usability sessions')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await button('Remove report').click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await button('Restore report').click()
+  await expect(button('Preview research report')).toHaveCount(1)
+}
