@@ -18,7 +18,7 @@ export default function ChartFixture() {
       <ChartContainer id="access" config={config}>
         <ChartPlot type="bar" data={data} label="Visits" />
         <ChartLegend />
-        <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+        <ChartTooltip content={<ChartTooltipContent indicator="line" labelClassName="chart-heading" />} />
       </ChartContainer>
       <ChartContainer id="other" config={{ web: { color: 'red;}body{display:none;' } }}>
         <ChartPlot type="line" data={data} label="Example" dots tooltip />

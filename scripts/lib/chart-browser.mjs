@@ -14,7 +14,7 @@ export async function checkChart(page, mount, example) {
   await expect(main.locator('[data-slot=chart-legend-content]')).toContainText('Desktop')
   await points.nth(1).focus()
   const tooltip = page.getByRole('tooltip')
-  await expect(tooltip).toContainText('May')
+  await expect(tooltip.locator('strong.chart-heading')).toHaveText('May')
   await expect(tooltip).toContainText('Mobile37')
   await expect(tooltip.locator('[data-indicator=line]')).toHaveCount(2)
   await points.nth(1).press('Escape')

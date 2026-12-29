@@ -10,6 +10,7 @@ export const REGEXP_ONLY_DIGITS_AND_CHARS = /^[a-zA-Z0-9]+$/
 type DivProps = JSX.IntrinsicElements['div']
 type InputOTPProps = Omit<Parameters<typeof OTP.Root>[0], 'onChange' | 'validationType' | 'sanitizeValue'> & {
   containerClass?: string
+  containerClassName?: string
   maxLength?: number
   pattern?: RegExp | string
   required?: boolean
@@ -60,7 +61,7 @@ const InputOTPContext = createContext<ReturnType<typeof createRules> | null>(nul
 export function InputOTP(props: InputOTPProps) {
   const rules = createRules(props)
   const {
-    children, class: className, containerClass, pattern, required, maxLength, onChange,
+    children, class: className, containerClass, containerClassName, pattern, required, maxLength, onChange,
     onValueChange, onComplete, pasteTransformer, onPaste, ...rest
   } = props
   return (
@@ -76,7 +77,7 @@ export function InputOTP(props: InputOTPProps) {
           if (target.disabled || target.readOnly) event.preventDefault()
           else rules.preparePaste(event)
         }}
-        class={cn('flex items-center gap-2 has-[:disabled]:opacity-50', containerClass, className)}
+        class={cn('flex items-center gap-2 has-[:disabled]:opacity-50', containerClassName, containerClass, className)}
         {...rest}
       >
         {children}

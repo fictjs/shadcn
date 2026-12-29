@@ -226,6 +226,7 @@ type TooltipProps = Omit<DivProps, 'color'> & {
   hideLabel?: boolean
   hideIndicator?: boolean
   labelClass?: string
+  labelClassName?: string
   labelFormatter?: (label: FictNode, payload: readonly PayloadItem[]) => FictNode
   formatter?: (value: string | number, name: string | number, item: PayloadItem, index: number, payload?: Record<string, unknown>) => FictNode
 }
@@ -259,7 +260,7 @@ export function ChartTooltipContent(props: TooltipProps) {
   const context = useContext(ChartContext)
   const {
     class: className, children, label, items, payload, active, indicator, nameKey, labelKey, hideLabel,
-    hideIndicator, labelClass, labelFormatter, formatter, color, ...rest
+    hideIndicator, labelClass, labelClassName, labelFormatter, formatter, color, ...rest
   } = props
   const config = () => context?.config() ?? {}
   const rows = (): readonly PayloadItem[] => items?.map(item => ({ ...item, name: item.label })) ?? payload ?? toPayload(context?.active())
@@ -271,7 +272,7 @@ export function ChartTooltipContent(props: TooltipProps) {
   }
   return active !== false && (children || rows().length) ? (
     <div role='tooltip' data-slot='chart-tooltip-content' class={cn('grid min-w-32 gap-1.5 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl', className)} {...rest}>
-      {!hideLabel && title() ? <strong class={labelClass}>{title()}</strong> : null}
+      {!hideLabel && title() ? <strong class={cn(labelClassName, labelClass)}>{title()}</strong> : null}
       {children ?? rows().filter(item => item.type !== 'none').map((item, index) => tooltipItem(config(), props, item, index))}
     </div>
   ) : null

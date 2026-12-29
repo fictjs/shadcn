@@ -9,7 +9,7 @@ export default function OTPTest() {
   const completed = createSignal('')
   return (
     <form aria-label="Verify" onSubmit={e => e.preventDefault()}>
-      <InputOTP name="pin" maxLength={4} required pattern={REGEXP_ONLY_DIGITS} pasteTransformer={transform} onComplete={code => completed(code)}>
+      <InputOTP containerClassName="pin-group" name="pin" maxLength={4} required pattern={REGEXP_ONLY_DIGITS} pasteTransformer={transform} onComplete={code => completed(code)}>
         <InputOTPGroup>
           {[0, 1, 2, 3].map(index => <InputOTPSlot key={index} index={index} />)}
         </InputOTPGroup>

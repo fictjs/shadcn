@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 
 export async function checkInputOtp(page, mount, example) {
   await mount(example)
+  await expect(page.locator('[data-slot=input-otp]')).toHaveClass(/pin-group/)
   const input = page.getByRole('textbox')
   const form = page.getByRole('form')
   const value = () => form.evaluate(node => new globalThis.FormData(node).get('pin'))
