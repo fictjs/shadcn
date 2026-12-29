@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-show-more-scroll",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-show-more-scroll.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockFooter, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockShowMoreScrollExample() {\n  const logs = Array.from({ length: 30 }, (_, i) => 'Compiled module ' + (i + 1)).join('\\n')\n  let expanded = $state(false)\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Build log</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={logs} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent\n        id=\"show-more-scroll-log\"\n        class={expanded ? 'max-h-96 scroll-fade-y' : 'max-h-48 overflow-y-hidden scroll-fade-y'}\n        lineNumbers\n        value={logs}\n      />\n      <CodeBlockFooter class=\"justify-center\">\n        <Button\n          variant=\"ghost\" size=\"sm\"\n          aria-controls=\"show-more-scroll-log\"\n          aria-expanded={expanded}\n          onClick={() => { expanded = !expanded }}\n        >\n          {expanded ? 'Show less' : 'Show more'}\n        </Button>\n      </CodeBlockFooter>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

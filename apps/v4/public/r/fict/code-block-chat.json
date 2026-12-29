@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-chat",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "code-block",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-chat.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\n\nexport default function CodeBlockChatExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  return (\n    <MessageGroup class=\"w-full max-w-lg\">\n      <Message align=\"end\">\n        <MessageContent>\n          <Bubble variant=\"muted\"><BubbleContent>How can I sum an array?</BubbleContent></Bubble>\n        </MessageContent>\n      </Message>\n      <Message>\n        <MessageContent class=\"gap-2\">\n          <p>Use reduce with an initial value of zero.</p>\n          <CodeBlock>\n            <CodeBlockHeader>\n              <CodeBlockTitle>sum.ts</CodeBlockTitle>\n              <CodeBlockActions><CodeBlockCopyButton value={code} /></CodeBlockActions>\n            </CodeBlockHeader>\n            <CodeBlockContent wrap value={code} language=\"ts\" />\n          </CodeBlock>\n        </MessageContent>\n      </Message>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

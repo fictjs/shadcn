@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-basic",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-basic.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\n\nexport default function CodeBlockBasicExample() {\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockContent>pnpm dlx @fictjs/shadcn add code-block</CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

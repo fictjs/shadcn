@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-languages",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-languages.tsx",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockLanguagesExample() {\n  const files = [\n    { name: 'styles.css', language: 'css', code: '.note { color: var(--muted-foreground); }' },\n    { name: 'query.sql', language: 'sql', code: 'SELECT title FROM notes WHERE published = true;' },\n    { name: 'stats.py', language: 'python', code: 'def average(xs):\\n    return sum(xs) / len(xs)' },\n  ]\n  return (\n    <div class=\"w-full max-w-lg space-y-3\">\n      {files.map(file => (\n        <CodeBlock key={file.name}>\n          <CodeBlockHeader><CodeBlockTitle>{file.name}</CodeBlockTitle></CodeBlockHeader>\n          <CodeBlockContent value={file.code} language={file.language} />\n        </CodeBlock>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

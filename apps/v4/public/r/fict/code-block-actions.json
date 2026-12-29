@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-actions",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-actions.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockActionsExample() {\n  const logs = 'Compiled 39 files into dist/index.js and generated declarations in dist/index.d.ts in 0.45s'\n  let wrapped = $state(false)\n  function download() {\n    const url = URL.createObjectURL(new Blob([logs], { type: 'text/plain' }))\n    const link = document.createElement('a')\n    link.href = url\n    link.download = 'build.log'\n    link.click()\n    setTimeout(() => URL.revokeObjectURL(url), 0)\n  }\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Terminal</CodeBlockTitle>\n        <CodeBlockActions>\n          <Button variant=\"ghost\" size=\"xs\" aria-pressed={wrapped} onClick={() => { wrapped = !wrapped }}>Wrap</Button>\n          <Button variant=\"ghost\" size=\"xs\" onClick={download}>Download</Button>\n          <CodeBlockCopyButton value={logs} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={logs} language=\"sh\" wrap={wrapped} />\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-ansi",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-ansi.tsx",
+      "content": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockAnsiExample() {\n  const output = '\\u001b[32m✓\\u001b[0m render.test.ts (14 tests)\\n\\u001b[31m✗\\u001b[0m export.test.ts (1 failed)'\n  const plain = '✓ render.test.ts (14 tests)\\n✗ export.test.ts (1 failed)'\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Terminal</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={plain} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={output} language=\"ansi\" wrap />\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

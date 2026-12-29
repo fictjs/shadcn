@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-size",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-size.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\n\nexport default function CodeBlockSizeExample() {\n  return (\n    <div class=\"w-full max-w-md space-y-4\">\n      <CodeBlock><CodeBlockContent>pnpm start</CodeBlockContent></CodeBlock>\n      <CodeBlock size=\"sm\"><CodeBlockContent>pnpm start</CodeBlockContent></CodeBlock>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

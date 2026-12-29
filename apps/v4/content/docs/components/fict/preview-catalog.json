@@ -646,7 +646,30 @@
   ],
   "code-block": [
     "code-block-demo",
-    "code-block-markdown"
+    "code-block-markdown",
+    "code-block-basic",
+    "code-block-line-numbers",
+    "code-block-start-line",
+    "code-block-highlighting",
+    "code-block-ansi",
+    "code-block-destructive",
+    "code-block-header",
+    "code-block-floating-actions",
+    "code-block-wrap",
+    "code-block-size",
+    "code-block-rtl",
+    "code-block-height",
+    "code-block-show-more",
+    "code-block-show-more-scroll",
+    "code-block-diff",
+    "code-block-highlighted-lines",
+    "code-block-languages",
+    "code-block-actions",
+    "code-block-streaming",
+    "code-block-tabs",
+    "code-block-typeset",
+    "code-block-chat",
+    "code-block-trace"
   ],
   "time-picker": [
     "time-picker-demo"

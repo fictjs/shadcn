@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-rtl",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-rtl.tsx",
+      "content": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockRtlExample() {\n  const command = 'pnpm install\\npnpm dev'\n  return (\n    <CodeBlock class=\"max-w-lg\" dir=\"rtl\" lang=\"ar\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>تشغيل المشروع</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={command} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={command} language=\"sh\" lineNumbers />\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

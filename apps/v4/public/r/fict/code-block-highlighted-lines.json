@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-highlighted-lines",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "use-highlighted-code"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-highlighted-lines.tsx",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '@/components/ui/code-block'\nimport { useHighlightedCode } from '@/lib/hooks/use-highlighted-code'\n\nexport default function CodeBlockHighlightedLinesExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  const lines = useHighlightedCode(code, 'ts')\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>sum.ts</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent lineNumbers>\n        {lines().map((line, index) => (\n          <CodeBlockLine key={index} variant={index === 1 ? 'highlighted' : 'default'}>{line}</CodeBlockLine>\n        ))}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

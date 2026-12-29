@@ -1,3 +1,4 @@
+import { checkCodeSamples } from './code-samples-browser.mjs'
 import { checkMarkdown } from './markdown-browser.mjs'
 import { checkLegacyForms } from './legacy-forms-browser.mjs'
 import { checkFormActions } from './form-actions-browser.mjs'
@@ -95,6 +96,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCodeSamples(page, mount)
     await checkMarkdown(page, mount)
     await checkLegacyForms(page, mount)
     await checkFormActions(page, mount)

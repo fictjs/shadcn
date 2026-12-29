@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-diff",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-diff.tsx",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockDiffExample() {\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>config.ts</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent>\n        <CodeBlockLine>export const options = &#123;</CodeBlockLine>\n        <CodeBlockLine variant=\"removed\">-  retries: 0,</CodeBlockLine>\n        <CodeBlockLine variant=\"added\">+  retries: 3,</CodeBlockLine>\n        <CodeBlockLine>&#125;</CodeBlockLine>\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

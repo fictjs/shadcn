@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-destructive",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-destructive.tsx",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockDestructiveExample() {\n  return (\n    <CodeBlock class=\"max-w-lg\" variant=\"destructive\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Build failed</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent wrap>Cannot find module './config' in src/app.tsx</CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-tabs",
+  "type": "registry:example",
+  "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "src/examples/code-block-tabs.tsx",
+      "content": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport default function CodeBlockTabsExample() {\n  const files = [\n    { name: 'app.ts', language: 'ts', code: 'export const theme = \"dark\"' },\n    { name: 'theme.css', language: 'css', code: '.dark { color-scheme: dark; }' },\n  ]\n  return (\n    <Tabs defaultValue=\"app.ts\" class=\"w-full max-w-lg\">\n      <TabsList>\n        {files.map(file => <TabsTrigger key={file.name} value={file.name}>{file.name}</TabsTrigger>)}\n      </TabsList>\n      {files.map(file => (\n        <TabsContent key={file.name} value={file.name}>\n          <CodeBlock>\n            <CodeBlockHeader>\n              <CodeBlockTitle>{file.name}</CodeBlockTitle>\n              <CodeBlockActions><CodeBlockCopyButton value={file.code} /></CodeBlockActions>\n            </CodeBlockHeader>\n            <CodeBlockContent lineNumbers value={file.code} language={file.language} />\n          </CodeBlock>\n        </TabsContent>\n      ))}\n    </Tabs>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
