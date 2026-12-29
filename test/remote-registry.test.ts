@@ -593,6 +593,36 @@ describe('remote registry support', () => {
     expect(output).not.toContain('bad-type-string')
   })
 
+  it('follows new block and transitive component dependencies on a lockfile update', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-remote-block-update-'))
+    const registry = path.join(cwd, 'index.json')
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: pathToFileURL(registry).href }))
+    const entry = (name: string, type: 'block' | 'ui-component', registryDependencies: string[] = []) => {
+      const dir = type === 'block' ? '{{blocksDir}}' : '{{componentsDir}}'
+      return {
+        name, type, registryDependencies, dependencies: [], version: '1.0.0',
+        files: [{ path: `${dir}/${name}.tsx`, content: name }],
+      }
+    }
+    await writeFile(registry, JSON.stringify([entry('account', 'block')]))
+    await runBlocksInstall({ cwd, blocks: ['account'], skipInstall: true })
+    const nextRegistry = path.join(cwd, 'next.json')
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: pathToFileURL(nextRegistry).href }))
+    await writeFile(nextRegistry, JSON.stringify([
+      entry('account', 'block', ['settings', 'label']),
+      entry('settings', 'block', ['field']),
+      entry('field', 'ui-component', ['label']),
+      entry('label', 'ui-component'),
+    ]))
+
+    const diff = await runDiff({ cwd })
+    expect(diff.changed).toEqual(['field', 'label', 'settings'])
+    expect(diff.patches).toHaveLength(3)
+    expect((await runUpdate({ cwd, skipInstall: true })).updated).toEqual(['account', 'field', 'label', 'settings'])
+    expect((await runDiff({ cwd })).changed).toEqual([])
+  })
+
   it('adds, diffs, and updates remote components', async () => {
     const { registryUrl } = await startRegistryServer(servers, [
       {

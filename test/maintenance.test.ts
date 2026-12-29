@@ -199,6 +199,31 @@ describe('maintenance commands', () => {
     expect(guardedLogs).toContain('fictcn diff button')
   })
 
+  it('previews and installs a targeted block with its components, preserving local edits', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-maintenance-block-components-'))
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await runInit({ cwd, skipInstall: true })
+    const options = { cwd, components: ['auth/login-form'], skipInstall: true }
+    const expected = ['auth/login-form', 'button', 'card', 'input', 'label']
+    const button = path.join(cwd, 'src/components/ui/button.tsx')
+
+    expect((await runDiff(options)).changed).toEqual(expected)
+    expect((await runUpdate({ ...options, dryRun: true })).updated).toEqual(expected)
+    expect(await fileExists(button)).toBe(false)
+    expect(await fileExists(path.join(cwd, LOCK_FILE))).toBe(false)
+
+    expect((await runUpdate(options)).updated).toEqual(expected)
+    expect((await runDiff(options)).changed).toEqual([])
+    const lock = JSON.parse(await readFile(path.join(cwd, LOCK_FILE), 'utf8'))
+    expect(Object.keys(lock.components)).toEqual(expected.slice(1))
+    expect(Object.keys(lock.blocks)).toEqual(['auth/login-form'])
+
+    await writeFile(button, '// local button\n')
+    expect((await runDiff(options)).changed).toEqual(['button'])
+    expect((await runUpdate(options)).skipped).toEqual(['button'])
+    expect(await readFile(button, 'utf8')).toBe('// local button\n')
+  })
+
   it('produces diff and update flow for blocks and themes', async () => {
     const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-maintenance-blocks-themes-'))
     await writeFile(path.join(cwd, 'package.json'), '{"name":"sandbox"}\n', 'utf8')

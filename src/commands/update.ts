@@ -4,15 +4,9 @@ import { loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnLock, LockEntry } from '../core/types'
-import {
-  loadRegistryDataset,
-  resolveBlockGraph,
-  resolveComponentGraph,
-  resolveEntryKinds,
-  type RegistryDataset,
-} from '../registry/source'
+import { loadRegistryDataset, type RegistryCatalogKind } from '../registry/source'
 import { renderRegistryEntryFiles } from '../registry/render'
-import type { RegistryEntry } from '../registry/types'
+import { resolveTargetEntries } from '../registry/targets'
 
 export interface UpdateOptions {
   components?: string[]
@@ -25,13 +19,6 @@ export interface UpdateOptions {
 export interface UpdateResult {
   updated: string[]
   skipped: string[]
-}
-
-type RegistryKind = 'component' | 'block' | 'theme'
-
-interface TargetEntry {
-  kind: RegistryKind
-  entry: RegistryEntry
 }
 
 type ConflictReason = 'missing-lock-hash' | 'hash-mismatch'
@@ -150,48 +137,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
   }
 }
 
-function resolveTargetEntries(lock: FictcnLock, names: string[] | undefined, registry: RegistryDataset): TargetEntry[] {
-  const requestedNames = names && names.length > 0 ? names : undefined
-
-  const componentNames =
-    requestedNames?.filter(name => resolveNameKinds(name, registry).includes('component')) ??
-    Object.keys(lock.components).sort((left, right) => left.localeCompare(right))
-  const blockNames =
-    requestedNames?.filter(name => resolveNameKinds(name, registry).includes('block')) ??
-    Object.keys(lock.blocks).sort((left, right) => left.localeCompare(right))
-  const themeNames =
-    requestedNames?.filter(name => resolveNameKinds(name, registry).includes('theme')) ??
-    Object.keys(lock.themes).sort((left, right) => left.localeCompare(right))
-
-  const targets: TargetEntry[] = []
-  for (const entry of resolveComponentGraph(registry, componentNames)) {
-    targets.push({ kind: 'component', entry })
-  }
-  for (const entry of resolveBlockGraph(registry, blockNames)) {
-    targets.push({ kind: 'block', entry })
-  }
-  for (const name of themeNames) {
-    const entry = registry.themes[name]
-    if (!entry) {
-      throw new Error(`Unknown registry theme: ${name}`)
-    }
-    targets.push({ kind: 'theme', entry })
-  }
-
-  return targets
-}
-
-function resolveNameKinds(name: string, registry: RegistryDataset): RegistryKind[] {
-  const kinds = resolveEntryKinds(registry, name) as RegistryKind[]
-
-  if (kinds.length === 0) {
-    throw new Error(`Unknown registry entry: ${name}`)
-  }
-
-  return kinds
-}
-
-function lockMapFor(lock: FictcnLock, kind: RegistryKind): Record<string, LockEntry> {
+function lockMapFor(lock: FictcnLock, kind: RegistryCatalogKind): Record<string, LockEntry> {
   if (kind === 'component') return lock.components
   if (kind === 'block') return lock.blocks
   return lock.themes

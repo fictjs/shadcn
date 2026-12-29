@@ -8,6 +8,7 @@ import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from 
 import type { AddResult, LockEntry } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from '../registry/context'
 import { loadRegistryDataset, resolveBlockGraph } from '../registry/source'
+import { blockComponentNames } from '../registry/targets'
 
 export interface BlockInstallOptions {
   blocks: string[]
@@ -36,11 +37,7 @@ export async function runBlocksInstall(options: BlockInstallOptions): Promise<Ad
     requireFiles: true,
   })
   const entries = resolveBlockGraph(registry, options.blocks)
-  const componentDependencies = Array.from(
-    new Set(
-      entries.flatMap(entry => entry.registryDependencies).filter(dependency => Boolean(registry.components[dependency])),
-    ),
-  ).sort((left, right) => left.localeCompare(right))
+  const componentDependencies = blockComponentNames(registry, entries)
 
   if (componentDependencies.length > 0) {
     await runAdd({
