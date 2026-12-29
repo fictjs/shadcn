@@ -200,17 +200,22 @@ async function checkInteractions(page, mount) {
   const message = page.getByText('Event has been created')
   const undo = button('Undo')
   const dismiss = button('Dismiss')
-  for (const width of [1280, 320]) {
-    await page.setViewportSize({ width, height: 720 })
-    await button('Show Toast').click()
-    await expect(message).toBeVisible()
-    const actionBox = await undo.boundingBox()
-    const closeBox = await dismiss.boundingBox()
-    expect(actionBox.x + actionBox.width).toBeLessThanOrEqual(closeBox.x)
-    await undo.click()
-    await expect(message).toBeHidden()
-    await button('Show Toast').click()
-    await dismiss.click()
-    await expect(message).toBeHidden()
+  const viewport = page.viewportSize()
+  try {
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 720 })
+      await button('Show Toast').click()
+      await expect(message).toBeVisible()
+      const actionBox = await undo.boundingBox()
+      const closeBox = await dismiss.boundingBox()
+      expect(actionBox.x + actionBox.width).toBeLessThanOrEqual(closeBox.x)
+      await undo.click()
+      await expect(message).toBeHidden()
+      await button('Show Toast').click()
+      await dismiss.click()
+      await expect(message).toBeHidden()
+    }
+  } finally {
+    if (viewport) await page.setViewportSize(viewport)
   }
 }
