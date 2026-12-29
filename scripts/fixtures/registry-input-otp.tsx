@@ -3,13 +3,15 @@ import {
   InputOTP, InputOTPGroup, InputOTPSlot, REGEXP_ONLY_DIGITS,
 } from '@/components/ui/input-otp'
 
+const transform = (text: string) => text.replace(/^pin/, '6')
+
 export default function OTPTest() {
   const completed = createSignal('')
   return (
     <form aria-label="Verify" onSubmit={e => e.preventDefault()}>
-      <InputOTP name="pin" maxLength={4} required pattern={REGEXP_ONLY_DIGITS} pasteTransformer={text => text.replace(/^pin/, '6')} onComplete={code => completed(code)}>
+      <InputOTP name="pin" maxLength={4} required pattern={REGEXP_ONLY_DIGITS} pasteTransformer={transform} onComplete={code => completed(code)}>
         <InputOTPGroup>
-          {[0, 1, 2, 3].map(index => <InputOTPSlot index={index} />)}
+          {[0, 1, 2, 3].map(index => <InputOTPSlot key={index} index={index} />)}
         </InputOTPGroup>
       </InputOTP>
       <output>{completed()}</output>
