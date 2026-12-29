@@ -42,6 +42,8 @@ export function Contact() {
   Use the async submission callback for server validation.
 - Changes revalidate after the first validation attempt. Set `validateOn: 'change'`
   to validate from the first edit. Use `issues()` for errors on the whole form.
+- Use `form.control('email')` with `FormField` to pass a named value, a change
+  handler and the first validation error to a custom control.
 - Update nested fields by path, for example `form.setValue('emails[0].address', email)`.
   To change the array, supply an immutable updater to `setValue`.
 - `reset(values?)` clears errors and replaces defaults when values are provided.

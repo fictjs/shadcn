@@ -294,7 +294,8 @@
   ],
   "form": [
     "form-demo",
-    "form-error"
+    "form-error",
+    "form-controlled"
   ],
   "hover-card": [
     "hover-card-demo",

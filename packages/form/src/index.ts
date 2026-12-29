@@ -18,7 +18,15 @@ export interface FormOptions<T extends object> {
   onSubmit?: (event: { value: T; signal: AbortSignal }) => void | Promise<void>
 }
 
+export interface FieldControl<T> {
+  readonly name: string
+  readonly value: T
+  readonly error: string | undefined
+  onChange: (next: Updater<T>) => void
+}
+
 export interface FormBinding<T extends object> {
+  control: <K extends Path<T>>(name: K) => FieldControl<Field<T, K>>
   values: () => T
   value: <K extends Path<T>>(name: K) => Field<T, K>
   setValue: <K extends Path<T>>(name: K, value: Updater<Field<T, K>>) => void
@@ -149,6 +157,12 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
   return {
     values: () => state().values,
     value: name => getBy(state().values, name),
+    control: name => ({
+      name,
+      get value() { return getBy(state().values, name) },
+      get error() { return issues(name)[0]?.message },
+      onChange: next => setValue(name, next),
+    }),
     setValue, issues, error: name => issues(name)[0]?.message,
     dirty: () => state().isDirty,
     submitting: () => !disposed && submitting(),

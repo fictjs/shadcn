@@ -7,12 +7,38 @@ import { cn } from '@/lib/cn'
 
 export const Form = FormPrimitive.Root
 
-type FormFieldProps = Parameters<typeof FormPrimitive.Field>[0] & {
+type FieldOptions = {
+  name: string
   error?: string | { message?: string }
-  render?: (context: { field: { id: string; name: string }; fieldState: FormFieldState }) => FictNode
+  serverInvalid?: boolean
 }
 
-function fieldState(id: string, props: FormFieldProps) {
+type FieldIdentity = { name: string; id: string }
+type FieldControl<T> = {
+  readonly name: string
+  readonly value: T
+  readonly error?: string
+  onChange: (next: T | ((value: T) => T)) => void
+}
+
+export type FormRenderProps<T> = {
+  field: FieldIdentity & FieldControl<T>
+  fieldState: FormFieldState
+}
+
+type FormFieldProps<T> = Omit<Parameters<typeof FormPrimitive.Field>[0], 'name'> & {
+  error?: FieldOptions['error']
+} & ({
+  name: string
+  control?: never
+  render?: (context: { field: FieldIdentity; fieldState: FormFieldState }) => FictNode
+} | {
+  name?: never
+  control: FieldControl<T>
+  render: (context: FormRenderProps<T>) => FictNode
+})
+
+function fieldState(id: string, props: FieldOptions) {
   const descriptions = createSignal<string[]>([])
   const messages = createSignal<string[]>([])
   const invalid = createSignal(false)
@@ -50,14 +76,36 @@ export function useFormField() {
   return state
 }
 
-export function FormField(props: FormFieldProps) {
+export function FormField<T>(props: FormFieldProps<T>) {
   const id = useId()
-  const state = untrack(() => fieldState(id(), props))
-  const { error, render, children, serverInvalid, ...rest } = props
+  const state = untrack(() => fieldState(id(), {
+    get name() { return props.control ? props.control.name : props.name },
+    get error() { return props.error ?? props.control?.error },
+    get serverInvalid() { return props.serverInvalid },
+  }))
+  const { name, control, error, render, children, serverInvalid, ...rest } = props
+  const field = {
+    get name() { return state.name },
+    get id() { return state.formItemId },
+  }
+  function renderField() {
+    if (!props.control) return props.render ? props.render({ field, fieldState: state }) : props.children
+    const current = props.control
+    return props.render({
+      fieldState: state,
+      field: {
+        get name() { return state.name },
+        get id() { return state.formItemId },
+        get value() { return current.value },
+        get error() { return current.error },
+        onChange: current.onChange,
+      },
+    })
+  }
   return (
     <FieldContext.Provider value={state}>
-      <FormPrimitive.Field data-slot='form-field' serverInvalid={!!error || serverInvalid} {...rest}>
-        {render ? render({ field: { name: state.name, id: state.formItemId }, fieldState: state }) : children}
+      <FormPrimitive.Field name={state.name} data-slot='form-field' serverInvalid={!!state.error || serverInvalid} {...rest}>
+        {renderField()}
       </FormPrimitive.Field>
     </FieldContext.Provider>
   )

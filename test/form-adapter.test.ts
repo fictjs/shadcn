@@ -48,6 +48,21 @@ describe('Fict form binding', () => {
     form.dispose()
   })
 
+  it('exposes a stable field controller across edits and reset', () => {
+    const form = setup()
+    const field = form.control('title')
+    expect(field.name).toBe('title')
+    form.validate()
+    expect(field.error).toBe('Enter a title')
+    field.onChange('Updated')
+    field.onChange(value => value.toUpperCase())
+    expect(field.error).toBeUndefined()
+    expect(form.value('title')).toBe('UPDATED')
+    form.reset()
+    expect(field.value).toBe('')
+    form.dispose()
+  })
+
   it('tracks field state, supports immediate checks and disposes with its owner', async () => {
     const changes: string[] = []
     const root = createRoot(() => {
