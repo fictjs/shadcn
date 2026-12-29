@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-demo",
+  "type": "registry:example",
+  "description": "file-tree example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "collapsible"
+  ],
+  "files": [
+    {
+      "path": "src/examples/file-tree-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'\n\ntype Entry = { path: string; children?: Entry[] }\nconst entries: Entry[] = [\n  { path: 'components', children: [\n    { path: 'components/ui', children: [\n      { path: 'components/ui/button.tsx' },\n      { path: 'components/ui/card.tsx' },\n    ] },\n    { path: 'components/sidebar.tsx' },\n  ] },\n  { path: 'lib', children: [{ path: 'lib/cn.ts' }] },\n  { path: 'components.json' },\n]\n\nfunction FileNode(props: { entry: Entry; current: string; choose: (path: string) => void }) {\n  const { entry, current, choose } = props\n  const label = () => entry.path.split('/').at(-1)\n  return entry.children ? (\n    <Collapsible defaultOpen>\n      <CollapsibleTrigger asChild>\n        <Button variant=\"ghost\" size=\"sm\" class=\"group w-full justify-start\">\n          <span aria-hidden=\"true\" class=\"transition-transform group-aria-expanded:rotate-90\">›</span>\n          {label()}\n        </Button>\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        <div class=\"ms-3 grid border-s ps-2\">\n          {entry.children.map(node => <FileNode key={node.path} entry={node} current={current} choose={choose} />)}\n        </div>\n      </CollapsibleContent>\n    </Collapsible>\n  ) : (\n    <Button\n      variant=\"ghost\"\n      size=\"sm\"\n      class=\"w-full justify-start font-normal aria-current:bg-accent\"\n      aria-current={entry.path === current ? 'true' : undefined}\n      onClick={() => choose(entry.path)}\n    >\n      <span aria-hidden=\"true\">▤</span>\n      {label()}\n    </Button>\n  )\n}\n\nexport default function FileTreeDemoExample() {\n  let selected = $state('components/ui/button.tsx')\n  function choose(path: string) { selected = path }\n  return (\n    <nav aria-label=\"Project files\" class=\"grid w-full max-w-xs gap-1 text-sm\">\n      {entries.map(entry => <FileNode key={entry.path} entry={entry} current={selected} choose={choose} />)}\n      <output class=\"mt-2 truncate rounded-md bg-muted px-2 py-1 font-mono text-xs\">{selected}</output>\n    </nav>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1393,3 +1393,8 @@ it('uses the context building blocks in the live examples', () => {
   expectCuratedFamily('context')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'context', previewName: 'context-demo' })).toContain("Context used")
 })
+
+it('uses the file-tree building blocks in the live examples', () => {
+  expectCuratedFamily('file-tree')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'file-tree', previewName: 'file-tree-demo' })).toContain("aria-current")
+})

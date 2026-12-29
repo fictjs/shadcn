@@ -881,5 +881,8 @@
   ],
   "context": [
     "context-demo"
+  ],
+  "file-tree": [
+    "file-tree-demo"
   ]
 }
