@@ -240,12 +240,12 @@ function createRoot(props: RootProps) {
   }
   const reset: NonNullable<ElementProps['form']['onReset']> = event => {
     props.onReset?.(event)
-    if (!event.defaultPrevented) queueMicrotask(() => {
-      if (disposed) return
-      for (const step of fields.entries()) step.reset()
-      const initial = props.defaultItem
-      go(initial && names().includes(initial) ? initial : names()[0])
-    })
+    if (event.defaultPrevented || disposed) return
+    // Native form reset applies the DOM defaults after this handler. A microtask
+    // can run before that step for a user click and after it for form.reset().
+    for (const step of fields.entries()) step.reset()
+    const initial = props.defaultItem
+    go(initial && names().includes(initial) ? initial : names()[0])
   }
 
   createEffect(() => {
@@ -387,7 +387,15 @@ function createField(scope: Scope, props: ItemProps) {
       attempted(false)
       skipped(false)
       selected(undefined)
-      for (const answer of options.entries()) answer.reset()
+      const controls = options.entries()
+      for (const answer of controls) answer.reset()
+      // Resolve radio exclusivity only once all choices have reset.
+      for (const answer of controls) {
+        if (answer.element && answer.choice !== undefined) {
+          answer.element.defaultChecked = answer.selected()
+          answer.element.checked = answer.selected()
+        }
+      }
     },
     focus(invalid) {
       if (!active()) return
@@ -501,10 +509,7 @@ function createChoice(field: FieldContextValue, props: ChoiceProps, id: string) 
     disabled: () => field.disabled() || !!props.disabled || !!definition()?.disabled,
     shortcut: () => field.shortcut(answer),
     clear() { checked(false) },
-    reset() {
-      checked(!!props.defaultChecked)
-      if (answer.element) answer.element.checked = answer.selected()
-    },
+    reset() { checked(!!props.defaultChecked) },
   }
   const change: NonNullable<ChoiceProps['onChange']> = event => {
     const value = event.currentTarget.checked
@@ -607,7 +612,10 @@ function Input(props: InputProps): JSX.Element {
     clear() { value('') },
     reset() {
       value(props.defaultValue ?? '')
-      if (answer.element) answer.element.value = current()
+      if (answer.element) {
+        answer.element.defaultValue = current()
+        answer.element.value = current()
+      }
     },
   }
   untrack(() => field.options.register(answer))
