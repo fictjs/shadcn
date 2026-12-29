@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-reactions",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-reactions.tsx",
+      "content": "import { $state } from 'fict'\nimport { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/components/ui/bubble'\n\nexport default function BubbleReactionsExample() {\n  let liked = $state(false)\n  return (\n    <BubbleGroup class=\"w-full max-w-sm gap-10 py-6\">\n      <Bubble variant=\"muted\">\n        <BubbleContent>We shipped the new editor!</BubbleContent>\n        <BubbleReactions align=\"start\">\n          <button type=\"button\" aria-label=\"Celebrate\" aria-pressed={liked} onClick={() => { liked = !liked }}>\n            🎉 {liked ? 4 : 3}\n          </button>\n        </BubbleReactions>\n      </Bubble>\n      <Bubble align=\"end\">\n        <BubbleContent>Congratulations, everyone!</BubbleContent>\n        <BubbleReactions side=\"top\" align=\"end\">❤️ 2</BubbleReactions>\n      </Bubble>\n    </BubbleGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

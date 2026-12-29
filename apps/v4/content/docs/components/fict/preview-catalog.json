@@ -623,7 +623,15 @@
   ],
   "bubble": [
     "bubble-demo",
-    "bubble-markdown"
+    "bubble-markdown",
+    "bubble-alignment",
+    "bubble-group-demo",
+    "bubble-variants",
+    "bubble-collapsible",
+    "bubble-link-button",
+    "bubble-reactions",
+    "bubble-popover",
+    "bubble-tooltip"
   ],
   "message": [
     "message-demo",

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-link-button",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-link-button.tsx",
+      "content": "import { $state } from 'fict'\nimport { Bubble, BubbleContent, BubbleGroup } from '@/components/ui/bubble'\n\nexport default function BubbleLinkButtonExample() {\n  let saved = $state(false)\n  return (\n    <BubbleGroup class=\"w-full max-w-sm\">\n      <Bubble variant=\"outline\">\n        <BubbleContent asChild><a href=\"https://fictjs.com\" class=\"underline\">View the guide ↗</a></BubbleContent>\n      </Bubble>\n      <Bubble align=\"end\">\n        <BubbleContent asChild>\n          <button type=\"button\" aria-pressed={saved} onClick={() => { saved = !saved }}>\n            {saved ? 'Saved' : 'Save for later'}\n          </button>\n        </BubbleContent>\n      </Bubble>\n    </BubbleGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

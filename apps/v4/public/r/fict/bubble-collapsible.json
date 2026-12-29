@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-collapsible",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "collapsible"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-collapsible.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'\n\nexport default function BubbleCollapsibleExample() {\n  return (\n    <Bubble variant=\"muted\" class=\"max-w-sm\">\n      <BubbleContent>\n        <Collapsible>\n          <p>The release is ready for review.</p>\n          <CollapsibleContent>Type checks, build and browser tests all passed.</CollapsibleContent>\n          <CollapsibleTrigger asChild>\n            <Button variant=\"link\" class=\"px-0\" size=\"sm\">Toggle details</Button>\n          </CollapsibleTrigger>\n        </Collapsible>\n      </BubbleContent>\n    </Bubble>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

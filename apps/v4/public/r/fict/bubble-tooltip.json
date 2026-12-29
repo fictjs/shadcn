@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-tooltip",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-tooltip.tsx",
+      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function BubbleTooltipExample() {\n  return (\n    <TooltipProvider>\n      <Bubble align=\"end\" class=\"mb-5\">\n        <BubbleContent>Everything is ready for tomorrow.</BubbleContent>\n        <BubbleReactions>\n          <Tooltip>\n            <TooltipTrigger asChild>\n              <Button aria-label=\"Read receipt\" size=\"icon-xs\" variant=\"ghost\">✓</Button>\n            </TooltipTrigger>\n            <TooltipContent>Read today at 4:32 PM</TooltipContent>\n          </Tooltip>\n        </BubbleReactions>\n      </Bubble>\n    </TooltipProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

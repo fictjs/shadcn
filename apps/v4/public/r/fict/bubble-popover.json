@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-popover",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-popover.tsx",
+      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function BubblePopoverExample() {\n  return (\n    <Bubble variant=\"destructive\" class=\"mb-6\">\n      <BubbleContent>The build failed.</BubbleContent>\n      <BubbleReactions>\n        <Popover>\n          <PopoverTrigger asChild><Button size=\"xs\" variant=\"ghost\">Details</Button></PopoverTrigger>\n          <PopoverContent>\n            <PopoverHeader>\n              <PopoverTitle>Missing dependency</PopoverTitle>\n              <PopoverDescription>Run pnpm install before retrying the build.</PopoverDescription>\n            </PopoverHeader>\n          </PopoverContent>\n        </Popover>\n      </BubbleReactions>\n    </Bubble>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
