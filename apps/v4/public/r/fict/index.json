@@ -1080,6 +1080,11 @@
     "description": "Finance, home and publishing controls in a responsive gallery."
   },
   {
+    "name": "preview-03",
+    "type": "block",
+    "description": "Four streaming AI SDK chat examples with transcripts, attachments and a group conversation"
+  },
+  {
     "name": "settings/profile",
     "type": "block",
     "description": "Profile settings block"

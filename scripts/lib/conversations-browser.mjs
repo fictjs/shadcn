@@ -1,0 +1,33 @@
+import { checkGallery } from './gallery-check.mjs'
+import { expect } from '@playwright/test'
+
+export async function checkConversations(page, mount, example) {
+  await mount(example)
+  await checkGallery(page, 'preview-03')
+  const tile = name => page.locator('[data-preview="' + name + '"]')
+  const action = (card, name) => card.getByRole('button', { name, exact: true })
+  const simple = tile('SimpleChat')
+  await simple.getByRole('textbox').fill('How do I center a box?')
+  await simple.getByRole('textbox').press('Enter')
+  await expect(simple).toContainText('place-items: center.')
+  await action(simple, 'Send').click()
+  await expect(simple).toContainText('margin-inline: auto')
+  await action(simple, 'Reset').click()
+  await expect(simple.locator('[data-slot=message]')).toHaveCount(0)
+  const group = tile('GroupChat')
+  await action(group, 'Leave group').click()
+  await expect(group.getByRole('textbox')).toBeDisabled()
+  await action(group, 'Rejoin').click()
+  await action(group, 'Send').click()
+  await expect(group).toContainText('Meet by the lake?')
+  const reasoning = tile('ReasoningChat')
+  await action(reasoning, 'Send').click()
+  await expect(reasoning).toContainText('Reserve room for the charts')
+  await action(reasoning, 'Analysis summary').click()
+  await expect(reasoning.getByText(/Compared the first paint/)).toBeVisible()
+  const files = tile('FilesChat')
+  await action(files, 'Send').click()
+  await expect(files.getByRole('link', { name: 'review.txt' })).toHaveAttribute('download', 'review.txt')
+  await expect(files.locator('[data-slot=attachment]')).toHaveCount(2)
+  await expect(simple.locator('[data-slot=message]')).toHaveCount(0)
+}

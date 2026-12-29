@@ -1,3 +1,4 @@
+import preview03Source from '../../../templates/blocks/preview-03.tsx?raw'
 import preview02Source from '../../../templates/blocks/preview-02.tsx?raw'
 import previewSource from '../../../templates/blocks/preview.tsx?raw'
 import newComponents01Source from '../../../templates/blocks/new-components-01.tsx?raw'
@@ -6,6 +7,7 @@ import app01Source from '../../../templates/blocks/app-01.tsx?raw'
 import { blockSource } from './source-template'
 
 export const showcaseBlocks = [
+  blockSource('preview-03', 'Four streaming AI SDK chat examples with transcripts, attachments and a group conversation', preview03Source, ['@shadcn/helpers@0.3.0']),
   blockSource('preview-02', 'Finance, home and publishing controls in a responsive gallery.', preview02Source),
   blockSource('preview', 'A gallery of project, development, productivity, profile and analytics panels', previewSource),
   blockSource('new-components-01', 'Search projects and filter running deployments using field, item and empty states', newComponents01Source),
