@@ -1,3 +1,4 @@
+import { checkUploadList } from './upload-list-browser.mjs'
 import { checkToastExamples } from './toast-examples-browser.mjs'
 import { checkInputGroupControls } from './input-group-controls-browser.mjs'
 import { checkAutocomplete } from './autocomplete-browser.mjs'
@@ -83,6 +84,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkUploadList(page, mount)
     await checkToastExamples(page, mount)
     await checkInputGroupControls(page, mount)
     await checkAutocomplete(page, mount)

@@ -1157,6 +1157,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     const loadItem = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'item', previewName })!
     const markers: Record<string, string> = {
       'item-demo': 'Your profile has been verified.',
+      'file-upload-list': '<Progress value={file.percent}',
       'item-variant': "['muted', 'Muted Variant'",
       'item-size': "['xs', 'Extra Small Size'",
       'item-icon': 'New login detected from unknown device.',

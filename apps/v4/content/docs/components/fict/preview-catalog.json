@@ -367,7 +367,8 @@
     "item-dropdown",
     "item-rtl",
     "muted-item-group",
-    "outline-item-group"
+    "outline-item-group",
+    "file-upload-list"
   ],
   "kbd": [
     "kbd-demo",
