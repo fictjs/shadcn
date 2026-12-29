@@ -86,6 +86,17 @@ describe('Responsive sidebar', () => {
 describe('Notification regions and queues', () => {
   it.each(['toast'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Legacy notification entry points', () => {
+  it('generates a toaster module alongside toast with the configured alias', () => {
+    const files = renderRegistryEntryFiles(getBuiltinComponent('toast')!, {
+      ...DEFAULT_CONFIG, componentsDir: 'src/kit', aliases: { base: '~' },
+    })
+    const entry = files.find(file => file.relativePath === 'src/kit/toaster.tsx')
+    expect(entry?.content).toContain('export { Toaster, type ToasterProps } from "~/kit/toast"')
+  })
+  it('exposes the use-toast hook', () => verifyModule('use-toast'))
+})
+
 describe('Sonner toaster', () => {
   it.each(['sonner'] as const)('exposes the %s composition API', verifyModule)
 })

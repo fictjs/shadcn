@@ -1,7 +1,7 @@
 import { createSignal } from 'fict/advanced'
 import { reducer, useToast, toast } from '@/lib/hooks/use-toast'
 import { ToastAction, type ToastActionElement } from '@/components/ui/toast'
-import { Toaster } from '@/components/ui/sonner'
+import { Toaster } from '@/components/ui/toaster'
 
 export default function LegacyToastFixture() {
   const row = { id: '1', title: 'Original', open: true }
