@@ -275,9 +275,9 @@ export function EmptyHeader(props: DivProps) {
   return <div data-slot='empty-header' class={cn('flex max-w-sm flex-col items-center gap-2', className)} {...rest} />
 }
 
-export function EmptyMedia(props: DivProps) {
-  const { class: className, ...rest } = props
-  return <div data-slot='empty-media' class={cn('mb-2 flex size-12 items-center justify-center rounded-full bg-muted [&_svg]:size-6', className)} {...rest} />
+export function EmptyMedia(props: DivProps & { variant?: 'default' | 'icon' }) {
+  const { class: className, variant = 'default', ...rest } = props
+  return <div data-slot='empty-media' data-variant={variant} class={cn('cn-empty-media mb-2 flex shrink-0 items-center justify-center', variant === 'icon' && 'size-10 rounded-lg bg-muted text-foreground [&_svg]:size-5', className)} {...rest} />
 }
 
 export function EmptyTitle(props: HeadingProps) {
@@ -692,7 +692,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'empty',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Empty-state layout primitives',
     content: emptyTemplate,
   }),

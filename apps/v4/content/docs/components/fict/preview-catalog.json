@@ -254,7 +254,9 @@
     "empty-avatar",
     "empty-avatar-group",
     "empty-input-group",
-    "empty-rtl"
+    "empty-rtl",
+    "empty-icon",
+    "empty-card"
   ],
   "field": [
     "field-demo",
