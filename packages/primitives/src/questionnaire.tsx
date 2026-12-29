@@ -1,4 +1,4 @@
-import { createContext, createEffect, onDestroy, onMount, prop, untrack, useContext, type JSX, type FictNode } from 'fict'
+import { createContext, createEffect, onDestroy, onMount, prop, untrack, useContext, type JSX } from 'fict'
 import { createSignal, reactive } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { useId } from '@fictjs/id'
