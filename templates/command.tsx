@@ -11,6 +11,7 @@ type Input = JSX.IntrinsicElements['input']
 type CommandProps = Omit<Div, 'value'> & CommandOptions & { label?: string; vimBindings?: boolean }
 type ItemProps = Omit<Button, 'onSelect' | 'value'> & {
   value?: string
+  textValue?: string
   keywords?: string[]
   keepOpen?: boolean
   forceMount?: boolean
@@ -201,13 +202,13 @@ export function CommandItem(props: ItemProps) {
   const close = useContext(DialogContext)
   const group = useContext(GroupContext)
   const generated = useId()
-  const { class: className, children, value, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, ...rest } = props
+  const { class: className, children, value, textValue, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, ...rest } = props
   const model = scope.model
   const record: CommandRecord = {
     id: untrack(() => id ?? generated()),
     group,
-    value: () => props.value ?? textContent(props.children).trim(),
-    label: () => textContent(props.children).trim(),
+    value: () => props.value ?? props.textValue ?? textContent(props.children).trim(),
+    label: () => props.textValue ?? textContent(props.children).trim(),
     keywords: () => props.keywords ?? [],
     disabled: () => !!props.disabled,
     forceMount,

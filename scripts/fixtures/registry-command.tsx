@@ -15,7 +15,7 @@ export default function CommandFixture() {
         <CommandList>
           <CommandEmpty>No items</CommandEmpty>
           <CommandGroup heading="Documents">
-            <CommandItem value="a">Alpha</CommandItem>
+            <CommandItem value="a" textValue="First document">Alpha</CommandItem>
             <CommandItem value="b" disabled>Beta</CommandItem>
           </CommandGroup>
           <CommandGroup heading="Other">
