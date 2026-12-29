@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sidebar-demo",
   "type": "registry:example",
-  "description": "Sidebar layout primitives for app navigation example for Fict",
+  "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "button",

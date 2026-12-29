@@ -1,3 +1,4 @@
+import { checkSidebar } from './sidebar-browser.mjs'
 import { checkCalendarBlocks } from './calendar-blocks-browser.mjs'
 import { checkDateInput } from './date-input-browser.mjs'
 import { checkDatePicker } from './date-picker-browser.mjs'
@@ -53,6 +54,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSidebar(page, mount, 'registry-sidebar')
     await checkCalendarBlocks(page, mount, 'registry-calendar-blocks')
     await checkDateInput(page, mount, 'registry-date-input')
     await checkDatePicker(page, mount, 'registry-date-picker')

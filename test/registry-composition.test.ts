@@ -80,3 +80,6 @@ describe('Chart compositions', () => {
 describe('Calendar day and range components', () => {
   it.each(['calendar'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Responsive sidebar', () => {
+  it.each(['sidebar'] as const)('exposes the %s composition API', verifyModule)
+})

@@ -282,7 +282,7 @@
   {
     "name": "sidebar",
     "type": "ui-component",
-    "description": "Sidebar layout primitives for app navigation"
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers"
   },
   {
     "name": "skeleton",

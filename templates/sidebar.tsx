@@ -1,0 +1,416 @@
+import { createContext, createEffect, onDestroy, onMount, untrack, useContext, type JSX } from 'fict'
+import { createSignal } from 'fict/advanced'
+import { Slot } from '@fictjs/radix-ui'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Separator } from '@/components/ui/separator'
+import { Sheet, SheetContent, SheetDescription, SheetPortal, SheetTitle } from '@/components/ui/sheet'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/cn'
+import { useIsMobile } from '@/lib/hooks/use-mobile'
+
+type DivProps = JSX.IntrinsicElements['div']
+type ButtonProps = JSX.IntrinsicElements['button']
+type AnchorProps = JSX.IntrinsicElements['a']
+type SlotProps = Parameters<typeof Slot.Root>[0]
+type BooleanProp = boolean | (() => boolean)
+type Change = boolean | ((current: boolean) => boolean)
+
+export interface SidebarContextValue {
+  readonly open: boolean
+  readonly state: 'expanded' | 'collapsed'
+  readonly isMobile: boolean
+  readonly openMobile: boolean
+  setOpen: (open: Change) => void
+  setOpenMobile: (open: Change) => void
+  toggleSidebar: () => void
+}
+
+export type SidebarProviderProps = DivProps & {
+  defaultOpen?: boolean
+  open?: BooleanProp
+  onOpenChange?: (open: boolean) => void
+  openMobile?: BooleanProp
+  defaultOpenMobile?: boolean
+  onOpenMobileChange?: (open: boolean) => void
+  cookieName?: string | false
+  keyboardShortcut?: string | false
+  mobileQuery?: string
+}
+
+export type SidebarProps = JSX.IntrinsicElements['aside'] & {
+  side?: 'left' | 'right'
+  variant?: 'sidebar' | 'floating' | 'inset'
+  collapsible?: 'offcanvas' | 'icon' | 'none'
+  position?: 'fixed' | 'sticky'
+  mobileTitle?: string
+  mobileDescription?: string
+}
+
+const SidebarContext = createContext<SidebarContextValue | null>(null)
+const read = (value?: BooleanProp) => typeof value === 'function' ? value() : value
+
+function createSidebar(props: SidebarProviderProps, mobile: () => boolean): SidebarContextValue {
+  const desktop = createSignal(props.defaultOpen ?? true)
+  const drawer = createSignal(props.defaultOpenMobile ?? false)
+  const open = () => read(props.open) ?? desktop()
+  const openMobile = () => read(props.openMobile) ?? drawer()
+  function setOpen(request: Change) {
+    const next = typeof request === 'function' ? request(open()) : request
+    if (props.open === undefined) desktop(next)
+    props.onOpenChange?.(next)
+    if (props.cookieName === false || typeof document === 'undefined' || open() !== next) return
+    // Sandboxed and privacy-restricted frames may disable cookies entirely.
+    try {
+      document.cookie = encodeURIComponent(props.cookieName ?? 'sidebar_state') + '=' + next + '; path=/; max-age=604800; SameSite=Lax'
+    } catch { /* The state is still available in memory. */ }
+  }
+  function setOpenMobile(request: Change) {
+    const next = typeof request === 'function' ? request(openMobile()) : request
+    if (props.openMobile === undefined) drawer(next)
+    props.onOpenMobileChange?.(next)
+  }
+  return {
+    get open() { return open() },
+    get state() { return open() ? 'expanded' : 'collapsed' },
+    get openMobile() { return openMobile() },
+    get isMobile() { return mobile() },
+    setOpen,
+    setOpenMobile,
+    toggleSidebar: () => mobile() ? setOpenMobile(!openMobile()) : setOpen(!open()),
+  }
+}
+
+export function useSidebar() {
+  const context = useContext(SidebarContext)
+  if (!context) throw new Error('useSidebar must be used inside a SidebarProvider')
+  return context
+}
+
+export function SidebarProvider(props: SidebarProviderProps) {
+  const {
+    class: className, style, children, defaultOpen, open, onOpenChange, openMobile, defaultOpenMobile,
+    onOpenMobileChange, cookieName, keyboardShortcut, mobileQuery, ...rest
+  } = props
+  const mobile = useIsMobile(mobileQuery)
+  const sidebar = untrack(() => createSidebar(props, () => mobile()))
+  const dimensions = () => typeof style === 'string'
+    ? '--sidebar-width:16rem;--sidebar-width-icon:3rem;' + style
+    : { '--sidebar-width': '16rem', '--sidebar-width-icon': '3rem', ...style }
+
+  function keyDown(event: KeyboardEvent) {
+    const key = props.keyboardShortcut ?? 'b'
+    if (!key || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === key.toLowerCase()) {
+      event.preventDefault()
+      sidebar.toggleSidebar()
+    }
+  }
+  onMount(() => {
+    if (typeof window !== 'undefined') window.addEventListener('keydown', keyDown)
+  })
+  onDestroy(() => {
+    if (typeof window !== 'undefined') window.removeEventListener('keydown', keyDown)
+  })
+  createEffect(() => {
+    if (!sidebar.isMobile && sidebar.openMobile) untrack(() => sidebar.setOpenMobile(false))
+  })
+
+  return (
+    <SidebarContext.Provider value={sidebar}>
+      <TooltipProvider delayDuration={0}>
+        <div data-slot="sidebar-wrapper" style={dimensions()}
+          class={cn('group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar', className)} {...rest}>
+          {children}
+        </div>
+      </TooltipProvider>
+    </SidebarContext.Provider>
+  )
+}
+
+export function Sidebar(props: SidebarProps) {
+  const context = useContext(SidebarContext)
+  const {
+    class: className, children, side = 'left', variant = 'sidebar', collapsible = 'offcanvas', position = 'fixed',
+    mobileTitle = 'Sidebar', mobileDescription = 'Navigation for this page', dir, ...rest
+  } = props
+  // Preserve the standalone navigation panel used by existing Fict layouts.
+  if (!context || collapsible === 'none') {
+    return (
+      <aside dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-side={side} data-variant={variant}
+        class={cn('flex h-full w-[var(--sidebar-width,18rem)] shrink-0 flex-col bg-sidebar text-sidebar-foreground',
+          side === 'left' ? 'border-r' : 'border-l', className)} {...rest}>
+        {children}
+      </aside>
+    )
+  }
+  const sidebar = context
+  const icon = () => !sidebar.open && collapsible === 'icon'
+  const hidden = () => !sidebar.open && collapsible === 'offcanvas'
+  const width = () => !icon() ? 'w-[var(--sidebar-width)]' : variant === 'sidebar'
+    ? 'w-[var(--sidebar-width-icon)]' : 'w-[calc(var(--sidebar-width-icon)+1rem)]'
+
+  const mobileOpen = () => sidebar.openMobile
+  return sidebar.isMobile ? (
+    <Sheet open={mobileOpen} onOpenChange={sidebar.setOpenMobile}>
+      <SheetPortal>
+        <SheetContent side={side} dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-mobile="true"
+          class={cn('flex w-[min(18rem,90vw)] flex-col gap-0 bg-sidebar p-0 text-sidebar-foreground', className)} {...rest}>
+          <SheetTitle class="sr-only">{mobileTitle}</SheetTitle>
+          <SheetDescription class="sr-only">{mobileDescription}</SheetDescription>
+          {children}
+        </SheetContent>
+      </SheetPortal>
+    </Sheet>
+  ) : (
+    <div data-slot="sidebar" data-state={sidebar.state} data-variant={variant} data-side={side}
+      data-collapsible={sidebar.open ? '' : collapsible} dir={dir}
+      class={cn('group peer shrink-0 text-sidebar-foreground', position === 'sticky' && 'sticky top-0 self-start')}>
+      {position === 'fixed' ? (
+        <div data-slot="sidebar-gap" aria-hidden="true"
+          class={cn('relative bg-transparent transition-[width] duration-200 ease-linear', hidden() ? 'w-0' : width())} />
+      ) : null}
+      <aside
+        data-slot="sidebar-container"
+        data-side={side}
+        inert={hidden() || undefined}
+        class={cn(
+          'inset-y-0 z-10 flex h-svh transition-[width,transform] duration-200 ease-linear motion-reduce:transition-none',
+          position === 'fixed' ? 'fixed' : 'relative',
+          side === 'left' ? 'left-0' : 'right-0',
+          width(),
+          variant !== 'sidebar' ? 'p-2' : side === 'left' ? 'border-r border-sidebar-border' : 'border-l border-sidebar-border',
+          hidden() && (side === 'left' ? '-translate-x-full' : 'translate-x-full'),
+          hidden() && position === 'sticky' && 'w-0 overflow-hidden border-0 p-0',
+          className,
+        )}
+        {...rest}
+      >
+        <div data-sidebar="sidebar" data-slot="sidebar-inner"
+          class={cn('flex size-full flex-col bg-sidebar', variant === 'floating' && 'rounded-xl border border-sidebar-border shadow-sm')}>
+          {children}
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+export function SidebarTrigger(props: ButtonProps) {
+  const context = useSidebar()
+  const { class: className, children, onClick, ...rest } = props
+  return (
+    <Button type="button" variant="ghost" size="icon" data-sidebar="trigger" data-slot="sidebar-trigger"
+      aria-label="Toggle Sidebar" aria-expanded={context.isMobile ? context.openMobile : context.open}
+      class={cn('size-8', className)}
+      onClick={event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar() }}
+      {...rest}>
+      {children ?? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" />
+        </svg>
+      )}
+    </Button>
+  )
+}
+
+export function SidebarRail(props: ButtonProps) {
+  const context = useSidebar()
+  const { class: className, onClick, ...rest } = props
+  return (
+    <button type="button" data-sidebar="rail" data-slot="sidebar-rail" aria-label="Toggle Sidebar" title="Toggle Sidebar" tabIndex={-1}
+      class={cn('absolute inset-y-0 z-20 hidden w-4 cursor-ew-resize items-stretch justify-center after:w-px hover:after:bg-sidebar-border group-data-[side=left]:-right-2 group-data-[side=right]:-left-2 md:flex', className)}
+      onClick={event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar() }} {...rest} />
+  )
+}
+
+export function SidebarInset(props: JSX.IntrinsicElements['main']) {
+  const { class: className, ...rest } = props
+  return <main data-slot="sidebar-inset" class={cn('relative flex min-w-0 flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm', className)} {...rest} />
+}
+
+export function SidebarInput(props: JSX.IntrinsicElements['input']) {
+  const { class: className, ...rest } = props
+  return <Input data-slot="sidebar-input" data-sidebar="input" class={cn('h-8 w-full bg-background shadow-none', className)} {...rest} />
+}
+
+export function SidebarSeparator(props: Parameters<typeof Separator>[0]) {
+  const { class: className, ...rest } = props
+  return <Separator data-slot="sidebar-separator" data-sidebar="separator" class={cn('mx-2 w-auto bg-sidebar-border', className)} {...rest} />
+}
+
+export function SidebarGroupLabel(props: DivProps & { asChild?: boolean }) {
+  const { class: className, asChild, ...rest } = props
+  const classes = cn('flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0', className)
+  return asChild
+    ? <Slot.Root data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest} />
+    : <div data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest} />
+}
+
+type SlottedButton = (ButtonProps & { asChild?: false }) | (SlotProps & { asChild: true })
+function SidebarAction(props: SlottedButton & { part: 'menu-action' | 'group-action' }) {
+  const { class: className, part, asChild, ...rest } = props
+  const classes = cn(
+    'absolute flex size-5 items-center justify-center rounded-md text-sidebar-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden',
+    part === 'menu-action' ? 'end-1 top-1.5 peer-data-[size=sm]/menu-button:top-1 peer-data-[size=lg]/menu-button:top-3.5' : 'end-3 top-3.5',
+    className,
+  )
+  if (asChild) {
+    const slotted = rest as SlotProps
+    return <Slot.Root data-slot={'sidebar-' + part} data-sidebar={part} class={classes} {...slotted} />
+  }
+  const button = rest as ButtonProps
+  return <button data-slot={'sidebar-' + part} data-sidebar={part} type="button" class={classes} {...button} />
+}
+
+export function SidebarGroupAction(props: SlottedButton) {
+  return <SidebarAction {...props} part="group-action" />
+}
+
+export function SidebarMenuAction(props: SlottedButton & { showOnHover?: boolean }) {
+  const { class: className, showOnHover, ...rest } = props
+  return (
+    <SidebarAction {...rest} part="menu-action" class={cn(
+      showOnHover && 'md:opacity-0 group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100 data-[state=open]:opacity-100',
+      className,
+    )} />
+  )
+}
+
+export function SidebarHeader(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot="sidebar-header" data-sidebar="header" class={cn('flex flex-col gap-2 p-2', className)} {...rest} />
+}
+
+export function SidebarFooter(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot="sidebar-footer" data-sidebar="footer" class={cn('flex flex-col gap-2 p-2', className)} {...rest} />
+}
+
+export function SidebarContent(props: JSX.IntrinsicElements['nav']) {
+  const { class: className, ...rest } = props
+  return <nav data-slot="sidebar-content" data-sidebar="content" class={cn('flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden', className)} {...rest} />
+}
+
+export function SidebarGroup(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot="sidebar-group" data-sidebar="group" class={cn('relative flex w-full min-w-0 flex-col p-2', className)} {...rest} />
+}
+
+export function SidebarGroupContent(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot="sidebar-group-content" data-sidebar="group-content" class={cn('w-full text-sm', className)} {...rest} />
+}
+
+export function SidebarMenu(props: JSX.IntrinsicElements['ul']) {
+  const { class: className, ...rest } = props
+  return <ul data-slot="sidebar-menu" data-sidebar="menu" class={cn('flex w-full min-w-0 flex-col gap-1', className)} {...rest} />
+}
+
+export function SidebarMenuItem(props: JSX.IntrinsicElements['li']) {
+  const { class: className, ...rest } = props
+  return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class={cn('group/menu-item relative', className)} {...rest} />
+}
+
+export function SidebarMenuBadge(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot="sidebar-menu-badge" data-sidebar="menu-badge" class={cn('pointer-events-none absolute end-1 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums select-none group-data-[collapsible=icon]:hidden peer-data-[active=true]/menu-button:text-sidebar-accent-foreground', className)} {...rest} />
+}
+
+export function SidebarMenuSub(props: JSX.IntrinsicElements['ul']) {
+  const { class: className, ...rest } = props
+  return <ul data-slot="sidebar-menu-sub" data-sidebar="menu-sub" class={cn('mx-3.5 flex min-w-0 flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden', className)} {...rest} />
+}
+
+export function SidebarMenuSubItem(props: JSX.IntrinsicElements['li']) {
+  const { class: className, ...rest } = props
+  return <li data-slot="sidebar-menu-sub-item" data-sidebar="menu-sub-item" class={cn('group/menu-sub-item relative', className)} {...rest} />
+}
+
+export function SidebarSection(props: JSX.IntrinsicElements['section']) {
+  const { class: className, ...rest } = props
+  return <section class={cn('space-y-1', className)} {...rest} />
+}
+
+export function SidebarSectionTitle(props: DivProps) {
+  const { class: className, ...rest } = props
+  return <div class={cn('px-2 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground', className)} {...rest} />
+}
+
+export function SidebarItem(props: ButtonProps) {
+  const { class: className, ...rest } = props
+  return (
+    <button
+      type='button'
+      class={cn('flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm text-left transition-colors hover:bg-accent hover:text-accent-foreground', className)}
+      {...rest}
+    />
+  )
+}
+
+export function SidebarLink(props: AnchorProps) {
+  const { class: className, ...rest } = props
+  return <a class={cn('flex items-center gap-2 rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground', className)} {...rest} />
+}
+
+type Tip = string | Parameters<typeof TooltipContent>[0]
+type MenuButtonProps = SlottedButton & {
+  variant?: 'default' | 'outline'
+  size?: 'sm' | 'default' | 'lg'
+  isActive?: boolean
+  tooltip?: Tip
+}
+
+export function SidebarMenuButton(props: MenuButtonProps) {
+  const context = useContext(SidebarContext)
+  const { asChild, class: className, variant, size = 'default', isActive = false, tooltip, ...rest } = props
+  const classes = cn(
+    'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pe-8 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+    variant === 'outline' && 'border border-sidebar-border bg-background shadow-sm',
+    size === 'sm' ? 'h-7 text-xs' : size === 'lg' ? 'h-12' : 'h-8',
+    className,
+  )
+  const slotted = rest as SlotProps
+  const button = rest as ButtonProps
+  const control = asChild ? (
+    <Slot.Root data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...slotted} />
+  ) : (
+    <button type="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...button} />
+  )
+  const shown = createSignal(false)
+  const enabled = () => context?.state === 'collapsed' && !context.isMobile
+  const isOpen = () => enabled() && shown()
+  function change(next: boolean) {
+    shown(enabled() && next)
+  }
+  const settings = typeof tooltip === 'string' ? { children: tooltip } : tooltip ?? {}
+  return !tooltip ? control : (
+    <Tooltip open={isOpen} onOpenChange={change}>
+      <TooltipTrigger asChild>{control}</TooltipTrigger>
+      <TooltipContent side="right" align="center" {...settings} />
+    </Tooltip>
+  )
+}
+
+export function SidebarMenuSubButton(props: AnchorProps & { asChild?: boolean; size?: 'sm' | 'md'; isActive?: boolean }) {
+  const { asChild, class: className, size = 'md', isActive = false, ...rest } = props
+  const classes = cn(
+    'flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 outline-none ring-sidebar-ring hover:bg-sidebar-accent focus-visible:ring-2 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate [&>svg]:size-4',
+    size === 'sm' ? 'text-xs' : 'text-sm', className,
+  )
+  if (asChild) {
+    const slotted = rest as SlotProps
+    return <Slot.Root data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive} class={classes} {...slotted} />
+  }
+  return <a data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive} class={classes} {...rest} />
+}
+
+export function SidebarMenuSkeleton(props: DivProps & { showIcon?: boolean }) {
+  const { class: className, showIcon, ...rest } = props
+  return (
+    <div data-slot="sidebar-menu-skeleton" data-sidebar="menu-skeleton" class={cn('flex h-8 items-center gap-2 rounded-md px-2', className)} {...rest}>
+      {showIcon ? <Skeleton data-sidebar="menu-skeleton-icon" class="size-4 rounded-md" /> : null}
+      <Skeleton data-sidebar="menu-skeleton-text" class="h-4 w-2/3" />
+    </div>
+  )
+}
