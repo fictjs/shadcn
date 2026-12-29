@@ -38,6 +38,8 @@ function checkPackageTypes() {
     const model = forms.createForm({ defaultValues: { title: '' } })
     model.setValue('title', 'Updated')
     model.dispose()
+    import adapter = require('@fictjs/shadcn-tanstack-ai')
+    const text: string = adapter.getMessageText({ parts: [{ type: 'text', content: 'OK' }] })
     import chat = require('@fictjs/shadcn-chat')
     const initial: chat.ChatStatus = new chat.Chat().status
     import table = require('@fictjs/shadcn-table')
@@ -62,6 +64,13 @@ function checkPackageTypes() {
     // @ts-expect-error the field is a string
     form.setValue('emails[0].address', 42)
     form.dispose()
+    import { useTanStackChat } from '@fictjs/shadcn-tanstack-ai'
+    import { z } from 'zod'
+    const schema = z.object({ title: z.string() })
+    const ai = useTanStackChat({ connection: { async *connect() {} }, outputSchema: schema })
+    const title: string | undefined = ai.final()?.title
+    // @ts-expect-error the response has no subtitle
+    ai.partial().subtitle
     import { Chat, useChat } from '@fictjs/shadcn-chat'
     const initial = new Chat().messages
     import { FlexRender, useTable } from '@fictjs/shadcn-table'

@@ -1,0 +1,55 @@
+{
+  "name": "@fictjs/shadcn-tanstack-ai",
+  "version": "0.1.0",
+  "description": "Reactive TanStack AI chat bindings for Fict",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fictjs/shadcn.git",
+    "directory": "packages/tanstack-ai"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup && node ../../scripts/cjs-peer-types.mjs --bridge @tanstack/ai @tanstack/ai-client",
+    "generate:types": "node bundle-client-types.mjs",
+    "typecheck": "node bundle-client-types.mjs --check && tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@tanstack/ai": "0.40.0",
+    "@tanstack/ai-client": "0.20.0"
+  },
+  "peerDependencies": {
+    "fict": "^0.40.0"
+  },
+  "devDependencies": {
+    "fict": "^0.40.0",
+    "rollup": "4.71.1",
+    "rollup-plugin-dts": "6.3.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

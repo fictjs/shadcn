@@ -51,6 +51,8 @@ export default tseslint.config(
       'test-results/**',
       'playwright-report/**',
       'stories/generated/**',
+      // Bundled third-party declarations are checked by bundle-client-types.mjs.
+      'packages/tanstack-ai/src/tanstack-client.d.ts',
       'apps/**',
       // Optional reference checkouts are separate projects.
       'shadcn-react/**',
