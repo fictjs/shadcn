@@ -5,7 +5,9 @@ description: Configure Fict shadcn and install your first component.
 
 ## Initialize a Fict project
 
-Use Node.js 22.13 or later and an application configured with Fict 0.40 and its matching compiler. Run the following command from the application directory.
+Use Node.js 22.18.0 or later for Fict 0.40 and its native compiler. The CLI alone runs on Node.js 22.13.0 or later. If you installed on an older version, upgrade Node.js and reinstall dependencies with optional packages enabled.
+
+Run the following command from your Fict application directory.
 
 ```bash
 npx @fictjs/shadcn@latest init
@@ -39,7 +41,7 @@ export default defineConfig({
 
 ## Upgrade an existing project
 
-Update your app's dependencies together. Use `@fictjs/shadcn` 0.6 and `@fictjs/radix-ui` 0.5. Keep `fict`, `@fictjs/runtime` and any Fict compiler, SSR and Vite plugin packages on the same 0.40 release. If installed, upgrade `@fictjs/hooks` to 0.32.
+Update your app's dependencies together. Use `@fictjs/shadcn` 0.6 and `@fictjs/radix-ui` 0.5. Keep `fict`, `@fictjs/runtime` and any Fict compiler, SSR, Vite or webpack plugin packages on the same 0.40 release. If installed, upgrade `@fictjs/hooks` to 0.32.
 
 After installing the dependencies, refresh the generated files to get the Progress and Separator signal fixes.
 

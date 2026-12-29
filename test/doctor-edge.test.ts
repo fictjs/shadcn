@@ -101,7 +101,7 @@ describe('runDoctor edge coverage', () => {
     const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-doctor-toolchain-'))
     const packageFile = path.join(cwd, 'package.json')
     const dependencies = { fict: '^0.40.0', '@fictjs/radix-ui': '^0.5.0' }
-    const tools = ['@fictjs/compiler', '@fictjs/vite-plugin', '@fictjs/ssr', '@fictjs/hooks']
+    const tools = ['@fictjs/compiler', '@fictjs/vite-plugin', '@fictjs/ssr', '@fictjs/hooks', '@fictjs/webpack-plugin']
     const check = async (versions: string[]) => {
       const devDependencies = Object.fromEntries(tools.map((name, i) => [name, versions[i]]))
       await writeFile(packageFile, JSON.stringify({ dependencies, devDependencies }))
@@ -109,16 +109,42 @@ describe('runDoctor edge coverage', () => {
       return result.issues.filter(issue => issue.code === 'incompatible-dependency').map(issue => issue.message)
     }
 
-    const messages = await check(['^0.39.0', '~0.39.0', '0.39.0', '^0.31.0'])
+    const messages = await check(['^0.39.0', '~0.39.0', '0.39.0', '^0.31.0', '~0.39.0'])
     expect(messages).toHaveLength(tools.length)
     for (const name of tools) {
       expect(messages).toContainEqual(expect.stringContaining(name + ' >='))
     }
-    expect(await check(['0.40.0', '^0.40.0', '~0.40.0', '^0.32.0'])).toEqual([])
-    expect(await check(['workspace:*', 'file:../vite', 'latest', '^0.31.0 || ^0.32.0'])).toEqual([])
+    expect(await check(['0.40.0', '^0.40.0', '~0.40.0', '^0.32.0', '^0.40.0'])).toEqual([])
+    expect(await check(['workspace:*', 'file:../vite', 'latest', '^0.31.0 || ^0.32.0', 'workspace:*'])).toEqual([])
 
     await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: 'https://example.com/registry.json' }))
-    expect(await check(['0.39.0', '0.39.0', '0.39.0', '0.31.0'])).toEqual([])
+    expect(await check(['0.39.0', '0.39.0', '0.39.0', '0.31.0', '0.39.0'])).toEqual([])
+  })
+
+  it('distinguishes the CLI Node floor from the native Fict compiler requirement', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-doctor-node-'))
+    const check = async (node: string, devDependencies: Record<string, string>) => {
+      await writeFile(path.join(cwd, 'package.json'), JSON.stringify({ dependencies: { fict: '0.40.0' }, devDependencies }))
+      vi.stubGlobal('process', Object.create(process, { versions: { value: { ...process.versions, node } } }))
+      try {
+        const result = await runDoctor(cwd)
+        return result.issues.filter(issue => issue.code === 'incompatible-node')
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    }
+    const compiler = { '@fictjs/compiler': '^0.40.0' }
+    const vite = { '@fictjs/vite-plugin': '0.40.0' }
+    expect(await check('22.13.0', { ...compiler, ...vite })).toEqual([
+      { level: 'error', code: 'incompatible-node', message: expect.stringContaining('22.18.0') },
+    ])
+    expect(await check('22.17.1', vite)).toHaveLength(1)
+    expect(await check('22.17.1', { '@fictjs/webpack-plugin': '~0.40.0' })).toHaveLength(1)
+    expect(await check('22.18.0', compiler)).toEqual([])
+    expect(await check('22.13.0', { '@fictjs/ssr': '0.40.0' })).toEqual([])
+    expect(await check('22.13.0', { '@fictjs/compiler': 'workspace:*' })).toEqual([])
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: 'https://example.com/registry.json' }))
+    expect(await check('22.13.0', compiler)).toEqual([])
   })
 
   it('reports missing tsconfig, globals css, and tailwind config', async () => {

@@ -32,7 +32,7 @@ yarn add -D @fictjs/shadcn
 bun add -D @fictjs/shadcn
 ```
 
-> Use Node.js 22.13 or later with Fict 0.40 and the matching Fict compiler. The generated components use Radix UI 0.5. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
+> Use Node.js 22.18.0 or later to install and run the Fict 0.40 native compiler. The CLI alone runs on Node.js 22.13.0 or later. The generated components use Radix UI 0.5. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
 
 > If `@fictjs/shadcn` is installed locally, run the CLI via your package manager:
 > `pnpm exec fictcn`, `npm exec fictcn`, `yarn fictcn`, or `bunx fictcn`.
@@ -96,7 +96,7 @@ Update the existing entries in your app's `package.json` together to keep peer d
 | --- | --- |
 | `@fictjs/shadcn` | `^0.6.0` |
 | `fict`, `@fictjs/runtime` | `^0.40.0` |
-| `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/vite-plugin` if installed | `^0.40.0` |
+| `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/vite-plugin`, `@fictjs/webpack-plugin` if installed | `^0.40.0` |
 | `@fictjs/radix-ui` | `^0.5.0` |
 | `@fictjs/hooks` if installed | `^0.32.0` |
 
@@ -208,7 +208,7 @@ fictcn remove button --force
 
 ### `fictcn doctor`
 
-Checks the project configuration, TypeScript aliases, CSS tokens, Tailwind settings and required npm dependencies. With the built-in registry, it also checks for missing Fict and incompatible dependency ranges.
+Checks the project configuration, TypeScript aliases, CSS tokens, Tailwind settings and required npm dependencies. With the built-in registry, it also checks for missing Fict, incompatible dependency ranges and the Node.js requirement for the Fict 0.40 compiler. If you installed on an older Node.js version, upgrade Node.js and reinstall with optional dependencies enabled so the native compiler is available.
 
 ```bash
 fictcn doctor

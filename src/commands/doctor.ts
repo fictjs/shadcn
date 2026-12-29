@@ -11,12 +11,15 @@ import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconf
 import { findProjectRoot } from '../core/project'
 
 const FICT_MINIMUM = '0.40.0'
+const NATIVE_NODE_MINIMUM = '22.18.0'
+const COMPILER_PACKAGES = ['@fictjs/compiler', '@fictjs/vite-plugin', '@fictjs/webpack-plugin']
 const BUILTIN_MINIMUMS = {
   fict: FICT_MINIMUM,
   '@fictjs/runtime': FICT_MINIMUM,
   '@fictjs/compiler': FICT_MINIMUM,
   '@fictjs/ssr': FICT_MINIMUM,
   '@fictjs/vite-plugin': FICT_MINIMUM,
+  '@fictjs/webpack-plugin': FICT_MINIMUM,
   '@fictjs/hooks': '0.32.0',
   '@fictjs/radix-ui': '0.5.0',
 }
@@ -227,6 +230,20 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
             level: 'error',
             code: 'missing-dependency',
             message: `Generated components import fict directly. Install fict@^${FICT_MINIMUM} in this project.`,
+          })
+        }
+
+        // The CLI runs on Node 22.13, but package managers can skip the native
+        // compiler on older Node versions even when installation succeeds.
+        const usesNativeCompiler = COMPILER_PACKAGES.some(name => {
+          const range = dependencies[name]
+          return range && semver.validRange(range) && semver.subset(range, `^${FICT_MINIMUM}`)
+        })
+        if (usesNativeCompiler && semver.lt(process.versions.node, NATIVE_NODE_MINIMUM)) {
+          issues.push({
+            level: 'error',
+            code: 'incompatible-node',
+            message: `Fict's native compiler requires Node.js >=${NATIVE_NODE_MINIMUM}. Found ${process.versions.node}. Upgrade Node.js and reinstall dependencies with optional packages enabled.`,
           })
         }
 
