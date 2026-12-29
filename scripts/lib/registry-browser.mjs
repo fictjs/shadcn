@@ -1,3 +1,4 @@
+import { checkTurnAnchors } from './turn-anchors-browser.mjs'
 import { checkMessageSamples } from './message-samples-browser.mjs'
 import { checkMarkerSamples } from './marker-samples-browser.mjs'
 import { checkBubbleSamples } from './bubble-samples-browser.mjs'
@@ -100,6 +101,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkTurnAnchors(page, mount, 'registry-turn-anchors')
     await checkMessageSamples(page, mount)
     await checkMarkerSamples(page, mount)
     await checkBubbleSamples(page, mount)

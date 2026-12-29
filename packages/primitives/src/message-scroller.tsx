@@ -256,11 +256,17 @@ function controller(props: MessageScrollerProviderProps) {
     if (held) {
       const pad = padding()
       const target = Math.max(0, offset(held) - pad.start - readingLine())
+      const filling = spacerSize > 0 && !appended.length
       reserve(target, pad.end)
-      move(target)
-      if (!spacerSize) {
+      // A tall placeholder may temporarily make the spacer unnecessary.
+      // Keep the turn anchored until the reader moves or a stream actually
+      // fills the reserved space with autoScroll enabled.
+      if (filling && !spacerSize && props.autoScroll) {
         held = null
-        following = !!props.autoScroll && !edges().end
+        following = true
+        move(realEnd())
+      } else {
+        move(target)
       }
     } else if (following && props.autoScroll) {
       setSpacer(0)
@@ -289,7 +295,13 @@ function controller(props: MessageScrollerProviderProps) {
       schedule()
       return
     }
-    if (!moving && held && Math.abs(viewport.scrollTop - Math.max(0, offset(held) - padding().start - readingLine())) > 1) held = null
+    if (!moving && held) {
+      // A shrinking reply clamps scrollTop before ResizeObserver runs.
+      // Distinguish that clamp from dragging the scrollbar away.
+      const target = Math.max(0, offset(held) - padding().start - readingLine())
+      const available = viewport.scrollHeight - viewport.clientHeight
+      if (Math.abs(viewport.scrollTop - Math.min(target, available)) > 1) held = null
+    }
     if (!moving && !held) {
       if (spacerSize) setSpacer(viewport.scrollTop - realEnd())
       following = !!props.autoScroll && !spacerSize && realEnd() - viewport.scrollTop <= threshold()
