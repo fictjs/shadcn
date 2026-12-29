@@ -50,7 +50,10 @@
     "badge-spinner",
     "badge-link",
     "badge-colors",
-    "badge-rtl"
+    "badge-rtl",
+    "badge-secondary",
+    "badge-outline",
+    "badge-destructive"
   ],
   "breadcrumb": [
     "breadcrumb-demo",
@@ -90,7 +93,10 @@
     "button-spinner",
     "button-group-demo",
     "button-aschild",
-    "button-rtl"
+    "button-rtl",
+    "button-as-child",
+    "button-render",
+    "button-loading"
   ],
   "calendar": [
     "calendar-demo",

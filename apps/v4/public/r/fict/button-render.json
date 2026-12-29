@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-render",
+  "type": "registry:example",
+  "description": "Accessible button with variants example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/examples/button-render.tsx",
+      "content": "import { buttonVariants } from '@/components/ui/button'\n\nexport default function ButtonRenderExample() {\n  return (\n    <a href=\"#login\" class={buttonVariants({ variant: 'secondary', size: 'sm' })}>Login</a>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-loading",
+  "type": "registry:example",
+  "description": "Accessible button with variants example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/button-loading.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function ButtonLoadingExample() {\n  return (\n    <Button disabled aria-busy=\"true\">\n      <Spinner size=\"sm\" aria-label=\"Signing in\" /> Please wait\n    </Button>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

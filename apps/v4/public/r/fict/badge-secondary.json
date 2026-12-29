@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-secondary",
+  "type": "registry:example",
+  "description": "Small status badge with variants example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "src/examples/badge-secondary.tsx",
+      "content": "import { Badge } from '@/components/ui/badge'\n\nexport default function BadgeSecondaryExample() {\n  return (\n    <Badge variant=\"secondary\">Draft</Badge>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
