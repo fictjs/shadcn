@@ -110,3 +110,12 @@ describe('Dashboard', () => {
     }
   })
 })
+
+describe('Deployment list', () => {
+  it('combines filter controls, keyboard hints and an empty state', () => {
+    const source = recipe('new-components-01')
+    expect(source).toContain('<Empty>')
+    expect(source).toContain('<ItemGroup>')
+    expect(source).toContain("event.key === 'Escape'")
+  })
+})

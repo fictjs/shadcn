@@ -1032,7 +1032,7 @@
   {
     "name": "new-components-01",
     "type": "block",
-    "description": "Expanded showcase block template for new-components-01"
+    "description": "Search projects and filter running deployments using field, item and empty states"
   },
   {
     "name": "otp-01",

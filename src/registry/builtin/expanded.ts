@@ -13,7 +13,6 @@ import inputOtpSource from '../../../templates/input-otp.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 import type { RegistryEntry, TemplateContext } from '../types'
 
-const EXPANDED_BLOCK_VERSION = '0.3.0'
 const EXPANDED_THEME_VERSION = '0.3.0'
 
 type TemplateFn = (context: TemplateContext) => string
@@ -49,13 +48,6 @@ function toPascalCase(value: string): string {
     .filter(Boolean)
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
     .join('')
-}
-
-function toTitleCase(value: string): string {
-  return value
-    .split('-')
-    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ')
 }
 
 const alertTemplate: TemplateFn =
@@ -1392,7 +1384,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
 ]
 
-const expandedBlockNames = [
+const chartBlockNames = [
   'chart-area-axes',
   'chart-area-default',
   'chart-area-gradient',
@@ -1463,86 +1455,20 @@ const expandedBlockNames = [
   'chart-tooltip-label-custom',
   'chart-tooltip-label-formatter',
   'chart-tooltip-label-none',
-  'new-components-01',
 ] as const
 
-type ExpandedBlockKind =
-  | 'chart'
-  | 'showcase'
-
-function getExpandedBlockKind(name: string): ExpandedBlockKind {
-  if (name.startsWith('chart-')) return 'chart'
-  return 'showcase'
-}
-
-function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[] {
-  if (kind === 'chart') return ['card', 'chart']
-  return ['alert', 'button', 'button-group', 'kbd', 'spinner']
-}
-
-function renderShowcaseBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-
-  return `import { Alert, AlertDescription, AlertTitle } from '${context.uiImport('alert')}'
-import { Button } from '${context.uiImport('button')}'
-import { ButtonGroup } from '${context.uiImport('button-group')}'
-import { Kbd } from '${context.uiImport('kbd')}'
-import { Spinner } from '${context.uiImport('spinner')}'
-
-export function ${functionName}() {
-  return (
-    <div class='grid gap-4'>
-      <Alert>
-        <AlertTitle>Expanded Components</AlertTitle>
-        <AlertDescription>This block previews recently added fict-native compatibility components.</AlertDescription>
-      </Alert>
-      <ButtonGroup>
-        <Button>Save</Button>
-        <Button variant='outline'>Preview</Button>
-        <Button variant='ghost'>Cancel</Button>
-      </ButtonGroup>
-      <div class='flex items-center gap-3 rounded-md border p-3 text-sm'>
-        <Spinner />
-        Building UI catalog
-        <Kbd>Ctrl</Kbd>
-        <Kbd>K</Kbd>
-      </div>
-    </div>
-  )
-}
-`
-}
-
-function renderExpandedBlockTemplate(name: string, context: TemplateContext): string {
-  const kind = getExpandedBlockKind(name)
-
-  if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
-
-  return renderShowcaseBlock(name, context)
-}
-
-function createExpandedBlockEntry(name: string): RegistryEntry {
-  const kind = getExpandedBlockKind(name)
-
-  return {
-    name,
-    version: kind === 'chart' ? '0.7.0' : EXPANDED_BLOCK_VERSION,
-    type: 'block',
-    description: `Expanded ${kind} block template for ${name}`,
-    dependencies: [],
-    registryDependencies: getExpandedBlockRegistryDependencies(kind),
-    files: [
-      {
-        path: `{{blocksDir}}/${name}.tsx`,
-        content: context => renderExpandedBlockTemplate(name, context),
-      },
-    ],
-  }
-}
-
-export const expandedBlockRegistry: RegistryEntry[] = expandedBlockNames.map(name =>
-  createExpandedBlockEntry(name),
-)
+export const expandedBlockRegistry: RegistryEntry[] = chartBlockNames.map(name => ({
+  name,
+  version: '0.7.0',
+  type: 'block',
+  description: `Expanded chart block template for ${name}`,
+  dependencies: [],
+  registryDependencies: ['card', 'chart'],
+  files: [{
+    path: `{{blocksDir}}/${name}.tsx`,
+    content: context => renderChartBlock(name, context, toPascalCase(name) + 'Block'),
+  }],
+}))
 
 export const expandedThemeRegistry: RegistryEntry[] = [
   {

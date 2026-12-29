@@ -2,19 +2,22 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "new-components-01",
   "type": "registry:block",
-  "description": "Expanded showcase block template for new-components-01",
+  "description": "Search projects and filter running deployments using field, item and empty states",
   "dependencies": [],
   "registryDependencies": [
-    "alert",
     "button",
     "button-group",
+    "empty",
+    "field",
+    "input-group",
+    "item",
     "kbd",
     "spinner"
   ],
   "files": [
     {
       "path": "src/components/blocks/new-components-01.tsx",
-      "content": "import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Kbd } from '@/components/ui/kbd'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport function NewComponents01Block() {\n  return (\n    <div class='grid gap-4'>\n      <Alert>\n        <AlertTitle>Expanded Components</AlertTitle>\n        <AlertDescription>This block previews recently added fict-native compatibility components.</AlertDescription>\n      </Alert>\n      <ButtonGroup>\n        <Button>Save</Button>\n        <Button variant='outline'>Preview</Button>\n        <Button variant='ghost'>Cancel</Button>\n      </ButtonGroup>\n      <div class='flex items-center gap-3 rounded-md border p-3 text-sm'>\n        <Spinner />\n        Building UI catalog\n        <Kbd>Ctrl</Kbd>\n        <Kbd>K</Kbd>\n      </div>\n    </div>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from \"@/components/ui/empty\"\nimport { Field, FieldDescription } from \"@/components/ui/field\"\nimport { InputGroup, InputGroupAddon, InputGroupInput } from \"@/components/ui/input-group\"\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from \"@/components/ui/item\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nconst projects = [\n  { name: 'Website', detail: 'Production', running: true },\n  { name: 'Design library', detail: 'Staging', running: false },\n  { name: 'Mobile', detail: 'Preview', running: true },\n]\n\nexport function NewComponents01Block() {\n  const search = createSignal('')\n  const active = createSignal(false)\n  const visible = () => projects.filter(project => (!active() || project.running) &&\n    project.name.toLowerCase().includes(search().toLowerCase()))\n  return (\n    <section class=\"mx-auto grid w-full max-w-lg gap-5 p-6\">\n      <div class=\"flex flex-wrap items-center justify-between gap-3\">\n        <h2 class=\"text-lg font-semibold\">Deployments</h2>\n        <ButtonGroup>\n          <Button variant={active() ? 'outline' : 'secondary'} aria-pressed={!active()} onClick={() => active(false)}>All</Button>\n          <Button variant={active() ? 'secondary' : 'outline'} aria-pressed={active()} onClick={() => active(true)}>Running</Button>\n        </ButtonGroup>\n      </div>\n      <Field>\n        <InputGroup>\n          <InputGroupInput aria-label=\"Filter deployments\" placeholder=\"Find a project\" value={search()}\n            onInput={(event: Event) => search((event.currentTarget as HTMLInputElement).value)}\n            onKeyDown={(event: KeyboardEvent) => { if (event.key === 'Escape') search('') }} />\n          <InputGroupAddon align=\"inline-end\"><Kbd>Esc</Kbd></InputGroupAddon>\n        </InputGroup>\n        <FieldDescription>{visible().length} of {projects.length} projects</FieldDescription>\n      </Field>\n      <ItemGroup>\n        {visible().map(project => (\n          <Item variant=\"outline\" key={project.name}>\n            <ItemContent><ItemTitle>{project.name}</ItemTitle><ItemDescription>{project.detail}</ItemDescription></ItemContent>\n            <ItemActions>{project.running ? <Spinner aria-label=\"Running\" /> : 'Ready'}</ItemActions>\n          </Item>\n        ))}\n      </ItemGroup>\n      {!visible().length && (\n        <Empty>\n          <EmptyHeader><EmptyTitle>No matches</EmptyTitle><EmptyDescription>Try another project name.</EmptyDescription></EmptyHeader>\n          <Button variant=\"link\" onClick={() => { search(''); active(false) }}>Reset filters</Button>\n        </Empty>\n      )}\n    </section>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]
