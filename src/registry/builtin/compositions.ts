@@ -1,3 +1,5 @@
+import questionnaireSource from '../../../templates/questionnaire.tsx?raw'
+import questionnairePrimitive from '../../../packages/primitives/src/questionnaire.tsx?raw'
 import messageScrollerSource from '../../../templates/message-scroller.tsx?raw'
 import scrollerPrimitive from '../../../packages/primitives/src/message-scroller.tsx?raw'
 import traceSource from '../../../templates/trace.tsx?raw'
@@ -34,5 +36,10 @@ export const compositions = [
   componentSource('message-scroller', 'Anchored transcript with history preservation and optional automatic following', messageScrollerSource, {
     registryDependencies: ['button'],
     files: [sourceFile('{{libDir}}/primitives/message-scroller.tsx', scrollerPrimitive)],
+  }),
+  componentSource('questionnaire', 'Step-by-step form with shortcuts, freeform answers, skip and validation', questionnaireSource, {
+    dependencies: ['@fictjs/id'],
+    registryDependencies: ['button'],
+    files: [sourceFile('{{libDir}}/primitives/questionnaire.tsx', questionnairePrimitive)],
   }),
 ]

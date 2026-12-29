@@ -54,9 +54,7 @@ async function prepareConsumer() {
   for (const fixture of ['scroller', 'questionnaire']) {
     const source = readFileSync(path.join(root, `scripts/fixtures/primitive-${fixture}.tsx`), 'utf8')
     writeFileSync(path.join(examples, `primitive-${fixture}.tsx`), source)
-    if (fixture === 'scroller') {
-      writeFileSync(path.join(examples, `installed-${fixture}.tsx`), source.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
-    }
+    writeFileSync(path.join(examples, `installed-${fixture}.tsx`), source.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
   }
   const docs = path.join(root, 'apps/v4/content/docs/components/fict')
   const { pages } = JSON.parse(readFileSync(path.join(docs, 'meta.json'), 'utf8'))
@@ -117,7 +115,7 @@ async function checkSSR(names) {
         assert.match(html, /role="log"/)
         assert.match(html, /data-message-id="m9"/)
       }
-      if (name === 'primitive-questionnaire') {
+      if (name === 'primitive-questionnaire' || name === 'installed-questionnaire') {
         assert.match(html, /aria-valuenow="1"/)
         assert.match(html, /aria-valuemax="3"/)
         assert.match(html, /data-status="unanswered"/)

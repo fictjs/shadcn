@@ -39,6 +39,7 @@ export async function checkBrowserExamples(url, names) {
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
     await checkQuestionnaire(page, mount, 'primitive-questionnaire')
+    await checkQuestionnaire(page, mount, 'installed-questionnaire')
     await checkScroller(page, mount, 'primitive-scroller')
     await checkScroller(page, mount, 'installed-scroller')
     await page.evaluate(() => globalThis.unmountExample())

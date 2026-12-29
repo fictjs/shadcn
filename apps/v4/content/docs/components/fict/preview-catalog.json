@@ -547,5 +547,8 @@
   ],
   "message-scroller": [
     "message-scroller-demo"
+  ],
+  "questionnaire": [
+    "questionnaire-demo"
   ]
 }

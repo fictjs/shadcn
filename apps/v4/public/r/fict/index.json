@@ -225,6 +225,11 @@
     "description": "Progress primitive wrapper"
   },
   {
+    "name": "questionnaire",
+    "type": "ui-component",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation"
+  },
+  {
     "name": "radio-group",
     "type": "ui-component",
     "description": "Radio group primitives with style wrappers"
