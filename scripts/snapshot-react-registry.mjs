@@ -83,7 +83,7 @@ for (const base of bases.filter(name => name.startsWith('bases/'))) {
   addExamples(path.join(root, 'apps/v4/examples', path.basename(base)))
 }
 const paletteSource = readFileSync(path.join(registry, 'themes.ts'), 'utf8')
-const palettes = [...paletteSource.matchAll(/^    name: "([a-z-]+)",$/gm)].map(match => match[1]).sort()
+const palettes = [...paletteSource.matchAll(/^ {4}name: "([a-z-]+)",$/gm)].map(match => match[1]).sort()
 if (!palettes.length) throw new Error('Missing v4 palettes')
 const snapshot = {
   charts,
