@@ -487,7 +487,10 @@
   ],
   "sidebar": [
     "sidebar-demo",
-    "sidebar-responsive"
+    "sidebar-responsive",
+    "sidebar-controlled",
+    "sidebar-header",
+    "sidebar-footer"
   ],
   "skeleton": [
     "skeleton-demo",

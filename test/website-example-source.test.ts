@@ -1092,6 +1092,9 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps the Sidebar source aligned with its rendered preview', () => {
     expectCuratedFamily('sidebar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-controlled' })).toContain("onOpenChange={setOpen}")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-header' })).toContain("Change workspace")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-footer' })).toContain("Account menu")
     const responsive = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-responsive' })
     expect(responsive).toContain('<SidebarTrigger />')
     expect(responsive).toContain('collapsible="icon"')
