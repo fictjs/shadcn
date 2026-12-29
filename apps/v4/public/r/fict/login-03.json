@@ -2,18 +2,20 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-03",
   "type": "registry:block",
-  "description": "Expanded login block template for login-03",
-  "dependencies": [],
+  "description": "Login with muted background",
+  "dependencies": [
+    "@fictjs/id"
+  ],
   "registryDependencies": [
     "button",
     "card",
-    "input",
-    "label"
+    "field",
+    "input"
   ],
   "files": [
     {
       "path": "src/components/blocks/login-03.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Input } from '@/components/ui/input'\nimport { Label } from '@/components/ui/label'\n\nexport function Login03Block() {\n  return (\n    <Card class='mx-auto w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Login 03</CardTitle>\n        <CardDescription>Authentication block scaffold from expanded catalog.</CardDescription>\n      </CardHeader>\n      <CardContent class='grid gap-4'>\n        <div class='grid gap-2'>\n          <Label htmlFor='email'>Email</Label>\n          <Input id='email' type='email' placeholder='you@example.com' required />\n        </div>\n        <div class='grid gap-2'>\n          <Label htmlFor='password'>Password</Label>\n          <Input id='password' type='password' required />\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button class='w-full'>Continue</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n",
+      "content": "import { useId } from '@fictjs/id'\nimport { createSignal } from 'fict/advanced'\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\ntype Options = {\n  onSubmit?: (data: FormData) => Promise<void> | void\n  onAction?: (action: string) => Promise<void> | void\n}\n\nexport function Login03Block(props: Options = {}) {\n  const id = useId()\n  const busy = createSignal(false)\n  const message = createSignal('')\n\n  async function run(action: string, data?: FormData) {\n    if (busy()) return\n    busy(true)\n    message('')\n    try {\n      if (data && props.onSubmit) await props.onSubmit(data)\n      else if (!data && props.onAction) await props.onAction(action)\n      else message('Demo only. Connect a handler for ' + action + '.')\n    } catch {\n      message('Unable to continue. Please try again.')\n    } finally {\n      busy(false)\n    }\n  }\n\n  function submit(event: SubmitEvent) {\n    event.preventDefault()\n    const form = event.currentTarget as HTMLFormElement\n    const data = new FormData(form)\n    void run('login', data)\n  }\n\n  return (\n    <div class=\"grid min-h-svh w-full place-items-center p-5 bg-muted\">\n      <Card class=\"w-full max-w-sm p-6\">\n        <form method=\"post\" aria-label=\"Welcome back\" class=\"grid w-full max-w-sm gap-6\" onSubmit={submit}\n          onInput={() => { message('') }}>\n          <div class=\"space-y-1 text-center\">\n            <h2 class=\"text-2xl font-semibold tracking-tight\">Welcome back</h2>\n            <FieldDescription>Enter your email and password to log in.</FieldDescription>\n          </div>\n          <FieldGroup class=\"gap-4\">\n            <Button type=\"button\" variant=\"outline\" disabled={busy()} onClick={() => run('Apple')}>Continue with Apple</Button>\n            <Button type=\"button\" variant=\"outline\" disabled={busy()} onClick={() => run('Google')}>Continue with Google</Button>\n            <FieldSeparator>Or</FieldSeparator>\n            <Field>\n              <FieldLabel for={id() + '-email'}>Email</FieldLabel>\n              <Input id={id() + '-email'} name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"alex@example.com\" required />\n            </Field>\n            <Field>\n              <div class=\"flex items-center justify-between\">\n                <FieldLabel for={id() + '-password'}>Password</FieldLabel>\n                <button type=\"button\" class=\"text-xs underline\" onClick={() => run('reset')}>Forgot password?</button>\n              </div>\n              <Input id={id() + '-password'} type=\"password\" name=\"password\" autoComplete=\"current-password\" required />\n            </Field>\n            <Button type=\"submit\" disabled={busy()}>{busy() ? 'Please wait…' : 'Log in'}</Button>\n          </FieldGroup>\n          <FieldDescription class=\"text-center\">\n            New here?{' '}\n            <button type=\"button\" class=\"text-foreground underline\" onClick={() => run('signup')}>Sign up</button>\n          </FieldDescription>\n          <p role=\"status\" class=\"text-center text-sm text-muted-foreground\">{message()}</p>\n        </form>\n      </Card>\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

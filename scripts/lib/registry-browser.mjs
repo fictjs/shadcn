@@ -1,3 +1,4 @@
+import { checkAuthBlocks } from './auth-blocks-browser.mjs'
 import { checkLegacyToast } from './legacy-toast-browser.mjs'
 import { checkToast } from './toast-browser.mjs'
 import { checkSidebar } from './sidebar-browser.mjs'
@@ -56,6 +57,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkAuthBlocks(page, mount, 'registry-auth-blocks')
     await checkLegacyToast(page, mount, 'registry-legacy-toast')
     await checkToast(page, mount, 'registry-toast')
     await checkSidebar(page, mount, 'registry-sidebar')

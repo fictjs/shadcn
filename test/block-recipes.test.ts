@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest'
+
+import { DEFAULT_CONFIG } from '../src/core/constants'
+import { getBuiltinBlock } from '../src/registry'
+import { renderRegistryEntryFiles } from '../src/registry/render'
+
+function recipe(name: string) {
+  const block = getBuiltinBlock(name)!
+  const [file] = renderRegistryEntryFiles(block, { ...DEFAULT_CONFIG, componentsDir: 'src/ui', aliases: { base: '~' } })
+  expect(file.content, name).not.toContain('@/components/ui')
+  expect(file.content, name).toContain('~/ui/')
+  const imports = Array.from(file.content.matchAll(/from ['"]~\/ui\/([\w-]+)['"]/g), match => match[1])
+  expect(new Set(block.registryDependencies), name).toEqual(new Set(imports))
+  return file.content
+}
+
+describe('Authentication forms', () => {
+  it('ships distinct layouts with labelled fields, opt-in handlers and no navigation by default', () => {
+    for (const kind of ['signup', 'login']) {
+      const variants = [1, 2, 3, 4, 5].map(i => recipe(kind + '-0' + i))
+      for (const source of variants) {
+        expect(source).toContain('event.preventDefault()')
+        expect(source).toContain("for={id() + '-email'}")
+        expect(source).toContain('type="email"')
+        expect(source).toContain('await props.onSubmit(data)')
+        expect(source).not.toMatch(/localStorage|fetch\(|console\./)
+      }
+      expect(variants[1]).toContain('md:grid-cols-2')
+      expect(variants[2]).toContain('bg-muted')
+      expect(variants[3]).toContain('overflow-hidden md:grid-cols-2')
+      expect(variants[4]).not.toContain('type="password"')
+      expect(variants[0].includes("data.delete('confirmation')")).toBe(kind === 'signup')
+    }
+  })
+})

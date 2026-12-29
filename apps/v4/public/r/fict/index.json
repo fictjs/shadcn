@@ -987,27 +987,27 @@
   {
     "name": "login-01",
     "type": "block",
-    "description": "Expanded login block template for login-01"
+    "description": "Login with centered card"
   },
   {
     "name": "login-02",
     "type": "block",
-    "description": "Expanded login block template for login-02"
+    "description": "Login with split cover"
   },
   {
     "name": "login-03",
     "type": "block",
-    "description": "Expanded login block template for login-03"
+    "description": "Login with muted background"
   },
   {
     "name": "login-04",
     "type": "block",
-    "description": "Expanded login block template for login-04"
+    "description": "Login with illustrated card"
   },
   {
     "name": "login-05",
     "type": "block",
-    "description": "Expanded login block template for login-05"
+    "description": "Login with email and social providers"
   },
   {
     "name": "new-components-01",
@@ -1073,6 +1073,31 @@
     "name": "sidebar-06",
     "type": "block",
     "description": "Expanded sidebar block template for sidebar-06"
+  },
+  {
+    "name": "signup-01",
+    "type": "block",
+    "description": "Signup with centered card"
+  },
+  {
+    "name": "signup-02",
+    "type": "block",
+    "description": "Signup with split cover"
+  },
+  {
+    "name": "signup-03",
+    "type": "block",
+    "description": "Signup with muted background"
+  },
+  {
+    "name": "signup-04",
+    "type": "block",
+    "description": "Signup with illustrated card"
+  },
+  {
+    "name": "signup-05",
+    "type": "block",
+    "description": "Signup with email and social providers"
   },
   {
     "name": "tables/users-table",

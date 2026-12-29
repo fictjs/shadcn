@@ -1476,11 +1476,6 @@ const expandedBlockNames = [
   'demo-sidebar-menu-sub',
   'demo-sidebar-menu',
   'demo-sidebar',
-  'login-01',
-  'login-02',
-  'login-03',
-  'login-04',
-  'login-05',
   'new-components-01',
   'otp-01',
   'otp-02',
@@ -1499,7 +1494,6 @@ type ExpandedBlockKind =
   | 'chart'
   | 'dashboard'
   | 'sidebar'
-  | 'login'
   | 'otp'
   | 'showcase'
 
@@ -1507,7 +1501,6 @@ function getExpandedBlockKind(name: string): ExpandedBlockKind {
   if (name.startsWith('chart-')) return 'chart'
   if (name === 'dashboard-01') return 'dashboard'
   if (name.startsWith('demo-sidebar') || name.startsWith('sidebar-')) return 'sidebar'
-  if (name.startsWith('login-')) return 'login'
   if (name.startsWith('otp-')) return 'otp'
   return 'showcase'
 }
@@ -1516,7 +1509,6 @@ function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[]
   if (kind === 'chart') return ['card', 'chart']
   if (kind === 'dashboard') return ['badge', 'card', 'chart', 'sidebar']
   if (kind === 'sidebar') return ['button', 'sidebar']
-  if (kind === 'login') return ['button', 'card', 'input', 'label']
   if (kind === 'otp') return ['button', 'card', 'input-otp', 'label']
   return ['alert', 'button', 'button-group', 'kbd', 'spinner']
 }
@@ -1627,41 +1619,6 @@ export function ${functionName}() {
 `
 }
 
-function renderLoginBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-  const title = toTitleCase(name)
-
-  return `import { Button } from '${context.uiImport('button')}'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { Input } from '${context.uiImport('input')}'
-import { Label } from '${context.uiImport('label')}'
-
-export function ${functionName}() {
-  return (
-    <Card class='mx-auto w-full max-w-md'>
-      <CardHeader>
-        <CardTitle>${title}</CardTitle>
-        <CardDescription>Authentication block scaffold from expanded catalog.</CardDescription>
-      </CardHeader>
-      <CardContent class='grid gap-4'>
-        <div class='grid gap-2'>
-          <Label htmlFor='email'>Email</Label>
-          <Input id='email' type='email' placeholder='you@example.com' required />
-        </div>
-        <div class='grid gap-2'>
-          <Label htmlFor='password'>Password</Label>
-          <Input id='password' type='password' required />
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button class='w-full'>Continue</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-`
-}
-
 function renderOtpBlock(name: string, context: TemplateContext): string {
   const functionName = `${toPascalCase(name)}Block`
   const title = toTitleCase(name)
@@ -1742,7 +1699,6 @@ function renderExpandedBlockTemplate(name: string, context: TemplateContext): st
   if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
   if (kind === 'dashboard') return renderDashboardBlock(name, context)
   if (kind === 'sidebar') return renderSidebarBlock(name, context)
-  if (kind === 'login') return renderLoginBlock(name, context)
   if (kind === 'otp') return renderOtpBlock(name, context)
 
   return renderShowcaseBlock(name, context)
