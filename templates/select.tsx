@@ -315,12 +315,13 @@ export function SelectItem(props: ItemProps) {
     const text = textValue ?? (typeof children === 'string' ? children : '')
     return !search || (text + ' ' + props.value).toLocaleLowerCase().includes(search)
   }
+  const unavailable = () => !matches() || !!(typeof disabled === 'function' ? disabled() : disabled)
   viewport?.register(matches)
   return (
     <SelectPrimitive.Item
       data-slot='select-item'
       hidden={!matches()}
-      disabled={() => !matches() || !!(typeof disabled === 'function' ? disabled() : disabled)}
+      disabled={unavailable}
       class={cn(
         'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
         '[&[hidden]]:hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
