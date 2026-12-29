@@ -10,7 +10,7 @@ export default tseslint.config(
     ignores: ['templates/**'],
     languageOptions: {
       parserOptions: {
-        project: './tsconfig.json',
+        project: ['./tsconfig.json', './packages/*/tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -22,6 +22,13 @@ export default tseslint.config(
         },
       ],
       '@typescript-eslint/no-floating-promises': 'error',
+    },
+  },
+  {
+    files: ['templates/**/*.{ts,tsx}'],
+    rules: {
+      // Component-only options must be removed before forwarding DOM props.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
     },
   },
   {
@@ -38,7 +45,7 @@ export default tseslint.config(
   },
   {
     ignores: [
-      'dist/**',
+      '**/dist/**',
       'coverage/**',
       'storybook-static/**',
       'test-results/**',
@@ -48,7 +55,7 @@ export default tseslint.config(
       // Optional reference checkouts are separate projects.
       'shadcn-react/**',
       'shadcn-vue/**',
-      'node_modules/**',
+      '**/node_modules/**',
     ],
   },
 )

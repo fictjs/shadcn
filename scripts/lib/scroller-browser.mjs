@@ -1,0 +1,58 @@
+import { expect } from '@playwright/test'
+
+export async function checkScroller(page, mount, example) {
+  await mount(example)
+  const box = page.getByRole('region', { name: 'Messages' })
+  const log = page.getByRole('log')
+  const end = page.locator('[data-direction="end"]')
+  const start = page.locator('[data-direction="start"]')
+  const top = () => box.evaluate(node => Math.round(node.scrollTop))
+  const row = id => page.locator('[data-message-id="' + id + '"]')
+  const add = (id, options = {}) => log.evaluate((node, { id, prepend, anchor }) => {
+    const item = node.ownerDocument.createElement('div')
+    item.dataset.messageId = id
+    item.dataset.scrollAnchor = String(Boolean(anchor))
+    item.style.height = '60px'
+    item.textContent = id
+    node.insertBefore(item, prepend ? node.firstChild : node.querySelector('[data-message-scroller-spacer]'))
+  }, { id, ...options })
+
+  await expect(log).toHaveAttribute('aria-relevant', 'additions')
+  await expect.poll(top).toBe(400)
+  await expect(end).toHaveAttribute('data-active', 'false')
+  await expect(start).toHaveAttribute('data-active', 'true')
+  await add('reply')
+  await expect.poll(top).toBe(460)
+  await page.getByText('Middle', { exact: true }).click()
+  await expect.poll(top).toBe(170)
+  await expect(page.locator('output')).toHaveText('m3|m3,m4,m5,m6')
+  const before = await row('m4').boundingBox()
+  await add('older', { prepend: true })
+  await expect.poll(top).toBe(230)
+  expect((await row('m4').boundingBox()).y).toBeCloseTo(before.y)
+  await add('while-reading')
+  await expect(end).toHaveAttribute('data-active', 'true')
+  await end.click()
+  await expect.poll(top).toBe(580)
+  await row('while-reading').evaluate(node => { node.style.height = '120px' })
+  await expect.poll(top).toBe(640)
+
+  await add('next-turn', { anchor: true })
+  await expect.poll(top).toBe(820)
+  await expect(end).toHaveAttribute('data-active', 'false')
+  await expect(page.locator('output')).toHaveText('next-turn|next-turn')
+  await add('partial')
+  await expect(page.locator('output')).toHaveText('next-turn|next-turn,partial')
+  await expect.poll(top).toBe(820)
+  await box.dispatchEvent('wheel', { deltaY: -80 })
+  await box.evaluate(node => { node.scrollTop = 360 })
+  await expect.poll(top).toBe(360)
+  await add('more')
+  await expect(end).toHaveAttribute('data-active', 'true')
+  await expect.poll(top).toBe(360)
+  await start.click()
+  await expect.poll(top).toBe(0)
+  await page.getByText('Restore', { exact: true }).click()
+  await add('future')
+  await expect.poll(top).toBe(880)
+}
