@@ -63,6 +63,7 @@
     "toast",
     "toggle",
     "toggle-group",
-    "tooltip"
+    "tooltip",
+    "trace"
   ]
 }

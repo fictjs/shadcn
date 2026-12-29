@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace",
+  "type": "registry:ui",
+  "description": "Expandable activity traces with running, pending and error states",
+  "dependencies": [],
+  "registryDependencies": [
+    "collapsible"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/trace.tsx",
+      "content": "import type { JSX } from 'fict'\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \"@/components/ui/collapsible\"\nimport { cn } from \"@/lib/cn\"\n\nexport function Trace(props: JSX.IntrinsicElements['div']) {\n  const { class: className, ...rest } = props\n  return <div data-slot='trace' class={cn('flex w-full min-w-0 flex-col gap-2 text-sm', className)} {...rest} />\n}\n\ntype LineProps = JSX.IntrinsicElements['span'] & { status?: 'running' | 'pending' | 'error' }\n\nexport function TraceLine(props: LineProps) {\n  const { status, class: className, ...rest } = props\n  return (\n    <span\n      data-slot='trace-line'\n      data-status={status}\n      aria-busy={status === 'running'}\n      class={cn(\n        'group/trace-line inline-flex w-fit max-w-full min-w-0 items-center gap-2 text-muted-foreground',\n        'data-[status=error]:text-destructive data-[status=pending]:opacity-60',\n        className,\n      )}\n      {...rest}\n    />\n  )\n}\n\nexport function TraceIcon(props: JSX.IntrinsicElements['span']) {\n  const { class: className, ...rest } = props\n  return <span data-slot='trace-icon' aria-hidden='true' class={cn('inline-flex shrink-0 items-center justify-center [&_svg]:size-4', className)} {...rest} />\n}\n\nexport function TraceTitle(props: JSX.IntrinsicElements['span']) {\n  const { class: className, ...rest } = props\n  return <span data-slot='trace-title' class={cn('truncate font-medium motion-safe:group-data-[status=running]/trace-line:animate-pulse', className)} {...rest} />\n}\n\nexport function TraceDescription(props: JSX.IntrinsicElements['span']) {\n  const { class: className, ...rest } = props\n  return <span data-slot='trace-description' class={cn('shrink-0 text-xs tabular-nums opacity-80', className)} {...rest} />\n}\n\nexport function TraceCollapsible(props: Parameters<typeof Collapsible>[0]) {\n  const { class: className, ...rest } = props\n  return <Collapsible data-slot='trace-collapsible' class={cn('min-w-0', className)} {...rest} />\n}\n\nexport function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrigger>[0]) {\n  const { class: className, children, ...rest } = props\n  return (\n    <CollapsibleTrigger\n      data-slot='trace-collapsible-trigger'\n      class={cn('group/trace-trigger max-w-full gap-1 rounded-sm text-start focus-visible:ring-2 focus-visible:ring-ring', className)}\n      {...rest}\n    >\n      {children}\n      <TraceIcon class='transition-transform group-aria-expanded/trace-trigger:rotate-90'>\n        <svg viewBox='0 0 16 16' fill='none' stroke='currentColor'><path d='M6 3l5 5-5 5' /></svg>\n      </TraceIcon>\n    </CollapsibleTrigger>\n  )\n}\n\nexport function TraceCollapsibleContent(props: Parameters<typeof CollapsibleContent>[0]) {\n  const { class: className, children, ...rest } = props\n  return (\n    <CollapsibleContent data-slot='trace-collapsible-content' class='min-w-0 overflow-hidden' {...rest}>\n      <div data-slot='trace-collapsible-content-inner' class={cn('ms-2 border-s py-1 ps-4 text-muted-foreground wrap-break-word', className)}>\n        {children}\n      </div>\n    </CollapsibleContent>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

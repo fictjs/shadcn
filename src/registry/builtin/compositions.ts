@@ -1,3 +1,4 @@
+import traceSource from '../../../templates/trace.tsx?raw'
 import markerSource from '../../../templates/marker.tsx?raw'
 import attachmentSource from '../../../templates/attachment.tsx?raw'
 import messageSource from '../../../templates/message.tsx?raw'
@@ -24,5 +25,8 @@ export const compositions = [
   }),
   componentSource('marker', 'Transcript dividers and status markers with slotted triggers', markerSource, {
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
+  }),
+  componentSource('trace', 'Expandable activity traces with running, pending and error states', traceSource, {
+    registryDependencies: ['collapsible'],
   }),
 ]

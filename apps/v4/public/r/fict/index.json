@@ -320,6 +320,11 @@
     "description": "Tooltip primitive wrappers"
   },
   {
+    "name": "trace",
+    "type": "ui-component",
+    "description": "Expandable activity traces with running, pending and error states"
+  },
+  {
     "name": "use-mobile",
     "type": "ui-component",
     "description": "Lifecycle-aware viewport breakpoint accessor"

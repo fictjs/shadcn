@@ -541,5 +541,8 @@
   ],
   "marker": [
     "marker-demo"
+  ],
+  "trace": [
+    "trace-demo"
   ]
 }
