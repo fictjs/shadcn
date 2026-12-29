@@ -47,7 +47,14 @@ for (const filePath of walkFiles(registrySourceRoot)) {
 
 const previewNames = new Set()
 const previewCatalog = JSON.parse(fs.readFileSync(previewCatalogPath, 'utf8'))
+const familyRoot = path.dirname(previewCatalogPath)
+const { pages } = JSON.parse(fs.readFileSync(path.join(familyRoot, 'meta.json'), 'utf8'))
+for (const page of pages) {
+  const source = fs.readFileSync(path.join(familyRoot, page + '.mdx'), 'utf8')
+  assert.match(source, /## Usage\n\n```tsx\n/, `Missing usage example in ${page}`)
+}
 for (const [family, familyPreviewNames] of Object.entries(previewCatalog)) {
+  assert.ok(pages.includes(family), `Missing navigation entry for ${family}`)
   assert.ok(Array.isArray(familyPreviewNames), `Invalid preview catalog entry for ${family}`)
   for (const previewName of familyPreviewNames) {
     previewNames.add(previewName)

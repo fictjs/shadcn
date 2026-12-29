@@ -107,7 +107,7 @@ ${examplesSection}
 
 fs.writeFileSync(
   path.join(outputRoot, 'meta.json'),
-  `${JSON.stringify({ title: 'Fict shadcn', pages: components.map(entry => entry.name) }, null, 2)}\n`,
+  `${JSON.stringify({ title: 'Fict shadcn', pages: [...new Set([...components.map(entry => entry.name), ...Object.keys(previewCatalog)])].sort() }, null, 2)}\n`,
   'utf8',
 )
 
