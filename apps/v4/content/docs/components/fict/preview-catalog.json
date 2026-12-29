@@ -887,5 +887,8 @@
   ],
   "model-selector": [
     "model-selector-demo"
+  ],
+  "prompt-input": [
+    "prompt-input-demo"
   ]
 }

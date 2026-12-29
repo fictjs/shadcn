@@ -1403,3 +1403,8 @@ it('uses the model-selector building blocks in the live examples', () => {
   expectCuratedFamily('model-selector')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'model-selector', previewName: 'model-selector-demo' })).toContain("DropdownMenuRadioGroup")
 })
+
+it('uses the prompt-input building blocks in the live examples', () => {
+  expectCuratedFamily('prompt-input')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'prompt-input', previewName: 'prompt-input-demo' })).toContain("AttachmentAction")
+})
