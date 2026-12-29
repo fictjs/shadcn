@@ -184,6 +184,7 @@ import * as ComponentModuleCollapsible from './generated/runtime/src/components/
 import * as ComponentModuleCombobox from './generated/runtime/src/components/ui/combobox.tsx'
 import * as ComponentModuleCommand from './generated/runtime/src/components/ui/command.tsx'
 import * as ComponentModuleContextMenu from './generated/runtime/src/components/ui/context-menu.tsx'
+import * as ComponentModuleCreateTanstackChat from './generated/runtime/src/lib/hooks/create-tanstack-chat.js'
 import * as ComponentModuleDataTable from './generated/runtime/src/components/ui/data-table.tsx'
 import * as ComponentModuleDateInput from './generated/runtime/src/components/ui/date-input.tsx'
 import * as ComponentModuleDatePicker from './generated/runtime/src/components/ui/date-picker.tsx'
@@ -306,6 +307,7 @@ const liveModules = {
     'combobox': ComponentModuleCombobox,
     'command': ComponentModuleCommand,
     'context-menu': ComponentModuleContextMenu,
+    'create-tanstack-chat': ComponentModuleCreateTanstackChat,
     'data-table': ComponentModuleDataTable,
     'date-input': ComponentModuleDateInput,
     'date-picker': ComponentModuleDatePicker,
@@ -573,6 +575,7 @@ export const ComponentCollapsible = createRegistryStory('component', 'collapsibl
 export const ComponentCombobox = createRegistryStory('component', 'combobox')
 export const ComponentCommand = createRegistryStory('component', 'command')
 export const ComponentContextMenu = createRegistryStory('component', 'context-menu')
+export const ComponentCreateTanstackChat = createRegistryStory('component', 'create-tanstack-chat')
 export const ComponentDataTable = createRegistryStory('component', 'data-table')
 export const ComponentDateInput = createRegistryStory('component', 'date-input')
 export const ComponentDatePicker = createRegistryStory('component', 'date-picker')
@@ -854,6 +857,7 @@ export const __namedExportsOrder = [
   'ComponentCombobox',
   'ComponentCommand',
   'ComponentContextMenu',
+  'ComponentCreateTanstackChat',
   'ComponentDataTable',
   'ComponentDateInput',
   'ComponentDatePicker',

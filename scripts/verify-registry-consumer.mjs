@@ -100,7 +100,7 @@ async function prepareConsumer() {
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
     '--module', 'ESNext', '--moduleResolution', 'Bundler', '--target', 'ES2022',
-    'src/lib/hooks/use-tanstack-chat.ts',
+    'src/lib/hooks/use-tanstack-chat.ts', 'src/lib/hooks/create-tanstack-chat.d.ts',
   ], { cwd, stdio: 'inherit' })
 
   const examples = path.join(cwd, 'src/examples')

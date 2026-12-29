@@ -105,6 +105,11 @@
     "description": "Context menu wrappers"
   },
   {
+    "name": "create-tanstack-chat",
+    "type": "ui-component",
+    "description": "Local scripted transport for TanStack AI conversations"
+  },
+  {
     "name": "data-table",
     "type": "ui-component",
     "description": "Headless data table renderer over table primitives"

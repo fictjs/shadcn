@@ -46,6 +46,7 @@
     "fict": "^0.40.0"
   },
   "devDependencies": {
+    "@shadcn/helpers": "0.3.0",
     "fict": "^0.40.0",
     "rollup": "4.71.1",
     "rollup-plugin-dts": "6.3.0",

@@ -1,3 +1,5 @@
+import createTanstackChatSource from '../../../templates/create-tanstack-chat.js?raw'
+import createTanstackChatTypes from '../../../templates/create-tanstack-chat.d.ts?raw'
 import tanstackChatSource from '../../../packages/tanstack-ai/src/index.ts?raw'
 import tanstackClientSource from '../../../packages/tanstack-ai/src/tanstack-client.js?raw'
 import tanstackClientTypes from '../../../packages/tanstack-ai/src/tanstack-client.d.ts?raw'
@@ -122,5 +124,11 @@ export const compositions = [
     dependencies: ['@fictjs/id', '@types/mdast@4.0.4', 'mdast-util-from-markdown@2.0.2', 'mdast-util-gfm@3.1.0', 'micromark-extension-gfm@3.0.0', 'remend@1.3.0'],
     registryDependencies: ['code-block'],
     files: [sourceFile('{{libDir}}/primitives/markdown.ts', markdownPrimitive)],
+  }),
+  componentSource('create-tanstack-chat', 'Local scripted transport for TanStack AI conversations', createTanstackChatSource, {
+    path: '{{libDir}}/hooks/create-tanstack-chat.js',
+    dependencies: ['@shadcn/helpers@0.3.0'],
+    registryDependencies: ['use-tanstack-chat'],
+    files: [sourceFile('{{libDir}}/hooks/create-tanstack-chat.d.ts', createTanstackChatTypes)],
   }),
 ]

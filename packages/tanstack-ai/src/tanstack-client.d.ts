@@ -934,5 +934,24 @@ declare class ChatClient<TTools extends ReadonlyArray<AnyClientTool> = any, TCon
     dispose(): void;
 }
 
+/**
+ * Extract all tool names from a tools array as a union type
+ */
+type ExtractToolNames<TTools extends ReadonlyArray<AnyClientTool>> = TTools[number]['name'];
+/**
+ * Find a tool by name in the tools array
+ */
+type FindTool<TTools extends ReadonlyArray<AnyClientTool>, TName extends string> = Extract<TTools[number], {
+    name: TName;
+}>;
+/**
+ * Extract the input type for a specific tool by name
+ */
+type ExtractToolInput<TTools extends ReadonlyArray<AnyClientTool>, TName extends string> = TName extends ExtractToolNames<TTools> ? InferToolInput<FindTool<TTools, TName>> : any;
+/**
+ * Extract the output type for a specific tool by name
+ */
+type ExtractToolOutput<TTools extends ReadonlyArray<AnyClientTool>, TName extends string> = TName extends ExtractToolNames<TTools> ? InferToolOutput<FindTool<TTools, TName>> : any;
+
 export { ChatClient };
-export type { ChatClientOptions, ChatClientState, ConnectionStatus, InferredClientContext, MultimodalContent, UIMessage };
+export type { ChatClientOptions, ChatClientState, ConnectConnectionAdapter, ConnectionStatus, ExtractToolInput, ExtractToolOutput, InferredClientContext, MessagePart, MultimodalContent, UIMessage };

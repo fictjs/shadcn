@@ -28,7 +28,6 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 // Only these exact external entry points are distributed in example source.
 const packages = new Map([
   ['@shadcn/helpers/ai-sdk', '@shadcn/helpers@0.3.0'],
-  ['@shadcn/helpers/tanstack-ai', '@shadcn/helpers@0.3.0'],
   ['zod', 'zod@^4.1.8'],
   ['valibot', 'valibot@1.5.0'],
 ])
