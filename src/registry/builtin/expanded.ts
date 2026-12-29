@@ -1423,7 +1423,7 @@ export function FieldError(props: FieldErrorProps) {
   const { class: className, children, errors, ...rest } = props
   const messages = () => Array.from(new Set((errors ?? []).flatMap(error => error?.message ? [error.message] : [])))
   const content = () => children ?? (messages().length > 1
-    ? <ul class='ms-4 flex list-disc flex-col gap-1'>{messages().map(message => <li>{message}</li>)}</ul>
+    ? <ul class='ms-4 flex list-disc flex-col gap-1'>{messages().map(message => <li key={message}>{message}</li>)}</ul>
     : messages()[0])
   return content() ? (
     <div role='alert' data-slot='field-error' class={cn('text-sm font-normal text-destructive', className)} {...rest}>
