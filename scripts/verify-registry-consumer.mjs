@@ -50,6 +50,7 @@ async function prepareConsumer() {
 
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
+  cpSync(path.join(root, 'scripts/fixtures/registry-signals.tsx'), path.join(examples, 'registry-signals.tsx'))
   const docs = path.join(root, 'apps/v4/content/docs/components/fict')
   const { pages } = JSON.parse(readFileSync(path.join(docs, 'meta.json'), 'utf8'))
   for (const name of pages) {
@@ -101,7 +102,12 @@ async function checkSSR(names) {
   const { renderExample } = await import(pathToFileURL(path.join(cwd, 'dist-ssr/server.js')).href)
   for (const name of names) {
     try {
-      assert.ok(renderExample(name).trim(), 'Empty SSR output')
+      const html = renderExample(name)
+      assert.ok(html.trim(), 'Empty SSR output')
+      if (name === 'registry-signals') {
+        assert.match(html, /aria-valuenow="25"/)
+        assert.ok(html.includes('translateX(-75%)'), 'The progress indicator should agree with the server value')
+      }
     } catch (cause) {
       throw new Error(`SSR failed for ${name}`, { cause })
     }
