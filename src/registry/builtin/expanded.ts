@@ -1,3 +1,5 @@
+import inputOtpSource from '../../../templates/input-otp.tsx?raw'
+import { componentSource } from './source-template'
 import type { RegistryEntry, TemplateContext } from '../types'
 
 const EXPANDED_BLOCK_VERSION = '0.3.0'
@@ -1507,135 +1509,6 @@ export function InputGroupTextarea(props: InputGroupInputProps) {
 }
 `
 
-const inputOtpTemplate: TemplateFn = context => `import { createContext, useContext } from 'fict'
-import type { JSX } from 'fict'
-import { createSignal } from 'fict/advanced'
-
-import { cn } from '${context.imports.cn}'
-
-type DivProps = JSX.IntrinsicElements['div']
-type MaybeAccessor<T> = T | (() => T)
-
-type InputOTPProps = DivProps & {
-  value?: MaybeAccessor<string>
-  defaultValue?: string
-  onValueChange?: (value: string) => void
-  maxLength?: number
-  pattern?: RegExp
-  disabled?: boolean
-  required?: boolean
-}
-
-type SlotProps = JSX.IntrinsicElements['input'] & {
-  index: number
-  total?: number
-}
-
-type InputOTPContextValue = {
-  value: () => string
-  update: (index: number, character: string) => void
-  maxLength: number
-  pattern?: RegExp
-  disabled: boolean
-  required: boolean
-}
-
-const InputOTPContext = createContext<InputOTPContextValue | null>(null)
-
-function read<T>(value: MaybeAccessor<T> | undefined, fallback: T): T {
-  if (typeof value === 'function') return (value as () => T)()
-  return value ?? fallback
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value))
-}
-
-function focusSibling(target: HTMLInputElement, index: number, total: number): void {
-  const nextIndex = clamp(index, 0, total - 1)
-  const root = target.closest('[data-slot="input-otp"]')
-  if (!root) return
-  const next = root.querySelector('[data-otp-index="' + nextIndex + '"]') as HTMLInputElement | null
-  next?.focus()
-  next?.select()
-}
-
-export function InputOTP(props: InputOTPProps) {
-  const internalValue = createSignal((props.defaultValue ?? '').slice(0, props.maxLength ?? 6))
-  const maxLength = props.maxLength ?? 6
-  const value = () => read(props.value, internalValue()).slice(0, maxLength)
-  const update = (index: number, character: string) => {
-    const nextCharacter = [...character].find(candidate => !props.pattern || props.pattern.test(candidate)) ?? ''
-    const characters = value().padEnd(maxLength, ' ').split('')
-    characters[index] = nextCharacter || ' '
-    const next = characters.join('').trimEnd()
-    if (props.value === undefined) internalValue(next)
-    props.onValueChange?.(next)
-  }
-  const { class: className, children, value: _value, defaultValue, onValueChange, maxLength: _maxLength, pattern, disabled, required, ...rest } = props
-  return (
-    <InputOTPContext.Provider value={{ value, update, maxLength, pattern, disabled: disabled ?? false, required: required ?? false }}>
-      <div data-slot='input-otp' class={cn('flex items-center gap-2', disabled && 'opacity-50', className)} {...rest}>{children}</div>
-    </InputOTPContext.Provider>
-  )
-}
-
-export function InputOTPGroup(props: DivProps) {
-  const { class: className, ...rest } = props
-  return <div data-slot='input-otp-group' class={cn('flex items-center gap-2', className)} {...rest} />
-}
-
-export function InputOTPSlot(props: SlotProps) {
-  const context = useContext(InputOTPContext)
-  if (!context) throw new Error('InputOTPSlot must be used inside InputOTP')
-  const { class: className, index, total = context.maxLength, onInput, onKeyDown, disabled, ...rest } = props
-
-  return (
-    <input
-      inputMode={context.pattern?.test('a') ? 'text' : 'numeric'}
-      maxLength={1}
-      autoComplete='one-time-code'
-      data-otp-index={index}
-      data-slot='input-otp-slot'
-      value={context.value()[index] ?? ''}
-      disabled={context.disabled || disabled}
-      required={context.required}
-      class={cn('h-10 w-10 rounded-md border border-input bg-background text-center text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring', className)}
-      onInput={event => {
-        onInput?.(event)
-        if (event.defaultPrevented) return
-        const target = event.currentTarget
-        context.update(index, target.value.slice(-1))
-        if (target.value.length >= 1) {
-          focusSibling(target, index + 1, total)
-        }
-      }}
-      onKeyDown={event => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented) return
-
-        const target = event.currentTarget
-
-        if (event.key === 'Backspace' && target.value.length === 0) {
-          context.update(index, '')
-          focusSibling(target, index - 1, total)
-        }
-      }}
-      {...rest}
-    />
-  )
-}
-
-export function InputOTPSeparator(props: DivProps) {
-  const { class: className, children, ...rest } = props
-  return (
-    <div data-slot='input-otp-separator' class={cn('text-muted-foreground', className)} {...rest}>
-      {children ?? '-'}
-    </div>
-  )
-}
-`
-
 const itemTemplate: TemplateFn = context => `import type { JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
 
@@ -2250,11 +2123,8 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     registryDependencies: ['button', 'input', 'textarea'],
     content: inputGroupTemplate,
   }),
-  createComponentEntry({
-    name: 'input-otp',
-    version: '0.5.0',
-    description: 'OTP input slots with keyboard-aware focus behavior',
-    content: inputOtpTemplate,
+  componentSource('input-otp', 'OTP input slots with keyboard-aware focus behavior', inputOtpSource, {
+    dependencies: ['@fictjs/radix-ui'],
   }),
   createComponentEntry({
     name: 'item',

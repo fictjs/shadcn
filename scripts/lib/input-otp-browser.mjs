@@ -1,0 +1,33 @@
+import { expect } from '@playwright/test'
+
+export async function checkInputOtp(page, mount, example) {
+  await mount(example)
+  const input = page.getByRole('textbox')
+  const form = page.getByRole('form')
+  const value = () => form.evaluate(node => new globalThis.FormData(node).get('pin'))
+  await expect(input.first()).toHaveAttribute('autocomplete', 'one-time-code')
+  await expect(input.nth(1)).toHaveAttribute('autocomplete', 'off')
+  await expect(input.first()).toHaveAttribute('aria-label', 'Character 1 of 4')
+  await input.first().focus()
+  await page.keyboard.type('a12x3')
+  await expect.poll(value).toBe('123')
+  await expect(input.last()).toBeFocused()
+  await expect(input.last()).toHaveValue('')
+  await page.keyboard.press('Backspace')
+  await expect(input.nth(2)).toBeFocused()
+  await page.keyboard.press('Backspace')
+  await expect.poll(value).toBe('12')
+  await input.first().evaluate(el => {
+    const data = new globalThis.DataTransfer()
+    data.setData('text/plain', 'pina5-4 321')
+    el.dispatchEvent(new globalThis.ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+  })
+  await expect.poll(value).toBe('6543')
+  await expect(input.last()).toHaveValue('3')
+  await expect(page.locator('output')).toHaveText('6543')
+  expect(await form.evaluate(node => node.checkValidity())).toBe(true)
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect.poll(value).toBe('')
+  await expect(input.first()).toHaveValue('')
+  expect(await form.evaluate(node => node.checkValidity())).toBe(false)
+}

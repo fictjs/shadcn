@@ -1,3 +1,4 @@
+import { checkInputOtp } from './input-otp-browser.mjs'
 import { checkForm } from './form-browser.mjs'
 import { checkCodeBlock } from './code-block-browser.mjs'
 import { checkQuestionnaire } from './questionnaire-browser.mjs'
@@ -40,6 +41,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkInputOtp(page, mount, 'registry-input-otp')
     await checkForm(page, mount, 'registry-form')
     await checkCodeBlock(page, mount, 'registry-code-block')
     await checkQuestionnaire(page, mount, 'primitive-questionnaire')

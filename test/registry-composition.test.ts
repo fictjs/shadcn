@@ -59,3 +59,6 @@ describe('Field error and title', () => {
 describe('Form control context', () => {
   it.each(['form'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('One-time password patterns', () => {
+  it.each(['input-otp'] as const)('exposes the %s composition API', verifyModule)
+})
