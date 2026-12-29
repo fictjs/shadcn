@@ -665,7 +665,18 @@
     "trace-demo"
   ],
   "message-scroller": [
-    "message-scroller-demo"
+    "message-scroller-demo",
+    "message-scroller-commands",
+    "message-scroller-scrollable",
+    "message-scroller-visibility",
+    "message-scroller-state",
+    "message-scroller-opening-position",
+    "message-scroller-load-history",
+    "message-scroller-group-chat",
+    "message-scroller-anchoring",
+    "message-scroller-previous-context",
+    "message-scroller-streaming",
+    "message-scroller-animation"
   ],
   "questionnaire": [
     "questionnaire-demo"

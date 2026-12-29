@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller-group-chat",
+  "type": "registry:example",
+  "description": "Anchored transcript with history preservation and optional automatic following example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "marker",
+    "message",
+    "message-scroller"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-scroller-group-chat.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Marker, MarkerContent } from '@/components/ui/marker'\nimport { Message, MessageAvatar, MessageContent, MessageHeader } from '@/components/ui/message'\nimport { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from '@/components/ui/message-scroller'\n\nconst transcript = [\n  'What is left for launch?', 'The theme switcher and a keyboard review.',\n  'Who can review the sidebar?', 'Kai is available this morning.',\n  'Can we keep the smaller icons?', 'Yes. The hit targets are still large enough.',\n  'How does the new form look?', 'Labels and help text now fit on narrow screens.',\n  'Did we fix the export?', 'The CSV download has the right column names.',\n  'Can I test the preview?', 'Yes, the build is ready.',\n]\n\nexport default function MessageScrollerGroupChatExample() {\n  const names = ['Avery', 'Kai', 'Quinn']\n  return (\n    <MessageScrollerProvider>\n      <div class=\"grid w-full max-w-md gap-3\">\n        <MessageScroller class=\"h-60 rounded-xl border\">\n          <MessageScrollerViewport style={{ height: '240px', overflowY: 'auto' }}>\n            <MessageScrollerContent class=\"gap-2 p-3\">\n              {transcript.map((text, i) => (\n                <MessageScrollerItem key={i} messageId={'post-' + i} scrollAnchor={i === 0 || i === 6}>\n                  {i === 0 || i === 6 ? (\n                    <Marker variant=\"separator\">\n                      <MarkerContent>{i === 0 ? 'Channel created' : 'Sam joined the channel'}</MarkerContent>\n                    </Marker>\n                  ) : null}\n                  <Message>\n                    <MessageAvatar>{names[i % names.length].slice(0, 1)}</MessageAvatar>\n                    <MessageContent>\n                      <MessageHeader>{names[i % names.length]}</MessageHeader>\n                      <Bubble variant=\"muted\"><BubbleContent>{text}</BubbleContent></Bubble>\n                    </MessageContent>\n                  </Message>\n                </MessageScrollerItem>\n              ))}\n            </MessageScrollerContent>\n          </MessageScrollerViewport>\n          <MessageScrollerButton direction=\"start\" />\n          <MessageScrollerButton direction=\"end\" />\n        </MessageScroller>\n      </div>\n    </MessageScrollerProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
