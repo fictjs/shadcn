@@ -529,5 +529,8 @@
     "typography-small",
     "typography-muted",
     "typography-rtl"
+  ],
+  "bubble": [
+    "bubble-demo"
   ]
 }

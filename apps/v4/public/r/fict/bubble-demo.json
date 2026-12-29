@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-demo",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-demo.tsx",
+      "content": "import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/components/ui/bubble'\n\nexport default function BubbleDemo() {\n  return (\n    <BubbleGroup class=\"w-full max-w-sm gap-4 pb-4\">\n      <Bubble variant=\"muted\"><BubbleContent>Did the new icons make it in?</BubbleContent></Bubble>\n      <Bubble align=\"end\">\n        <BubbleContent>Yes, including the high contrast set.</BubbleContent>\n        <BubbleReactions>👍 2</BubbleReactions>\n      </Bubble>\n    </BubbleGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

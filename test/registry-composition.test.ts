@@ -26,3 +26,6 @@ describe('Overlay composition', () => {
 describe('Responsive and internationalized layouts', () => {
   it.each(['direction', 'use-mobile'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('bubble', () => {
+  it.each(['bubble'] as const)('exposes the %s composition API', verifyModule)
+})

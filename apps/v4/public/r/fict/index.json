@@ -35,6 +35,11 @@
     "description": "Composable breadcrumb navigation primitives"
   },
   {
+    "name": "bubble",
+    "type": "ui-component",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content"
+  },
+  {
     "name": "button",
     "type": "ui-component",
     "description": "Accessible button with variants"

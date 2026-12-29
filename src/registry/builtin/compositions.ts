@@ -1,3 +1,4 @@
+import bubbleSource from '../../../templates/bubble.tsx?raw'
 import useMobileSource from '../../../templates/use-mobile.ts?raw'
 import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource } from './source-template'
@@ -9,5 +10,8 @@ export const compositions = [
   componentSource('use-mobile', 'Lifecycle-aware viewport breakpoint accessor', useMobileSource, {
     path: '{{libDir}}/hooks/use-mobile.ts',
     registryDependencies: ['is-mobile'],
+  }),
+  componentSource('bubble', 'Message bubbles with alignment, reactions and slotted interactive content', bubbleSource, {
+    dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
   }),
 ]

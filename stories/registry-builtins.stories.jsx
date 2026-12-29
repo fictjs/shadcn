@@ -149,6 +149,7 @@ import * as ComponentModuleAspectRatio from './generated/runtime/src/components/
 import * as ComponentModuleAvatar from './generated/runtime/src/components/ui/avatar.tsx'
 import * as ComponentModuleBadge from './generated/runtime/src/components/ui/badge.tsx'
 import * as ComponentModuleBreadcrumb from './generated/runtime/src/components/ui/breadcrumb.tsx'
+import * as ComponentModuleBubble from './generated/runtime/src/components/ui/bubble.tsx'
 import * as ComponentModuleButton from './generated/runtime/src/components/ui/button.tsx'
 import * as ComponentModuleButtonGroup from './generated/runtime/src/components/ui/button-group.tsx'
 import * as ComponentModuleCalendar from './generated/runtime/src/components/ui/calendar.tsx'
@@ -221,6 +222,7 @@ const liveModules = {
     'avatar': ComponentModuleAvatar,
     'badge': ComponentModuleBadge,
     'breadcrumb': ComponentModuleBreadcrumb,
+    'bubble': ComponentModuleBubble,
     'button-group': ComponentModuleButtonGroup,
     'button': ComponentModuleButton,
     'calendar': ComponentModuleCalendar,
@@ -444,6 +446,7 @@ export const ComponentAspectRatio = createRegistryStory('component', 'aspect-rat
 export const ComponentAvatar = createRegistryStory('component', 'avatar')
 export const ComponentBadge = createRegistryStory('component', 'badge')
 export const ComponentBreadcrumb = createRegistryStory('component', 'breadcrumb')
+export const ComponentBubble = createRegistryStory('component', 'bubble')
 export const ComponentButton = createRegistryStory('component', 'button')
 export const ComponentButtonGroup = createRegistryStory('component', 'button-group')
 export const ComponentCalendar = createRegistryStory('component', 'calendar')
@@ -654,6 +657,7 @@ export const __namedExportsOrder = [
   'ComponentAvatar',
   'ComponentBadge',
   'ComponentBreadcrumb',
+  'ComponentBubble',
   'ComponentButton',
   'ComponentButtonGroup',
   'ComponentCalendar',
