@@ -57,6 +57,10 @@
       "import": { "types": "./dist/drawer.d.ts", "default": "./dist/drawer.js" },
       "require": { "types": "./dist/drawer.d.cts", "default": "./dist/drawer.cjs" }
     },
+    "./render-element": {
+      "import": { "types": "./dist/render-element.d.ts", "default": "./dist/render-element.js" },
+      "require": { "types": "./dist/render-element.d.cts", "default": "./dist/render-element.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -66,6 +70,7 @@
   },
   "dependencies": {
     "@fictjs/id": "^0.5.0",
+    "@fictjs/slot": "^0.5.0",
     "@internationalized/date": "3.12.3",
     "uqr": "0.1.3"
   },

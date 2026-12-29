@@ -1,3 +1,4 @@
+import renderElementSource from '../../../packages/primitives/src/render-element.ts?raw'
 import markdownSource from '../../../templates/markdown.tsx?raw'
 import markdownPrimitive from '../../../packages/markdown/src/index.ts?raw'
 import formActionSource from '../../../packages/form/src/action.ts?raw'
@@ -69,6 +70,10 @@ export const compositions = [
   }),
   componentSource('trace', 'Expandable activity traces with running, pending and error states', traceSource, {
     registryDependencies: ['collapsible'],
+  }),
+  componentSource('render-element', 'Compose native Fict elements and callbacks with live primitive state', renderElementSource, {
+    path: '{{libDir}}/primitives/render-element.ts',
+    dependencies: ['@fictjs/slot'],
   }),
   componentSource('message-scroller', 'Anchored transcript with history preservation and optional automatic following', messageScrollerSource, {
     registryDependencies: ['button'],

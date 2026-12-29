@@ -270,6 +270,11 @@
     "description": "Two-month range calendar composition"
   },
   {
+    "name": "render-element",
+    "type": "ui-component",
+    "description": "Compose native Fict elements and callbacks with live primitive state"
+  },
+  {
     "name": "resizable",
     "type": "ui-component",
     "description": "Keyboard and pointer resizable panels with nested groups and layout controls"

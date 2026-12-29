@@ -60,6 +60,9 @@ importers:
       '@fictjs/shadcn-table':
         specifier: workspace:*
         version: link:packages/table
+      '@fictjs/slot':
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)
       '@fictjs/ssr':
         specifier: ^0.40.0
         version: 0.40.0(@fictjs/runtime@0.40.0)(fict@0.40.0)
@@ -275,6 +278,9 @@ importers:
   packages/primitives:
     dependencies:
       '@fictjs/id':
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/slot':
         specifier: ^0.5.0
         version: 0.5.0(@fictjs/runtime@0.40.0)
       '@internationalized/date':

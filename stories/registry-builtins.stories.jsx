@@ -217,6 +217,7 @@ import * as ComponentModuleQrCode from './generated/runtime/src/components/ui/qr
 import * as ComponentModuleQuestionnaire from './generated/runtime/src/components/ui/questionnaire.tsx'
 import * as ComponentModuleRadioGroup from './generated/runtime/src/components/ui/radio-group.tsx'
 import * as ComponentModuleRangeCalendar from './generated/runtime/src/components/ui/range-calendar.tsx'
+import * as ComponentModuleRenderElement from './generated/runtime/src/lib/primitives/render-element.ts'
 import * as ComponentModuleResizable from './generated/runtime/src/components/ui/resizable.tsx'
 import * as ComponentModuleScrollArea from './generated/runtime/src/components/ui/scroll-area.tsx'
 import * as ComponentModuleSelect from './generated/runtime/src/components/ui/select.tsx'
@@ -337,6 +338,7 @@ const liveModules = {
     'questionnaire': ComponentModuleQuestionnaire,
     'radio-group': ComponentModuleRadioGroup,
     'range-calendar': ComponentModuleRangeCalendar,
+    'render-element': ComponentModuleRenderElement,
     'resizable': ComponentModuleResizable,
     'scroll-area': ComponentModuleScrollArea,
     'select': ComponentModuleSelect,
@@ -602,6 +604,7 @@ export const ComponentQrCode = createRegistryStory('component', 'qr-code')
 export const ComponentQuestionnaire = createRegistryStory('component', 'questionnaire')
 export const ComponentRadioGroup = createRegistryStory('component', 'radio-group')
 export const ComponentRangeCalendar = createRegistryStory('component', 'range-calendar')
+export const ComponentRenderElement = createRegistryStory('component', 'render-element')
 export const ComponentResizable = createRegistryStory('component', 'resizable')
 export const ComponentScrollArea = createRegistryStory('component', 'scroll-area')
 export const ComponentSelect = createRegistryStory('component', 'select')
@@ -881,6 +884,7 @@ export const __namedExportsOrder = [
   'ComponentQuestionnaire',
   'ComponentRadioGroup',
   'ComponentRangeCalendar',
+  'ComponentRenderElement',
   'ComponentResizable',
   'ComponentScrollArea',
   'ComponentSelect',
