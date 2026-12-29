@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-basic",
+  "type": "registry:example",
+  "description": "Animated spinner indicator with size variants example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/spinner-basic.tsx",
+      "content": "import { Spinner } from '@/components/ui/spinner'\n\nexport default function SpinnerBasicExample() {\n  return (\n    <Spinner aria-label=\"Loading messages\" />\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

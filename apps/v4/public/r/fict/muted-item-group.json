@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "muted-item-group",
+  "type": "registry:example",
+  "description": "List item layout primitives for rich rows example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "item"
+  ],
+  "files": [
+    {
+      "path": "src/examples/muted-item-group.tsx",
+      "content": "import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription } from '@/components/ui/item'\n\nexport default function MutedItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-sm gap-2\">\n      {['Personal', 'Work', 'Travel'].map((label, i) => (\n        <Item key={label} variant=\"muted\" size=\"sm\">\n          <ItemContent>\n            <ItemTitle>{label}</ItemTitle>\n            <ItemDescription>{[3, 12, 6][i]} notes</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

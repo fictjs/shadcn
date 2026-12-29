@@ -1164,6 +1164,8 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
       'item-image': "['Midnight City Lights', 'Electric Nights'",
       'item-group': "['shadcn', 'shadcn@vercel.com']",
       'item-header': "['v0-1.5-sm', 'Everyday tasks and UI generation.'",
+      'muted-item-group': 'variant="muted" size="sm"',
+      'outline-item-group': 'variant="outline" size="sm"',
       'item-link': 'rel="noopener noreferrer"',
       'item-dropdown': '<DropdownMenuContent align="end">',
       'item-rtl': "let language = $state<keyof typeof translations>('ar')",

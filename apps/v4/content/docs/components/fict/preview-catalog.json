@@ -336,7 +336,9 @@
     "item-header",
     "item-link",
     "item-dropdown",
-    "item-rtl"
+    "item-rtl",
+    "muted-item-group",
+    "outline-item-group"
   ],
   "kbd": [
     "kbd-demo",
@@ -474,7 +476,10 @@
     "spinner-badge",
     "spinner-input-group",
     "spinner-empty",
-    "spinner-rtl"
+    "spinner-rtl",
+    "spinner-basic",
+    "spinner-color",
+    "spinner-item"
   ],
   "switch": [
     "switch-demo",

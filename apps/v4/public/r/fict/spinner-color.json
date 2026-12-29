@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-color",
+  "type": "registry:example",
+  "description": "Animated spinner indicator with size variants example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/spinner-color.tsx",
+      "content": "import { Spinner } from '@/components/ui/spinner'\n\nexport default function SpinnerColorExample() {\n  return (\n    <div class=\"flex gap-4\">\n      <Spinner class=\"text-red-500\" aria-label=\"Retrying\" />\n      <Spinner class=\"text-emerald-600\" aria-label=\"Syncing\" />\n      <Spinner class=\"text-blue-500\" aria-label=\"Downloading\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
