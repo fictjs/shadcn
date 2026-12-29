@@ -538,5 +538,8 @@
   ],
   "attachment": [
     "attachment-demo"
+  ],
+  "marker": [
+    "marker-demo"
   ]
 }

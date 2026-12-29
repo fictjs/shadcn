@@ -180,6 +180,11 @@
     "description": "Form label wrapper"
   },
   {
+    "name": "marker",
+    "type": "ui-component",
+    "description": "Transcript dividers and status markers with slotted triggers"
+  },
+  {
     "name": "menubar",
     "type": "ui-component",
     "description": "Menubar wrappers"

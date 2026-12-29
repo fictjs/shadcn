@@ -35,3 +35,6 @@ describe('message', () => {
 describe('attachment', () => {
   it.each(['attachment'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('marker', () => {
+  it.each(['marker'] as const)('exposes the %s composition API', verifyModule)
+})

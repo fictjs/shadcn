@@ -1,3 +1,4 @@
+import markerSource from '../../../templates/marker.tsx?raw'
 import attachmentSource from '../../../templates/attachment.tsx?raw'
 import messageSource from '../../../templates/message.tsx?raw'
 import bubbleSource from '../../../templates/bubble.tsx?raw'
@@ -20,5 +21,8 @@ export const compositions = [
   componentSource('attachment', 'Attachment cards with file states, media, triggers and independent actions', attachmentSource, {
     dependencies: ['@fictjs/radix-ui'],
     registryDependencies: ['button'],
+  }),
+  componentSource('marker', 'Transcript dividers and status markers with slotted triggers', markerSource, {
+    dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
   }),
 ]
