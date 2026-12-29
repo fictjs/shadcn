@@ -1,3 +1,4 @@
+import { checkChat } from './chat-browser.mjs'
 import { checkSuggestion } from './suggestion-browser.mjs'
 import { checkPromptInput } from './prompt-input-browser.mjs'
 import { checkModelSelector } from './model-selector-browser.mjs'
@@ -125,6 +126,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkChat(page, mount)
     await checkSuggestion(page, mount)
     await checkPromptInput(page, mount)
     await checkModelSelector(page, mount)

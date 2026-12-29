@@ -1,0 +1,28 @@
+import { expect } from '@playwright/test'
+
+export async function checkChat(page, mount) {
+  await mount('chat-demo')
+  const button = name => page.getByRole('button', { name, exact: true })
+  const draft = page.getByRole('textbox', { name: 'Message' })
+  await expect(draft).toHaveValue(/toolbar/)
+  await button('Prompt ideas').click()
+  await page.getByRole('menuitem', { name: 'Clear draft' }).click()
+  await expect(button('Send')).toBeDisabled()
+  await button('Prompt ideas').click()
+  await page.getByRole('menuitem', { name: 'Suggested question' }).click()
+  await draft.press('Enter')
+  await expect(button('Stop')).toBeVisible()
+  await expect(page.getByText('Save', { exact: true })).toBeVisible()
+  await expect(draft).toHaveValue(/verify the changes/)
+  await button('Inspect toolbar').click()
+  await expect(page.getByText('2 labels changed · 1 icon added')).toBeVisible()
+  await button('Send').click()
+  await expect(page.getByText('pnpm test', { exact: true })).toBeVisible()
+  await expect(button('Reset conversation')).toBeEnabled()
+  await expect(page.locator('[data-slot=message]')).toHaveCount(4)
+  await button('Reset conversation').click()
+  await expect(page.getByText('Start a thread')).toBeVisible()
+  await draft.fill('My question')
+  await button('Send').click()
+  await expect(page.getByText(/Reset to replay/)).toBeVisible()
+}

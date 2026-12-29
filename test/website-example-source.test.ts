@@ -1413,3 +1413,8 @@ it('uses the suggestion building blocks in the live examples', () => {
   expectCuratedFamily('suggestion')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'suggestion', previewName: 'suggestion-demo' })).toContain("suggestions.map")
 })
+
+it('uses the chat building blocks in the live examples', () => {
+  expectCuratedFamily('chat')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chat', previewName: 'chat-demo' })).toContain("MessageScrollerProvider")
+})
