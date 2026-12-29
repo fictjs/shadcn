@@ -30,6 +30,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import themes = require('@fictjs/shadcn-themes')
+    const themeScript: string = themes.getThemeScript({ defaultTheme: 'system' })
     import markdown = require('@fictjs/shadcn-markdown')
     markdown.renderMarkdown('**Welcome**', { mode: 'streaming' })
     import actions = require('@fictjs/shadcn-form/action')
@@ -53,6 +55,10 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { useTheme, ThemeProvider } from '@fictjs/shadcn-themes'
+    useTheme().setTheme(previous => previous === 'dark' ? 'light' : 'dark')
+    // @ts-expect-error unknown preference
+    useTheme().setTheme('contrast')
     import { renderMarkdown } from '@fictjs/shadcn-markdown'
     renderMarkdown('# README', { components: { code: block => block.code } })
     import { createFormAction } from '@fictjs/shadcn-form/action'
