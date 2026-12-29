@@ -498,7 +498,8 @@
     "sidebar-menu-action",
     "sidebar-menu-badge",
     "sidebar-menu-sub",
-    "sidebar-menu-collapsible"
+    "sidebar-menu-collapsible",
+    "sidebar-rsc"
   ],
   "skeleton": [
     "skeleton-demo",

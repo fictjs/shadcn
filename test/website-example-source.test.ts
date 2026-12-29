@@ -1092,6 +1092,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps the Sidebar source aligned with its rendered preview', () => {
     expectCuratedFamily('sidebar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-rsc' })).toContain("$async(context => loadProjects(context.signal))")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu' })).toContain("SidebarMenuButton")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-action' })).toContain("SidebarMenuAction")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-badge' })).toContain("SidebarMenuBadge")

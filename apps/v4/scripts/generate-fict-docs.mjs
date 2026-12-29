@@ -54,7 +54,9 @@ for (const entry of components) {
     : ''
   const examples = previews
     .slice(1)
-    .map(name => `### ${humanize(name.replace(new RegExp(`^${escapeRegExp(entry.name)}-?`), ''))}\n\n<ComponentPreview name="${name}" />`)
+    .map(name => name === 'sidebar-rsc'
+      ? '### Async projects with Suspense\n\nFict uses `$async` and `Suspense` here. Synchronous SSR returns skeletons, while `renderToStringAsync` waits for the project list. The registry retains the `sidebar-rsc` ID for compatibility with the React example.\n\n<ComponentPreview name="sidebar-rsc" />'
+      : `### ${humanize(name.replace(new RegExp(`^${escapeRegExp(entry.name)}-?`), ''))}\n\n<ComponentPreview name="${name}" />`)
     .join('\n\n')
   const examplesSection = examples ? `## Examples\n\n${examples}` : ''
 

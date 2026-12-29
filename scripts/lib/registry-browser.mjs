@@ -1,3 +1,4 @@
+import { checkSidebarAsync } from './sidebar-async-browser.mjs'
 import { checkSidebarMenus } from './sidebar-menus-browser.mjs'
 import { checkSidebarGroups } from './sidebar-groups-browser.mjs'
 import { checkSidebarControls } from './sidebar-controls-browser.mjs'
@@ -130,6 +131,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSidebarAsync(page, mount)
     await checkSidebarMenus(page, mount)
     await checkSidebarGroups(page, mount)
     await checkSidebarControls(page, mount)
