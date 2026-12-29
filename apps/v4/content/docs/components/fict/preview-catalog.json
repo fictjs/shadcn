@@ -303,7 +303,17 @@
     "input-group-spinner",
     "input-group-textarea",
     "input-group-custom",
-    "input-group-rtl"
+    "input-group-rtl",
+    "input-group-basic",
+    "input-group-label",
+    "input-group-with-addons",
+    "input-group-with-buttons",
+    "input-group-button-group",
+    "input-group-with-kbd",
+    "input-group-in-card",
+    "input-group-tooltip",
+    "input-group-with-tooltip",
+    "input-group-textarea-examples"
   ],
   "input-otp": [
     "input-otp-demo",

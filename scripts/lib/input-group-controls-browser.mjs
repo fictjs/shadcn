@@ -1,0 +1,27 @@
+import { expect } from '@playwright/test'
+
+export async function checkInputGroupControls(page, mount) {
+  await mount('input-group-with-buttons')
+  const password = page.getByLabel('Password')
+  await password.fill('retained')
+  await page.getByRole('button', { name: 'Show' }).click()
+  await expect(password).toHaveAttribute('type', 'text')
+  await expect(password).toHaveValue('retained')
+  await mount('input-group-button-group')
+  await page.getByRole('button', { name: 'Increase' }).click()
+  await expect(page.getByRole('spinbutton')).toHaveValue('2')
+  await mount('input-group-with-kbd')
+  const search = page.getByLabel('Search files')
+  await search.fill('example')
+  await search.press('Escape')
+  await expect(search).toHaveValue('')
+  await mount('input-group-textarea-examples')
+  const note = page.getByLabel('Release notes')
+  await note.fill('News')
+  await expect(page.getByText('196 remaining')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(note).toHaveValue('')
+  await mount('input-group-tooltip')
+  await page.getByRole('button', { name: 'Token help' }).focus()
+  await expect(page.getByText('Generate a token in Developer settings.').first()).toBeVisible()
+}

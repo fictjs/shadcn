@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-label",
+  "type": "registry:example",
+  "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "input-group",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "src/examples/input-group-label.tsx",
+      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Label } from '@/components/ui/label'\n\nexport default function InputGroupLabelExample() {\n  return (\n    <InputGroup class=\"max-w-sm\">\n      <InputGroupAddon><Label for=\"contact-email\" class=\"border-e pe-3\">Email</Label></InputGroupAddon>\n      <InputGroupInput type=\"email\" id=\"contact-email\" placeholder=\"me@example.org\" />\n    </InputGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

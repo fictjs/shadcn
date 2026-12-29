@@ -1,3 +1,4 @@
+import { checkInputGroupControls } from './input-group-controls-browser.mjs'
 import { checkAutocomplete } from './autocomplete-browser.mjs'
 import { checkPickerPresets } from './picker-presets-browser.mjs'
 import { checkCalendarMultiple } from './calendar-multiple-browser.mjs'
@@ -81,6 +82,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkInputGroupControls(page, mount)
     await checkAutocomplete(page, mount)
     await checkPickerPresets(page, mount)
     await checkCalendarMultiple(page, mount)

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-button-group",
+  "type": "registry:example",
+  "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "src/examples/input-group-button-group.tsx",
+      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { $state } from 'fict'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Button } from '@/components/ui/button'\n\nexport default function InputGroupButtonGroupExample() {\n  let count = $state(1)\n  return (\n    <ButtonGroup aria-label=\"Quantity\" class=\"max-w-xs\">\n      <Button variant=\"outline\" aria-label=\"Decrease\" disabled={count <= 1} onClick={() => { count-- }}>−</Button>\n      <InputGroup class=\"w-28\">\n        <InputGroupInput aria-label=\"Quantity\" min={1} max={20} step={1} type=\"number\" value={count}\n          onChange={event => { count = Math.min(20, Math.max(1, Math.round(event.currentTarget.valueAsNumber || 1))) }} />\n        <InputGroupAddon align=\"inline-end\">units</InputGroupAddon>\n      </InputGroup>\n      <Button variant=\"outline\" aria-label=\"Increase\" disabled={count >= 20} onClick={() => { count++ }}>+</Button>\n    </ButtonGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

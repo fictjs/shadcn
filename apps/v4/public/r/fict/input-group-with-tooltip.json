@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-with-tooltip",
+  "type": "registry:example",
+  "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "input-group",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/examples/input-group-with-tooltip.tsx",
+      "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function InputGroupWithTooltipExample() {\n  return (\n    <TooltipProvider>\n      <InputGroup class=\"max-w-sm\">\n        <InputGroupAddon>\n          <Tooltip>\n            <TooltipTrigger asChild><InputGroupButton aria-label=\"Price details\">USD</InputGroupButton></TooltipTrigger>\n            <TooltipContent side=\"bottom\">Prices include sales tax.</TooltipContent>\n          </Tooltip>\n        </InputGroupAddon>\n        <InputGroupInput type=\"number\" min=\"0\" aria-label=\"Budget\" placeholder=\"Monthly budget\" />\n        <InputGroupAddon align=\"inline-end\">/ month</InputGroupAddon>\n      </InputGroup>\n    </TooltipProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
