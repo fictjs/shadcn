@@ -57,7 +57,7 @@
   {
     "name": "calendar",
     "type": "ui-component",
-    "description": "Accessible date grid with controlled selection and month navigation"
+    "description": "Localized date grid with single, multiple and range selection"
   },
   {
     "name": "card",

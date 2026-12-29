@@ -1,3 +1,4 @@
+import { checkCalendar } from './calendar-browser.mjs'
 import { checkChartBlocks } from './chart-blocks-browser.mjs'
 import { checkChart } from './chart-browser.mjs'
 import { checkCharts } from './charts-browser.mjs'
@@ -48,6 +49,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCalendar(page, mount, 'registry-calendar')
     await checkChartBlocks(page, mount, 'registry-chart-blocks')
     await checkChart(page, mount, 'registry-chart')
     await checkCharts(page, mount, 'registry-charts')

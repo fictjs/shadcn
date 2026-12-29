@@ -77,3 +77,6 @@ describe('Carousel controller', () => {
 describe('Chart compositions', () => {
   it.each(['chart'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Calendar day and range components', () => {
+  it.each(['calendar'] as const)('exposes the %s composition API', verifyModule)
+})

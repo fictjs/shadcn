@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-caption",
   "type": "registry:example",
-  "description": "Accessible date grid with controlled selection and month navigation example for Fict",
+  "description": "Localized date grid with single, multiple and range selection example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "calendar"
