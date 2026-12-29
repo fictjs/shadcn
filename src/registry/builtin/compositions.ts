@@ -1,3 +1,5 @@
+import messageScrollerSource from '../../../templates/message-scroller.tsx?raw'
+import scrollerPrimitive from '../../../packages/primitives/src/message-scroller.tsx?raw'
 import traceSource from '../../../templates/trace.tsx?raw'
 import markerSource from '../../../templates/marker.tsx?raw'
 import attachmentSource from '../../../templates/attachment.tsx?raw'
@@ -5,7 +7,7 @@ import messageSource from '../../../templates/message.tsx?raw'
 import bubbleSource from '../../../templates/bubble.tsx?raw'
 import useMobileSource from '../../../templates/use-mobile.ts?raw'
 import directionSource from '../../../templates/direction.tsx?raw'
-import { componentSource } from './source-template'
+import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
   componentSource('direction', 'Text direction and locale context shared with Radix primitives', directionSource, {
@@ -28,5 +30,9 @@ export const compositions = [
   }),
   componentSource('trace', 'Expandable activity traces with running, pending and error states', traceSource, {
     registryDependencies: ['collapsible'],
+  }),
+  componentSource('message-scroller', 'Anchored transcript with history preservation and optional automatic following', messageScrollerSource, {
+    registryDependencies: ['button'],
+    files: [sourceFile('{{libDir}}/primitives/message-scroller.tsx', scrollerPrimitive)],
   }),
 ]

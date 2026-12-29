@@ -19,6 +19,7 @@ export async function checkScroller(page, mount, example) {
 
   await expect(log).toHaveAttribute('aria-relevant', 'additions')
   await expect.poll(top).toBe(400)
+  await expect(page.locator('[data-pending-scroll]')).toHaveCount(0)
   await expect(end).toHaveAttribute('data-active', 'false')
   await expect(start).toHaveAttribute('data-active', 'true')
   await add('reply')

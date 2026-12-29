@@ -51,7 +51,9 @@ async function prepareConsumer() {
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
   cpSync(path.join(root, 'scripts/fixtures/registry-signals.tsx'), path.join(examples, 'registry-signals.tsx'))
-  cpSync(path.join(root, 'scripts/fixtures/primitive-scroller.tsx'), path.join(examples, 'primitive-scroller.tsx'))
+  const scroller = readFileSync(path.join(root, 'scripts/fixtures/primitive-scroller.tsx'), 'utf8')
+  writeFileSync(path.join(examples, 'primitive-scroller.tsx'), scroller)
+  writeFileSync(path.join(examples, 'installed-scroller.tsx'), scroller.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
   const docs = path.join(root, 'apps/v4/content/docs/components/fict')
   const { pages } = JSON.parse(readFileSync(path.join(docs, 'meta.json'), 'utf8'))
   for (const name of pages) {
@@ -105,8 +107,9 @@ async function checkSSR(names) {
     try {
       const html = renderExample(name)
       assert.ok(html.trim(), 'Empty SSR output')
-      if (name === 'primitive-scroller') {
-        assert.match(html, /data-pending-scroll/)
+      if (name === 'primitive-scroller' || name === 'installed-scroller') {
+        assert.match(html, /data-pending-scroll=""/)
+        assert.doesNotMatch(html, /\[native code\]/)
         assert.match(html, /role="log"/)
         assert.match(html, /data-message-id="m9"/)
       }

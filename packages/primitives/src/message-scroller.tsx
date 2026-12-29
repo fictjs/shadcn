@@ -1,5 +1,6 @@
 import { createContext, onDestroy, onMount, prop, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { jsx } from 'fict/jsx-runtime'
 
 export type MessageScrollerDefaultScrollPosition = 'start' | 'end' | 'last-anchor'
 export type MessageScrollerScrollAlign = 'start' | 'center' | 'end' | 'nearest'
@@ -383,7 +384,8 @@ function Provider(props: MessageScrollerProviderProps): JSX.Element {
 function Root(props: BoxProps): JSX.Element {
   const scope = useScope()
   const state: Record<string, unknown> = { 'data-pending-scroll': prop(() => scope.pending() ? '' : undefined) }
-  return <div {...props} {...state} />
+  // Preserve the prop getter when this source is compiled again by a consuming app.
+  return jsx('div', { ...props, ...state })
 }
 
 function Viewport(props: BoxProps & { preserveScrollOnPrepend?: boolean }): JSX.Element {

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller-demo",
+  "type": "registry:example",
+  "description": "Anchored transcript with history preservation and optional automatic following example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "message-scroller"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-scroller-demo.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from '@/components/ui/message-scroller'\n\nexport default function MessageScrollerDemo() {\n  const notes = ['Ready for the walkthrough?', 'Yes, starting with the sidebar.', 'Can we use the compact layout?', 'I will switch it now.', 'The extra space helps.', 'I can see the chart labels too.', 'Great, saving this layout.', 'Thanks!']\n  return (\n    <MessageScrollerProvider autoScroll>\n      <MessageScroller class=\"h-60 max-w-md rounded-xl border\">\n        <MessageScrollerViewport>\n          <MessageScrollerContent class=\"gap-3 p-4\">\n            {notes.map((note, i) => (\n              <MessageScrollerItem key={i} messageId={'note-' + i} scrollAnchor={i % 2 === 0}>\n                <Bubble align={i % 2 ? 'end' : 'start'} variant={i % 2 ? 'default' : 'muted'} class={i % 2 ? 'ms-auto' : ''}>\n                  <BubbleContent>{note}</BubbleContent>\n                </Bubble>\n              </MessageScrollerItem>\n            ))}\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton direction=\"start\" />\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

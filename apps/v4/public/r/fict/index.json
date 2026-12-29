@@ -195,6 +195,11 @@
     "description": "Headings, authors, bodies and footers for both sides of a conversation"
   },
   {
+    "name": "message-scroller",
+    "type": "ui-component",
+    "description": "Anchored transcript with history preservation and optional automatic following"
+  },
+  {
     "name": "native-select",
     "type": "ui-component",
     "description": "Styled native select control"

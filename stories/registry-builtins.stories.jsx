@@ -181,6 +181,7 @@ import * as ComponentModuleLabel from './generated/runtime/src/components/ui/lab
 import * as ComponentModuleMarker from './generated/runtime/src/components/ui/marker.tsx'
 import * as ComponentModuleMenubar from './generated/runtime/src/components/ui/menubar.tsx'
 import * as ComponentModuleMessage from './generated/runtime/src/components/ui/message.tsx'
+import * as ComponentModuleMessageScroller from './generated/runtime/src/components/ui/message-scroller.tsx'
 import * as ComponentModuleNativeSelect from './generated/runtime/src/components/ui/native-select.tsx'
 import * as ComponentModuleNavigationMenu from './generated/runtime/src/components/ui/navigation-menu.tsx'
 import * as ComponentModulePagination from './generated/runtime/src/components/ui/pagination.tsx'
@@ -257,6 +258,7 @@ const liveModules = {
     'label': ComponentModuleLabel,
     'marker': ComponentModuleMarker,
     'menubar': ComponentModuleMenubar,
+    'message-scroller': ComponentModuleMessageScroller,
     'message': ComponentModuleMessage,
     'native-select': ComponentModuleNativeSelect,
     'navigation-menu': ComponentModuleNavigationMenu,
@@ -486,6 +488,7 @@ export const ComponentLabel = createRegistryStory('component', 'label')
 export const ComponentMarker = createRegistryStory('component', 'marker')
 export const ComponentMenubar = createRegistryStory('component', 'menubar')
 export const ComponentMessage = createRegistryStory('component', 'message')
+export const ComponentMessageScroller = createRegistryStory('component', 'message-scroller')
 export const ComponentNativeSelect = createRegistryStory('component', 'native-select')
 export const ComponentNavigationMenu = createRegistryStory('component', 'navigation-menu')
 export const ComponentPagination = createRegistryStory('component', 'pagination')
@@ -701,6 +704,7 @@ export const __namedExportsOrder = [
   'ComponentMarker',
   'ComponentMenubar',
   'ComponentMessage',
+  'ComponentMessageScroller',
   'ComponentNativeSelect',
   'ComponentNavigationMenu',
   'ComponentPagination',

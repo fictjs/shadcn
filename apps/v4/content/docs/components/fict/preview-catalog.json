@@ -544,5 +544,8 @@
   ],
   "trace": [
     "trace-demo"
+  ],
+  "message-scroller": [
+    "message-scroller-demo"
   ]
 }

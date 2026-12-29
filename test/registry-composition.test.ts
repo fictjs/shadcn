@@ -41,3 +41,6 @@ describe('marker', () => {
 describe('trace', () => {
   it.each(['trace'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Transcript scroller', () => {
+  it.each(['message-scroller'] as const)('exposes the %s composition API', verifyModule)
+})
