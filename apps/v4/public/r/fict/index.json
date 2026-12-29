@@ -110,6 +110,11 @@
     "description": "Headless data table renderer over table primitives"
   },
   {
+    "name": "date-picker",
+    "type": "ui-component",
+    "description": "A calendar popover for single dates and date ranges with form values"
+  },
+  {
     "name": "dialog",
     "type": "ui-component",
     "description": "Dialog primitives with styled wrappers"

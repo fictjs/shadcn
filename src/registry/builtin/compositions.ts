@@ -1,3 +1,4 @@
+import datePickerSource from '../../../templates/date-picker.tsx?raw'
 import timePickerSource from '../../../templates/time-picker.tsx?raw'
 import codeBlockSource from '../../../templates/code-block.tsx?raw'
 import useHighlightedCodeSource from '../../../templates/use-highlighted-code.ts?raw'
@@ -56,5 +57,8 @@ export const compositions = [
   }),
   componentSource('time-picker', 'Time input with native validation, minute and second precision', timePickerSource, {
     registryDependencies: ['input'],
+  }),
+  componentSource('date-picker', 'A calendar popover for single dates and date ranges with form values', datePickerSource, {
+    registryDependencies: ['button', 'popover', 'calendar'],
   }),
 ]

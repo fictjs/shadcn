@@ -964,6 +964,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expectCuratedFamily('date-picker')
     const loadDatePicker = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'date-picker', previewName })!
     expect(loadDatePicker('date-picker-demo')).toContain("let date = $state<Date | null>(null)")
+    expect(loadDatePicker('date-picker-composed')).toContain('<DateRangePicker name="arrival" endName="departure"')
     expect(loadDatePicker('date-picker-range')).toContain('mode="range"')
     expect(loadDatePicker('date-picker-range')).toContain('numberOfMonths={2}')
     expect(loadDatePicker('date-picker-dob')).toContain('captionLayout="dropdown"')

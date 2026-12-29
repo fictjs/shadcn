@@ -197,7 +197,8 @@
     "date-picker-input",
     "date-picker-time",
     "date-picker-natural-language",
-    "date-picker-rtl"
+    "date-picker-rtl",
+    "date-picker-composed"
   ],
   "dialog": [
     "dialog-demo",

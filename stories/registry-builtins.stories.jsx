@@ -164,6 +164,7 @@ import * as ComponentModuleCombobox from './generated/runtime/src/components/ui/
 import * as ComponentModuleCommand from './generated/runtime/src/components/ui/command.tsx'
 import * as ComponentModuleContextMenu from './generated/runtime/src/components/ui/context-menu.tsx'
 import * as ComponentModuleDataTable from './generated/runtime/src/components/ui/data-table.tsx'
+import * as ComponentModuleDatePicker from './generated/runtime/src/components/ui/date-picker.tsx'
 import * as ComponentModuleDialog from './generated/runtime/src/components/ui/dialog.tsx'
 import * as ComponentModuleDirection from './generated/runtime/src/components/ui/direction.tsx'
 import * as ComponentModuleDrawer from './generated/runtime/src/components/ui/drawer.tsx'
@@ -246,6 +247,7 @@ const liveModules = {
     'command': ComponentModuleCommand,
     'context-menu': ComponentModuleContextMenu,
     'data-table': ComponentModuleDataTable,
+    'date-picker': ComponentModuleDatePicker,
     'dialog': ComponentModuleDialog,
     'direction': ComponentModuleDirection,
     'drawer': ComponentModuleDrawer,
@@ -479,6 +481,7 @@ export const ComponentCombobox = createRegistryStory('component', 'combobox')
 export const ComponentCommand = createRegistryStory('component', 'command')
 export const ComponentContextMenu = createRegistryStory('component', 'context-menu')
 export const ComponentDataTable = createRegistryStory('component', 'data-table')
+export const ComponentDatePicker = createRegistryStory('component', 'date-picker')
 export const ComponentDialog = createRegistryStory('component', 'dialog')
 export const ComponentDirection = createRegistryStory('component', 'direction')
 export const ComponentDrawer = createRegistryStory('component', 'drawer')
@@ -699,6 +702,7 @@ export const __namedExportsOrder = [
   'ComponentCommand',
   'ComponentContextMenu',
   'ComponentDataTable',
+  'ComponentDatePicker',
   'ComponentDialog',
   'ComponentDirection',
   'ComponentDrawer',

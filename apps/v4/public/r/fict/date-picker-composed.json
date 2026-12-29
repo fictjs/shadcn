@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-composed",
+  "type": "registry:example",
+  "description": "A calendar popover for single dates and date ranges with form values example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "date-picker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/date-picker-composed.tsx",
+      "content": "import { DatePicker, DateRangePicker } from '@/components/ui/date-picker'\n\nexport default function DatePickerComposed() {\n  return (\n    <div class=\"grid gap-4\">\n      <DatePicker name=\"birthday\" placeholder=\"Date of birth\" calendarProps={{ captionLayout: 'dropdown', fromYear: 1900, toYear: new Date().getFullYear() }} />\n      <DateRangePicker name=\"arrival\" endName=\"departure\" placeholder=\"Choose your stay\" calendarProps={{ min: 1 }} />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

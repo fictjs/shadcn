@@ -1,0 +1,84 @@
+---
+title: Date Picker
+description: A calendar popover for single dates and date ranges with form values
+component: true
+---
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add date-picker
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="date-picker" title="components/ui/date-picker.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DatePicker, DateRangePicker } from '@/components/ui/date-picker'
+
+export default function DatePickerComposed() {
+  return (
+    <div class="grid gap-4">
+      <DatePicker name="birthday" placeholder="Date of birth" calendarProps={{ captionLayout: 'dropdown', fromYear: 1900, toYear: new Date().getFullYear() }} />
+      <DateRangePicker name="arrival" endName="departure" placeholder="Choose your stay" calendarProps={{ min: 1 }} />
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="date-picker-basic" />
+
+### Range
+
+<ComponentPreview name="date-picker-range" />
+
+### Dob
+
+<ComponentPreview name="date-picker-dob" />
+
+### Input
+
+<ComponentPreview name="date-picker-input" />
+
+### Time
+
+<ComponentPreview name="date-picker-time" />
+
+### Natural Language
+
+<ComponentPreview name="date-picker-natural-language" />
+
+### Rtl
+
+<ComponentPreview name="date-picker-rtl" />
+
+### Composed
+
+<ComponentPreview name="date-picker-composed" />

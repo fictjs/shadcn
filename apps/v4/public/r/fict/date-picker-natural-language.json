@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "date-picker-natural-language",
   "type": "registry:example",
-  "description": "date-picker example for Fict",
+  "description": "A calendar popover for single dates and date ranges with form values example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "calendar",
