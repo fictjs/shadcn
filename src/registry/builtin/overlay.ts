@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const overlayComponentRegistry: RegistryEntry[] = [
   {
     name: 'dialog',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Dialog primitives with styled wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -17,6 +17,8 @@ import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 import { cn } from '${context.imports.cn}'
 
 export const Dialog = DialogPrimitive.Root
+export type DialogPrimitiveProps = Parameters<typeof Dialog>[0]
+export type DialogTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
 export const DialogPortal = DialogPrimitive.Portal
 export const DialogTrigger = DialogPrimitive.Trigger
 
@@ -31,12 +33,13 @@ export function DialogOverlay(props: GenericProps) {
   return <DialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
 }
 
-export function DialogContent(props: GenericProps) {
-  const { class: className, children, ...rest } = props
+export function DialogContent(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
+  const { class: className, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <DialogOverlay />
       <DialogPrimitive.Content
+        data-slot='dialog-content'
         class={cn(
           'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
           className,
@@ -44,9 +47,9 @@ export function DialogContent(props: GenericProps) {
         {...rest}
       >
         {children}
-        <DialogPrimitive.Close class='absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class='absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
           <span aria-hidden='true'>×</span>
-        </DialogPrimitive.Close>
+        </DialogPrimitive.Close>}
       </DialogPrimitive.Content>
     </>
   )
@@ -57,9 +60,14 @@ export function DialogHeader(props: GenericProps) {
   return <div class={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...rest} />
 }
 
-export function DialogFooter(props: GenericProps) {
-  const { class: className, ...rest } = props
-  return <div class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)} {...rest} />
+export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
+  const { class: className, children, showCloseButton = false, closeLabel = 'Close', ...rest } = props
+  return (
+    <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...rest}>
+      {children}
+      {showCloseButton && <DialogPrimitive.Close class='rounded-md border px-3 py-2 text-sm'>{closeLabel}</DialogPrimitive.Close>}
+    </div>
+  )
 }
 
 export function DialogTitle(props: GenericProps) {
@@ -175,7 +183,7 @@ export function AlertDialogCancel(props: GenericProps) {
   },
   {
     name: 'popover',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Popover primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -188,6 +196,8 @@ export function AlertDialogCancel(props: GenericProps) {
 import { cn } from '${context.imports.cn}'
 
 export const Popover = PopoverPrimitive.Root
+export const PopoverAnchor = PopoverPrimitive.Anchor
+export const PopoverPortal = PopoverPrimitive.Portal
 export const PopoverTrigger = PopoverPrimitive.Trigger
 export const PopoverClose = PopoverPrimitive.Close
 
@@ -224,7 +234,7 @@ export function PopoverDescription(props: PopoverContentProps) {
   },
   {
     name: 'tooltip',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Tooltip primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -236,6 +246,7 @@ export function PopoverDescription(props: PopoverContentProps) {
 
 import { cn } from '${context.imports.cn}'
 
+export const TooltipPortal = TooltipPrimitive.Portal
 export const TooltipProvider = TooltipPrimitive.Provider
 export const Tooltip = TooltipPrimitive.Root
 export const TooltipTrigger = TooltipPrimitive.Trigger
@@ -259,7 +270,7 @@ export function TooltipContent(props: TooltipContentProps) {
   },
   {
     name: 'hover-card',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Hover card primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -272,7 +283,9 @@ export function TooltipContent(props: TooltipContentProps) {
 import { cn } from '${context.imports.cn}'
 
 export const HoverCard = HoverCardPrimitive.Root
-export const HoverCardTriggerEl = HoverCardPrimitive.Trigger
+export const HoverCardTrigger = HoverCardPrimitive.Trigger
+export const HoverCardTriggerEl = HoverCardTrigger
+export const HoverCardPortal = HoverCardPrimitive.Portal
 
 type HoverCardContentProps = Parameters<typeof HoverCardPrimitive.Content>[0]
 
@@ -293,7 +306,7 @@ export function HoverCardContent(props: HoverCardContentProps) {
   },
   {
     name: 'sheet',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Drawer-style sheet based on dialog primitives',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -325,6 +338,9 @@ const sheetVariants = cva(
 )
 
 export const Sheet = DialogPrimitive.Root
+export const SheetPortal = DialogPrimitive.Portal
+export type SheetPrimitiveProps = Parameters<typeof Sheet>[0]
+export type SheetTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
 export const SheetTrigger = DialogPrimitive.Trigger
 export const SheetClose = DialogPrimitive.Close
 
@@ -334,7 +350,7 @@ type GenericProps = {
   [key: string]: unknown
 }
 
-type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants>
+type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { showCloseButton?: boolean; closeLabel?: string }
 
 export function SheetOverlay(props: GenericProps) {
   const { class: className, ...rest } = props
@@ -342,12 +358,17 @@ export function SheetOverlay(props: GenericProps) {
 }
 
 export function SheetContent(props: SheetContentProps) {
-  const { class: className, children, side, ...rest } = props
+  const { class: className, children, side = 'right', showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <SheetOverlay />
-      <DialogPrimitive.Content class={cn(sheetVariants({ side }), className)} {...rest}>
+      <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), className)} {...rest}>
         {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class='absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2'>
+            <span aria-hidden='true'>×</span>
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     </>
   )

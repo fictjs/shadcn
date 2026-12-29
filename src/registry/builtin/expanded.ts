@@ -1225,6 +1225,8 @@ import { cn } from '${context.imports.cn}'
 import {
   Sheet,
   SheetClose,
+  SheetPortal,
+  SheetOverlay,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -1239,19 +1241,28 @@ type GenericProps = {
   children?: FictNode
   [key: string]: unknown
 }
-type DrawerProps = GenericProps & { direction?: DrawerDirection }
+type DrawerProps = GenericProps & {
+  direction?: DrawerDirection
+  swipeDirection?: 'up' | 'down' | 'left' | 'right'
+  showSwipeHandle?: boolean
+}
+const DrawerHandleContext = createContext(true)
 
 const DrawerDirectionContext = createContext<DrawerDirection>('bottom')
 
 export function Drawer(props: DrawerProps) {
-  const { direction = 'bottom', children, ...rest } = props
+  const { swipeDirection, direction = swipeDirection === 'up' ? 'top' : swipeDirection === 'down' ? 'bottom' : swipeDirection ?? 'bottom', children, showSwipeHandle, ...rest } = props
   return (
     <DrawerDirectionContext.Provider value={direction}>
-      <Sheet {...rest}>{children}</Sheet>
+      <DrawerHandleContext.Provider value={showSwipeHandle ?? (direction === 'bottom' || direction === 'top')}>
+        <Sheet {...rest}>{children}</Sheet>
+      </DrawerHandleContext.Provider>
     </DrawerDirectionContext.Provider>
   )
 }
 
+export const DrawerPortal = SheetPortal
+export const DrawerOverlay = SheetOverlay
 export const DrawerClose = SheetClose
 export const DrawerDescription = SheetDescription
 export const DrawerFooter = SheetFooter
@@ -1261,10 +1272,12 @@ export const DrawerTrigger = SheetTrigger
 
 export function DrawerContent(props: GenericProps) {
   const direction = useContext(DrawerDirectionContext)
+  const showSwipeHandle = useContext(DrawerHandleContext)
   const { class: className, children, ...rest } = props
   return (
     <SheetContent
       side={direction}
+      showCloseButton={false}
       data-slot='drawer-content'
       data-drawer-direction={direction}
       class={cn(
@@ -1277,9 +1290,51 @@ export function DrawerContent(props: GenericProps) {
       )}
       {...rest}
     >
-      {(direction === 'bottom' || direction === 'top') ? <div class='mx-auto mt-4 h-1 w-[100px] shrink-0 rounded-full bg-muted' aria-hidden='true' /> : null}
+      {showSwipeHandle && <DrawerSwipeHandle />}
       {children}
     </SheetContent>
+  )
+}
+
+export function DrawerSwipeHandle(props: GenericProps) {
+  const direction = useContext(DrawerDirectionContext)
+  const vertical = direction === 'top' || direction === 'bottom'
+  const sign = direction === 'left' || direction === 'top' ? -1 : 1
+  const { class: className, children, ...rest } = props
+  let pointer: number | undefined
+  let ignoreClick = false
+  let start = 0
+  const offset = (event: PointerEvent) => vertical ? event.clientY : event.clientX
+  return (
+    <SheetClose
+      type='button'
+      aria-label='Close drawer'
+      data-slot='drawer-swipe-handle'
+      class={cn('flex shrink-0 touch-none items-center justify-center self-center focus-visible:ring-2', vertical ? 'h-8 w-28' : 'h-28 w-8', className)}
+      onPointerDown={(event: PointerEvent) => {
+        if (!event.isPrimary || event.button !== 0) return
+        pointer = event.pointerId
+        ignoreClick = false
+        start = offset(event)
+        const handle = event.currentTarget as HTMLElement
+        handle.setPointerCapture(event.pointerId)
+      }}
+      onPointerUp={(event: PointerEvent) => {
+        if (event.pointerId !== pointer) return
+        pointer = undefined
+        const delta = (offset(event) - start) * sign
+        if (delta >= 40) (event.currentTarget as HTMLElement).click()
+        ignoreClick = Math.abs(delta) > 5
+      }}
+      onClick={(event: MouseEvent) => {
+        if (ignoreClick && event.detail > 0) event.preventDefault()
+        ignoreClick = false
+      }}
+      onPointerCancel={() => { pointer = undefined }}
+      {...rest}
+    >
+      {children ?? <span class={cn('rounded-full bg-muted-foreground/40', vertical ? 'h-1 w-24' : 'h-24 w-1')} />}
+    </SheetClose>
   )
 }
 `
@@ -2150,7 +2205,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'drawer',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Directional drawer primitives powered by sheet components',
     registryDependencies: ['sheet'],
     content: drawerTemplate,
