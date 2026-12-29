@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-promise",
+  "type": "registry:example",
+  "description": "Accessible notification regions with actions, async updates and independent queues example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "toast"
+  ],
+  "files": [
+    {
+      "path": "src/examples/toast-promise.tsx",
+      "content": "import { onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Toaster, createToastManager } from '@/components/ui/toast'\n\nexport default function ToastPromiseExample() {\n  const queue = createToastManager()\n  onDestroy(() => queue.dispose())\n  function upload() {\n    const files = new Promise<number>(resolve => setTimeout(() => resolve(3), 500))\n    queue.promise(files, {\n      loading: 'Uploading files…',\n      success: total => total + ' files uploaded',\n      error: 'Upload failed',\n    })\n  }\n  return (\n    <Toaster toastManager={queue} closeButton richColors>\n      <Button variant=\"outline\" onClick={upload}>Upload files</Button>\n    </Toaster>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

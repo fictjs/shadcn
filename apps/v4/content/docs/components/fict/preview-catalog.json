@@ -541,7 +541,13 @@
   ],
   "toast": [
     "toast-demo",
-    "toast-queue"
+    "toast-queue",
+    "toast-simple",
+    "toast-destructive",
+    "toast-with-title",
+    "toast-with-action",
+    "toast-promise",
+    "toast-types"
   ],
   "toggle-group": [
     "toggle-group-demo",
