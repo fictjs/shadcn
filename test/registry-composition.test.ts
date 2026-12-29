@@ -68,3 +68,6 @@ describe('Progress composition', () => {
 describe('Select controls', () => {
   it.each(['select'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Combobox collections', () => {
+  it.each(['combobox'] as const)('exposes the %s composition API', verifyModule)
+})

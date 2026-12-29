@@ -1,3 +1,4 @@
+import { checkCombobox } from './combobox-browser.mjs'
 import { checkSelect } from './select-browser.mjs'
 import { checkSignals } from './signals-browser.mjs'
 import { checkInputOtp } from './input-otp-browser.mjs'
@@ -43,6 +44,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCombobox(page, mount, 'registry-combobox')
     await checkSelect(page, mount, 'registry-select')
     await checkInputOtp(page, mount, 'registry-input-otp')
     await checkForm(page, mount, 'registry-form')

@@ -333,18 +333,18 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Combobox multiple, chips, clear, group, content, and popup API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('combobox')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('value?: MaybeAccessor<string | string[]>')
+    expect(source).toContain('value?: Source<Selection<T>>')
     expect(source).toContain('multiple?: boolean')
     expect(source).toContain('autoHighlight?: boolean')
-    expect(source).toContain('selectValue: (value: string) => void')
-    expect(source).toContain('showClear && context.values().length')
+    expect(source).toContain('model.selectValue(value)')
+    expect(source).toContain('showClear && (model.values().length')
     for (const exportedComponent of ['ComboboxContent', 'ComboboxEmpty', 'ComboboxGroup', 'ComboboxLabel', 'ComboboxSeparator', 'ComboboxChips', 'ComboboxChip', 'ComboboxChipsInput', 'ComboboxValue', 'ComboboxTrigger']) {
       expect(source).toContain(`export function ${exportedComponent}`)
     }
     expect(source).toContain('props.multiple ? next : next[0]')
-    expect(source).toContain('context.values().includes(value)')
-    expect(source).toContain('context.register(matches)')
-    expect(source).toContain('context.hasMatches() ? null :')
+    expect(source).toContain('model.contains(value)')
+    expect(source).toContain('model.register({')
+    expect(source).toContain('model.hasMatches() ? null :')
   })
 
   it('renders the Input OTP controlled value, pattern, length, disabled, and required API used by website examples', () => {

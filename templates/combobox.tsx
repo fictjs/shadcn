@@ -1,0 +1,452 @@
+import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { useId } from '@fictjs/id'
+import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
+
+import { cn } from '@/lib/cn'
+
+type DivProps = JSX.IntrinsicElements['div']
+type InputProps = JSX.IntrinsicElements['input']
+type ButtonProps = JSX.IntrinsicElements['button']
+type ComboboxProps<T> = Omit<DivProps, 'defaultValue' | 'onChange'> & ComboboxOptions<T> & {
+  name?: string
+  form?: string
+  required?: boolean
+}
+
+export function useComboboxAnchor() {
+  return { current: null as HTMLDivElement | null }
+}
+
+function attach<T>(ref: ((value: T | null) => void) | { current: T | null } | null | undefined, node: T | null) {
+  if (typeof ref === 'function') ref(node)
+  else if (ref) ref.current = node
+}
+
+function createScope(props: ComboboxProps<unknown>, id: string) {
+  const model = createCombobox(props)
+  const root = { current: null as HTMLDivElement | null }
+  const input = { current: null as HTMLInputElement | null }
+  const listId = id + '-options'
+
+  function connect() {
+    const node = root.current
+    if (!node || typeof document === 'undefined') return
+    const doc = node.ownerDocument
+    function outside(event: Event) {
+      if (model.open() && !node?.contains(event.target as Node)) model.setOpen(false)
+    }
+    function reset(event: Event) {
+      const owner = props.form ? doc.getElementById(props.form) : root.current?.closest('form')
+      if (owner === event.target) queueMicrotask(() => {
+        if (event.defaultPrevented || !root.current) return
+        model.reset()
+        if (input.current) input.current.value = model.inputValue()
+      })
+    }
+    doc.addEventListener('pointerdown', outside, true)
+    doc.addEventListener('focusin', outside)
+    doc.addEventListener('reset', reset, true)
+    return () => {
+      doc.removeEventListener('pointerdown', outside, true)
+      doc.removeEventListener('focusin', outside)
+      doc.removeEventListener('reset', reset, true)
+    }
+  }
+
+  function keyDown(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey || model.disabled) return
+    const key = event.key
+    const active = () => {
+      const id = model.activeId()
+      return id ? root.current?.ownerDocument.getElementById(id) : null
+    }
+    if (key === 'Escape' && model.open()) {
+      event.preventDefault()
+      event.stopPropagation()
+      model.setOpen(false)
+    } else if (key === 'Tab') {
+      model.setOpen(false)
+    } else if (key === 'Enter' && model.open() && active()) {
+      event.preventDefault()
+      active()?.click()
+    } else if (key === 'Backspace' && model.multiple && !model.query() && model.values().length) {
+      event.preventDefault()
+      model.removeValue(model.values().at(-1))
+    } else if (key === 'ArrowDown' || key === 'ArrowUp' || (model.open() && (key === 'Home' || key === 'End'))) {
+      event.preventDefault()
+      const opening = !model.open()
+      model.setOpen(true)
+      const move = () => {
+        if (!root.current || !model.open()) return
+        if (key === 'Home' || (opening && key === 'ArrowDown')) model.move('first')
+        else if (key === 'End' || opening) model.move('last')
+        else model.move(key === 'ArrowDown' ? 1 : -1)
+        active()?.scrollIntoView({ block: 'nearest' })
+      }
+      if (opening) queueMicrotask(move)
+      else move()
+    }
+  }
+
+  return { model, input, listId, root, keyDown, connect, required: () => !!props.required }
+}
+
+const Scope = createContext<ReturnType<typeof createScope> | null>(null)
+const GroupItems = createContext<(() => readonly unknown[]) | null>(null)
+
+function useCombobox() {
+  const scope = useContext(Scope)
+  if (!scope) throw new Error('Combobox components must be used inside Combobox')
+  return scope
+}
+
+export function Combobox<T = string>(props: ComboboxProps<T>) {
+  const generated = useId()
+  const scope = untrack(() => createScope(props as ComboboxProps<unknown>, generated()))
+  const { model } = scope
+  let disconnect: (() => void) | undefined
+  function bind(node: HTMLDivElement | null) {
+    disconnect?.()
+    scope.root.current = node
+    disconnect = scope.connect()
+    attach(props.ref, node)
+  }
+  onDestroy(() => disconnect?.())
+  const {
+    class: className, children, ref, items, value, defaultValue, onValueChange, inputValue, defaultInputValue,
+    onInputValueChange, open, defaultOpen, onOpenChange, multiple, disabled, readOnly, autoHighlight, loopFocus,
+    itemToStringValue, itemToStringLabel, isItemEqualToValue, filter, name, form, required, ...rest
+  } = props
+  return (
+    <Scope.Provider value={scope}>
+      <div
+        data-slot='combobox'
+        data-state={model.open() ? 'open' : 'closed'}
+        class={cn('relative', className)}
+        ref={bind}
+        {...rest}
+      >
+        {children}
+        {name ? model.values().map(item => (
+          <input key={model.key(item)} type='hidden' name={name} form={form} disabled={model.disabled} value={model.key(item)} />
+        )) : null}
+      </div>
+    </Scope.Provider>
+  )
+}
+
+type ControlProps = InputProps & { chips?: boolean }
+
+function TextControl(props: ControlProps) {
+  const { model, input, keyDown, listId, required } = useCombobox()
+  const { chips, class: className, ref, onFocus, onClick, onInput, onKeyDown, disabled, ...rest } = props
+  return (
+    <input
+      type='text'
+      role='combobox'
+      aria-autocomplete='list'
+      aria-expanded={model.open()}
+      aria-controls={model.open() ? listId : undefined}
+      aria-activedescendant={model.activeId()}
+      autoComplete='off'
+      value={model.inputValue()}
+      disabled={disabled || model.disabled}
+      readOnly={model.readOnly}
+      required={required() && !model.values().length}
+      data-slot={chips ? 'combobox-chip-input' : 'combobox-input-control'}
+      class={cn('min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', chips && 'min-w-16 py-1', className)}
+      ref={node => { input.current = node; attach(ref, node) }}
+      onFocus={event => {
+        onFocus?.(event)
+        if (!event.defaultPrevented) model.setOpen(true)
+      }}
+      onClick={event => {
+        onClick?.(event)
+        if (!event.defaultPrevented) model.setOpen(true)
+      }}
+      onInput={event => {
+        onInput?.(event)
+        if (event.defaultPrevented) return
+        model.setQuery(event.currentTarget.value)
+        model.setOpen(true)
+      }}
+      onKeyDown={event => { onKeyDown?.(event); keyDown(event) }}
+      {...rest}
+    />
+  )
+}
+
+export function ComboboxClear(props: ButtonProps) {
+  const { model, input } = useCombobox()
+  const { children, onClick, ...rest } = props
+  return (
+    <button
+      type='button'
+      data-slot='combobox-clear'
+      aria-label='Clear selection'
+      disabled={model.disabled || model.readOnly}
+      onClick={event => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        model.clear()
+        input.current?.focus()
+      }}
+      {...rest}
+    >{children ?? '×'}</button>
+  )
+}
+
+export function ComboboxInput(props: InputProps & { showClear?: boolean; showTrigger?: boolean }) {
+  const { model, input } = useCombobox()
+  const { class: className, children, showClear, showTrigger = true, ...rest } = props
+  return (
+    <div
+      data-slot='combobox-input'
+      class={cn('flex h-9 w-full items-center gap-2 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-within:ring-1 focus-within:ring-ring', className)}
+    >
+      {children}
+      <TextControl {...rest} />
+      {showClear && (model.values().length || model.query()) ? <ComboboxClear disabled={props.disabled || model.disabled || model.readOnly} /> : null}
+      {showTrigger ? (
+        <button
+          type='button' aria-label='Toggle options' tabIndex={-1} disabled={props.disabled || model.disabled}
+          onMouseDown={event => event.preventDefault()}
+          onClick={() => {
+            const next = !model.open()
+            if (next) input.current?.focus()
+            model.setOpen(next)
+          }}
+        >⌄</button>
+      ) : null}
+    </div>
+  )
+}
+
+export function ComboboxChipsInput(props: InputProps) {
+  return <TextControl chips {...props} />
+}
+
+type RenderItems<T> = FictNode | ((item: T, index: number) => FictNode)
+type CollectionProps<T> = { children?: RenderItems<T>; items?: readonly T[] }
+
+export function ComboboxCollection<T = string>(props: CollectionProps<T>) {
+  const { model } = useCombobox()
+  const group = useContext(GroupItems)
+  const render = () => {
+    const children = props.children
+    if (typeof children !== 'function') return children
+    const items = props.items ?? group?.() ?? model.items()
+    return items.map((item, index) => children(item as T, index))
+  }
+  return <>{render()}</>
+}
+
+export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean }) {
+  const { model, listId } = useCombobox()
+  const { class: className, children, items, forceMount, ...rest } = props
+  return model.open() || forceMount ? (
+    <div
+      id={listId}
+      role='listbox'
+      aria-multiselectable={model.multiple || undefined}
+      data-slot='combobox-list'
+      class={cn('max-h-64 overflow-auto rounded-md bg-popover p-1 text-popover-foreground outline-none', className)}
+      {...rest}
+    >
+      <ComboboxCollection items={items}>{children}</ComboboxCollection>
+    </div>
+  ) : null
+}
+
+type ContentProps = DivProps & {
+  forceMount?: boolean
+  anchor?: ReturnType<typeof useComboboxAnchor> | HTMLElement | null
+  side?: 'top' | 'bottom'
+  align?: 'start' | 'end' | 'center'
+  sideOffset?: number
+}
+
+export function ComboboxContent(props: ContentProps) {
+  const { model } = useCombobox()
+  const { class: className, children, forceMount, anchor, side = 'bottom', align = 'start', sideOffset = 4, style, ...rest } = props
+  let observer: ResizeObserver | undefined
+  function bind(node: HTMLDivElement | null) {
+    observer?.disconnect()
+    const target = anchor && 'current' in anchor ? anchor.current : anchor
+    if (!target || !node || typeof ResizeObserver === 'undefined') return
+    const size = () => { node.style.width = target.getBoundingClientRect().width + 'px' }
+    observer = new ResizeObserver(size)
+    observer.observe(target)
+    size()
+  }
+  onDestroy(() => observer?.disconnect())
+  return model.open() || forceMount ? (
+    <div
+      data-slot='combobox-content'
+      data-side={side}
+      data-align={align}
+      ref={bind}
+      class={cn(
+        'absolute z-50 w-full rounded-md border bg-popover text-popover-foreground shadow-md',
+        side === 'top' ? 'bottom-full' : 'top-full',
+        align === 'end' ? 'end-0' : align === 'center' ? 'start-1/2 -translate-x-1/2' : 'start-0',
+        className,
+      )}
+      style={style ?? { [side === 'top' ? 'marginBottom' : 'marginTop']: sideOffset + 'px' }}
+      {...rest}
+    >
+      {children}
+    </div>
+  ) : null
+}
+
+export function ComboboxEmpty(props: DivProps) {
+  const { model } = useCombobox()
+  const { class: className, ...rest } = props
+  return model.hasMatches() ? null : <div role='status' data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
+}
+
+export function ComboboxGroup<T = string>(props: DivProps & { items?: readonly T[] }) {
+  const { model } = useCombobox()
+  const { class: className, items, ...rest } = props
+  const source = () => items ?? model.items()
+  return (
+    <GroupItems.Provider value={source}>
+      <div role='group' data-slot='combobox-group' hidden={items && !items.some(item => model.matches(item))} class={cn('py-1', className)} {...rest} />
+    </GroupItems.Provider>
+  )
+}
+
+export function ComboboxLabel(props: DivProps) {
+  const { class: className, ...rest } = props
+  return <div data-slot='combobox-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
+}
+
+export function ComboboxSeparator(props: DivProps) {
+  const { class: className, ...rest } = props
+  return <div role='separator' data-slot='combobox-separator' class={cn('-mx-1 my-1 h-px bg-border', className)} {...rest} />
+}
+
+export function ComboboxChips(props: DivProps) {
+  const { model, input } = useCombobox()
+  const { class: className, onClick, ...rest } = props
+  return (
+    <div
+      data-slot='combobox-chips'
+      class={cn('flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border px-2 py-1 focus-within:ring-1 focus-within:ring-ring', className)}
+      onClick={event => {
+        onClick?.(event)
+        if (event.defaultPrevented || (event.target as Element).closest('button')) return
+        input.current?.focus()
+        model.setOpen(true)
+      }}
+      {...rest}
+    />
+  )
+}
+
+export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> & { children?: RenderItems<T> }) {
+  const { model } = useCombobox()
+  const { children, class: className, ...rest } = props
+  const render = () => {
+    if (typeof children === 'function') return model.values().map((item, index) => children(item as T, index))
+    return children ?? model.values().map(item => (
+      <ComboboxChip key={model.key(item)} value={item}>{model.label(item)}</ComboboxChip>
+    ))
+  }
+  return <div role='list' data-slot='combobox-chip-list' class={cn('contents', className)} {...rest}>{render()}</div>
+}
+
+export function ComboboxChip<T = string>(props: JSX.IntrinsicElements['span'] & { value: T; showRemove?: boolean; disabled?: boolean }) {
+  const { model, input } = useCombobox()
+  const { class: className, children, value, showRemove = true, disabled, ...rest } = props
+  return (
+    <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', className)} {...rest}>
+      {children ?? model.label(value)}
+      {showRemove ? (
+        <button
+          type='button'
+          aria-label={'Remove ' + model.label(value)}
+          data-slot='combobox-chip-remove'
+          disabled={disabled || model.disabled || model.readOnly}
+          onClick={() => { model.removeValue(value); input.current?.focus() }}
+        >×</button>
+      ) : null}
+    </span>
+  )
+}
+
+type ValueProps<T> = Omit<JSX.IntrinsicElements['span'], 'children'> & {
+  children?: FictNode | ((values: T[]) => FictNode)
+  placeholder?: FictNode
+}
+
+export function ComboboxValue<T = string>(props: ValueProps<T>) {
+  const { model } = useCombobox()
+  const { children, placeholder, ...rest } = props
+  return (
+    <span data-slot='combobox-value' {...rest}>
+      {typeof children === 'function' ? children(model.values() as T[]) : model.values().length ? model.values().map(model.label).join(', ') : children ?? placeholder}
+    </span>
+  )
+}
+
+export function ComboboxTrigger(props: ButtonProps) {
+  const { model, listId, keyDown } = useCombobox()
+  const { class: className, children, onClick, onKeyDown, ...rest } = props
+  return (
+    <button
+      type='button' role='combobox' aria-expanded={model.open()} aria-controls={model.open() ? listId : undefined}
+      aria-activedescendant={model.activeId()} data-slot='combobox-trigger' disabled={model.disabled}
+      class={cn('flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className)}
+      onClick={event => { onClick?.(event); if (!event.defaultPrevented) model.setOpen(!model.open()) }}
+      onKeyDown={event => { onKeyDown?.(event); keyDown(event) }}
+      {...rest}
+    >{children ?? '⌄'}</button>
+  )
+}
+
+type ItemProps<T> = Omit<ButtonProps, 'value'> & { value: T; textValue?: string }
+
+export function ComboboxItem<T = string>(props: ItemProps<T>) {
+  const { model } = useCombobox()
+  const generated = useId()
+  const { id, class: className, children, value, textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
+  const optionId = untrack(() => id ?? generated())
+  const text = () => textValue ?? (typeof children === 'string' ? children : model.label(value))
+  const unregister = untrack(() => model.register({
+    id: optionId, value: () => props.value, text, disabled: () => !!props.disabled,
+  }))
+  onDestroy(unregister)
+  return model.matches(value, text()) ? (
+    <button
+      type='button'
+      id={optionId}
+      role='option'
+      tabIndex={-1}
+      aria-selected={model.contains(value)}
+      aria-disabled={props.disabled || undefined}
+      data-slot='combobox-item'
+      data-state={model.contains(value) ? 'selected' : 'idle'}
+      data-highlighted={model.activeId() === optionId ? 'true' : undefined}
+      class={cn(
+        'relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-start text-sm outline-none',
+        'hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent disabled:pointer-events-none disabled:opacity-50',
+        className,
+      )}
+      onPointerMove={event => {
+        onPointerMove?.(event)
+        if (!event.defaultPrevented && !props.disabled) model.highlight(optionId)
+      }}
+      onMouseDown={event => { onMouseDown?.(event); if (!event.defaultPrevented) event.preventDefault() }}
+      onClick={event => {
+        onClick?.(event)
+        if (event.defaultPrevented || props.disabled) return
+        model.selectValue(value)
+      }}
+      {...rest}
+    >
+      {children ?? model.label(value)}
+    </button>
+  ) : null
+}

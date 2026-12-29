@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-collection",
+  "type": "registry:example",
+  "description": "Filterable combobox with controlled value and open state example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "combobox"
+  ],
+  "files": [
+    {
+      "path": "src/examples/combobox-collection.tsx",
+      "content": "import {\n  Combobox, ComboboxChipList, ComboboxChips, ComboboxChipsInput,\n  ComboboxCollection, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxItem,\n  ComboboxLabel, ComboboxList, useComboboxAnchor,\n} from '@/components/ui/combobox'\n\nconst cities = ['Boston', 'Chicago', 'Seattle']\n\nexport default function ComboboxCollectionDemo() {\n  const anchor = useComboboxAnchor()\n  return (\n    <Combobox multiple items={cities} defaultValue={['Chicago']} autoHighlight class=\"w-72\">\n      <ComboboxChips ref={anchor}>\n        <ComboboxChipList />\n        <ComboboxChipsInput aria-label=\"Add city\" placeholder=\"Add a city\" />\n      </ComboboxChips>\n      <ComboboxContent anchor={anchor}>\n        <ComboboxEmpty>No cities found.</ComboboxEmpty>\n        <ComboboxList>\n          <ComboboxGroup items={cities}>\n            <ComboboxLabel>United States</ComboboxLabel>\n            <ComboboxCollection>{city => <ComboboxItem key={city} value={city}>{city}</ComboboxItem>}</ComboboxCollection>\n          </ComboboxGroup>\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
