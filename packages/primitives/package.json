@@ -53,6 +53,10 @@
       "import": { "types": "./dist/resizable.d.ts", "default": "./dist/resizable.js" },
       "require": { "types": "./dist/resizable.d.cts", "default": "./dist/resizable.cjs" }
     },
+    "./drawer": {
+      "import": { "types": "./dist/drawer.d.ts", "default": "./dist/drawer.js" },
+      "require": { "types": "./dist/drawer.d.cts", "default": "./dist/drawer.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
