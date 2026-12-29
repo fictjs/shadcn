@@ -130,6 +130,7 @@
     ],
     "badge": [
       "Badge",
+      "BadgeProps",
       "badgeVariants"
     ],
     "breadcrumb": [
@@ -149,6 +150,7 @@
     ],
     "button": [
       "Button",
+      "ButtonProps",
       "LinkButton",
       "buttonVariants"
     ],
@@ -314,6 +316,10 @@
       "EmptyHeader",
       "EmptyMedia",
       "EmptyTitle"
+    ],
+    "example": [
+      "Example",
+      "ExampleWrapper"
     ],
     "field": [
       "Field",
@@ -526,6 +532,8 @@
       "SheetDescription",
       "SheetFooter",
       "SheetHeader",
+      "SheetOverlay",
+      "SheetPortal",
       "SheetPrimitiveProps",
       "SheetTitle",
       "SheetTrigger",
@@ -595,10 +603,12 @@
     "toast": [
       "Toast",
       "ToastAction",
+      "ToastActionElement",
       "ToastClose",
       "ToastContent",
       "ToastDescription",
       "ToastPortal",
+      "ToastProps",
       "ToastProvider",
       "ToastRegion",
       "ToastTitle",
@@ -608,6 +618,9 @@
       "createToaster",
       "toast",
       "useToastManager"
+    ],
+    "toaster": [
+      "Toaster"
     ],
     "toggle": [
       "Toggle",
@@ -638,6 +651,11 @@
     ],
     "use-mobile": [
       "useIsMobile"
+    ],
+    "use-toast": [
+      "reducer",
+      "toast",
+      "useToast"
     ],
     "utils": [
       "cn"
@@ -674,5 +692,47 @@
     "signup-03",
     "signup-04",
     "signup-05"
+  ],
+  "legacyBlocks": [
+    "app-01",
+    "button-01",
+    "calendar-01",
+    "calendar-02",
+    "calendar-03",
+    "calendar-04",
+    "calendar-05",
+    "calendar-06",
+    "calendar-07",
+    "calendar-08",
+    "calendar-09",
+    "calendar-10",
+    "calendar-11",
+    "calendar-12",
+    "calendar-13",
+    "calendar-14",
+    "calendar-15",
+    "calendar-16",
+    "calendar-17",
+    "calendar-18",
+    "calendar-19",
+    "calendar-20",
+    "calendar-21",
+    "calendar-22",
+    "calendar-23",
+    "calendar-24",
+    "calendar-25",
+    "calendar-26",
+    "calendar-27",
+    "calendar-28",
+    "calendar-29",
+    "calendar-30",
+    "calendar-31",
+    "calendar-32",
+    "v0-sidebar-16"
+  ],
+  "themes": [
+    "theme-daylight",
+    "theme-emerald",
+    "theme-midnight"
   ]
 }

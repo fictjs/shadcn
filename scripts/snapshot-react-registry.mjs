@@ -1,7 +1,7 @@
 // Usage: node scripts/snapshot-react-registry.mjs /path/to/shadcn-ui/ui
 // Read source files as syntax only. Never run code from the reference checkout.
 import { execFileSync } from 'node:child_process'
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
@@ -13,18 +13,22 @@ const registry = path.join(root, 'apps/v4/registry')
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const bases = ['bases/radix', 'bases/base', 'bases/aria', 'bases/ui-sdk', 'new-york-v4']
 const modules = new Map()
+function addModule(file, code) {
+  const name = path.parse(file).name
+  const names = modules.get(name) ?? new Set()
+  for (const symbol of registrySymbols(file, code)) names.add(symbol)
+  modules.set(name, names)
+}
+
 const blocks = new Set()
 for (const base of bases) {
   const baseDir = path.join(registry, base)
-  for (const folder of ['ui', 'hooks', 'lib']) {
+  for (const folder of ['ui', 'hooks', 'lib', 'components']) {
     const dir = path.join(baseDir, folder)
+    if (!existsSync(dir)) continue
     for (const file of readdirSync(dir).sort()) {
       if (file.startsWith('_') || !/\.tsx?$/.test(file)) continue
-      const name = path.parse(file).name
-      const code = readFileSync(path.join(dir, file), 'utf8')
-      const names = modules.get(name) ?? new Set()
-      for (const symbol of registrySymbols(file, code)) names.add(symbol)
-      modules.set(name, names)
+      addModule(file, readFileSync(path.join(dir, file), 'utf8'))
     }
   }
   for (const file of readdirSync(path.join(baseDir, 'blocks'), { withFileTypes: true })) {
@@ -36,12 +40,32 @@ const charts = readdirSync(path.join(registry, 'new-york-v4/charts'))
   .filter(file => /^chart-.+\.tsx$/.test(file))
   .map(file => path.parse(file).name)
   .sort()
+// Older published items include additional entry points (including the
+// use-toast hook and toaster component inside the same registry item).
+const legacyBlocks = new Set()
+const themes = new Set()
+for (const style of ['default', 'new-york']) {
+  const dir = path.join(root, 'apps/v4/public/r/styles', style)
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.json'))) {
+    const item = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
+    if (['registry:ui', 'registry:hook', 'registry:lib'].includes(item.type)) {
+      for (const { path: modulePath, content } of item.files) addModule(modulePath, content)
+    } else if (item.type === 'registry:theme') {
+      themes.add(item.name)
+    } else if (item.type === 'registry:block' && !blocks.has(item.name) && !charts.includes(item.name)) {
+      legacyBlocks.add(item.name)
+    }
+  }
+}
+
 const snapshot = {
   charts,
   revision,
   bases,
   modules: Object.fromEntries([...modules.keys()].sort().map(key => [key, [...modules.get(key)].sort()])),
   blocks: [...blocks].sort(),
+  legacyBlocks: [...legacyBlocks].sort(),
+  themes: [...themes].sort(),
 }
 const output = new URL('../test/fixtures/react-registry.json', import.meta.url)
 writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n')

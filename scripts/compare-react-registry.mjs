@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
-import { listBuiltinBlockNames, listBuiltinComponentNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
+import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
 import { registrySymbols } from './lib/registry-symbols.mjs'
 
@@ -22,7 +22,9 @@ for (const [id, names] of Object.entries(reference.modules)) {
   if (!found) missing.push(`Missing module ${id}`)
   else for (const name of names) if (!found.has(name)) missing.push(`Missing export ${id}.${name}`)
 }
-for (const name of [...reference.blocks, ...reference.charts]) if (!blocks.has(name)) missing.push(`Missing block ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${reference.blocks.length} blocks, ${reference.charts.length} charts\n`)
+for (const name of [...reference.blocks, ...reference.legacyBlocks, ...reference.charts]) if (!blocks.has(name)) missing.push(`Missing block ${name}`)
+const themes = new Set(listBuiltinThemeNames())
+for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} themes\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)
