@@ -58,3 +58,17 @@ describe('Sidebar navigation', () => {
     }
   })
 })
+
+describe('Sidebar composition demos', () => {
+  it('uses the part advertised by every sidebar example', () => {
+    const parts = {
+      controlled: 'open={expanded}', header: '<SidebarHeader>', footer: '<SidebarFooter>',
+      group: '<SidebarGroup>', 'group-action': '<SidebarGroupAction', 'group-collapsible': '<Collapsible',
+      menu: '<SidebarMenu>', 'menu-action': '<SidebarMenuAction', 'menu-badge': '<SidebarMenuBadge>',
+      'menu-sub': '<SidebarMenuSub>', 'menu-collapsible': '<CollapsibleTrigger asChild>',
+    }
+    for (const [suffix, part] of Object.entries(parts)) {
+      expect(recipe('demo-sidebar-' + suffix)).toContain(part)
+    }
+  })
+})

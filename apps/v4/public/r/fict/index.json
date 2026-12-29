@@ -917,62 +917,62 @@
   {
     "name": "demo-sidebar",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar"
+    "description": "Minimal workspace navigation"
   },
   {
     "name": "demo-sidebar-controlled",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-controlled"
+    "description": "Control sidebar state outside the panel"
   },
   {
     "name": "demo-sidebar-footer",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-footer"
+    "description": "Account switcher in a footer menu"
   },
   {
     "name": "demo-sidebar-group",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-group"
+    "description": "Separate project navigation into groups"
   },
   {
     "name": "demo-sidebar-group-action",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-group-action"
+    "description": "Add a project from a group action"
   },
   {
     "name": "demo-sidebar-group-collapsible",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-group-collapsible"
+    "description": "Toggle a section independently"
   },
   {
     "name": "demo-sidebar-header",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-header"
+    "description": "Workspace branding and header navigation"
   },
   {
     "name": "demo-sidebar-menu",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-menu"
+    "description": "Compact icon menu with tooltips"
   },
   {
     "name": "demo-sidebar-menu-action",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-menu-action"
+    "description": "Pin a project using a menu action"
   },
   {
     "name": "demo-sidebar-menu-badge",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-menu-badge"
+    "description": "Show unread counts beside links"
   },
   {
     "name": "demo-sidebar-menu-collapsible",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-menu-collapsible"
+    "description": "Toggle the project submenu"
   },
   {
     "name": "demo-sidebar-menu-sub",
     "type": "block",
-    "description": "Expanded sidebar block template for demo-sidebar-menu-sub"
+    "description": "Navigate a nested menu"
   },
   {
     "name": "dialogs/confirm-delete",

@@ -1464,38 +1464,23 @@ const expandedBlockNames = [
   'chart-tooltip-label-formatter',
   'chart-tooltip-label-none',
   'dashboard-01',
-  'demo-sidebar-controlled',
-  'demo-sidebar-footer',
-  'demo-sidebar-group-action',
-  'demo-sidebar-group-collapsible',
-  'demo-sidebar-group',
-  'demo-sidebar-header',
-  'demo-sidebar-menu-action',
-  'demo-sidebar-menu-badge',
-  'demo-sidebar-menu-collapsible',
-  'demo-sidebar-menu-sub',
-  'demo-sidebar-menu',
-  'demo-sidebar',
   'new-components-01',
 ] as const
 
 type ExpandedBlockKind =
   | 'chart'
   | 'dashboard'
-  | 'sidebar'
   | 'showcase'
 
 function getExpandedBlockKind(name: string): ExpandedBlockKind {
   if (name.startsWith('chart-')) return 'chart'
   if (name === 'dashboard-01') return 'dashboard'
-  if (name.startsWith('demo-sidebar') || name.startsWith('sidebar-')) return 'sidebar'
   return 'showcase'
 }
 
 function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[] {
   if (kind === 'chart') return ['card', 'chart']
   if (kind === 'dashboard') return ['badge', 'card', 'chart', 'sidebar']
-  if (kind === 'sidebar') return ['button', 'sidebar']
   return ['alert', 'button', 'button-group', 'kbd', 'spinner']
 }
 
@@ -1564,47 +1549,6 @@ export function ${functionName}() {
 `
 }
 
-function renderSidebarBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-  const title = toTitleCase(name)
-
-  return `import { Button } from '${context.uiImport('button')}'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarSection,
-  SidebarSectionTitle,
-  SidebarItem,
-} from '${context.uiImport('sidebar')}'
-
-export function ${functionName}() {
-  return (
-    <Sidebar class='max-h-[560px] rounded-lg border'>
-      <SidebarHeader>
-        <h3 class='text-sm font-semibold'>${title}</h3>
-        <p class='text-xs text-muted-foreground'>Sidebar pattern scaffold</p>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarSection>
-          <SidebarSectionTitle>Main</SidebarSectionTitle>
-          <SidebarItem>Home</SidebarItem>
-          <SidebarItem>Projects</SidebarItem>
-          <SidebarItem>Settings</SidebarItem>
-        </SidebarSection>
-      </SidebarContent>
-      <SidebarFooter>
-        <Button variant='outline' class='w-full'>
-          Sign out
-        </Button>
-      </SidebarFooter>
-    </Sidebar>
-  )
-}
-`
-}
-
 function renderShowcaseBlock(name: string, context: TemplateContext): string {
   const functionName = `${toPascalCase(name)}Block`
 
@@ -1643,7 +1587,6 @@ function renderExpandedBlockTemplate(name: string, context: TemplateContext): st
 
   if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
   if (kind === 'dashboard') return renderDashboardBlock(name, context)
-  if (kind === 'sidebar') return renderSidebarBlock(name, context)
 
   return renderShowcaseBlock(name, context)
 }

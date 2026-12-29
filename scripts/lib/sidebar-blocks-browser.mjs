@@ -28,4 +28,16 @@ export async function checkSidebarBlocks(page, mount, example) {
   } finally {
     if (screen) await page.setViewportSize(screen)
   }
+  const projects = page.locator('#projects')
+  await button(projects, 'Add project').click()
+  await expect(button(projects, 'Project 3')).toBeVisible()
+  await expect(projects.locator('h1')).toHaveText('Project 3')
+  const pin = button(page.locator('#pin'), 'Pin project')
+  await pin.click()
+  await expect(pin).toHaveAttribute('aria-pressed', 'true')
+  const controlled = page.locator('#controlled')
+  await button(controlled, 'Hide navigation').click()
+  await expect(controlled.locator('[data-slot=sidebar]')).toHaveAttribute('data-state', 'collapsed')
+  await controlled.locator('[data-slot=sidebar-trigger]').click()
+  await expect(button(controlled, 'Hide navigation')).toBeVisible()
 }

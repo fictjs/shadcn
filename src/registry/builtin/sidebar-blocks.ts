@@ -205,7 +205,54 @@ function submenus(kind: Parameters<typeof submenu>[2]) {
   ].join('\n'))
 }
 
+const addProject = `<SidebarGroupAction aria-label="Add project"
+  onClick={() => {
+    const label = 'Project ' + (projects().length + 1)
+    projects([...projects(), label])
+    choose(label)
+  }}>+</SidebarGroupAction>`
+const projects = `{projects().map(project => (
+  <SidebarMenuItem key={project}>
+    <SidebarMenuButton isActive={selected() === project} onClick={() => choose(project)}>{project}</SidebarMenuButton>
+  </SidebarMenuItem>
+))}`
+const account = `<SidebarFooter>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild><SidebarMenuButton>Account</SidebarMenuButton></DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem onSelect={() => choose('Profile')}>Profile</DropdownMenuItem>
+      <DropdownMenuItem onSelect={() => choose('Billing')}>Billing</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</SidebarFooter>`
+const pin = `<SidebarMenuAction aria-label="Pin project" aria-pressed={pinned()} onClick={() => pinned(!pinned())}>
+  <span aria-hidden="true">{pinned() ? '★' : '☆'}</span>
+</SidebarMenuAction>`
+
 export const sidebarBlocks = [
+  panel('demo-sidebar', 'Minimal workspace navigation', mainGroup, { top: '', bottom: '' }),
+  panel('demo-sidebar-controlled', 'Control sidebar state outside the panel', mainGroup, {
+    setup: 'const expanded = createSignal(true)',
+    provider: 'open={expanded} onOpenChange={value => expanded(value)}',
+    main: `<Button class="m-4 w-fit" variant="outline" onClick={() => expanded(!expanded())}>
+  {expanded() ? 'Hide navigation' : 'Show navigation'}
+</Button>
+${content}`,
+  }),
+  panel('demo-sidebar-header', 'Workspace branding and header navigation', mainGroup, { bottom: '' }),
+  panel('demo-sidebar-footer', 'Account switcher in a footer menu', mainGroup, { bottom: account }),
+  panel('demo-sidebar-group', 'Separate project navigation into groups', projectGroup),
+  panel('demo-sidebar-group-action', 'Add a project from a group action', group('Projects', projects, addProject), {
+    setup: "const projects = createSignal(['Launch', 'Roadmap'])",
+  }),
+  panel('demo-sidebar-group-collapsible', 'Toggle a section independently', section('Projects', ['Overview', 'Roadmap'])),
+  panel('demo-sidebar-menu', 'Compact icon menu with tooltips', mainGroup, { props: 'collapsible="icon"', provider: 'defaultOpen={false}' }),
+  panel('demo-sidebar-menu-action', 'Pin a project using a menu action', group('Projects', item('Launch', 3, pin)), {
+    setup: 'const pinned = createSignal(false)',
+  }),
+  panel('demo-sidebar-menu-badge', 'Show unread counts beside links', group('Mail', item('Inbox', 1, '<SidebarMenuBadge>12</SidebarMenuBadge>'))),
+  panel('demo-sidebar-menu-collapsible', 'Toggle the project submenu', group('Projects', submenu('Design', ['Overview', 'Assets'], 'collapsible'))),
+  panel('demo-sidebar-menu-sub', 'Navigate a nested menu', group('Projects', submenu('Design', ['Overview', 'Assets'], 'static'))),
   panel('sidebar-01', 'Navigation grouped by section', mainGroup + '\n' + projectGroup),
   panel('sidebar-02', 'Collapsible navigation sections', [
     section('Workspace', ['Overview', 'Inbox']),
