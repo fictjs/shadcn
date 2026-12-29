@@ -23,3 +23,19 @@ Inside the provider, `useMessageScroller()` exposes `scrollToMessage(id, options
 queued and return false. Read the properties of `useMessageScrollerScrollable()`
 and `useMessageScrollerVisibility()` inside bindings to subscribe to edge and
 visibility changes. Each provider owns its listeners and observers.
+
+## Questionnaire
+
+Import `Questionnaire` from `@fictjs/shadcn-primitives/questionnaire` and render
+its `Root` as a form. Give each `Item` a unique `name` and include a `Title`.
+For deterministic first-paint progress and shortcuts in SSR, supply the same
+ordered item and choice definitions in `items`. Otherwise mounted fields and
+choices determine the order. Use `item` with `onItemChange` for controlled
+navigation or `defaultItem` for an initial step.
+
+Compose each `Choice` with a `ChoiceInput`, a `ChoiceLabel` and optionally a
+`ChoiceShortcut`. Enable `shortcuts="letters"` or `shortcuts="numbers"` on the
+form. An `Input` accepts freeform answers. Use `multiple` to combine them with
+fixed choices. Only selected, enabled answers appear in native `FormData`.
+Optional items can be explicitly skipped. Use `Previous`, `Skip`, `Next` and
+`Submit` to navigate, and a native reset button to restore defaults.
