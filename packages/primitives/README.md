@@ -49,3 +49,11 @@ returned unregister callbacks when the options leave the tree. For objects,
 set `itemToStringLabel` for display, `itemToStringValue` for native form values
 and optionally `isItemEqualToValue` for custom equality. Controlled accessors
 remain authoritative when a parent rejects an edit.
+
+## Carousel
+
+`createCarouselController()` from `@fictjs/shadcn-primitives/carousel` provides
+one-based page navigation, progress and rotation controls outside the carousel.
+Pass it to the styled component as `controller`. Before mount or after disposal
+`getPageCount()` returns `null` and navigation returns `false`. The existing
+`setApi` interface uses zero-based Embla snap indexes.
