@@ -96,6 +96,12 @@ async function prepareConsumer() {
   await runInit(options)
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })
+  // A strict consumer must not pick up the AI peer's unrelated media declarations.
+  execFileSync(execPath, [
+    require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
+    '--module', 'ESNext', '--moduleResolution', 'Bundler', '--target', 'ES2022',
+    'src/lib/hooks/use-tanstack-chat.ts',
+  ], { cwd, stdio: 'inherit' })
 
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })

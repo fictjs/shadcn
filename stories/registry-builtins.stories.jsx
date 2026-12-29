@@ -245,6 +245,7 @@ import * as ComponentModuleUseHighlightedCode from './generated/runtime/src/lib/
 import * as ComponentModuleUseMobile from './generated/runtime/src/lib/hooks/use-mobile.ts'
 import * as ComponentModuleUseSortable from './generated/runtime/src/lib/hooks/use-sortable.ts'
 import * as ComponentModuleUseTable from './generated/runtime/src/lib/hooks/use-table.ts'
+import * as ComponentModuleUseTanstackChat from './generated/runtime/src/lib/hooks/use-tanstack-chat.ts'
 import * as ComponentModuleUseToast from './generated/runtime/src/lib/hooks/use-toast.ts'
 import * as ComponentModuleUtils from './generated/runtime/src/lib/utils.ts'
 
@@ -366,6 +367,7 @@ const liveModules = {
     'use-mobile': ComponentModuleUseMobile,
     'use-sortable': ComponentModuleUseSortable,
     'use-table': ComponentModuleUseTable,
+    'use-tanstack-chat': ComponentModuleUseTanstackChat,
     'use-toast': ComponentModuleUseToast,
     'utils': ComponentModuleUtils,
   },
@@ -632,6 +634,7 @@ export const ComponentUseHighlightedCode = createRegistryStory('component', 'use
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
 export const ComponentUseSortable = createRegistryStory('component', 'use-sortable')
 export const ComponentUseTable = createRegistryStory('component', 'use-table')
+export const ComponentUseTanstackChat = createRegistryStory('component', 'use-tanstack-chat')
 export const ComponentUseToast = createRegistryStory('component', 'use-toast')
 export const ComponentUtils = createRegistryStory('component', 'utils')
 export const BlockApp01 = createRegistryStory('block', 'app-01')
@@ -912,6 +915,7 @@ export const __namedExportsOrder = [
   'ComponentUseMobile',
   'ComponentUseSortable',
   'ComponentUseTable',
+  'ComponentUseTanstackChat',
   'ComponentUseToast',
   'ComponentUtils',
   'BlockApp01',

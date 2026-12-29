@@ -410,6 +410,11 @@
     "description": "Reactive table state and cell rendering for TanStack Table 9"
   },
   {
+    "name": "use-tanstack-chat",
+    "type": "ui-component",
+    "description": "TanStack AI streams, structured responses and cancellation for Fict"
+  },
+  {
     "name": "use-toast",
     "type": "ui-component",
     "description": "Legacy toast handles backed by the shared Toaster"

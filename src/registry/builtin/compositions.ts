@@ -1,3 +1,6 @@
+import tanstackChatSource from '../../../packages/tanstack-ai/src/index.ts?raw'
+import tanstackClientSource from '../../../packages/tanstack-ai/src/tanstack-client.js?raw'
+import tanstackClientTypes from '../../../packages/tanstack-ai/src/tanstack-client.d.ts?raw'
 import renderElementSource from '../../../packages/primitives/src/render-element.ts?raw'
 import markdownSource from '../../../templates/markdown.tsx?raw'
 import markdownPrimitive from '../../../packages/markdown/src/index.ts?raw'
@@ -35,6 +38,14 @@ export const compositions = [
   componentSource('use-form', 'Typed TanStack Form fields and Standard Schema validation for Fict', formSource, {
     dependencies: ['@tanstack/form-core@1.20.0'],
     path: '{{libDir}}/hooks/use-form.ts',
+  }),
+  componentSource('use-tanstack-chat', 'TanStack AI streams, structured responses and cancellation for Fict', tanstackChatSource.replaceAll("'./tanstack-client.js'", "'../tanstack-client.js'"), {
+    dependencies: ['@tanstack/ai@0.40.0', '@tanstack/ai-client@0.20.0'],
+    path: '{{libDir}}/hooks/use-tanstack-chat.ts',
+    files: [
+      sourceFile('{{libDir}}/tanstack-client.js', tanstackClientSource),
+      sourceFile('{{libDir}}/tanstack-client.d.ts', tanstackClientTypes),
+    ],
   }),
   componentSource('use-chat', 'Reactive AI SDK chat, stream controls and transport cleanup', chatSource, {
     dependencies: ['ai@7.1.22', 'zod@^4.1.8'],

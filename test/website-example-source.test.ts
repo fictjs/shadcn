@@ -80,7 +80,9 @@ import * as v from 'valibot'
 // import { missing } from 'some-library'
 export default function Demo() { return null }`
     expect(extractFictPackageDependencies(sample)).toEqual(['valibot@1.5.0', 'zod@^4.1.8'])
-    expect(extractFictPackageDependencies("import { createChat } from '@shadcn/helpers/ai-sdk'")).toEqual(['@shadcn/helpers@0.3.0'])
+    for (const adapter of ['ai-sdk', 'tanstack-ai']) {
+      expect(extractFictPackageDependencies(`import { createChat } from '@shadcn/helpers/${adapter}'`)).toEqual(['@shadcn/helpers@0.3.0'])
+    }
     expect(() => validateFictExampleSource(sample)).not.toThrow()
     expect(() => validateFictExampleSource(sample.replace("'zod'", "'zod/internal'"))).toThrow('non-registry')
     expect(() => validateFictExampleSource(sample + "\nimport 'react'")).toThrow('non-registry')
