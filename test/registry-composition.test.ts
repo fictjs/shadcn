@@ -53,3 +53,6 @@ describe('Highlighting', () => {
 describe('code-block', () => {
   it.each(['code-block'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Field error and title', () => {
+  it.each(['field'] as const)('exposes the %s composition API', verifyModule)
+})

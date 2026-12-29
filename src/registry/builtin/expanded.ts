@@ -1397,7 +1397,7 @@ export function Field(props: DivProps & { orientation?: 'vertical' | 'horizontal
 }
 
 export function FieldLabel(props: JSX.IntrinsicElements['label']) {
-  return <Label {...props} />
+  return <Label data-slot='field-label' {...props} />
 }
 
 export function FieldControl(props: DivProps) {
@@ -1407,12 +1407,27 @@ export function FieldControl(props: DivProps) {
 
 export function FieldDescription(props: ParagraphProps) {
   const { class: className, ...rest } = props
-  return <p class={cn('text-xs text-muted-foreground', className)} {...rest} />
+  return <p data-slot='field-description' class={cn('text-xs text-muted-foreground', className)} {...rest} />
 }
 
-export function FieldError(props: ParagraphProps) {
+export function FieldTitle(props: DivProps) {
   const { class: className, ...rest } = props
-  return <p class={cn('text-xs font-medium text-destructive', className)} {...rest} />
+  return <div data-slot='field-title' class={cn('flex items-center gap-2 text-sm leading-snug font-medium', className)} {...rest} />
+}
+
+type FieldErrorProps = DivProps & { errors?: readonly ({ message?: string } | null | undefined)[] }
+
+export function FieldError(props: FieldErrorProps) {
+  const { class: className, children, errors, ...rest } = props
+  const messages = () => Array.from(new Set((errors ?? []).flatMap(error => error?.message ? [error.message] : [])))
+  const content = () => children ?? (messages().length > 1
+    ? <ul class='ms-4 flex list-disc flex-col gap-1'>{messages().map(message => <li>{message}</li>)}</ul>
+    : messages()[0])
+  return content() ? (
+    <div role='alert' data-slot='field-error' class={cn('text-sm font-normal text-destructive', className)} {...rest}>
+      {content()}
+    </div>
+  ) : null
 }
 
 export function FieldSet(props: FieldsetProps) {
@@ -1437,7 +1452,12 @@ export function FieldContent(props: DivProps) {
 
 export function FieldSeparator(props: DivProps) {
   const { class: className, children, ...rest } = props
-  return <div role='separator' data-slot='field-separator' class={cn('relative my-2 h-px bg-border', className)} {...rest}>{children}</div>
+  return (
+    <div role='separator' data-slot='field-separator' data-content={!!children} class={cn('relative my-2 flex items-center justify-center text-xs', className)} {...rest}>
+      <span class='absolute inset-x-0 h-px bg-border' />
+      {children ? <span data-slot='field-separator-content' class='relative bg-background px-2 text-muted-foreground'>{children}</span> : null}
+    </div>
+  )
 }
 `
 
@@ -2218,7 +2238,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'field',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Field composition primitives for labels and messages',
     registryDependencies: ['label'],
     content: fieldTemplate,

@@ -139,6 +139,11 @@ async function checkInteractions(page, mount) {
   expect(height).toBeGreaterThan(0)
   expect((await range.boundingBox()).height).toBeCloseTo(height / 2, 0)
 
+  await mount('field-errors')
+  await expect(page.getByRole('alert').getByRole('listitem')).toHaveText([
+    'Use at least eight characters.', 'Include a number.',
+  ])
+
   await mount('form-demo')
   await expect(page.getByRole('textbox', { name: 'Username' })).toHaveAttribute('placeholder', 'fict-user')
 
