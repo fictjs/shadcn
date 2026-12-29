@@ -19,6 +19,11 @@ export const COMPONENT_COLORS = `  --chart-tick: hsl(var(--muted-foreground));
   --sidebar-border: hsl(var(--border));
   --sidebar-ring: hsl(var(--ring));`
 
+const themeColors = [
+  'background', 'foreground', 'border', 'input', 'ring', 'destructive',
+  ...['card', 'popover', 'primary', 'secondary', 'muted', 'accent'].flatMap(name => [name, name + '-foreground']),
+].map(name => `  --color-${name}: var(--fictcn-${name}, hsl(var(--${name})));`).join('\n')
+
 const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
 :root {
   --background: 0 0% 100%;
@@ -85,6 +90,7 @@ export function createGlobalsCss(tailwindConfigPath: string): string {
 @config ${JSON.stringify(tailwindConfigPath)};
 
 @theme inline {
+${themeColors}
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -104,12 +110,12 @@ export function createGlobalsCss(tailwindConfigPath: string): string {
 ${DESIGN_TOKENS_BLOCK.replace(/^(?=.)/gm, '  ')}
 
   * {
-    border-color: hsl(var(--border));
+    border-color: var(--fictcn-border, hsl(var(--border)));
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--fictcn-background, hsl(var(--background)));
+    color: var(--fictcn-foreground, hsl(var(--foreground)));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

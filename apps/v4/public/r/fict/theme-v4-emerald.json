@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-v4-emerald",
+  "type": "registry:style",
+  "description": "Emerald v4 accent palette",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/theme-v4-emerald.css",
+      "content": "/*!\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n:is(.theme-v4-emerald, [data-theme=\"emerald\"]) {\n  --primary: 161.8486 100% 23.911%;\n  --fictcn-primary: oklch(0.508 0.118 165.612);\n  --primary-foreground: 151.7754 80.9475% 95.8176%;\n  --fictcn-primary-foreground: oklch(0.979 0.021 166.113);\n  --secondary: 239.9923 3.51% 95.7864%;\n  --fictcn-secondary: oklch(0.967 0.001 286.375);\n  --secondary-foreground: 240.0173 6.0307% 9.9812%;\n  --fictcn-secondary-foreground: oklch(0.21 0.006 285.885);\n  --chart-1: oklch(0.845 0.143 164.978);\n  --chart-2: oklch(0.696 0.17 162.48);\n  --chart-3: oklch(0.596 0.145 163.225);\n  --chart-4: oklch(0.508 0.118 165.612);\n  --chart-5: oklch(0.432 0.095 166.913);\n  --sidebar-primary: oklch(0.596 0.145 163.225);\n  --sidebar-primary-foreground: oklch(0.979 0.021 166.113);\n}\n\n.dark:is(.theme-v4-emerald, [data-theme=\"emerald\"]),\n.dark :is(.theme-v4-emerald, [data-theme=\"emerald\"]),\n:is(.theme-v4-emerald, [data-theme=\"emerald\"]) .dark {\n  --primary: 162.9796 100% 18.8864%;\n  --fictcn-primary: oklch(0.432 0.095 166.913);\n  --primary-foreground: 151.7754 80.9475% 95.8176%;\n  --fictcn-primary-foreground: oklch(0.979 0.021 166.113);\n  --secondary: 240.0469 4.043% 15.9329%;\n  --fictcn-secondary: oklch(0.274 0.006 286.033);\n  --secondary-foreground: 0 0% 98.0256%;\n  --fictcn-secondary-foreground: oklch(0.985 0 0);\n  --chart-1: oklch(0.845 0.143 164.978);\n  --chart-2: oklch(0.696 0.17 162.48);\n  --chart-3: oklch(0.596 0.145 163.225);\n  --chart-4: oklch(0.508 0.118 165.612);\n  --chart-5: oklch(0.432 0.095 166.913);\n  --sidebar-primary: oklch(0.696 0.17 162.48);\n  --sidebar-primary-foreground: oklch(0.262 0.051 172.552);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

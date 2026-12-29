@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-v4-orange",
+  "type": "registry:style",
+  "description": "Orange v4 accent palette",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/theme-v4-orange.css",
+      "content": "/*!\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n:is(.theme-v4-orange, [data-theme=\"orange\"]) {\n  --primary: 15.7046 100% 39.5941%;\n  --fictcn-primary: oklch(0.553 0.195 38.402);\n  --primary-foreground: 33.7505 100% 96.4631%;\n  --fictcn-primary-foreground: oklch(0.98 0.016 73.684);\n  --secondary: 239.9923 3.51% 95.7864%;\n  --fictcn-secondary: oklch(0.967 0.001 286.375);\n  --secondary-foreground: 240.0173 6.0307% 9.9812%;\n  --fictcn-secondary-foreground: oklch(0.21 0.006 285.885);\n  --chart-1: oklch(0.837 0.128 66.29);\n  --chart-2: oklch(0.705 0.213 47.604);\n  --chart-3: oklch(0.646 0.222 41.116);\n  --chart-4: oklch(0.553 0.195 38.402);\n  --chart-5: oklch(0.47 0.157 37.304);\n  --sidebar-primary: oklch(0.646 0.222 41.116);\n  --sidebar-primary-foreground: oklch(0.98 0.016 73.684);\n}\n\n.dark:is(.theme-v4-orange, [data-theme=\"orange\"]),\n.dark :is(.theme-v4-orange, [data-theme=\"orange\"]),\n:is(.theme-v4-orange, [data-theme=\"orange\"]) .dark {\n  --primary: 16.9704 100% 31.2249%;\n  --fictcn-primary: oklch(0.47 0.157 37.304);\n  --primary-foreground: 33.7505 100% 96.4631%;\n  --fictcn-primary-foreground: oklch(0.98 0.016 73.684);\n  --secondary: 240.0469 4.043% 15.9329%;\n  --fictcn-secondary: oklch(0.274 0.006 286.033);\n  --secondary-foreground: 0 0% 98.0256%;\n  --fictcn-secondary-foreground: oklch(0.985 0 0);\n  --chart-1: oklch(0.837 0.128 66.29);\n  --chart-2: oklch(0.705 0.213 47.604);\n  --chart-3: oklch(0.646 0.222 41.116);\n  --chart-4: oklch(0.553 0.195 38.402);\n  --chart-5: oklch(0.47 0.157 37.304);\n  --sidebar-primary: oklch(0.705 0.213 47.604);\n  --sidebar-primary-foreground: oklch(0.98 0.016 73.684);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

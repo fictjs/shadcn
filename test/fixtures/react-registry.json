@@ -735,6 +735,32 @@
     "theme-emerald",
     "theme-midnight"
   ],
+  "palettes": [
+    "amber",
+    "blue",
+    "cyan",
+    "emerald",
+    "fuchsia",
+    "green",
+    "indigo",
+    "lime",
+    "mauve",
+    "mist",
+    "neutral",
+    "olive",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "rose",
+    "sky",
+    "stone",
+    "taupe",
+    "teal",
+    "violet",
+    "yellow",
+    "zinc"
+  ],
   "previews": {
     "preview": [
       "ActivateAgentDialog",

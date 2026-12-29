@@ -252,6 +252,30 @@ import './generated/runtime/src/styles/themes/theme-emerald.css'
 import './generated/runtime/src/styles/themes/theme-midnight.css'
 import './generated/runtime/src/styles/themes/theme-slate.css'
 import './generated/runtime/src/styles/themes/theme-stone.css'
+import './generated/runtime/src/styles/themes/theme-v4-amber.css'
+import './generated/runtime/src/styles/themes/theme-v4-blue.css'
+import './generated/runtime/src/styles/themes/theme-v4-cyan.css'
+import './generated/runtime/src/styles/themes/theme-v4-emerald.css'
+import './generated/runtime/src/styles/themes/theme-v4-fuchsia.css'
+import './generated/runtime/src/styles/themes/theme-v4-green.css'
+import './generated/runtime/src/styles/themes/theme-v4-indigo.css'
+import './generated/runtime/src/styles/themes/theme-v4-lime.css'
+import './generated/runtime/src/styles/themes/theme-v4-mauve.css'
+import './generated/runtime/src/styles/themes/theme-v4-mist.css'
+import './generated/runtime/src/styles/themes/theme-v4-neutral.css'
+import './generated/runtime/src/styles/themes/theme-v4-olive.css'
+import './generated/runtime/src/styles/themes/theme-v4-orange.css'
+import './generated/runtime/src/styles/themes/theme-v4-pink.css'
+import './generated/runtime/src/styles/themes/theme-v4-purple.css'
+import './generated/runtime/src/styles/themes/theme-v4-red.css'
+import './generated/runtime/src/styles/themes/theme-v4-rose.css'
+import './generated/runtime/src/styles/themes/theme-v4-sky.css'
+import './generated/runtime/src/styles/themes/theme-v4-stone.css'
+import './generated/runtime/src/styles/themes/theme-v4-taupe.css'
+import './generated/runtime/src/styles/themes/theme-v4-teal.css'
+import './generated/runtime/src/styles/themes/theme-v4-violet.css'
+import './generated/runtime/src/styles/themes/theme-v4-yellow.css'
+import './generated/runtime/src/styles/themes/theme-v4-zinc.css'
 import './generated/runtime/src/styles/themes/theme-zinc.css'
 
 const liveModules = {
@@ -767,6 +791,30 @@ export const ThemeThemeEmerald = createRegistryStory('theme', 'theme-emerald')
 export const ThemeThemeMidnight = createRegistryStory('theme', 'theme-midnight')
 export const ThemeThemeSlate = createRegistryStory('theme', 'theme-slate')
 export const ThemeThemeStone = createRegistryStory('theme', 'theme-stone')
+export const ThemeThemeV4Amber = createRegistryStory('theme', 'theme-v4-amber')
+export const ThemeThemeV4Blue = createRegistryStory('theme', 'theme-v4-blue')
+export const ThemeThemeV4Cyan = createRegistryStory('theme', 'theme-v4-cyan')
+export const ThemeThemeV4Emerald = createRegistryStory('theme', 'theme-v4-emerald')
+export const ThemeThemeV4Fuchsia = createRegistryStory('theme', 'theme-v4-fuchsia')
+export const ThemeThemeV4Green = createRegistryStory('theme', 'theme-v4-green')
+export const ThemeThemeV4Indigo = createRegistryStory('theme', 'theme-v4-indigo')
+export const ThemeThemeV4Lime = createRegistryStory('theme', 'theme-v4-lime')
+export const ThemeThemeV4Mauve = createRegistryStory('theme', 'theme-v4-mauve')
+export const ThemeThemeV4Mist = createRegistryStory('theme', 'theme-v4-mist')
+export const ThemeThemeV4Neutral = createRegistryStory('theme', 'theme-v4-neutral')
+export const ThemeThemeV4Olive = createRegistryStory('theme', 'theme-v4-olive')
+export const ThemeThemeV4Orange = createRegistryStory('theme', 'theme-v4-orange')
+export const ThemeThemeV4Pink = createRegistryStory('theme', 'theme-v4-pink')
+export const ThemeThemeV4Purple = createRegistryStory('theme', 'theme-v4-purple')
+export const ThemeThemeV4Red = createRegistryStory('theme', 'theme-v4-red')
+export const ThemeThemeV4Rose = createRegistryStory('theme', 'theme-v4-rose')
+export const ThemeThemeV4Sky = createRegistryStory('theme', 'theme-v4-sky')
+export const ThemeThemeV4Stone = createRegistryStory('theme', 'theme-v4-stone')
+export const ThemeThemeV4Taupe = createRegistryStory('theme', 'theme-v4-taupe')
+export const ThemeThemeV4Teal = createRegistryStory('theme', 'theme-v4-teal')
+export const ThemeThemeV4Violet = createRegistryStory('theme', 'theme-v4-violet')
+export const ThemeThemeV4Yellow = createRegistryStory('theme', 'theme-v4-yellow')
+export const ThemeThemeV4Zinc = createRegistryStory('theme', 'theme-v4-zinc')
 export const ThemeThemeZinc = createRegistryStory('theme', 'theme-zinc')
 
 export const __namedExportsOrder = [
@@ -1019,5 +1067,29 @@ export const __namedExportsOrder = [
   'ThemeThemeMidnight',
   'ThemeThemeSlate',
   'ThemeThemeStone',
+  'ThemeThemeV4Amber',
+  'ThemeThemeV4Blue',
+  'ThemeThemeV4Cyan',
+  'ThemeThemeV4Emerald',
+  'ThemeThemeV4Fuchsia',
+  'ThemeThemeV4Green',
+  'ThemeThemeV4Indigo',
+  'ThemeThemeV4Lime',
+  'ThemeThemeV4Mauve',
+  'ThemeThemeV4Mist',
+  'ThemeThemeV4Neutral',
+  'ThemeThemeV4Olive',
+  'ThemeThemeV4Orange',
+  'ThemeThemeV4Pink',
+  'ThemeThemeV4Purple',
+  'ThemeThemeV4Red',
+  'ThemeThemeV4Rose',
+  'ThemeThemeV4Sky',
+  'ThemeThemeV4Stone',
+  'ThemeThemeV4Taupe',
+  'ThemeThemeV4Teal',
+  'ThemeThemeV4Violet',
+  'ThemeThemeV4Yellow',
+  'ThemeThemeV4Zinc',
   'ThemeThemeZinc',
 ]

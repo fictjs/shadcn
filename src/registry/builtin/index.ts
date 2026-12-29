@@ -1,3 +1,4 @@
+import { v4Themes } from './v4-themes'
 import { showcaseBlocks } from './showcase-blocks'
 import { sidebarBlocks } from './sidebar-blocks'
 import { authBlocks } from './auth-blocks'
@@ -18,7 +19,7 @@ export { builtinBlocks as coreBuiltinBlocks } from './blocks'
 export { builtinThemes as coreBuiltinThemes } from './themes'
 
 export const builtinBlocks: RegistryEntry[] = [...coreBuiltinBlocks, ...calendarBlocks, ...showcaseBlocks, ...sidebarBlocks, ...authBlocks, ...expandedBlockRegistry]
-export const builtinThemes: RegistryEntry[] = [...coreBuiltinThemes, ...expandedThemeRegistry]
+export const builtinThemes: RegistryEntry[] = [...coreBuiltinThemes, ...expandedThemeRegistry, ...v4Themes]
 
 export const builtinComponents: RegistryEntry[] = [
   ...basicComponentRegistry,

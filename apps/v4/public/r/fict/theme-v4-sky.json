@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-v4-sky",
+  "type": "registry:style",
+  "description": "Sky v4 accent palette",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/theme-v4-sky.css",
+      "content": "/*!\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n:is(.theme-v4-sky, [data-theme=\"sky\"]) {\n  --primary: 202.5954 100% 33.0148%;\n  --fictcn-primary: oklch(0.5 0.134 242.749);\n  --primary-foreground: 203.3438 100% 96.9918%;\n  --fictcn-primary-foreground: oklch(0.977 0.013 236.62);\n  --secondary: 239.9923 3.51% 95.7864%;\n  --fictcn-secondary: oklch(0.967 0.001 286.375);\n  --secondary-foreground: 240.0173 6.0307% 9.9812%;\n  --fictcn-secondary-foreground: oklch(0.21 0.006 285.885);\n  --chart-1: oklch(0.828 0.111 230.318);\n  --chart-2: oklch(0.685 0.169 237.323);\n  --chart-3: oklch(0.588 0.158 241.966);\n  --chart-4: oklch(0.5 0.134 242.749);\n  --chart-5: oklch(0.443 0.11 240.79);\n  --sidebar-primary: oklch(0.588 0.158 241.966);\n  --sidebar-primary-foreground: oklch(0.977 0.013 236.62);\n}\n\n.dark:is(.theme-v4-sky, [data-theme=\"sky\"]),\n.dark :is(.theme-v4-sky, [data-theme=\"sky\"]),\n:is(.theme-v4-sky, [data-theme=\"sky\"]) .dark {\n  --primary: 201.2101 100% 26.9929%;\n  --fictcn-primary: oklch(0.443 0.11 240.79);\n  --primary-foreground: 203.3438 100% 96.9918%;\n  --fictcn-primary-foreground: oklch(0.977 0.013 236.62);\n  --secondary: 240.0469 4.043% 15.9329%;\n  --fictcn-secondary: oklch(0.274 0.006 286.033);\n  --secondary-foreground: 0 0% 98.0256%;\n  --fictcn-secondary-foreground: oklch(0.985 0 0);\n  --chart-1: oklch(0.828 0.111 230.318);\n  --chart-2: oklch(0.685 0.169 237.323);\n  --chart-3: oklch(0.588 0.158 241.966);\n  --chart-4: oklch(0.5 0.134 242.749);\n  --chart-5: oklch(0.443 0.11 240.79);\n  --sidebar-primary: oklch(0.685 0.169 237.323);\n  --sidebar-primary-foreground: oklch(0.293 0.066 243.157);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -1245,6 +1245,126 @@
     "description": "Stone color palette"
   },
   {
+    "name": "theme-v4-amber",
+    "type": "theme",
+    "description": "Amber v4 accent palette"
+  },
+  {
+    "name": "theme-v4-blue",
+    "type": "theme",
+    "description": "Blue v4 accent palette"
+  },
+  {
+    "name": "theme-v4-cyan",
+    "type": "theme",
+    "description": "Cyan v4 accent palette"
+  },
+  {
+    "name": "theme-v4-emerald",
+    "type": "theme",
+    "description": "Emerald v4 accent palette"
+  },
+  {
+    "name": "theme-v4-fuchsia",
+    "type": "theme",
+    "description": "Fuchsia v4 accent palette"
+  },
+  {
+    "name": "theme-v4-green",
+    "type": "theme",
+    "description": "Green v4 accent palette"
+  },
+  {
+    "name": "theme-v4-indigo",
+    "type": "theme",
+    "description": "Indigo v4 accent palette"
+  },
+  {
+    "name": "theme-v4-lime",
+    "type": "theme",
+    "description": "Lime v4 accent palette"
+  },
+  {
+    "name": "theme-v4-mauve",
+    "type": "theme",
+    "description": "Mauve v4 base palette"
+  },
+  {
+    "name": "theme-v4-mist",
+    "type": "theme",
+    "description": "Mist v4 base palette"
+  },
+  {
+    "name": "theme-v4-neutral",
+    "type": "theme",
+    "description": "Neutral v4 base palette"
+  },
+  {
+    "name": "theme-v4-olive",
+    "type": "theme",
+    "description": "Olive v4 base palette"
+  },
+  {
+    "name": "theme-v4-orange",
+    "type": "theme",
+    "description": "Orange v4 accent palette"
+  },
+  {
+    "name": "theme-v4-pink",
+    "type": "theme",
+    "description": "Pink v4 accent palette"
+  },
+  {
+    "name": "theme-v4-purple",
+    "type": "theme",
+    "description": "Purple v4 accent palette"
+  },
+  {
+    "name": "theme-v4-red",
+    "type": "theme",
+    "description": "Red v4 accent palette"
+  },
+  {
+    "name": "theme-v4-rose",
+    "type": "theme",
+    "description": "Rose v4 accent palette"
+  },
+  {
+    "name": "theme-v4-sky",
+    "type": "theme",
+    "description": "Sky v4 accent palette"
+  },
+  {
+    "name": "theme-v4-stone",
+    "type": "theme",
+    "description": "Stone v4 base palette"
+  },
+  {
+    "name": "theme-v4-taupe",
+    "type": "theme",
+    "description": "Taupe v4 base palette"
+  },
+  {
+    "name": "theme-v4-teal",
+    "type": "theme",
+    "description": "Teal v4 accent palette"
+  },
+  {
+    "name": "theme-v4-violet",
+    "type": "theme",
+    "description": "Violet v4 accent palette"
+  },
+  {
+    "name": "theme-v4-yellow",
+    "type": "theme",
+    "description": "Yellow v4 accent palette"
+  },
+  {
+    "name": "theme-v4-zinc",
+    "type": "theme",
+    "description": "Zinc v4 base palette"
+  },
+  {
     "name": "theme-zinc",
     "type": "theme",
     "description": "Zinc color palette"
