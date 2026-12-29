@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-markdown",
+  "type": "registry:example",
+  "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "markdown",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-markdown.tsx",
+      "content": "import { Message, MessageHeader, MessageContent } from '@/components/ui/message'\nimport { Markdown } from '@/components/ui/markdown'\n\nexport default function MessageMarkdownExample() {\n  return (\n    <Message class=\"w-full max-w-md\">\n      <MessageContent>\n        <MessageHeader>Assistant</MessageHeader>\n        <Markdown value={'Your build passed. Run this command to preview it.\\n\\n~~~sh\\npnpm preview\\n~~~'} />\n      </MessageContent>\n    </Message>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+import { expect } from '@playwright/test'
+
+export async function checkMarkdown(page, mount) {
+  await mount('markdown-demo')
+  await expect(page.getByRole('columnheader')).toHaveCount(2)
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
+  await expect(page.getByRole('checkbox').last()).toBeDisabled()
+  await expect(page.getByRole('link', { name: 'Fict' })).toHaveAttribute('href', 'https://fictjs.com')
+  await mount('code-block-markdown')
+  const copy = page.locator('[data-slot=code-block-copy-button]')
+  await expect(copy).toBeDisabled()
+  await expect(page.locator('[data-slot=markdown]')).toHaveAttribute('aria-busy', 'true')
+  await page.getByRole('button', { name: 'Finish response' }).click()
+  await expect(copy).toBeEnabled()
+  await expect(page.locator('[data-slot=code-block-line] span').first()).toBeVisible()
+  await page.context().grantPermissions(['clipboard-write', 'clipboard-read'])
+  await copy.click()
+  await expect(copy).toHaveAttribute('data-copied', 'true')
+  expect(await page.evaluate(() => globalThis.navigator.clipboard.readText())).toBe('type Task = { title: string }')
+  await page.context().clearPermissions()
+  await page.getByRole('button', { name: 'Restart example' }).click()
+  await expect(copy).toBeDisabled()
+  await mount('bubble-markdown')
+  await expect(page.locator('[data-slot=bubble] code')).toHaveText('Button')
+  await mount('message-markdown')
+  await expect(page.locator('[data-slot=message] pre')).toContainText('pnpm preview')
+}

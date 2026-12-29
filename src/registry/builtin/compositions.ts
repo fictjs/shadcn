@@ -1,3 +1,5 @@
+import markdownSource from '../../../templates/markdown.tsx?raw'
+import markdownPrimitive from '../../../packages/markdown/src/index.ts?raw'
 import formActionSource from '../../../packages/form/src/action.ts?raw'
 import formSource from '../../../packages/form/src/index.ts?raw'
 import chatSource from '../../../packages/chat/src/index.ts?raw'
@@ -100,4 +102,9 @@ export const compositions = [
     registryDependencies: ['toast'],
   }),
   componentSource('example', 'Responsive grid and titled panels for component examples', exampleSource),
+  componentSource('markdown', 'Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks.', markdownSource, {
+    dependencies: ['@fictjs/id', '@types/mdast@4.0.4', 'mdast-util-from-markdown@2.0.2', 'mdast-util-gfm@3.1.0', 'micromark-extension-gfm@3.0.0', 'remend@1.3.0'],
+    registryDependencies: ['code-block'],
+    files: [sourceFile('{{libDir}}/primitives/markdown.ts', markdownPrimitive)],
+  }),
 ]

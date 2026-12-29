@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown-demo",
+  "type": "registry:example",
+  "description": "Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks. example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "markdown"
+  ],
+  "files": [
+    {
+      "path": "src/examples/markdown-demo.tsx",
+      "content": "import { Markdown } from '@/components/ui/markdown'\n\nconst notes = [\n  '## Release notes',\n  '',\n  'A **faster** way to build interfaces with [Fict](https://fictjs.com).',\n  '',\n  '| Package | Status |',\n  '| --- | ---: |',\n  '| Runtime | Ready |',\n  '| Compiler | Ready |',\n  '',\n  '- [x] Verify the build',\n  '- [ ] Publish the release',\n  '',\n  '```sh',\n  'pnpm build',\n  '```',\n].join('\\n')\n\nexport default function MarkdownDemoExample() {\n  return (\n    <Markdown class=\"max-w-xl\" value={notes} />\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

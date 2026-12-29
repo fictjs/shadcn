@@ -622,10 +622,12 @@
     "typography-rtl"
   ],
   "bubble": [
-    "bubble-demo"
+    "bubble-demo",
+    "bubble-markdown"
   ],
   "message": [
-    "message-demo"
+    "message-demo",
+    "message-markdown"
   ],
   "attachment": [
     "attachment-demo"
@@ -643,7 +645,8 @@
     "questionnaire-demo"
   ],
   "code-block": [
-    "code-block-demo"
+    "code-block-demo",
+    "code-block-markdown"
   ],
   "time-picker": [
     "time-picker-demo"
@@ -714,5 +717,8 @@
   "form-next": [
     "form-next-demo",
     "form-next-complex"
+  ],
+  "markdown": [
+    "markdown-demo"
   ]
 }

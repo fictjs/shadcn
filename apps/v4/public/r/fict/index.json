@@ -200,6 +200,11 @@
     "description": "Form label wrapper"
   },
   {
+    "name": "markdown",
+    "type": "ui-component",
+    "description": "Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks."
+  },
+  {
     "name": "marker",
     "type": "ui-component",
     "description": "Transcript dividers and status markers with slotted triggers"

@@ -1279,3 +1279,8 @@ it('uses the form-next building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-next', previewName: 'form-next-demo' })).toContain("schema.safeParseAsync")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-next', previewName: 'form-next-complex' })).toContain("data.getAll('addons')")
 })
+
+it('uses the markdown building blocks in the live examples', () => {
+  expectCuratedFamily('markdown')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'markdown', previewName: 'markdown-demo' })).toContain("<Markdown")
+})

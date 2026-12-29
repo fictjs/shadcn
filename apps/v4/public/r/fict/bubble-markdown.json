@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-markdown",
+  "type": "registry:example",
+  "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "markdown"
+  ],
+  "files": [
+    {
+      "path": "src/examples/bubble-markdown.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Markdown } from '@/components/ui/markdown'\n\nexport default function BubbleMarkdownExample() {\n  return (\n    <Bubble variant=\"muted\" class=\"max-w-md\">\n      <BubbleContent>\n        <Markdown value={'**Today**\\n\\n- Review the `Button` API\\n- Share the [guide](https://fictjs.com)'} />\n      </BubbleContent>\n    </Bubble>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+---
+title: Markdown
+description: Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks.
+component: true
+---
+
+<ComponentPreview name="markdown-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add markdown
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install @fictjs/id @types/mdast@4.0.4 mdast-util-from-markdown@2.0.2 mdast-util-gfm@3.1.0 micromark-extension-gfm@3.0.0 remend@1.3.0
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="markdown" title="components/ui/markdown.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Markdown } from '@/components/ui/markdown'
+
+const notes = [
+  '## Release notes',
+  '',
+  'A **faster** way to build interfaces with [Fict](https://fictjs.com).',
+  '',
+  '| Package | Status |',
+  '| --- | ---: |',
+  '| Runtime | Ready |',
+  '| Compiler | Ready |',
+  '',
+  '- [x] Verify the build',
+  '- [ ] Publish the release',
+  '',
+  '```sh',
+  'pnpm build',
+  '```',
+].join('\n')
+
+export default function MarkdownDemoExample() {
+  return (
+    <Markdown class="max-w-xl" value={notes} />
+  )
+}
+```

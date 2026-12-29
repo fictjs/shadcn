@@ -203,6 +203,7 @@ import * as ComponentModuleIsMobile from './generated/runtime/src/lib/hooks/is-m
 import * as ComponentModuleItem from './generated/runtime/src/components/ui/item.tsx'
 import * as ComponentModuleKbd from './generated/runtime/src/components/ui/kbd.tsx'
 import * as ComponentModuleLabel from './generated/runtime/src/components/ui/label.tsx'
+import * as ComponentModuleMarkdown from './generated/runtime/src/components/ui/markdown.tsx'
 import * as ComponentModuleMarker from './generated/runtime/src/components/ui/marker.tsx'
 import * as ComponentModuleMenubar from './generated/runtime/src/components/ui/menubar.tsx'
 import * as ComponentModuleMessage from './generated/runtime/src/components/ui/message.tsx'
@@ -322,6 +323,7 @@ const liveModules = {
     'item': ComponentModuleItem,
     'kbd': ComponentModuleKbd,
     'label': ComponentModuleLabel,
+    'markdown': ComponentModuleMarkdown,
     'marker': ComponentModuleMarker,
     'menubar': ComponentModuleMenubar,
     'message-scroller': ComponentModuleMessageScroller,
@@ -586,6 +588,7 @@ export const ComponentIsMobile = createRegistryStory('component', 'is-mobile')
 export const ComponentItem = createRegistryStory('component', 'item')
 export const ComponentKbd = createRegistryStory('component', 'kbd')
 export const ComponentLabel = createRegistryStory('component', 'label')
+export const ComponentMarkdown = createRegistryStory('component', 'markdown')
 export const ComponentMarker = createRegistryStory('component', 'marker')
 export const ComponentMenubar = createRegistryStory('component', 'menubar')
 export const ComponentMessage = createRegistryStory('component', 'message')
@@ -864,6 +867,7 @@ export const __namedExportsOrder = [
   'ComponentItem',
   'ComponentKbd',
   'ComponentLabel',
+  'ComponentMarkdown',
   'ComponentMarker',
   'ComponentMenubar',
   'ComponentMessage',
