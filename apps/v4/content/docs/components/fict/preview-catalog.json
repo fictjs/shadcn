@@ -493,7 +493,12 @@
     "sidebar-footer",
     "sidebar-group",
     "sidebar-group-action",
-    "sidebar-group-collapsible"
+    "sidebar-group-collapsible",
+    "sidebar-menu",
+    "sidebar-menu-action",
+    "sidebar-menu-badge",
+    "sidebar-menu-sub",
+    "sidebar-menu-collapsible"
   ],
   "skeleton": [
     "skeleton-demo",

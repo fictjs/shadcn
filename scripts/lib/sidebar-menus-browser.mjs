@@ -1,0 +1,26 @@
+import { expect } from '@playwright/test'
+
+export async function checkSidebarMenus(page, mount) {
+  const button = name => page.getByRole('button', { name, exact: true })
+  await mount('sidebar-menu')
+  await button('Inbox').click()
+  await expect(button('Inbox')).toHaveAttribute('data-active', 'true')
+  await mount('sidebar-menu-action')
+  await button('More actions for Design').click()
+  await page.getByRole('menuitem', { name: 'Project settings' }).click()
+  await expect(page.locator('header')).toHaveText('Design settings')
+  await mount('sidebar-menu-badge')
+  const badge = page.locator('[data-sidebar=menu-badge]').first()
+  await expect(badge).toHaveText('12')
+  await button('Mark all read').click()
+  await expect(badge).toHaveText('0')
+  await mount('sidebar-menu-sub')
+  await button('Installation').click()
+  await expect(button('Installation')).toHaveAttribute('data-active', 'true')
+  await mount('sidebar-menu-collapsible')
+  await expect(button('Theming')).toBeHidden()
+  await button('Guides').click()
+  await button('Theming').click()
+  await expect(page.locator('header')).toHaveText('Theming')
+  await expect(button('Introduction')).toBeVisible()
+}

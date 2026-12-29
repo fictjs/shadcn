@@ -1092,6 +1092,11 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps the Sidebar source aligned with its rendered preview', () => {
     expectCuratedFamily('sidebar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu' })).toContain("SidebarMenuButton")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-action' })).toContain("SidebarMenuAction")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-badge' })).toContain("SidebarMenuBadge")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-sub' })).toContain("SidebarMenuSubButton")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-menu-collapsible' })).toContain("CollapsibleTrigger asChild")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group' })).toContain("Projects")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group-action' })).toContain("toast.success")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group-collapsible' })).toContain("SidebarGroupLabel asChild")
