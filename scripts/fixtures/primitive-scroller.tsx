@@ -25,6 +25,12 @@ function Transcript() {
       <button onClick={event => {
         event.currentTarget.dataset.handled = String(api.scrollToMessage('future'))
       }}>Restore</button>
+      {(['start', 'center', 'end', 'nearest'] as const).map(align => (
+        <button key={align} onClick={() => api.scrollToMessage('three', { align, scrollMargin: 4 })}>
+          {'Align ' + align}
+        </button>
+      ))}
+      <button onClick={() => api.scrollToMessage('six', { scrollMargin: 4 })}>Align last</button>
       <output>{snapshot()}</output>
     </Scroller.Root>
   )

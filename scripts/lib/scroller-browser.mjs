@@ -90,4 +90,23 @@ export async function checkScroller(page, mount, example) {
     }
   })
   await expect.poll(top).toBe(60)
+
+  await log.evaluate(node => Object.assign(node.style, {
+    display: 'flex', flexDirection: 'column', padding: '16px 0 12px', rowGap: '8px',
+  }))
+  const align = position => page.getByText('Align ' + position, { exact: true }).click()
+  await align('start')
+  await expect.poll(top).toBe(132)
+  await align('center')
+  await expect.poll(top).toBe(76)
+  await align('end')
+  await expect.poll(top).toBe(28)
+  await align('nearest')
+  await expect.poll(top).toBe(28)
+  await align('last')
+  await expect.poll(top).toBe(336)
+  await expect(end).toHaveAttribute('data-active', 'false')
+  await start.click()
+  await expect.poll(top).toBe(0)
+  await expect(log.locator('[data-message-scroller-spacer]')).toBeHidden()
 }

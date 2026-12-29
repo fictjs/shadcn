@@ -80,15 +80,17 @@ function controller(props: MessageScrollerProviderProps) {
     if (!viewport) return 0
     // Artificial tail space lets a short, streaming reply hold its heading at
     // the reading line. It must never count as another unread message.
-    return Math.max(0, viewport.scrollHeight - viewport.clientHeight - spacerSize - (spacerSize ? gap : 0))
+    return Math.max(0, viewport.scrollHeight - viewport.clientHeight - spacerSize)
   }
 
   function setSpacer(extra: number) {
     if (!spacer) return
-    const size = Math.max(0, Math.ceil(extra - gap))
-    if (size === spacerSize && spacer.hidden === (size === 0)) return
+    const size = Math.max(0, Math.ceil(extra))
+    const margin = size && gap ? -gap + 'px' : ''
+    if (size === spacerSize && spacer.hidden === (size === 0) && spacer.style.marginTop === margin) return
     spacerSize = size
     spacer.hidden = size === 0
+    spacer.style.marginTop = margin
     spacer.style.height = size + 'px'
     spacer.style.flexShrink = '0'
   }
@@ -144,6 +146,23 @@ function controller(props: MessageScrollerProviderProps) {
     return row.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop
   }
 
+  function padding() {
+    const style = content && getComputedStyle(content)
+    return {
+      start: style ? parseFloat(style.paddingTop) || 0 : 0,
+      end: style ? parseFloat(style.paddingBottom) || 0 : 0,
+    }
+  }
+
+  // Measure the actual last row rather than scrollHeight, which includes the
+  // spacer and may also include unused space in a min-height:100% transcript.
+  function reserve(target: number, paddingEnd: number) {
+    const last = rows.at(-1)
+    if (!viewport || !last) return
+    const bottom = last.getBoundingClientRect().bottom - viewport.getBoundingClientRect().top + viewport.scrollTop
+    setSpacer(target + viewport.clientHeight - bottom - paddingEnd)
+  }
+
   function jump(id: string, options: MessageScrollerScrollOptions = {}) {
     const row = ids.get(id)
     if (!viewport || !row) {
@@ -158,19 +177,20 @@ function controller(props: MessageScrollerProviderProps) {
     held = null
     following = false
     opened = true
-    setSpacer(0)
-    const top = offset(row)
     const inset = distance(options.scrollMargin, margin())
+    const pad = padding()
+    const top = offset(row)
     const height = row.getBoundingClientRect().height
-    const bottom = top + height - viewport.clientHeight
-    let target = top - inset
+    const bottom = top + height - viewport.clientHeight + pad.end
+    let target = top - pad.start - inset
     if (options.align === 'end') target = bottom + inset
-    if (options.align === 'center') target = (top + bottom) / 2
+    if (options.align === 'center') target -= (Math.max(0, viewport.clientHeight - pad.start - pad.end) - height) / 2
     if (options.align === 'nearest') {
       const current = viewport.scrollTop
-      target = top < current + inset ? top - inset : Math.max(current, bottom + inset)
+      if (top >= current + pad.start) target = bottom > current ? bottom + inset : current
     }
-    move(Math.min(realEnd(), target), options.behavior)
+    reserve(Math.max(0, target), pad.end)
+    move(target, options.behavior)
     return true
   }
 
@@ -217,7 +237,7 @@ function controller(props: MessageScrollerProviderProps) {
       const mode = props.defaultScrollPosition ?? 'end'
       const last = anchors.at(-1)
       const target = mode === 'start' ? 0 : mode === 'last-anchor' && last
-        ? Math.min(realEnd(), offset(last) - readingLine()) : realEnd()
+        ? Math.min(realEnd(), offset(last) - padding().start - readingLine()) : realEnd()
       move(target)
       following = !!props.autoScroll && !edges().end
       return
@@ -234,11 +254,11 @@ function controller(props: MessageScrollerProviderProps) {
       following = false
     }
     if (held) {
-      const target = Math.max(0, offset(held) - readingLine())
-      const extra = target - realEnd()
-      setSpacer(extra)
+      const pad = padding()
+      const target = Math.max(0, offset(held) - pad.start - readingLine())
+      reserve(target, pad.end)
       move(target)
-      if (extra <= 0) {
+      if (!spacerSize) {
         held = null
         following = !!props.autoScroll && !edges().end
       }
@@ -269,7 +289,7 @@ function controller(props: MessageScrollerProviderProps) {
       schedule()
       return
     }
-    if (!moving && held && Math.abs(viewport.scrollTop - Math.max(0, offset(held) - readingLine())) > 1) held = null
+    if (!moving && held && Math.abs(viewport.scrollTop - Math.max(0, offset(held) - padding().start - readingLine())) > 1) held = null
     if (!moving && !held) {
       if (spacerSize) setSpacer(viewport.scrollTop - realEnd())
       following = !!props.autoScroll && !spacerSize && realEnd() - viewport.scrollTop <= threshold()
