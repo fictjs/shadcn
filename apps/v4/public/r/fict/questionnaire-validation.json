@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-validation",
+  "type": "registry:example",
+  "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "questionnaire"
+  ],
+  "files": [
+    {
+      "path": "src/examples/questionnaire-validation.tsx",
+      "content": "import { $state } from 'fict'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nexport default function QuestionnaireValidationExample() {\n  let name = $state('')\n  const invalid = () => name !== '' && !/^(feature|fix)\\/[a-z0-9-]+$/.test(name)\n  function change(event: Event) {\n    name = (event.currentTarget as HTMLInputElement).value\n  }\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Questionnaire\n      class=\"max-w-md rounded-xl border p-5\"\n      items={[{ name: 'branch', required: true }, { name: 'approval', required: true }]}\n      onSubmit={finish}\n      onReset={() => { submitted = '' }}\n    >\n      <QuestionnaireProgress />\n      <QuestionnaireItem name=\"branch\" required invalid={invalid}>\n        <QuestionnaireTitle>Choose a branch name</QuestionnaireTitle>\n        <QuestionnaireDescription>Use a feature/ or fix/ prefix.</QuestionnaireDescription>\n        <QuestionnaireInput aria-label=\"Branch name\" placeholder=\"feature/sidebar\" onInput={change} />\n        <QuestionnaireError>Enter a valid branch, such as fix/header.</QuestionnaireError>\n      </QuestionnaireItem>\n      <QuestionnaireItem name=\"approval\" required>\n        <QuestionnaireTitle>How should changes be reviewed?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"Every step\">Every step</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Final review\">Final review</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnairePrevious />\n        <QuestionnaireNext />\n        <QuestionnaireSubmit />\n      </QuestionnaireActions>\n      <output aria-live=\"polite\">{submitted}</output>\n    </Questionnaire>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

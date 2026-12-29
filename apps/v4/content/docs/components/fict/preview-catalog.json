@@ -679,7 +679,20 @@
     "message-scroller-animation"
   ],
   "questionnaire": [
-    "questionnaire-demo"
+    "questionnaire-demo",
+    "questionnaire-freeform",
+    "questionnaire-multiple",
+    "questionnaire-skip",
+    "questionnaire-resume",
+    "questionnaire-controlled",
+    "questionnaire-conditional",
+    "questionnaire-shortcuts",
+    "questionnaire-validation",
+    "questionnaire-progress",
+    "questionnaire-card",
+    "questionnaire-dialog",
+    "questionnaire-animated",
+    "questionnaire-navigation-state"
   ],
   "code-block": [
     "code-block-demo",

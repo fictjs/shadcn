@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-navigation-state",
+  "type": "registry:example",
+  "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "questionnaire"
+  ],
+  "files": [
+    {
+      "path": "src/examples/questionnaire-navigation-state.tsx",
+      "content": "import { type JSX, $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nfunction Next(props: JSX.IntrinsicElements['button'], state: { status: string }) {\n  return <button {...props} disabled={state.status !== 'answered'}>Continue</button>\n}\n\nexport default function QuestionnaireNavigationStateExample() {\n  let current = $state('goal')\n  let taskStatus = $state('unanswered')\n  let noteStatus = $state('unanswered')\n  function select(name: string) { current = name }\n  function goalChanged(status: string) { taskStatus = status }\n  function noteChanged(status: string) { noteStatus = status }\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Questionnaire\n      class=\"max-w-md rounded-xl border p-5\"\n      items={[{ name: 'goal', required: true }, { name: 'note' }]}\n      item={current}\n      onItemChange={select}\n      onSubmit={finish}\n      onReset={() => { submitted = '' }}\n    >\n      <nav aria-label=\"Question status\" class=\"flex flex-wrap gap-2\">\n        <Button type=\"button\" size=\"sm\" variant=\"outline\" onClick={() => select('goal')} aria-pressed={current === 'goal'}>\n          Task · {taskStatus}\n        </Button>\n        <Button type=\"button\" size=\"sm\" variant=\"outline\" onClick={() => select('note')} aria-pressed={current === 'note'}>\n          Note · {noteStatus}\n        </Button>\n      </nav>\n      <QuestionnaireProgress />\n      <QuestionnaireItem name=\"goal\" onStatusChange={goalChanged} required>\n        <QuestionnaireTitle>What are you working on?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"New feature\">New feature</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Bug fix\">Bug fix</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireItem name=\"note\" onStatusChange={noteChanged}>\n        <QuestionnaireTitle>Add a note</QuestionnaireTitle>\n        <QuestionnaireInput aria-label=\"Note\" placeholder=\"Anything else?\" />\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnairePrevious />\n        <QuestionnaireSkip />\n        <QuestionnaireNext render={Next} />\n        <QuestionnaireSubmit />\n      </QuestionnaireActions>\n      <output aria-live=\"polite\">{submitted}</output>\n    </Questionnaire>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

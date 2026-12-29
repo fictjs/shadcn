@@ -1,3 +1,4 @@
+import { checkQuestionnaireSamples } from './questionnaire-samples-browser.mjs'
 import { checkQuestionnaireReset } from './questionnaire-reset-browser.mjs'
 import { checkScrollSamples } from './scroll-samples-browser.mjs'
 import { checkTurnAnchors } from './turn-anchors-browser.mjs'
@@ -103,6 +104,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkQuestionnaireSamples(page, mount)
     await checkQuestionnaireReset(page, mount, 'registry-questionnaire-reset')
     await checkScrollSamples(page, mount)
     await checkTurnAnchors(page, mount, 'registry-turn-anchors')

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-multiple",
+  "type": "registry:example",
+  "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "questionnaire"
+  ],
+  "files": [
+    {
+      "path": "src/examples/questionnaire-multiple.tsx",
+      "content": "import { $state } from 'fict'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nexport default function QuestionnaireMultipleExample() {\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Questionnaire\n      class=\"max-w-md rounded-xl border p-5\"\n      items={[{ name: 'scope', required: true }]}\n      shortcuts=\"letters\"\n      onSubmit={finish}\n      onReset={() => { submitted = '' }}\n    >\n      <QuestionnaireProgress />\n      <QuestionnaireItem name=\"scope\" multiple required>\n        <QuestionnaireTitle>Which files should we review?</QuestionnaireTitle>\n        <QuestionnaireDescription>Choose one or more areas.</QuestionnaireDescription>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"Source\">Source</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Tests\">Tests</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Documentation\">Documentation</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireInput aria-label=\"Other files\" placeholder=\"Add another area\" />\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnaireSubmit />\n      </QuestionnaireActions>\n      <output aria-live=\"polite\">{submitted}</output>\n    </Questionnaire>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-animated",
+  "type": "registry:example",
+  "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "questionnaire"
+  ],
+  "files": [
+    {
+      "path": "src/examples/questionnaire-animated.tsx",
+      "content": "import { $state } from 'fict'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nexport default function QuestionnaireAnimatedExample() {\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Questionnaire\n      class=\"max-w-md rounded-xl border p-5\"\n      items={[{ name: 'goal', required: true }, { name: 'note' }, { name: 'approval', required: true }]}\n      shortcuts=\"letters\"\n      onSubmit={finish}\n      onReset={() => { submitted = '' }}\n    >\n      <QuestionnaireProgress />\n      <QuestionnaireItem class=\"motion-safe:data-[active]:animate-in motion-safe:data-[active]:fade-in motion-safe:data-[active]:slide-in-from-right-2\" name=\"goal\" required>\n        <QuestionnaireTitle>What are you working on?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"New feature\">New feature</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Bug fix\">Bug fix</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireItem class=\"motion-safe:data-[active]:animate-in motion-safe:data-[active]:fade-in motion-safe:data-[active]:slide-in-from-right-2\" name=\"note\">\n        <QuestionnaireTitle>Add a note</QuestionnaireTitle>\n        <QuestionnaireInput aria-label=\"Note\" placeholder=\"Anything else?\" />\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireItem class=\"motion-safe:data-[active]:animate-in motion-safe:data-[active]:fade-in motion-safe:data-[active]:slide-in-from-right-2\" name=\"approval\" required>\n        <QuestionnaireTitle>How should changes be reviewed?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"Every step\">Every step</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"Final review\">Final review</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnairePrevious />\n        <QuestionnaireSkip />\n        <QuestionnaireNext />\n        <QuestionnaireSubmit />\n      </QuestionnaireActions>\n      <output aria-live=\"polite\">{submitted}</output>\n    </Questionnaire>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

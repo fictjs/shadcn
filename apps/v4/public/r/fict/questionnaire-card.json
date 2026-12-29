@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-card",
+  "type": "registry:example",
+  "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "questionnaire"
+  ],
+  "files": [
+    {
+      "path": "src/examples/questionnaire-card.tsx",
+      "content": "import { $state } from 'fict'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireError, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nexport default function QuestionnaireCardExample() {\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Project brief</CardTitle>\n        <CardDescription>Tell us about the work and how to review it.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Questionnaire\n          class=\"w-full\"\n          items={[{ name: 'goal', required: true }, { name: 'approval', required: true }]}\n          shortcuts=\"numbers\"\n          onSubmit={finish}\n          onReset={() => { submitted = '' }}\n        >\n          <QuestionnaireProgress />\n          <QuestionnaireItem name=\"goal\" required>\n            <QuestionnaireTitle render={<CardTitle />}>What are you working on?</QuestionnaireTitle>\n            <QuestionnaireChoices>\n              <QuestionnaireChoice value=\"New feature\">New feature</QuestionnaireChoice>\n              <QuestionnaireChoice value=\"Bug fix\">Bug fix</QuestionnaireChoice>\n            </QuestionnaireChoices>\n            <QuestionnaireError />\n          </QuestionnaireItem>\n          <QuestionnaireItem name=\"approval\" required>\n            <QuestionnaireTitle>How should changes be reviewed?</QuestionnaireTitle>\n            <QuestionnaireChoices>\n              <QuestionnaireChoice value=\"Every step\">Every step</QuestionnaireChoice>\n              <QuestionnaireChoice value=\"Final review\">Final review</QuestionnaireChoice>\n            </QuestionnaireChoices>\n            <QuestionnaireError />\n          </QuestionnaireItem>\n          <QuestionnaireActions>\n            <QuestionnairePrevious />\n            <QuestionnaireNext />\n            <QuestionnaireSubmit />\n          </QuestionnaireActions>\n          <output aria-live=\"polite\">{submitted}</output>\n        </Questionnaire>\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
