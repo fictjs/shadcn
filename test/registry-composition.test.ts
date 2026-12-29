@@ -89,3 +89,6 @@ describe('Notification regions and queues', () => {
 describe('Sonner toaster', () => {
   it.each(['sonner'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Component prop types', () => {
+  it.each(['badge', 'button'] as const)('exposes the %s composition API', verifyModule)
+})

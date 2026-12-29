@@ -47,7 +47,7 @@ const buttonVariants = cva(
   },
 )
 
-type ButtonProps = VariantProps<typeof buttonVariants> & (
+export type ButtonProps = VariantProps<typeof buttonVariants> & (
   | (JSX.IntrinsicElements['button'] & { asChild?: false })
   | (Parameters<typeof Slot.Root>[0] & { asChild: true })
 )
@@ -76,7 +76,7 @@ export function LinkButton(props: JSX.IntrinsicElements['a'] & VariantProps<type
   },
   {
     name: 'badge',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Small status badge with variants',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -109,7 +109,7 @@ const badgeVariants = cva(
   },
 )
 
-type BadgeProps = VariantProps<typeof badgeVariants> & (
+export type BadgeProps = VariantProps<typeof badgeVariants> & (
   | (JSX.IntrinsicElements['span'] & { asChild?: false })
   | (Parameters<typeof Slot.Root>[0] & { asChild: true })
 )
