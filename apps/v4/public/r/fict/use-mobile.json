@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile",
+  "type": "registry:ui",
+  "description": "Lifecycle-aware viewport breakpoint accessor",
+  "dependencies": [],
+  "registryDependencies": [
+    "is-mobile"
+  ],
+  "files": [
+    {
+      "path": "src/lib/hooks/use-mobile.ts",
+      "content": "import { onDestroy, onMount } from 'fict'\nimport { createSignal } from 'fict/advanced'\nimport { subscribeIsMobile } from \"@/lib/hooks/is-mobile\"\n\n/** Read the returned accessor inside a binding. The server and first render agree. */\nexport function useIsMobile(query = '(max-width: 767px)') {\n  const mobile = createSignal(false)\n  let unsubscribe: (() => void) | undefined\n  onMount(() => {\n    unsubscribe = subscribeIsMobile(matches => mobile(matches), query)\n  })\n  onDestroy(() => unsubscribe?.())\n  return () => mobile()\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

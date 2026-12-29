@@ -300,6 +300,11 @@
     "description": "Tooltip primitive wrappers"
   },
   {
+    "name": "use-mobile",
+    "type": "ui-component",
+    "description": "Lifecycle-aware viewport breakpoint accessor"
+  },
+  {
     "name": "utils",
     "type": "ui-component",
     "description": "Shared utility helpers for classes and formatting"

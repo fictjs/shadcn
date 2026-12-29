@@ -6,6 +6,8 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ['**/*.ts'],
+    // Registry templates are typechecked under the generated consumer's tsconfig.
+    ignores: ['templates/**'],
     languageOptions: {
       parserOptions: {
         project: './tsconfig.json',
