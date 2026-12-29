@@ -10,6 +10,17 @@ import { exists, readJsonFile, readTextIfExists } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { findProjectRoot } from '../core/project'
 
+const FICT_MINIMUM = '0.40.0'
+const BUILTIN_MINIMUMS = {
+  fict: FICT_MINIMUM,
+  '@fictjs/runtime': FICT_MINIMUM,
+  '@fictjs/compiler': FICT_MINIMUM,
+  '@fictjs/ssr': FICT_MINIMUM,
+  '@fictjs/vite-plugin': FICT_MINIMUM,
+  '@fictjs/hooks': '0.32.0',
+  '@fictjs/radix-ui': '0.5.0',
+}
+
 export interface DoctorIssue {
   level: 'error' | 'warning'
   code: string
@@ -215,17 +226,11 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
           issues.push({
             level: 'error',
             code: 'missing-dependency',
-            message: 'Generated components import fict directly. Install fict@^0.39.0 in this project.',
+            message: `Generated components import fict directly. Install fict@^${FICT_MINIMUM} in this project.`,
           })
         }
 
-        const minimums = {
-          fict: '0.39.0',
-          '@fictjs/runtime': '0.39.0',
-          '@fictjs/vite-plugin': '0.39.0',
-          '@fictjs/radix-ui': '0.4.0',
-        }
-        for (const [name, minimum] of Object.entries(minimums)) {
+        for (const [name, minimum] of Object.entries(BUILTIN_MINIMUMS)) {
           const declared = dependencies[name]
           // Workspace protocols, local paths and tags do not identify a semver range.
           if (!declared || !semver.validRange(declared)) continue
