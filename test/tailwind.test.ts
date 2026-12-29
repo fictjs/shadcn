@@ -20,7 +20,7 @@ it('compiles the generated Tailwind 4 entry, theme and component utilities', asy
     await runThemeApply({ cwd, themes: ['theme-slate'] })
     const from = path.join(cwd, 'src/styles/globals.css')
     const input = await readFile(from, 'utf8')
-    await writeFile(path.join(cwd, 'src/colors.tsx'), '<div class="bg-sidebar text-sidebar-primary border-sidebar-border bg-chart-3" />')
+    await writeFile(path.join(cwd, 'src/colors.tsx'), '<div class="bg-sidebar text-sidebar-primary border-sidebar-border bg-chart-3 shimmer shimmer-duration-700 shimmer-spread-6 scroll-fade scroll-fade-x scroll-fade-8 data-open:underline no-scrollbar" />')
     const { css } = await postcss([tailwindcss({ base: cwd })]).process(input, { from })
 
     expect(css).toContain('.theme-slate')
@@ -32,6 +32,13 @@ it('compiles the generated Tailwind 4 entry, theme and component utilities', asy
     expect(css).toContain('.bg-chart-3')
     expect(css).toContain('--chart-1: #2563eb')
     expect(css).toContain('--chart-1: #60a5fa')
+    expect(css).toContain('.shimmer')
+    expect(css).toContain('prefers-reduced-motion')
+    expect(css).toContain('.shimmer-duration-700')
+    expect(css).toContain('.scroll-fade-x')
+    expect(css).toContain('.scroll-fade-8')
+    expect(css).toContain('data-open')
+    expect(css).toContain('.no-scrollbar')
     expect(css).toContain('.h-9')
     expect(css).toContain('.rounded-md')
   } finally {

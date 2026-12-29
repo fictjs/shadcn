@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { copyFile, readFile } from 'node:fs/promises'
 import { defineConfig } from 'tsup'
 
 export default defineConfig([
@@ -6,6 +6,9 @@ export default defineConfig([
     entry: {
       index: 'src/index.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
+    },
+    async onSuccess() {
+      await copyFile('templates/tailwind.css.txt', 'dist/tailwind.css')
     },
     esbuildPlugins: [{
       name: 'registry-source',

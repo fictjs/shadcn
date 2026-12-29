@@ -1,5 +1,6 @@
 import { applyEdits, modify, parse, type ParseError } from 'jsonc-parser'
 
+import utilities from '../../templates/tailwind.css.txt?raw'
 import { getTsconfigTarget } from './layout'
 
 // Existing Fict tokens hold HSL channels. SVG presentation attributes and
@@ -113,6 +114,8 @@ ${DESIGN_TOKENS_BLOCK.replace(/^(?=.)/gm, '  ')}
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+${utilities.trim()}
 `
 }
 
