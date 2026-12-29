@@ -105,7 +105,7 @@ function makeChart(props: ChartPlotProps, id: string) {
         pointerEvents: 'none', position: 'absolute', zIndex: 5, left: x + '%', top: y + '%',
         transform: 'translate(' + (x < 25 ? '0%' : x > 75 ? '-100%' : '-50%') + ', ' + (y < 30 ? '8px' : 'calc(-100% - 8px)') + ')',
         ...(custom ? {} : {
-          borderRadius: '0.5rem', padding: '0.5rem', background: 'var(--popover,white)', color: 'var(--popover-foreground,black)',
+          borderRadius: '0.5rem', padding: '0.5rem', background: 'var(--chart-popover,white)', color: 'var(--chart-popover-foreground,black)',
           boxShadow: '0 2px 12px #0002', fontSize: '12px', whiteSpace: 'nowrap',
         }),
       },

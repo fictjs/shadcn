@@ -55,9 +55,9 @@ export type Plot = {
 }
 
 const palette = ['#2563eb', '#0d9488', '#d97706', '#9333ea', '#e11d48']
-const muted = 'var(--muted-foreground, #64748b)'
-const border = 'var(--border, #cbd5e1)'
-const surface = 'var(--background, white)'
+const muted = 'var(--chart-tick, #64748b)'
+const border = 'var(--chart-grid, #cbd5e1)'
+const surface = 'var(--chart-surface, white)'
 const finite = (value: unknown, fallback = 0) => typeof value === 'number' && Number.isFinite(value) ? value : fallback
 const positive = (value: unknown, fallback: number) => Math.max(1, finite(value, fallback))
 const color = (index: number) => 'var(--chart-' + (index % 5 + 1) + ', ' + palette[index % 5] + ')'
@@ -243,7 +243,7 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
         const distance = outer * ring / levels
         const attrs = {
           stroke: border,
-          fill: options.gridFill && ring % 2 === 0 ? 'var(--muted, #f1f5f9)' : surface,
+          fill: options.gridFill && ring % 2 === 0 ? 'var(--chart-muted, #f1f5f9)' : surface,
           'fill-opacity': options.gridFill ? 1 : 0,
         }
         plot.background.push(options.grid === 'circle'
@@ -317,7 +317,7 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       const props = { 'stroke-width': thickness * 0.76, 'stroke-linecap': options.rounded ? 'round' : 'butt' }
       const marks: Mark[] = []
       if (options.grid !== false) plot.background.push(path('M' + xy(point(center, radius, start)) + arc(center, radius, start, start + extent), {
-        stroke: 'var(--muted, #e2e8f0)', ...props,
+        stroke: 'var(--chart-muted, #e2e8f0)', ...props,
       }))
       let from = start
       for (const [k, item] of datum.values.entries()) {

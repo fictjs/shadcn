@@ -2,6 +2,22 @@ import { applyEdits, modify, parse, type ParseError } from 'jsonc-parser'
 
 import { getTsconfigTarget } from './layout'
 
+// Existing Fict tokens hold HSL channels. SVG presentation attributes and
+// standalone sidebar utilities need complete CSS colors in both themes.
+const COMPONENT_COLORS = `  --chart-tick: hsl(var(--muted-foreground));
+  --chart-grid: hsl(var(--border));
+  --chart-surface: hsl(var(--background));
+  --chart-muted: hsl(var(--muted));
+  --chart-popover: hsl(var(--popover));
+  --chart-popover-foreground: hsl(var(--popover-foreground));
+  --sidebar-foreground: hsl(var(--foreground));
+  --sidebar-primary: hsl(var(--primary));
+  --sidebar-primary-foreground: hsl(var(--primary-foreground));
+  --sidebar-accent: hsl(var(--accent));
+  --sidebar-accent-foreground: hsl(var(--accent-foreground));
+  --sidebar-border: hsl(var(--border));
+  --sidebar-ring: hsl(var(--ring));`
+
 const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
 :root {
   --background: 0 0% 100%;
@@ -24,6 +40,13 @@ const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
   --input: 214.3 31.8% 91.4%;
   --ring: 222.2 84% 4.9%;
   --radius: 0.5rem;
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #9333ea;
+  --chart-5: #e11d48;
+  --sidebar: #f8fafc;
+${COMPONENT_COLORS}
 }
 
 .dark {
@@ -46,12 +69,35 @@ const DESIGN_TOKENS_BLOCK = `/* @fictcn tokens:start */
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
   --ring: 212.7 26.8% 83.9%;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #c084fc;
+  --chart-5: #fb7185;
+  --sidebar: #0f172a;
+${COMPONENT_COLORS}
 }
 /* @fictcn tokens:end */`
 
 export function createGlobalsCss(tailwindConfigPath: string): string {
   return `@import "tailwindcss";
 @config ${JSON.stringify(tailwindConfigPath)};
+
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
 
 @layer base {
 ${DESIGN_TOKENS_BLOCK.replace(/^(?=.)/gm, '  ')}

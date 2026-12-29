@@ -20,11 +20,18 @@ it('compiles the generated Tailwind 4 entry, theme and component utilities', asy
     await runThemeApply({ cwd, themes: ['theme-slate'] })
     const from = path.join(cwd, 'src/styles/globals.css')
     const input = await readFile(from, 'utf8')
+    await writeFile(path.join(cwd, 'src/colors.tsx'), '<div class="bg-sidebar text-sidebar-primary border-sidebar-border bg-chart-3" />')
     const { css } = await postcss([tailwindcss({ base: cwd })]).process(input, { from })
 
     expect(css).toContain('.theme-slate')
     expect(css).toContain('.bg-primary')
     expect(css).toContain('.text-primary-foreground')
+    expect(css).toContain('.bg-sidebar')
+    expect(css).toContain('.text-sidebar-primary')
+    expect(css).toContain('.border-sidebar-border')
+    expect(css).toContain('.bg-chart-3')
+    expect(css).toContain('--chart-1: #2563eb')
+    expect(css).toContain('--chart-1: #60a5fa')
     expect(css).toContain('.h-9')
     expect(css).toContain('.rounded-md')
   } finally {
@@ -66,6 +73,29 @@ it('upgrades untouched 0.4.2 CSS for Tailwind 4 and preserves theme imports and 
     expect(upgraded).toBe('@import "./themes/theme-slate.css";\n' + expected)
     await init()
     expect(await readFile(file, 'utf8')).toBe(upgraded)
+  } finally {
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
+
+it('adds chart and sidebar colors only to untouched 0.6 CSS, keeping imports and CRLF', async () => {
+  const cwd = await mkdtemp(path.join(process.cwd(), '.fictcn-css-'))
+  const file = path.join(cwd, 'src/styles/globals.css')
+  const legacy = await readFile(new URL('./fixtures/globals-0.6.0.css', import.meta.url), 'utf8')
+  const prefix = '@import "./themes/theme-custom.css";\n'
+  const init = () => runInit({ cwd, skipInstall: true })
+  try {
+    await writeFile(path.join(cwd, 'package.json'), '{"name":"upgrade"}')
+    await init()
+    const generated = await readFile(file, 'utf8')
+    const edited = legacy.replace('--radius: 0.5rem', '--radius: 1rem')
+    await writeFile(file, edited)
+    await init()
+    expect(await readFile(file, 'utf8')).toBe(edited)
+    await writeFile(file, (prefix + legacy).replaceAll('\n', '\r\n'))
+    await init()
+    await init()
+    expect(await readFile(file, 'utf8')).toBe((prefix + generated).replaceAll('\n', '\r\n'))
   } finally {
     await rm(cwd, { recursive: true, force: true })
   }

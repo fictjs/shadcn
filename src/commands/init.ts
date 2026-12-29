@@ -69,8 +69,19 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
 // Match the published 0.4.2 scaffold exactly, apart from line endings and theme imports.
 const LEGACY_GLOBALS_HASH = '2ee44156ef524adadf79732f19c891ff3de31afee7cf2a15d5dd9d0d00c997ed'
 
+const GLOBALS_060_HASH = '492b627fa1eab38e145add48a68e4780064001cd1049372fa0de1c7f25c118fb'
+
 async function upgradeLegacyStylesheet(projectRoot: string, current: string, css: string): Promise<string | null> {
   const normalized = current.replace(/\r\n/g, '\n')
+  // Match only the unmodified 0.6 scaffold, with its own exact @config path.
+  // A user may already have customized a palette or added handwritten rules.
+  const themeImports = normalized.match(/^(?:@import "\.{1,2}\/[^"\n]+";\n)+/)?.[0] ?? ''
+  const header = css.slice(0, css.indexOf('@theme inline {'))
+  const stylesheet = normalized.slice(themeImports.length)
+  if (stylesheet.startsWith(header) && hashContent(stylesheet.slice(header.length)) === GLOBALS_060_HASH) {
+    const upgraded = themeImports + css
+    return current.includes('\r\n') ? upgraded.replace(/\n/g, '\r\n') : upgraded
+  }
   const entry = '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n'
   if (!normalized.startsWith(entry)) return null
   const rest = normalized.slice(entry.length)

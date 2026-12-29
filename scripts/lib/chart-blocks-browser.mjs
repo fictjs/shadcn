@@ -9,6 +9,15 @@ export async function checkChartBlocks(page, mount, example) {
   await expect(plot('area').locator('[data-chart-point]')).toHaveCount(3)
   const firstBar = plot('bar').first().locator('[data-chart-point]').first()
   await expect(firstBar).toHaveAccessibleName('Jan, Desktop 186')
+  const bar = firstBar.locator('rect[data-series]')
+  await expect(bar).toHaveCSS('fill', 'rgb(37, 99, 235)')
+  const theme = page.locator('html')
+  try {
+    await theme.evaluate(root => root.classList.add('dark'))
+    await expect(bar).toHaveCSS('fill', 'rgb(96, 165, 250)')
+  } finally {
+    await theme.evaluate(root => root.classList.remove('dark'))
+  }
   await page.getByRole('button', { name: /Mobile/ }).click()
   await expect(firstBar).toHaveAccessibleName('Jan, Mobile 80')
   const picker = page.getByLabel('Browser', { exact: true })
