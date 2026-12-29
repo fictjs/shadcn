@@ -1100,6 +1100,31 @@
     "description": "Folders and files in an expandable tree"
   },
   {
+    "name": "sidebar-12",
+    "type": "block",
+    "description": "Calendar and selectable schedules"
+  },
+  {
+    "name": "sidebar-13",
+    "type": "block",
+    "description": "Settings dialog with sidebar navigation"
+  },
+  {
+    "name": "sidebar-14",
+    "type": "block",
+    "description": "Right-aligned sidebar"
+  },
+  {
+    "name": "sidebar-15",
+    "type": "block",
+    "description": "Left workspace and right schedule sidebars"
+  },
+  {
+    "name": "sidebar-16",
+    "type": "block",
+    "description": "Sticky header with filterable workspace pages"
+  },
+  {
     "name": "signup-01",
     "type": "block",
     "description": "Signup with centered card"
@@ -1128,6 +1153,11 @@
     "name": "tables/users-table",
     "type": "block",
     "description": "Users table with filter and row actions"
+  },
+  {
+    "name": "v0-sidebar-16",
+    "type": "block",
+    "description": "Inset sidebar with a site navigation menu"
   },
   {
     "name": "init",

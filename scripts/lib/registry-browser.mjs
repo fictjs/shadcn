@@ -1,3 +1,4 @@
+import { checkSidebarLayouts } from './sidebar-layouts-browser.mjs'
 import { checkSidebarPanels } from './sidebar-panels-browser.mjs'
 import { checkSidebarBlocks } from './sidebar-blocks-browser.mjs'
 import { checkOtpBlocks } from './otp-blocks-browser.mjs'
@@ -60,6 +61,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSidebarLayouts(page, mount, 'registry-sidebar-layouts')
     await checkSidebarPanels(page, mount, 'registry-sidebar-panels')
     await checkSidebarBlocks(page, mount, 'registry-sidebar-blocks')
     await checkOtpBlocks(page, mount, 'registry-otp-blocks')

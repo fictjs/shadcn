@@ -146,12 +146,18 @@ import * as BlockModuleSidebar08 from './generated/runtime/src/components/blocks
 import * as BlockModuleSidebar09 from './generated/runtime/src/components/blocks/sidebar-09.tsx'
 import * as BlockModuleSidebar10 from './generated/runtime/src/components/blocks/sidebar-10.tsx'
 import * as BlockModuleSidebar11 from './generated/runtime/src/components/blocks/sidebar-11.tsx'
+import * as BlockModuleSidebar12 from './generated/runtime/src/components/blocks/sidebar-12.tsx'
+import * as BlockModuleSidebar13 from './generated/runtime/src/components/blocks/sidebar-13.tsx'
+import * as BlockModuleSidebar14 from './generated/runtime/src/components/blocks/sidebar-14.tsx'
+import * as BlockModuleSidebar15 from './generated/runtime/src/components/blocks/sidebar-15.tsx'
+import * as BlockModuleSidebar16 from './generated/runtime/src/components/blocks/sidebar-16.tsx'
 import * as BlockModuleSignup01 from './generated/runtime/src/components/blocks/signup-01.tsx'
 import * as BlockModuleSignup02 from './generated/runtime/src/components/blocks/signup-02.tsx'
 import * as BlockModuleSignup03 from './generated/runtime/src/components/blocks/signup-03.tsx'
 import * as BlockModuleSignup04 from './generated/runtime/src/components/blocks/signup-04.tsx'
 import * as BlockModuleSignup05 from './generated/runtime/src/components/blocks/signup-05.tsx'
 import * as BlockModuleTablesUsersTable from './generated/runtime/src/components/blocks/tables/users-table.tsx'
+import * as BlockModuleV0Sidebar16 from './generated/runtime/src/components/blocks/v0-sidebar-16.tsx'
 import * as ComponentModuleAccordion from './generated/runtime/src/components/ui/accordion.tsx'
 import * as ComponentModuleAlert from './generated/runtime/src/components/ui/alert.tsx'
 import * as ComponentModuleAlertDialog from './generated/runtime/src/components/ui/alert-dialog.tsx'
@@ -463,12 +469,18 @@ const liveModules = {
     'sidebar-09': BlockModuleSidebar09,
     'sidebar-10': BlockModuleSidebar10,
     'sidebar-11': BlockModuleSidebar11,
+    'sidebar-12': BlockModuleSidebar12,
+    'sidebar-13': BlockModuleSidebar13,
+    'sidebar-14': BlockModuleSidebar14,
+    'sidebar-15': BlockModuleSidebar15,
+    'sidebar-16': BlockModuleSidebar16,
     'signup-01': BlockModuleSignup01,
     'signup-02': BlockModuleSignup02,
     'signup-03': BlockModuleSignup03,
     'signup-04': BlockModuleSignup04,
     'signup-05': BlockModuleSignup05,
     'tables/users-table': BlockModuleTablesUsersTable,
+    'v0-sidebar-16': BlockModuleV0Sidebar16,
   },
 }
 
@@ -708,12 +720,18 @@ export const BlockSidebar08 = createRegistryStory('block', 'sidebar-08')
 export const BlockSidebar09 = createRegistryStory('block', 'sidebar-09')
 export const BlockSidebar10 = createRegistryStory('block', 'sidebar-10')
 export const BlockSidebar11 = createRegistryStory('block', 'sidebar-11')
+export const BlockSidebar12 = createRegistryStory('block', 'sidebar-12')
+export const BlockSidebar13 = createRegistryStory('block', 'sidebar-13')
+export const BlockSidebar14 = createRegistryStory('block', 'sidebar-14')
+export const BlockSidebar15 = createRegistryStory('block', 'sidebar-15')
+export const BlockSidebar16 = createRegistryStory('block', 'sidebar-16')
 export const BlockSignup01 = createRegistryStory('block', 'signup-01')
 export const BlockSignup02 = createRegistryStory('block', 'signup-02')
 export const BlockSignup03 = createRegistryStory('block', 'signup-03')
 export const BlockSignup04 = createRegistryStory('block', 'signup-04')
 export const BlockSignup05 = createRegistryStory('block', 'signup-05')
 export const BlockTablesUsersTable = createRegistryStory('block', 'tables/users-table')
+export const BlockV0Sidebar16 = createRegistryStory('block', 'v0-sidebar-16')
 export const ThemeInit = createRegistryStory('theme', 'init')
 export const ThemeThemeBrandOcean = createRegistryStory('theme', 'theme-brand-ocean')
 export const ThemeThemeDaylight = createRegistryStory('theme', 'theme-daylight')
@@ -945,12 +963,18 @@ export const __namedExportsOrder = [
   'BlockSidebar09',
   'BlockSidebar10',
   'BlockSidebar11',
+  'BlockSidebar12',
+  'BlockSidebar13',
+  'BlockSidebar14',
+  'BlockSidebar15',
+  'BlockSidebar16',
   'BlockSignup01',
   'BlockSignup02',
   'BlockSignup03',
   'BlockSignup04',
   'BlockSignup05',
   'BlockTablesUsersTable',
+  'BlockV0Sidebar16',
   'ThemeInit',
   'ThemeThemeBrandOcean',
   'ThemeThemeDaylight',

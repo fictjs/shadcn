@@ -81,3 +81,14 @@ describe('Sidebar mail and workspace panels', () => {
     }
   })
 })
+
+describe('Calendar and settings panels', () => {
+  it('supports right and dual sidebars, settings in a dialog and sticky site headers', () => {
+    for (const [name, signature] of [
+      ['sidebar-12', '<Calendar mode="single"'], ['sidebar-13', '<DialogContent'], ['sidebar-14', 'side="right"'],
+      ['sidebar-15', 'aria-label="Schedules"'], ['sidebar-16', 'sticky top-0'], ['v0-sidebar-16', '<NavigationMenu>'],
+    ]) {
+      expect(recipe(name)).toContain(signature)
+    }
+  })
+})

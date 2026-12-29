@@ -15,6 +15,8 @@ function recipe(name: string, description: string, body: string, setup = '') {
     Calendar: 'calendar',
     Button: 'button',
     Switch: 'switch',
+    Breadcrumb: 'breadcrumb',
+    NavigationMenu: 'navigation-menu',
   }
   const tags = [...new Set(Array.from(body.matchAll(/<([A-Z]\w*)/g), match => match[1]))]
   const imports: string[] = []
@@ -336,6 +338,76 @@ ${indent(item('index.tsx', 2), 8)}
 </SidebarMenuItem>
 ${item('package.json', 2)}`)
 
+const schedules = `<SidebarGroup>
+  <SidebarGroupLabel>Schedule</SidebarGroupLabel>
+  <Calendar mode="single" defaultSelected={new Date()} class="mx-auto border-0 bg-transparent p-0 [--cell-size:1.875rem]"
+    onSelect={day => choose(day ? day.toLocaleDateString() : 'Overview')} />
+</SidebarGroup>
+<SidebarSeparator />
+<SidebarGroup>
+  <SidebarGroupLabel>Calendars</SidebarGroupLabel>
+  <SidebarGroupContent class="grid gap-3 p-2 text-sm">
+    {['Personal', 'Team', 'Deadlines'].map(name => (
+      <label key={name} class="flex items-center gap-2">
+        <Switch size="sm" defaultChecked onCheckedChange={value => choose(name + (value ? ' shown' : ' hidden'))} /> {name}
+      </label>
+    ))}
+  </SidebarGroupContent>
+</SidebarGroup>`
+const settings = `<div class="grid min-h-80 place-items-center">
+  <Dialog>
+    <DialogTrigger asChild><Button variant="outline">Open settings</Button></DialogTrigger>
+    <DialogPortal>
+      <DialogContent class="max-w-[min(42rem,94vw)] gap-0 overflow-hidden rounded-xl p-0">
+        <DialogTitle class="sr-only">Settings</DialogTitle>
+        <DialogDescription class="sr-only">Choose a category to update your preferences.</DialogDescription>
+        <div class="grid min-h-72 sm:grid-cols-[13rem_1fr]">
+          <Sidebar collapsible="none" class="w-full">
+            <SidebarContent aria-label="Settings">
+${indent(group('Settings', [item('Overview', 0), item('Notifications', 1), item('Security', 2)].join('\n')), 14)}
+            </SidebarContent>
+          </Sidebar>
+          <section class="space-y-5 p-7">
+            <h2 aria-live="polite" class="font-semibold">{selected()}</h2>
+            <label class="flex items-center justify-between gap-2 text-sm">
+              {selected() === 'Security' ? 'Login alerts' : selected() === 'Notifications' ? 'Daily digest' : 'Show profile'}
+              <Switch checked={() => preferences()[selected()] ?? false}
+                onCheckedChange={value => preferences({ ...preferences(), [selected()]: value })} />
+            </label>
+          </section>
+        </div>
+      </DialogContent>
+    </DialogPortal>
+  </Dialog>
+</div>`
+const breadcrumb = `<Breadcrumb class="px-6 pt-4">
+  <BreadcrumbList>
+    <BreadcrumbItem>Studio</BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>{selected()}</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`
+const searchable = group('Pages', `{results().map(page => (
+  <SidebarMenuItem key={page}>
+    <SidebarMenuButton isActive={selected() === page} onClick={() => choose(page)}>{page}</SidebarMenuButton>
+  </SidebarMenuItem>
+))}
+{!results().length && <SidebarMenuItem class="p-2 text-sm">No matching pages</SidebarMenuItem>}`)
+const siteNavigation = `<header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4">
+  <SidebarTrigger />
+  <NavigationMenu>
+    <NavigationMenuList>
+      {['Overview', 'Projects', 'Reports'].map(page => (
+        <NavigationMenuItem key={page}>
+          <NavigationMenuLink asChild>
+            <button type="button" onClick={() => choose(page)}>{page}</button>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      ))}
+    </NavigationMenuList>
+  </NavigationMenu>
+</header>`
+
 export const sidebarBlocks = [
   panel('demo-sidebar', 'Minimal workspace navigation', mainGroup, { top: '', bottom: '' }),
   panel('demo-sidebar-controlled', 'Control sidebar state outside the panel', mainGroup, {
@@ -381,4 +453,31 @@ ${content}`,
     bottom: secondary, main: actions + '\n' + content,
   }),
   panel('sidebar-11', 'Folders and files in an expandable tree', tree, { bottom: '' }),
+  panel('sidebar-12', 'Calendar and selectable schedules', schedules, { provider: "style={{ '--sidebar-width': '17rem' }}" }),
+  recipe('sidebar-13', 'Settings dialog with sidebar navigation', settings, 'const preferences = createSignal<Record<string, boolean>>({ Overview: true })'),
+  panel('sidebar-14', 'Right-aligned sidebar', submenus('collapsible'), { props: 'side="right"', main: breadcrumb + '\n' + content }),
+  panel('sidebar-15', 'Left workspace and right schedule sidebars', mainGroup + '\n' + projectGroup, {
+    props: 'collapsible="icon"',
+    extra: `<Sidebar side="right" collapsible="none" class="sticky top-0 hidden h-svh w-72 lg:flex">
+  <SidebarContent aria-label="Schedules">
+${indent(schedules, 4)}
+  </SidebarContent>
+</Sidebar>`,
+  }),
+  panel('sidebar-16', 'Sticky header with filterable workspace pages', searchable, {
+    props: 'class="h-[calc(100svh-3.5rem)]"',
+    setup: `const query = createSignal('')
+const pages = ['Overview', 'Inbox', 'Reports', 'Launch', 'Roadmap']
+const results = () => pages.filter(page => page.toLowerCase().includes(query().toLowerCase()))`,
+    siteHeader: `<header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4">
+  <SidebarTrigger />
+  <span class="text-sm font-semibold">Studio</span>
+  <SidebarInput class="ms-auto max-w-xs" type="search" aria-label="Search pages" placeholder="Find a page" value={query()}
+    onInput={event => query(event.currentTarget.value)} />
+</header>`,
+  }),
+  panel('v0-sidebar-16', 'Inset sidebar with a site navigation menu', submenus('collapsible'), {
+    props: 'variant="inset" class="h-[calc(100svh-3.5rem)]"',
+    siteHeader: siteNavigation, bottom: account, main: breadcrumb + '\n' + content,
+  }),
 ]
