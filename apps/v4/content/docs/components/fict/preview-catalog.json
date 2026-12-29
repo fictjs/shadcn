@@ -666,5 +666,16 @@
     "scroll-fade-overflow",
     "scroll-fade-rtl",
     "scroll-fade-size"
+  ],
+  "form-tanstack": [
+    "form-tanstack-demo",
+    "form-tanstack-input",
+    "form-tanstack-textarea",
+    "form-tanstack-select",
+    "form-tanstack-radiogroup",
+    "form-tanstack-checkbox",
+    "form-tanstack-switch",
+    "form-tanstack-array",
+    "form-tanstack-complex"
   ]
 }

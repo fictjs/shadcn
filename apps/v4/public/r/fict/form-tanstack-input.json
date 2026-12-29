@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-tanstack-input",
+  "type": "registry:example",
+  "description": "form-tanstack example for Fict",
+  "dependencies": [
+    "zod@^4.1.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "input",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-tanstack-input.tsx",
+      "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Input } from '@/components/ui/input'\nimport { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'\n\nconst schema = z.object({\n  username: z.string().min(3, 'Use at least 3 characters.').max(10, 'Use at most 10 characters.').regex(/^[a-zA-Z0-9_]+$/, 'Use letters, numbers or underscores.'),\n})\n\nexport default function FormTanstackInputExample() {\n  const form = useForm<z.input<typeof schema>>({\n    defaultValues: { username: '' },\n    schema,\n  })\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Profile settings</CardTitle>\n        <CardDescription>Pick a public username.</CardDescription>\n      </CardHeader>\n      <form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent>\n          <FieldGroup>\n            <Field data-invalid={!!form.error('username')}>\n              <FieldLabel for=\"form-tanstack-input-username\">Username</FieldLabel>\n              <Input id=\"form-tanstack-input-username\" name=\"username\" aria-invalid={!!form.error('username')} aria-describedby=\"form-tanstack-input-username-error\"\n                autoComplete=\"username\" placeholder=\"alex_7\" value={form.value('username')}\n                onInput={event => form.setValue('username', event.currentTarget.value)} />\n              <FieldError id=\"form-tanstack-input-username-error\" errors={form.issues('username')} />\n            </Field>\n          </FieldGroup>\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

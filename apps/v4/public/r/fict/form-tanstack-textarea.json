@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-tanstack-textarea",
+  "type": "registry:example",
+  "description": "form-tanstack example for Fict",
+  "dependencies": [
+    "zod@^4.1.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "textarea",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-tanstack-textarea.tsx",
+      "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Textarea } from '@/components/ui/textarea'\nimport { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'\n\nconst schema = z.object({\n  about: z.string().min(10, 'Write at least 10 characters.').max(200, 'Keep your bio under 200 characters.'),\n})\n\nexport default function FormTanstackTextareaExample() {\n  const form = useForm<z.input<typeof schema>>({\n    defaultValues: { about: '' },\n    schema,\n  })\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Personalization</CardTitle>\n        <CardDescription>Tell teammates a little about yourself.</CardDescription>\n      </CardHeader>\n      <form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent>\n          <FieldGroup>\n            <Field data-invalid={!!form.error('about')}>\n              <FieldLabel for=\"form-tanstack-textarea-about\">About you</FieldLabel>\n              <Textarea id=\"form-tanstack-textarea-about\" name=\"about\" aria-invalid={!!form.error('about')} aria-describedby=\"form-tanstack-textarea-about-error\"\n                rows={4} placeholder=\"What are you working on?\" value={form.value('about')}\n                onInput={event => form.setValue('about', event.currentTarget.value)} />\n              <FieldDescription>{form.value('about').length} / 200</FieldDescription>\n              <FieldError id=\"form-tanstack-textarea-about-error\" errors={form.issues('about')} />\n            </Field>\n          </FieldGroup>\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

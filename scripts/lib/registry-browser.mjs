@@ -1,3 +1,4 @@
+import { checkSchemaForms } from './schema-forms-browser.mjs'
 import { checkFormHook } from './form-hook-browser.mjs'
 import { checkProjectForm } from './project-form-browser.mjs'
 import { checkMenuDialog } from './menu-dialog-browser.mjs'
@@ -90,6 +91,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSchemaForms(page, mount)
     await checkFormHook(page, mount, 'registry-form-hook')
     await checkProjectForm(page, mount)
     await checkMenuDialog(page, mount)

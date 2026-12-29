@@ -1252,3 +1252,10 @@ it('uses the scroll-fade building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-rtl' })).toContain("dir=\"rtl\"")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-size' })).toContain("scroll-fade-24")
 })
+
+it('uses the form-tanstack building blocks in the live examples', () => {
+  expectCuratedFamily('form-tanstack')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-tanstack', previewName: 'form-tanstack-demo' })).toContain("z.object(")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-tanstack', previewName: 'form-tanstack-array' })).toContain("form.setValue('emails'")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-tanstack', previewName: 'form-tanstack-complex' })).toContain("billingPeriod")
+})
