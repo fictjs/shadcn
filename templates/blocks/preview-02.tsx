@@ -126,6 +126,10 @@ function TransferFunds() {
 function Notifications() {
   const topics = ['New releases', 'Upcoming payments', 'Quarterly reports']
   const selected = createSignal([topics[0]])
+  function allChecked(): boolean | 'indeterminate' {
+    return selected().length === topics.length || (selected().length ? 'indeterminate' : false)
+  }
+  function topicChecked(topic: string) { return () => selected().includes(topic) }
   function toggle(item: string) {
     selected(selected().includes(item) ? selected().filter(name => name !== item) : [...selected(), item])
   }
@@ -135,12 +139,12 @@ function Notifications() {
         <Label class="flex justify-between">
           Select all
           <Checkbox aria-label="Select all notifications"
-            checked={() => selected().length === topics.length || (selected().length ? 'indeterminate' : false)}
+            checked={allChecked}
             onCheckedChange={value => selected(value === true ? topics : [])} />
         </Label>
         {topics.map(topic => (
           <Label key={topic} class="flex justify-between font-normal">
-            {topic}<Switch aria-label={topic} checked={() => selected().includes(topic)} onCheckedChange={() => toggle(topic)} />
+            {topic}<Switch aria-label={topic} checked={topicChecked(topic)} onCheckedChange={() => toggle(topic)} />
           </Label>
         ))}
       </ResponseForm>
