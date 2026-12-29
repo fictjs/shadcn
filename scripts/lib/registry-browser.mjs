@@ -1,3 +1,4 @@
+import { checkDrawer } from './drawer-browser.mjs'
 import { checkResizable } from './resizable-browser.mjs'
 import { checkCommand } from './command-browser.mjs'
 import { checkUtilities } from './utilities-browser.mjs'
@@ -73,6 +74,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkDrawer(page, mount, 'registry-drawer')
     await checkResizable(page, mount, 'registry-resizable')
     await checkCommand(page, mount, 'registry-command')
     await checkUtilities(page, mount)

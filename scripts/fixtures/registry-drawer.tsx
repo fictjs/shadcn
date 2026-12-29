@@ -1,0 +1,38 @@
+import { $state } from 'fict'
+import {
+  Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger,
+} from '@/components/ui/drawer'
+
+export default function DrawerFixture() {
+  let snap = $state<number | string | null>('12rem')
+  let clicks = $state(0)
+  return (
+    <div>
+      <button type="button" onClick={() => { clicks++ }}>Background {clicks}</button>
+      <Drawer showSwipeHandle snapPoints={['12rem', 0.6, 1]} activeSnapPoint={snap}
+        onSnapPointChange={value => { snap = value }}>
+        <DrawerTrigger>Open stack</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Workspace</DrawerTitle>
+          <DrawerDescription>Resize this drawer</DrawerDescription>
+          <Drawer direction="right" showSwipeHandle>
+            <DrawerTrigger>More options</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Options</DrawerTitle>
+              <DrawerDescription>Nested settings</DrawerDescription>
+              <DrawerClose>Done</DrawerClose>
+            </DrawerContent>
+          </Drawer>
+        </DrawerContent>
+      </Drawer>
+      <Drawer swipeDirection="right" modal={false} disablePointerDismissal>
+        <DrawerTrigger>Open inspector</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Inspector</DrawerTitle>
+          <DrawerDescription>Can stay open</DrawerDescription>
+          <DrawerClose>Done</DrawerClose>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  )
+}

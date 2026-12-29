@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "drawer-sides",
   "type": "registry:example",
-  "description": "Directional drawer primitives powered by sheet components example for Fict",
+  "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "button",

@@ -132,7 +132,7 @@
   {
     "name": "drawer",
     "type": "ui-component",
-    "description": "Directional drawer primitives powered by sheet components"
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs"
   },
   {
     "name": "dropdown-menu",
