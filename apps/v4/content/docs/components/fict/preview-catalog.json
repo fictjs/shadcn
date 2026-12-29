@@ -867,5 +867,10 @@
     "stack-trace-demo",
     "stack-trace-basic",
     "stack-trace-frames"
+  ],
+  "test-results": [
+    "test-results-demo",
+    "test-results-basic",
+    "test-results-suites"
   ]
 }

@@ -1,0 +1,136 @@
+---
+title: Test Results
+description: Group test cases by suite and show failed assertions alongside skipped and passing checks.
+component: true
+---
+
+<ComponentPreview name="test-results-demo" />
+
+## Installation
+
+Install the components with `fictcn add bubble button code-block message spinner trace use-chat`. Add `@shadcn/helpers@0.3.0` for the local AI SDK transport. No API key is required.
+
+## Usage
+
+```tsx
+import { createChat } from '@shadcn/helpers/ai-sdk'
+import { useChat, getMessageText, type UIMessage } from '@/lib/hooks/use-chat'
+import { type UIDataTypes } from 'ai/ui'
+import { Bubble, BubbleContent } from '@/components/ui/bubble'
+import { Button } from '@/components/ui/button'
+import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'
+import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
+import { Spinner } from '@/components/ui/spinner'
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+
+type Result = { name: string; status: 'passed' | 'failed' | 'skipped'; error?: string }
+type Suite = { file: string; tests: Result[] }
+type ReportMessage = UIMessage<unknown, UIDataTypes, {
+  test: { input: { target: string }; output: Suite[] }
+}>
+
+const suites: Suite[] = [
+  { file: 'theme.test.ts', tests: [
+    { name: 'reads the system theme', status: 'passed' },
+    { name: 'persists a selection', status: 'passed' },
+  ] },
+  { file: 'menu.test.ts', tests: [
+    { name: 'opens with Enter', status: 'passed' },
+    { name: 'returns focus', status: 'failed', error: 'Expected focus on the trigger\nReceived document.body\n    at menu.test.ts:42:9' },
+    { name: 'renders on touch', status: 'skipped' },
+  ] },
+]
+
+const question = "Run the theme and menu tests."
+const script = createChat<ReportMessage>().user(question).assistant(({ writer }) => {
+  writer.tool('test', { input: { target: 'ui' } }).sleep(640).output(suites)
+  writer.text('One focus test failed and one touch test was skipped.')
+})
+
+function TestSuite(props: { suite: Suite }) {
+  const { suite } = props
+  const failures = () => suite.tests.filter(test => test.status === 'failed').length
+  return (
+    <TraceCollapsible defaultOpen={failures() > 0}>
+      <TraceCollapsibleTrigger>
+        <TraceLine status={failures() ? 'error' : undefined}>
+          <TraceIcon>{failures() ? '!' : '✓'}</TraceIcon>
+          <TraceTitle>{suite.file}</TraceTitle>
+          <TraceDescription>{suite.tests.length} tests · {failures()} failed</TraceDescription>
+        </TraceLine>
+      </TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>
+        <Trace>
+          {suite.tests.map(test => (
+            <div key={test.name} class="grid gap-1">
+              <TraceLine status={test.status === 'failed' ? 'error' : test.status === 'skipped' ? 'pending' : undefined}>
+                <TraceTitle>{test.name}</TraceTitle>
+                <TraceDescription>{test.status}</TraceDescription>
+              </TraceLine>
+              {test.error && (
+                <CodeBlock size="sm" variant="destructive">
+                  <CodeBlockContent wrap>{test.error}</CodeBlockContent>
+                </CodeBlock>
+              )}
+            </div>
+          ))}
+        </Trace>
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  )
+}
+
+export default function TestResultsDemoExample() {
+  const chat = useChat<ReportMessage>({
+    messages: script.get(),
+    transport: script.transport({ delayMs: 16 }),
+  })
+  const busy = () => chat.status() === 'submitted' || chat.status() === 'streaming'
+  function replay() {
+    if (busy()) return
+    chat.clearError()
+    chat.setMessages([])
+    void chat.sendMessage({ text: question })
+  }
+  function results() {
+    const part = chat.lastMessage()?.parts.find(part => part.type === 'tool-test')
+    return part?.state === 'output-available' ? part.output : []
+  }
+  function response() {
+    const message = chat.lastMessage()
+    return message?.role === 'assistant' ? getMessageText(message) : ''
+  }
+  return (
+    <MessageGroup class="w-full max-w-md gap-4 text-sm">
+      <Message align="end">
+        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+      </Message>
+      <Message>
+        <MessageContent class="gap-3">
+          <Trace class="max-w-md">
+            {results().length === 0 && busy() && (
+              <TraceLine status="running"><Spinner /> Running tests</TraceLine>
+            )}
+            {results().map(suite => <TestSuite key={suite.file} suite={suite} />)}
+          </Trace>
+          {response() && <p>{response()}</p>}
+        </MessageContent>
+      </Message>
+      {chat.error() && <p role="alert">{chat.error()?.message}</p>}
+      <Button size="sm" class="w-fit" variant="outline" onClick={replay} disabled={busy()}>
+        {busy() ? 'Replaying…' : 'Replay'}
+      </Button>
+    </MessageGroup>
+  )
+}
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="test-results-basic" />
+
+### Suites
+
+<ComponentPreview name="test-results-suites" />

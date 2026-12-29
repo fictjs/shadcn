@@ -1373,3 +1373,10 @@ it('uses the stack-trace building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'stack-trace', previewName: 'stack-trace-basic' })).toContain("RangeError")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'stack-trace', previewName: 'stack-trace-frames' })).toContain("3 frames")
 })
+
+it('uses the test-results building blocks in the live examples', () => {
+  expectCuratedFamily('test-results')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'test-results', previewName: 'test-results-demo' })).toContain("tool-test")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'test-results', previewName: 'test-results-basic' })).toContain("skipped")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'test-results', previewName: 'test-results-suites' })).toContain("TestSuite")
+})

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "test-results-suites",
+  "type": "registry:example",
+  "description": "test-results example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/test-results-suites.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\ntype Result = { name: string; status: 'passed' | 'failed' | 'skipped'; error?: string }\ntype Suite = { file: string; tests: Result[] }\n\nconst suites: Suite[] = [\n  { file: 'theme.test.ts', tests: [\n    { name: 'reads the system theme', status: 'passed' },\n    { name: 'persists a selection', status: 'passed' },\n  ] },\n  { file: 'menu.test.ts', tests: [\n    { name: 'opens with Enter', status: 'passed' },\n    { name: 'returns focus', status: 'failed', error: 'Expected focus on the trigger\\nReceived document.body\\n    at menu.test.ts:42:9' },\n    { name: 'renders on touch', status: 'skipped' },\n  ] },\n]\n\nfunction TestSuite(props: { suite: Suite }) {\n  const { suite } = props\n  const failures = () => suite.tests.filter(test => test.status === 'failed').length\n  return (\n    <TraceCollapsible defaultOpen={failures() > 0}>\n      <TraceCollapsibleTrigger>\n        <TraceLine status={failures() ? 'error' : undefined}>\n          <TraceIcon>{failures() ? '!' : '✓'}</TraceIcon>\n          <TraceTitle>{suite.file}</TraceTitle>\n          <TraceDescription>{suite.tests.length} tests · {failures()} failed</TraceDescription>\n        </TraceLine>\n      </TraceCollapsibleTrigger>\n      <TraceCollapsibleContent>\n        <Trace>\n          {suite.tests.map(test => (\n            <div key={test.name} class=\"grid gap-1\">\n              <TraceLine status={test.status === 'failed' ? 'error' : test.status === 'skipped' ? 'pending' : undefined}>\n                <TraceTitle>{test.name}</TraceTitle>\n                <TraceDescription>{test.status}</TraceDescription>\n              </TraceLine>\n              {test.error && (\n                <CodeBlock size=\"sm\" variant=\"destructive\">\n                  <CodeBlockContent wrap>{test.error}</CodeBlockContent>\n                </CodeBlock>\n              )}\n            </div>\n          ))}\n        </Trace>\n      </TraceCollapsibleContent>\n    </TraceCollapsible>\n  )\n}\n\nexport default function TestResultsSuitesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      {suites.map(suite => <TestSuite key={suite.file} suite={suite} />)}\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
