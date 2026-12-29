@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chain-of-thought-basic",
+  "type": "registry:example",
+  "description": "chain-of-thought example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/chain-of-thought-basic.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function ChainOfThoughtBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Build activity</TraceTitle><TraceDescription>3 tools</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceCollapsible>\n              <TraceCollapsibleTrigger>\n                <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Read build log</TraceTitle></TraceLine>\n              </TraceCollapsibleTrigger>\n              <TraceCollapsibleContent>\n                <CodeBlock size=\"sm\">\n                  <CodeBlockContent wrap>{\"Cache restored · 4.2s\"}</CodeBlockContent>\n                </CodeBlock>\n              </TraceCollapsibleContent>\n            </TraceCollapsible>\n            <TraceCollapsible>\n              <TraceCollapsibleTrigger>\n                <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Inspect bundle</TraceTitle></TraceLine>\n              </TraceCollapsibleTrigger>\n              <TraceCollapsibleContent>\n                <CodeBlock size=\"sm\">\n                  <CodeBlockContent wrap>{\"Largest asset · vendor.js\"}</CodeBlockContent>\n                </CodeBlock>\n              </TraceCollapsibleContent>\n            </TraceCollapsible>\n            <TraceCollapsible>\n              <TraceCollapsibleTrigger>\n                <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Find imports</TraceTitle></TraceLine>\n              </TraceCollapsibleTrigger>\n              <TraceCollapsibleContent>\n                <CodeBlock size=\"sm\">\n                  <CodeBlockContent wrap>{\"src/main.tsx · line 6\"}</CodeBlockContent>\n                </CodeBlock>\n              </TraceCollapsibleContent>\n            </TraceCollapsible>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

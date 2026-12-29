@@ -1333,3 +1333,9 @@ it('uses the reasoning building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'reasoning', previewName: 'reasoning-duration' })).toContain("1.7s")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'reasoning', previewName: 'reasoning-basic' })).toContain("Timing summary")
 })
+
+it('uses the chain-of-thought building blocks in the live examples', () => {
+  expectCuratedFamily('chain-of-thought')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chain-of-thought', previewName: 'chain-of-thought-demo' })).toContain("toolCallId")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chain-of-thought', previewName: 'chain-of-thought-basic' })).toContain("Build activity")
+})

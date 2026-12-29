@@ -1,3 +1,4 @@
+import { checkChainOfThought } from './chain-of-thought-browser.mjs'
 import { checkReasoning } from './reasoning-browser.mjs'
 import { checkCitations } from './citations-browser.mjs'
 import { checkQueue } from './queue-browser.mjs'
@@ -112,6 +113,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkChainOfThought(page, mount)
     await checkReasoning(page, mount)
     await checkCitations(page, mount)
     await checkQueue(page, mount)

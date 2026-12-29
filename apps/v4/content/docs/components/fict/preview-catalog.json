@@ -840,5 +840,9 @@
     "reasoning-demo",
     "reasoning-basic",
     "reasoning-duration"
+  ],
+  "chain-of-thought": [
+    "chain-of-thought-demo",
+    "chain-of-thought-basic"
   ]
 }
