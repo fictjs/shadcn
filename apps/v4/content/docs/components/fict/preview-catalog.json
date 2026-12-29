@@ -635,7 +635,13 @@
   ],
   "message": [
     "message-demo",
-    "message-markdown"
+    "message-markdown",
+    "message-avatar",
+    "message-group",
+    "message-header-footer",
+    "message-attachment",
+    "message-actions",
+    "message-pattern"
   ],
   "attachment": [
     "attachment-demo",

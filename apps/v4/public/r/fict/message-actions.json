@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-actions",
+  "type": "registry:example",
+  "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-actions.tsx",
+      "content": "import { $state } from 'fict'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Message, MessageContent, MessageFooter } from '@/components/ui/message'\n\nexport default function MessageActionsExample() {\n  const answer = 'Press Enter to send your message.'\n  let feedback = $state(0)\n  let copied = $state(false)\n  let notice = $state('')\n  function vote(value: number) {\n    feedback = feedback === value ? 0 : value\n  }\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(answer)\n      copied = true\n      notice = ''\n    } catch {\n      notice = 'Select the text and copy it manually.'\n    }\n  }\n  return (\n    <Message class=\"max-w-md\">\n      <MessageContent>\n        <Bubble variant=\"muted\"><BubbleContent>{answer}</BubbleContent></Bubble>\n        <MessageFooter>\n          <Button size=\"xs\" variant=\"ghost\" onClick={copy}>{copied ? 'Copied' : 'Copy'}</Button>\n          <Button size=\"xs\" variant=\"ghost\" aria-pressed={feedback === 1} onClick={() => vote(1)}>Helpful</Button>\n          <Button size=\"xs\" variant=\"ghost\" aria-pressed={feedback === -1} onClick={() => vote(-1)}>Unhelpful</Button>\n          <span role=\"status\">{notice}</span>\n        </MessageFooter>\n      </MessageContent>\n    </Message>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
