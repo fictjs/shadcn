@@ -689,5 +689,17 @@
     "form-formisch-switch",
     "form-formisch-array",
     "form-formisch-complex"
+  ],
+  "form-rhf": [
+    "form-rhf-demo",
+    "form-rhf-input",
+    "form-rhf-textarea",
+    "form-rhf-select",
+    "form-rhf-radiogroup",
+    "form-rhf-checkbox",
+    "form-rhf-switch",
+    "form-rhf-array",
+    "form-rhf-complex",
+    "form-rhf-password"
   ]
 }

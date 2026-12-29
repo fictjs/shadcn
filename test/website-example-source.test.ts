@@ -1266,3 +1266,10 @@ it('uses the form-formisch building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-formisch', previewName: 'form-formisch-array' })).toContain("form.setValue('emails'")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-formisch', previewName: 'form-formisch-complex' })).toContain("billingPeriod")
 })
+
+it('uses the form-rhf building blocks in the live examples', () => {
+  expectCuratedFamily('form-rhf')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-rhf', previewName: 'form-rhf-demo' })).toContain("control={form.control('title')}")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-rhf', previewName: 'form-rhf-password' })).toContain("<Progress")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-rhf', previewName: 'form-rhf-array' })).toContain("<FormField class=\"grow\"")
+})

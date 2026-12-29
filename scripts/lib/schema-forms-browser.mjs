@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test'
 
 export async function checkSchemaForms(page, mount) {
-  for (const library of ['tanstack', 'formisch']) {
+  for (const library of ['tanstack', 'formisch', 'rhf']) {
     const open = async slug => {
       await mount('form-' + library + '-' + slug)
       await submit.click()
@@ -32,7 +32,8 @@ export async function checkSchemaForms(page, mount) {
     await page.getByLabel('About you').fill('I build Fict applications.')
     await confirm()
     await open('select')
-    const picker = page.locator('[data-slot=select-trigger]')
+    const picker = page.locator('[aria-haspopup=listbox]')
+    await expect(picker).toHaveAccessibleName('Language')
     await picker.click()
     await page.getByRole('option', { name: 'Auto-detect' }).click()
     await expect(alert).toContainText('specific')
@@ -61,6 +62,17 @@ export async function checkSchemaForms(page, mount) {
     await expect(inputs).toHaveCount(2)
     for (let i = 2; i < 5; i++) await add.click()
     await expect(add).toBeDisabled()
+    if (library === 'rhf') {
+      await open('password')
+      const pass = page.getByLabel('Password', { exact: true })
+      await pass.fill('short')
+      await expect(alert).toContainText('8 characters')
+      await pass.fill('lowercase')
+      await expect(alert).toContainText('uppercase')
+      await pass.fill('Sample_42!')
+      await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '5')
+      await confirm()
+    }
     await open('complex')
     await page.getByRole('radio', { name: 'Basic' }).click()
     await picker.click()

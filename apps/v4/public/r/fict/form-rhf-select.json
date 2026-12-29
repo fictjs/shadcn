@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-rhf-select",
+  "type": "registry:example",
+  "description": "form-rhf example for Fict",
+  "dependencies": [
+    "zod@^4.1.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "form",
+    "select",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-rhf-select.tsx",
+      "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'\nimport { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'\n\nconst schema = z.object({\n  language: z.string().min(1, 'Choose a language.').refine(value => value !== 'auto', 'Choose a specific language.'),\n})\ntype Values = z.input<typeof schema>\n\nexport default function FormRhfSelectExample() {\n  const form = useForm<Values>({\n    defaultValues: { language: '' },\n    schema,\n  })\n\n  function renderLanguage({ field }: FormRenderProps<Values['language']>) {\n    return (\n      <FormItem>\n        <FormLabel>Language</FormLabel>\n        <Select name={field.name} value={field.value} onValueChange={field.onChange}>\n          <FormControl><SelectTrigger><SelectValue placeholder=\"Choose an option\" /></SelectTrigger></FormControl>\n          <SelectContent position=\"popper\">\n            <SelectItem value=\"auto\">Auto-detect</SelectItem>\n            <SelectItem value=\"en\">English</SelectItem>\n            <SelectItem value=\"es\">Español</SelectItem>\n            <SelectItem value=\"zh\">中文</SelectItem>\n            <SelectItem value=\"ja\">日本語</SelectItem>\n          </SelectContent>\n        </Select>\n        <FormMessage role=\"alert\" />\n      </FormItem>\n    )\n  }\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Language preferences</CardTitle>\n        <CardDescription>Choose your preferred interface language.</CardDescription>\n      </CardHeader>\n      <Form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent class=\"grid gap-5\">\n          <FormField control={form.control('language')} render={renderLanguage} />\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </Form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

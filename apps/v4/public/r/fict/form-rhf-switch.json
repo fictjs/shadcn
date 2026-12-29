@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-rhf-switch",
+  "type": "registry:example",
+  "description": "form-rhf example for Fict",
+  "dependencies": [
+    "zod@^4.1.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "form",
+    "switch",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-rhf-switch.tsx",
+      "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Switch } from '@/components/ui/switch'\nimport { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'\n\nconst schema = z.object({\n  twoFactor: z.boolean().refine(enabled => enabled, 'Enable two-factor authentication to continue.'),\n})\ntype Values = z.input<typeof schema>\n\nexport default function FormRhfSwitchExample() {\n  const form = useForm<Values>({\n    defaultValues: { twoFactor: false },\n    schema,\n  })\n\n  function renderTwoFactor({ field }: FormRenderProps<Values['twoFactor']>) {\n    return (\n      <FormItem>\n        <div class=\"flex items-center gap-3\">\n          <FormControl><Switch checked={field.value} onCheckedChange={next => field.onChange(next === true)} /></FormControl>\n          <FormLabel>Two-factor authentication</FormLabel>\n        </div>\n        <FormMessage role=\"alert\" />\n      </FormItem>\n    )\n  }\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Security settings</CardTitle>\n        <CardDescription>Choose whether to require a second sign-in step.</CardDescription>\n      </CardHeader>\n      <Form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent class=\"grid gap-5\">\n          <FormField control={form.control('twoFactor')} render={renderTwoFactor} />\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </Form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

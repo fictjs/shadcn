@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-rhf-textarea",
+  "type": "registry:example",
+  "description": "form-rhf example for Fict",
+  "dependencies": [
+    "zod@^4.1.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "form",
+    "textarea",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-rhf-textarea.tsx",
+      "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Textarea } from '@/components/ui/textarea'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'\n\nconst schema = z.object({\n  about: z.string().min(10, 'Write at least 10 characters.').max(200, 'Keep your bio under 200 characters.'),\n})\ntype Values = z.input<typeof schema>\n\nexport default function FormRhfTextareaExample() {\n  const form = useForm<Values>({\n    defaultValues: { about: '' },\n    schema,\n  })\n\n  function renderAbout({ field }: FormRenderProps<Values['about']>) {\n    return (\n      <FormItem>\n        <FormLabel>About you</FormLabel>\n        <FormControl>\n          <Textarea rows={3} value={field.value} onInput={event => field.onChange(event.currentTarget.value)} />\n        </FormControl>\n        <FormDescription>{field.value.length} / 200</FormDescription>\n        <FormMessage role=\"alert\" />\n      </FormItem>\n    )\n  }\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Personalization</CardTitle>\n        <CardDescription>Tell teammates a little about yourself.</CardDescription>\n      </CardHeader>\n      <Form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent class=\"grid gap-5\">\n          <FormField control={form.control('about')} render={renderAbout} />\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </Form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
