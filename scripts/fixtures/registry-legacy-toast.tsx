@@ -1,5 +1,6 @@
 import { createSignal } from 'fict/advanced'
 import { reducer, useToast, toast } from '@/lib/hooks/use-toast'
+import { ToastAction, type ToastActionElement } from '@/components/ui/toast'
 import { Toaster } from '@/components/ui/sonner'
 
 export default function LegacyToastFixture() {
@@ -13,12 +14,19 @@ export default function LegacyToastFixture() {
   }
   const model = useToast()
   const handle = createSignal<ReturnType<typeof toast> | undefined>(undefined)
+  const restored = createSignal(false)
+  const undo = () => {
+    const action: ToastActionElement = <ToastAction altText="Restore file" onClick={() => restored(true)}>Undo</ToastAction>
+    model.toast({ title: 'Removed', action })
+  }
   return (
     <div>
       <Toaster duration={0} />
       <button onClick={() => handle(model.toast({ title: 'Before' }))}>Show</button>
       <button onClick={() => handle()?.update({ title: 'After', variant: 'destructive' })}>Edit</button>
       <button onClick={() => handle()?.dismiss()}>Clear</button>
+      <button onClick={undo}>Remove file</button>
+      <span>{restored() ? 'File restored' : ''}</span>
       <output>{model.toasts.length}</output>
     </div>
   )

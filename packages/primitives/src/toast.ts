@@ -26,7 +26,7 @@ export interface ToastOptions {
   duration?: number
   timeout?: number
   dismissible?: boolean
-  action?: ToastActionRecord
+  action?: ToastActionRecord | FictNode
   cancel?: ToastActionRecord
   actionProps?: { children?: FictNode; onClick?: (event: Event) => unknown; 'aria-label'?: string }
   data?: unknown

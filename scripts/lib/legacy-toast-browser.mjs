@@ -12,4 +12,9 @@ export async function checkLegacyToast(page, mount, example) {
   await button('Clear').click()
   await expect(page.locator('output')).toHaveText('0')
   await expect(page.locator('[data-slot=toast]')).toHaveCount(0)
+  await button('Remove file').click()
+  await button('Restore file').click()
+  await expect(page.getByText('File restored')).toBeVisible()
+  await expect(page.locator('output')).toHaveText('0')
+  await expect(page.locator('[data-slot=toast]')).toHaveCount(0)
 }

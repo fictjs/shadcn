@@ -167,12 +167,23 @@ function ToastEntry(props: { item: ToastItem; renderItem?: (item: ToastItem) => 
   )
 }
 
-interface ToastProps extends Omit<DivProps, 'title' | 'onOpenChange'> {
+export type ToastActionElement = ReturnType<typeof ToastAction>
+
+function isActionRecord(action: ToastOptions['action']): action is ToastActionRecord {
+  return typeof action === 'object' && action !== null && 'label' in action
+}
+
+function ToastActionSlot(props: { action: ToastOptions['action'] }) {
+  const value = props.action
+  return isActionRecord(value) ? <ToastAction action={value} /> : <>{value}</>
+}
+
+export interface ToastProps extends Omit<DivProps, 'title' | 'onOpenChange'> {
   toast?: ToastItem
   title?: FictNode
   description?: FictNode
-  variant?: ToastVariant
-  action?: ToastActionRecord
+  variant?: ToastVariant | 'destructive'
+  action?: ToastActionRecord | ToastActionElement
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -188,7 +199,7 @@ export function Toast(props: ToastProps) {
     onFocus, onBlur, ...rest
   } = props
   const item = () => record ?? parent?.item()
-  const variant = supplied ?? item()?.variant ?? 'default'
+  const variant = supplied === 'destructive' ? 'error' : supplied ?? item()?.variant ?? 'default'
   const heading = () => title ?? item()?.title
   const details = () => description ?? item()?.description
   const id = () => item()?.id ?? props.id
@@ -261,7 +272,7 @@ export function Toast(props: ToastProps) {
               {heading() ? <ToastTitle>{heading()}</ToastTitle> : null}
               {details() ? <ToastDescription>{details()}</ToastDescription> : null}
             </ToastContent>
-            {action || item()?.action ? <ToastAction action={action ?? item()?.action} /> : null}
+            {action || item()?.action ? <ToastActionSlot action={action ?? item()?.action} /> : null}
             {item()?.cancel ? <ToastAction action={item()?.cancel} cancel /> : null}
             {item()?.dismissible !== false && context?.props.closeButton !== false ? <ToastClose /> : null}
           </>
@@ -293,7 +304,10 @@ export function ToastAction(props: ButtonProps & { action?: ToastActionRecord; a
   const context = useContext(ToastContext)
   const pending = createSignal(false)
   const { class: className, action, altText, cancel, children, onClick, ...rest } = props
-  const current = () => action ?? (cancel ? row?.item()?.cancel : row?.item()?.action)
+  const current = () => {
+    const value = action ?? (cancel ? row?.item()?.cancel : row?.item()?.action)
+    return isActionRecord(value) ? value : undefined
+  }
   const label = () => children ?? current()?.label
   const classes = cn('inline-flex min-h-8 shrink-0 items-center justify-center rounded-md border px-3 text-xs font-medium hover:bg-secondary disabled:opacity-50', className)
   async function run(event: MouseEvent) {
