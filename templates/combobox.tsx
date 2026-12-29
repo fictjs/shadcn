@@ -114,7 +114,7 @@ export function Combobox<T = string>(props: ComboboxProps<T>) {
   }
   onDestroy(() => disconnect?.())
   const {
-    class: className, children, ref, items, value, defaultValue, onValueChange, inputValue, defaultInputValue,
+    class: classProp, className = classProp, children, ref, items, value, defaultValue, onValueChange, inputValue, defaultInputValue,
     onInputValueChange, open, defaultOpen, onOpenChange, multiple, disabled, readOnly, autoHighlight, loopFocus,
     itemToStringValue, itemToStringLabel, isItemEqualToValue, filter, name, form, required, ...rest
   } = props
@@ -140,7 +140,7 @@ type ControlProps = InputProps & { chips?: boolean }
 
 function TextControl(props: ControlProps) {
   const { model, input, keyDown, listId, required } = useCombobox()
-  const { chips, class: className, ref, onFocus, onClick, onInput, onKeyDown, disabled, ...rest } = props
+  const { chips, class: classProp, className = classProp, ref, onFocus, onClick, onInput, onKeyDown, disabled, ...rest } = props
   return (
     <input
       type='text'
@@ -199,7 +199,7 @@ export function ComboboxClear(props: ButtonProps) {
 
 export function ComboboxInput(props: InputProps & { showClear?: boolean; showTrigger?: boolean }) {
   const { model, input } = useCombobox()
-  const { class: className, children, showClear, showTrigger = true, ...rest } = props
+  const { class: classProp, className = classProp, children, showClear, showTrigger = true, ...rest } = props
   return (
     <div
       data-slot='combobox-input'
@@ -244,7 +244,7 @@ export function ComboboxCollection<T = string>(props: CollectionProps<T>) {
 
 export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean }) {
   const { model, listId } = useCombobox()
-  const { class: className, children, items, forceMount, ...rest } = props
+  const { class: classProp, className = classProp, children, items, forceMount, ...rest } = props
   return model.open() || forceMount ? (
     <div
       id={listId}
@@ -282,7 +282,7 @@ function placementFor(props: ContentProps): Placement {
 export function ComboboxContent(props: ContentProps) {
   const { model, root } = useCombobox()
   const {
-    class: className, children, forceMount, anchor, side, align, sideOffset, alignOffset,
+    class: classProp, className = classProp, children, forceMount, anchor, side, align, sideOffset, alignOffset,
     placement, offset: distance, crossOffset, avoidCollisions, ref, ...rest
   } = props
   const floating = useFloating({
@@ -330,13 +330,13 @@ export function ComboboxContent(props: ContentProps) {
 
 export function ComboboxEmpty(props: DivProps) {
   const { model } = useCombobox()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return model.hasMatches() ? null : <div role='status' data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function ComboboxGroup<T = string>(props: DivProps & { items?: readonly T[] }) {
   const { model } = useCombobox()
-  const { class: className, items, ...rest } = props
+  const { class: classProp, className = classProp, items, ...rest } = props
   const source = () => items ?? model.items()
   return (
     <GroupItems.Provider value={source}>
@@ -346,18 +346,18 @@ export function ComboboxGroup<T = string>(props: DivProps & { items?: readonly T
 }
 
 export function ComboboxLabel(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='combobox-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
 }
 
 export function ComboboxSeparator(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div role='separator' data-slot='combobox-separator' class={cn('-mx-1 my-1 h-px bg-border', className)} {...rest} />
 }
 
 export function ComboboxChips(props: DivProps) {
   const { model, input } = useCombobox()
-  const { class: className, onClick, ...rest } = props
+  const { class: classProp, className = classProp, onClick, ...rest } = props
   return (
     <div
       data-slot='combobox-chips'
@@ -375,7 +375,7 @@ export function ComboboxChips(props: DivProps) {
 
 export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> & { children?: RenderItems<T> }) {
   const { model } = useCombobox()
-  const { children, class: className, ...rest } = props
+  const { children, class: classProp, className = classProp, ...rest } = props
   const render = () => {
     if (typeof children === 'function') return model.values().map((item, index) => children(item as T, index))
     return children ?? model.values().map(item => (
@@ -387,7 +387,7 @@ export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> &
 
 export function ComboboxChip<T = string>(props: JSX.IntrinsicElements['span'] & { value: T; showRemove?: boolean; disabled?: boolean }) {
   const { model, input } = useCombobox()
-  const { class: className, children, value, showRemove = true, disabled, ...rest } = props
+  const { class: classProp, className = classProp, children, value, showRemove = true, disabled, ...rest } = props
   return (
     <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', className)} {...rest}>
       {children ?? model.label(value)}
@@ -421,7 +421,7 @@ export function ComboboxValue<T = string>(props: ValueProps<T>) {
 
 export function ComboboxTrigger(props: ButtonProps) {
   const { model, listId, keyDown } = useCombobox()
-  const { class: className, children, onClick, onKeyDown, ...rest } = props
+  const { class: classProp, className = classProp, children, onClick, onKeyDown, ...rest } = props
   return (
     <button
       type='button' role='combobox' aria-expanded={model.open()} aria-controls={model.open() ? listId : undefined}
@@ -439,7 +439,7 @@ type ItemProps<T> = Omit<ButtonProps, 'value'> & { value: T; textValue?: string 
 export function ComboboxItem<T = string>(props: ItemProps<T>) {
   const { model } = useCombobox()
   const generated = useId()
-  const { id, class: className, children, value, textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
+  const { id, class: classProp, className = classProp, children, value, textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
   const optionId = untrack(() => id ?? generated())
   const text = () => textValue ?? (typeof children === 'string' ? children : model.label(value))
   const unregister = untrack(() => model.register({

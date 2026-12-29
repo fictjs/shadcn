@@ -31,7 +31,7 @@ function inspect(children: FictNode) {
 }
 
 export function ScrollArea(props: RootProps) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   // Preserve explicit viewport compositions, including horizontal-only areas.
   const parts = createMemo(() => inspect(props.children))
   return (
@@ -49,7 +49,7 @@ type ScrollBarProps = Omit<ScrollAreaPrimitive.ScrollAreaScrollbarProps, 'orient
 }
 
 export function ScrollBar(props: ScrollBarProps) {
-  const { class: className, orientation = 'vertical', ...rest } = props
+  const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
   // Scrollbar measurements require a real CSS layout engine, including
   // type="always". Render the content on the server and measure after mount.
   const mounted = createSignal(false)
@@ -71,6 +71,6 @@ export function ScrollBar(props: ScrollBarProps) {
 }
 
 export function ScrollAreaViewport(props: ViewportProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <ScrollAreaPrimitive.Viewport data-slot="scroll-area-viewport" tabIndex={0} class={cn('h-full w-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring/50', className)} {...rest} />
 }

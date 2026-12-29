@@ -236,7 +236,7 @@ export function RangeCalendar(props: RangeCalendarProps) {
 export function Calendar(props: CalendarProps) {
   const context = untrack(() => createCalendarScope(props))
   const {
-    class: className, children, mode, value, defaultValue, onValueChange, selected, defaultSelected, onSelect, month, defaultMonth,
+    class: classProp, className = classProp, children, mode, value, defaultValue, onValueChange, selected, defaultSelected, onSelect, month, defaultMonth,
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
@@ -277,13 +277,13 @@ export function Calendar(props: CalendarProps) {
 }
 
 export function CalendarHeader(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot="calendar-header" class={cn('mb-2 grid grid-cols-[2rem_1fr_2rem] items-center gap-1', className)} {...rest} />
 }
 
 export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffset?: number }) {
   const context = useCalendar()
-  const { class: className, children, monthOffset = 0, ...rest } = props
+  const { class: classProp, className = classProp, children, monthOffset = 0, ...rest } = props
   const renderTitle = () => {
     const { captionLayout = 'label', classNames, formatters, disableNavigation } = context.props
     const { month, monthsInYear, shift } = context.system()
@@ -331,7 +331,7 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
 
 function CalendarNavButton(props: ButtonProps & { delta: 1 | -1 }) {
   const context = useCalendar()
-  const { class: className, children, onClick, delta, disabled, ...rest } = props
+  const { class: classProp, className = classProp, children, onClick, delta, disabled, ...rest } = props
   const prev = delta < 0
   const activate = (event: MouseEvent) => {
     onClick?.(event as Parameters<NonNullable<typeof onClick>>[0])
@@ -357,7 +357,7 @@ export function CalendarNextButton(props: ButtonProps) {
 }
 
 export function CalendarDayButton(props: CalendarDayProps) {
-  const { class: className, children, day, modifiers = {}, disabled, locale, ...rest } = props
+  const { class: classProp, className = classProp, children, day, modifiers = {}, disabled, locale, ...rest } = props
   const date = () => day instanceof Date ? day : day.date
   const single = () => modifiers.selected && !(modifiers.range_start || modifiers.range_end || modifiers.range_middle)
   return (
@@ -400,7 +400,7 @@ export function CalendarDay(props: CalendarDayProps) {
 
 export function CalendarGrid(props: CalendarGridProps) {
   const context = useCalendar()
-  const { class: className, children, showOutsideDays, onDaySelect, monthOffset = 0, ...rest } = props
+  const { class: classProp, className = classProp, children, showOutsideDays, onDaySelect, monthOffset = 0, ...rest } = props
   const renderGrid = () => {
     if (children) return children
     const { classNames: styles, formatters, fixedWeeks, showWeekNumber, hidden, dayContent } = context.props

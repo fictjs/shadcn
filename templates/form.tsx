@@ -112,13 +112,13 @@ export function FormField<T>(props: FormFieldProps<T>) {
 }
 
 export function FormItem(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='form-item' class={cn('grid gap-2', className)} {...rest} />
 }
 
 export function FormLabel(props: Parameters<typeof FormPrimitive.Label>[0]) {
   const state = useFormField()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <FormPrimitive.Label
       data-slot='form-label'
@@ -138,7 +138,7 @@ type ControlProps = Parameters<typeof FormPrimitive.Control>[0] & {
 
 export function FormControl(props: ControlProps) {
   const state = useFormField()
-  const { as, asChild, children, class: className, id, onInvalid, onInput, ...rest } = props
+  const { as, asChild, children, class: classProp, className = classProp, id, onInvalid, onInput, ...rest } = props
   untrack(() => state.setControlId(id))
   onDestroy(() => state.setControlId())
   const slotProps = { name: state.name, onInput, onInvalid, ...rest } as Record<string, unknown>
@@ -152,7 +152,7 @@ export function FormControl(props: ControlProps) {
       aria-invalid={state.invalid || undefined}
       {...slotProps}
       aria-describedby={describedBy()}
-      class={cn('w-full', className)}
+      class={className}
     >{children}</Slot.Root>
   ) : (
     <FormPrimitive.Control
@@ -176,7 +176,7 @@ export function FormControl(props: ControlProps) {
 export function FormDescription(props: Omit<JSX.IntrinsicElements['span'], 'textContent'>) {
   const state = useFormField()
   const generated = useId()
-  const { class: className, id, ...rest } = props
+  const { class: classProp, className = classProp, id, ...rest } = props
   const descriptionId = untrack(() => state.register(false, id, generated()))
   return <FormPrimitive.Message data-slot='form-description' id={descriptionId} class={cn('block text-sm text-muted-foreground', className)} {...rest} />
 }
@@ -184,7 +184,7 @@ export function FormDescription(props: Omit<JSX.IntrinsicElements['span'], 'text
 export function FormMessage(props: Parameters<typeof FormPrimitive.Message>[0]) {
   const state = useFormField()
   const generated = useId()
-  const { class: className, children, id, ...rest } = props
+  const { class: classProp, className = classProp, children, id, ...rest } = props
   const messageId = untrack(() => state.register(true, id, generated()))
   const message = () => state.error?.message || children
   return message() || props.match ? (

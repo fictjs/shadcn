@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "src/components/ui/skeleton.tsx",
-      "content": "import type { JSX } from 'fict'\nimport { cn } from '@/lib/cn'\n\ntype SkeletonProps = JSX.IntrinsicElements['div']\n\nexport function Skeleton(props: SkeletonProps) {\n  const { class: className, ...rest } = props\n  return (\n    <div\n      aria-hidden='true'\n      data-slot='skeleton'\n      class={cn('animate-pulse rounded-md bg-muted', className)}\n      {...rest}\n    />\n  )\n}\n",
+      "content": "import type { JSX } from 'fict'\nimport { cn } from '@/lib/cn'\n\ntype SkeletonProps = JSX.IntrinsicElements['div']\n\nexport function Skeleton(props: SkeletonProps) {\n  const { class: classProp, className = classProp, ...rest } = props\n  return (\n    <div\n      aria-hidden='true'\n      data-slot='skeleton'\n      class={cn('animate-pulse rounded-md bg-muted', className)}\n      {...rest}\n    />\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

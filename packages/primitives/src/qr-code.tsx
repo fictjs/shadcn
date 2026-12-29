@@ -11,6 +11,7 @@ export interface QRCodeProps {
   title?: string
   'aria-label'?: string
   class?: string
+  className?: string
   id?: string
 }
 
@@ -40,7 +41,7 @@ export function QRCode(props: QRCodeProps): FictNode {
     xmlns: 'http://www.w3.org/2000/svg',
     'data-slot': 'qr-code', role: 'img',
     'aria-label': prop(() => props['aria-label'] ?? props.title ?? 'QR code'),
-    id: prop(() => props.id), class: prop(() => props.class),
+    id: prop(() => props.id), class: prop(() => props.className ?? props.class),
     width: size, height: size, viewBox: prop(() => shape().viewBox),
     'shape-rendering': 'crispEdges',
     children: [

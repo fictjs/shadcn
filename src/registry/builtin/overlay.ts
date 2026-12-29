@@ -24,17 +24,18 @@ export const DialogTrigger = DialogPrimitive.Trigger
 
 type GenericProps = {
   class?: string
+  className?: string
   children?: FictNode
   [key: string]: unknown
 }
 
 export function DialogOverlay(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
 }
 
 export function DialogContent(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
-  const { class: className, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <DialogOverlay />
@@ -56,12 +57,12 @@ export function DialogContent(props: GenericProps & { showCloseButton?: boolean;
 }
 
 export function DialogHeader(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...rest} />
 }
 
 export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
-  const { class: className, children, showCloseButton = false, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, children, showCloseButton = false, closeLabel = 'Close', ...rest } = props
   return (
     <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...rest}>
       {children}
@@ -71,12 +72,12 @@ export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; 
 }
 
 export function DialogTitle(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Title class={cn('text-lg font-semibold leading-none tracking-tight', className)} {...rest} />
 }
 
 export function DialogDescription(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Description class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 
@@ -87,7 +88,7 @@ export const DialogClose = DialogPrimitive.Close
   },
   {
     name: 'alert-dialog',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Alert dialog wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -107,6 +108,7 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 
 type GenericProps = {
   class?: string
+  className?: string
   children?: FictNode
   [key: string]: unknown
 }
@@ -120,12 +122,12 @@ type AlertDialogActionProps = GenericProps & {
 }
 
 export function AlertDialogOverlay(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
 }
 
 export function AlertDialogContent(props: AlertDialogContentProps) {
-  const { class: className, children, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, children, size = 'default', ...rest } = props
   return (
     <>
       <AlertDialogOverlay />
@@ -144,37 +146,37 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
 }
 
 export function AlertDialogHeader(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
 }
 
 export function AlertDialogFooter(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)} {...rest} />
 }
 
 export function AlertDialogTitle(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Title class={cn('text-lg font-semibold', className)} {...rest} />
 }
 
 export function AlertDialogDescription(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Description class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function AlertDialogMedia(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('mb-2 flex size-10 items-center justify-center rounded-full bg-muted [&_svg]:size-5', className)} {...rest} />
 }
 
 export function AlertDialogAction(props: AlertDialogActionProps) {
-  const { class: className, variant = 'default', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', ...rest } = props
   return <AlertDialogPrimitive.Action class={cn(buttonVariants({ variant }), className)} {...rest} />
 }
 
 export function AlertDialogCancel(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Cancel class={cn(buttonVariants({ variant: 'outline' }), className)} {...rest} />
 }
 `,
@@ -204,7 +206,7 @@ export const PopoverClose = PopoverPrimitive.Close
 type PopoverContentProps = Parameters<typeof PopoverPrimitive.Content>[0]
 
 export function PopoverContent(props: PopoverContentProps) {
-  const { class: className, sideOffset = 4, ...rest } = props
+  const { class: classProp, className = classProp, sideOffset = 4, ...rest } = props
   return (
     <PopoverPrimitive.Content
       sideOffset={sideOffset}
@@ -215,17 +217,17 @@ export function PopoverContent(props: PopoverContentProps) {
 }
 
 export function PopoverHeader(props: PopoverContentProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('flex flex-col gap-1', className)} {...rest} />
 }
 
 export function PopoverTitle(props: PopoverContentProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <h4 class={cn('font-medium leading-none', className)} {...rest} />
 }
 
 export function PopoverDescription(props: PopoverContentProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <p class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 `,
@@ -255,7 +257,7 @@ export const TooltipTriggerEl = TooltipPrimitive.Trigger
 type TooltipContentProps = Parameters<typeof TooltipPrimitive.Content>[0]
 
 export function TooltipContent(props: TooltipContentProps) {
-  const { class: className, sideOffset = 4, ...rest } = props
+  const { class: classProp, className = classProp, sideOffset = 4, ...rest } = props
   return (
     <TooltipPrimitive.Content
       sideOffset={sideOffset}
@@ -290,7 +292,7 @@ export const HoverCardPortal = HoverCardPrimitive.Portal
 type HoverCardContentProps = Parameters<typeof HoverCardPrimitive.Content>[0]
 
 export function HoverCardContent(props: HoverCardContentProps) {
-  const { class: className, align = 'center', sideOffset = 4, ...rest } = props
+  const { class: classProp, className = classProp, align = 'center', sideOffset = 4, ...rest } = props
   return (
     <HoverCardPrimitive.Content
       align={align}
@@ -346,6 +348,7 @@ export const SheetClose = DialogPrimitive.Close
 
 type GenericProps = {
   class?: string
+  className?: string
   children?: FictNode
   [key: string]: unknown
 }
@@ -353,12 +356,12 @@ type GenericProps = {
 type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { showCloseButton?: boolean; closeLabel?: string }
 
 export function SheetOverlay(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-black/80', className)} {...rest} />
 }
 
 export function SheetContent(props: SheetContentProps) {
-  const { class: className, children, side = 'right', showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, children, side = 'right', showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <SheetOverlay />
@@ -375,22 +378,22 @@ export function SheetContent(props: SheetContentProps) {
 }
 
 export function SheetHeader(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
 }
 
 export function SheetFooter(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', className)} {...rest} />
 }
 
 export function SheetTitle(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Title class={cn('text-lg font-semibold text-foreground', className)} {...rest} />
 }
 
 export function SheetDescription(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Description class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 `,

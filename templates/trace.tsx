@@ -3,14 +3,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { cn } from '@/lib/cn'
 
 export function Trace(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='trace' class={cn('flex w-full min-w-0 flex-col gap-2 text-sm', className)} {...rest} />
 }
 
 type LineProps = JSX.IntrinsicElements['span'] & { status?: 'running' | 'pending' | 'error' }
 
 export function TraceLine(props: LineProps) {
-  const { status, class: className, ...rest } = props
+  const { status, class: classProp, className = classProp, ...rest } = props
   return (
     <span
       data-slot='trace-line'
@@ -27,27 +27,27 @@ export function TraceLine(props: LineProps) {
 }
 
 export function TraceIcon(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='trace-icon' aria-hidden='true' class={cn('inline-flex shrink-0 items-center justify-center [&_svg]:size-4', className)} {...rest} />
 }
 
 export function TraceTitle(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='trace-title' class={cn('truncate font-medium motion-safe:group-data-[status=running]/trace-line:animate-pulse', className)} {...rest} />
 }
 
 export function TraceDescription(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='trace-description' class={cn('shrink-0 text-xs tabular-nums opacity-80', className)} {...rest} />
 }
 
 export function TraceCollapsible(props: Parameters<typeof Collapsible>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Collapsible data-slot='trace-collapsible' class={cn('min-w-0', className)} {...rest} />
 }
 
 export function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrigger>[0]) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <CollapsibleTrigger
       data-slot='trace-collapsible-trigger'
@@ -63,7 +63,7 @@ export function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrig
 }
 
 export function TraceCollapsibleContent(props: Parameters<typeof CollapsibleContent>[0]) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <CollapsibleContent data-slot='trace-collapsible-content' class='min-w-0 overflow-hidden' {...rest}>
       <div data-slot='trace-collapsible-content-inner' class={cn('ms-2 border-s py-1 ps-4 text-muted-foreground wrap-break-word', className)}>

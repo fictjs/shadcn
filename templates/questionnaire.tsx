@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 type ButtonOptions = Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'size' | 'variant'>
 
 export function Questionnaire(props: Parameters<typeof Primitive.Root>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Root
       data-slot='questionnaire'
@@ -17,7 +17,7 @@ export function Questionnaire(props: Parameters<typeof Primitive.Root>[0]) {
 }
 
 export function QuestionnaireProgress(props: Parameters<typeof Primitive.Progress>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Progress
       data-slot='questionnaire-progress'
@@ -28,7 +28,7 @@ export function QuestionnaireProgress(props: Parameters<typeof Primitive.Progres
 }
 
 export function QuestionnaireItem(props: Parameters<typeof Primitive.Item>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Item
       data-slot='questionnaire-item'
@@ -39,7 +39,7 @@ export function QuestionnaireItem(props: Parameters<typeof Primitive.Item>[0]) {
 }
 
 export function QuestionnaireTitle(props: Parameters<typeof Primitive.Title>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Title
       data-slot='questionnaire-title'
@@ -50,7 +50,7 @@ export function QuestionnaireTitle(props: Parameters<typeof Primitive.Title>[0])
 }
 
 export function QuestionnaireDescription(props: Parameters<typeof Primitive.Description>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Description
       data-slot='questionnaire-description'
@@ -61,7 +61,7 @@ export function QuestionnaireDescription(props: Parameters<typeof Primitive.Desc
 }
 
 export function QuestionnaireChoices(props: Parameters<typeof Primitive.Choices>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Choices
       data-slot='questionnaire-choices'
@@ -72,7 +72,7 @@ export function QuestionnaireChoices(props: Parameters<typeof Primitive.Choices>
 }
 
 export function QuestionnaireChoiceDescription(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <span
       data-slot='questionnaire-choice-description'
@@ -83,7 +83,7 @@ export function QuestionnaireChoiceDescription(props: JSX.IntrinsicElements['spa
 }
 
 export function QuestionnaireInput(props: Parameters<typeof Primitive.Input>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Input
       data-slot='questionnaire-input'
@@ -94,7 +94,7 @@ export function QuestionnaireInput(props: Parameters<typeof Primitive.Input>[0])
 }
 
 export function QuestionnaireError(props: Parameters<typeof Primitive.Error>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Error
       data-slot='questionnaire-error'
@@ -105,7 +105,7 @@ export function QuestionnaireError(props: Parameters<typeof Primitive.Error>[0])
 }
 
 export function QuestionnaireActions(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div
       data-slot='questionnaire-actions'
@@ -116,7 +116,7 @@ export function QuestionnaireActions(props: JSX.IntrinsicElements['div']) {
 }
 
 export function QuestionnairePrevious(props: Parameters<typeof Primitive.Previous>[0] & ButtonOptions) {
-  const { size = 'sm', variant = 'outline', class: className, ...rest } = props
+  const { size = 'sm', variant = 'outline', class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Previous
       data-slot='questionnaire-previous'
@@ -127,7 +127,7 @@ export function QuestionnairePrevious(props: Parameters<typeof Primitive.Previou
 }
 
 export function QuestionnaireSkip(props: Parameters<typeof Primitive.Skip>[0] & ButtonOptions) {
-  const { size = 'sm', variant = 'ghost', class: className, ...rest } = props
+  const { size = 'sm', variant = 'ghost', class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Skip
       data-slot='questionnaire-skip'
@@ -138,7 +138,7 @@ export function QuestionnaireSkip(props: Parameters<typeof Primitive.Skip>[0] & 
 }
 
 export function QuestionnaireNext(props: Parameters<typeof Primitive.Next>[0] & ButtonOptions) {
-  const { size = 'sm', variant = 'default', class: className, ...rest } = props
+  const { size = 'sm', variant = 'default', class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Next
       data-slot='questionnaire-next'
@@ -149,7 +149,7 @@ export function QuestionnaireNext(props: Parameters<typeof Primitive.Next>[0] & 
 }
 
 export function QuestionnaireSubmit(props: Parameters<typeof Primitive.Submit>[0] & ButtonOptions) {
-  const { size = 'sm', variant = 'default', class: className, ...rest } = props
+  const { size = 'sm', variant = 'default', class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Submit
       data-slot='questionnaire-submit'
@@ -160,7 +160,7 @@ export function QuestionnaireSubmit(props: Parameters<typeof Primitive.Submit>[0
 }
 
 export function QuestionnaireChoice(props: Parameters<typeof Primitive.Choice>[0]) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <Primitive.Choice
       data-slot='questionnaire-choice'

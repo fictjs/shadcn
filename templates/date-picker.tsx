@@ -22,6 +22,7 @@ type PickerOptions<T> = {
   required?: boolean
   closeOnSelect?: boolean
   class?: string
+  className?: string
   id?: string
   dir?: 'ltr' | 'rtl'
   'aria-label'?: string
@@ -114,7 +115,7 @@ export function DatePicker(props: DatePickerProps | (DateRangePickerProps & { mo
         <PopoverTrigger type="button" data-slot="date-picker" id={props.id} disabled={props.disabled}
             aria-label={props['aria-label']} aria-invalid={props['aria-invalid']} aria-describedby={props['aria-describedby']}
             dir={props.dir}
-            class={cn(buttonVariants({ variant: 'outline' }), 'justify-start gap-2 text-start font-normal', !state.start() && 'text-muted-foreground', props.class)}>
+            class={cn(buttonVariants({ variant: 'outline' }), 'justify-start gap-2 text-start font-normal', !state.start() && 'text-muted-foreground', props.className ?? props.class)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4 shrink-0" aria-hidden="true">
               <rect x="3" y="5" width="18" height="16" rx="2" />
               <path d="M7 3v5M17 3v5M3 11h18" />

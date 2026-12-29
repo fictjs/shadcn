@@ -44,7 +44,7 @@ function useCommand() {
 export function Command(props: CommandProps) {
   const id = useId()
   const scope = untrack(() => createScope(props, id()))
-  const { class: className, value, defaultValue, query, defaultQuery, onValueChange, onQueryChange,
+  const { class: classProp, className = classProp, value, defaultValue, query, defaultQuery, onValueChange, onQueryChange,
     label, filter, shouldFilter, loop, vimBindings = true, children, ...rest } = props
   return (
     <CommandContext.Provider value={scope}>
@@ -70,7 +70,7 @@ export function CommandDialog(props: CommandDialogProps) {
   const outer = useContext(CommandContext)
   const id = useId()
   const scope = untrack(() => outer ?? createScope({}, id()))
-  const { class: className, children, title, description = 'Search for a command to run.',
+  const { class: classProp, className = classProp, children, title, description = 'Search for a command to run.',
     showCloseButton = false, defaultOpen, open: controlledOpen, onOpenChange, modal = true, ...rest } = props
   if (untrack(() => defaultOpen === true)) scope.setOpen(true)
   const open = () => typeof props.open === 'function' ? props.open() : props.open ?? scope.open()
@@ -139,7 +139,7 @@ type InputProps = Omit<Input, 'value'> & {
 
 export function CommandInput(props: InputProps) {
   const { model, listId } = useCommand()
-  const { class: className, onInput, onValueChange, onKeyDown, value, ...rest } = props
+  const { class: classProp, className = classProp, onInput, onValueChange, onKeyDown, value, ...rest } = props
   const current = () => typeof props.value === 'function' ? props.value() : props.value ?? model.query()
   createEffect(() => {
     const external = typeof props.value === 'function' ? props.value() : props.value
@@ -184,7 +184,7 @@ export function CommandInput(props: InputProps) {
 
 export function CommandList(props: Div) {
   const scope = useCommand()
-  const { id, class: className, ...rest } = props
+  const { id, class: classProp, className = classProp, ...rest } = props
   untrack(() => { if (id) scope.setListId(id) })
   return <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', className)} {...rest} />
 }
@@ -202,7 +202,7 @@ export function CommandItem(props: ItemProps) {
   const close = useContext(DialogContext)
   const group = useContext(GroupContext)
   const generated = useId()
-  const { class: className, children, value, textValue, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, ...rest } = props
+  const { class: classProp, className = classProp, children, value, textValue, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, ...rest } = props
   const model = scope.model
   const record: CommandRecord = {
     id: untrack(() => id ?? generated()),
@@ -244,7 +244,7 @@ export function CommandGroup(props: Div & { heading?: FictNode; forceMount?: boo
   const generated = useId()
   const id = untrack(() => generated())
   const { model } = useCommand()
-  const { class: className, heading, children, forceMount, ...rest } = props
+  const { class: classProp, className = classProp, heading, children, forceMount, ...rest } = props
   return (
     <GroupContext.Provider value={id}>
       <div role="group" data-slot="command-group" aria-labelledby={heading ? id : undefined}
@@ -258,7 +258,7 @@ export function CommandGroup(props: Div & { heading?: FictNode; forceMount?: boo
 
 export function CommandEmpty(props: Div) {
   const { model } = useCommand()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   const ready = createSignal(false)
   onMount(() => ready(true))
   return ready() && !model.hasMatches()
@@ -267,16 +267,16 @@ export function CommandEmpty(props: Div) {
 }
 
 export function CommandSeparator(props: Div) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div role="separator" data-slot="command-separator" class={cn('my-1 h-px bg-border', className)} {...rest} />
 }
 
 export function CommandContent(props: Div) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot="command-content" class={cn('overflow-hidden rounded-lg border bg-popover shadow-md', className)} {...rest} />
 }
 
 export function CommandShortcut(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot="command-shortcut" class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }

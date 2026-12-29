@@ -12,7 +12,7 @@ export type TimePickerProps = Omit<JSX.IntrinsicElements['input'], 'type' | 'val
 
 export function TimePicker(props: TimePickerProps) {
   const {
-    class: className, value, defaultValue, precision = 'minute', step, onInput, onValueChange, ref, ...rest
+    class: classProp, className = classProp, value, defaultValue, precision = 'minute', step, onInput, onValueChange, ref, ...rest
   } = props
   const initial = untrack(() => props.defaultValue ?? '')
   const local = createSignal(initial)

@@ -8,7 +8,7 @@ type DivProps = JSX.IntrinsicElements['div']
 type AddonProps = DivProps & { align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end' }
 
 export function InputGroup(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div data-slot="input-group" role="group"
       class={cn(
@@ -21,7 +21,7 @@ export function InputGroup(props: DivProps) {
 }
 
 export function InputGroupAddon(props: AddonProps) {
-  const { class: className, align = 'inline-start', onClick, ...rest } = props
+  const { class: classProp, className = classProp, align = 'inline-start', onClick, ...rest } = props
   return (
     <div role="group" data-slot="input-group-addon" data-align={align}
       class={cn(
@@ -42,22 +42,22 @@ export function InputGroupAddon(props: AddonProps) {
 }
 
 export function InputGroupInput(props: JSX.IntrinsicElements['input']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Input data-slot="input-group-control" class={cn('min-w-0 flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0', className)} {...rest} />
 }
 
 export function InputGroupButton(props: ButtonProps) {
-  const { class: className, variant = 'ghost', size = 'xs', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'ghost', size = 'xs', ...rest } = props
   if (rest.asChild) return <Button variant={variant} size={size} class={cn('shadow-none', className)} {...rest} />
   return <Button type="button" variant={variant} size={size} class={cn('shadow-none', className)} {...rest} />
 }
 
 export function InputGroupText(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span class={cn('flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none', className)} {...rest} />
 }
 
 export function InputGroupTextarea(props: JSX.IntrinsicElements['textarea']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Textarea data-slot="input-group-control" class={cn('min-w-0 flex-1 resize-none rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0', className)} {...rest} />
 }

@@ -54,12 +54,12 @@ export type ButtonProps = VariantProps<typeof buttonVariants> & (
 
 export function Button(props: ButtonProps) {
   if (props.asChild) {
-    const { asChild, class: className, variant, size, ...rest } = props
+    const { asChild, class: classProp, className = classProp, variant, size, ...rest } = props
     const classValue = cn(buttonVariants({ variant, size }), className)
     return <Slot.Root class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
   }
 
-  const { asChild, class: className, variant, size, ...rest } = props
+  const { asChild, class: classProp, className = classProp, variant, size, ...rest } = props
   const classValue = cn(buttonVariants({ variant, size }), className)
   return <button class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
 }
@@ -67,7 +67,7 @@ export function Button(props: ButtonProps) {
 export { buttonVariants }
 
 export function LinkButton(props: JSX.IntrinsicElements['a'] & VariantProps<typeof buttonVariants>) {
-  const { class: className, variant = 'default', size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
   return <a data-slot='button' data-variant={variant} data-size={size} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
 }
 `,
@@ -116,12 +116,12 @@ export type BadgeProps = VariantProps<typeof badgeVariants> & (
 
 export function Badge(props: BadgeProps) {
   if (props.asChild) {
-    const { asChild, class: className, variant = 'default', ...rest } = props
+    const { asChild, class: classProp, className = classProp, variant = 'default', ...rest } = props
     const classValue = cn(badgeVariants({ variant }), className)
     return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest} />
   }
 
-  const { asChild, class: className, variant = 'default', ...rest } = props
+  const { asChild, class: classProp, className = classProp, variant = 'default', ...rest } = props
   const classValue = cn(badgeVariants({ variant }), className)
   return <span class={classValue} data-slot='badge' data-variant={variant} {...rest} />
 }
@@ -150,37 +150,37 @@ type ParagraphProps = JSX.IntrinsicElements['p']
 type CardProps = DivProps & { size?: 'default' | 'sm' }
 
 export function Card(props: CardProps) {
-  const { class: className, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', ...rest } = props
   return <div data-slot='card' data-size={size} class={cn('cn-card group/card flex min-w-0 flex-col gap-(--card-spacing) rounded-xl border bg-card py-(--card-spacing) text-sm text-card-foreground shadow-sm has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0', size === 'sm' ? '[--card-spacing:--spacing(3)]' : '[--card-spacing:--spacing(4)]', className)} {...rest} />
 }
 
 export function CardHeader(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='card-header' class={cn('cn-card-header group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)', className)} {...rest} />
 }
 
 export function CardTitle(props: HeadingProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <h3 data-slot='card-title' class={cn('cn-card-title cn-font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm', className)} {...rest} />
 }
 
 export function CardDescription(props: ParagraphProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <p data-slot='card-description' class={cn('cn-card-description text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function CardAction(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='card-action' class={cn('cn-card-action col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)} {...rest} />
 }
 
 export function CardContent(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='card-content' class={cn('cn-card-content px-(--card-spacing)', className)} {...rest} />
 }
 
 export function CardFooter(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='card-footer' class={cn('cn-card-footer flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)', className)} {...rest} />
 }
 `,
@@ -189,7 +189,7 @@ export function CardFooter(props: DivProps) {
   },
   {
     name: 'separator',
-    version: '0.6.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Visual separator based on primitives',
     dependencies: ['@fictjs/radix-ui'],
@@ -205,13 +205,14 @@ type SeparatorRootProps = Parameters<typeof SeparatorPrimitive.Root>[0]
 
 type SeparatorProps = {
   class?: string
+  className?: string
   orientation?: SeparatorRootProps['orientation']
   decorative?: SeparatorRootProps['decorative']
   [key: string]: unknown
 }
 
 export function Separator(props: SeparatorProps) {
-  const { class: className, orientation = 'horizontal', decorative = true, ...rest } = props
+  const { class: classProp, className = classProp, orientation = 'horizontal', decorative = true, ...rest } = props
   const vertical = () => (typeof orientation === 'function' ? orientation() : orientation) === 'vertical'
   return (
     <SeparatorPrimitive.Root
@@ -228,7 +229,7 @@ export function Separator(props: SeparatorProps) {
   },
   {
     name: 'avatar',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Avatar primitives with badges, sizes, and groups',
     dependencies: ['@fictjs/radix-ui'],
@@ -243,6 +244,7 @@ import { cn } from '${context.imports.cn}'
 
 type GenericProps = {
   class?: string
+  className?: string
   children?: FictNode
   [key: string]: unknown
 }
@@ -252,7 +254,7 @@ type AvatarProps = GenericProps & {
 }
 
 export function Avatar(props: AvatarProps) {
-  const { class: className, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', ...rest } = props
   return (
     <AvatarPrimitive.Root
       data-slot='avatar'
@@ -268,27 +270,27 @@ export function Avatar(props: AvatarProps) {
 }
 
 export function AvatarImage(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AvatarPrimitive.Image data-slot='avatar-image' class={cn('aspect-square size-full rounded-full object-cover', className)} {...rest} />
 }
 
 export function AvatarFallback(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <AvatarPrimitive.Fallback data-slot='avatar-fallback' class={cn('flex size-full items-center justify-center rounded-full bg-muted text-sm group-data-[size=sm]/avatar:text-xs', className)} {...rest} />
 }
 
 export function AvatarBadge(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='avatar-badge' class={cn('absolute bottom-0 right-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', className)} {...rest} />
 }
 
 export function AvatarGroup(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='avatar-group' class={cn('flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background', className)} {...rest} />
 }
 
 export function AvatarGroupCount(props: GenericProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='avatar-group-count' class={cn('relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs ring-2 ring-background [&_svg]:size-4', className)} {...rest} />
 }
 `,
@@ -314,7 +316,7 @@ export const AspectRatio = AspectRatioPrimitive.Root
   },
   {
     name: 'skeleton',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Skeleton placeholder',
     dependencies: [],
@@ -328,7 +330,7 @@ import { cn } from '${context.imports.cn}'
 type SkeletonProps = JSX.IntrinsicElements['div']
 
 export function Skeleton(props: SkeletonProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div
       aria-hidden='true'
@@ -344,7 +346,7 @@ export function Skeleton(props: SkeletonProps) {
   },
   {
     name: 'label',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Form label wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -359,7 +361,7 @@ import { cn } from '${context.imports.cn}'
 type LabelProps = Parameters<typeof LabelPrimitive.Root>[0]
 
 export function Label(props: LabelProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <LabelPrimitive.Root class={cn('text-sm font-medium leading-none', className)} {...rest} />
 }
 `,
@@ -368,7 +370,7 @@ export function Label(props: LabelProps) {
   },
   {
     name: 'input',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Styled text input',
     dependencies: [],
@@ -382,7 +384,7 @@ import { cn } from '${context.imports.cn}'
 type InputProps = JSX.IntrinsicElements['input']
 
 export function Input(props: InputProps) {
-  const { class: className, type = 'text', ...rest } = props
+  const { class: classProp, className = classProp, type = 'text', ...rest } = props
   return (
     <input
       type={type}
@@ -400,7 +402,7 @@ export function Input(props: InputProps) {
   },
   {
     name: 'textarea',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Styled textarea',
     dependencies: [],
@@ -414,7 +416,7 @@ import { cn } from '${context.imports.cn}'
 type TextareaProps = JSX.IntrinsicElements['textarea']
 
 export function Textarea(props: TextareaProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <textarea
       class={cn(

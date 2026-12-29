@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 type DivProps = JSX.IntrinsicElements['div']
 
 export function ExampleWrapper(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div class="w-full bg-muted dark:bg-background">
       <div data-slot="example-wrapper"
@@ -15,7 +15,7 @@ export function ExampleWrapper(props: DivProps) {
 }
 
 export function Example(props: DivProps & { containerClassName?: string }) {
-  const { title, children, class: className, containerClassName, ...rest } = props
+  const { title, children, class: classProp, className = classProp, containerClassName, ...rest } = props
   return (
     <div data-slot="example"
       class={cn('mx-auto flex w-full max-w-lg min-w-0 flex-col gap-1 self-stretch lg:max-w-none', containerClassName)}

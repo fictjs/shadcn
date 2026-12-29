@@ -1,4 +1,6 @@
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, useFormField } from '@/components/ui/form'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Switch } from '@/components/ui/switch'
 import { Input } from '@/components/ui/input'
 
 function State() {
@@ -26,6 +28,14 @@ export default function FormTest() {
           <FormMessage />
           <State />
         </FormItem>
+      </FormField>
+      <FormField name="alerts">
+        <FormLabel>Alerts</FormLabel>
+        <FormControl class="outline-offset-2"><Checkbox class="rounded-lg" /></FormControl>
+      </FormField>
+      <FormField name="updates">
+        <FormLabel>Updates</FormLabel>
+        <FormControl><Switch /></FormControl>
       </FormField>
       <button type="submit">Save</button>
     </Form>

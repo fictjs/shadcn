@@ -111,7 +111,7 @@ function DrawerSurface(props: DrawerContentProps) {
   const enabled = () => options.dismissible !== false && !options.disablePointerDismissal
   const withStops = () => !!options.snapPoints?.length
   const handle = () => options.showSwipeHandle ?? vertical
-  const { class: className, style, children, onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
+  const { class: classProp, className = classProp, style, children, onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
     onLostPointerCapture, onClickCapture, onEscapeKeyDown, onInteractOutside, ...rest } = props
   let drag: Drag | undefined
   let ignoreClick = false
@@ -221,7 +221,7 @@ export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { chi
   const direction = useContext(DrawerDirectionContext)
   const state = useDrawer()
   const vertical = direction === 'top' || direction === 'bottom'
-  const { class: className, children, onKeyDown, onClick, ...rest } = props
+  const { class: classProp, className = classProp, children, onKeyDown, onClick, ...rest } = props
   return (
     <button type="button" aria-label={state.options.snapPoints?.length ? 'Change drawer size' : 'Close drawer'}
       disabled={!state.options.snapPoints?.length && (state.options.dismissible === false || state.options.disablePointerDismissal)}

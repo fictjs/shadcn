@@ -112,7 +112,7 @@ const positions: Record<ToastPosition, string> = {
 
 export function ToastViewport(props: ViewportProps) {
   const context = useToastContext()
-  const { class: className, children, visibleToasts, position: placement, label, hotkey, ref, ...rest } = props
+  const { class: classProp, className = classProp, children, visibleToasts, position: placement, label, hotkey, ref, ...rest } = props
   const items = (position: ToastPosition) => {
     const rows = context.rows().filter(row => (row.position ?? placement ?? context.props.position ?? 'bottom-right') === position)
     return visibleToasts && visibleToasts > 0 ? rows.slice(-visibleToasts) : rows
@@ -194,7 +194,7 @@ export function Toast(props: ToastProps) {
   const parent = useContext(ItemContext)
   const localOpen = createSignal(props.defaultOpen ?? true)
   const {
-    class: className, title, description, action, open, defaultOpen, variant: supplied, toast: record,
+    class: classProp, className = classProp, title, description, action, open, defaultOpen, variant: supplied, toast: record,
     children, onOpenChange, onKeyDown, onPointerDown, onPointerUp, onPointerEnter, onPointerLeave,
     onFocus, onBlur, ...rest
   } = props
@@ -283,19 +283,19 @@ export function Toast(props: ToastProps) {
 }
 
 export function ToastContent(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot="toast-content" class={cn('grid min-w-0 flex-1 gap-1 [overflow-wrap:anywhere]', className)} {...rest} />
 }
 
 export function ToastTitle(props: DivProps) {
   const row = useContext(ItemContext)
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return <div data-slot="toast-title" class={cn('text-sm font-semibold', className)} {...rest}>{children ?? row?.item()?.title}</div>
 }
 
 export function ToastDescription(props: DivProps) {
   const row = useContext(ItemContext)
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return <div data-slot="toast-description" class={cn('text-sm text-muted-foreground', className)} {...rest}>{children ?? row?.item()?.description}</div>
 }
 
@@ -303,7 +303,7 @@ export function ToastAction(props: ButtonProps & { action?: ToastActionRecord; a
   const row = useContext(ItemContext)
   const context = useContext(ToastContext)
   const pending = createSignal(false)
-  const { class: className, action, altText, cancel, children, onClick, ...rest } = props
+  const { class: classProp, className = classProp, action, altText, cancel, children, onClick, ...rest } = props
   const current = () => {
     const value = action ?? (cancel ? row?.item()?.cancel : row?.item()?.action)
     return isActionRecord(value) ? value : undefined
@@ -346,7 +346,7 @@ export function ToastAction(props: ButtonProps & { action?: ToastActionRecord; a
 
 export function ToastClose(props: ButtonProps) {
   const context = useContext(ItemContext)
-  const { class: className, children, onClick, ...rest } = props
+  const { class: classProp, className = classProp, children, onClick, ...rest } = props
   return context?.item()?.dismissible === false ? null : (
     <button type="button" aria-label="Dismiss" data-slot="toast-close"
       class={cn('inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-md text-foreground/70 hover:text-foreground focus-visible:ring-2', className)}
@@ -368,6 +368,7 @@ export interface ToasterProps extends ToastProviderProps {
   visibleToasts?: number
   container?: Element | DocumentFragment | null
   class?: string
+  className?: string
   theme?: 'light' | 'dark' | 'system'
   richColors?: boolean
   dir?: 'ltr' | 'rtl'
@@ -375,7 +376,7 @@ export interface ToasterProps extends ToastProviderProps {
 
 export function Toaster(props: ToasterProps) {
   const parent = useContext(ToastContext)
-  const { children, class: className, dir, theme, container, richColors, visibleToasts, ...options } = props
+  const { children, class: classProp, className = classProp, dir, theme, container, richColors, visibleToasts, ...options } = props
   return (
     <ToastProvider {...options} toastManager={props.toastManager ?? props.toaster ?? parent?.manager ?? toast}>
       {children}

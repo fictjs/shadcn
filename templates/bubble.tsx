@@ -21,12 +21,12 @@ const bubbleVariants = cva('group/bubble relative flex w-fit min-w-0 max-w-full 
 })
 
 export function BubbleGroup(props: Box) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='bubble-group' class={cn('flex min-w-0 flex-col gap-1.5', className)} {...rest} />
 }
 
 export function Bubble(props: Box & VariantProps<typeof bubbleVariants> & { align?: Align }) {
-  const { class: className, variant = 'default', align = 'start', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', align = 'start', ...rest } = props
   return (
     <div
       data-slot='bubble'
@@ -39,14 +39,14 @@ export function Bubble(props: Box & VariantProps<typeof bubbleVariants> & { alig
 }
 
 export function BubbleContent(props: Box & { asChild?: boolean }) {
-  const { class: className, asChild, ...rest } = props
+  const { class: classProp, className = classProp, asChild, ...rest } = props
   const styles = cn('w-fit max-w-full min-w-0 overflow-hidden px-3.5 py-2 text-start wrap-break-word', className)
   if (asChild) return <Slot.Root data-slot='bubble-content' class={styles} {...rest} />
   return <div data-slot='bubble-content' class={styles} {...rest} />
 }
 
 export function BubbleReactions(props: Box & { side?: 'top' | 'bottom'; align?: Align }) {
-  const { side = 'bottom', align = 'end', class: className, ...rest } = props
+  const { side = 'bottom', align = 'end', class: classProp, className = classProp, ...rest } = props
   return (
     <div
       data-slot='bubble-reactions'

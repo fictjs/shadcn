@@ -10,7 +10,7 @@ type AttachmentProps = JSX.IntrinsicElements['div'] & {
 }
 
 export function Attachment(props: AttachmentProps) {
-  const { state = 'done', size = 'default', orientation = 'horizontal', class: className, ...rest } = props
+  const { state = 'done', size = 'default', orientation = 'horizontal', class: classProp, className = classProp, ...rest } = props
   return (
     <div
       data-slot='attachment'
@@ -31,12 +31,12 @@ export function Attachment(props: AttachmentProps) {
 }
 
 export function AttachmentGroup(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='attachment-group' class={cn('flex min-w-0 snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-1 *:snap-start', className)} {...rest} />
 }
 
 export function AttachmentMedia(props: JSX.IntrinsicElements['div'] & { variant?: 'icon' | 'image' }) {
-  const { variant = 'icon', class: className, ...rest } = props
+  const { variant = 'icon', class: classProp, className = classProp, ...rest } = props
   return (
     <div
       data-slot='attachment-media'
@@ -52,22 +52,22 @@ export function AttachmentMedia(props: JSX.IntrinsicElements['div'] & { variant?
 }
 
 export function AttachmentContent(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='attachment-content' class={cn('max-w-full min-w-0 flex-1', className)} {...rest} />
 }
 
 export function AttachmentTitle(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='attachment-title' class={cn('block truncate font-medium motion-safe:group-data-[state=uploading]/attachment:animate-pulse motion-safe:group-data-[state=processing]/attachment:animate-pulse', className)} {...rest} />
 }
 
 export function AttachmentDescription(props: JSX.IntrinsicElements['span']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='attachment-description' class={cn('block truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive', className)} {...rest} />
 }
 
 export function AttachmentActions(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='attachment-actions' class={cn('relative z-20 flex shrink-0 items-center gap-1', className)} {...rest} />
 }
 
@@ -81,11 +81,11 @@ type TriggerProps =
   | (Parameters<typeof Slot.Root>[0] & { asChild: true })
 
 export function AttachmentTrigger(props: TriggerProps) {
-  const styles = cn('absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring', props.class)
+  const styles = cn('absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring', props.className ?? props.class)
   if (props.asChild) {
-    const { asChild, ...rest } = props
+    const { asChild, class: classProp, className, ...rest } = props
     return <Slot.Root {...rest} data-slot='attachment-trigger' class={styles} />
   }
-  const { asChild, type = 'button', ...rest } = props
+  const { asChild, class: classProp, className, type = 'button', ...rest } = props
   return <button {...rest} type={type} data-slot='attachment-trigger' class={styles} />
 }

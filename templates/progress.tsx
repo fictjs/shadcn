@@ -43,7 +43,7 @@ function hasTrack(children: FictNode): boolean {
 
 export function Progress(props: ProgressProps) {
   const state = untrack(() => progressState(props))
-  const { class: className, indicatorClass, value = 0, max = 100, children, ...rest } = props
+  const { class: classProp, className = classProp, indicatorClass, value = 0, max = 100, children, ...rest } = props
   return (
     <ProgressContext.Provider value={state}>
       <ProgressPrimitive.Root
@@ -64,13 +64,13 @@ export function Progress(props: ProgressProps) {
 }
 
 export function ProgressTrack(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='progress-track' class={cn('relative flex h-2 w-full overflow-hidden rounded-full bg-secondary', className)} {...rest} />
 }
 
 export function ProgressIndicator(props: Parameters<typeof ProgressPrimitive.Indicator>[0]) {
   const state = useProgress()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <ProgressPrimitive.Indicator
       data-slot='progress-indicator'
@@ -84,7 +84,7 @@ export function ProgressIndicator(props: Parameters<typeof ProgressPrimitive.Ind
 export function ProgressLabel(props: JSX.IntrinsicElements['span']) {
   const state = useProgress()
   const generated = useId()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   const id = untrack(() => props.id ?? generated())
   state.label(id)
   onDestroy(() => state.label(undefined))
@@ -97,7 +97,7 @@ type ValueProps = Omit<JSX.IntrinsicElements['span'], 'children'> & {
 
 export function ProgressValue(props: ValueProps) {
   const state = useProgress()
-  const { children, class: className, ...rest } = props
+  const { children, class: classProp, className = classProp, ...rest } = props
   return (
     <span data-slot='progress-value' class={cn('ms-auto text-sm text-muted-foreground tabular-nums', className)} {...rest}>
       {typeof children === 'function' ? children(state.value(), state.format()) : children ?? state.format()}

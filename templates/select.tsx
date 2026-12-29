@@ -55,7 +55,7 @@ export function Select(props: SelectProps) {
 type TriggerProps = Parameters<typeof SelectPrimitive.Trigger>[0] & { size?: 'sm' | 'default' }
 
 export function SelectTrigger(props: TriggerProps) {
-  const { class: className, size = 'default', children, ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', children, ...rest } = props
   return (
     <SelectPrimitive.Trigger
       data-slot='select-trigger'
@@ -77,7 +77,7 @@ export function SelectTrigger(props: TriggerProps) {
 
 export function SelectValue(props: Parameters<typeof SelectPrimitive.Value>[0]) {
   const display = useContext(DisplayContext)
-  const { class: className, children, placeholder, ...rest } = props
+  const { class: classProp, className = classProp, children, placeholder, ...rest } = props
   return (
     <span data-slot='select-value' class={cn('truncate', className)} {...rest}>
       {children ?? display?.() ?? <SelectPrimitive.Value placeholder={placeholder} />}
@@ -154,7 +154,7 @@ type ContentProps = Parameters<typeof SelectPrimitive.Content>[0] & {
 
 export function SelectPopover(props: ContentProps) {
   const viewport = createViewport()
-  const { class: className, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
+  const { class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
   const layout = () => position ?? ((alignItemWithTrigger ?? !placement) ? 'item-aligned' : 'popper')
   return (
     <ViewportContext.Provider value={viewport}>
@@ -189,7 +189,7 @@ export function SelectPopover(props: ContentProps) {
 
 export function SelectList(props: Parameters<typeof SelectPrimitive.Viewport>[0]) {
   const viewport = useContext(ViewportContext)
-  const { class: className, ref, ...rest } = props
+  const { class: classProp, className = classProp, ref, ...rest } = props
   let dispose: (() => void) | undefined
   onDestroy(() => dispose?.())
   return (
@@ -220,7 +220,7 @@ export function SelectContent(props: ContentProps) {
 
 export function SelectInput(props: JSX.IntrinsicElements['input']) {
   const viewport = useContext(ViewportContext)
-  const { class: className, onInput, onKeyDown, ref, autoFocus = true, ...rest } = props
+  const { class: classProp, className = classProp, onInput, onKeyDown, ref, autoFocus = true, ...rest } = props
   onDestroy(() => viewport?.search(''))
   return (
     <input
@@ -259,7 +259,7 @@ export function SelectInput(props: JSX.IntrinsicElements['input']) {
 
 export function SelectEmpty(props: JSX.IntrinsicElements['div']) {
   const viewport = useContext(ViewportContext)
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <div data-slot='select-empty' role='status' hidden={!viewport?.empty()} class={cn('py-6 text-center text-sm', className)} {...rest}>
       {children ?? 'No results found.'}
@@ -271,7 +271,7 @@ type ScrollProps = Parameters<typeof SelectPrimitive.ScrollUpButton>[0]
 
 function ScrollButton(props: ScrollProps & { direction: -1 | 1 }) {
   const viewport = useContext(ViewportContext)
-  const { children, direction, onClick, class: className, ...rest } = props
+  const { children, direction, onClick, class: classProp, className = classProp, ...rest } = props
   const up = direction === -1
   const Control = up ? SelectPrimitive.ScrollUpButton : SelectPrimitive.ScrollDownButton
   const canScroll = () => up ? viewport?.canScrollUp() : viewport?.canScrollDown()
@@ -319,12 +319,12 @@ export function SelectGroup(props: Parameters<typeof SelectPrimitive.Group>[0]) 
 }
 
 export function SelectLabel(props: Parameters<typeof SelectPrimitive.Label>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <SelectPrimitive.Label data-slot='select-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
 }
 
 export function SelectSeparator(props: Parameters<typeof SelectPrimitive.Separator>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <SelectPrimitive.Separator data-slot='select-separator' class={cn('-mx-1 my-1 h-px bg-border', className)} {...rest} />
 }
 
@@ -332,7 +332,7 @@ type ItemProps = Parameters<typeof SelectPrimitive.Item>[0] & { textValue?: stri
 
 export function SelectItem(props: ItemProps) {
   const viewport = useContext(ViewportContext)
-  const { class: className, children, textValue, disabled, ...rest } = props
+  const { class: classProp, className = classProp, children, textValue, disabled, ...rest } = props
   const matches = () => {
     const search = viewport?.search()
     const text = textValue ?? (typeof children === 'string' ? children : '')

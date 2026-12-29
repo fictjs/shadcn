@@ -236,7 +236,7 @@ export function Carousel(props: CarouselProps) {
   onMount(() => { queueMicrotask(state.connect) })
   onDestroy(state.dispose)
   const {
-    class: className, opts, plugins, orientation, align, loop, setApi, onSlideChange, autoplayMs,
+    class: classProp, className = classProp, opts, plugins, orientation, align, loop, setApi, onSlideChange, autoplayMs,
     stopOnInteraction, onKeyDown, onMouseEnter, onMouseLeave, onFocus, onBlur, controller, ref,
     defaultPage, page, playing, defaultPlaying, interval, disabled, drag, slidesPerPage, onPageChange,
     onPageChangeComplete, onPlayingChange, ...rest
@@ -280,7 +280,7 @@ export function Carousel(props: CarouselProps) {
 
 export function CarouselContent(props: DivProps) {
   const state = useCarousel()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div ref={state.viewport} class='overflow-hidden' data-slot='carousel-viewport'>
       <div
@@ -298,7 +298,7 @@ export function CarouselContent(props: DivProps) {
 
 export function CarouselItem(props: DivProps) {
   const state = useCarousel()
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <div
       role='group'
@@ -312,7 +312,7 @@ export function CarouselItem(props: DivProps) {
 
 function CarouselButton(props: ButtonProps & { previous?: boolean }) {
   const state = useCarousel()
-  const { class: className, previous, onClick, disabled, variant = 'outline', size = 'icon', children, ...rest } = props
+  const { class: classProp, className = classProp, previous, onClick, disabled, variant = 'outline', size = 'icon', children, ...rest } = props
   return (
     <button
       type='button'

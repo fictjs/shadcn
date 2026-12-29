@@ -11,6 +11,7 @@ export type { ChartDatum, ChartKind, ChartSeries, LayoutOptions, Plot } from './
 export type ChartPlotProps = Omit<LayoutOptions, 'data'> & {
   data: readonly object[] | (() => readonly object[])
   class?: string
+  className?: string
   label?: string
   empty?: FictNode
   tooltip?: boolean | ((datum: ChartDatum) => FictNode)
@@ -114,7 +115,7 @@ function makeChart(props: ChartPlotProps, id: string) {
   }
 
   return jsx('div', {
-    class: props.class, 'data-slot': 'chart-plot', style: { position: 'relative', width: '100%', minWidth: 0 },
+    class: props.className ?? props.class, 'data-slot': 'chart-plot', style: { position: 'relative', width: '100%', minWidth: 0 },
     children: [reactive(graphic), reactive(tooltip)],
   })
 }

@@ -8,7 +8,7 @@ import type { RegistryEntry } from '../types'
 export const formComponentRegistry: RegistryEntry[] = [
   {
     name: 'checkbox',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Checkbox primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -25,7 +25,7 @@ type CheckboxProps = Parameters<typeof CheckboxPrimitive.Root>[0] & {
 }
 
 export function Checkbox(props: CheckboxProps) {
-  const { class: className, indicatorClass, children, ...rest } = props
+  const { class: classProp, className = classProp, indicatorClass, children, ...rest } = props
 
   return (
     <CheckboxPrimitive.Root
@@ -47,7 +47,7 @@ export function Checkbox(props: CheckboxProps) {
   },
   {
     name: 'radio-group',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Radio group primitives with style wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -61,6 +61,7 @@ import { cn } from '${context.imports.cn}'
 
 type GroupProps = {
   class?: string
+  className?: string
   [key: string]: unknown
 }
 
@@ -69,12 +70,12 @@ type ItemProps = Parameters<typeof RadioGroupPrimitive.Item>[0] & {
 }
 
 export function RadioGroup(props: GroupProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <RadioGroupPrimitive.Root class={cn('grid gap-2', className)} {...rest} />
 }
 
 export function RadioGroupItem(props: ItemProps) {
-  const { class: className, indicatorClass, children, ...rest } = props
+  const { class: classProp, className = classProp, indicatorClass, children, ...rest } = props
   return (
     <RadioGroupPrimitive.Item
       class={cn(
@@ -95,7 +96,7 @@ export function RadioGroupItem(props: ItemProps) {
   },
   {
     name: 'switch',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Switch primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -113,7 +114,7 @@ type SwitchProps = Parameters<typeof SwitchPrimitive.Root>[0] & {
 }
 
 export function Switch(props: SwitchProps) {
-  const { class: className, thumbClass, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, thumbClass, size = 'default', ...rest } = props
   return (
     <SwitchPrimitive.Root
       data-size={size}
@@ -149,7 +150,7 @@ export function Switch(props: SwitchProps) {
   }),
   {
     name: 'slider',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Slider primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -168,7 +169,7 @@ function sliderValues(value: SliderProps['value']) {
 }
 
 export function Slider(props: SliderProps) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
   return (
     <SliderPrimitive.Root
@@ -194,7 +195,7 @@ export function Slider(props: SliderProps) {
   },
   {
     name: 'toggle',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Toggle primitive wrapper',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -231,12 +232,13 @@ const toggleVariants = cva(
 
 type ToggleProps = VariantProps<typeof toggleVariants> & {
   class?: string
+  className?: string
   children?: FictNode
   [key: string]: unknown
 }
 
 export function Toggle(props: ToggleProps) {
-  const { class: className, variant, size, children, ...rest } = props
+  const { class: classProp, className = classProp, variant, size, children, ...rest } = props
   return (
     <TogglePrimitive.Root class={cn(toggleVariants({ variant, size }), className)} {...rest}>
       {children}
@@ -251,7 +253,7 @@ export { toggleVariants }
   },
   {
     name: 'toggle-group',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Toggle group wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -270,6 +272,7 @@ type GroupProps = (
   | Omit<ToggleGroupPrimitive.ToggleGroupMultipleProps, 'style'>
 ) & {
   class?: string
+  className?: string
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
   spacing?: number
@@ -278,6 +281,7 @@ type GroupProps = (
 
 type ItemProps = Parameters<typeof ToggleGroupPrimitive.Item>[0] & {
   class?: string
+  className?: string
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
 }
@@ -288,7 +292,7 @@ const ToggleGroupContext = createContext<ToggleGroupContextValue>({ spacing: 0 }
 
 export function ToggleGroup(props: GroupProps) {
   const {
-    class: className,
+    class: classProp, className = classProp,
     children,
     variant,
     size,
@@ -317,7 +321,7 @@ export function ToggleGroup(props: GroupProps) {
 }
 
 export function ToggleGroupItem(props: ItemProps) {
-  const { class: className, variant, size, children, ...rest } = props
+  const { class: classProp, className = classProp, variant, size, children, ...rest } = props
   const context = useContext(ToggleGroupContext)
   const resolvedVariant = context.variant ?? variant
   const resolvedSize = context.size ?? size

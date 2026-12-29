@@ -82,7 +82,7 @@ export function ChartStyle(props: { id: string; config: ChartConfig }) {
 }
 
 export function ChartContainer(props: ContainerProps) {
-  const { id, class: className, children, config, initialDimension, ...rest } = props
+  const { id, class: classProp, className = classProp, children, config, initialDimension, ...rest } = props
   const generated = useId()
   const chartId = untrack(() => 'chart-' + cleanId(id ?? generated()))
   const context = untrack(() => createChart(props))
@@ -150,6 +150,7 @@ export function ChartPlot(props: ChartPlotProps) {
 type SparklineProps = {
   data: ChartPoint[] | (() => ChartPoint[])
   class?: string
+  className?: string
   dir?: 'ltr' | 'rtl'
   showGrid?: boolean
   showAxis?: boolean
@@ -166,7 +167,7 @@ export function BarSparkline(props: SparklineProps) {
     return data.some(point => point.secondaryValue !== undefined) ? [primary, secondary] : [primary]
   }
   return (
-    <div data-slot='bar-sparkline' class={cn('relative w-full', props.class)} dir={props.dir}>
+    <div data-slot='bar-sparkline' class={cn('relative w-full', props.className ?? props.class)} dir={props.dir}>
       <ChartPlot type='bar' series={series()} data={props.data} grid={!!props.showGrid} axes={!!props.showAxis} tooltip={props.showTooltip} />
     </div>
   )
@@ -194,7 +195,7 @@ function legendItem(config: ChartConfig, item: PayloadItem, index: number, nameK
 
 export function ChartLegendContent(props: LegendProps) {
   const context = useContext(ChartContext)
-  const { class: className, children, items, payload, nameKey, hideIcon, verticalAlign, ...rest } = props
+  const { class: classProp, className = classProp, children, items, payload, nameKey, hideIcon, verticalAlign, ...rest } = props
   const config = () => context?.config() ?? {}
   const entries = (): readonly PayloadItem[] => items?.map(item => ({ ...item, name: item.label })) ??
     payload ?? Object.keys(config()).map(key => ({ dataKey: key }))
@@ -259,7 +260,7 @@ function tooltipItem(config: ChartConfig, props: TooltipProps, item: PayloadItem
 export function ChartTooltipContent(props: TooltipProps) {
   const context = useContext(ChartContext)
   const {
-    class: className, children, label, items, payload, active, indicator, nameKey, labelKey, hideLabel,
+    class: classProp, className = classProp, children, label, items, payload, active, indicator, nameKey, labelKey, hideLabel,
     hideIndicator, labelClass, labelClassName, labelFormatter, formatter, color, ...rest
   } = props
   const config = () => context?.config() ?? {}

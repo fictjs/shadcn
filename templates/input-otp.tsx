@@ -61,7 +61,7 @@ const InputOTPContext = createContext<ReturnType<typeof createRules> | null>(nul
 export function InputOTP(props: InputOTPProps) {
   const rules = createRules(props)
   const {
-    children, class: className, containerClass, containerClassName, pattern, required, maxLength, onChange,
+    children, class: classProp, className = classProp, containerClass, containerClassName, pattern, required, maxLength, onChange,
     onValueChange, onComplete, pasteTransformer, onPaste, ...rest
   } = props
   return (
@@ -88,7 +88,7 @@ export function InputOTP(props: InputOTPProps) {
 }
 
 export function InputOTPGroup(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='input-otp-group' class={cn('flex items-center gap-2', className)} {...rest} />
 }
 
@@ -97,7 +97,7 @@ type SlotProps = Parameters<typeof OTP.Input>[0] & { index: number; total?: numb
 export function InputOTPSlot(props: SlotProps) {
   const rules = useContext(InputOTPContext)
   if (!rules) throw new Error('InputOTPSlot must be used inside InputOTP')
-  const { class: className, index, total, onInput, onBeforeInput, disabled, ...rest } = props
+  const { class: classProp, className = classProp, index, total, onInput, onBeforeInput, disabled, ...rest } = props
   const mode = () => rules.props.inputMode ?? (rules.props.pattern && rules.accept('a') ? 'text' : 'numeric')
   const slotProps = disabled ? { ...rest, disabled: true } : rest
   const reject = (text: string | null) => !!text && text.length === 1 && !rules.accept(text)
@@ -128,7 +128,7 @@ export function InputOTPSlot(props: SlotProps) {
 }
 
 export function InputOTPSeparator(props: DivProps) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <div role='separator' data-slot='input-otp-separator' class={cn('text-muted-foreground', className)} {...rest}>
       {children ?? '−'}

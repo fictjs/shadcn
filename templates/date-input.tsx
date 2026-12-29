@@ -29,7 +29,7 @@ export type DateInputProps = Omit<JSX.IntrinsicElements['input'], 'type' | 'valu
 
 export function DateInput(props: DateInputProps) {
   const {
-    class: className, onValueChange, onDateChange, formatDate, referenceDate, defaultValue, triggerLabel,
+    class: classProp, className = classProp, onValueChange, onDateChange, formatDate, referenceDate, defaultValue, triggerLabel,
     value, onInput, disabled, readOnly, ...rest
   } = props
   const open = createSignal(false)

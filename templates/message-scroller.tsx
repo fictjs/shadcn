@@ -18,12 +18,12 @@ export type {
 export const MessageScrollerProvider = Primitive.Provider
 
 export function MessageScroller(props: Parameters<typeof Primitive.Root>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Primitive.Root data-slot='message-scroller' class={cn('relative flex size-full min-h-0 flex-col overflow-hidden', className)} {...rest} />
 }
 
 export function MessageScrollerViewport(props: Parameters<typeof Primitive.Viewport>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Viewport
       data-slot='message-scroller-viewport'
@@ -34,19 +34,19 @@ export function MessageScrollerViewport(props: Parameters<typeof Primitive.Viewp
 }
 
 export function MessageScrollerContent(props: Parameters<typeof Primitive.Content>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Primitive.Content data-slot='message-scroller-content' class={cn('flex h-max min-h-full flex-col', className)} {...rest} />
 }
 
 export function MessageScrollerItem(props: Parameters<typeof Primitive.Item>[0]) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <Primitive.Item data-slot='message-scroller-item' class={cn('min-w-0 shrink-0', className)} {...rest} />
 }
 
 type JumpProps = Parameters<typeof Primitive.Button>[0] & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
 
 export function MessageScrollerButton(props: JumpProps) {
-  const { direction = 'end', variant = 'secondary', size = 'icon-sm', class: className, children, ...rest } = props
+  const { direction = 'end', variant = 'secondary', size = 'icon-sm', class: classProp, className = classProp, children, ...rest } = props
   return (
     <Primitive.Button
       direction={direction}

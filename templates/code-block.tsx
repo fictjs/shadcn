@@ -12,7 +12,7 @@ type CodeBlockProps = JSX.IntrinsicElements['div'] & {
 }
 
 export function CodeBlock(props: CodeBlockProps) {
-  const { class: className, size = 'default', variant = 'default', ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', variant = 'default', ...rest } = props
   return (
     <div
       data-slot='code-block'
@@ -29,17 +29,17 @@ export function CodeBlock(props: CodeBlockProps) {
 }
 
 export function CodeBlockHeader(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='code-block-header' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-b px-4 py-2', className)} {...rest} />
 }
 
 export function CodeBlockTitle(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='code-block-title' class={cn('min-w-0 truncate font-mono text-xs font-medium', className)} {...rest} />
 }
 
 export function CodeBlockActions(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='code-block-actions' class={cn('ms-auto flex shrink-0 items-center gap-1', className)} {...rest} />
 }
 
@@ -47,7 +47,7 @@ type CopyProps = Omit<JSX.IntrinsicElements['button'], 'value'> &
   Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'size' | 'variant'> & { value: Source }
 
 export function CodeBlockCopyButton(props: CopyProps) {
-  const { value, class: className, variant = 'ghost', size = 'icon-xs', children, onClick, ...rest } = props
+  const { value, class: classProp, className = classProp, variant = 'ghost', size = 'icon-xs', children, onClick, ...rest } = props
   const copied = createSignal(false)
   let attempt = 0
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -104,7 +104,7 @@ function contentStyle(style: ContentProps['style'], start: number) {
 }
 
 export function CodeBlockContent(props: ContentProps) {
-  const { children, class: className, style, wrap = false, lineNumbers = false, startLine = 1, value, language, ...rest } = props
+  const { children, class: classProp, className = classProp, style, wrap = false, lineNumbers = false, startLine = 1, value, language, ...rest } = props
   const text = () => typeof value === 'function' ? value() : value ?? (typeof children === 'string' ? children : '')
   const lines = useHighlightedCode(text, () => typeof language === 'function' ? language() : language ?? '')
   return (
@@ -135,7 +135,7 @@ export function CodeBlockContent(props: ContentProps) {
 type LineProps = JSX.IntrinsicElements['span'] & { variant?: 'default' | 'added' | 'removed' | 'highlighted' }
 
 export function CodeBlockLine(props: LineProps) {
-  const { children, class: className, variant = 'default', ...rest } = props
+  const { children, class: classProp, className = classProp, variant = 'default', ...rest } = props
   const empty = children == null || children === '' || (Array.isArray(children) && !children.length)
   return (
     <span
@@ -152,6 +152,6 @@ export function CodeBlockLine(props: LineProps) {
 }
 
 export function CodeBlockFooter(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='code-block-footer' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-t px-4 py-2 text-xs text-muted-foreground', className)} {...rest} />
 }

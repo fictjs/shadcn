@@ -82,22 +82,22 @@ type AlertTitleProps = JSX.IntrinsicElements['h5']
 type AlertDescriptionProps = JSX.IntrinsicElements['div']
 
 export function Alert(props: AlertProps) {
-  const { class: className, variant, ...rest } = props
+  const { class: classProp, className = classProp, variant, ...rest } = props
   return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), className)} {...rest} />
 }
 
 export function AlertTitle(props: AlertTitleProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <h5 data-slot='alert-title' class={cn('mb-1 font-medium leading-none tracking-tight', className)} {...rest} />
 }
 
 export function AlertDescription(props: AlertDescriptionProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-description' class={cn('text-sm [&_p]:leading-relaxed', className)} {...rest} />
 }
 
 export function AlertAction(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-action' class={cn('absolute end-3 top-3 flex items-center gap-2', className)} {...rest} />
 }
 `
@@ -112,32 +112,32 @@ type AnchorProps = JSX.IntrinsicElements['a']
 type SpanProps = JSX.IntrinsicElements['span']
 
 export function Breadcrumb(props: NavProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <nav aria-label='breadcrumb' class={cn(className)} {...rest} />
 }
 
 export function BreadcrumbList(props: OlProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <ol class={cn('flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground sm:gap-2.5', className)} {...rest} />
 }
 
 export function BreadcrumbItem(props: LiProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <li class={cn('inline-flex items-center gap-1.5', className)} {...rest} />
 }
 
 export function BreadcrumbLink(props: AnchorProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <a class={cn('transition-colors hover:text-foreground', className)} {...rest} />
 }
 
 export function BreadcrumbPage(props: SpanProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span aria-current='page' class={cn('font-normal text-foreground', className)} {...rest} />
 }
 
 export function BreadcrumbSeparator(props: SpanProps) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <span role='presentation' aria-hidden='true' class={cn('text-muted-foreground', className)} {...rest}>
       {children ?? '/'}
@@ -146,7 +146,7 @@ export function BreadcrumbSeparator(props: SpanProps) {
 }
 
 export function BreadcrumbEllipsis(props: SpanProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return (
     <span role='presentation' aria-hidden='true' class={cn('flex h-9 w-9 items-center justify-center', className)} {...rest}>
       ...
@@ -182,19 +182,19 @@ export const buttonGroupVariants = cva('inline-flex', {
 type ButtonGroupProps = JSX.IntrinsicElements['div'] & VariantProps<typeof buttonGroupVariants>
 
 export function ButtonGroup(props: ButtonGroupProps) {
-  const { class: className, orientation = 'horizontal', attached, ...rest } = props
+  const { class: classProp, className = classProp, orientation = 'horizontal', attached, ...rest } = props
   return <div role='group' data-slot='button-group' data-orientation={orientation} class={cn(buttonGroupVariants({ orientation, attached }), className)} {...rest} />
 }
 
 export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & { asChild?: boolean }) {
-  const { class: className, asChild, ...rest } = props
+  const { class: classProp, className = classProp, asChild, ...rest } = props
   const styles = cn('flex items-center gap-2 rounded-md border bg-muted px-3 text-sm font-medium', className)
   if (asChild) return <Slot.Root data-slot='button-group-text' class={styles} {...rest} />
   return <div data-slot='button-group-text' class={styles} {...rest} />
 }
 
 export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div'] & { orientation?: 'vertical' | 'horizontal' }) {
-  const { class: className, orientation = 'vertical', ...rest } = props
+  const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
   return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', className)} {...rest} />
 }
 `
@@ -215,6 +215,7 @@ export interface DataTableProps<Row extends Record<string, unknown>> {
   columns: DataTableColumn<Row>[]
   emptyText?: string
   class?: string
+  className?: string
 }
 
 function readCellValue<Row extends Record<string, unknown>>(row: Row, key: keyof Row | string): string {
@@ -223,7 +224,7 @@ function readCellValue<Row extends Record<string, unknown>>(row: Row, key: keyof
 }
 
 export function DataTable<Row extends Record<string, unknown>>(props: DataTableProps<Row>) {
-  const { data, columns, emptyText = 'No rows found.', class: className } = props
+  const { data, columns, emptyText = 'No rows found.', class: classProp, className = classProp } = props
 
   return (
     <div class={cn('w-full overflow-x-auto rounded-lg border', className)}>
@@ -266,37 +267,37 @@ type HeadingProps = JSX.IntrinsicElements['h3']
 type ParagraphProps = JSX.IntrinsicElements['p']
 
 export function Empty(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='empty' class={cn('flex min-h-40 flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center', className)} {...rest} />
 }
 
 export function EmptyHeader(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='empty-header' class={cn('flex max-w-sm flex-col items-center gap-2', className)} {...rest} />
 }
 
 export function EmptyMedia(props: DivProps & { variant?: 'default' | 'icon' }) {
-  const { class: className, variant = 'default', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', ...rest } = props
   return <div data-slot='empty-media' data-variant={variant} class={cn('cn-empty-media mb-2 flex shrink-0 items-center justify-center', variant === 'icon' && 'size-10 rounded-lg bg-muted text-foreground [&_svg]:size-5', className)} {...rest} />
 }
 
 export function EmptyTitle(props: HeadingProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <h3 data-slot='empty-title' class={cn('text-lg font-semibold', className)} {...rest} />
 }
 
 export function EmptyDescription(props: ParagraphProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <p data-slot='empty-description' class={cn('max-w-prose text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function EmptyAction(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='empty-action' class={cn('mt-4 flex items-center justify-center gap-2', className)} {...rest} />
 }
 
 export function EmptyContent(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='empty-content' class={cn('mt-4 flex w-full max-w-sm flex-col items-center gap-2', className)} {...rest} />
 }
 `
@@ -311,7 +312,7 @@ type FieldsetProps = JSX.IntrinsicElements['fieldset']
 type LegendProps = JSX.IntrinsicElements['legend']
 
 export function Field(props: DivProps & { orientation?: 'vertical' | 'horizontal' | 'responsive' }) {
-  const { class: className, orientation = 'vertical', ...rest } = props
+  const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
   return <div data-slot='field' data-orientation={orientation} class={cn('grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', className)} {...rest} />
 }
 
@@ -320,24 +321,24 @@ export function FieldLabel(props: JSX.IntrinsicElements['label']) {
 }
 
 export function FieldControl(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='field-control' class={cn('grid gap-1', className)} {...rest} />
 }
 
 export function FieldDescription(props: ParagraphProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <p data-slot='field-description' class={cn('text-xs text-muted-foreground', className)} {...rest} />
 }
 
 export function FieldTitle(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='field-title' class={cn('flex items-center gap-2 text-sm leading-snug font-medium', className)} {...rest} />
 }
 
 type FieldErrorProps = DivProps & { errors?: readonly ({ message?: string } | null | undefined)[] }
 
 export function FieldError(props: FieldErrorProps) {
-  const { class: className, children, errors, ...rest } = props
+  const { class: classProp, className = classProp, children, errors, ...rest } = props
   const messages = () => Array.from(new Set((errors ?? []).flatMap(error => error?.message ? [error.message] : [])))
   const content = () => children ?? (messages().length > 1
     ? <ul class='ms-4 flex list-disc flex-col gap-1'>{messages().map(message => <li key={message}>{message}</li>)}</ul>
@@ -350,27 +351,27 @@ export function FieldError(props: FieldErrorProps) {
 }
 
 export function FieldSet(props: FieldsetProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <fieldset data-slot='field-set' class={cn('grid gap-4', className)} {...rest} />
 }
 
 export function FieldLegend(props: LegendProps & { variant?: 'legend' | 'label' }) {
-  const { class: className, variant = 'legend', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'legend', ...rest } = props
   return <legend data-slot='field-legend' data-variant={variant} class={cn(variant === 'legend' ? 'text-base font-semibold' : 'text-sm font-medium', className)} {...rest} />
 }
 
 export function FieldGroup(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='field-group' class={cn('grid gap-4', className)} {...rest} />
 }
 
 export function FieldContent(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='field-content' class={cn('grid gap-1', className)} {...rest} />
 }
 
 export function FieldSeparator(props: DivProps) {
-  const { class: className, children, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <div role='separator' data-slot='field-separator' data-content={!!children} class={cn('relative my-2 flex items-center justify-center text-xs', className)} {...rest}>
       <span class='absolute inset-x-0 h-px bg-border' />
@@ -396,7 +397,7 @@ type ItemProps = DivProps & {
 }
 
 export function Item(props: ItemProps) {
-  const { class: className, variant = 'default', size = 'default', asChild, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', asChild, ...rest } = props
   const classValue = cn(
     'flex flex-wrap items-start gap-3 rounded-lg',
     variant === 'outline' && 'border',
@@ -411,51 +412,51 @@ export function Item(props: ItemProps) {
 }
 
 export function ItemLeading(props: DivProps & { variant?: 'default' | 'icon' | 'image' }) {
-  const { class: className, variant = 'default', ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', ...rest } = props
   return <div data-slot='item-media' data-variant={variant} class={cn('mt-0.5 shrink-0 text-muted-foreground', variant === 'icon' && 'grid size-9 place-items-center rounded-md border', variant === 'image' && 'size-10 overflow-hidden rounded-md [&_img]:size-full [&_img]:object-cover', className)} {...rest} />
 }
 
 export const ItemMedia = ItemLeading
 
 export function ItemContent(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='item-content' class={cn('grid min-w-0 flex-1 gap-1', className)} {...rest} />
 }
 
 export function ItemTitle(props: HeadingProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <h4 data-slot='item-title' class={cn('truncate text-sm font-medium', className)} {...rest} />
 }
 
 export function ItemDescription(props: ParagraphProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <p data-slot='item-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 
 export function ItemTrailing(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='item-actions' class={cn('ml-auto shrink-0', className)} {...rest} />
 }
 
 export const ItemActions = ItemTrailing
 
 export function ItemGroup(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='item-group' class={cn('grid gap-2', className)} {...rest} />
 }
 
 export function ItemHeader(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='item-header' class={cn('flex w-full basis-full items-center justify-between gap-2 overflow-hidden rounded-t-lg', className)} {...rest} />
 }
 
 export function ItemFooter(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='item-footer' class={cn('flex w-full basis-full items-center justify-between gap-2', className)} {...rest} />
 }
 
 export function ItemSeparator(props: DivProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <div role='separator' data-slot='item-separator' class={cn('h-px w-full bg-border', className)} {...rest} />
 }
 `
@@ -466,12 +467,12 @@ import { cn } from '${context.imports.cn}'
 type KbdProps = JSX.IntrinsicElements['kbd']
 
 export function Kbd(props: KbdProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <kbd data-slot='kbd' class={cn('inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
 }
 
 export function KbdGroup(props: KbdProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <kbd data-slot='kbd-group' class={cn('inline-flex items-center gap-1', className)} {...rest} />
 }
 `
@@ -484,7 +485,7 @@ type OptionProps = JSX.IntrinsicElements['option']
 type OptGroupProps = JSX.IntrinsicElements['optgroup']
 
 export function NativeSelect(props: SelectProps) {
-  const { class: className, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', ...rest } = props
   return (
     <div class={cn('group/native-select relative w-fit has-[select:disabled]:opacity-50', className)} data-slot='native-select-wrapper' data-size={size}>
       <select
@@ -520,12 +521,12 @@ type AnchorProps = JSX.IntrinsicElements['a']
 type SpanProps = JSX.IntrinsicElements['span']
 
 export function Pagination(props: NavProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <nav role='navigation' aria-label='pagination' class={cn('mx-auto flex w-full justify-center', className)} {...rest} />
 }
 
 export function PaginationContent(props: UlProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <ul class={cn('flex flex-row items-center gap-1', className)} {...rest} />
 }
 
@@ -534,7 +535,7 @@ export function PaginationItem(props: LiProps) {
 }
 
 export function PaginationLink(props: AnchorProps & { isActive?: boolean }) {
-  const { class: className, isActive, ...rest } = props
+  const { class: classProp, className = classProp, isActive, ...rest } = props
   return (
     <a
       aria-current={isActive ? 'page' : undefined}
@@ -549,17 +550,17 @@ export function PaginationLink(props: AnchorProps & { isActive?: boolean }) {
 }
 
 export function PaginationPrevious(props: AnchorProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <PaginationLink aria-label='Go to previous page' class={cn('w-auto px-3', className)} {...rest}>Previous</PaginationLink>
 }
 
 export function PaginationNext(props: AnchorProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <PaginationLink aria-label='Go to next page' class={cn('w-auto px-3', className)} {...rest}>Next</PaginationLink>
 }
 
 export function PaginationEllipsis(props: SpanProps) {
-  const { class: className, ...rest } = props
+  const { class: classProp, className = classProp, ...rest } = props
   return <span aria-hidden='true' class={cn('flex h-9 w-9 items-center justify-center text-muted-foreground', className)} {...rest}>…</span>
 }
 `
@@ -586,7 +587,7 @@ const spinnerVariants = cva('inline-block animate-spin rounded-full border-2 bor
 type SpinnerProps = JSX.IntrinsicElements['span'] & VariantProps<typeof spinnerVariants>
 
 export function Spinner(props: SpinnerProps) {
-  const { class: className, size, ...rest } = props
+  const { class: classProp, className = classProp, size, ...rest } = props
   return <span role='status' aria-label='Loading' class={cn(spinnerVariants({ size }), className)} {...rest} />
 }
 `
@@ -648,7 +649,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'breadcrumb',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Composable breadcrumb navigation primitives',
     content: breadcrumbTemplate,
   }),
@@ -682,7 +683,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'data-table',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Headless data table renderer over table primitives',
     registryDependencies: ['table'],
     content: dataTableTemplate,
@@ -719,19 +720,19 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'kbd',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Keyboard keycap component',
     content: kbdTemplate,
   }),
   createComponentEntry({
     name: 'native-select',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Styled native select control',
     content: nativeSelectTemplate,
   }),
   createComponentEntry({
     name: 'pagination',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Pagination primitives aligned with button variants',
     registryDependencies: ['button'],
     content: paginationTemplate,
@@ -755,7 +756,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'spinner',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Animated spinner indicator with size variants',
     dependencies: ['class-variance-authority'],
     content: spinnerTemplate,

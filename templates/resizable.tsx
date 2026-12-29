@@ -39,7 +39,7 @@ function usePanels() {
 
 export function ResizablePanelGroup(props: GroupProps) {
   const group = untrack(() => makeGroup(props))
-  const { class: className, children, direction, orientation, disabled, defaultLayout,
+  const { class: classProp, className = classProp, children, direction, orientation, disabled, defaultLayout,
     onLayoutChange, onLayoutChanged, onLayout, groupRef, ref, ...rest } = props
   let root: HTMLDivElement | null = null
   let disconnect: (() => void) | undefined
@@ -66,7 +66,7 @@ export function ResizablePanelGroup(props: GroupProps) {
 export function ResizablePanel(props: PanelProps) {
   const group = usePanels()
   const generated = useId()
-  const { class: className, id, defaultSize, minSize, maxSize, disabled, collapsible, collapsedSize,
+  const { class: classProp, className = classProp, id, defaultSize, minSize, maxSize, disabled, collapsible, collapsedSize,
     panelRef, onResize, style, ref, ...rest } = props
   let unregister: (() => void) | undefined
   function bind(node: HTMLDivElement | null) {
@@ -90,7 +90,7 @@ export function ResizablePanel(props: PanelProps) {
 
 export function ResizableHandle(props: HandleProps) {
   const group = usePanels()
-  const { class: className, withHandle, children, disabled, onDragging, onPointerDown,
+  const { class: classProp, className = classProp, withHandle, children, disabled, onDragging, onPointerDown,
     onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, onKeyDown, ...rest } = props
   const inactive = () => !!disabled || group.disabled()
   function finish(event: PointerEvent, cancel: boolean) {
