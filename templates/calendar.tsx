@@ -6,6 +6,7 @@ import {
   type DateMatcher, type DateMatchers, type SelectionRules,
 } from '@fictjs/shadcn-primitives/calendar'
 
+import { buttonVariants, type ButtonProps as CalendarButtonProps } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
 export type { CalendarDateRange, CalendarSelection, DateMatcher }
@@ -35,6 +36,8 @@ export type CalendarDayProps = Omit<ButtonProps, 'day' | 'onSelect'> & {
 
 type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' | 'autoFocus' | 'value'> &
   Omit<SelectionRules, 'mode'> & {
+    buttonVariant?: CalendarButtonProps['variant']
+    weekdayFormat?: 'narrow' | 'short' | 'long'
     month?: MaybeAccessor<DateLike>
     defaultMonth?: DateLike
     onMonthChange?: (month: Date) => void
@@ -237,7 +240,7 @@ export function Calendar(props: CalendarProps) {
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
-    components, classNames, ref, ...rest
+    components, classNames, buttonVariant, weekdayFormat, ref, ...rest
   } = props
   let root: HTMLDivElement | null = null
   function attach(node: HTMLDivElement | null) {
@@ -337,7 +340,8 @@ function CalendarNavButton(props: ButtonProps & { delta: 1 | -1 }) {
   return (
     <button type="button" data-slot={prev ? 'calendar-prev' : 'calendar-next'} aria-label={prev ? 'Previous month' : 'Next month'}
       disabled={disabled || context.props.disableNavigation || sameDay(context.step(delta), context.month())}
-      class={cn('inline-flex size-8 items-center justify-center rounded-md text-xl hover:bg-accent disabled:opacity-40 rtl:rotate-180', context.props.classNames?.[prev ? 'button_previous' : 'button_next'], className)}
+      data-variant={context.props.buttonVariant ?? 'ghost'}
+      class={cn(buttonVariants({ variant: context.props.buttonVariant ?? 'ghost', size: 'icon' }), 'size-8 text-xl rtl:rotate-180', context.props.classNames?.[prev ? 'button_previous' : 'button_next'], className)}
       onClick={activate} {...rest}>
       {children ?? (prev ? '‹' : '›')}
     </button>
@@ -408,7 +412,7 @@ export function CalendarGrid(props: CalendarGridProps) {
     const today = context.today()
     const tabStop = context.tabStop()
     const days = system.days(month, fixedWeeks)
-    const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: context.props.weekdayFormat ?? 'short' })
     const numeral = new Intl.DateTimeFormat(locale, { day: 'numeric' })
     const row = cn('grid items-center', showWeekNumber ? 'grid-cols-8' : 'grid-cols-7')
     const visible = read(showOutsideDays ?? context.props.showOutsideDays) ?? true

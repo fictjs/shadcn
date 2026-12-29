@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-multiple",
+  "type": "registry:example",
+  "description": "Localized date grid with single, multiple and range selection example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "calendar"
+  ],
+  "files": [
+    {
+      "path": "src/examples/calendar-multiple.tsx",
+      "content": "import { $state } from 'fict'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default function CalendarMultipleExample() {\n  let dates = $state<Date[]>([])\n  return (\n    <div class=\"grid justify-items-center gap-3\">\n      <Calendar mode=\"multiple\" selected={dates} onSelect={next => { dates = next ?? [] }}\n        max={4} buttonVariant=\"outline\" weekdayFormat=\"narrow\" />\n      <output class=\"text-sm text-muted-foreground\">{dates.length} of 4 days selected</output>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

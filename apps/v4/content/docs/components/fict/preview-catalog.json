@@ -109,7 +109,8 @@
     "calendar-booked-dates",
     "calendar-custom-days",
     "calendar-week-numbers",
-    "calendar-rtl"
+    "calendar-rtl",
+    "calendar-multiple"
   ],
   "card": [
     "card-demo",
