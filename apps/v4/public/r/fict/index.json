@@ -20,6 +20,11 @@
     "description": "Aspect ratio primitive wrapper"
   },
   {
+    "name": "attachment",
+    "type": "ui-component",
+    "description": "Attachment cards with file states, media, triggers and independent actions"
+  },
+  {
     "name": "avatar",
     "type": "ui-component",
     "description": "Avatar primitives with badges, sizes, and groups"

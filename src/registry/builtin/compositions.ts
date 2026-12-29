@@ -1,3 +1,4 @@
+import attachmentSource from '../../../templates/attachment.tsx?raw'
 import messageSource from '../../../templates/message.tsx?raw'
 import bubbleSource from '../../../templates/bubble.tsx?raw'
 import useMobileSource from '../../../templates/use-mobile.ts?raw'
@@ -16,4 +17,8 @@ export const compositions = [
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
   }),
   componentSource('message', 'Headings, authors, bodies and footers for both sides of a conversation', messageSource),
+  componentSource('attachment', 'Attachment cards with file states, media, triggers and independent actions', attachmentSource, {
+    dependencies: ['@fictjs/radix-ui'],
+    registryDependencies: ['button'],
+  }),
 ]

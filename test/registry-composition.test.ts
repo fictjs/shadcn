@@ -32,3 +32,6 @@ describe('bubble', () => {
 describe('message', () => {
   it.each(['message'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('attachment', () => {
+  it.each(['attachment'] as const)('exposes the %s composition API', verifyModule)
+})

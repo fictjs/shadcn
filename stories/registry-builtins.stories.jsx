@@ -146,6 +146,7 @@ import * as ComponentModuleAccordion from './generated/runtime/src/components/ui
 import * as ComponentModuleAlert from './generated/runtime/src/components/ui/alert.tsx'
 import * as ComponentModuleAlertDialog from './generated/runtime/src/components/ui/alert-dialog.tsx'
 import * as ComponentModuleAspectRatio from './generated/runtime/src/components/ui/aspect-ratio.tsx'
+import * as ComponentModuleAttachment from './generated/runtime/src/components/ui/attachment.tsx'
 import * as ComponentModuleAvatar from './generated/runtime/src/components/ui/avatar.tsx'
 import * as ComponentModuleBadge from './generated/runtime/src/components/ui/badge.tsx'
 import * as ComponentModuleBreadcrumb from './generated/runtime/src/components/ui/breadcrumb.tsx'
@@ -220,6 +221,7 @@ const liveModules = {
     'alert-dialog': ComponentModuleAlertDialog,
     'alert': ComponentModuleAlert,
     'aspect-ratio': ComponentModuleAspectRatio,
+    'attachment': ComponentModuleAttachment,
     'avatar': ComponentModuleAvatar,
     'badge': ComponentModuleBadge,
     'breadcrumb': ComponentModuleBreadcrumb,
@@ -445,6 +447,7 @@ export const ComponentAccordion = createRegistryStory('component', 'accordion')
 export const ComponentAlert = createRegistryStory('component', 'alert')
 export const ComponentAlertDialog = createRegistryStory('component', 'alert-dialog')
 export const ComponentAspectRatio = createRegistryStory('component', 'aspect-ratio')
+export const ComponentAttachment = createRegistryStory('component', 'attachment')
 export const ComponentAvatar = createRegistryStory('component', 'avatar')
 export const ComponentBadge = createRegistryStory('component', 'badge')
 export const ComponentBreadcrumb = createRegistryStory('component', 'breadcrumb')
@@ -657,6 +660,7 @@ export const __namedExportsOrder = [
   'ComponentAlert',
   'ComponentAlertDialog',
   'ComponentAspectRatio',
+  'ComponentAttachment',
   'ComponentAvatar',
   'ComponentBadge',
   'ComponentBreadcrumb',

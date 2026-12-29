@@ -535,5 +535,8 @@
   ],
   "message": [
     "message-demo"
+  ],
+  "attachment": [
+    "attachment-demo"
   ]
 }
