@@ -1,3 +1,4 @@
+import { checkResizable } from './resizable-browser.mjs'
 import { checkCommand } from './command-browser.mjs'
 import { checkUtilities } from './utilities-browser.mjs'
 import { checkConversations } from './conversations-browser.mjs'
@@ -72,6 +73,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkResizable(page, mount, 'registry-resizable')
     await checkCommand(page, mount, 'registry-command')
     await checkUtilities(page, mount)
     await checkConversations(page, mount, 'registry-conversations')

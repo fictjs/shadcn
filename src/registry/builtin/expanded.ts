@@ -1,3 +1,5 @@
+import resizablePrimitive from '../../../packages/primitives/src/resizable.ts?raw'
+import resizableSource from '../../../templates/resizable.tsx?raw'
 import commandPrimitive from '../../../packages/primitives/src/command.ts?raw'
 import commandSource from '../../../templates/command.tsx?raw'
 import inputGroupSource from '../../../templates/input-group.tsx?raw'
@@ -680,130 +682,6 @@ export function PaginationEllipsis(props: SpanProps) {
 }
 `
 
-const resizableTemplate: TemplateFn = context => `import type { FictNode } from 'fict'
-import { cn } from '${context.imports.cn}'
-
-type GenericProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-function clamp(value: number, minimum: number, maximum: number): number {
-  return Math.min(maximum, Math.max(minimum, value))
-}
-
-function readPanelLimit(panel: HTMLElement, name: 'minSize' | 'maxSize', fallback: number): number {
-  const value = Number(panel.dataset[name])
-  return Number.isFinite(value) ? value : fallback
-}
-
-function beginResize(event: PointerEvent): void {
-  const handle = event.currentTarget as HTMLElement
-  const group = handle.closest('[data-slot="resizable-panel-group"]') as HTMLElement | null
-  const previous = handle.previousElementSibling as HTMLElement | null
-  const next = handle.nextElementSibling as HTMLElement | null
-  if (!group || !previous || !next) return
-
-  const horizontal = group.dataset.direction !== 'vertical'
-  const groupRect = group.getBoundingClientRect()
-  const groupSize = horizontal ? groupRect.width : groupRect.height
-  if (groupSize <= 0) return
-
-  const previousRect = previous.getBoundingClientRect()
-  const nextRect = next.getBoundingClientRect()
-  const previousStart = ((horizontal ? previousRect.width : previousRect.height) / groupSize) * 100
-  const nextStart = ((horizontal ? nextRect.width : nextRect.height) / groupSize) * 100
-  const pairSize = previousStart + nextStart
-  const start = horizontal ? event.clientX : event.clientY
-  const minPrevious = readPanelLimit(previous, 'minSize', 5)
-  const maxPrevious = readPanelLimit(previous, 'maxSize', 95)
-  const minNext = readPanelLimit(next, 'minSize', 5)
-  const maxNext = readPanelLimit(next, 'maxSize', 95)
-
-  const onPointerMove = (moveEvent: PointerEvent) => {
-    const position = horizontal ? moveEvent.clientX : moveEvent.clientY
-    const delta = ((position - start) / groupSize) * 100
-    const lowerBound = Math.max(minPrevious, pairSize - maxNext)
-    const upperBound = Math.min(maxPrevious, pairSize - minNext)
-    const previousSize = clamp(previousStart + delta, lowerBound, upperBound)
-    const nextSize = pairSize - previousSize
-
-    previous.style.flexBasis = String(previousSize) + '%'
-    next.style.flexBasis = String(nextSize) + '%'
-    handle.setAttribute('aria-valuenow', String(Math.round(previousSize)))
-  }
-
-  const stopResize = () => {
-    window.removeEventListener('pointermove', onPointerMove)
-    window.removeEventListener('pointerup', stopResize)
-    window.removeEventListener('pointercancel', stopResize)
-    handle.removeAttribute('data-resizing')
-  }
-
-  event.preventDefault()
-  handle.setAttribute('data-resizing', 'true')
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', stopResize, { once: true })
-  window.addEventListener('pointercancel', stopResize, { once: true })
-}
-
-export function ResizablePanelGroup(props: GenericProps) {
-  const { class: className, direction = 'horizontal', style, ...rest } = props
-  return (
-    <div
-      data-slot='resizable-panel-group'
-      data-direction={direction}
-      class={cn('flex h-full w-full rounded-lg border', direction === 'vertical' && 'flex-col', className)}
-      style={{
-        display: 'flex',
-        flexDirection: direction === 'vertical' ? 'column' : 'row',
-        ...(typeof style === 'object' && style ? style : {}),
-      }}
-      {...rest}
-    />
-  )
-}
-
-export function ResizablePanel(props: GenericProps) {
-  const { class: className, defaultSize = 50, minSize = 5, maxSize = 95, style, ...rest } = props
-  return (
-    <div
-      data-slot='resizable-panel'
-      data-min-size={minSize}
-      data-max-size={maxSize}
-      class={cn('overflow-auto p-4', className)}
-      style={{
-        flexBasis: String(defaultSize) + '%',
-        flexGrow: 0,
-        flexShrink: 0,
-        ...(typeof style === 'object' && style ? style : {}),
-      }}
-      {...rest}
-    />
-  )
-}
-
-export function ResizableHandle(props: GenericProps) {
-  const { class: className, onPointerDown, ...rest } = props
-  return (
-    <div
-      role='separator'
-      tabIndex={0}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      data-slot='resizable-handle'
-      class={cn('relative bg-border after:absolute after:inset-0 after:m-auto after:h-10 after:w-1 after:rounded-full after:bg-muted-foreground/30', className)}
-      onPointerDown={(event: PointerEvent) => {
-        ;(onPointerDown as ((event: PointerEvent) => void) | undefined)?.(event)
-        if (!event.defaultPrevented) beginResize(event)
-      }}
-      {...rest}
-    />
-  )
-}
-`
-
 const scrollAreaTemplate: TemplateFn =
   context => `import type { FictNode } from 'fict'
 import { ScrollArea as ScrollAreaPrimitive } from '@fictjs/radix-ui'
@@ -1025,11 +903,9 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   componentSource('range-calendar', 'Two-month range calendar composition', rangeCalendarSource, {
     registryDependencies: ['calendar'],
   }),
-  createComponentEntry({
-    name: 'resizable',
-    version: '0.5.0',
-    description: 'Pointer-resizable panel group with size constraints',
-    content: resizableTemplate,
+  componentSource('resizable', 'Keyboard and pointer resizable panels with nested groups and layout controls', resizableSource, {
+    dependencies: ['@fictjs/id'],
+    files: [sourceFile('{{libDir}}/primitives/resizable.ts', resizablePrimitive)],
   }),
   createComponentEntry({
     name: 'scroll-area',

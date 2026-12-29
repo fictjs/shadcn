@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "resizable-demo",
   "type": "registry:example",
-  "description": "Pointer-resizable panel group with size constraints example for Fict",
+  "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "resizable"

@@ -267,7 +267,7 @@
   {
     "name": "resizable",
     "type": "ui-component",
-    "description": "Pointer-resizable panel group with size constraints"
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls"
   },
   {
     "name": "scroll-area",
