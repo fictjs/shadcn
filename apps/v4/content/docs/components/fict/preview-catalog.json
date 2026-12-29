@@ -261,7 +261,8 @@
     "dropdown-menu-destructive",
     "dropdown-menu-avatar",
     "dropdown-menu-complex",
-    "dropdown-menu-rtl"
+    "dropdown-menu-rtl",
+    "dropdown-menu-dialog"
   ],
   "empty": [
     "empty-demo",
