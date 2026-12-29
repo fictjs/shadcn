@@ -819,5 +819,9 @@
     "plan-demo",
     "plan-basic",
     "plan-description"
+  ],
+  "task": [
+    "task-demo",
+    "task-basic"
   ]
 }

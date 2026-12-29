@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-basic",
+  "type": "registry:example",
+  "description": "task example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/task-basic.tsx",
+      "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TaskBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Located the settings panel</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched for the panel</TraceTitle></TraceLine>\n            <a class=\"hover:underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\"><TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Reviewed the repository</TraceTitle></TraceLine></a>\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Found 3 imports</TraceTitle></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
