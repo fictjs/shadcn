@@ -30,6 +30,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import chat = require('@fictjs/shadcn-chat')
+    const initial: chat.ChatStatus = new chat.Chat().status
     import table = require('@fictjs/shadcn-table')
     table.fictReactivity().unmount?.()
     import charts = require('@fictjs/shadcn-charts')
@@ -41,6 +43,8 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { Chat, useChat } from '@fictjs/shadcn-chat'
+    const initial = new Chat().messages
     import { FlexRender, useTable } from '@fictjs/shadcn-table'
     import { QRCode } from '@fictjs/shadcn-primitives/qr-code'
     import { ChartPlot } from '@fictjs/shadcn-charts'

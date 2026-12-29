@@ -8,9 +8,9 @@ const esm = argv.slice(2)
 for (const name of readdirSync('dist').filter(name => name.endsWith('.d.cts'))) {
   const path = 'dist/' + name
   const content = readFileSync(path, 'utf8')
-  const adapted = content.replace(/^import (\{[^;]+\}) from ['"]([^'"]+)['"];?$/gm, (statement, names, id) => {
+  const adapted = content.replace(/^(import|export) (\{[^;]+\}|\* as \w+) from ['"]([^'"]+)['"];?$/gm, (statement, kind, names, id) => {
     if (!esm.some(pkg => id === pkg || id.startsWith(pkg + '/'))) return statement
-    return `import type ${names} from '${id}' with { 'resolution-mode': 'import' };`
+    return `${kind} type ${names} from '${id}' with { 'resolution-mode': 'import' };`
   })
   if (adapted !== content) writeFileSync(path, adapted)
 }
