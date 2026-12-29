@@ -9,7 +9,7 @@ export default function SelectTest() {
     <form aria-label="Locations">
       <Select name="city" defaultValue="london">
         <SelectTrigger aria-label="City"><SelectValue /></SelectTrigger>
-        <SelectPopover placement="bottom start">
+        <SelectPopover alignItemWithTrigger={false} sideOffset={8}>
           <SelectInput placeholder="Find a city" />
           <SelectScrollUpButton />
           <SelectList style={{ maxHeight: '80px', overflowY: 'auto' }}>

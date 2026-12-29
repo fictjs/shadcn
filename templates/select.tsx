@@ -132,6 +132,7 @@ const ViewportContext = createContext<ReturnType<typeof createViewport> | null>(
 
 type ContentProps = Parameters<typeof SelectPrimitive.Content>[0] & {
   container?: Element | DocumentFragment | null
+  alignItemWithTrigger?: boolean
   placement?: 'bottom' | 'bottom start' | 'bottom end' | 'top' | 'top start' | 'top end'
   offset?: number
   crossOffset?: number
@@ -140,7 +141,8 @@ type ContentProps = Parameters<typeof SelectPrimitive.Content>[0] & {
 
 export function SelectPopover(props: ContentProps) {
   const viewport = createViewport()
-  const { class: className, children, container, placement, offset, crossOffset, position, onOpenAutoFocus, ...rest } = props
+  const { class: className, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
+  const layout = () => position ?? ((alignItemWithTrigger ?? !placement) ? 'item-aligned' : 'popper')
   return (
     <ViewportContext.Provider value={viewport}>
       <SelectPrimitive.Portal container={container}>
@@ -150,9 +152,10 @@ export function SelectPopover(props: ContentProps) {
             'relative z-50 flex max-h-[var(--radix-select-content-available-height)] min-w-[max(8rem,var(--radix-select-trigger-width))] flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md',
             className,
           )}
-          position={position ?? (placement ? 'popper' : 'item-aligned')}
+          data-align-trigger={layout() === 'item-aligned'}
+          position={layout()}
           side={placement?.startsWith('top') ? 'top' : 'bottom'}
-          align={placement?.endsWith('end') ? 'end' : 'start'}
+          align={placement === 'top' || placement === 'bottom' ? 'center' : placement?.endsWith('end') ? 'end' : 'start'}
           sideOffset={offset ?? 4}
           alignOffset={crossOffset ?? 0}
           onOpenAutoFocus={event => {
