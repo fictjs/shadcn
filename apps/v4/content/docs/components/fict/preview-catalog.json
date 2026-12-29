@@ -139,7 +139,13 @@
     "chart-example-legend",
     "chart-tooltip",
     "chart-rtl",
-    "chart-series"
+    "chart-series",
+    "chart-bar-demo",
+    "chart-bar-demo-grid",
+    "chart-bar-demo-axis",
+    "chart-bar-demo-tooltip",
+    "chart-bar-demo-legend",
+    "chart-tooltip-demo"
   ],
   "checkbox": [
     "checkbox-demo",

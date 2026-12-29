@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-tooltip-demo",
+  "type": "registry:example",
+  "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "chart"
+  ],
+  "files": [
+    {
+      "path": "src/examples/chart-tooltip-demo.tsx",
+      "content": "import { ChartTooltipContent } from '@/components/ui/chart'\n\nexport default function ChartTooltipDemoExample() {\n  const items = [\n    { label: 'Desktop', value: 186, color: '#2563eb' },\n    { label: 'Mobile', value: 80, color: '#60a5fa' },\n  ]\n  return (\n    <div class=\"grid gap-6 sm:grid-cols-2\">\n      <div class=\"grid gap-3\">\n        <h3 class=\"text-sm font-medium\">Label and indicators</h3>\n        <ChartTooltipContent label=\"Page views\" items={items} />\n      </div>\n      <div class=\"grid gap-3\">\n        <h3 class=\"text-sm font-medium\">Lines without a label</h3>\n        <ChartTooltipContent items={items} indicator=\"line\" hideLabel />\n      </div>\n      <div class=\"grid gap-3\">\n        <h3 class=\"text-sm font-medium\">Dashed indicators</h3>\n        <ChartTooltipContent label=\"Page views\" items={items} indicator=\"dashed\" />\n      </div>\n      <div class=\"grid gap-3\">\n        <h3 class=\"text-sm font-medium\">Values only</h3>\n        <ChartTooltipContent items={items} hideIndicator hideLabel />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
