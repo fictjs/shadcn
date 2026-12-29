@@ -335,6 +335,11 @@
     "description": "Expandable activity traces with running, pending and error states"
   },
   {
+    "name": "use-highlighted-code",
+    "type": "ui-component",
+    "description": "Lazy syntax highlighting with incremental line updates and plain text fallback"
+  },
+  {
     "name": "use-mobile",
     "type": "ui-component",
     "description": "Lifecycle-aware viewport breakpoint accessor"

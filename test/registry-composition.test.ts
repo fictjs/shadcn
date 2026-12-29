@@ -47,3 +47,6 @@ describe('Transcript scroller', () => {
 describe('Questionnaire', () => {
   it.each(['questionnaire'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Highlighting', () => {
+  it.each(['use-highlighted-code'] as const)('exposes the %s composition API', verifyModule)
+})

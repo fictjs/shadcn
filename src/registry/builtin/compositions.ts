@@ -1,3 +1,5 @@
+import useHighlightedCodeSource from '../../../templates/use-highlighted-code.ts?raw'
+import highlighterSource from '../../../templates/highlighter.ts?raw'
 import questionnaireSource from '../../../templates/questionnaire.tsx?raw'
 import questionnairePrimitive from '../../../packages/primitives/src/questionnaire.tsx?raw'
 import messageScrollerSource from '../../../templates/message-scroller.tsx?raw'
@@ -41,5 +43,10 @@ export const compositions = [
     dependencies: ['@fictjs/id'],
     registryDependencies: ['button'],
     files: [sourceFile('{{libDir}}/primitives/questionnaire.tsx', questionnairePrimitive)],
+  }),
+  componentSource('use-highlighted-code', 'Lazy syntax highlighting with incremental line updates and plain text fallback', useHighlightedCodeSource, {
+    path: '{{libDir}}/hooks/use-highlighted-code.ts',
+    dependencies: ['shiki@^3.23.0'],
+    files: [sourceFile('{{libDir}}/highlighter.ts', highlighterSource)],
   }),
 ]

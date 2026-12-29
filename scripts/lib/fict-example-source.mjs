@@ -34,7 +34,7 @@ export function extractFictRegistryDependencies(content) {
 
 export function extractFictRegistryExports(content) {
   const exports = new Set()
-  for (const match of content.matchAll(/\bexport\s+(?:default\s+)?(?:function|const|class|interface|type)\s+([A-Za-z_$][\w$]*)|\bexport\s*\{([^}]+)\}/g)) {
+  for (const match of content.matchAll(/\bexport\s+(?:default\s+)?(?:async\s+)?(?:function|const|class|interface|type)\s+([A-Za-z_$][\w$]*)|\bexport\s*\{([^}]+)\}/g)) {
     if (match[1]) exports.add(match[1])
     if (!match[2]) continue
     for (const specifier of match[2].split(',')) {

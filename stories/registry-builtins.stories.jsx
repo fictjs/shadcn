@@ -209,6 +209,7 @@ import * as ComponentModuleToggle from './generated/runtime/src/components/ui/to
 import * as ComponentModuleToggleGroup from './generated/runtime/src/components/ui/toggle-group.tsx'
 import * as ComponentModuleTooltip from './generated/runtime/src/components/ui/tooltip.tsx'
 import * as ComponentModuleTrace from './generated/runtime/src/components/ui/trace.tsx'
+import * as ComponentModuleUseHighlightedCode from './generated/runtime/src/lib/hooks/use-highlighted-code.ts'
 import * as ComponentModuleUseMobile from './generated/runtime/src/lib/hooks/use-mobile.ts'
 import * as ComponentModuleUtils from './generated/runtime/src/lib/utils.ts'
 
@@ -288,6 +289,7 @@ const liveModules = {
     'toggle': ComponentModuleToggle,
     'tooltip': ComponentModuleTooltip,
     'trace': ComponentModuleTrace,
+    'use-highlighted-code': ComponentModuleUseHighlightedCode,
     'use-mobile': ComponentModuleUseMobile,
     'utils': ComponentModuleUtils,
   },
@@ -518,6 +520,7 @@ export const ComponentToggle = createRegistryStory('component', 'toggle')
 export const ComponentToggleGroup = createRegistryStory('component', 'toggle-group')
 export const ComponentTooltip = createRegistryStory('component', 'tooltip')
 export const ComponentTrace = createRegistryStory('component', 'trace')
+export const ComponentUseHighlightedCode = createRegistryStory('component', 'use-highlighted-code')
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
 export const ComponentUtils = createRegistryStory('component', 'utils')
 export const BlockAuthLoginForm = createRegistryStory('block', 'auth/login-form')
@@ -735,6 +738,7 @@ export const __namedExportsOrder = [
   'ComponentToggleGroup',
   'ComponentTooltip',
   'ComponentTrace',
+  'ComponentUseHighlightedCode',
   'ComponentUseMobile',
   'ComponentUtils',
   'BlockAuthLoginForm',
