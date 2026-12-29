@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-fade-size",
+  "type": "registry:example",
+  "description": "scroll-fade example for Fict",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/examples/scroll-fade-size.tsx",
+      "content": "export default function ScrollFadeSize() {\n  return (\n    <div class=\"grid w-full max-w-sm min-w-0 gap-4\">\n      <div class=\"scroll-fade scroll-fade-4 no-scrollbar h-44 overflow-y-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Vertical scroll-fade scroll-fade-4 list\">\n        <ul class=\"grid gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n      <div class=\"scroll-fade scroll-fade-24 no-scrollbar h-44 overflow-y-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Vertical scroll-fade scroll-fade-24 list\">\n        <ul class=\"grid gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

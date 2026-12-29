@@ -587,5 +587,14 @@
     "shimmer-rtl",
     "shimmer-none",
     "shimmer-once"
+  ],
+  "scroll-fade": [
+    "scroll-fade-demo",
+    "scroll-fade-edge",
+    "scroll-fade-horizontal",
+    "scroll-fade-none",
+    "scroll-fade-overflow",
+    "scroll-fade-rtl",
+    "scroll-fade-size"
   ]
 }

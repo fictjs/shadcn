@@ -1220,3 +1220,10 @@ it('uses the shimmer building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'shimmer', previewName: 'shimmer-angle' })).toContain("shimmer-angle-45")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'shimmer', previewName: 'shimmer-marker' })).toContain("<MarkerIcon>")
 })
+
+it('uses the scroll-fade building blocks in the live examples', () => {
+  expectCuratedFamily('scroll-fade')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-edge' })).toContain("scroll-fade-e")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-rtl' })).toContain("dir=\"rtl\"")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-size' })).toContain("scroll-fade-24")
+})

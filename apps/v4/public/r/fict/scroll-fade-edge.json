@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-fade-edge",
+  "type": "registry:example",
+  "description": "scroll-fade example for Fict",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/examples/scroll-fade-edge.tsx",
+      "content": "export default function ScrollFadeEdge() {\n  return (\n    <div class=\"grid w-full max-w-sm min-w-0 gap-4\">\n      <div class=\"scroll-fade-t no-scrollbar h-44 overflow-y-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Vertical scroll-fade-t list\">\n        <ul class=\"grid gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n      <div class=\"scroll-fade-b no-scrollbar h-44 overflow-y-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Vertical scroll-fade-b list\">\n        <ul class=\"grid gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n      <div class=\"scroll-fade-s no-scrollbar overflow-x-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Horizontal scroll-fade-s list\">\n        <ul class=\"flex w-max gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n      <div class=\"scroll-fade-e no-scrollbar overflow-x-auto rounded-lg border\" dir=\"ltr\" tabIndex={0} role=\"region\" aria-label=\"Horizontal scroll-fade-e list\">\n        <ul class=\"flex w-max gap-1 p-2\">\n          {Array.from({ length: 14 }, (_, i) => <li key={i} class=\"rounded-md bg-muted px-4 py-3 text-sm\">Project {i + 1}</li>)}\n        </ul>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

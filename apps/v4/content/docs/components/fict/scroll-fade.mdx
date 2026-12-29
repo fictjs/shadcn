@@ -1,0 +1,60 @@
+---
+title: Scroll Fade
+description: Fade scrollable edges as more content becomes available.
+component: true
+---
+
+<ComponentPreview name="scroll-fade-demo" />
+
+## Installation
+
+New Fict projects include these utilities after `fictcn init`. To add them to an existing Tailwind 4 stylesheet, import them once after Tailwind.
+
+```css
+@import "tailwindcss";
+@import "@fictjs/shadcn/tailwind.css";
+```
+
+Apply the mask to the element with overflow. Set a size on the scrolling axis and keep the contents accessible by keyboard.
+
+## Usage
+
+```tsx
+export default function ScrollFadeDemo() {
+  return (
+    <div class="grid w-full max-w-sm min-w-0 gap-4">
+      <div class="scroll-fade no-scrollbar h-44 overflow-y-auto rounded-lg border" dir="ltr" tabIndex={0} role="region" aria-label="Vertical scroll-fade list">
+        <ul class="grid gap-1 p-2">
+          {Array.from({ length: 14 }, (_, i) => <li key={i} class="rounded-md bg-muted px-4 py-3 text-sm">Project {i + 1}</li>)}
+        </ul>
+      </div>
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Edge
+
+<ComponentPreview name="scroll-fade-edge" />
+
+### Horizontal
+
+<ComponentPreview name="scroll-fade-horizontal" />
+
+### None
+
+<ComponentPreview name="scroll-fade-none" />
+
+### Overflow
+
+<ComponentPreview name="scroll-fade-overflow" />
+
+### Rtl
+
+<ComponentPreview name="scroll-fade-rtl" />
+
+### Size
+
+<ComponentPreview name="scroll-fade-size" />
