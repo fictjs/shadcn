@@ -6107,9 +6107,9 @@ function wireCreateRoute(): void {
       }
 
       try {
-        const response = await fetch(withSiteBasePath(`/examples/${state.itemId}`))
+        const response = await fetch(withSiteBasePath(`/examples/${activeItem.id}`))
         if (!response.ok) {
-          throw new Error(`Failed to load example ${state.itemId}`)
+          throw new Error(`Failed to load example ${activeItem.id}`)
         }
 
         const html = await response.text()
@@ -6120,7 +6120,9 @@ function wireCreateRoute(): void {
           return
         }
       } catch {
+        // Fall back to the description only if this preview is still selected.
       }
+      if (!previewStageShell.contains(previewStage)) return
     }
 
     previewStageShell.innerHTML = `<div class="create-preview-stage"><div class="example-fallback"><h3>${escapeHtml(activeItem.title)}</h3><p>${escapeHtml(activeItem.description)}</p></div></div>`

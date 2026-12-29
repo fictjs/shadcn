@@ -6938,6 +6938,31 @@ test.describe("Fict shadcn website", () => {
     await expect(search).toHaveAttribute("aria-checked", "true")
   })
 
+  test("a late preview failure cannot replace the reset Create selection", async ({ page }) => {
+    await page.goto("/create")
+    await waitForClientReady(page)
+    const stage = page.locator(".create-preview-stage-shell")
+    const component = stage.locator(".create-preview-stage-component")
+    await expect(component).toBeVisible()
+    await page.evaluate(() => {
+      const fetch = window.fetch
+      window.fetch = (input, init) => {
+        if (String(input).includes("/examples/dashboard")) {
+          return new Promise<Response>((resolve) => {
+            window.addEventListener("fail-preview", () => resolve(new Response("", { status: 503 })), { once: true })
+          })
+        }
+        return fetch(input, init)
+      }
+    })
+
+    await page.locator(".create-kind-pills").getByRole("button", { name: "Examples" }).click()
+    await expect(stage).toContainText("Loading preview...")
+    await page.getByRole("button", { name: "Reset", exact: true }).click()
+    await page.evaluate(() => window.dispatchEvent(new Event("fail-preview")))
+    await expect(component).toBeVisible()
+  })
+
   test("create route builds runnable commands for the selected registry items", async ({ page }) => {
     const clipboard = await captureClipboard(page)
     await page.goto("/create")
