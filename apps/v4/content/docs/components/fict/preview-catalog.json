@@ -884,5 +884,8 @@
   ],
   "file-tree": [
     "file-tree-demo"
+  ],
+  "model-selector": [
+    "model-selector-demo"
   ]
 }

@@ -1398,3 +1398,8 @@ it('uses the file-tree building blocks in the live examples', () => {
   expectCuratedFamily('file-tree')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'file-tree', previewName: 'file-tree-demo' })).toContain("aria-current")
 })
+
+it('uses the model-selector building blocks in the live examples', () => {
+  expectCuratedFamily('model-selector')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'model-selector', previewName: 'model-selector-demo' })).toContain("DropdownMenuRadioGroup")
+})

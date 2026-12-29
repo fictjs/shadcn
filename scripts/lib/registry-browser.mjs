@@ -1,3 +1,4 @@
+import { checkModelSelector } from './model-selector-browser.mjs'
 import { checkFileTree } from './file-tree-browser.mjs'
 import { checkContext } from './context-browser.mjs'
 import { checkSubagent } from './subagent-browser.mjs'
@@ -122,6 +123,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkModelSelector(page, mount)
     await checkFileTree(page, mount)
     await checkContext(page, mount)
     await checkSubagent(page, mount)
