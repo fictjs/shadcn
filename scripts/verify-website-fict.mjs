@@ -83,7 +83,18 @@ for (const filePath of [...walkFiles(docsRoot), ...walkFiles(siteSourceRoot)]) {
 
 const registryIndex = JSON.parse(fs.readFileSync(path.join(registryRoot, 'index.json'), 'utf8'))
 const expectedRegistryFiles = new Set(['index.json'])
-for (const entry of registryIndex) expectedRegistryFiles.add(`${entry.name}.json`)
+for (const entry of registryIndex) {
+  expectedRegistryFiles.add(`${entry.name}.json`)
+  const item = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
+  if (entry.type === 'ui-component') assert.equal(item.type, item.files[0].type, entry.name)
+  for (const file of item.files) {
+    const expected = file.path.startsWith('src/lib/hooks/') ? 'registry:hook'
+      : file.path.startsWith('src/lib/') ? 'registry:lib'
+      : file.path.startsWith('src/components/blocks/') ? 'registry:component'
+      : file.path.endsWith('.css') ? 'registry:style' : 'registry:ui'
+    assert.equal(file.type, expected, `${entry.name} / ${file.path}`)
+  }
+}
 for (const previewName of previewNames) expectedRegistryFiles.add(`${previewName}.json`)
 const actualRegistryFiles = walkFiles(registryRoot)
   .filter(file => file.endsWith('.json'))

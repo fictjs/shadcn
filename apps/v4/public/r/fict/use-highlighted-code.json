@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "use-highlighted-code",
-  "type": "registry:ui",
+  "type": "registry:hook",
   "description": "Lazy syntax highlighting with incremental line updates and plain text fallback",
   "dependencies": [
     "shiki@^3.23.0"
@@ -11,7 +11,7 @@
     {
       "path": "src/lib/hooks/use-highlighted-code.ts",
       "content": "import { createEffect, type FictNode } from 'fict'\nimport { createSignal } from 'fict/advanced'\nimport { loadHighlighter, type CodeHighlighter } from \"@/lib/highlighter\"\n\ntype Source = string | (() => string)\nconst read = (source: Source) => typeof source === 'function' ? source() : source\n\n// Only re-tokenize the last, incomplete line of a streaming response. The\n// grammar state belongs to the completed prefix and never crosses languages.\nfunction streamingLines() {\n  let previous: CodeHighlighter | null = null\n  let prefix = ''\n  let lines: FictNode[][] = []\n  let state: Parameters<CodeHighlighter['highlight']>[1]\n  return (code: string, highlighter: CodeHighlighter | null): FictNode[] => {\n    if (previous !== highlighter || !code.startsWith(prefix)) {\n      previous = highlighter\n      prefix = ''\n      lines = []\n      state = undefined\n    }\n    if (!highlighter) return code.split('\\n')\n    const end = code.lastIndexOf('\\n') + 1\n    if (end > prefix.length) {\n      const next = highlighter.highlight(code.slice(prefix.length, end - 1), state)\n      prefix = code.slice(0, end)\n      state = next.state\n      lines.push(...next.lines)\n    }\n    return [...lines, highlighter.highlight(code.slice(end), state).lines[0] ?? []]\n  }\n}\n\nfunction subscribe(language: string, set: (next: { language: string; highlighter: CodeHighlighter }) => void) {\n  if (!language || typeof window === 'undefined') return\n  let alive = true\n  void loadHighlighter(language).then(highlighter => {\n    if (alive && highlighter) set({ language, highlighter })\n  }).catch(() => { /* Offline or unsupported grammars retain the plain text. */ })\n  return () => { alive = false }\n}\n\n/** Returns a line accessor with plain text on the server and during grammar loading. */\nexport function useHighlightedCode(value: Source, language: Source) {\n  const cache = streamingLines()\n  const loaded = createSignal<{ language: string; highlighter: CodeHighlighter } | null>(null)\n  createEffect(() => subscribe(read(language), loaded))\n  return () => {\n    const current = loaded()\n    const code = read(value).replace(/\\r\\n?/g, '\\n').replace(/\\n$/, '')\n    return cache(code, current?.language === read(language) ? current.highlighter : null)\n  }\n}\n",
-      "type": "registry:lib"
+      "type": "registry:hook"
     },
     {
       "path": "src/lib/highlighter.ts",

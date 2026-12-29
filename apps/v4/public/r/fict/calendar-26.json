@@ -13,7 +13,7 @@
     {
       "path": "src/components/blocks/calendar-26.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Label } from \"@/components/ui/label\"\nimport { TimePicker } from \"@/components/ui/time-picker\"\nimport { DatePicker } from \"@/components/ui/date-picker\"\n\nexport function Calendar26Block() {\n  const from = createSignal<Date | undefined>(new Date())\n  return (\n    <div class=\"grid grid-cols-[auto_auto] items-end gap-3\">\n      <div class=\"grid gap-2\">\n        <Label for=\"from\">From</Label>\n        <DatePicker id=\"from\" name=\"from\" value={from} onValueChange={day => from(day)} />\n      </div>\n      <TimePicker aria-label=\"Start time\" name=\"start\" precision=\"second\" defaultValue=\"09:30:00\" />\n      <div class=\"grid gap-2\">\n        <Label for=\"to\">To</Label>\n        <DatePicker id=\"to\" name=\"to\" calendarProps={{ minValue: from() }} />\n      </div>\n      <TimePicker aria-label=\"End time\" name=\"end\" precision=\"second\" defaultValue=\"17:30:00\" />\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

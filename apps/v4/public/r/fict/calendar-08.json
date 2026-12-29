@@ -11,7 +11,7 @@
     {
       "path": "src/components/blocks/calendar-08.tsx",
       "content": "import { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar08Block() {\n  return <Calendar mode=\"single\" disabled={{ before: new Date() }} />\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

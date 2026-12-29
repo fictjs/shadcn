@@ -13,7 +13,7 @@
     {
       "path": "src/components/blocks/calendar-12.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card } from \"@/components/ui/card\"\nimport { NativeSelect, NativeSelectOption } from \"@/components/ui/native-select\"\n\nexport function Calendar12Block() {\n  const locale = createSignal('es-ES')\n  return (\n    <Card class=\"w-fit gap-3 p-3\">\n      <div class=\"flex items-center justify-between\">\n        <strong>{locale() === 'es-ES' ? 'Fechas del viaje' : 'Travel dates'}</strong>\n        <NativeSelect aria-label=\"Language\" value={locale()} onChange={event => locale(event.currentTarget.value)}>\n          <NativeSelectOption value=\"es-ES\">Español</NativeSelectOption>\n          <NativeSelectOption value=\"en-US\">English</NativeSelectOption>\n        </NativeSelect>\n      </div>\n      <Calendar class=\"border-0 p-0\" mode=\"range\" numberOfMonths={2} locale={locale} />\n    </Card>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

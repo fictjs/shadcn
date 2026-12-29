@@ -12,7 +12,7 @@
     {
       "path": "src/components/blocks/calendar-28.tsx",
       "content": "import { Label } from \"@/components/ui/label\"\nimport { DateInput } from \"@/components/ui/date-input\"\n\nexport function Calendar28Block() {\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"subscription\">Subscription date</Label>\n      <DateInput id=\"subscription\" defaultValue=\"June 1, 2025\" />\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

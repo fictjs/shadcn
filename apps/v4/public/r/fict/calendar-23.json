@@ -12,7 +12,7 @@
     {
       "path": "src/components/blocks/calendar-23.tsx",
       "content": "import { Label } from \"@/components/ui/label\"\nimport { DateRangePicker } from \"@/components/ui/date-picker\"\n\nexport function Calendar23Block() {\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"travel\">Travel dates</Label>\n      <DateRangePicker id=\"travel\" name=\"from\" endName=\"to\" calendarProps={{ captionLayout: 'dropdown' }} />\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

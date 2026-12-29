@@ -11,7 +11,7 @@
     {
       "path": "src/components/blocks/calendar-21.tsx",
       "content": "import { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar21Block() {\n  function price(day: Date, state: { outside: boolean }) {\n    return <>{day.getDate()}{!state.outside ? <small>{day.getDay() % 6 === 0 ? '$120' : '$90'}</small> : null}</>\n  }\n  return (\n    <Calendar mode=\"range\" captionLayout=\"dropdown\" min={1} dayContent={price} class=\"[--cell-size:2.75rem]\"\n      formatters={{ formatMonthDropdown: day => day.toLocaleString('en-US', { month: 'long' }) }} />\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

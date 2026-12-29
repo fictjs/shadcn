@@ -12,7 +12,7 @@
     {
       "path": "src/components/blocks/chart-radar-dots.tsx",
       "content": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\nimport { ChartContainer, ChartPlot, type ChartConfig } from '@/components/ui/chart'\n\nconst data = [\n  { label: 'Jan', desktop: 186, mobile: 80 },\n  { label: 'Feb', desktop: 305, mobile: 200 },\n  { label: 'Mar', desktop: 237, mobile: 120 },\n  { label: 'Apr', desktop: 73, mobile: 190 },\n  { label: 'May', desktop: 209, mobile: 130 },\n  { label: 'Jun', desktop: 214, mobile: 140 },\n]\nconst config = {\n  desktop: { label: 'Visitors', color: 'var(--chart-1)' },\n} satisfies ChartConfig\n\nexport function ChartRadarDotsBlock() {\n  return (\n    <Card class=\"w-full\">\n      <CardHeader>\n        <CardTitle>Radar Chart Dots</CardTitle>\n        <CardDescription>Monthly visitors · January – June</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <ChartContainer config={config} class=\"border-0 p-0\">\n          <ChartPlot type=\"radar\" label=\"Radar Chart Dots\" data={data} dots tooltip />\n        </ChartContainer>\n      </CardContent>\n    </Card>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

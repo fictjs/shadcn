@@ -13,7 +13,7 @@
     {
       "path": "src/components/blocks/calendar-24.tsx",
       "content": "import { Label } from \"@/components/ui/label\"\nimport { TimePicker } from \"@/components/ui/time-picker\"\nimport { DatePicker } from \"@/components/ui/date-picker\"\n\nexport function Calendar24Block() {\n  return (\n    <div class=\"flex flex-wrap items-end gap-3\">\n      <div class=\"grid gap-2\">\n        <Label for=\"appointment\">Date</Label>\n        <DatePicker id=\"appointment\" name=\"appointment\" calendarProps={{ captionLayout: 'dropdown' }} />\n      </div>\n      <Label class=\"grid gap-2\">Time <TimePicker name=\"time\" precision=\"second\" defaultValue=\"10:30:00\" /></Label>\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

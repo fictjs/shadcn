@@ -41,29 +41,33 @@ const registryExports = new Map(
     .map(entry => [
       entry.name,
       extractFictRegistryExports(
-        registry.renderRegistryEntryFiles(entry, config).map(file => file.content).join('\n'),
+        registry.renderRegistryEntryFiles(entry, config)[0].content,
       ),
     ]),
 )
 
 fs.rmSync(outputRoot, { recursive: true, force: true })
 
+function registryFileType(file) {
+  if (file.endsWith('.css')) return 'registry:style'
+  if (file.startsWith('src/lib/hooks/')) return 'registry:hook'
+  if (file.startsWith('src/lib/')) return 'registry:lib'
+  if (file.startsWith('src/components/blocks/')) return 'registry:component'
+  return 'registry:ui'
+}
+
 for (const entry of entries) {
   const files = registry.renderRegistryEntryFiles(entry, config).map(file => ({
     path: file.relativePath,
     content: file.content,
-    type: file.relativePath.endsWith('.tsx')
-      ? 'registry:ui'
-      : file.relativePath.endsWith('.css')
-        ? 'registry:style'
-        : 'registry:lib',
+    type: registryFileType(file.relativePath.replaceAll('\\', '/')),
   }))
   const payload = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: entry.name,
     type:
       entry.type === 'ui-component'
-        ? 'registry:ui'
+        ? files[0].type
         : entry.type === 'block'
           ? 'registry:block'
           : 'registry:style',

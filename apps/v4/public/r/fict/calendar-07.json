@@ -11,7 +11,7 @@
     {
       "path": "src/components/blocks/calendar-07.tsx",
       "content": "import { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar07Block() {\n  return <Calendar mode=\"range\" numberOfMonths={2} min={2} max={20} footer=\"Choose 2 to 20 nights\" />\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

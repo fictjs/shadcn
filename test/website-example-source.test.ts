@@ -73,6 +73,20 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect(extractFictRegistryDependencies(source)).toEqual(['button', 'button-group'])
   })
 
+  it('tracks public hooks and checks their exports without admitting private files', () => {
+    const source = `import { useIsMobile as mobile } from '@/lib/hooks/use-mobile'
+import { Button } from '@/components/ui/button'
+export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</Button> }`
+    const exports = new Map([['use-mobile', new Set(['useIsMobile'])], ['button', new Set(['Button'])]])
+    expect(extractFictRegistryDependencies(source)).toEqual(['button', 'use-mobile'])
+    expect(extractFictRegistryExports("export type { A, B as Renamed } from './types'")).toEqual(new Set(['A', 'Renamed']))
+    expect(() => validateFictExampleSource(source)).not.toThrow()
+    expect(() => validateFictRegistryImports(source, exports)).not.toThrow()
+    expect(() => validateFictRegistryImports(source.replace('useIsMobile', 'useWidth'), exports)).toThrow('useWidth')
+    expect(() => validateFictExampleSource(source.replace('hooks/', 'primitives/'))).toThrow('non-registry')
+    expect(() => validateFictExampleSource(source.replace('hooks/', 'hooks/../'))).toThrow('non-registry')
+  })
+
   it('provides explicit Fict source for every catalog preview', () => {
     for (const family of Object.keys(previewCatalog)) {
       expectCuratedFamily(family)
@@ -131,9 +145,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
       listBuiltinComponentNames().map(componentName => {
         const entry = getBuiltinComponent(componentName)
         expect(entry, componentName).not.toBeNull()
-        const source = renderRegistryEntryFiles(entry!, DEFAULT_CONFIG)
-          .map(file => file.content)
-          .join('\n')
+        const source = renderRegistryEntryFiles(entry!, DEFAULT_CONFIG)[0].content
         return [componentName, extractFictRegistryExports(source)]
       }),
     )
@@ -154,9 +166,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     const registryExports = new Map(
       listBuiltinComponentNames().map(componentName => {
         const entry = getBuiltinComponent(componentName)
-        const source = renderRegistryEntryFiles(entry!, DEFAULT_CONFIG)
-          .map(file => file.content)
-          .join('\n')
+        const source = renderRegistryEntryFiles(entry!, DEFAULT_CONFIG)[0].content
         return [componentName, extractFictRegistryExports(source)]
       }),
     )

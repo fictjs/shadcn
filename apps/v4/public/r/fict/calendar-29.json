@@ -12,7 +12,7 @@
     {
       "path": "src/components/blocks/calendar-29.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Label } from \"@/components/ui/label\"\nimport { DateInput, parseDateInput } from \"@/components/ui/date-input\"\n\nexport function Calendar29Block() {\n  const text = createSignal('In 2 days')\n  const date = () => parseDateInput(text())\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"schedule\">Schedule date</Label>\n      <DateInput id=\"schedule\" value={text()} onValueChange={text} placeholder=\"Tomorrow or next week\" />\n      <output class=\"text-xs text-muted-foreground\">{date()?.toDateString() ?? 'Enter a valid date'}</output>\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

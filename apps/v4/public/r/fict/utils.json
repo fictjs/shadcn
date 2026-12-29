@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
-  "type": "registry:ui",
+  "type": "registry:lib",
   "description": "Shared utility helpers for classes and formatting",
   "dependencies": [
     "clsx",

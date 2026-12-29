@@ -26,7 +26,7 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 
 export function extractFictRegistryDependencies(content) {
   const dependencies = new Set()
-  for (const match of content.matchAll(/\bfrom\s+["']@\/components\/ui\/([^"']+)["']/g)) {
+  for (const match of content.matchAll(/\bfrom\s+["']@\/(?:components\/ui|lib\/hooks)\/([^"']+)["']/g)) {
     dependencies.add(match[1])
   }
   return [...dependencies].sort()
@@ -34,7 +34,7 @@ export function extractFictRegistryDependencies(content) {
 
 export function extractFictRegistryExports(content) {
   const exports = new Set()
-  for (const match of content.matchAll(/\bexport\s+(?:default\s+)?(?:async\s+)?(?:function|const|class|interface|type)\s+([A-Za-z_$][\w$]*)|\bexport\s*\{([^}]+)\}/g)) {
+  for (const match of content.matchAll(/\bexport\s+(?:default\s+)?(?:async\s+)?(?:function|const|class|interface|type)\s+([A-Za-z_$][\w$]*)|\bexport\s*(?:type\s+)?\{([^}]+)\}/g)) {
     if (match[1]) exports.add(match[1])
     if (!match[2]) continue
     for (const specifier of match[2].split(',')) {
@@ -47,7 +47,7 @@ export function extractFictRegistryExports(content) {
 }
 
 export function validateFictRegistryImports(content, registryExports, sourcePath = 'Fict example source') {
-  for (const match of content.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["']@\/components\/ui\/([^"']+)["']/g)) {
+  for (const match of content.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["']@\/(?:components\/ui|lib\/hooks)\/([^"']+)["']/g)) {
     const [, specifiers, componentName] = match
     const availableExports = registryExports.get(componentName)
     if (!availableExports) {
@@ -78,7 +78,7 @@ export function validateFictExampleSource(content, sourcePath = 'Fict example so
     [/\bfrom\s+["'](?:recharts|react-day-picker(?:\/[^"']*)?|input-otp|@tanstack\/react-table|react-textarea-autosize)["']/, 'React-only package import'],
     [/\bfrom\s+["']@\/(?:examples|registry)\//, 'upstream website import'],
     [/\bfrom\s+["']@\/components\/(?!ui\/)/, 'website-internal component import'],
-    [/\bfrom\s+["'](?!fict["']|@\/components\/ui\/|\.\.?\/)[^"']+["']/, 'non-registry package import'],
+    [/\bfrom\s+["'](?!fict["']|@\/(?:components\/ui|lib\/hooks)\/[a-z0-9-]+["']|\.\.?\/)[^"']+["']/, 'non-registry package import'],
     [/\bclassName=/, 'React className attribute'],
     [/\b(?:useState|useEffect|useMemo|useCallback)\s*\(/, 'React hook'],
   ]

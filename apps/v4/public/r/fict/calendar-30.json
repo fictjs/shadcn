@@ -13,7 +13,7 @@
     {
       "path": "src/components/blocks/calendar-30.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Label } from \"@/components/ui/label\"\nimport { DateRangePicker } from \"@/components/ui/date-picker\"\nimport type { CalendarDateRange } from \"@/components/ui/calendar\"\n\nexport function Calendar30Block() {\n  const range = createSignal<CalendarDateRange | undefined>(undefined)\n  const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })\n  const summary = () => {\n    const { from, to } = range() ?? {}\n    return from && to ? format.formatRange(from, to) : 'Select a start and end date'\n  }\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"dates\">Dates</Label>\n      <DateRangePicker id=\"dates\" value={range} onValueChange={next => range(next)} />\n      <output class=\"text-sm text-muted-foreground\">{summary()}</output>\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

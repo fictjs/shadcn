@@ -11,7 +11,7 @@
     {
       "path": "src/components/blocks/calendar-03.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar03Block() {\n  const dates = createSignal<Date[]>([new Date()])\n  return (\n    <div class=\"grid w-fit gap-2\">\n      <Calendar mode=\"multiple\" numberOfMonths={2} max={5} selected={dates} onSelect={next => dates(next ?? [])} />\n      <output class=\"text-sm text-muted-foreground\">{dates().length} of 5 days selected</output>\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

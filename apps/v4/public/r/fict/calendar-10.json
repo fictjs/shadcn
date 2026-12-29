@@ -13,7 +13,7 @@
     {
       "path": "src/components/blocks/calendar-10.tsx",
       "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\n\nexport function Calendar10Block() {\n  const month = createSignal(new Date())\n  const date = createSignal<Date | undefined>(new Date())\n  function today() {\n    const now = new Date()\n    month(now)\n    date(now)\n  }\n  return (\n    <Card class=\"w-fit gap-3 p-3\">\n      <header class=\"flex items-center justify-between gap-2\">\n        <strong class=\"text-sm\">Appointment</strong>\n        <Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={today}>Today</Button>\n      </header>\n      <Calendar class=\"border-0 p-0\" mode=\"single\" selected={date} onSelect={next => date(next)} month={month} onMonthChange={month} />\n    </Card>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }

@@ -12,7 +12,7 @@
     {
       "path": "src/components/blocks/calendar-22.tsx",
       "content": "import { Label } from \"@/components/ui/label\"\nimport { DatePicker } from \"@/components/ui/date-picker\"\n\nexport function Calendar22Block() {\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"birthday\">Date of birth</Label>\n      <DatePicker id=\"birthday\" name=\"birthday\" calendarProps={{ captionLayout: 'dropdown', fromYear: 1900, toYear: new Date().getFullYear() }} />\n    </div>\n  )\n}\n",
-      "type": "registry:ui"
+      "type": "registry:component"
     }
   ]
 }
