@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-demo",
+  "type": "registry:example",
+  "description": "tool example for Fict",
+  "dependencies": [
+    "@shadcn/helpers@0.3.0",
+    "ai@7.1.22"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "code-block",
+    "message",
+    "spinner",
+    "trace",
+    "use-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/tool-demo.tsx",
+      "content": "import type { DynamicToolUIPart } from 'ai/ui'\nimport { createChat } from '@shadcn/helpers/ai-sdk'\nimport { useChat, getMessageText } from '@/lib/hooks/use-chat'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\nimport { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nconst question = \"Is a preview running?\"\nconst script = createChat().user(question).assistant(({ writer }) => {\n  writer.tool('Read project', { dynamic: true, input: {\"path\": \"package.json\"} }).sleep(450).output(\"Found build and test scripts.\")\n  writer.tool('Check preview', { dynamic: true, input: {\"port\": 4173} }).sleep(450).error(\"Preview server offline\")\n  writer.text(\"Start the preview to continue.\")\n})\n\nfunction ToolRow(props: { part: DynamicToolUIPart }) {\n  const { part } = props\n  return (\n    <TraceCollapsible>\n      <TraceCollapsibleTrigger>\n        <TraceLine status={part.state === 'output-error' ? 'error' : part.state === 'output-available' ? undefined : 'running'}>\n          <TraceIcon>{part.state === 'output-error' ? '!' : part.state === 'output-available' ? '✓' : <Spinner />}</TraceIcon>\n          <TraceTitle>{part.toolName}</TraceTitle>\n          <TraceDescription>{part.state}</TraceDescription>\n        </TraceLine>\n      </TraceCollapsibleTrigger>\n      <TraceCollapsibleContent>\n        <code class=\"break-words\">{JSON.stringify(part.input)}</code>\n        <CodeBlock size=\"sm\">\n          <CodeBlockContent wrap>{part.state === 'output-error' ? part.errorText : String(part.output ?? 'Running…')}</CodeBlockContent>\n        </CodeBlock>\n      </TraceCollapsibleContent>\n    </TraceCollapsible>\n  )\n}\n\nexport default function ToolDemoExample() {\n  const chat = useChat({\n    messages: script.get(),\n    transport: script.transport({ delayMs: 16 }),\n  })\n  const busy = () => chat.status() === 'submitted' || chat.status() === 'streaming'\n  function replay() {\n    if (busy()) return\n    chat.clearError()\n    chat.setMessages([])\n    void chat.sendMessage({ text: question })\n  }\n  function tools() {\n    return chat.lastMessage()?.parts.filter(part => part.type === 'dynamic-tool') ?? []\n  }\n  function response() {\n    const message = chat.lastMessage()\n    return message?.role === 'assistant' ? getMessageText(message) : ''\n  }\n  return (\n    <MessageGroup class=\"w-full max-w-md gap-4 text-sm\">\n      <Message align=\"end\">\n        <MessageContent><Bubble align=\"end\" variant=\"muted\"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>\n      </Message>\n      <Message>\n        <MessageContent class=\"gap-3\">\n          <Trace class=\"max-w-md\">\n            {tools().map(part => (\n              <ToolRow key={part.toolCallId} part={part} />\n            ))}\n          </Trace>\n          {response() && <p>{response()}</p>}\n        </MessageContent>\n      </Message>\n      {chat.error() && <p role=\"alert\">{chat.error()?.message}</p>}\n      <Button size=\"sm\" class=\"w-fit\" variant=\"outline\" onClick={replay} disabled={busy()}>\n        {busy() ? 'Replaying…' : 'Replay'}\n      </Button>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

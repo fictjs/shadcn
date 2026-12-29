@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-states",
+  "type": "registry:example",
+  "description": "tool example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "spinner",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/tool-states.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function ToolStatesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Read project</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>{\"Found 2 scripts.\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Request preview</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>{\"Waiting for port 4173…\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>Check preview</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>{\"Preview server offline\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Take screenshots</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

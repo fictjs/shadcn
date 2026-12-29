@@ -1350,3 +1350,12 @@ it('uses the confirmation building blocks in the live examples', () => {
   expectCuratedFamily('confirmation')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'confirmation', previewName: 'confirmation-demo' })).toContain("addToolApprovalResponse")
 })
+
+it('uses the tool building blocks in the live examples', () => {
+  expectCuratedFamily('tool')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-demo' })).toContain("dynamic-tool")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-basic' })).toContain("Read project")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-states' })).toContain("status=\"error\"")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-sheet' })).toContain("SheetTitle")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tool', previewName: 'tool-approval' })).toContain("addToolApprovalResponse")
+})

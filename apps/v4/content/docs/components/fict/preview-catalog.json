@@ -850,5 +850,12 @@
   ],
   "confirmation": [
     "confirmation-demo"
+  ],
+  "tool": [
+    "tool-demo",
+    "tool-basic",
+    "tool-states",
+    "tool-sheet",
+    "tool-approval"
   ]
 }

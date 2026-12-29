@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval",
+  "type": "registry:example",
+  "description": "tool example for Fict",
+  "dependencies": [
+    "@shadcn/helpers@0.3.0",
+    "ai@7.1.22"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "item",
+    "message",
+    "trace",
+    "use-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/tool-approval.tsx",
+      "content": "import { createChat } from '@shadcn/helpers/ai-sdk'\nimport { lastAssistantMessageIsCompleteWithApprovalResponses, type UIDataTypes } from 'ai/ui'\nimport { useChat, type UIMessage } from '@/lib/hooks/use-chat'\nimport { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription } from '@/components/ui/trace'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\n\ntype PreviewMessage = UIMessage<unknown, UIDataTypes, {\n  renderPreview: { input: { theme: string }; output: { pages: number } }\n}>\n\nconst question = 'Generate a draft of the theme guide.'\nconst script = createChat<PreviewMessage>()\n  .user(question)\n  .assistant(({ writer }) => {\n    writer.tool('renderPreview', {\n      input: { theme: 'Lagoon' },\n      needsApproval: true,\n      output: { pages: 3 },\n    })\n  })\n  .assistant(({ writer, toolCall }) => {\n    writer.text(toolCall?.approved ? 'The preview is ready.' : 'No preview was generated.')\n  })\n\nexport default function ToolApprovalExample() {\n  const chat = useChat<PreviewMessage>({\n    transport: script.transport({ delayMs: 24 }),\n    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,\n  })\n  const busy = () => chat.status() === 'streaming' || chat.status() === 'submitted'\n  function decide(id: string, approved: boolean) {\n    if (!busy()) void chat.addToolApprovalResponse({ id, approved })\n  }\n  function start() {\n    if (busy()) return\n    chat.clearError()\n    if (chat.messages().length === 0) void chat.sendMessage({ text: question })\n    else chat.setMessages([])\n  }\n  return (\n    <MessageGroup class=\"w-full max-w-md gap-3 text-sm\">\n      <Message align=\"end\">\n        <MessageContent>\n          <Bubble align=\"end\" variant=\"muted\"><BubbleContent>{question}</BubbleContent></Bubble>\n        </MessageContent>\n      </Message>\n      {chat.messages().map(message => message.role === 'assistant' ? (\n        <Message key={message.id}>\n          <MessageContent>\n            {message.parts.map((part, index) => part.type === 'tool-renderPreview' ? (\n              part.state === 'approval-requested' ? (\n                <Item key={part.toolCallId} variant=\"outline\">\n                  <ItemContent>\n                    <ItemTitle>Allow renderPreview?</ItemTitle>\n                    <ItemDescription>Theme {part.input.theme}</ItemDescription>\n                  </ItemContent>\n                  <ItemActions>\n                    <Button size=\"sm\" variant=\"outline\" disabled={busy()} onClick={() => decide(part.approval.id, false)}>Decline</Button>\n                    <Button size=\"sm\" disabled={busy()} onClick={() => decide(part.approval.id, true)}>Approve</Button>\n                  </ItemActions>\n                </Item>\n              ) : (\n                <Trace key={part.toolCallId}>\n                  <TraceLine>\n                    <TraceIcon>›_</TraceIcon>\n                    <TraceTitle>renderPreview</TraceTitle>\n                    <TraceDescription>{part.state === 'output-available' ? part.output.pages + ' pages' : part.state}</TraceDescription>\n                  </TraceLine>\n                </Trace>\n              )\n            ) : part.type === 'text' ? <p key={index}>{part.text}</p> : null)}\n          </MessageContent>\n        </Message>\n      ) : null)}\n      {chat.error() && <p role=\"alert\">{chat.error()?.message}</p>}\n      <Button class=\"w-fit\" size=\"sm\" variant=\"outline\" disabled={busy()} onClick={start}>\n        {chat.messages().length === 0 ? 'Start' : 'Reset'}\n      </Button>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
