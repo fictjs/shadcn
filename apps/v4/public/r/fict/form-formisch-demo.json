@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-formisch-demo",
+  "type": "registry:example",
+  "description": "form-formisch example for Fict",
+  "dependencies": [
+    "valibot@1.5.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "input",
+    "textarea",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-formisch-demo.tsx",
+      "content": "import { maxLength, minLength, object, pipe, string, type InferInput } from 'valibot'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Input } from '@/components/ui/input'\nimport { Textarea } from '@/components/ui/textarea'\nimport { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'\n\nconst schema = object({\n  title: pipe(string(), minLength(5, 'Use at least 5 characters.'), maxLength(32, 'Limit the title to 32 characters.')),\n  description: pipe(string(), minLength(20, 'Include at least 20 characters.'), maxLength(100, 'Limit the description to 100 characters.')),\n})\n\nexport default function FormFormischDemoExample() {\n  const form = useForm<InferInput<typeof schema>>({\n    defaultValues: { title: '', description: '' },\n    schema,\n  })\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Bug report</CardTitle>\n        <CardDescription>Include the steps needed to reproduce the issue.</CardDescription>\n      </CardHeader>\n      <form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent>\n          <FieldGroup>\n            <Field data-invalid={!!form.error('title')}>\n              <FieldLabel for=\"form-formisch-demo-title\">Bug title</FieldLabel>\n              <Input id=\"form-formisch-demo-title\" name=\"title\" aria-invalid={!!form.error('title')} aria-describedby=\"form-formisch-demo-title-error\"\n                placeholder=\"Search closes unexpectedly\" value={form.value('title')}\n                onInput={event => form.setValue('title', event.currentTarget.value)} />\n              <FieldError id=\"form-formisch-demo-title-error\" errors={form.issues('title')} />\n            </Field>\n            <Field data-invalid={!!form.error('description')}>\n              <FieldLabel for=\"form-formisch-demo-description\">Description</FieldLabel>\n              <Textarea id=\"form-formisch-demo-description\" name=\"description\" aria-invalid={!!form.error('description')} aria-describedby=\"form-formisch-demo-description-error\"\n                rows={4} placeholder=\"Steps, expected result and actual result\" value={form.value('description')}\n                onInput={event => form.setValue('description', event.currentTarget.value)} />\n              <FieldDescription>{form.value('description').length} / 100</FieldDescription>\n              <FieldError id=\"form-formisch-demo-description-error\" errors={form.issues('description')} />\n            </Field>\n          </FieldGroup>\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

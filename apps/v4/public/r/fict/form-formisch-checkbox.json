@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-formisch-checkbox",
+  "type": "registry:example",
+  "description": "form-formisch example for Fict",
+  "dependencies": [
+    "valibot@1.5.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "checkbox",
+    "field",
+    "use-form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/form-formisch-checkbox.tsx",
+      "content": "import { array, boolean, minLength, object, picklist, pipe, type InferInput } from 'valibot'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'\n\nconst schema = object({\n  responses: boolean(),\n  tasks: pipe(array(picklist(['assigned', 'completed', 'due'])), minLength(1, 'Select at least one task event.')),\n})\n\nexport default function FormFormischCheckboxExample() {\n  const form = useForm<InferInput<typeof schema>>({\n    defaultValues: { responses: true, tasks: [] },\n    schema,\n  })\n  return (\n    <Card class=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Notifications</CardTitle>\n        <CardDescription>Choose which messages you want to receive.</CardDescription>\n      </CardHeader>\n      <form noValidate class=\"grid gap-5\"\n        onSubmit={event => { void form.submit(event) }}\n        onReset={event => { event.preventDefault(); form.reset() }}>\n        <CardContent>\n          <FieldGroup>\n            <Field data-invalid={!!form.error('responses')}>\n              <div class=\"flex items-center gap-3\">\n                <Checkbox id=\"form-formisch-checkbox-responses\" name=\"responses\" aria-invalid={!!form.error('responses')} aria-describedby=\"form-formisch-checkbox-responses-error\" checked={form.value('responses')}\n                  onCheckedChange={next => form.setValue('responses', next === true)} />\n                <FieldLabel for=\"form-formisch-checkbox-responses\">Responses to my posts</FieldLabel>\n              </div>\n              <FieldError id=\"form-formisch-checkbox-responses-error\" errors={form.issues('responses')} />\n            </Field>\n            <FieldSet data-invalid={!!form.error('tasks')} aria-describedby=\"form-formisch-checkbox-tasks-error\">\n              <FieldLegend variant=\"label\">Task notifications</FieldLegend>\n              {([{ id: 'assigned', label: 'Assigned to me' }, { id: 'completed', label: 'Completed' }, { id: 'due', label: 'Due soon' }] as const).map(option => (\n                <Field key={option.id} orientation=\"horizontal\">\n                  <Checkbox id={'form-formisch-checkbox-tasks-' + option.id} name=\"tasks\" value={option.id}\n                    checked={form.value('tasks').includes(option.id)}\n                    onCheckedChange={checked => form.setValue('tasks', old =>\n                      checked === true ? [...old, option.id] : old.filter(id => id !== option.id)\n                    )} />\n                  <FieldLabel for={'form-formisch-checkbox-tasks-' + option.id}>{option.label}</FieldLabel>\n                </Field>\n              ))}\n              <FieldError id=\"form-formisch-checkbox-tasks-error\" errors={form.issues('tasks')} />\n            </FieldSet>\n          </FieldGroup>\n        </CardContent>\n        <CardFooter class=\"flex flex-wrap gap-2\">\n          <Button type=\"reset\" variant=\"outline\">Reset</Button>\n          <Button type=\"submit\" disabled={form.submitting()}>Submit</Button>\n          <output class=\"text-sm text-muted-foreground\">{form.submitted() ? 'Form validated' : ''}</output>\n        </CardFooter>\n      </form>\n    </Card>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

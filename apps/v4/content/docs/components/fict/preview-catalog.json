@@ -677,5 +677,16 @@
     "form-tanstack-switch",
     "form-tanstack-array",
     "form-tanstack-complex"
+  ],
+  "form-formisch": [
+    "form-formisch-demo",
+    "form-formisch-input",
+    "form-formisch-textarea",
+    "form-formisch-select",
+    "form-formisch-radiogroup",
+    "form-formisch-checkbox",
+    "form-formisch-switch",
+    "form-formisch-array",
+    "form-formisch-complex"
   ]
 }

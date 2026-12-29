@@ -1259,3 +1259,10 @@ it('uses the form-tanstack building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-tanstack', previewName: 'form-tanstack-array' })).toContain("form.setValue('emails'")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-tanstack', previewName: 'form-tanstack-complex' })).toContain("billingPeriod")
 })
+
+it('uses the form-formisch building blocks in the live examples', () => {
+  expectCuratedFamily('form-formisch')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-formisch', previewName: 'form-formisch-demo' })).toContain("const schema = object(")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-formisch', previewName: 'form-formisch-array' })).toContain("form.setValue('emails'")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-formisch', previewName: 'form-formisch-complex' })).toContain("billingPeriod")
+})

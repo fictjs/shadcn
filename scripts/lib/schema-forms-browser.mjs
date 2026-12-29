@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test'
 
 export async function checkSchemaForms(page, mount) {
-  for (const library of ['tanstack']) {
+  for (const library of ['tanstack', 'formisch']) {
     const open = async slug => {
       await mount('form-' + library + '-' + slug)
       await submit.click()
