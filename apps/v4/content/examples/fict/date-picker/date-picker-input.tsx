@@ -1,28 +1,13 @@
 import { $state } from 'fict'
-import { Calendar } from '@/components/ui/calendar'
-import { Input } from '@/components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { DateInput } from '@/components/ui/date-input'
+import { Label } from '@/components/ui/label'
 
 export default function DatePickerInputExample() {
   let value = $state('June 01, 2025')
   return (
-    <label class="grid gap-2">
-      Subscription Date
-      <div class="flex">
-        <Input
-          value={value}
-          onInput={event => {
-            value = event.currentTarget.value
-          }}
-          placeholder="June 01, 2025"
-        />
-        <Popover>
-          <PopoverTrigger aria-label="Select date">▣</PopoverTrigger>
-          <PopoverContent class="w-auto p-0">
-            <Calendar defaultValue={new Date(2025, 5, 1)} />
-          </PopoverContent>
-        </Popover>
-      </div>
-    </label>
+    <div class="grid gap-2">
+      <Label for="subscription-date">Subscription Date</Label>
+      <DateInput id="subscription-date" value={value} onValueChange={next => { value = next }} placeholder="June 01, 2025" />
+    </div>
   )
 }

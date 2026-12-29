@@ -5,14 +5,13 @@
   "description": "A calendar popover for single dates and date ranges with form values example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "input",
-    "popover"
+    "date-input",
+    "label"
   ],
   "files": [
     {
       "path": "src/examples/date-picker-natural-language.tsx",
-      "content": "import { $state } from 'fict'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Input } from '@/components/ui/input'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function DatePickerNaturalLanguageExample() {\n  let value = $state('In 2 days')\n  return (\n    <label class=\"grid gap-2\">\n      Schedule Date\n      <div class=\"flex\">\n        <Input\n          value={value}\n          onInput={event => {\n            value = event.currentTarget.value\n          }}\n          placeholder=\"Tomorrow or next week\"\n        />\n        <Popover>\n          <PopoverTrigger aria-label=\"Select date\">▣</PopoverTrigger>\n          <PopoverContent class=\"w-auto p-0\">\n            <Calendar captionLayout=\"dropdown\" />\n          </PopoverContent>\n        </Popover>\n      </div>\n      <small>\n        Your post will be published on <strong>August 27, 2026</strong>.\n      </small>\n    </label>\n  )\n}\n",
+      "content": "import { $state } from 'fict'\nimport { DateInput, parseDateInput } from '@/components/ui/date-input'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerNaturalLanguageExample() {\n  let value = $state('In 2 days')\n  const date = () => parseDateInput(value)\n  const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"schedule-date\">Schedule Date</Label>\n      <DateInput id=\"schedule-date\" value={value} onValueChange={next => { value = next }} placeholder=\"Tomorrow or next week\" />\n      <output class=\"text-sm text-muted-foreground\">\n        {date() ? 'Your post will be published on ' + format.format(date()) : 'Enter a date or a phrase such as tomorrow.'}\n      </output>\n    </div>\n  )\n}\n",
       "type": "registry:page"
     }
   ]

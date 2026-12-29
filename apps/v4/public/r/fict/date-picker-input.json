@@ -5,14 +5,13 @@
   "description": "A calendar popover for single dates and date ranges with form values example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "input",
-    "popover"
+    "date-input",
+    "label"
   ],
   "files": [
     {
       "path": "src/examples/date-picker-input.tsx",
-      "content": "import { $state } from 'fict'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Input } from '@/components/ui/input'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function DatePickerInputExample() {\n  let value = $state('June 01, 2025')\n  return (\n    <label class=\"grid gap-2\">\n      Subscription Date\n      <div class=\"flex\">\n        <Input\n          value={value}\n          onInput={event => {\n            value = event.currentTarget.value\n          }}\n          placeholder=\"June 01, 2025\"\n        />\n        <Popover>\n          <PopoverTrigger aria-label=\"Select date\">▣</PopoverTrigger>\n          <PopoverContent class=\"w-auto p-0\">\n            <Calendar defaultValue={new Date(2025, 5, 1)} />\n          </PopoverContent>\n        </Popover>\n      </div>\n    </label>\n  )\n}\n",
+      "content": "import { $state } from 'fict'\nimport { DateInput } from '@/components/ui/date-input'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerInputExample() {\n  let value = $state('June 01, 2025')\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"subscription-date\">Subscription Date</Label>\n      <DateInput id=\"subscription-date\" value={value} onValueChange={next => { value = next }} placeholder=\"June 01, 2025\" />\n    </div>\n  )\n}\n",
       "type": "registry:page"
     }
   ]

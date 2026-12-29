@@ -14,7 +14,7 @@ export default function DatePickerDemoExample() {
         <Calendar
           value={date}
           onValueChange={value => {
-            date = value as Date
+            date = value
           }}
         />
       </PopoverContent>

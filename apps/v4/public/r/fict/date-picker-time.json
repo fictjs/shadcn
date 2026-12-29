@@ -5,15 +5,14 @@
   "description": "A calendar popover for single dates and date ranges with form values example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "button",
-    "calendar",
-    "input",
-    "popover"
+    "date-picker",
+    "label",
+    "time-picker"
   ],
   "files": [
     {
       "path": "src/examples/date-picker-time.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Input } from '@/components/ui/input'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function DatePickerTimeExample() {\n  return (\n    <div class=\"grid grid-cols-2 gap-4\">\n      <label class=\"grid gap-2\">\n        Date\n        <Popover>\n          <PopoverTrigger asChild>\n            <Button variant=\"outline\">Select date</Button>\n          </PopoverTrigger>\n          <PopoverContent class=\"w-auto p-0\">\n            <Calendar />\n          </PopoverContent>\n        </Popover>\n      </label>\n      <label class=\"grid gap-2\">\n        Time\n        <Input type=\"time\" step=\"1\" defaultValue=\"10:30:00\" />\n      </label>\n    </div>\n  )\n}\n",
+      "content": "import { DatePicker } from '@/components/ui/date-picker'\nimport { Label } from '@/components/ui/label'\nimport { TimePicker } from '@/components/ui/time-picker'\n\nexport default function DatePickerTimeExample() {\n  return (\n    <div class=\"grid grid-cols-2 gap-4\">\n      <div class=\"grid gap-2\">\n        <Label for=\"appointment-date\">Date</Label>\n        <DatePicker id=\"appointment-date\" placeholder=\"Select date\" />\n      </div>\n      <div class=\"grid gap-2\">\n        <Label for=\"appointment-time\">Time</Label>\n        <TimePicker id=\"appointment-time\" precision=\"second\" defaultValue=\"10:30:00\" />\n      </div>\n    </div>\n  )\n}\n",
       "type": "registry:page"
     }
   ]

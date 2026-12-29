@@ -19,7 +19,7 @@ export default function DatePickerDobExample() {
             toYear={new Date().getFullYear()}
             value={date}
             onValueChange={value => {
-              date = value as Date
+              date = value
             }}
           />
         </PopoverContent>

@@ -1,31 +1,18 @@
 import { $state } from 'fict'
-import { Calendar } from '@/components/ui/calendar'
-import { Input } from '@/components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { DateInput, parseDateInput } from '@/components/ui/date-input'
+import { Label } from '@/components/ui/label'
 
 export default function DatePickerNaturalLanguageExample() {
   let value = $state('In 2 days')
+  const date = () => parseDateInput(value)
+  const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })
   return (
-    <label class="grid gap-2">
-      Schedule Date
-      <div class="flex">
-        <Input
-          value={value}
-          onInput={event => {
-            value = event.currentTarget.value
-          }}
-          placeholder="Tomorrow or next week"
-        />
-        <Popover>
-          <PopoverTrigger aria-label="Select date">▣</PopoverTrigger>
-          <PopoverContent class="w-auto p-0">
-            <Calendar captionLayout="dropdown" />
-          </PopoverContent>
-        </Popover>
-      </div>
-      <small>
-        Your post will be published on <strong>August 27, 2026</strong>.
-      </small>
-    </label>
+    <div class="grid gap-2">
+      <Label for="schedule-date">Schedule Date</Label>
+      <DateInput id="schedule-date" value={value} onValueChange={next => { value = next }} placeholder="Tomorrow or next week" />
+      <output class="text-sm text-muted-foreground">
+        {date() ? 'Your post will be published on ' + format.format(date()) : 'Enter a date or a phrase such as tomorrow.'}
+      </output>
+    </div>
   )
 }

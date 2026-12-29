@@ -1,7 +1,5 @@
 import { $state } from 'fict'
-import { Button } from '@/components/ui/button'
-import { Calendar } from '@/components/ui/calendar'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { DatePicker } from '@/components/ui/date-picker'
 
 const translations = {
   ar: { dir: 'rtl', pick: 'اختر تاريخًا' },
@@ -24,16 +22,7 @@ export default function DatePickerRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <Popover>
-        <PopoverTrigger asChild>
-          <Button variant="outline" dir={text().dir}>
-            {text().pick}
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent class="w-auto p-0" dir={text().dir}>
-          <Calendar dir={text().dir} />
-        </PopoverContent>
-      </Popover>
+      <DatePicker dir={text().dir} locale={language} placeholder={text().pick} />
     </div>
   )
 }

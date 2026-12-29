@@ -974,6 +974,9 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect(loadDatePicker('date-picker-input')).toContain("let value = $state('June 01, 2025')")
     expect(loadDatePicker('date-picker-time')).toContain('defaultValue="10:30:00"')
     expect(loadDatePicker('date-picker-natural-language')).toContain("let value = $state('In 2 days')")
+    expect(loadDatePicker('date-picker-natural-language')).toContain('parseDateInput(value)')
+    expect(loadDatePicker('date-picker-input')).toContain('onValueChange={next => { value = next }}')
+    expect(loadDatePicker('date-picker-time')).toContain('<TimePicker')
     expect(loadDatePicker('date-picker-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
   })
 
