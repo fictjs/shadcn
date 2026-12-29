@@ -828,5 +828,12 @@
     "queue-demo",
     "queue-basic",
     "queue-descriptions"
+  ],
+  "sources": [
+    "sources-demo",
+    "sources-basic"
+  ],
+  "inline-citation": [
+    "inline-citation-demo"
   ]
 }

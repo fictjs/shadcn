@@ -1315,3 +1315,14 @@ it('uses the queue building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'queue', previewName: 'queue-basic' })).toContain("2 to do")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'queue', previewName: 'queue-descriptions' })).toContain("TraceDescription")
 })
+
+it('uses the sources building blocks in the live examples', () => {
+  expectCuratedFamily('sources')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sources', previewName: 'sources-demo' })).toContain("source-url")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sources', previewName: 'sources-basic' })).toContain("noreferrer")
+})
+
+it('uses the inline-citation building blocks in the live examples', () => {
+  expectCuratedFamily('inline-citation')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'inline-citation', previewName: 'inline-citation-demo' })).toContain("HoverCardTrigger")
+})

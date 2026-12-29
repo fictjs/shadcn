@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sources-basic",
+  "type": "registry:example",
+  "description": "sources example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/sources-basic.tsx",
+      "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function SourcesBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>2 sources</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <a class=\"block underline\" href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\">Fict documentation ↗</a>\n          <a class=\"block underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\">Fict shadcn source ↗</a>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
