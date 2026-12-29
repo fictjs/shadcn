@@ -51,7 +51,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
-const alertVariants = cva('relative w-full rounded-lg border p-4 text-sm [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-2px]', {
+const alertVariants = cva('relative w-full rounded-lg border p-4 text-sm has-[[data-slot=alert-action]]:pe-16 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-2px]', {
   variants: {
     variant: {
       default: 'bg-background text-foreground',
@@ -70,17 +70,22 @@ type AlertDescriptionProps = JSX.IntrinsicElements['div']
 
 export function Alert(props: AlertProps) {
   const { class: className, variant, ...rest } = props
-  return <div role='alert' class={cn(alertVariants({ variant }), className)} {...rest} />
+  return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), className)} {...rest} />
 }
 
 export function AlertTitle(props: AlertTitleProps) {
   const { class: className, ...rest } = props
-  return <h5 class={cn('mb-1 font-medium leading-none tracking-tight', className)} {...rest} />
+  return <h5 data-slot='alert-title' class={cn('mb-1 font-medium leading-none tracking-tight', className)} {...rest} />
 }
 
 export function AlertDescription(props: AlertDescriptionProps) {
   const { class: className, ...rest } = props
-  return <div class={cn('text-sm [&_p]:leading-relaxed', className)} {...rest} />
+  return <div data-slot='alert-description' class={cn('text-sm [&_p]:leading-relaxed', className)} {...rest} />
+}
+
+export function AlertAction(props: JSX.IntrinsicElements['div']) {
+  const { class: className, ...rest } = props
+  return <div data-slot='alert-action' class={cn('absolute end-3 top-3 flex items-center gap-2', className)} {...rest} />
 }
 `
 
@@ -139,11 +144,12 @@ export function BreadcrumbEllipsis(props: SpanProps) {
 
 const buttonGroupTemplate: TemplateFn =
   context => `import type { JSX } from 'fict'
+import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
-const buttonGroupVariants = cva('inline-flex', {
+export const buttonGroupVariants = cva('inline-flex', {
   variants: {
     orientation: {
       horizontal: 'flex-row',
@@ -163,13 +169,20 @@ const buttonGroupVariants = cva('inline-flex', {
 type ButtonGroupProps = JSX.IntrinsicElements['div'] & VariantProps<typeof buttonGroupVariants>
 
 export function ButtonGroup(props: ButtonGroupProps) {
-  const { class: className, orientation, attached, ...rest } = props
-  return <div role='group' class={cn(buttonGroupVariants({ orientation, attached }), className)} {...rest} />
+  const { class: className, orientation = 'horizontal', attached, ...rest } = props
+  return <div role='group' data-slot='button-group' data-orientation={orientation} class={cn(buttonGroupVariants({ orientation, attached }), className)} {...rest} />
 }
 
-export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div']) {
-  const { class: className, ...rest } = props
-  return <div role='separator' class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', className)} {...rest} />
+export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & { asChild?: boolean }) {
+  const { class: className, asChild, ...rest } = props
+  const styles = cn('flex items-center gap-2 rounded-md border bg-muted px-3 text-sm font-medium', className)
+  if (asChild) return <Slot.Root data-slot='button-group-text' class={styles} {...rest} />
+  return <div data-slot='button-group-text' class={styles} {...rest} />
+}
+
+export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div'] & { orientation?: 'vertical' | 'horizontal' }) {
+  const { class: className, orientation = 'vertical', ...rest } = props
+  return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', className)} {...rest} />
 }
 `
 
@@ -1561,7 +1574,7 @@ type ItemProps = DivProps & {
 export function Item(props: ItemProps) {
   const { class: className, variant = 'default', size = 'default', asChild, ...rest } = props
   const classValue = cn(
-    'flex items-start gap-3 rounded-lg',
+    'flex flex-wrap items-start gap-3 rounded-lg',
     variant === 'outline' && 'border',
     variant === 'muted' && 'bg-muted',
     size === 'default' && 'p-4',
@@ -1573,16 +1586,16 @@ export function Item(props: ItemProps) {
   return <div data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest} />
 }
 
-export function ItemLeading(props: DivProps) {
-  const { class: className, ...rest } = props
-  return <div data-slot='item-media' class={cn('mt-0.5 shrink-0 text-muted-foreground', className)} {...rest} />
+export function ItemLeading(props: DivProps & { variant?: 'default' | 'icon' | 'image' }) {
+  const { class: className, variant = 'default', ...rest } = props
+  return <div data-slot='item-media' data-variant={variant} class={cn('mt-0.5 shrink-0 text-muted-foreground', variant === 'icon' && 'grid size-9 place-items-center rounded-md border', variant === 'image' && 'size-10 overflow-hidden rounded-md [&_img]:size-full [&_img]:object-cover', className)} {...rest} />
 }
 
 export const ItemMedia = ItemLeading
 
 export function ItemContent(props: DivProps) {
   const { class: className, ...rest } = props
-  return <div data-slot='item-content' class={cn('grid min-w-0 gap-1', className)} {...rest} />
+  return <div data-slot='item-content' class={cn('grid min-w-0 flex-1 gap-1', className)} {...rest} />
 }
 
 export function ItemTitle(props: HeadingProps) {
@@ -1609,7 +1622,17 @@ export function ItemGroup(props: DivProps) {
 
 export function ItemHeader(props: DivProps) {
   const { class: className, ...rest } = props
-  return <div data-slot='item-header' class={cn('overflow-hidden rounded-t-lg', className)} {...rest} />
+  return <div data-slot='item-header' class={cn('flex w-full basis-full items-center justify-between gap-2 overflow-hidden rounded-t-lg', className)} {...rest} />
+}
+
+export function ItemFooter(props: DivProps) {
+  const { class: className, ...rest } = props
+  return <div data-slot='item-footer' class={cn('flex w-full basis-full items-center justify-between gap-2', className)} {...rest} />
+}
+
+export function ItemSeparator(props: DivProps) {
+  const { class: className, ...rest } = props
+  return <div role='separator' data-slot='item-separator' class={cn('h-px w-full bg-border', className)} {...rest} />
 }
 `
 
@@ -2071,7 +2094,7 @@ export function formatNumber(value: number, locale = 'en-US'): string {
 export const expandedComponentRegistry: RegistryEntry[] = [
   createComponentEntry({
     name: 'alert',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Alert component with semantic variants',
     dependencies: ['class-variance-authority'],
     content: alertTemplate,
@@ -2084,9 +2107,9 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'button-group',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Button grouping container with orientation support',
-    dependencies: ['class-variance-authority'],
+    dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
     content: buttonGroupTemplate,
   }),
   createComponentEntry({
@@ -2155,7 +2178,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'item',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'List item layout primitives for rich rows',
     dependencies: ['@fictjs/radix-ui'],
     content: itemTemplate,

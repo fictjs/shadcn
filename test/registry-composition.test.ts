@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest'
+
+import { DEFAULT_CONFIG } from '../src/core/constants'
+import { getBuiltinComponent } from '../src/registry'
+import { renderRegistryEntryFiles } from '../src/registry/render'
+import { extractFictRegistryExports } from '../scripts/lib/fict-example-source.mjs'
+import reference from './fixtures/react-registry.json'
+
+function verifyModule(name: keyof typeof reference.modules) {
+  const entry = getBuiltinComponent(name)
+  expect(entry, name).not.toBeNull()
+  const [main] = renderRegistryEntryFiles(entry!, DEFAULT_CONFIG)
+  const symbols = extractFictRegistryExports(main.content)
+  expect(reference.modules[name].filter(symbol => !symbols.has(symbol)), name).toEqual([])
+}
+
+describe('Content and action slots', () => {
+  it.each(['alert', 'button', 'button-group', 'item'] as const)('exposes the %s composition API', verifyModule)
+})

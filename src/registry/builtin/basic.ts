@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const basicComponentRegistry: RegistryEntry[] = [
   {
     name: 'button',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Accessible button with variants',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
@@ -65,6 +65,11 @@ export function Button(props: ButtonProps) {
 }
 
 export { buttonVariants }
+
+export function LinkButton(props: JSX.IntrinsicElements['a'] & VariantProps<typeof buttonVariants>) {
+  const { class: className, variant = 'default', size = 'default', ...rest } = props
+  return <a data-slot='button' data-variant={variant} data-size={size} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
+}
 `,
       },
     ],
