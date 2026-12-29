@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-link-button",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-link-button.tsx",
+      "content": "import { $state } from 'fict'\nimport { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\n\nexport default function MarkerLinkButtonExample() {\n  let reverted = $state(false)\n  return (\n    <div class=\"w-full max-w-sm\">\n      <Marker asChild>\n        <a href=\"https://github.com/fictjs/shadcn\" class=\"hover:underline\">\n          <MarkerIcon>↗</MarkerIcon><MarkerContent>View repository</MarkerContent>\n        </a>\n      </Marker>\n      <Marker asChild>\n        <button type=\"button\" onClick={() => { reverted = !reverted }}>\n          <MarkerIcon>↶</MarkerIcon>\n          <MarkerContent>{reverted ? 'Restore this change' : 'Revert this change'}</MarkerContent>\n        </button>\n      </Marker>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

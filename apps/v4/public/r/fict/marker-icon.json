@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-icon",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-icon.tsx",
+      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\n\nexport default function MarkerIconExample() {\n  return (\n    <Marker>\n      <MarkerIcon>\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\" />\n          <path d=\"M8 10V7a4 4 0 0 1 8 0v3\" />\n        </svg>\n      </MarkerIcon>\n      <MarkerContent>Private channel</MarkerContent>\n    </Marker>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

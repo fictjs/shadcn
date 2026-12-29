@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-status",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-status.tsx",
+      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function MarkerStatusExample() {\n  return (\n    <Marker role=\"status\">\n      <MarkerIcon><Spinner /></MarkerIcon>\n      <MarkerContent>Syncing changes</MarkerContent>\n    </Marker>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

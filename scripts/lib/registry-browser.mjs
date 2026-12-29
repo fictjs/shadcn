@@ -1,3 +1,4 @@
+import { checkMarkerSamples } from './marker-samples-browser.mjs'
 import { checkBubbleSamples } from './bubble-samples-browser.mjs'
 import { checkAttachmentSamples } from './attachment-samples-browser.mjs'
 import { checkCodeSamples } from './code-samples-browser.mjs'
@@ -98,6 +99,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkMarkerSamples(page, mount)
     await checkBubbleSamples(page, mount)
     await checkAttachmentSamples(page, mount)
     await checkCodeSamples(page, mount)

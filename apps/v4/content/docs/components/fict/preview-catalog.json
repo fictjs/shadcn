@@ -646,7 +646,14 @@
     "attachment-trigger"
   ],
   "marker": [
-    "marker-demo"
+    "marker-demo",
+    "marker-border",
+    "marker-separator",
+    "marker-icon",
+    "marker-status",
+    "marker-shimmer",
+    "marker-variants",
+    "marker-link-button"
   ],
   "trace": [
     "trace-demo"

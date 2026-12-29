@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-separator",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-separator.tsx",
+      "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerSeparatorExample() {\n  return (\n    <Marker variant=\"separator\" class=\"max-w-sm\">\n      <MarkerContent><time dateTime=\"2026-05-15\">Friday, May 15</time></MarkerContent>\n    </Marker>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

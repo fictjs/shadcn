@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-border",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-border.tsx",
+      "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerBorderExample() {\n  return (\n    <Marker variant=\"border\" class=\"max-w-sm border-primary text-primary\">\n      <MarkerContent>2 new messages</MarkerContent>\n    </Marker>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

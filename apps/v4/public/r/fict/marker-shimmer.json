@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-shimmer",
+  "type": "registry:example",
+  "description": "Transcript dividers and status markers with slotted triggers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker"
+  ],
+  "files": [
+    {
+      "path": "src/examples/marker-shimmer.tsx",
+      "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerShimmerExample() {\n  return (\n    <div class=\"w-full max-w-sm\">\n      <Marker role=\"status\">\n        <MarkerContent class=\"shimmer\">Retrieving documents</MarkerContent>\n      </Marker>\n      <Marker role=\"status\" variant=\"separator\">\n        <MarkerContent class=\"shimmer shimmer-reverse\">Reading four files</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
