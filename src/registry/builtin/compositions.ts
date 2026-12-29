@@ -1,3 +1,4 @@
+import formSource from '../../../packages/form/src/index.ts?raw'
 import chatSource from '../../../packages/chat/src/index.ts?raw'
 import qrCodeSource from '../../../packages/primitives/src/qr-code.tsx?raw'
 import sortableSource from '../../../packages/primitives/src/sortable.ts?raw'
@@ -24,6 +25,10 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('use-form', 'Typed TanStack Form fields and Standard Schema validation for Fict', formSource, {
+    dependencies: ['@tanstack/form-core@1.20.0'],
+    path: '{{libDir}}/hooks/use-form.ts',
+  }),
   componentSource('use-chat', 'Reactive AI SDK chat, stream controls and transport cleanup', chatSource, {
     dependencies: ['ai@7.1.22', 'zod@^4.1.8'],
     path: '{{libDir}}/hooks/use-chat.ts',

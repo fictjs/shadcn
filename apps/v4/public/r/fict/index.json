@@ -370,6 +370,11 @@
     "description": "Reactive AI SDK chat, stream controls and transport cleanup"
   },
   {
+    "name": "use-form",
+    "type": "ui-component",
+    "description": "Typed TanStack Form fields and Standard Schema validation for Fict"
+  },
+  {
     "name": "use-highlighted-code",
     "type": "ui-component",
     "description": "Lazy syntax highlighting with incremental line updates and plain text fallback"

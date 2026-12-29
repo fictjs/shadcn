@@ -128,3 +128,12 @@ describe('Chat hook', () => {
     expect(file.content).not.toMatch(/@fictjs\/shadcn-chat|@ai-sdk\/react/)
   })
 })
+
+it('installs the standalone form binding in the configured library folder', () => {
+  const entry = getBuiltinComponent('use-form')!
+  expect(entry.dependencies).toEqual(['@tanstack/form-core@1.20.0'])
+  const [file] = renderRegistryEntryFiles(entry, { ...DEFAULT_CONFIG, libDir: 'src/shared' })
+  expect(file.relativePath).toBe('src/shared/hooks/use-form.ts')
+  expect(file.content).toContain('export function useForm<')
+  expect(file.content).not.toMatch(/@fictjs\/shadcn-form|react-hook-form/)
+})
