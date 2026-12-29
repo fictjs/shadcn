@@ -80,6 +80,7 @@
     "sources",
     "spinner",
     "stack-trace",
+    "subagent",
     "switch",
     "table",
     "tabs",

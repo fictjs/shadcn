@@ -1380,3 +1380,11 @@ it('uses the test-results building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'test-results', previewName: 'test-results-basic' })).toContain("skipped")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'test-results', previewName: 'test-results-suites' })).toContain("TestSuite")
 })
+
+it('uses the subagent building blocks in the live examples', () => {
+  expectCuratedFamily('subagent')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-demo' })).toContain("preliminary")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-running' })).toContain("Spinner")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-basic' })).toContain("Review the lockfile")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-details' })).toContain("Badge")
+})

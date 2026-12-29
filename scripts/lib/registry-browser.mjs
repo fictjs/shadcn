@@ -1,3 +1,4 @@
+import { checkSubagent } from './subagent-browser.mjs'
 import { checkTestResults } from './test-results-browser.mjs'
 import { checkStackTrace } from './stack-trace-browser.mjs'
 import { checkTerminal } from './terminal-browser.mjs'
@@ -119,6 +120,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSubagent(page, mount)
     await checkTestResults(page, mount)
     await checkStackTrace(page, mount)
     await checkTerminal(page, mount)

@@ -872,5 +872,11 @@
     "test-results-demo",
     "test-results-basic",
     "test-results-suites"
+  ],
+  "subagent": [
+    "subagent-demo",
+    "subagent-basic",
+    "subagent-running",
+    "subagent-details"
   ]
 }
