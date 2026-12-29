@@ -1,4 +1,5 @@
 import fs from "node:fs"
+import { THEMES } from "../registry/themes"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -36,7 +37,6 @@ const runtimeRoot = (globalThis as Record<string, unknown>).__FICT_SSR_BASE__
 const appRoot = typeof runtimeRoot === "string" ? runtimeRoot : path.resolve(__dirname, "..")
 const docsRoot = path.join(appRoot, "content", "docs")
 const blocksFile = path.join(appRoot, "registry", "__blocks__.json")
-const themesFile = path.join(appRoot, "registry", "themes.ts")
 const fictRegistryRoot = path.join(appRoot, "public", "r", "fict")
 const fictRegistryIndexFile = path.join(fictRegistryRoot, "index.json")
 const featuredExamplePages: ExampleShowcase[] = [
@@ -888,26 +888,8 @@ function loadFictRegistryIndex(): Array<{ name: string; type: "ui-component" | "
 }
 
 function loadThemes(): ThemeEntry[] {
-  if (!fs.existsSync(themesFile)) {
-    return []
-  }
-
-  const raw = fs.readFileSync(themesFile, "utf8")
-  const themes: ThemeEntry[] = []
-  const seen = new Set<string>()
-  const themePattern = /name:\s*"([^"]+)"[\s\S]*?title:\s*"([^"]+)"/g
-
-  for (const match of raw.matchAll(themePattern)) {
-    const name = match[1]?.trim()
-    const title = match[2]?.trim()
-    if (!name || !title || seen.has(name)) {
-      continue
-    }
-    seen.add(name)
-    themes.push({ name, title })
-  }
-
-  return themes.sort((a, b) => a.title.localeCompare(b.title))
+  return THEMES.map(({ name, title }) => ({ name, title }))
+    .sort((a, b) => a.title.localeCompare(b.title))
 }
 
 function loadBlocks(): BlockEntry[] {

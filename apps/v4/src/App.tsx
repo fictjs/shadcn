@@ -1,6 +1,6 @@
 import { $effect, $state, Fragment, untrack } from "fict"
 
-import { baseColors, baseColorsOKLCH } from "../registry/_legacy-base-colors"
+import { THEMES, type ThemeColors } from "../registry/themes"
 import { colors as tailwindColors } from "../registry/_legacy-colors"
 import type {
   BlockEntry,
@@ -8530,22 +8530,19 @@ function ColorsPage() {
 
 function buildThemeCode(themeName: string, format: ThemeCodeFormat): string {
   const normalizedThemeName = themeName === "default" ? "neutral" : themeName
-  const legacyTheme = baseColors.find((theme) => theme.name === normalizedThemeName)
-    ?? baseColors.find((theme) => theme.name === "neutral")
-  const oklchThemes = baseColorsOKLCH as unknown as Record<string, ThemeCodePalette>
-  const oklchTheme = oklchThemes[normalizedThemeName] ?? oklchThemes.default
-
+  const base = THEMES.find(theme => theme.name === "neutral")!
+  const selected = THEMES.find(theme => theme.name === normalizedThemeName) ?? base
+  const merge = (key: "cssVars" | "fallback"): ThemeColors => ({
+    light: { ...base[key].light, ...selected[key].light },
+    dark: { ...base[key].dark, ...selected[key].dark },
+  })
+  const radius = selected.cssVars.light.radius ?? base.cssVars.light.radius
   if (format === "v4-oklch") {
-    return buildThemeVariableCode(oklchTheme, "0.65rem", (value) => value)
+    return buildThemeVariableCode(merge("cssVars"), radius, value => value)
   }
-
-  const hslTheme = legacyTheme?.cssVars as unknown as ThemeCodePalette | undefined
-  if (!hslTheme) {
-    return ""
-  }
-
+  const hslTheme = merge("fallback")
   if (format === "v4-hsl") {
-    return buildThemeVariableCode(hslTheme, "0.65rem", (value) => `hsl(${value})`)
+    return buildThemeVariableCode(hslTheme, radius, (value) => `hsl(${value})`)
   }
 
   return buildTailwindV3ThemeCode(hslTheme)
