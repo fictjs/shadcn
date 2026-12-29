@@ -28,7 +28,9 @@ vi.mock('../src/commands/search', () => ({ runSearchFromRegistry: mocked.runSear
 vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksInstall }))
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
+import { buildCreateInstallCommand, createCatalog, installThemes } from '../apps/v4/src/create-catalog'
 import { main } from '../src/cli/main'
+import { getBuiltinBlock, getBuiltinComponent, getBuiltinTheme } from '../src/registry'
 
 describe('CLI main command routing', () => {
   beforeEach(() => {
@@ -88,6 +90,33 @@ describe('CLI main command routing', () => {
       overwrite: true,
       dryRun: true,
     })
+  })
+
+  it('accepts every Create page command with a real builtin theme and target', async () => {
+    for (const item of Object.values(createCatalog).flat()) {
+      const component = item.kind === 'component'
+      const id = item.block ?? item.id
+      expect(component ? getBuiltinComponent(id) : getBuiltinBlock(id)).toMatchObject({ name: id })
+
+      for (const { name } of installThemes) {
+        vi.clearAllMocks()
+        expect(getBuiltinTheme(name)).toMatchObject({ name })
+        const lines = buildCreateInstallCommand(item, name).split('\n')
+        expect(lines).toHaveLength(3)
+        for (const line of lines) {
+          const args = line.split(' ')
+          expect(args.splice(0, 3)).toEqual(['pnpm', 'dlx', '@fictjs/shadcn@latest'])
+          await main(['node', 'fictcn', ...args])
+        }
+        expect(mocked.runInit).toHaveBeenCalledOnce()
+        expect(mocked.runThemeApply).toHaveBeenCalledWith(expect.objectContaining({ themes: [name] }))
+        if (component) {
+          expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: [id] }))
+        } else {
+          expect(mocked.runBlocksInstall).toHaveBeenCalledWith(expect.objectContaining({ blocks: [id] }))
+        }
+      }
+    }
   })
 
   it('routes remove alias uninstall', async () => {

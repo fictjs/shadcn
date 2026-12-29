@@ -6938,13 +6938,20 @@ test.describe("Fict shadcn website", () => {
     await expect(search).toHaveAttribute("aria-checked", "true")
   })
 
-  test("create route builds a live starter workspace", async ({ page }) => {
+  test("create route builds runnable commands for the selected registry items", async ({ page }) => {
+    const clipboard = await captureClipboard(page)
     await page.goto("/create")
+    await waitForClientReady(page)
+    const code = page.locator(".create-command-code code")
+    const copy = page.locator("[data-create-copy]")
+    const cli = "pnpm dlx @fictjs/shadcn@latest"
+    const initial = [`${cli} init`, `${cli} theme apply theme-default`, `${cli} add button`].join("\n")
 
     await expect(page.getByRole("heading", { name: "Customize everything." })).toBeVisible()
     await expect(page.getByLabel("Search items")).toBeVisible()
-    await expect(page.locator(".create-command-code")).toContainText("--template next")
-    await expect(page.locator(".create-command-code")).toContainText("--base radix")
+    await expect(code).toHaveText(initial)
+    await copy.click()
+    await expect.poll(clipboard).toEqual([initial])
 
     await page.locator(".create-kind-pills").getByRole("button", { name: "Examples" }).click()
     await page.getByLabel("Search items").fill("task")
@@ -6954,8 +6961,21 @@ test.describe("Fict shadcn website", () => {
     await page.locator(".create-explorer-list").getByRole("button", { name: /Tasks/ }).click()
     await expect(page.locator(".create-preview-stage .tasks-example")).toBeVisible()
 
-    await page.getByRole("button", { name: "Vite" }).click()
-    await expect(page.locator(".create-command-code")).toContainText("--template vite")
-    await expect(page.locator(".create-command-code")).toContainText("--base radix")
+    await page.locator('[data-value="theme-stone"]').click()
+    await page.locator('[data-value="geist"]').click()
+    await page.locator('[data-value="start"]').click()
+    await expect(page.locator(".create-preview-badges span")).toHaveText(["radix", "theme-stone", "geist", "start"])
+    const selected = [`${cli} init`, `${cli} theme apply theme-stone`, `${cli} blocks add tables/users-table`].join("\n")
+    await expect(code).toHaveText(selected)
+    await copy.press("Enter")
+    await expect.poll(clipboard).toEqual([initial, selected])
+
+    await page.getByRole("button", { name: "Reset", exact: true }).click()
+    await expect(page.getByLabel("Search items")).toHaveValue("")
+    await expect(code).toHaveText(initial)
+    await page.locator('[data-kind="chart"].create-kind-pill').click()
+    await expect(code).toContainText("blocks add chart-area-interactive")
+    await page.locator('[data-kind="block"].create-kind-pill').click()
+    await expect(code).toContainText("blocks add dashboard-01")
   })
 })

@@ -15,6 +15,16 @@ import type {
 import { LiveExamplePage } from "./example-pages"
 import { withSiteBasePath } from "./site-path"
 import { writeClipboardText } from "./clipboard"
+import {
+  buildCreateInstallCommand,
+  createCatalog,
+  createDefaults,
+  createKindLabels,
+  createKindOrder,
+  installThemes,
+  type CreateCatalogItem,
+  type CreateCatalogKind,
+} from "./create-catalog"
 
 interface AppProps {
   route: ResolvedRoute
@@ -178,16 +188,6 @@ const fullWidthChartIds = new Set([
   "chart-line-interactive",
 ])
 
-type CreateCatalogKind = "component" | "example" | "block" | "chart"
-
-interface CreateCatalogItem {
-  key: string
-  id: string
-  title: string
-  description: string
-  kind: CreateCatalogKind
-}
-
 interface CreateOption {
   name: string
   title: string
@@ -265,133 +265,6 @@ const createVisibleThemes: ThemeEntry[] = [
   { name: "violet", title: "Violet" },
   { name: "yellow", title: "Yellow" },
 ]
-
-const createKindOrder: CreateCatalogKind[] = ["component", "example", "block", "chart"]
-
-const createKindLabels: Record<CreateCatalogKind, string> = {
-  component: "Components",
-  example: "Examples",
-  block: "Blocks",
-  chart: "Charts",
-}
-
-const createComponentItems: CreateCatalogItem[] = [
-  {
-    key: "component:button",
-    id: "button",
-    title: "Button",
-    description: "Fict shadcn button component",
-    kind: "component",
-  },
-  {
-    key: "component:input",
-    id: "input",
-    title: "Input",
-    description: "Fict shadcn input component",
-    kind: "component",
-  },
-  {
-    key: "component:dialog",
-    id: "dialog",
-    title: "Dialog",
-    description: "Fict shadcn dialog component",
-    kind: "component",
-  },
-]
-
-const createExampleItems: CreateCatalogItem[] = [
-  {
-    key: "example:dashboard",
-    id: "dashboard",
-    title: "Dashboard",
-    description: "Admin dashboard example using cards, charts, tables, and sidebar layouts.",
-    kind: "example",
-  },
-  {
-    key: "example:tasks",
-    id: "tasks",
-    title: "Tasks Example",
-    description: "A task and issue tracker build using Tanstack Table.",
-    kind: "example",
-  },
-  {
-    key: "example:playground",
-    id: "playground",
-    title: "Playground",
-    description: "The OpenAI Playground built using the components.",
-    kind: "example",
-  },
-]
-
-const createBlockItems: CreateCatalogItem[] = [
-  {
-    key: "block:dashboard-01",
-    id: "dashboard-01",
-    title: "Dashboard 01",
-    description: "Dense dashboard block with sidebar chrome and analytics surfaces.",
-    kind: "block",
-  },
-  {
-    key: "block:sidebar-03",
-    id: "sidebar-03",
-    title: "Sidebar 03",
-    description: "A navigational shell with projects, teams, and user rails.",
-    kind: "block",
-  },
-  {
-    key: "block:login-03",
-    id: "login-03",
-    title: "Login 03",
-    description: "Authentication block with split-brand layout and simple form framing.",
-    kind: "block",
-  },
-]
-
-const createChartItems: CreateCatalogItem[] = [
-  {
-    key: "chart:chart-area-interactive",
-    id: "chart-area-interactive",
-    title: "Area Chart",
-    description: "Interactive area chart with compact dashboard framing.",
-    kind: "chart",
-  },
-  {
-    key: "chart:chart-bar-interactive",
-    id: "chart-bar-interactive",
-    title: "Bar Chart",
-    description: "Interactive bar chart with grouped metrics and hover states.",
-    kind: "chart",
-  },
-  {
-    key: "chart:chart-line-interactive",
-    id: "chart-line-interactive",
-    title: "Line Chart",
-    description: "Interactive line chart for compact trend inspection.",
-    kind: "chart",
-  },
-]
-
-const createCatalogItems: CreateCatalogItem[] = [
-  ...createComponentItems,
-  ...createExampleItems,
-  ...createBlockItems,
-  ...createChartItems,
-]
-
-const createItemLookup: Record<string, CreateCatalogItem> = {
-  "component:button": createComponentItems[0],
-  "component:input": createComponentItems[1],
-  "component:dialog": createComponentItems[2],
-  "example:dashboard": createExampleItems[0],
-  "example:tasks": createExampleItems[1],
-  "example:playground": createExampleItems[2],
-  "block:dashboard-01": createBlockItems[0],
-  "block:sidebar-03": createBlockItems[1],
-  "block:login-03": createBlockItems[2],
-  "chart:chart-area-interactive": createChartItems[0],
-  "chart:chart-bar-interactive": createChartItems[1],
-  "chart:chart-line-interactive": createChartItems[2],
-}
 
 const colorModeStorageKey = "shadcn-v4-color-mode"
 const colorModeEventName = "shadcn-v4-color-mode-change"
@@ -1267,79 +1140,12 @@ export function App(props: AppProps) {
 }
 
 function CreatePage() {
-  let activeKind = $state<CreateCatalogKind>("component")
-  let activeId = $state("button")
-  let base = $state("radix")
-  let theme = $state("neutral")
-  let font = $state("inter")
-  let starterTemplate = $state("next")
+  // The client takes over the same catalog after the initial server render.
+  const { kind: activeKind, itemId: activeId, base, theme, font, template: starterTemplate } = createDefaults
+  const activeItems = createCatalog[activeKind]
+  const activeItem = activeItems[0]
+  const createInstallCommand = buildCreateInstallCommand(activeItem, theme)
   let copiedLabel = $state("Share")
-  let copiedCommandLabel = $state("Copy Command")
-
-  const activeItems =
-    activeKind === "component"
-      ? createComponentItems
-      : activeKind === "example"
-        ? createExampleItems
-      : activeKind === "block"
-          ? createBlockItems
-          : createChartItems
-  const activeItem = createItemLookup[`${activeKind}:${activeId}`] || activeItems[0] || createComponentItems[0]
-  const activeInstallId =
-    activeItem.kind !== "example"
-      ? activeItem.id
-      : activeItem.id === "dashboard"
-        ? "dashboard-01"
-        : activeItem.id === "tasks"
-          ? "tables/users-table"
-          : "new-components-01"
-  const activeInstallArgs = activeItem.kind === "component" ? `add ${activeInstallId}` : `blocks add ${activeInstallId}`
-
-  const createInstallCommand =
-    `pnpm dlx @fictjs/shadcn@latest init --template ${starterTemplate} --base ${base}` +
-    `\npnpm dlx @fictjs/shadcn@latest theme apply ${theme}` +
-    `\npnpm dlx @fictjs/shadcn@latest ${activeInstallArgs} --font ${font}`
-
-  const resetCreatePage = () => {
-    activeKind = "component"
-    activeId = "button"
-    base = "radix"
-    theme = "neutral"
-    font = "inter"
-    starterTemplate = "next"
-    copiedLabel = "Share"
-    copiedCommandLabel = "Copy Command"
-  }
-
-  const copyShareUrl = () => {
-    if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.clipboard || !activeItem) {
-      return
-    }
-
-    writeClipboardText(window.location.href)
-    copiedLabel = "Copied"
-  }
-
-  const copyInstallCommand = (event: MouseEvent) => {
-    if (typeof navigator === "undefined" || !navigator.clipboard) {
-      return
-    }
-
-    const target = event.currentTarget
-    if (!(target instanceof HTMLButtonElement)) {
-      return
-    }
-
-    const card = target.closest(".create-command-card")
-    const code = card?.querySelector("code")
-    const command = code?.textContent?.trim()
-    if (!command) {
-      return
-    }
-
-    writeClipboardText(command)
-    copiedCommandLabel = "Copied"
-  }
 
   return (
     <div class="create-route-shell">
@@ -1362,20 +1168,7 @@ function CreatePage() {
 
           <div class="create-header-actions">
             <ModeToggleControl />
-            <button
-              type="button"
-              class="button button-ghost"
-              onClick$={() => {
-                activeKind = "component"
-                activeId = "button"
-                base = "radix"
-                theme = "neutral"
-                font = "inter"
-                starterTemplate = "next"
-                copiedLabel = "Share"
-                copiedCommandLabel = "Copy Command"
-              }}
-            >
+            <button type="button" class="button button-ghost" data-create-reset>
               Reset
             </button>
             <button
@@ -1405,8 +1198,7 @@ function CreatePage() {
               <p class="eyebrow">New Project</p>
               <h1>Customize everything.</h1>
               <p class="lead create-lead">
-                Pick your component library, base color, theme, fonts, icons, and starter item to shape your own
-                Fict shadcn setup.
+                Choose a component or block to install in your Fict app. Examples use a related starter block.
               </p>
             </div>
 
@@ -1426,28 +1218,6 @@ function CreatePage() {
                   key={kind}
                   data-kind={kind}
                   class={activeKind === kind ? "create-kind-pill is-active" : "create-kind-pill"}
-                  onClick={(event: MouseEvent) => {
-                    const target = event.currentTarget
-                    if (!(target instanceof HTMLButtonElement)) {
-                      return
-                    }
-
-                    const nextKind = target.dataset.kind as CreateCatalogKind | undefined
-                    if (!nextKind) {
-                      return
-                    }
-
-                    activeKind = nextKind
-                    activeId =
-                      nextKind === "component"
-                        ? "button"
-                        : nextKind === "example"
-                          ? "dashboard"
-                          : nextKind === "block"
-                            ? "dashboard-01"
-                            : "chart-area-interactive"
-                    copiedCommandLabel = "Copy Command"
-                  }}
                 >
                   {createKindLabels[kind]}
                 </button>
@@ -1461,27 +1231,12 @@ function CreatePage() {
                   <span>{activeItems.length}</span>
                 </div>
                 <div class="create-explorer-list">
-                  {createCatalogItems.map((item) => (
+                  {activeItems.map((item) => (
                     <button
                       type="button"
                       key={item.key}
                       data-item-id={item.id}
-                      hidden={item.kind !== activeKind}
                       class={activeItem.key === item.key ? "create-item-button is-active" : "create-item-button"}
-                      onClick={(event: MouseEvent) => {
-                        const target = event.currentTarget
-                        if (!(target instanceof HTMLButtonElement)) {
-                          return
-                        }
-
-                        const nextItemId = target.dataset.itemId
-                        if (!nextItemId) {
-                          return
-                        }
-
-                        activeId = nextItemId
-                        copiedCommandLabel = "Copy Command"
-                      }}
                     >
                       <span class="create-item-title">{item.title}</span>
                       <span class="create-item-description">{item.description}</span>
@@ -1514,37 +1269,15 @@ function CreatePage() {
             <div class="create-command-card">
               <div class="create-command-copy">
                 <p class="eyebrow">CLI</p>
-                <h3>Bootstrap this system</h3>
+                <h3>Install in your Fict project</h3>
               </div>
               <pre class="doc-code create-command-code">
                 <code>{createInstallCommand}</code>
               </pre>
               <div class="create-command-actions">
-                <button
-                  type="button"
-                  class="button button-ghost"
-                  onClick$={(event: MouseEvent) => {
-                    if (typeof navigator === "undefined" || !navigator.clipboard) {
-                      return
-                    }
-
-                    const target = event.currentTarget
-                    if (!(target instanceof HTMLButtonElement)) {
-                      return
-                    }
-
-                    const card = target.closest(".create-command-card")
-                    const code = card?.querySelector("code")
-                    const command = code?.textContent?.trim()
-                    if (!command) {
-                      return
-                    }
-
-                    writeClipboardText(command)
-                    copiedCommandLabel = "Copied"
-                  }}
-                >
-                  {copiedCommandLabel}
+                <button type="button" class="button button-ghost" data-create-copy>
+                  <span class="copy-icon-idle">Copy Command</span>
+                  <span class="copy-icon-done">Copied</span>
                 </button>
                 <a class="button button-ghost" href={withSiteBasePath("/docs/installation")}>
                   View Docs
@@ -1558,8 +1291,7 @@ function CreatePage() {
               <p class="eyebrow">Customizer</p>
               <h2>Design system settings</h2>
               <p class="lead create-customizer-copy">
-                Tune the same surface areas the upstream create flow highlights, then copy the command when the system
-                feels right.
+                The CLI installs the selected theme. Add its class to your app and configure the font and project template separately.
               </p>
             </div>
 
@@ -1574,19 +1306,6 @@ function CreatePage() {
                     key={option.name}
                     data-value={option.name}
                     class={base === option.name ? "create-option-card is-active" : "create-option-card"}
-                    onClick={(event: MouseEvent) => {
-                      const target = event.currentTarget
-                      if (!(target instanceof HTMLButtonElement)) {
-                        return
-                      }
-
-                      const nextValue = target.dataset.value
-                      if (!nextValue) {
-                        return
-                      }
-
-                      base = nextValue
-                    }}
                   >
                     <span class="create-option-title">{option.title}</span>
                     <span class="create-option-description">{option.description}</span>
@@ -1600,27 +1319,14 @@ function CreatePage() {
                 <h3>Theme</h3>
               </div>
               <div class="create-option-grid">
-                {createVisibleThemes.map((entry) => (
+                {installThemes.map((entry) => (
                   <button
                     type="button"
                     key={entry.name}
                     data-value={entry.name}
                     class={theme === entry.name ? "create-option-card is-active" : "create-option-card"}
-                    onClick={(event: MouseEvent) => {
-                      const target = event.currentTarget
-                      if (!(target instanceof HTMLButtonElement)) {
-                        return
-                      }
-
-                      const nextValue = target.dataset.value
-                      if (!nextValue) {
-                        return
-                      }
-
-                      theme = nextValue
-                    }}
                   >
-                    <span class="create-option-title">{entry.title === "Neutral" ? "Default" : entry.title}</span>
+                    <span class="create-option-title">{entry.title}</span>
                     <span class="create-option-description">{entry.title} token set</span>
                   </button>
                 ))}
@@ -1638,19 +1344,6 @@ function CreatePage() {
                     key={option.name}
                     data-value={option.name}
                     class={font === option.name ? "create-option-card is-active" : "create-option-card"}
-                    onClick={(event: MouseEvent) => {
-                      const target = event.currentTarget
-                      if (!(target instanceof HTMLButtonElement)) {
-                        return
-                      }
-
-                      const nextValue = target.dataset.value
-                      if (!nextValue) {
-                        return
-                      }
-
-                      font = nextValue
-                    }}
                   >
                     <span class="create-option-title">{option.title}</span>
                     <span class="create-option-description">{option.description}</span>
@@ -1670,19 +1363,6 @@ function CreatePage() {
                     key={option.name}
                     data-value={option.name}
                     class={starterTemplate === option.name ? "create-option-card is-active" : "create-option-card"}
-                    onClick={(event: MouseEvent) => {
-                      const target = event.currentTarget
-                      if (!(target instanceof HTMLButtonElement)) {
-                        return
-                      }
-
-                      const nextValue = target.dataset.value
-                      if (!nextValue) {
-                        return
-                      }
-
-                      starterTemplate = nextValue
-                    }}
                   >
                     <span class="create-option-title">{option.title}</span>
                     <span class="create-option-description">{option.description}</span>

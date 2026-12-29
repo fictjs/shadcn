@@ -1,0 +1,148 @@
+export type CreateCatalogKind = "component" | "example" | "block" | "chart"
+
+export interface CreateCatalogItem {
+  key: string
+  block?: string
+  id: string
+  title: string
+  description: string
+  kind: CreateCatalogKind
+}
+
+export const createKindOrder: CreateCatalogKind[] = ["component", "example", "block", "chart"]
+
+export const createKindLabels: Record<CreateCatalogKind, string> = {
+  component: "Components",
+  example: "Examples",
+  block: "Blocks",
+  chart: "Charts",
+}
+
+const createComponentItems: CreateCatalogItem[] = [
+  {
+    key: "component:button",
+    id: "button",
+    title: "Button",
+    description: "Fict shadcn button component",
+    kind: "component",
+  },
+  {
+    key: "component:input",
+    id: "input",
+    title: "Input",
+    description: "Fict shadcn input component",
+    kind: "component",
+  },
+  {
+    key: "component:dialog",
+    id: "dialog",
+    title: "Dialog",
+    description: "Fict shadcn dialog component",
+    kind: "component",
+  },
+]
+
+const createExampleItems: CreateCatalogItem[] = [
+  {
+    key: "example:dashboard",
+    id: "dashboard",
+    block: "dashboard-01",
+    title: "Dashboard",
+    description: "Admin dashboard example using cards, charts, tables, and sidebar layouts.",
+    kind: "example",
+  },
+  {
+    key: "example:tasks",
+    id: "tasks",
+    block: "tables/users-table",
+    title: "Tasks Example",
+    description: "A task and issue tracker build using Tanstack Table.",
+    kind: "example",
+  },
+  {
+    key: "example:playground",
+    id: "playground",
+    block: "new-components-01",
+    title: "Playground",
+    description: "The OpenAI Playground built using the components.",
+    kind: "example",
+  },
+]
+
+const createBlockItems: CreateCatalogItem[] = [
+  {
+    key: "block:dashboard-01",
+    id: "dashboard-01",
+    title: "Dashboard 01",
+    description: "Dense dashboard block with sidebar chrome and analytics surfaces.",
+    kind: "block",
+  },
+  {
+    key: "block:sidebar-03",
+    id: "sidebar-03",
+    title: "Sidebar 03",
+    description: "A navigational shell with projects, teams, and user rails.",
+    kind: "block",
+  },
+  {
+    key: "block:login-03",
+    id: "login-03",
+    title: "Login 03",
+    description: "Authentication block with split-brand layout and simple form framing.",
+    kind: "block",
+  },
+]
+
+const createChartItems: CreateCatalogItem[] = [
+  {
+    key: "chart:chart-area-interactive",
+    id: "chart-area-interactive",
+    title: "Area Chart",
+    description: "Interactive area chart with compact dashboard framing.",
+    kind: "chart",
+  },
+  {
+    key: "chart:chart-bar-interactive",
+    id: "chart-bar-interactive",
+    title: "Bar Chart",
+    description: "Interactive bar chart with grouped metrics and hover states.",
+    kind: "chart",
+  },
+  {
+    key: "chart:chart-line-interactive",
+    id: "chart-line-interactive",
+    title: "Line Chart",
+    description: "Interactive line chart for compact trend inspection.",
+    kind: "chart",
+  },
+]
+
+export const createCatalog: Record<CreateCatalogKind, CreateCatalogItem[]> = {
+  component: createComponentItems,
+  example: createExampleItems,
+  block: createBlockItems,
+  chart: createChartItems,
+}
+
+export const installThemes = [
+  { name: "theme-default", title: "Default" },
+  { name: "theme-slate", title: "Slate" },
+  { name: "theme-zinc", title: "Zinc" },
+  { name: "theme-stone", title: "Stone" },
+  { name: "theme-brand-ocean", title: "Brand Ocean" },
+]
+
+export const createDefaults = {
+  kind: "component" as CreateCatalogKind,
+  itemId: createCatalog.component[0].id,
+  base: "radix",
+  theme: installThemes[0].name,
+  font: "inter",
+  template: "vite",
+}
+
+export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string): string {
+  const cli = "pnpm dlx @fictjs/shadcn@latest"
+  const install = item.kind === "component" ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
+  return [`${cli} init`, `${cli} theme apply ${theme}`, `${cli} ${install}`].join("\n")
+}

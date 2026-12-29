@@ -5,6 +5,15 @@ import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
 import { writeClipboardText } from "./clipboard"
+import {
+  buildCreateInstallCommand,
+  createCatalog,
+  createDefaults,
+  createKindLabels,
+  installThemes,
+  type CreateCatalogItem,
+  type CreateCatalogKind,
+} from "./create-catalog"
 
 function initResumableClient(): void {
   const manifest = document.getElementById("fict-client-manifest")?.textContent
@@ -5871,52 +5880,6 @@ const routeThemeStorageKey = "shadcn-v4-active-theme"
 const layoutStorageKey = "layout"
 const siteSearchResultCache = new WeakMap<HTMLElement, HTMLElement[]>()
 
-type CreateCatalogKind = "component" | "example" | "block" | "chart"
-
-interface CreateCatalogItem {
-  id: string
-  title: string
-  description: string
-  kind: CreateCatalogKind
-}
-
-const createCatalogItems: Record<CreateCatalogKind, CreateCatalogItem[]> = {
-  component: [
-    { id: "button", title: "Button", description: "Fict shadcn button component", kind: "component" },
-    { id: "input", title: "Input", description: "Fict shadcn input component", kind: "component" },
-    { id: "dialog", title: "Dialog", description: "Fict shadcn dialog component", kind: "component" },
-  ],
-  example: [
-    { id: "dashboard", title: "Dashboard Example", description: "Admin dashboard example using cards, charts, tables, and sidebar layouts.", kind: "example" },
-    { id: "tasks", title: "Tasks Example", description: "A task and issue tracker build using Tanstack Table.", kind: "example" },
-    { id: "playground", title: "Playground Example", description: "The OpenAI Playground built using the components.", kind: "example" },
-  ],
-  block: [
-    { id: "dashboard-01", title: "Dashboard 01", description: "Dense dashboard block with sidebar chrome and analytics surfaces.", kind: "block" },
-    { id: "sidebar-03", title: "Sidebar 03", description: "A navigational shell with projects, teams, and user rails.", kind: "block" },
-    { id: "login-03", title: "Login 03", description: "Authentication block with split-brand layout and simple form framing.", kind: "block" },
-  ],
-  chart: [
-    { id: "chart-area-interactive", title: "Area Chart", description: "Interactive area chart with compact dashboard framing.", kind: "chart" },
-    { id: "chart-bar-interactive", title: "Bar Chart", description: "Interactive bar chart with grouped metrics and hover states.", kind: "chart" },
-    { id: "chart-line-interactive", title: "Line Chart", description: "Interactive line chart for compact trend inspection.", kind: "chart" },
-  ],
-}
-
-const createKindLabels: Record<CreateCatalogKind, string> = {
-  component: "Components",
-  example: "Examples",
-  block: "Blocks",
-  chart: "Charts",
-}
-
-const createDefaultItemIds: Record<CreateCatalogKind, string> = {
-  component: "button",
-  example: "dashboard",
-  block: "dashboard-01",
-  chart: "chart-area-interactive",
-}
-
 initResumableClient()
 
 function wireColorModeManager(): void {
@@ -6089,16 +6052,14 @@ function wireCreateRoute(): void {
   }
 
   const initialStageMarkup = previewStageShell.innerHTML
-  const state = {
-    kind: "component" as CreateCatalogKind,
-    itemId: "button",
-    base: "radix",
-    theme: "neutral",
-    font: "inter",
-    template: "next",
-  }
+  const state = { ...createDefaults }
+  const copy = routeShell.querySelector<HTMLButtonElement>("[data-create-copy]")
+  copy?.addEventListener("click", () => {
+    const command = commandCode.textContent?.trim()
+    if (command) writeClipboardText(command, copy)
+  })
 
-  const getActiveItems = (): CreateCatalogItem[] => createCatalogItems[state.kind]
+  const getActiveItems = (): CreateCatalogItem[] => createCatalog[state.kind]
   const getActiveItem = (): CreateCatalogItem => getActiveItems().find((item) => item.id === state.itemId) || getActiveItems()[0]
 
   const renderList = () => {
@@ -6130,7 +6091,8 @@ function wireCreateRoute(): void {
     badgeSpans[1].textContent = state.theme
     badgeSpans[2].textContent = state.font
     badgeSpans[3].textContent = state.template
-    commandCode.textContent = buildCreateInstallCommand(state, activeItem)
+    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme)
+    if (copy) copy.dataset.copied = "false"
 
     if (state.kind === "component" && state.itemId === "button") {
       previewStageShell.innerHTML = initialStageMarkup
@@ -6199,6 +6161,13 @@ function wireCreateRoute(): void {
       return
     }
 
+    if (target.closest("[data-create-reset]")) {
+      Object.assign(state, createDefaults)
+      filterInput.value = ""
+      void render()
+      return
+    }
+
     const kindButton = target.closest(".create-kind-pill")
     if (kindButton instanceof HTMLButtonElement) {
       const nextKind = kindButton.dataset.kind as CreateCatalogKind | undefined
@@ -6207,7 +6176,7 @@ function wireCreateRoute(): void {
       }
 
       state.kind = nextKind
-      state.itemId = createDefaultItemIds[nextKind]
+      state.itemId = createCatalog[nextKind][0].id
       void render()
       return
     }
@@ -6234,7 +6203,7 @@ function wireCreateRoute(): void {
       const groupHeading = optionButton.closest(".create-option-group")?.querySelector("h3")?.textContent?.trim()
       if (groupHeading === "Base") {
         state.base = nextValue
-      } else if (groupHeading === "Theme") {
+      } else if (groupHeading === "Theme" && installThemes.some(({ name }) => name === nextValue)) {
         state.theme = nextValue
       } else if (groupHeading === "Font") {
         state.font = nextValue
@@ -6295,21 +6264,6 @@ function applyActiveTheme(themeName: string, persist: boolean): void {
   document.querySelectorAll<HTMLElement>(".theme-customizer-pill").forEach((button) => {
     button.dataset.active = button.dataset.themeName === themeName ? "true" : "false"
   })
-}
-
-function buildCreateInstallCommand(
-  state: { kind: CreateCatalogKind; itemId: string; base: string; theme: string; font: string; template: string },
-  activeItem: CreateCatalogItem,
-): string {
-  const examples: Record<string, string> = {
-    dashboard: "dashboard-01",
-    tasks: "tables/users-table",
-    playground: "new-components-01",
-  }
-  const install = activeItem.kind === "component"
-    ? `add ${activeItem.id}`
-    : `blocks add ${examples[activeItem.id] || activeItem.id}`
-  return `pnpm dlx @fictjs/shadcn@latest init --template ${state.template} --base ${state.base}\npnpm dlx @fictjs/shadcn@latest theme apply ${state.theme}\npnpm dlx @fictjs/shadcn@latest ${install} --font ${state.font}`
 }
 
 function escapeHtml(value: string): string {
