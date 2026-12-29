@@ -104,13 +104,16 @@ export function useTanStackChat<
     const { body, tools, forwardedProps, context } = options
     untrack(() => client.updateOptions({ body, tools, forwardedProps, context }))
   })
+  const mounted = createSignal(false)
   onMount(() => {
     if (typeof window === 'undefined') return
     client.mountDevtools()
-    createEffect(() => {
-      if (options.live) client.subscribe()
-      else if (client.getIsSubscribed()) client.unsubscribe()
-    })
+    mounted(true)
+  })
+  createEffect(() => {
+    if (!mounted()) return
+    if (options.live) client.subscribe()
+    else if (client.getIsSubscribed()) client.unsubscribe()
   })
   onDestroy(() => {
     alive = false
