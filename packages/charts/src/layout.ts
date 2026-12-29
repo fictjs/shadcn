@@ -17,6 +17,7 @@ export interface LayoutOptions {
   height?: number
   grid?: boolean | 'circle' | 'polygon'
   gridFill?: boolean
+  gridLevels?: number
   spokes?: boolean
   axes?: boolean
   horizontal?: boolean
@@ -203,6 +204,7 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
           x: sideways ? Math.min(start, end) : pos, y: sideways ? pos : Math.min(start, end),
           width: sideways ? Math.abs(start - end) : barSize, height: sideways ? barSize : Math.abs(start - end),
           rx: options.rounded ?? (stacked ? 1 : 3), fill, 'data-series': k,
+          ...(options.activeIndex === i ? { stroke: fill, 'stroke-width': 3, 'fill-opacity': 0.75 } : {}),
         } })
       } else if (options.dots || data.length === 1 || options.activeIndex === i) {
         marks.push(dot({ x: mid, y: end }, options.dots === 'color' ? datum.color : fill, options.activeIndex === i ? 6 : 4, options.dots === 'square'))
@@ -236,8 +238,9 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
     const angle = (i: number) => start + i * Math.PI * 2 / data.length
     const onRing = (i: number, distance: number) => point(center, distance, angle(i))
     if (options.grid !== false) {
-      for (let ring = 4; ring > 0; ring--) {
-        const distance = outer * ring / 4
+      const levels = Math.min(20, Math.floor(positive(options.gridLevels, 4)))
+      for (let ring = levels; ring > 0; ring--) {
+        const distance = outer * ring / levels
         const attrs = {
           stroke: border,
           fill: options.gridFill && ring % 2 === 0 ? 'var(--muted, #f1f5f9)' : surface,

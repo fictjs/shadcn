@@ -27,6 +27,16 @@ describe('responsive chart geometry', () => {
     expect(arc).toContain('A45,45')
   })
 
+  it('distinguishes the active bar and bounds custom polar grids', () => {
+    const data = [{ value: 3 }, { value: 6 }, { value: 5 }]
+    const bars = buildPlot({ type: 'bar', data, activeIndex: 1 })
+    expect(bars.groups[0].marks[1].attrs.stroke).toBeUndefined()
+    expect(bars.groups[1].marks[1].attrs.stroke).toBeTruthy()
+    for (const [gridLevels, expected] of [[0, 1], [5, 5], [2000, 20], [NaN, 4]]) {
+      expect(buildPlot({ type: 'radar', data, gridLevels, spokes: false }).background).toHaveLength(expected)
+    }
+  })
+
   it('stacks positive and negative series on opposite sides of zero', () => {
     const plot = buildPlot({
       type: 'bar', stacked: true, axes: false, padding: 0, height: 100,
