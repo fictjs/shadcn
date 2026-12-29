@@ -128,7 +128,8 @@
     "carousel-api",
     "carousel-plugin",
     "carousel-rtl",
-    "carousel-controller"
+    "carousel-controller",
+    "carousel-multiple"
   ],
   "chart": [
     "chart-demo",
