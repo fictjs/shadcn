@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan-description",
+  "type": "registry:example",
+  "description": "plan example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "spinner",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/plan-description.tsx",
+      "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function PlanDescriptionExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Launch checklist</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Generate the registry</TraceTitle><TraceDescription>280 items</TraceDescription></TraceLine>\n            <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Compile examples</TraceTitle><TraceDescription>In progress</TraceDescription></TraceLine>\n            <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Publish preview</TraceTitle><TraceDescription>After review</TraceDescription></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -814,5 +814,10 @@
   ],
   "tanstack-ai-helper": [
     "tanstack-ai-helper-demo"
+  ],
+  "plan": [
+    "plan-demo",
+    "plan-basic",
+    "plan-description"
   ]
 }

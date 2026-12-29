@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan-demo",
+  "type": "registry:example",
+  "description": "plan example for Fict",
+  "dependencies": [
+    "@shadcn/helpers@0.3.0"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "message",
+    "spinner",
+    "trace",
+    "use-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/plan-demo.tsx",
+      "content": "import { createChat } from '@shadcn/helpers/ai-sdk'\nimport { useChat, getMessageText, type UIMessage } from '@/lib/hooks/use-chat'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\nimport { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\ntype ProgressMessage = UIMessage<unknown, { plan: { done: number } }>\n\nconst steps = [\n  \"Read the current theme\",\n  \"Update the palette\",\n  \"Verify contrast\",\n  \"Build the docs\",\n]\n\nconst question = \"Apply the new color palette to the documentation.\"\nconst script = createChat<ProgressMessage>().user(question).assistant(({ writer }) => {\n  for (let done = 0; done <= steps.length; done++) {\n    writer.data({ type: 'data-plan', id: 'progress', data: { done } })\n    if (done < steps.length) writer.sleep(380)\n  }\n  writer.text(\"The new palette is ready to preview.\")\n})\n\nexport default function PlanDemoExample() {\n  const chat = useChat<ProgressMessage>({\n    messages: script.get(),\n    transport: script.transport({ delayMs: 16 }),\n  })\n  const busy = () => chat.status() === 'submitted' || chat.status() === 'streaming'\n  function replay() {\n    if (busy()) return\n    chat.clearError()\n    chat.setMessages([])\n    void chat.sendMessage({ text: question })\n  }\n  function done() {\n    const part = chat.lastMessage()?.parts.find(part => part.type === 'data-plan')\n    return part?.data.done ?? 0\n  }\n  function answer() {\n    const message = chat.lastMessage()\n    return message?.role === 'assistant' ? getMessageText(message) : ''\n  }\n  return (\n    <MessageGroup class=\"w-full max-w-md gap-4 text-sm\">\n      <Message align=\"end\">\n        <MessageContent><Bubble align=\"end\" variant=\"muted\"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>\n      </Message>\n      <Message>\n        <MessageContent class=\"gap-3\">\n          <Trace class=\"max-w-md\">\n            <TraceCollapsible defaultOpen>\n              <TraceCollapsibleTrigger>\n                <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Update theme</TraceTitle><TraceDescription>{done()} of {steps.length}</TraceDescription></TraceLine>\n              </TraceCollapsibleTrigger>\n              <TraceCollapsibleContent>\n                <Trace>\n                  {steps.map((step, index) => (\n                    <TraceLine key={step} status={index < done() ? undefined : index === done() && busy() ? 'running' : 'pending'}>\n                      <TraceIcon>{index < done() ? '✓' : index === done() && busy() ? <Spinner /> : '○'}</TraceIcon>\n                      <TraceTitle>{step}</TraceTitle>\n                    </TraceLine>\n                  ))}\n                </Trace>\n              </TraceCollapsibleContent>\n            </TraceCollapsible>\n          </Trace>\n          {answer() && <p>{answer()}</p>}\n        </MessageContent>\n      </Message>\n      {chat.error() && <p role=\"alert\">{chat.error()?.message}</p>}\n      <Button size=\"sm\" class=\"w-fit\" variant=\"outline\" onClick={replay} disabled={busy()}>\n        {busy() ? 'Replaying…' : 'Replay'}\n      </Button>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

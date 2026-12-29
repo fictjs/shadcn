@@ -1295,3 +1295,10 @@ it('uses the tanstack-ai-helper building blocks in the live examples', () => {
   expectCuratedFamily('tanstack-ai-helper')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tanstack-ai-helper', previewName: 'tanstack-ai-helper-demo' })).toContain("@/lib/hooks/create-tanstack-chat")
 })
+
+it('uses the plan building blocks in the live examples', () => {
+  expectCuratedFamily('plan')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'plan', previewName: 'plan-demo' })).toContain("data-plan")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'plan', previewName: 'plan-basic' })).toContain("2 of 4")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'plan', previewName: 'plan-description' })).toContain("TraceDescription")
+})
