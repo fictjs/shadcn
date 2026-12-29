@@ -28,7 +28,7 @@ describe('runInit', () => {
     expect(globals).toContain('@import "tailwindcss";')
     expect(globals).toContain('@config "../../tailwind.config.ts";')
     expect(globals).toContain('@fictcn tokens:start')
-    expect(postcss).toContain("'@tailwindcss/postcss'")
+    expect(postcss).toContain("'@tailwindcss/postcss': { base: import.meta.dirname }")
     expect(postcss).not.toContain('tailwindcss: {}')
     expect(tsconfig).toContain('"@/*"')
   })

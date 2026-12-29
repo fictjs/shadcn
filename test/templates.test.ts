@@ -10,7 +10,7 @@ import {
 describe('template helpers', () => {
   it('creates postcss config using @tailwindcss/postcss', () => {
     const config = createPostcssConfig()
-    expect(config).toContain("'@tailwindcss/postcss'")
+    expect(config).toContain("'@tailwindcss/postcss': { base: import.meta.dirname }")
     expect(config).toContain('autoprefixer')
   })
 

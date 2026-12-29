@@ -254,7 +254,7 @@ export default config
 export function createPostcssConfig(): string {
   return `export default {
   plugins: {
-    '@tailwindcss/postcss': {},
+    '@tailwindcss/postcss': { base: import.meta.dirname },
     autoprefixer: {},
   },
 }
