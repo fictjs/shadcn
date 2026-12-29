@@ -2,7 +2,8 @@ import { constructTable, type RowData, type Table, type TableFeatures, type Tabl
 import { FlexRender as renderPart, type FlexRenderProps } from '@tanstack/table-core/flex-render'
 import type { TableAtomOptions, TableReactivityBindings } from '@tanstack/table-core/reactivity'
 import { batch, createEffect, createMemo, createRoot, onDestroy, untrack, type FictNode } from 'fict'
-import { createSignal } from 'fict/advanced'
+import { createSignal, reactive } from 'fict/advanced'
+import { Fragment, jsx } from 'fict/jsx-runtime'
 
 type Subscription = { unsubscribe: () => void }
 type Observer<T> = ((value: T) => void) | { next?: (value: T) => void }
@@ -106,5 +107,6 @@ export function useTable<F extends TableFeatures, T extends RowData>(
 export function FlexRender<F extends TableFeatures, T extends RowData, V = unknown>(
   props: FlexRenderProps<F, T, V>,
 ): FictNode {
-  return renderPart(props) as FictNode
+  // A keyed row can keep its identity while the underlying cell changes.
+  return jsx<{ children: () => FictNode }>(Fragment, { children: reactive(() => renderPart(props) as FictNode) })
 }

@@ -2,6 +2,7 @@ import {
   columnFilteringFeature, columnVisibilityFeature, createColumnHelper, createFilteredRowModel, createPaginatedRowModel,
   createSortedRowModel, filterFn_includesString, rowPaginationFeature, rowSelectionFeature, rowSortingFeature, tableFeatures, type RowSelectionState,
 } from '@tanstack/table-core'
+import { renderToString } from '@fictjs/ssr'
 import { createRoot } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { describe, expect, it, vi } from 'vitest'
@@ -31,7 +32,7 @@ describe('TanStack Table Fict adapter', () => {
     try {
       expect(ids()).toEqual(['a', 'b'])
       const row = table.getRowModel().rows[0]
-      expect(FlexRender({ cell: row.getVisibleCells()[0] })).toBe('Beta')
+      expect(renderToString(() => FlexRender({ cell: row.getVisibleCells()[0] }))).toContain('Beta')
       row.toggleSelected(true)
       expect(table.state.rowSelection).toEqual({ a: true })
       table.nextPage()
