@@ -28,8 +28,8 @@ describe('builtin registry render completeness', () => {
       }
     }
 
-    expect(seen.size).toBe(206)
-    expect(totalFiles).toBeGreaterThanOrEqual(206)
+    expect(seen.size).toBe(entries.length)
+    expect(totalFiles).toBeGreaterThanOrEqual(entries.length)
   })
 
   it('keeps non-Radix helpers self-contained', () => {

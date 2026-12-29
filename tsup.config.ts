@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { defineConfig } from 'tsup'
 
 export default defineConfig([
@@ -6,6 +7,15 @@ export default defineConfig([
       index: 'src/index.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
+    esbuildPlugins: [{
+      name: 'registry-source',
+      setup(build) {
+        build.onLoad({ filter: /\.tsx?$/ }, async args => {
+          if (args.suffix !== '?raw') return
+          return { contents: await readFile(args.path), loader: 'text' }
+        })
+      },
+    }],
     format: ['esm', 'cjs'],
     dts: true,
     clean: true,

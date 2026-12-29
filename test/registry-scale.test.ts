@@ -5,12 +5,12 @@ import { builtinBlocks, builtinComponents } from '../src/registry/builtin'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames } from '../src/registry'
 
 describe('builtin registry scale', () => {
-  it('ships 206 builtin entries while preserving core Fict primitives', () => {
+  it('preserves the complete inventory of built-in components, blocks and themes', () => {
     const components = listBuiltinComponentNames()
     const blocks = listBuiltinBlockNames()
     const themes = listBuiltinThemeNames()
 
-    expect(components.length + blocks.length + themes.length).toBe(206)
+    expect([components.length, blocks.length, themes.length]).toEqual([60, 140, 6])
 
     expect(components).toContain('button')
     expect(blocks).toContain('auth/login-form')

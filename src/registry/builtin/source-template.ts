@@ -1,0 +1,39 @@
+import type { RegistryEntry, RegistryTemplateFile, TemplateContext } from '../types'
+
+// The CLI embeds the same TSX that the standalone primitives build consumes.
+// Resolve local imports only at installation time, with the consuming project's layout.
+export function sourceFile(path: string, source: string): RegistryTemplateFile {
+  return {
+    path,
+    content: context => source.replace(
+      /\bfrom (['"])(@\/(?:components\/ui|lib)\/|@fictjs\/shadcn-primitives\/)([\w/-]+)\1/g,
+      (_, _quote, prefix: string, name: string) => 'from ' + JSON.stringify(resolveImport(context, prefix, name)),
+    ),
+  }
+}
+
+function resolveImport(context: TemplateContext, prefix: string, name: string) {
+  if (prefix === '@/components/ui/') return context.uiImport(name)
+  const directory = prefix === '@/lib/' ? '' : 'primitives/'
+  return context.aliasFor(`${context.config.libDir}/${directory}${name}`)
+}
+
+type SourceOptions = Partial<Pick<RegistryEntry, 'dependencies' | 'registryDependencies' | 'version'>> & {
+  path?: string
+  files?: RegistryTemplateFile[]
+}
+
+export function componentSource(name: string, description: string, source: string, options: SourceOptions = {}): RegistryEntry {
+  return {
+    name,
+    description,
+    version: options.version ?? '0.7.0',
+    type: 'ui-component',
+    dependencies: options.dependencies ?? [],
+    registryDependencies: options.registryDependencies ?? [],
+    files: [
+      sourceFile(options.path ?? `{{componentsDir}}/${name}.tsx`, source),
+      ...options.files ?? [],
+    ],
+  }
+}

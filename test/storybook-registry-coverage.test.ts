@@ -22,7 +22,6 @@ describe('storybook builtin registry coverage', () => {
     expect(blockStories).toEqual(builtinBlocks)
     expect(themeStories).toEqual(builtinThemes)
 
-    expect(componentStories.length + blockStories.length + themeStories.length).toBe(206)
   })
 })
 
