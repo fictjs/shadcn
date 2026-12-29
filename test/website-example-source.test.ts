@@ -1388,3 +1388,8 @@ it('uses the subagent building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-basic' })).toContain("Review the lockfile")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'subagent', previewName: 'subagent-details' })).toContain("Badge")
 })
+
+it('uses the context building blocks in the live examples', () => {
+  expectCuratedFamily('context')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'context', previewName: 'context-demo' })).toContain("Context used")
+})

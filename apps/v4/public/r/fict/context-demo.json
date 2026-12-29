@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-demo",
+  "type": "registry:example",
+  "description": "context example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "hover-card",
+    "progress"
+  ],
+  "files": [
+    {
+      "path": "src/examples/context-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'\nimport { Progress } from '@/components/ui/progress'\n\nconst limit = 64000\nconst rows = [\n  { label: 'Input', value: 12600 },\n  { label: 'Output', value: 2200 },\n  { label: 'Reasoning', value: 1200 },\n]\nconst used = rows.reduce((sum, row) => sum + row.value, 0)\nconst percent = Math.round(used / limit * 100)\nconst format = new Intl.NumberFormat('en-US')\n\nexport default function ContextDemoExample() {\n  let open = $state(false)\n  function setOpen(value: boolean) { open = value }\n  return (\n    <HoverCard open={open} onOpenChange={setOpen} openDelay={40} closeDelay={180}>\n      <HoverCardTrigger asChild>\n        <Button size=\"sm\" variant=\"outline\" aria-expanded={open} onClick={() => setOpen(true)}>\n          {percent}% context\n        </Button>\n      </HoverCardTrigger>\n      <HoverCardContent class=\"grid w-64 gap-3 text-sm\">\n        <div class=\"flex items-center justify-between\">\n          <strong>Tokens</strong>\n          <span>{format.format(used)} / {format.format(limit)}</span>\n        </div>\n        <Progress value={percent} aria-label=\"Context used\" />\n        <dl class=\"grid gap-1\">\n          {rows.map(row => (\n            <div key={row.label} class=\"flex items-center justify-between\">\n              <dt class=\"text-muted-foreground\">{row.label}</dt>\n              <dd class=\"tabular-nums\">{format.format(row.value)}</dd>\n            </div>\n          ))}\n        </dl>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

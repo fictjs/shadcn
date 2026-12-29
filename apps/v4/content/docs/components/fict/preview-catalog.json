@@ -878,5 +878,8 @@
     "subagent-basic",
     "subagent-running",
     "subagent-details"
+  ],
+  "context": [
+    "context-demo"
   ]
 }
