@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/message-scroller.tsx'],
+  entry: ['src/message-scroller.tsx', 'src/questionnaire.tsx'],
   format: ['esm', 'cjs'],
   platform: 'neutral',
   target: 'es2022',

@@ -17,12 +17,19 @@
       "import": { "types": "./dist/message-scroller.d.ts", "default": "./dist/message-scroller.js" },
       "require": { "types": "./dist/message-scroller.d.cts", "default": "./dist/message-scroller.cjs" }
     },
+    "./questionnaire": {
+      "import": { "types": "./dist/questionnaire.d.ts", "default": "./dist/questionnaire.js" },
+      "require": { "types": "./dist/questionnaire.d.cts", "default": "./dist/questionnaire.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@fictjs/id": "^0.5.0"
   },
   "peerDependencies": {
     "fict": "^0.40.0"

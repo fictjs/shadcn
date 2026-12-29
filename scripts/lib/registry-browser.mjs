@@ -1,3 +1,4 @@
+import { checkQuestionnaire } from './questionnaire-browser.mjs'
 import { checkScroller } from './scroller-browser.mjs'
 import { chromium, expect } from '@playwright/test'
 
@@ -37,6 +38,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkQuestionnaire(page, mount, 'primitive-questionnaire')
     await checkScroller(page, mount, 'primitive-scroller')
     await checkScroller(page, mount, 'installed-scroller')
     await page.evaluate(() => globalThis.unmountExample())

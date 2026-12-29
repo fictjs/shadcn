@@ -70,6 +70,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fictjs/id": "^0.5.0",
     "@fictjs/radix-ui": "^0.5.0",
     "@fictjs/runtime": "^0.40.0",
     "@fictjs/shadcn-primitives": "workspace:*",

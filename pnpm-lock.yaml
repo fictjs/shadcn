@@ -30,6 +30,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
+      '@fictjs/id':
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)
       '@fictjs/radix-ui':
         specifier: ^0.5.0
         version: 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
@@ -116,6 +119,10 @@ importers:
         version: 4.1.12(@types/node@25.9.13)(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
 
   packages/primitives:
+    dependencies:
+      '@fictjs/id':
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)
     devDependencies:
       fict:
         specifier: ^0.40.0
