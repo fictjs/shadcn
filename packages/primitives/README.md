@@ -67,3 +67,17 @@ are local JavaScript dates. A date-only ISO string represents a local day.
 Single, multiple and range selection support disabled dates and predicates.
 For a range, `min` and `max` count nights, including across daylight-saving
 transitions. Set `excludeDisabled` to restart a range that crosses a disabled day.
+
+## Toast manager
+
+`createToastManager()` and `createToaster()` from
+`@fictjs/shadcn-primitives/toast` create an isolated callable queue. Show a
+message with `queue('Saved')` or `queue.add({ title: 'Saved' })`. Pass a stable
+`id` to replace an item or update its fields with `queue.update(id, options)`.
+Use `queue.promise(task, messages)` for loading, success and error states.
+Dismissed or replaced tasks cannot overwrite newer notifications.
+
+Read a snapshot with `queue.toasts()`. The callback passed to `subscribe` runs
+on changes and the returned function unsubscribes. Use `pause` and `resume`
+with a reason to keep hover and focus pauses independent. Call `dispose` when
+the owner is destroyed. The styled provider handles disposal of its own queue.
