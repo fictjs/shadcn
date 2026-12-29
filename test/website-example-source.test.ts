@@ -89,6 +89,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
   })
 
   it('shows messaging, code and form interactions with the exported compound parts', () => {
+    expectCuratedFamily('example')
     expectCuratedFamily('attachment')
     expectCuratedFamily('bubble')
     expectCuratedFamily('code-block')
@@ -98,6 +99,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expectCuratedFamily('questionnaire')
     expectCuratedFamily('trace')
     const demos = {
+      example: ['<ExampleWrapper', '<Example title="Status"', '<Example title="Actions"'],
       attachment: ['<AttachmentTrigger', 'aria-pressed={details}', 'removed = true'],
       bubble: ['<Bubble align="end"', '<BubbleReactions>'],
       'code-block': ['<CodeBlockCopyButton value={value}', 'language="ts" lineNumbers'],

@@ -145,6 +145,11 @@
     "description": "Empty-state layout primitives"
   },
   {
+    "name": "example",
+    "type": "ui-component",
+    "description": "Responsive grid and titled panels for component examples"
+  },
+  {
     "name": "field",
     "type": "ui-component",
     "description": "Field composition primitives for labels and messages"

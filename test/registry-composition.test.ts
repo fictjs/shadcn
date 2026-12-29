@@ -103,3 +103,6 @@ describe('Sonner toaster', () => {
 describe('Component prop types', () => {
   it.each(['badge', 'button'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('example', () => {
+  it.each(['example'] as const)('exposes the %s composition API', verifyModule)
+})

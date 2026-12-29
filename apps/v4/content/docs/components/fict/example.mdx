@@ -1,0 +1,52 @@
+---
+title: Example
+description: Responsive grid and titled panels for component examples
+component: true
+---
+
+<ComponentPreview name="example-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add example
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="example" title="components/ui/example.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Example, ExampleWrapper } from '@/components/ui/example'
+
+export default function ExampleDemo() {
+  return (
+    <ExampleWrapper class="min-h-0 gap-4">
+      <Example title="Status" class="p-6"><Badge variant="secondary">Draft</Badge></Example>
+      <Example title="Actions" class="p-6"><Button size="sm">Publish</Button></Example>
+    </ExampleWrapper>
+  )
+}
+```

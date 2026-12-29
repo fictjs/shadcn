@@ -570,5 +570,8 @@
   ],
   "date-input": [
     "date-input-demo"
+  ],
+  "example": [
+    "example-demo"
   ]
 }

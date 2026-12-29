@@ -1,3 +1,4 @@
+import exampleSource from '../../../templates/example.tsx?raw'
 import useToastSource from '../../../templates/use-toast.ts?raw'
 import dateInputSource from '../../../templates/date-input.tsx?raw'
 import datePickerSource from '../../../templates/date-picker.tsx?raw'
@@ -71,4 +72,5 @@ export const compositions = [
     path: '{{libDir}}/hooks/use-toast.ts',
     registryDependencies: ['toast'],
   }),
+  componentSource('example', 'Responsive grid and titled panels for component examples', exampleSource),
 ]

@@ -171,6 +171,7 @@ import * as ComponentModuleDirection from './generated/runtime/src/components/ui
 import * as ComponentModuleDrawer from './generated/runtime/src/components/ui/drawer.tsx'
 import * as ComponentModuleDropdownMenu from './generated/runtime/src/components/ui/dropdown-menu.tsx'
 import * as ComponentModuleEmpty from './generated/runtime/src/components/ui/empty.tsx'
+import * as ComponentModuleExample from './generated/runtime/src/components/ui/example.tsx'
 import * as ComponentModuleField from './generated/runtime/src/components/ui/field.tsx'
 import * as ComponentModuleForm from './generated/runtime/src/components/ui/form.tsx'
 import * as ComponentModuleHoverCard from './generated/runtime/src/components/ui/hover-card.tsx'
@@ -256,6 +257,7 @@ const liveModules = {
     'drawer': ComponentModuleDrawer,
     'dropdown-menu': ComponentModuleDropdownMenu,
     'empty': ComponentModuleEmpty,
+    'example': ComponentModuleExample,
     'field': ComponentModuleField,
     'form': ComponentModuleForm,
     'hover-card': ComponentModuleHoverCard,
@@ -492,6 +494,7 @@ export const ComponentDirection = createRegistryStory('component', 'direction')
 export const ComponentDrawer = createRegistryStory('component', 'drawer')
 export const ComponentDropdownMenu = createRegistryStory('component', 'dropdown-menu')
 export const ComponentEmpty = createRegistryStory('component', 'empty')
+export const ComponentExample = createRegistryStory('component', 'example')
 export const ComponentField = createRegistryStory('component', 'field')
 export const ComponentForm = createRegistryStory('component', 'form')
 export const ComponentHoverCard = createRegistryStory('component', 'hover-card')
@@ -715,6 +718,7 @@ export const __namedExportsOrder = [
   'ComponentDrawer',
   'ComponentDropdownMenu',
   'ComponentEmpty',
+  'ComponentExample',
   'ComponentField',
   'ComponentForm',
   'ComponentHoverCard',
