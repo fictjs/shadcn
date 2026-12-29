@@ -432,7 +432,8 @@
     "select-disabled",
     "select-invalid",
     "select-rtl",
-    "select-search"
+    "select-search",
+    "select-autocomplete"
   ],
   "separator": [
     "separator-demo",

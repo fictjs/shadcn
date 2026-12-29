@@ -85,9 +85,26 @@ export function SelectValue(props: Parameters<typeof SelectPrimitive.Value>[0]) 
   )
 }
 
+function searchText(text: string) {
+  return text.trim().toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+}
+
+function createFilters() {
+  const filters = createSignal<(() => boolean)[]>([])
+  return {
+    register(matches: () => boolean) {
+      filters([...untrack(filters), matches])
+      onDestroy(() => filters(untrack(filters).filter(fn => fn !== matches)))
+    },
+    empty: () => !filters().some(matches => matches()),
+  }
+}
+
+const GroupFilters = createContext<ReturnType<typeof createFilters> | null>(null)
+
 function createViewport() {
   const search = createSignal('')
-  const filters = createSignal<(() => boolean)[]>([])
+  const filters = createFilters()
   const canScrollUp = createSignal(false)
   const canScrollDown = createSignal(false)
   let viewport: HTMLDivElement | null = null
@@ -116,11 +133,7 @@ function createViewport() {
 
   return {
     search, searchInput, canScrollUp, canScrollDown, bind,
-    register(matches: () => boolean) {
-      filters([...untrack(filters), matches])
-      onDestroy(() => filters(untrack(filters).filter(fn => fn !== matches)))
-    },
-    empty: () => !filters().some(matches => matches()),
+    ...filters,
     scroll(direction: number) { viewport?.scrollBy({ top: 48 * direction }) },
     options: () => Array.from(viewport?.querySelectorAll<HTMLElement>(
       '[role="option"]:not([hidden]):not([data-disabled]):not([aria-disabled="true"])',
@@ -218,13 +231,13 @@ export function SelectInput(props: JSX.IntrinsicElements['input']) {
       class={cn('h-9 w-full shrink-0 border-b bg-transparent px-3 text-sm outline-none', className)}
       ref={node => {
         if (viewport && autoFocus) viewport.searchInput.current = node
-        if (node) viewport?.search(node.value.trim().toLocaleLowerCase())
+        if (node) viewport?.search(searchText(node.value))
         if (typeof ref === 'function') ref(node)
         else if (ref) ref.current = node
       }}
       onInput={event => {
         onInput?.(event)
-        if (!event.defaultPrevented) viewport?.search(event.currentTarget.value.trim().toLocaleLowerCase())
+        if (!event.defaultPrevented) viewport?.search(searchText(event.currentTarget.value))
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -295,7 +308,14 @@ export function SelectScrollDownButton(props: ScrollProps) {
 }
 
 export function SelectGroup(props: Parameters<typeof SelectPrimitive.Group>[0]) {
-  return <SelectPrimitive.Group data-slot='select-group' {...props} />
+  const viewport = useContext(ViewportContext)
+  const group = createFilters()
+  const { hidden, ...rest } = props
+  return (
+    <GroupFilters.Provider value={group}>
+      <SelectPrimitive.Group data-slot='select-group' hidden={hidden || (!!viewport?.search() && group.empty())} {...rest} />
+    </GroupFilters.Provider>
+  )
 }
 
 export function SelectLabel(props: Parameters<typeof SelectPrimitive.Label>[0]) {
@@ -316,10 +336,12 @@ export function SelectItem(props: ItemProps) {
   const matches = () => {
     const search = viewport?.search()
     const text = textValue ?? (typeof children === 'string' ? children : '')
-    return !search || (text + ' ' + props.value).toLocaleLowerCase().includes(search)
+    return !search || searchText(text + ' ' + props.value).includes(search)
   }
   const unavailable = () => !matches() || !!(typeof disabled === 'function' ? disabled() : disabled)
+  const group = useContext(GroupFilters)
   viewport?.register(matches)
+  group?.register(matches)
   return (
     <SelectPrimitive.Item
       data-slot='select-item'
