@@ -1,5 +1,23 @@
 import type { RegistryEntry } from '../types'
 
+function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
+  return `export function ${menu}SubTrigger(props: GenericProps & { onSelect?: (event: Event) => void }) {
+  const { class: className, inset, onSelect, ...rest } = props
+  return (
+    <${menu}Primitive.SubTrigger
+      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'pl-8', className)}
+      onSelect={event => {
+        onSelect?.(event)
+        // Pointer movement can already have opened this branch before the click.
+        const trigger = event.currentTarget as HTMLElement | null
+        if (trigger?.getAttribute('aria-expanded') === 'true') event.preventDefault()
+      }}
+      {...rest}
+    />
+  )
+}`
+}
+
 export const navigationComponentRegistry: RegistryEntry[] = [
   {
     name: 'dropdown-menu',
@@ -112,15 +130,7 @@ export function DropdownMenuShortcut(props: JSX.IntrinsicElements['span']) {
   return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
-export function DropdownMenuSubTrigger(props: GenericProps) {
-  const { class: className, inset, ...rest } = props
-  return (
-    <DropdownMenuPrimitive.SubTrigger
-      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'pl-8', className)}
-      {...rest}
-    />
-  )
-}
+${submenuTrigger('DropdownMenu')}
 
 export function DropdownMenuSubContent(props: GenericProps) {
   const { class: className, ...rest } = props
@@ -241,15 +251,7 @@ export function ContextMenuShortcut(props: JSX.IntrinsicElements['span']) {
   return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
-export function ContextMenuSubTrigger(props: GenericProps) {
-  const { class: className, inset, ...rest } = props
-  return (
-    <ContextMenuPrimitive.SubTrigger
-      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'pl-8', className)}
-      {...rest}
-    />
-  )
-}
+${submenuTrigger('ContextMenu')}
 
 export function ContextMenuSubContent(props: GenericProps) {
   const { class: className, ...rest } = props
@@ -376,10 +378,7 @@ export function MenubarShortcut(props: GenericProps) {
   return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
-export function MenubarSubTrigger(props: GenericProps) {
-  const { class: className, inset, ...rest } = props
-  return <MenubarPrimitive.SubTrigger class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'pl-8', className)} {...rest} />
-}
+${submenuTrigger('Menubar')}
 
 export function MenubarSubContent(props: GenericProps) {
   const { class: className, ...rest } = props

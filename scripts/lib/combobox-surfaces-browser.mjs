@@ -28,6 +28,7 @@ export async function checkComboboxSurfaces(page, mount) {
   const submenu = page.getByRole('menuitem', { name: 'Apply label' })
   await submenu.hover()
   await expect(submenu).toHaveAttribute('aria-expanded', 'true')
+  await submenu.click()
   const query = page.getByPlaceholder('Filter labels')
   await query.click()
   await query.pressSequentially('doc')
