@@ -56,4 +56,21 @@ export async function checkScroller(page, mount, example) {
   await page.getByText('Restore', { exact: true }).click()
   await add('future')
   await expect.poll(top).toBe(880)
+
+  // Refreshes from a history query can recreate every row, even when the
+  // messages themselves have stable IDs. Preserve the current reading line.
+  await page.getByText('Middle', { exact: true }).click()
+  await expect.poll(top).toBe(230)
+  const reading = await row('m4').boundingBox()
+  await log.evaluate(node => {
+    const rows = [...node.querySelectorAll('[data-message-id]')]
+    for (const item of rows) item.replaceWith(item.cloneNode(true))
+    const first = node.ownerDocument.createElement('div')
+    first.dataset.messageId = 'oldest'
+    first.dataset.scrollAnchor = 'true'
+    first.style.height = '80px'
+    node.prepend(first)
+  })
+  await expect.poll(top).toBe(310)
+  expect((await row('m4').boundingBox()).y).toBeCloseTo(reading.y)
 }

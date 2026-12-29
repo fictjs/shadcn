@@ -55,6 +55,10 @@ function controller(props: MessageScrollerProviderProps) {
   let rows: HTMLElement[] = []
   let anchors: HTMLElement[] = []
   const ids = new Map<string, HTMLElement>()
+  // Key snapshots survive both replaced nodes and in-place dataset changes.
+  const key = (row: HTMLElement) => row.dataset.messageId || row
+  let firstKey: string | HTMLElement | undefined
+  let anchorKeys = new Set<string | HTMLElement>()
   let readers = 0
   let opened = false
   let following = false
@@ -179,21 +183,22 @@ function controller(props: MessageScrollerProviderProps) {
 
   function reconcile(structureChanged: boolean) {
     if (!content || !viewport) return
-    const oldFirst = rows[0]
     const previous = saved
     let appended: HTMLElement[] = []
     let prepended = false
     if (structureChanged) {
-      const oldAnchors = new Map(anchors.map(row => [row, row.dataset.messageId]))
       rows = Array.from(content.children).filter((node): node is HTMLElement => node instanceof HTMLElement && node !== spacer)
       anchors = rows.filter(row => row.dataset.scrollAnchor === 'true')
-      const firstIndex = rows.indexOf(oldFirst)
-      prepended = firstIndex > 0
-      appended = anchors.filter(row => (!oldAnchors.has(row) || oldAnchors.get(row) !== row.dataset.messageId) &&
-        (!prepended || rows.indexOf(row) > firstIndex))
+      prepended = firstKey !== undefined && rows.findIndex(row => key(row) === firstKey) > 0
+      if (!prepended) appended = anchors.filter(row => !anchorKeys.has(key(row)))
+      firstKey = rows.length ? key(rows[0]) : undefined
+      anchorKeys = new Set(anchors.map(key))
       ids.clear()
       for (const row of rows) if (row.dataset.messageId) ids.set(row.dataset.messageId, row)
-      if (held && !rows.includes(held)) held = null
+      if (held && !anchors.includes(held)) {
+        const replacement = held.dataset.messageId && ids.get(held.dataset.messageId)
+        held = replacement && anchorKeys.has(key(replacement)) ? replacement : null
+      }
     }
     gap = parseFloat(getComputedStyle(content).rowGap) || 0
     pending(false)
@@ -213,6 +218,13 @@ function controller(props: MessageScrollerProviderProps) {
       following = !!props.autoScroll && !edges().end
       return
     }
+    if (preserve && prepended && previous) {
+      const restore = ids.get(previous.id)
+      if (restore) {
+        move(offset(restore) - previous.offset)
+        return
+      }
+    }
     if (appended.length && !(appended.length > 1 && following && props.autoScroll)) {
       held = appended.at(-1) ?? null
       following = false
@@ -230,8 +242,6 @@ function controller(props: MessageScrollerProviderProps) {
       setSpacer(0)
       move(realEnd())
     } else {
-      const restore = previous && ids.get(previous.id)
-      if (preserve && prepended && restore) move(offset(restore) - previous.offset)
       if (spacerSize) setSpacer(viewport.scrollTop - realEnd())
       update()
     }
