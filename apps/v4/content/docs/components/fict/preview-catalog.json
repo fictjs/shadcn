@@ -426,7 +426,8 @@
     "sheet-rtl"
   ],
   "sidebar": [
-    "sidebar-demo"
+    "sidebar-demo",
+    "sidebar-responsive"
   ],
   "skeleton": [
     "skeleton-demo",

@@ -1056,6 +1056,9 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
 
   it('keeps the Sidebar source aligned with its rendered preview', () => {
     expectCuratedFamily('sidebar')
+    const responsive = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-responsive' })
+    expect(responsive).toContain('<SidebarTrigger />')
+    expect(responsive).toContain('collapsible="icon"')
     const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-demo' })!
     expect(source).toContain("let collapsed = $state(false)")
     expect(source).toContain("{ title: 'Models', items: ['Genesis', 'Explorer', 'Quantum'] }")
