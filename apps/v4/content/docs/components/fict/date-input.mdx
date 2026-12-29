@@ -1,0 +1,57 @@
+---
+title: Date Input
+description: Editable English dates and relative phrases synchronized with a calendar
+component: true
+---
+
+<ComponentPreview name="date-input-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add date-input
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install chrono-node@^2.8.2
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="date-input" title="components/ui/date-input.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DateInput } from '@/components/ui/date-input'
+import { Label } from '@/components/ui/label'
+
+export default function DateInputDemo() {
+  return (
+    <div class="grid gap-2">
+      <Label for="start">Start date</Label>
+      <DateInput id="start" name="start" defaultValue="Next Friday" placeholder="Tomorrow or next week" />
+    </div>
+  )
+}
+```

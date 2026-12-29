@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-input-demo",
+  "type": "registry:example",
+  "description": "Editable English dates and relative phrases synchronized with a calendar example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "date-input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "src/examples/date-input-demo.tsx",
+      "content": "import { DateInput } from '@/components/ui/date-input'\nimport { Label } from '@/components/ui/label'\n\nexport default function DateInputDemo() {\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"start\">Start date</Label>\n      <DateInput id=\"start\" name=\"start\" defaultValue=\"Next Friday\" placeholder=\"Tomorrow or next week\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

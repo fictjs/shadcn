@@ -1,3 +1,4 @@
+import { checkDateInput } from './date-input-browser.mjs'
 import { checkDatePicker } from './date-picker-browser.mjs'
 import { checkTimePicker } from './time-picker-browser.mjs'
 import { checkCalendar } from './calendar-browser.mjs'
@@ -51,6 +52,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkDateInput(page, mount, 'registry-date-input')
     await checkDatePicker(page, mount, 'registry-date-picker')
     await checkTimePicker(page, mount, 'registry-time-picker')
     await checkCalendar(page, mount, 'registry-calendar')

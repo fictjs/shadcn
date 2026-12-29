@@ -1,3 +1,4 @@
+import dateInputSource from '../../../templates/date-input.tsx?raw'
 import datePickerSource from '../../../templates/date-picker.tsx?raw'
 import timePickerSource from '../../../templates/time-picker.tsx?raw'
 import codeBlockSource from '../../../templates/code-block.tsx?raw'
@@ -60,5 +61,9 @@ export const compositions = [
   }),
   componentSource('date-picker', 'A calendar popover for single dates and date ranges with form values', datePickerSource, {
     registryDependencies: ['button', 'popover', 'calendar'],
+  }),
+  componentSource('date-input', 'Editable English dates and relative phrases synchronized with a calendar', dateInputSource, {
+    dependencies: ['chrono-node@^2.8.2'],
+    registryDependencies: ['input', 'popover', 'calendar'],
   }),
 ]

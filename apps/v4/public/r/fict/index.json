@@ -110,6 +110,11 @@
     "description": "Headless data table renderer over table primitives"
   },
   {
+    "name": "date-input",
+    "type": "ui-component",
+    "description": "Editable English dates and relative phrases synchronized with a calendar"
+  },
+  {
     "name": "date-picker",
     "type": "ui-component",
     "description": "A calendar popover for single dates and date ranges with form values"

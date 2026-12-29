@@ -564,5 +564,8 @@
   ],
   "time-picker": [
     "time-picker-demo"
+  ],
+  "date-input": [
+    "date-input-demo"
   ]
 }
