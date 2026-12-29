@@ -50,3 +50,6 @@ describe('Questionnaire', () => {
 describe('Highlighting', () => {
   it.each(['use-highlighted-code'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('code-block', () => {
+  it.each(['code-block'] as const)('exposes the %s composition API', verifyModule)
+})

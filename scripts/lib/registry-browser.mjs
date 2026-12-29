@@ -1,3 +1,4 @@
+import { checkCodeBlock } from './code-block-browser.mjs'
 import { checkQuestionnaire } from './questionnaire-browser.mjs'
 import { checkScroller } from './scroller-browser.mjs'
 import { chromium, expect } from '@playwright/test'
@@ -38,6 +39,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCodeBlock(page, mount, 'registry-code-block')
     await checkQuestionnaire(page, mount, 'primitive-questionnaire')
     await checkQuestionnaire(page, mount, 'installed-questionnaire')
     await checkScroller(page, mount, 'primitive-scroller')

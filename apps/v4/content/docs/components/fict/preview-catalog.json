@@ -550,5 +550,8 @@
   ],
   "questionnaire": [
     "questionnaire-demo"
+  ],
+  "code-block": [
+    "code-block-demo"
   ]
 }

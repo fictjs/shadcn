@@ -158,6 +158,7 @@ import * as ComponentModuleCard from './generated/runtime/src/components/ui/card
 import * as ComponentModuleCarousel from './generated/runtime/src/components/ui/carousel.tsx'
 import * as ComponentModuleChart from './generated/runtime/src/components/ui/chart.tsx'
 import * as ComponentModuleCheckbox from './generated/runtime/src/components/ui/checkbox.tsx'
+import * as ComponentModuleCodeBlock from './generated/runtime/src/components/ui/code-block.tsx'
 import * as ComponentModuleCollapsible from './generated/runtime/src/components/ui/collapsible.tsx'
 import * as ComponentModuleCombobox from './generated/runtime/src/components/ui/combobox.tsx'
 import * as ComponentModuleCommand from './generated/runtime/src/components/ui/command.tsx'
@@ -238,6 +239,7 @@ const liveModules = {
     'carousel': ComponentModuleCarousel,
     'chart': ComponentModuleChart,
     'checkbox': ComponentModuleCheckbox,
+    'code-block': ComponentModuleCodeBlock,
     'collapsible': ComponentModuleCollapsible,
     'combobox': ComponentModuleCombobox,
     'command': ComponentModuleCommand,
@@ -469,6 +471,7 @@ export const ComponentCard = createRegistryStory('component', 'card')
 export const ComponentCarousel = createRegistryStory('component', 'carousel')
 export const ComponentChart = createRegistryStory('component', 'chart')
 export const ComponentCheckbox = createRegistryStory('component', 'checkbox')
+export const ComponentCodeBlock = createRegistryStory('component', 'code-block')
 export const ComponentCollapsible = createRegistryStory('component', 'collapsible')
 export const ComponentCombobox = createRegistryStory('component', 'combobox')
 export const ComponentCommand = createRegistryStory('component', 'command')
@@ -687,6 +690,7 @@ export const __namedExportsOrder = [
   'ComponentCarousel',
   'ComponentChart',
   'ComponentCheckbox',
+  'ComponentCodeBlock',
   'ComponentCollapsible',
   'ComponentCombobox',
   'ComponentCommand',

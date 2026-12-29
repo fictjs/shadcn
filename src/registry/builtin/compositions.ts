@@ -1,3 +1,4 @@
+import codeBlockSource from '../../../templates/code-block.tsx?raw'
 import useHighlightedCodeSource from '../../../templates/use-highlighted-code.ts?raw'
 import highlighterSource from '../../../templates/highlighter.ts?raw'
 import questionnaireSource from '../../../templates/questionnaire.tsx?raw'
@@ -48,5 +49,8 @@ export const compositions = [
     path: '{{libDir}}/hooks/use-highlighted-code.ts',
     dependencies: ['shiki@^3.23.0'],
     files: [sourceFile('{{libDir}}/highlighter.ts', highlighterSource)],
+  }),
+  componentSource('code-block', 'Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback', codeBlockSource, {
+    registryDependencies: ['button', 'use-highlighted-code'],
   }),
 ]

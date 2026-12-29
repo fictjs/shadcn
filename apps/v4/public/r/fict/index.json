@@ -80,6 +80,11 @@
     "description": "Checkbox primitive wrapper"
   },
   {
+    "name": "code-block",
+    "type": "ui-component",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback"
+  },
+  {
     "name": "collapsible",
     "type": "ui-component",
     "description": "Collapsible wrappers"

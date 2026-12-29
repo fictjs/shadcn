@@ -50,7 +50,10 @@ async function prepareConsumer() {
 
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
-  cpSync(path.join(root, 'scripts/fixtures/registry-signals.tsx'), path.join(examples, 'registry-signals.tsx'))
+  const fixtures = path.join(root, 'scripts/fixtures')
+  for (const file of readdirSync(fixtures).filter(file => /^registry-.*\.tsx$/.test(file))) {
+    cpSync(path.join(fixtures, file), path.join(examples, file))
+  }
   for (const fixture of ['scroller', 'questionnaire']) {
     const source = readFileSync(path.join(root, `scripts/fixtures/primitive-${fixture}.tsx`), 'utf8')
     writeFileSync(path.join(examples, `primitive-${fixture}.tsx`), source)

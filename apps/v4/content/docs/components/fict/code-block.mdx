@@ -1,0 +1,58 @@
+---
+title: Code Block
+description: Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback
+component: true
+---
+
+<ComponentPreview name="code-block-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add code-block
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="code-block" title="components/ui/code-block.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton,
+  CodeBlockFooter, CodeBlockHeader, CodeBlockTitle,
+} from '@/components/ui/code-block'
+
+export default function CodeBlockDemo() {
+  const value = 'export function greeting(name: string) {\n  return "Hello, " + name\n}'
+  return (
+    <CodeBlock class="max-w-lg">
+      <CodeBlockHeader>
+        <CodeBlockTitle>greeting.ts</CodeBlockTitle>
+        <CodeBlockActions><CodeBlockCopyButton value={value} /></CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent value={value} language="ts" lineNumbers />
+      <CodeBlockFooter>TypeScript</CodeBlockFooter>
+    </CodeBlock>
+  )
+}
+```
