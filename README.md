@@ -32,7 +32,7 @@ yarn add -D @fictjs/shadcn
 bun add -D @fictjs/shadcn
 ```
 
-> Use Node.js 22.13 or later with Fict 0.39 and the matching Fict compiler. The generated components use Radix UI 0.4. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
+> Use Node.js 22.13 or later with Fict 0.40 and the matching Fict compiler. The generated components use Radix UI 0.5. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
 
 > If `@fictjs/shadcn` is installed locally, run the CLI via your package manager:
 > `pnpm exec fictcn`, `npm exec fictcn`, `yarn fictcn`, or `bunx fictcn`.
@@ -88,13 +88,20 @@ export default defineConfig({
 })
 ```
 
-## Upgrading from 0.4.2
+## Upgrading from 0.5.0
 
-Update the dependencies in your Fict app first. Keep all direct Fict runtime, compiler, SSR and Vite plugin dependencies on the same 0.39 release. If the app uses `@fictjs/hooks`, upgrade it to 0.31.
+Update the existing entries in your app's `package.json` together to keep peer dependencies aligned. Keep each package in its current dependency section.
+
+| Package | Version |
+| --- | --- |
+| `@fictjs/shadcn` | `^0.6.0` |
+| `fict`, `@fictjs/runtime` | `^0.40.0` |
+| `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/vite-plugin` if installed | `^0.40.0` |
+| `@fictjs/radix-ui` | `^0.5.0` |
+| `@fictjs/hooks` if installed | `^0.32.0` |
 
 ```bash
-pnpm add fict@^0.39.0 @fictjs/runtime@^0.39.0 @fictjs/radix-ui@^0.4.0
-pnpm add -D @fictjs/shadcn@^0.5.0
+pnpm install
 pnpm exec fictcn init
 pnpm exec fictcn diff
 pnpm exec fictcn update --dry-run
@@ -102,7 +109,9 @@ pnpm exec fictcn update
 pnpm exec fictcn doctor
 ```
 
-The CLI compares installed components, blocks and themes with the hashes in `fictcn.lock.json`. It skips files you have edited. Review those diffs and merge the changes you want.
+Upgrading the CLI alone leaves generated source files untouched. Refresh `progress` and `separator` to get the signal fixes. The CLI checks `fictcn.lock.json` and skips locally edited entries. Review those diffs and merge the changes you want. Reinstalling an unchanged entry preserves its original installation timestamp.
+
+### Earlier Tailwind projects
 
 In a Tailwind 4 project, `init` upgrades an untouched 0.4.2 stylesheet and preserves theme imports. For a customized stylesheet, replace the three old `@tailwind` directives with the following lines and adjust the config path relative to the CSS file. Put the default tokens inside `@layer base` so theme selectors can override them.
 
@@ -160,7 +169,7 @@ fictcn theme apply theme-slate
 
 ### `fictcn diff`
 
-Show a unified diff of local modifications against the configured registry source. Useful for reviewing what you've customized before updating.
+Show a unified diff of local modifications against the configured registry source. Both `diff` and `update` include the component dependencies of a selected block, including newly required files.
 
 ```bash
 fictcn diff [entries...]
@@ -168,6 +177,7 @@ fictcn diff [entries...]
 # Examples
 fictcn diff              # diff all installed entries
 fictcn diff button card  # diff specific components
+fictcn diff auth/login-form  # preview the block and its dependencies
 ```
 
 ### `fictcn update`

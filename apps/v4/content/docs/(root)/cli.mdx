@@ -15,3 +15,5 @@ npx @fictjs/shadcn@latest doctor
 ```
 
 The CLI records installed entries and content hashes in `fictcn.lock.json`, allowing updates to detect local edits before replacing source files.
+
+Use `fictcn diff auth/login-form` to preview a block and all the components it needs. Check `fictcn update auth/login-form --dry-run` before writing the files. Reinstalling unchanged entries preserves their timestamps in the lock file.

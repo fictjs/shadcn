@@ -5,7 +5,7 @@ description: Configure Fict shadcn and install your first component.
 
 ## Initialize a Fict project
 
-Use Node.js 22.13 or later and an application configured with Fict 0.39 and its matching compiler. Run the following command from the application directory.
+Use Node.js 22.13 or later and an application configured with Fict 0.40 and its matching compiler. Run the following command from the application directory.
 
 ```bash
 npx @fictjs/shadcn@latest init
@@ -19,7 +19,7 @@ The command creates `fictcn.json`, installs the shared styling dependencies, and
 npx @fictjs/shadcn@latest add button dialog input
 ```
 
-Generated files use Fict JSX and `@fictjs/radix-ui` 0.4. Import `src/styles/globals.css` in your application entry point to load Tailwind CSS 4 and the design tokens.
+Generated files use Fict JSX and `@fictjs/radix-ui` 0.5. Import `src/styles/globals.css` in your application entry point to load Tailwind CSS 4 and the design tokens.
 
 ## Configure Vite
 
@@ -39,4 +39,16 @@ export default defineConfig({
 
 ## Upgrade an existing project
 
-Keep `fict`, `@fictjs/runtime` and the Fict build tools on the same 0.39 release. Upgrade `@fictjs/radix-ui` to 0.4 and, if installed, `@fictjs/hooks` to 0.31. Run `fictcn init` to refresh the scaffold, then review `fictcn diff` before applying `fictcn update`. The CLI skips locally edited components. Run `fictcn doctor` to check your configuration.
+Update your app's dependencies together. Use `@fictjs/shadcn` 0.6 and `@fictjs/radix-ui` 0.5. Keep `fict`, `@fictjs/runtime` and any Fict compiler, SSR and Vite plugin packages on the same 0.40 release. If installed, upgrade `@fictjs/hooks` to 0.32.
+
+After installing the dependencies, refresh the generated files to get the Progress and Separator signal fixes.
+
+```bash
+pnpm exec fictcn init
+pnpm exec fictcn diff
+pnpm exec fictcn update --dry-run
+pnpm exec fictcn update
+pnpm exec fictcn doctor
+```
+
+Review the diff before applying the update. The CLI skips locally edited entries so you can merge changes by hand.
