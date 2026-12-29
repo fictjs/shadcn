@@ -1,0 +1,606 @@
+{
+  "revision": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
+  "bases": [
+    "bases/radix",
+    "bases/base",
+    "bases/aria",
+    "bases/ui-sdk",
+    "new-york-v4"
+  ],
+  "modules": {
+    "accordion": [
+      "Accordion",
+      "AccordionContent",
+      "AccordionItem",
+      "AccordionTrigger"
+    ],
+    "alert": [
+      "Alert",
+      "AlertAction",
+      "AlertDescription",
+      "AlertTitle"
+    ],
+    "alert-dialog": [
+      "AlertDialog",
+      "AlertDialogAction",
+      "AlertDialogCancel",
+      "AlertDialogContent",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogHeader",
+      "AlertDialogMedia",
+      "AlertDialogOverlay",
+      "AlertDialogPortal",
+      "AlertDialogTitle",
+      "AlertDialogTrigger"
+    ],
+    "aspect-ratio": [
+      "AspectRatio"
+    ],
+    "attachment": [
+      "Attachment",
+      "AttachmentAction",
+      "AttachmentActions",
+      "AttachmentContent",
+      "AttachmentDescription",
+      "AttachmentGroup",
+      "AttachmentMedia",
+      "AttachmentTitle",
+      "AttachmentTrigger"
+    ],
+    "avatar": [
+      "Avatar",
+      "AvatarBadge",
+      "AvatarFallback",
+      "AvatarGroup",
+      "AvatarGroupCount",
+      "AvatarImage"
+    ],
+    "badge": [
+      "Badge",
+      "badgeVariants"
+    ],
+    "breadcrumb": [
+      "Breadcrumb",
+      "BreadcrumbEllipsis",
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbList",
+      "BreadcrumbPage",
+      "BreadcrumbSeparator"
+    ],
+    "bubble": [
+      "Bubble",
+      "BubbleContent",
+      "BubbleGroup",
+      "BubbleReactions"
+    ],
+    "button": [
+      "Button",
+      "LinkButton",
+      "buttonVariants"
+    ],
+    "button-group": [
+      "ButtonGroup",
+      "ButtonGroupSeparator",
+      "ButtonGroupText",
+      "buttonGroupVariants"
+    ],
+    "calendar": [
+      "Calendar",
+      "CalendarDay",
+      "CalendarDayButton",
+      "RangeCalendar"
+    ],
+    "card": [
+      "Card",
+      "CardAction",
+      "CardContent",
+      "CardDescription",
+      "CardFooter",
+      "CardHeader",
+      "CardTitle"
+    ],
+    "carousel": [
+      "Carousel",
+      "CarouselApi",
+      "CarouselContent",
+      "CarouselItem",
+      "CarouselNext",
+      "CarouselPrevious",
+      "createCarouselController",
+      "useCarousel"
+    ],
+    "chart": [
+      "ChartConfig",
+      "ChartContainer",
+      "ChartLegend",
+      "ChartLegendContent",
+      "ChartStyle",
+      "ChartTooltip",
+      "ChartTooltipContent"
+    ],
+    "checkbox": [
+      "Checkbox"
+    ],
+    "code-block": [
+      "CodeBlock",
+      "CodeBlockActions",
+      "CodeBlockContent",
+      "CodeBlockCopyButton",
+      "CodeBlockFooter",
+      "CodeBlockHeader",
+      "CodeBlockLine",
+      "CodeBlockTitle"
+    ],
+    "collapsible": [
+      "Collapsible",
+      "CollapsibleContent",
+      "CollapsibleTrigger"
+    ],
+    "combobox": [
+      "Combobox",
+      "ComboboxChip",
+      "ComboboxChipList",
+      "ComboboxChips",
+      "ComboboxChipsInput",
+      "ComboboxCollection",
+      "ComboboxContent",
+      "ComboboxEmpty",
+      "ComboboxGroup",
+      "ComboboxInput",
+      "ComboboxItem",
+      "ComboboxLabel",
+      "ComboboxList",
+      "ComboboxSeparator",
+      "ComboboxTrigger",
+      "ComboboxValue",
+      "useComboboxAnchor"
+    ],
+    "command": [
+      "Command",
+      "CommandDialog",
+      "CommandEmpty",
+      "CommandGroup",
+      "CommandInput",
+      "CommandItem",
+      "CommandList",
+      "CommandSeparator",
+      "CommandShortcut"
+    ],
+    "context-menu": [
+      "ContextMenu",
+      "ContextMenuCheckboxItem",
+      "ContextMenuContent",
+      "ContextMenuGroup",
+      "ContextMenuItem",
+      "ContextMenuLabel",
+      "ContextMenuPortal",
+      "ContextMenuRadioGroup",
+      "ContextMenuRadioItem",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuSub",
+      "ContextMenuSubContent",
+      "ContextMenuSubTrigger",
+      "ContextMenuTrigger"
+    ],
+    "dialog": [
+      "Dialog",
+      "DialogClose",
+      "DialogContent",
+      "DialogDescription",
+      "DialogFooter",
+      "DialogHeader",
+      "DialogOverlay",
+      "DialogPortal",
+      "DialogPrimitiveProps",
+      "DialogTitle",
+      "DialogTrigger",
+      "DialogTriggerPrimitiveProps"
+    ],
+    "direction": [
+      "DirectionProvider",
+      "I18nProvider",
+      "useDirection",
+      "useLocale"
+    ],
+    "drawer": [
+      "Drawer",
+      "DrawerClose",
+      "DrawerContent",
+      "DrawerDescription",
+      "DrawerFooter",
+      "DrawerHeader",
+      "DrawerOverlay",
+      "DrawerPortal",
+      "DrawerSwipeHandle",
+      "DrawerTitle",
+      "DrawerTrigger"
+    ],
+    "dropdown-menu": [
+      "DropdownMenu",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuContent",
+      "DropdownMenuGroup",
+      "DropdownMenuItem",
+      "DropdownMenuLabel",
+      "DropdownMenuPortal",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub",
+      "DropdownMenuSubContent",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuTrigger"
+    ],
+    "empty": [
+      "Empty",
+      "EmptyContent",
+      "EmptyDescription",
+      "EmptyHeader",
+      "EmptyMedia",
+      "EmptyTitle"
+    ],
+    "field": [
+      "Field",
+      "FieldContent",
+      "FieldDescription",
+      "FieldError",
+      "FieldGroup",
+      "FieldLabel",
+      "FieldLegend",
+      "FieldSeparator",
+      "FieldSet",
+      "FieldTitle"
+    ],
+    "form": [
+      "Form",
+      "FormControl",
+      "FormDescription",
+      "FormField",
+      "FormItem",
+      "FormLabel",
+      "FormMessage",
+      "useFormField"
+    ],
+    "highlighter": [
+      "highlightCode",
+      "loadHighlighter"
+    ],
+    "hover-card": [
+      "HoverCard",
+      "HoverCardContent",
+      "HoverCardTrigger"
+    ],
+    "input": [
+      "Input"
+    ],
+    "input-group": [
+      "InputGroup",
+      "InputGroupAddon",
+      "InputGroupButton",
+      "InputGroupInput",
+      "InputGroupText",
+      "InputGroupTextarea"
+    ],
+    "input-otp": [
+      "InputOTP",
+      "InputOTPGroup",
+      "InputOTPSeparator",
+      "InputOTPSlot",
+      "REGEXP_ONLY_CHARS",
+      "REGEXP_ONLY_DIGITS",
+      "REGEXP_ONLY_DIGITS_AND_CHARS"
+    ],
+    "item": [
+      "Item",
+      "ItemActions",
+      "ItemContent",
+      "ItemDescription",
+      "ItemFooter",
+      "ItemGroup",
+      "ItemHeader",
+      "ItemMedia",
+      "ItemSeparator",
+      "ItemTitle"
+    ],
+    "kbd": [
+      "Kbd",
+      "KbdGroup"
+    ],
+    "label": [
+      "Label"
+    ],
+    "marker": [
+      "Marker",
+      "MarkerContent",
+      "MarkerIcon",
+      "markerVariants"
+    ],
+    "menubar": [
+      "Menubar",
+      "MenubarCheckboxItem",
+      "MenubarContent",
+      "MenubarGroup",
+      "MenubarItem",
+      "MenubarLabel",
+      "MenubarMenu",
+      "MenubarPortal",
+      "MenubarRadioGroup",
+      "MenubarRadioItem",
+      "MenubarSeparator",
+      "MenubarShortcut",
+      "MenubarSub",
+      "MenubarSubContent",
+      "MenubarSubTrigger",
+      "MenubarTrigger"
+    ],
+    "message": [
+      "Message",
+      "MessageAvatar",
+      "MessageContent",
+      "MessageFooter",
+      "MessageGroup",
+      "MessageHeader"
+    ],
+    "message-scroller": [
+      "MessageScroller",
+      "MessageScrollerButton",
+      "MessageScrollerContent",
+      "MessageScrollerItem",
+      "MessageScrollerProvider",
+      "MessageScrollerViewport",
+      "useMessageScroller",
+      "useMessageScrollerScrollable",
+      "useMessageScrollerVisibility"
+    ],
+    "native-select": [
+      "NativeSelect",
+      "NativeSelectOptGroup",
+      "NativeSelectOption"
+    ],
+    "navigation-menu": [
+      "NavigationMenu",
+      "NavigationMenuContent",
+      "NavigationMenuIndicator",
+      "NavigationMenuItem",
+      "NavigationMenuLink",
+      "NavigationMenuList",
+      "NavigationMenuPositioner",
+      "NavigationMenuTrigger",
+      "NavigationMenuViewport",
+      "navigationMenuTriggerStyle"
+    ],
+    "pagination": [
+      "Pagination",
+      "PaginationContent",
+      "PaginationEllipsis",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationNext",
+      "PaginationPrevious"
+    ],
+    "popover": [
+      "Popover",
+      "PopoverAnchor",
+      "PopoverContent",
+      "PopoverDescription",
+      "PopoverHeader",
+      "PopoverTitle",
+      "PopoverTrigger"
+    ],
+    "progress": [
+      "Progress",
+      "ProgressIndicator",
+      "ProgressLabel",
+      "ProgressTrack",
+      "ProgressValue"
+    ],
+    "questionnaire": [
+      "Questionnaire",
+      "QuestionnaireActions",
+      "QuestionnaireChoice",
+      "QuestionnaireChoiceDescription",
+      "QuestionnaireChoices",
+      "QuestionnaireDescription",
+      "QuestionnaireError",
+      "QuestionnaireInput",
+      "QuestionnaireItem",
+      "QuestionnaireNext",
+      "QuestionnairePrevious",
+      "QuestionnaireProgress",
+      "QuestionnaireSkip",
+      "QuestionnaireSubmit",
+      "QuestionnaireTitle"
+    ],
+    "radio-group": [
+      "RadioGroup",
+      "RadioGroupItem"
+    ],
+    "resizable": [
+      "ResizableHandle",
+      "ResizablePanel",
+      "ResizablePanelGroup"
+    ],
+    "scroll-area": [
+      "ScrollArea",
+      "ScrollBar"
+    ],
+    "select": [
+      "Select",
+      "SelectContent",
+      "SelectEmpty",
+      "SelectGroup",
+      "SelectInput",
+      "SelectItem",
+      "SelectLabel",
+      "SelectList",
+      "SelectPopover",
+      "SelectScrollDownButton",
+      "SelectScrollUpButton",
+      "SelectSeparator",
+      "SelectTrigger",
+      "SelectValue"
+    ],
+    "separator": [
+      "Separator"
+    ],
+    "sheet": [
+      "Sheet",
+      "SheetClose",
+      "SheetContent",
+      "SheetDescription",
+      "SheetFooter",
+      "SheetHeader",
+      "SheetPrimitiveProps",
+      "SheetTitle",
+      "SheetTrigger",
+      "SheetTriggerPrimitiveProps"
+    ],
+    "sidebar": [
+      "Sidebar",
+      "SidebarContent",
+      "SidebarFooter",
+      "SidebarGroup",
+      "SidebarGroupAction",
+      "SidebarGroupContent",
+      "SidebarGroupLabel",
+      "SidebarHeader",
+      "SidebarInput",
+      "SidebarInset",
+      "SidebarMenu",
+      "SidebarMenuAction",
+      "SidebarMenuBadge",
+      "SidebarMenuButton",
+      "SidebarMenuItem",
+      "SidebarMenuSkeleton",
+      "SidebarMenuSub",
+      "SidebarMenuSubButton",
+      "SidebarMenuSubItem",
+      "SidebarProvider",
+      "SidebarRail",
+      "SidebarSeparator",
+      "SidebarTrigger",
+      "useSidebar"
+    ],
+    "skeleton": [
+      "Skeleton"
+    ],
+    "slider": [
+      "Slider"
+    ],
+    "sonner": [
+      "Toaster"
+    ],
+    "spinner": [
+      "Spinner"
+    ],
+    "switch": [
+      "Switch"
+    ],
+    "table": [
+      "Table",
+      "TableBody",
+      "TableCaption",
+      "TableCell",
+      "TableFooter",
+      "TableHead",
+      "TableHeader",
+      "TableRow"
+    ],
+    "tabs": [
+      "Tabs",
+      "TabsContent",
+      "TabsList",
+      "TabsTrigger",
+      "tabsListVariants"
+    ],
+    "textarea": [
+      "Textarea"
+    ],
+    "toast": [
+      "Toast",
+      "ToastAction",
+      "ToastClose",
+      "ToastContent",
+      "ToastDescription",
+      "ToastPortal",
+      "ToastProvider",
+      "ToastRegion",
+      "ToastTitle",
+      "ToastViewport",
+      "Toaster",
+      "createToastManager",
+      "createToaster",
+      "toast",
+      "useToastManager"
+    ],
+    "toggle": [
+      "Toggle",
+      "toggleVariants"
+    ],
+    "toggle-group": [
+      "ToggleGroup",
+      "ToggleGroupItem"
+    ],
+    "tooltip": [
+      "Tooltip",
+      "TooltipContent",
+      "TooltipProvider",
+      "TooltipTrigger"
+    ],
+    "trace": [
+      "Trace",
+      "TraceCollapsible",
+      "TraceCollapsibleContent",
+      "TraceCollapsibleTrigger",
+      "TraceDescription",
+      "TraceIcon",
+      "TraceLine",
+      "TraceTitle"
+    ],
+    "use-highlighted-code": [
+      "useHighlightedCode"
+    ],
+    "use-mobile": [
+      "useIsMobile"
+    ],
+    "utils": [
+      "cn"
+    ]
+  },
+  "blocks": [
+    "dashboard-01",
+    "login-01",
+    "login-02",
+    "login-03",
+    "login-04",
+    "login-05",
+    "preview",
+    "preview-02",
+    "preview-03",
+    "sidebar-01",
+    "sidebar-02",
+    "sidebar-03",
+    "sidebar-04",
+    "sidebar-05",
+    "sidebar-06",
+    "sidebar-07",
+    "sidebar-08",
+    "sidebar-09",
+    "sidebar-10",
+    "sidebar-11",
+    "sidebar-12",
+    "sidebar-13",
+    "sidebar-14",
+    "sidebar-15",
+    "sidebar-16",
+    "signup-01",
+    "signup-02",
+    "signup-03",
+    "signup-04",
+    "signup-05"
+  ]
+}
