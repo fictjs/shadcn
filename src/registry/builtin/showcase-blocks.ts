@@ -1,7 +1,9 @@
+import dashboard01Source from '../../../templates/blocks/dashboard-01.tsx?raw'
 import app01Source from '../../../templates/blocks/app-01.tsx?raw'
 import { blockSource } from './source-template'
 
 export const showcaseBlocks = [
+  blockSource('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source),
   blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),
   blockSource('button-01', 'A centered gradient button', `import { Button } from '@/components/ui/button'
 

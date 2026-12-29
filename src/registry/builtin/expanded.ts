@@ -1463,90 +1463,21 @@ const expandedBlockNames = [
   'chart-tooltip-label-custom',
   'chart-tooltip-label-formatter',
   'chart-tooltip-label-none',
-  'dashboard-01',
   'new-components-01',
 ] as const
 
 type ExpandedBlockKind =
   | 'chart'
-  | 'dashboard'
   | 'showcase'
 
 function getExpandedBlockKind(name: string): ExpandedBlockKind {
   if (name.startsWith('chart-')) return 'chart'
-  if (name === 'dashboard-01') return 'dashboard'
   return 'showcase'
 }
 
 function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[] {
   if (kind === 'chart') return ['card', 'chart']
-  if (kind === 'dashboard') return ['badge', 'card', 'chart', 'sidebar']
   return ['alert', 'button', 'button-group', 'kbd', 'spinner']
-}
-
-function renderDashboardBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-
-  return `import { Badge } from '${context.uiImport('badge')}'
-import { Card, CardContent, CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { BarSparkline, ChartContainer } from '${context.uiImport('chart')}'
-import { Sidebar, SidebarContent, SidebarHeader, SidebarItem } from '${context.uiImport('sidebar')}'
-
-const trend = [
-  { label: 'M', value: 12 },
-  { label: 'T', value: 16 },
-  { label: 'W', value: 14 },
-  { label: 'T', value: 18 },
-  { label: 'F', value: 22 },
-]
-
-export function ${functionName}() {
-  return (
-    <div class='grid gap-4 lg:grid-cols-[260px_1fr]'>
-      <Sidebar>
-        <SidebarHeader>
-          <h2 class='text-sm font-semibold'>Dashboard</h2>
-          <p class='text-xs text-muted-foreground'>Expanded catalog preview</p>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarItem>Overview</SidebarItem>
-          <SidebarItem>Analytics</SidebarItem>
-          <SidebarItem>Billing</SidebarItem>
-        </SidebarContent>
-      </Sidebar>
-      <div class='space-y-4'>
-        <header class='flex items-center gap-2'>
-          <h1 class='text-xl font-semibold'>Performance</h1>
-          <Badge>Live</Badge>
-        </header>
-        <div class='grid gap-4 md:grid-cols-3'>
-          <Card>
-            <CardHeader>
-              <CardTitle>Revenue</CardTitle>
-            </CardHeader>
-            <CardContent class='text-2xl font-semibold'>$21,430</CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Conversion</CardTitle>
-            </CardHeader>
-            <CardContent class='text-2xl font-semibold'>4.7%</CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Tickets</CardTitle>
-            </CardHeader>
-            <CardContent class='text-2xl font-semibold'>16</CardContent>
-          </Card>
-        </div>
-        <ChartContainer>
-          <BarSparkline data={trend} />
-        </ChartContainer>
-      </div>
-    </div>
-  )
-}
-`
 }
 
 function renderShowcaseBlock(name: string, context: TemplateContext): string {
@@ -1586,7 +1517,6 @@ function renderExpandedBlockTemplate(name: string, context: TemplateContext): st
   const kind = getExpandedBlockKind(name)
 
   if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
-  if (kind === 'dashboard') return renderDashboardBlock(name, context)
 
   return renderShowcaseBlock(name, context)
 }

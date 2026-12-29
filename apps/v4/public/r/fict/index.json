@@ -922,7 +922,7 @@
   {
     "name": "dashboard-01",
     "type": "block",
-    "description": "Expanded dashboard block template for dashboard-01"
+    "description": "Responsive dashboard with device trends and an editable, reorderable report table"
   },
   {
     "name": "dashboard/layout",
