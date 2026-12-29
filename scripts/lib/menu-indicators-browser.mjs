@@ -1,0 +1,28 @@
+import { expect } from '@playwright/test'
+
+export async function checkMenuIndicators(page, mount) {
+  const indicator = item => item.locator('[data-slot$="-item-indicator"]')
+  const dropdown = page.getByRole('button', { name: 'Open' })
+  await mount('dropdown-menu-radio-group')
+  await dropdown.click()
+  const top = page.getByRole('menuitemradio', { name: 'Top' })
+  const bottom = page.getByRole('menuitemradio', { name: 'Bottom' })
+  await expect(indicator(bottom)).toBeVisible()
+  await expect(indicator(top)).toBeHidden()
+  await top.click()
+  await dropdown.click()
+  await expect(indicator(top)).toBeVisible()
+  await expect(indicator(bottom)).toBeHidden()
+  await page.keyboard.press('Escape')
+  await mount('context-menu-checkboxes')
+  await page.getByText('Right click here').click({ button: 'right' })
+  await expect(indicator(page.getByRole('menuitemcheckbox', { name: 'Show Bookmarks Bar' }))).toBeVisible()
+  await expect(indicator(page.getByRole('menuitemcheckbox', { name: 'Show Full URLs' }))).toBeHidden()
+  await page.keyboard.press('Escape')
+  await mount('menubar-demo')
+  await page.getByRole('menuitem', { name: 'View' }).click()
+  await expect(indicator(page.getByRole('menuitemcheckbox', { name: 'Full URLs' }))).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('menuitem', { name: 'Profiles' }).click()
+  await expect(indicator(page.getByRole('menuitemradio', { name: 'Benoit' }))).toBeVisible()
+}

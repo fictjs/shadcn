@@ -64,25 +64,34 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
   )
 }
 
-export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0]) {
-  const { class: className, children, ...rest } = props
+export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+  const { class: className, children, inset, ...rest } = props
   return (
     <DropdownMenuPrimitive.CheckboxItem
-      class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground', className)}
+      data-slot='dropdown-menu-checkbox-item' data-inset={inset}
+      class={cn('cn-dropdown-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
+        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+      </DropdownMenuPrimitive.ItemIndicator>
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
   )
 }
 
 export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
-  const { class: className, children, ...rest } = props
+  const { class: className, children, inset, ...rest } = props
   return (
     <DropdownMenuPrimitive.RadioItem
-      class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground', className)}
+      data-slot='dropdown-menu-radio-item' data-inset={inset}
+      class={cn('cn-dropdown-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        ●
+      </DropdownMenuPrimitive.ItemIndicator>
       {children}
     </DropdownMenuPrimitive.RadioItem>
   )
@@ -184,14 +193,37 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
   )
 }
 
-export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0]) {
-  const { class: className, ...rest } = props
-  return <ContextMenuPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
+export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+  const { class: className, children, inset, ...rest } = props
+  return (
+    <ContextMenuPrimitive.CheckboxItem
+      data-slot='context-menu-checkbox-item' data-inset={inset}
+      class={cn('cn-context-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      {...rest}
+    >
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
+        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+      </ContextMenuPrimitive.ItemIndicator>
+      {children}
+    </ContextMenuPrimitive.CheckboxItem>
+  )
 }
 
 export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
-  const { class: className, ...rest } = props
-  return <ContextMenuPrimitive.RadioItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
+  const { class: className, children, inset, ...rest } = props
+  return (
+    <ContextMenuPrimitive.RadioItem
+      data-slot='context-menu-radio-item' data-inset={inset}
+      class={cn('cn-context-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      {...rest}
+    >
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        ●
+      </ContextMenuPrimitive.ItemIndicator>
+      {children}
+    </ContextMenuPrimitive.RadioItem>
+  )
 }
 
 export function ContextMenuLabel(props: GenericProps) {
@@ -301,14 +333,37 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
   )
 }
 
-export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0]) {
-  const { class: className, ...rest } = props
-  return <MenubarPrimitive.CheckboxItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
+export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+  const { class: className, children, inset, ...rest } = props
+  return (
+    <MenubarPrimitive.CheckboxItem
+      data-slot='menubar-checkbox-item' data-inset={inset}
+      class={cn('cn-menubar-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      {...rest}
+    >
+      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
+        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+      </MenubarPrimitive.ItemIndicator>
+      {children}
+    </MenubarPrimitive.CheckboxItem>
+  )
 }
 
-export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0]) {
-  const { class: className, ...rest } = props
-  return <MenubarPrimitive.RadioItem class={cn('relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent', className)} {...rest} />
+export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0] & { inset?: boolean }) {
+  const { class: className, children, inset, ...rest } = props
+  return (
+    <MenubarPrimitive.RadioItem
+      data-slot='menubar-radio-item' data-inset={inset}
+      class={cn('cn-menubar-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      {...rest}
+    >
+      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+        ●
+      </MenubarPrimitive.ItemIndicator>
+      {children}
+    </MenubarPrimitive.RadioItem>
+  )
 }
 
 export function MenubarSeparator(props: GenericProps) {
