@@ -396,7 +396,8 @@
     "resizable-demo",
     "resizable-vertical",
     "resizable-handle",
-    "resizable-rtl"
+    "resizable-rtl",
+    "resizable-demo-with-handle"
   ],
   "scroll-area": [
     "scroll-area-demo",
