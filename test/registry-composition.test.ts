@@ -83,3 +83,6 @@ describe('Calendar day and range components', () => {
 describe('Responsive sidebar', () => {
   it.each(['sidebar'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Notification regions and queues', () => {
+  it.each(['toast'] as const)('exposes the %s composition API', verifyModule)
+})

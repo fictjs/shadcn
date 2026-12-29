@@ -495,7 +495,8 @@
     "textarea-rtl"
   ],
   "toast": [
-    "toast-demo"
+    "toast-demo",
+    "toast-queue"
   ],
   "toggle-group": [
     "toggle-group-demo",

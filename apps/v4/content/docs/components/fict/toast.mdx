@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Accessible toast queue and presentation components
+description: Accessible notification regions with actions, async updates and independent queues
 component: true
 ---
 
@@ -25,6 +25,12 @@ npx @fictjs/shadcn@latest add toast
 
 <Steps>
 
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install @fictjs/radix-ui
+```
+
 <Step>Copy the Fict shadcn component into your project.</Step>
 
 <ComponentSource name="toast" title="components/ui/toast.tsx" />
@@ -39,3 +45,9 @@ npx @fictjs/shadcn@latest add toast
 ```tsx
 import { Toast, ToastAction, ToastDescription, ToastProvider, ToastTitle, ToastViewport, useToast } from "@/components/ui/toast"
 ```
+
+## Examples
+
+### Queue
+
+<ComponentPreview name="toast-queue" />

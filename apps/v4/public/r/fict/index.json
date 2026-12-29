@@ -332,7 +332,7 @@
   {
     "name": "toast",
     "type": "ui-component",
-    "description": "Accessible toast queue and presentation components"
+    "description": "Accessible notification regions with actions, async updates and independent queues"
   },
   {
     "name": "toggle",

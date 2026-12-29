@@ -122,6 +122,15 @@ async function checkSSR(names) {
   write('server.tsx', `
     import { renderToString } from '@fictjs/ssr'
     import examples from './examples'
+    import { toast } from '@/components/ui/toast'
+    export function checkToastIsolation() {
+      function Probe() {
+        toast.info('Server-only value', { duration: 0 })
+        return <span>{toast.toasts().length}</span>
+      }
+      renderToString(() => <Probe />)
+      return toast.toasts().length
+    }
     export function renderExample(name) {
       const Demo = examples[name]
       return renderToString(() => <Demo />)
@@ -132,7 +141,8 @@ async function checkSSR(names) {
     ...config,
     build: { ...config.build, ssr: path.join(cwd, 'server.tsx'), outDir: 'dist-ssr' },
   })
-  const { renderExample } = await import(pathToFileURL(path.join(cwd, 'dist-ssr/server.js')).href)
+  const { renderExample, checkToastIsolation } = await import(pathToFileURL(path.join(cwd, 'dist-ssr/server.js')).href)
+  assert.equal(checkToastIsolation(), 0, 'A request must never publish to the shared browser queue')
   for (const name of names) {
     try {
       const html = renderExample(name)

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast-demo",
   "type": "registry:example",
-  "description": "Accessible toast queue and presentation components example for Fict",
+  "description": "Accessible notification regions with actions, async updates and independent queues example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "toast"

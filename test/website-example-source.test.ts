@@ -1006,6 +1006,9 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
 
   it('keeps the Toast source aligned with its rendered preview', () => {
     expectCuratedFamily('toast')
+    const queue = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toast', previewName: 'toast-queue' })
+    expect(queue).toContain('toast.promise(')
+    expect(queue).toContain("toast.info('Changes reverted')")
     const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toast', previewName: 'toast-demo' })!
     expect(source).toContain('<ToastTitle>Event created</ToastTitle>')
     expect(source).toContain('Sunday, August 29 at 9:00 AM')
