@@ -31,17 +31,17 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
       '@fictjs/radix-ui':
-        specifier: ^0.4.0
-        version: 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
       '@fictjs/runtime':
-        specifier: ^0.39.0
-        version: 0.39.0
+        specifier: ^0.40.0
+        version: 0.40.0
       '@fictjs/ssr':
-        specifier: ^0.39.0
-        version: 0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/runtime@0.40.0)(fict@0.40.0)
       '@fictjs/vite-plugin':
-        specifier: ^0.39.0
-        version: 0.39.0(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
+        specifier: ^0.40.0
+        version: 0.40.0(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -76,8 +76,8 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)
       fict:
-        specifier: ^0.39.0
-        version: 0.39.0(@fictjs/ssr@0.39.0)
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -352,454 +352,454 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fictjs/accessible-icon@0.4.0':
-    resolution: {integrity: sha512-azfY32lXe58utGWEXsYFPBGLTX0hMkVvRdOylVf+fm5VrNZiCxJqcmN/644d+/i11R1lWE38c/Yg3NT4ooKIog==}
+  '@fictjs/accessible-icon@0.5.0':
+    resolution: {integrity: sha512-VyFMMK5RQkdxrtLwmv5VcgQDxz8yFgtiwOfA/VWpR5lBTXx3fMbBhP/wAZBnjXkezf0IybAlEVpciDqaySColg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/accordion@0.4.0':
-    resolution: {integrity: sha512-p8Bavx4wpOZMZ3T9QIhWlqdSTZhjg4EAD6B08VJcwYYy0asc7sm8H/YtOMGOdL4di4d8vi10HuPu5wmSs9Qk2g==}
+  '@fictjs/accordion@0.5.0':
+    resolution: {integrity: sha512-0FrWdMVj06o5i73Z41pNh213yTl2UePbG0Zgy6syU8I4fzxDver5dmorPR614WziZ9ELumOwKcExPz1zehAHwQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/alert-dialog@0.4.0':
-    resolution: {integrity: sha512-Ecpm9ZKzAimpKhsYOIZCFreEKE98itQ2TUkRZtSZz8lh8+ubHABBYv/rzW0QyOyTbSMzkxYSXiUH0rAvLHz3Ew==}
+  '@fictjs/alert-dialog@0.5.0':
+    resolution: {integrity: sha512-ZiRjxIdI6D4axshb6VyhYg8jx6ZkoQLXyIFe3hbiY225bh0Fr1UFxb4BiiIFfFfb6OFzmrHH52mCJSWyX6RIYQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/arrow@0.4.0':
-    resolution: {integrity: sha512-bT1gmG5lDmCa23gkcKm3vt2sBmUtv3SnO6jf4hUAUegPiM0oJzPjPF8JjHM/apcZQ43XhdlABTAeXnbVf2oIrw==}
+  '@fictjs/arrow@0.5.0':
+    resolution: {integrity: sha512-GQRiRtFmjiY6asfo4tDlM/ikDotF8Uc8EHdIWEe8AKSld0/f3q7nyXXhj6M7Z5CT/dwTGYxTStS1ArKuq3e83A==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/aspect-ratio@0.4.0':
-    resolution: {integrity: sha512-IqpgFhUPMhHhdyjXNxZUvw6QBrvomazN80h9BzT1UtI8JBt15lmD/yEmByYdA64JX/KJMFCwnwy514w7BNaCEQ==}
+  '@fictjs/aspect-ratio@0.5.0':
+    resolution: {integrity: sha512-zO1QbO26hY0CMEPLY+I5AF1a7s8wdczgpgXxH2xG5XeHUbJpv23PcRiJ17Bp7U3Hzz9+pVf4v5fydI+gRGyNcA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/avatar@0.4.0':
-    resolution: {integrity: sha512-ccdRVw4mVwZU4L/nmawO2AsZhd2FByPu6m9rYWbiJYC+T6UPOCR3b8Jj9dZtFrIFE/MP5trDG5HlK9tr4lTt5g==}
+  '@fictjs/avatar@0.5.0':
+    resolution: {integrity: sha512-fvTN5whuHfpIDxtIb9ZQ8BT7YZrXIjOyaPpRclq8ZT3xmIVpSZMvfyHXw3L78Avan/2DcYooQLpcBwTbevdfLQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/checkbox@0.4.0':
-    resolution: {integrity: sha512-6OqcOk/kC/5mpsp1x2HPi0BOobxT7QLu3O3mMBkks7jGxJ/ebDGJ8Fe7+PmDo/V6ZA755Z5UqCRzYoVHa5a9nQ==}
+  '@fictjs/checkbox@0.5.0':
+    resolution: {integrity: sha512-OUZEZu4tlkzkSsaBsp7JpUUBvabfUSNTU9DAb5y+py9oCXIAjBmO1ZrhxchU0PM/jY4t+sLroFmN4vS7Q89M+Q==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/collapsible@0.4.0':
-    resolution: {integrity: sha512-R/xRQuvCVmQPCRSfamHNYC8HmxQgR4hdtiYcZf9f6aEqVkW6OzouV0I39owKwd9xL/qs15JN6YFSJ5LXkppz0Q==}
+  '@fictjs/collapsible@0.5.0':
+    resolution: {integrity: sha512-n9fGsRp/BPjSDG+bO3TfUKjl3vY0yuMKprmN51h6otCYDfQsjNI/jp9oG5fTXtz+VfT6a0AK6ru2EwwzD2OnMA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/collection@0.4.0':
-    resolution: {integrity: sha512-G2gYZtoAP4ppKqePnMIeH4eiR3W39RjXosNUbbRS5m1uKcBe6wJdyGpIedATX+AKSr6LOzmIB/tygsp867qDgA==}
+  '@fictjs/collection@0.5.0':
+    resolution: {integrity: sha512-au4uvq3tnLGvzwzhgbqPKRpZUbDW203dIMk7+pmilIyR66y9ONlw1pZzcbw/YmgUnC9hrtHdJ6Y0STzOwH4Rkg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/compiler-darwin-arm64@0.39.0':
-    resolution: {integrity: sha512-XCTZ2QQtjmkFWPSTExBTvo9dlVud4sReoZueiVeyiKj+dQb/B8NhvRELhdBDhdWrO5qLWv+QUSiavOOe+v1E8Q==}
+  '@fictjs/compiler-darwin-arm64@0.40.0':
+    resolution: {integrity: sha512-LXwc2x5SiYlgKc+vzNWmXWbXxSLD/Jf/tTvktOVJypvX9poNPKWow4omMLKSz7H/365LR73VS1SWrEV4royPuQ==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@fictjs/compiler-darwin-x64@0.39.0':
-    resolution: {integrity: sha512-euoHIB6ormaIo60D+mBREpMh0xdVwxKQfGuc4CxzLk6v7i7zlkvayRFKg1a0Ka4BuEX+AjHJehqi73JdcBmOVA==}
+  '@fictjs/compiler-darwin-x64@0.40.0':
+    resolution: {integrity: sha512-BHj42C3xdla2pUHudJCTSwWgY+o6ymLfbS6pXIVg8BYbwsO96MqYHnmTAXNxONKWc7t6jh/y9/KAMJuYwmciOQ==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@fictjs/compiler-linux-arm64-gnu@0.39.0':
-    resolution: {integrity: sha512-mfFSKgOF0oPLp+pBIiboT/AC7dCKtgUq2ceotyNXKD7qtF+ufbcEzjZS9Jh2M4FeU4nzF9GMOkhilJOxLIc8+w==}
+  '@fictjs/compiler-linux-arm64-gnu@0.40.0':
+    resolution: {integrity: sha512-iump2BZkx4eXikfsqSMKsqrDtxgRAV4idJjOP/OM6HYv0dYW/9xVSzdO0q2h7DXparsiZ5mtL5d7GS5PipH+VA==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@fictjs/compiler-linux-arm64-musl@0.39.0':
-    resolution: {integrity: sha512-NaOdertli9mDBGvzmjGUbvsc0y2SJvqzS9Z9PBUASjHN6issu87S/s7NTQ7dy7hGzMc4CK3r1xYMwmNi1nId/A==}
+  '@fictjs/compiler-linux-arm64-musl@0.40.0':
+    resolution: {integrity: sha512-d8CzwKzPm/jxpyH1lMJIxwoycA2ijoE1Hs0zbbKBkVnF9pXXxTRnfHln8dE5/dpugJZasZriqFZb1ZgFrc3YZw==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@fictjs/compiler-linux-x64-gnu@0.39.0':
-    resolution: {integrity: sha512-MqwyD54Xh72/DF51UsNSiTX+I00BF/tsS8TV3+QZodU/kkPjV5NGomhJjpiOpyfVdrqHL5LkptaZ4RE0UgjmMQ==}
+  '@fictjs/compiler-linux-x64-gnu@0.40.0':
+    resolution: {integrity: sha512-1PpNoyVrv27fiL9ekU4bN7tc1MsZwm74hQSWT1wXoEIFy0dvGjbZSQeqYwbk6J9RWFAsdrE0wXSXRWpyuOz+DA==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
 
-  '@fictjs/compiler-linux-x64-musl@0.39.0':
-    resolution: {integrity: sha512-rLB1xaKId9vea9wMHxNlegxKIxMAftOhTE8gekIb05v5yQweJAsoUIuS0yun/2AjpJdAQNlAcLyrii/BXXAM8w==}
+  '@fictjs/compiler-linux-x64-musl@0.40.0':
+    resolution: {integrity: sha512-Q9gnNokqfLhJiQseQLVbIf87B/kcEcdbVzQ9NVBamKCEeIsxVbBuHYYt5wbR7hZ0zcGbRPifXVlAu9dpKPq+qA==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
 
-  '@fictjs/compiler-win32-arm64-msvc@0.39.0':
-    resolution: {integrity: sha512-Rb+6mcZjncgT6NvqmctC/08PKt8+i0FibUBM3Vb22qtkvPWH+2oMEYIgckHq0Bs8Kl/Nj5hzCxqEXQ4u4Ayapg==}
+  '@fictjs/compiler-win32-arm64-msvc@0.40.0':
+    resolution: {integrity: sha512-ah6KWWD7Wewh5gWCqo/u5bIHcJa1Es7qioSwof4G1FA0Z7aAXiZqAaQhGuic6d9nrihPmiQ2JER+S3NkDeD8iQ==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@fictjs/compiler-win32-x64-msvc@0.39.0':
-    resolution: {integrity: sha512-kdvPgHe+N96eB3PMRHUaMh7bIV213pHkJcsHGZtsczHOAOCscSiWI2RwH269EWv/4dHlG/HP3OLHFjVIwSAhSw==}
+  '@fictjs/compiler-win32-x64-msvc@0.40.0':
+    resolution: {integrity: sha512-H3mzvXfXaGD4isRWU40d5PedL/6bnS8qdhkufZMMIhx1h+9dDE7NgxuupxsZkPI55plKNi9QnAZ3wbcKZ8QWBQ==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [win32]
 
-  '@fictjs/compiler@0.39.0':
-    resolution: {integrity: sha512-U2f4MlSrRnBfESrQelN2/BTJusV7AU0RV8st5crUXJTcLquPOn/op/9zaJRh5UaAP6c5425w5Sb8VZiIBbNHzw==}
+  '@fictjs/compiler@0.40.0':
+    resolution: {integrity: sha512-K0digMCpv2PfO2rIFeSb3hT+Xnhf9amFoeRcpLA11i3QBUOaUrLI+Jy0jtD7Bttx37coUClrjS38IIq09AAVUA==}
 
-  '@fictjs/compose-refs@0.4.0':
-    resolution: {integrity: sha512-W3lZTjYmN9E8wsceNXvwtfwm/vxld4WavagguLBI4GQ+qUYp9HuIB5fh3HIrG0Jj6VOgVSVenyLdpy7YoH2eQw==}
+  '@fictjs/compose-refs@0.5.0':
+    resolution: {integrity: sha512-iN+3ndWhKb6xEltRuXYCqk+oEfzjw4XURRwH4X2QzsHKuNFAU8TrIF4BHAMYCicFyFZhHTBiop+ntaqi5qn19Q==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/context-menu@0.4.0':
-    resolution: {integrity: sha512-oAOJv+vQpzHnjy2cnf8jvLl8DTJ5lPtqHN+FTtydKr8gBDgoX8sknaBPo14JKi1HwXyy4GVKv7MJtjTYBE/0gg==}
+  '@fictjs/context-menu@0.5.0':
+    resolution: {integrity: sha512-UMW07ewuPBHK2YQREZxMdDlHNUENfbLobL+ZxNZxH4pkbp0kK4d7VkUNCM2GIUDfP8cAzdr/gpJzNTkmyAVKnw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/context@0.4.0':
-    resolution: {integrity: sha512-LxwGSEgCylMS58h6/NoeoB8Kfn0buPAXzORgSy+ov1xv6c92jDAuQsqzRqZ0rFcPB/0JDmnj+zUSc3cONm+N+g==}
+  '@fictjs/context@0.5.0':
+    resolution: {integrity: sha512-H0UCJ6xifYrXtqa3m6rMzMZZRd7Im9YY6C5pzrBnwbMT/ZxlDbhA164t+OzhoTulVzHbGTUTyM3IvSSazpecKg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/core-primitive@0.4.0':
-    resolution: {integrity: sha512-yO+k//dDKVGpFXv0+SFUE4ql2jNPIMm95G3zAQmuEQjKi57uyt2J9XYf1NVYJhAGgcwAXfgKV9XmzuzKWV5iYg==}
+  '@fictjs/core-primitive@0.5.0':
+    resolution: {integrity: sha512-DIpBp+A9bBjB1pmxs/DVsVxISAjR3fsNwMQNRGm5qRESjlZbOfRx8ZPEmnOiH3+B1fPuTv339dO+L4+dXyjkIw==}
     engines: {node: '>=22.13.0'}
 
-  '@fictjs/dialog@0.4.0':
-    resolution: {integrity: sha512-vFbssUFVqsZZdMalCby2aAQis0pSaU4XB/ufuGP/XFskFHs+lWuerhziTOP0EQiLqK/BVBFVcJV58PzwnJGkUA==}
-    engines: {node: '>=22.13.0'}
-    peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
-
-  '@fictjs/direction@0.4.0':
-    resolution: {integrity: sha512-V2c/uTeS9iQ/J/4ppN6F0g4e+L+a4zdpnf/V2V6HuQE4trOUhJLszDFoM//TJAXB19FqOaiWNEfvdPAQVKPvXw==}
+  '@fictjs/dialog@0.5.0':
+    resolution: {integrity: sha512-5mASXEXict4M9qpgCPB6isRs8VfksEZvMF1Wy5MuV2Qe+oHBmEAkqLImxVZA93ImiHTceVxtDzvsSY5banHSpA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/dismissable-layer@0.4.0':
-    resolution: {integrity: sha512-fYb+WV4YOjJn1prpglDmlVOUjWgw8yyA5Xt3sPMy5IWQHFP18zJ5xpF6A9NaLKMVciQRtuZuup2i4NofpXPCuA==}
+  '@fictjs/direction@0.5.0':
+    resolution: {integrity: sha512-2fxhzCt2ld9LWh0dZRA8WkGNDnOUPmWnku95R/cct9Uc2PmwCHMXgCvF9oDCfqJJ11Ef8J1ohhD7uVELOoMT9g==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/dropdown-menu@0.4.0':
-    resolution: {integrity: sha512-6QZKlIkgTWmnCvugiBXC2lwvPZrZfEK3NTLju5hwJjyUAe7tO6aMKt88aNuOhDXgg96Yi0waBTylXgFHIBZUSg==}
+  '@fictjs/dismissable-layer@0.5.0':
+    resolution: {integrity: sha512-aKn8SIxN26opf3k0VIXwL82adpV3dcj+DMYX3UvF5KIu46r8DkgLpvLGiwjOySiq5w3VIfOEHCGh076kDbttKA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/fict-remove-scroll-bar@0.4.0':
-    resolution: {integrity: sha512-lO3ebbh+8wdf2S3HX+KbnuBTBkxg3jGyQwOLImufs9Hu2EqSodP1I8AFFxO+nUKVpAGynpX3k+Sdzlt6QaBEPw==}
+  '@fictjs/dropdown-menu@0.5.0':
+    resolution: {integrity: sha512-OFGRUUCj9leGO2KuZZx7/a2JE7nwy51PbQzMerlJTvPa+MV/zMuVpwiCHmvBxxVJRs+eHQ0KNzhWOT7m7NwGng==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      fict: ^0.39.0
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/fict-remove-scroll@0.4.0':
-    resolution: {integrity: sha512-S5udmpnrsOPxe0bJgZXbQ5OKOq9j2sq4OpmDPCHLseJkX0C6fxOF7Og30jI3G2YAP3MvZ2j39P8jCahpdRoMTg==}
+  '@fictjs/fict-remove-scroll-bar@0.5.0':
+    resolution: {integrity: sha512-yZyewK8jLb6wbAg4oUsVHy7viu/rZzlEDD3V2Jw9vCprHj3u9Q/Rqgv1UT7G876TPV+AEupGrKzinFaI9Jc1iw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      fict: ^0.39.0
+      fict: ^0.40.0
 
-  '@fictjs/fict-style-singleton@0.4.0':
-    resolution: {integrity: sha512-g7nxS/0OYKkLPWuM5SiYgs1zKWls82k82ls9SxCDguEInjRSXK3g/0VVTXpP1jm0d4dkXvO5SWiaPBemOeOR5w==}
+  '@fictjs/fict-remove-scroll@0.5.0':
+    resolution: {integrity: sha512-LlmmetTUYyQV/g1H4mO+KuVMQWAdw8gGwntqGmEOB3mBV6XPwUiRiWkJzPFdNaAu+1ZkL+1ZsFxhVRe3BmJ4Aw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      fict: ^0.39.0
+      fict: ^0.40.0
 
-  '@fictjs/floating-ui-dom@0.4.0':
-    resolution: {integrity: sha512-5dCk0dtvfTHXSMpqXSzqb0itGZrfW5a8dlf1fsm+3qbtPI8+luN24PySZh0JvdqQBfuGb19wwkXUd6p3YSjSmw==}
+  '@fictjs/fict-style-singleton@0.5.0':
+    resolution: {integrity: sha512-FSzfQGk+Kmm/8zXwA19j4LFKMn9BNti85nw/mGjw4LaizO5exG/8g5BExS6a9BNfHjz0Q6L8H+7DYhURl4ESYg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      fict: ^0.40.0
 
-  '@fictjs/focus-guards@0.4.0':
-    resolution: {integrity: sha512-iU9E4Pa2Qb7LGn44usf4t64I8zlPs8Kc1H31qah40+Ruz3Ehq9Hia+8LvBlmuZM3AF+MNwhM8+QgNoroBHkDGQ==}
+  '@fictjs/floating-ui-dom@0.5.0':
+    resolution: {integrity: sha512-upke8+r6qFI83Q0KU56cAJvuNIGnkRWJ/TV80e8PJsGwOsZro2OyZ0o0ureBRtRjFU1ynylhhbWfSnTGj6bKLQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/focus-scope@0.4.0':
-    resolution: {integrity: sha512-DR1jA/4OHzHeWN/iNJP81eMJkFgFk+/OecXoLATB8qfgt10Yo7OhaCtcaNVsOUKntA7pKZOY0Yp5K7HAM0Fabw==}
+  '@fictjs/focus-guards@0.5.0':
+    resolution: {integrity: sha512-ahGVmBxR4iZLpqRaPX9u0MwR9zzuyYmAp6HXNoAOYEX6+XLVlJlb+1ZUVH61qB90+UbjE4RufLbwYllOwEqaOA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/form@0.4.0':
-    resolution: {integrity: sha512-QqOaTw2L37/nLfo4HMb8GFh3jCts7T61ppmOP/W4RGDe5MLQ+FmC3dBzl1vRq44FgjN2sIHko5xYklymKCwlbw==}
+  '@fictjs/focus-scope@0.5.0':
+    resolution: {integrity: sha512-quxy4nIPgX/oh3xqzJWrdwxidSPhnmmXzjQY9R9j9cG4RyAvuzrhAJg02nQ+VVzX5ThZdWlI9bgQNAn/2atvTQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/hover-card@0.4.0':
-    resolution: {integrity: sha512-Nk25klA5pbphsLxmoZjBX8S0alXycESMxz54j3cE0BsUEnAnGMBSNDRo1xA2+VT7aJRqxjmhK+t8HMCwBAGbrQ==}
+  '@fictjs/form@0.5.0':
+    resolution: {integrity: sha512-mK/h3S2R2Y/Q1gCq9Unp2EcVCjmETcob8o/jm20Mrk4jZzPRvY5zVTzmHAfGcjhSnhWTvKrD0SS6yKMgXlPcIg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/id@0.4.0':
-    resolution: {integrity: sha512-eBoTFOdyTtqyJuX4DWUg9xgf1CGwKhE4nvwBHKaQiW44ZlnLvMD7PVu/eQSDSDZg2xCb8DsEU+uYZsb0RMujaA==}
+  '@fictjs/hover-card@0.5.0':
+    resolution: {integrity: sha512-DtRDGn7b2xuh3J2II5fZMA0VHII7RfbKsnUk2zCpgzpodkmoCivE05vM/XFgZEeByCnNMuUBXDtvQ1IN04IYQg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/label@0.4.0':
-    resolution: {integrity: sha512-yC4Yb6pX7GKcSPksixSh+AZLl1X5UnJYKTJdpIS60B1g4rWuskR4Fn3/s3umlWRimZXlgb1z7UNco2xJAYZQAg==}
+  '@fictjs/id@0.5.0':
+    resolution: {integrity: sha512-7n+qMj1e8M5tgNr72+jX+XPTBn9u4ZOKu5mD6ZlARAGs1FeXe8kVotb7XJYnA5WeCmVJBT7mX4o3NVyT9lZHjw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/menu@0.4.0':
-    resolution: {integrity: sha512-gHtQqVptjVrc+JGJ/kxpepuUft1gr9ZivmL7IJ1Lx0GGF/89DqFbeQJNeJGf74XoGedDcn6BxKWHA0gvYNS7rA==}
+  '@fictjs/label@0.5.0':
+    resolution: {integrity: sha512-VEJ5JcU9rkbex9OqFZ/CIckW4gwsM6UbOyvuqMlmqtAjBXUQdIRZd2uJvpVMfD1mVki49X/qEO8eMG51FIILtw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/menubar@0.4.0':
-    resolution: {integrity: sha512-xUfYUc+juJ1SwmEZBeZ7GfcqUlv8CL7cvCgIYnZ9zcltRmaJxMQGRy2K3Qu2hkNMWcesz/GmpnV3QZUXS0BhFg==}
+  '@fictjs/menu@0.5.0':
+    resolution: {integrity: sha512-goVMEpn2rspkVrg9QhCdicxnSeSlEPXxxDzZnYmxoJn1aI0Omi8L/0Hh/Los4Oi+Cyvm4YqU/YtslXDx+ipCRA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/navigation-menu@0.4.0':
-    resolution: {integrity: sha512-P53cL8BNSDHSYWIxvg4YA4cQkT5SeofR5gkPgqkOHNAdAtWSJtLRiZOoehD44xf4PT/TQX89MikqIT68MLuL6g==}
+  '@fictjs/menubar@0.5.0':
+    resolution: {integrity: sha512-bCMpvQMfdmoF3TdRnl/+Gr+KnwlmbT2N2My+5/aIar7CUOZ4MGhtTTRcooB6ShYia0mO3MbBL5gWD7770u1gTw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/one-time-password-field@0.4.0':
-    resolution: {integrity: sha512-Z4/LwK+5EB6Y/iHOyYM8tzlRPrvWQEgbu28g+DaJFVJH6MzMSTG5mBgP0YP6zwWr3ABbUpiPrD8i4alWFp87ww==}
+  '@fictjs/navigation-menu@0.5.0':
+    resolution: {integrity: sha512-MdDJW3JiK7J9w/ppKXHrrhgR6PgGFbUS1zjNNeUDskWwrPYGxrcIweM3qiqtSkasttYtc+T0f+MyDgPvSHZRrA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/password-toggle-field@0.4.0':
-    resolution: {integrity: sha512-MOVYRgwc5vjELtZUNRf5hVKLfPVuseTyRbMV1eAKmMfG73uft2y+qfbtZNhlsB/ADJZmacIuISmi4dv+56Qcag==}
+  '@fictjs/one-time-password-field@0.5.0':
+    resolution: {integrity: sha512-OwS7kgmyXGgw7KhAjttQ2uQvn5mPQJ1Dp4wQCkyIUXoIbjSlNq/Yr7EsmyaUaZlN7iXA6oMMNUxf6nTTKsS3qw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/popover@0.4.0':
-    resolution: {integrity: sha512-Or7AKLq2vQV9If+9ks5X2DlHu0Kl9VkW1AYkwCu47I6HzydXeAfV4ho8TqyNDxpAI70L/8tdKpVP/IyiA0ZM+A==}
+  '@fictjs/password-toggle-field@0.5.0':
+    resolution: {integrity: sha512-d+rioN72fz+HeHPGeqHx+XzVaqhvtFDJ9RLqRGbMYNo8TuUlOqTx2MKwilJGtFk4Qvlzl2mIwAZI980ZKIQiKQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/popper@0.4.0':
-    resolution: {integrity: sha512-q6dAiSvKY87x91CZxtGBYysTUlXus+fGe8ALVHdBIb0SBmuu6SsT3GkbLWZtu0GBK8gmHtsL926F2AZwYGQKLw==}
+  '@fictjs/popover@0.5.0':
+    resolution: {integrity: sha512-FPE08gE+AaKmF2y7mOdkMCHxU0Be4rWWCW5492oHbDimI362fA8xjNREdHkTknVTdMQNKaBPpq88KfidTx4Tug==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/portal@0.4.0':
-    resolution: {integrity: sha512-FGP1Pi04YERFJ6/SHhOBKzH51PZedQ596LiC2JqroKnn+UIvB1jgdao/PTAIni2U1TnHO/J/FdX9k8BlyJfqtw==}
+  '@fictjs/popper@0.5.0':
+    resolution: {integrity: sha512-J0iXl8Lqbljxfp4iwBTW0xt7iu7xu1mQ9xlNnFWQBBQu6UDvF21xqk4SE9a5epGpk3SWceHF9wxTseuC/p2mbQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/presence@0.4.0':
-    resolution: {integrity: sha512-7e0mLOn39E+hh+7MNkLkJ/k5+TJ0eWIE7Ds5elxta1ZaeJqvq0fT9bz+g4JUlUtJDBr9bogQwS1UsntS4Lg/tQ==}
+  '@fictjs/portal@0.5.0':
+    resolution: {integrity: sha512-AXyvQsZ0Yuq8ZpC3MFb8Y/ByNZhFKbqC3Kv838bcSGfxC8b013D65NA2VsBsNRkwST6euBHk+LjnDgpmcWAiIg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/primitive@0.4.0':
-    resolution: {integrity: sha512-VsLaM7AzqA8ejzCwM4uUOgUHKkn/morkEhDuzNbN5+sPsrEZDLeIZAAsQsfjhG7VI84A7p00u3ItbeZzjeG5XQ==}
+  '@fictjs/presence@0.5.0':
+    resolution: {integrity: sha512-UGBfXF2EyvuOukEwg5iOKpUzHMe73KpxxQ/tC+2G/nEbxs3LCnmau8hXh/LOhb9r1Cp9C1yC8CFdq7S0nuRK1Q==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/progress@0.4.0':
-    resolution: {integrity: sha512-JQpjRj78zx3oCaY+G0ZVpYxN3POmwETs9wjJTe6NLb/wtg2k+lUZUTLHDVjg5tYnVbNYcAiKFKjCp5xa5sOvyA==}
+  '@fictjs/primitive@0.5.0':
+    resolution: {integrity: sha512-AvwUv4k0v3Jlcpkr4NSmzlr0uK2DFVn1JtZPpYXyA5mH+mrJBxUNqlfXEpghrZe79qZLhR9kjggVKz7GA5HJLQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/radio-group@0.4.0':
-    resolution: {integrity: sha512-Mck+Vl955qtL4N/0qp7Q15+hE754cqYJLlrJQ8VxfuUiqKGqidg3vwdheq7Yx9h4H8oKnjmdYBZE+XkQpgnAyg==}
+  '@fictjs/progress@0.5.0':
+    resolution: {integrity: sha512-9TXH6nwUVNT1qGv5LdCjRHcXEVgGz/+4z9Tu9NhWQjX/jqQa6nkXDGr2yAGLiSc5z11zX2fZZiXa0qS4DSlY2w==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/radix-ui@0.4.0':
-    resolution: {integrity: sha512-0gJM9cqiUBs/F9rM7zq0Q/Gazo42Kc1Gc09cVw72xFK7ZyC/DW8RB7Y8vTCKVH1F+5j2TDW4AR/qVBAXfuDG5g==}
+  '@fictjs/radio-group@0.5.0':
+    resolution: {integrity: sha512-ftafqrjLATwtntZ19/O45jRah2p6aRUCR8dMbsVwMOgtyW525tWgbJv9p95aNs/iJwtqYh2NtCUxmPkuaVFIQg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/rect@0.4.0':
-    resolution: {integrity: sha512-wTtHwMs1qdNSbwoG5z6esfsM6Fe4tY4ACTR6IL422UZP9KTRy3R72dSQJZjIyFEnocZ3+xzndD56wW1D0Jnlog==}
-    engines: {node: '>=22.13.0'}
-
-  '@fictjs/roving-focus@0.4.0':
-    resolution: {integrity: sha512-h771Wav/FL80AL9zUve/zVG2O3P9q0MmcEF4iWGamJmHS5VxSSasYO+a+Urn8l9n94JVtR4o3OwqDI5GAZGgBg==}
+  '@fictjs/radix-ui@0.5.0':
+    resolution: {integrity: sha512-8Mz23LirbjHX9DzRfyAtsMddaGtjbDadenqXE3iVL6z/GFxg86kpb0d1INps74hm+GB1i1/UhAYlCdGrwQsq5w==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/runtime@0.39.0':
-    resolution: {integrity: sha512-I+LdvCIhDismTceqXSp60CgGee11q53WBtbIWfmXsCr+fZBJoHyjT3uqQ8MKaDQC/iQgd6FFioUbOkxQBc0HVw==}
+  '@fictjs/rect@0.5.0':
+    resolution: {integrity: sha512-o8MwvL8nLoZ033H8j3nT7w7gZKAzgk8y962YJOlTf8O8umSaQrT60+jMtrp8gjQf71BBntjf6qIMlORYPNj+1A==}
+    engines: {node: '>=22.13.0'}
 
-  '@fictjs/scroll-area@0.4.0':
-    resolution: {integrity: sha512-u2Vog6r7cfEr4WHR2bIgF5cQIT5H43hukJJ1hGwMeG5zMdVE+DDta48cFvKHzPegHRCVUS03+gNJOIL/+bc4Mw==}
+  '@fictjs/roving-focus@0.5.0':
+    resolution: {integrity: sha512-+wsO0AkqN3ETKkQiUaj0PA5XsKvZP5C5KQng2DrmicJnsv+VIhXybM04f7p5bV1SiACq1oF6/Go6ZGBHs1gCOA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/select@0.4.0':
-    resolution: {integrity: sha512-CH9dO+U6Eii8ZBVjyhmNNVCO/wACkMdbUhTHNQf5uxv7bnFa0X2zvEZyXJhXnNEaWJnV9xe19K84pWISR7pYbA==}
+  '@fictjs/runtime@0.40.0':
+    resolution: {integrity: sha512-bX/+55QbXSLIHzJXtTqRZjedC2vbMq8ow5uIhiBGWuiKfXgJb0OEZxK9TTiNj4DioWcpJNXD9BOBMl6W4bhGAQ==}
+
+  '@fictjs/scroll-area@0.5.0':
+    resolution: {integrity: sha512-DQvJIz5ujE8h1OJAwyBkvguGKwtusFOsQ41movLsDhs4R3GlsJcCb8/HOXaa7zXL7fjZtnJT30KXcCp5sZJELw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/separator@0.4.0':
-    resolution: {integrity: sha512-dpLYbvCUePnJ3ZETLvL9i2Lm7ORnqoL7tF8cc8D3ctKUklqwa/iMhWs51rMIBoa9MCqbylQSpoXRfGng0zAIFg==}
+  '@fictjs/select@0.5.0':
+    resolution: {integrity: sha512-xmyEBouAm0SMOPekU9HsCGUFJ2gx7pV+0vHtKyc0568A3LTBEwjkDbGHLj8oOJEA1nYmF/XxJuZUqck88A3UTw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/slider@0.4.0':
-    resolution: {integrity: sha512-EWoL65lBZZXb86QrJ36ebmli2AuTG24wSfVIxOnziUq7ydgLtQhl9uJuihjb6xskYnFxRmuuQOXbdRzKxutwTw==}
+  '@fictjs/separator@0.5.0':
+    resolution: {integrity: sha512-qy7XIucLRYOTnZLNW5qGlxzJiIfU/Q4lC2WLs5ET5PIoyhXX1UKwYO+nCmxlWqqXwNBfaeJHFDOE49gkb1brvA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/slot@0.4.0':
-    resolution: {integrity: sha512-SbdQrQAO8/h1eM1dqYblyWoqgglaiIwfmB2eANZk80AIU1ByEN9hw+vQdKCG3n50T6Ecm1zABSaPCH2/QmIb4Q==}
+  '@fictjs/slider@0.5.0':
+    resolution: {integrity: sha512-buslFhMKT57fFy4TouDDBjxKYnDYDnW4/f9YE9TLMq0zjq7Xn/1u+3eHANWx/jcwz5I7boHzeF0DpfkzG2kbnA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/ssr@0.39.0':
-    resolution: {integrity: sha512-dkFdqbdc9e5dbyGA7bs+Zy73WSynawJh8lq5srwrLctomJqjGuSA/S/2YkHHaeoPuFpkLK2mPUXVDU7wQKW7hw==}
+  '@fictjs/slot@0.5.0':
+    resolution: {integrity: sha512-chU568UswaTR61HSOmxv/Xuqi4N5QT1Wham4g68Y3ixR3F8b5JsOBYCAhxlpGLSWnz/OT6HI3FvETZme9wcWwQ==}
+    engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': ^0.39.0
+      '@fictjs/runtime': '>=0.40.0'
+
+  '@fictjs/ssr@0.40.0':
+    resolution: {integrity: sha512-h12WEX86niF1mqbq5gJKze5YK+/FtNJDxlMt2xH1DAjQjbvrLsGkBzXO7BmxhZ3lWRa/u1qWC9bTMrx5P3Pq4g==}
+    peerDependencies:
+      '@fictjs/runtime': ^0.40.0
       canvas: '>=2'
-      fict: ^0.39.0
+      fict: ^0.40.0
     peerDependenciesMeta:
       canvas:
         optional: true
       fict:
         optional: true
 
-  '@fictjs/switch@0.4.0':
-    resolution: {integrity: sha512-yIH9wwmQ7MSVbh2VmyYuNtSKWcZNNuzgLbs1AyZ+TRHj5i20C3Gg8DmrEaJJCGASAuyOdjxm92NGxavlfb1A2A==}
+  '@fictjs/switch@0.5.0':
+    resolution: {integrity: sha512-Nf5hAmQ/pJJA7072dzKOt4WooiyXvmltVudGjTUtQCujDk7NrdeQ5KAX4lzOJ/XZg30ZHkhGMVRWCrlpCBMKnA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/tabs@0.4.0':
-    resolution: {integrity: sha512-VLp3xOU3DIFr/tjZ1bgfxdmARQbua3NBGNKL4wbgUpQV7jq/AmE08octLQcQtgmLd+4+d6zpUibNRXCPacbQHw==}
+  '@fictjs/tabs@0.5.0':
+    resolution: {integrity: sha512-bVc+zToO0Mc6vDWz4vqGwZUWYpCDPHjDLkmZP0L8zW/ORCx67tRIWh5PdQqTe3xj3PpQNxcWM5T19kQ4F05EJQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/toast@0.4.0':
-    resolution: {integrity: sha512-ptzCbl2yCn6PbPW+GSs7jhe7w4UKle2Yq/CxRnCDxoU2nbQ0EJ+96ofnHsGEEyhUyETiT/h3bfaFQRjvLbRoYQ==}
+  '@fictjs/toast@0.5.0':
+    resolution: {integrity: sha512-IQC+hpXaJUgPCAQ9XLxJ8iYGas5Z627dp8FBYXWLUuW0fZDYmQ+XlSkl9Q0sFodLcHg4EUZF2jvXo9drsOQ6KQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/toggle-group@0.4.0':
-    resolution: {integrity: sha512-qfxTzcDQr60rn/T0kShP9ZtythczygNZ1ox85kPv3FrkOmXiriMYUPz8fXwNgR17UbYk15pjmDSEDrBFb4LtfA==}
+  '@fictjs/toggle-group@0.5.0':
+    resolution: {integrity: sha512-CK2dQv3vcsG3A5gtjRgfEzC99ngYEXbgneNQpZxLDqnBs/JvUMGPsrAE4Vwy+M6yXE9Fx0XnIIGsPB8XU/uK0g==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/toggle@0.4.0':
-    resolution: {integrity: sha512-9I1dQkAsyr0SKsifa6IlW1NxNw0BRE6PgCHLEFPuyDVgYLwVI/dXUprRRkb8puDBiJUSXYW3DcrpomGpCrEk8g==}
+  '@fictjs/toggle@0.5.0':
+    resolution: {integrity: sha512-FVHIQZDMAC5ar8YD37TCuUva7Dm8UK6z+BJTA5zkHrLhU+tpIeJw63I8coMi2Sd+uRfglnuvUrQuhTZ70geGeQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/toolbar@0.4.0':
-    resolution: {integrity: sha512-kBjRMMe6tpfdGkZG/KX15fYNun2GV2g7v3XxitDTeOiKlqCBZy6/bkNbzWY4q2MtoLFKnTzOfQnNccLnlNZ1/g==}
+  '@fictjs/toolbar@0.5.0':
+    resolution: {integrity: sha512-4r4epuvC9791XlGDltIfNeWPNvXNc4vsT8UBJ5jhRVoLseAWSblTQKqMKVb5ekDuvInG2kJ6og8X0D+ianTb6w==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/tooltip@0.4.0':
-    resolution: {integrity: sha512-Ea5XeGxVeF2TYWJcyyqgiSS/4D9v4wuIOupoeWn7ABPn6hHgPKecVFiUiq6jzz+eC+4dsMAjWBfD1iR3txxL3g==}
+  '@fictjs/tooltip@0.5.0':
+    resolution: {integrity: sha512-JLoAN4ovTEFtOL6byzvVmdQHxqljEU8uRFU96B+5dL699OiP0t01MtWW+0f9BPo22306azml6L5ip0jrSR/B7Q==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-callback-ref@0.4.0':
-    resolution: {integrity: sha512-5EdhV+5s0ul90ehtSwYefFRQ9ZnzMvN2BvdGp/aoCuVz8ymYR+Zo4KEmzcIjDfV9ZeSUa7MKYFs+U2yoarHPZg==}
+  '@fictjs/use-callback-ref@0.5.0':
+    resolution: {integrity: sha512-GSy9nmks7xTO6mQitJDGCfIWpEL4DRTHRWUnj55rPGCdmVDH+Hl/tdslIorphzy1VkW7bIjK5QiDa1o+L1TsHg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-controllable-state@0.4.0':
-    resolution: {integrity: sha512-n18oaBBuhdEh0FYgalbbmvjeubVQ/gxvbLH3tvQk8qSeN6GRAtRtQKk0SDd19HzW5F70pZd/WKdrjxxYHXy/bg==}
+  '@fictjs/use-controllable-state@0.5.0':
+    resolution: {integrity: sha512-hL3R897Qji7zD1+T3vcJ/6eHB+YPLxfF5BQy1qt+/W/JxvrzNzgrWKrcosluWtXYe7hRxaeJoP/PhIohLSL7ow==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-effect-event@0.4.0':
-    resolution: {integrity: sha512-USAfc3txXM04cNqBoJScH76XhZdwGkZjSyIvOvt4GR0ahNFYdSxZhAUQt6sgy83XNSTC83ANtXu0JzoNaBBnnA==}
+  '@fictjs/use-effect-event@0.5.0':
+    resolution: {integrity: sha512-LldMydLYyJCKMpYNLvJdfQAAAcZS63UV8lPG521JbDDGPVBhrggsZufSRPyK0pKhIHlCFNwyEu/U3Opz21IOvA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-escape-keydown@0.4.0':
-    resolution: {integrity: sha512-ugtJkE90vkwbZLoWFXz8mqTHGuYVRUloUWD0r5bjmZqzZqv6JkGBrT5WUAmfkhnlU1v7ExxkfXBa86k4vsSWkw==}
+  '@fictjs/use-escape-keydown@0.5.0':
+    resolution: {integrity: sha512-QGlplKrnMN6pr0qOh28uiMR0eVcbfIRwkwcswLx2FzbkKpYld89P2wtiWzeL16l91NOGvvAqlYa/XM34Zr6jNQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-is-hydrated@0.4.0':
-    resolution: {integrity: sha512-mwZfAh86pdDPsTD6pN2LZE0M7jQSdGxwkvTnKnvKbAyA8bnztWjxEqK8P7svX4aTW3dAOQxVCzu3pH2CMhhPhQ==}
+  '@fictjs/use-is-hydrated@0.5.0':
+    resolution: {integrity: sha512-30cRl8qO4vLKiJCzL3CW3bLi66OV/06pH/rcsYJ0floPisOJp7irIYAshU9aA0AWmV37+9V1vTam26vyXMRm+Q==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-layout-effect@0.4.0':
-    resolution: {integrity: sha512-wvYiH9gLhm2k2uIQDgziNigg17+U4AC0Q+icjSKAsrLJpdjcCm62QkYmWI/d8r4W5pciKROcvWQkuNpklGTA7w==}
+  '@fictjs/use-layout-effect@0.5.0':
+    resolution: {integrity: sha512-gQ0+86cWqhPtLChbUKkVRb7he/0tjC51c5W1VLUMM8BKqzmhF746vutWbX7t/rQobYLINo65Skd4UvwW0Ery4A==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-previous@0.4.0':
-    resolution: {integrity: sha512-/UIHhg/l3S1XTHg7xCM7NdTpvDGfnOYeekXm5yUtfYLH5xt9dnVeozuwZWnxwC9hMdf471LsjyLAG/wTLnKmFQ==}
+  '@fictjs/use-previous@0.5.0':
+    resolution: {integrity: sha512-KGyqNn6DInWF83t6Ejm+aJbyNrFbS2/f9I/hZ0WJ8i4/nQQSnYLR7n3kUY7srWP3rawmMAcPjCXaI1DriygWCA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-sidecar@0.4.0':
-    resolution: {integrity: sha512-o5029QxGIEYX3qp5No/gZGwuDKa5Uw423Wif/rUmYCcoOR07dwFzWfiEKOSh6kyxsKZEBwZSR7KqK1W/V9yqyg==}
+  '@fictjs/use-sidecar@0.5.0':
+    resolution: {integrity: sha512-T/l7mu0/tBO4Ppqx1X5T+UoArV8+e0ehmakTG7yHmzYS3Occ5buQ5eR4iM8xshKRg14homKsYvrzfwuwByKvlg==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/use-size@0.4.0':
-    resolution: {integrity: sha512-nmSUoYSYZGHaZq3z7emk8fMGl3k8Z3AHno8/HpKSJd1/bbSeuoRzk5It9ePOoj+YU8WqTMJGv9SdxsW0fEDlcQ==}
+  '@fictjs/use-size@0.5.0':
+    resolution: {integrity: sha512-rEyMWLaEatXMpwTcbVP4kzqRv1OSdiKd54proWxRSof8I+JMjNsi7iIcPq1ev0pXJSb2DrDjxWCHCZVoFx8RXw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/visually-hidden@0.4.0':
-    resolution: {integrity: sha512-eQx/P+VRmVtbjmXA4XvBqwmkup38t5YmjHpaqhbnvgQAnSzBjSGD06T7Z4mOO7WeZURSdeJy8mi0Y5tWIghuTg==}
+  '@fictjs/visually-hidden@0.5.0':
+    resolution: {integrity: sha512-7Z/uI79nj80PdpaTdmQhsFEhBLp95Al71mmNLHEK3xGC3vx2ub0ybJLqsP+i1tTT0z1O2v/yr3QkfH8sQf/DCw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@fictjs/runtime': '>=0.39.0'
+      '@fictjs/runtime': '>=0.40.0'
 
-  '@fictjs/vite-plugin@0.39.0':
-    resolution: {integrity: sha512-eb4720bGIrJQ5h/DJ9GDrbRoqNzvo0uyo64sjX0XtFVa23fD2rfQoFUx0+06e1ELgxQPHdYwOWgQVyXNRXFHTw==}
+  '@fictjs/vite-plugin@0.40.0':
+    resolution: {integrity: sha512-Sb+o/tuRqfCNrEB0afXybvTBxIp9UdXXCBJGN8Z/O5DYif8KCl+cK9y4OxdtO/5lkL/0aZWGTHYEqU6kRNzZwA==}
     peerDependencies:
       vite: '>=7.0.0'
 
@@ -1808,11 +1808,11 @@ packages:
       picomatch:
         optional: true
 
-  fict@0.39.0:
-    resolution: {integrity: sha512-pLrLy3o/Qu+OptR0cGS0HFze9GspYDeJ0w6q3b50wETEKw7V2tUpCgWfCGhSwDnTHHyhkjqANa33oWLSNAtRZg==}
+  fict@0.40.0:
+    resolution: {integrity: sha512-9MP27EotH08fij7AqZfrCiHGYgwCWjF6Da/obKB4vO+7t75Iwp4ygInsgOT4y7FUlhU8PqsSQGNqMrxQQcyapw==}
     peerDependencies:
-      '@fictjs/router': '>=0.39.0'
-      '@fictjs/ssr': '>=0.39.0'
+      '@fictjs/router': '>=0.40.0'
+      '@fictjs/ssr': '>=0.40.0'
     peerDependenciesMeta:
       '@fictjs/router':
         optional: true
@@ -2705,689 +2705,688 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fictjs/accessible-icon@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/accessible-icon@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/visually-hidden': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/visually-hidden': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/accordion@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/accordion@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/collapsible': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/collapsible': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/alert-dialog@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/alert-dialog@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dialog': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dialog': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/arrow@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/arrow@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/aspect-ratio@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/aspect-ratio@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/avatar@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/avatar@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-is-hydrated': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-is-hydrated': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/checkbox@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/checkbox@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-previous': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-previous': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/collapsible@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/collapsible@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/collection@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/collection@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/compiler-darwin-arm64@0.39.0':
+  '@fictjs/compiler-darwin-arm64@0.40.0':
     optional: true
 
-  '@fictjs/compiler-darwin-x64@0.39.0':
+  '@fictjs/compiler-darwin-x64@0.40.0':
     optional: true
 
-  '@fictjs/compiler-linux-arm64-gnu@0.39.0':
+  '@fictjs/compiler-linux-arm64-gnu@0.40.0':
     optional: true
 
-  '@fictjs/compiler-linux-arm64-musl@0.39.0':
+  '@fictjs/compiler-linux-arm64-musl@0.40.0':
     optional: true
 
-  '@fictjs/compiler-linux-x64-gnu@0.39.0':
+  '@fictjs/compiler-linux-x64-gnu@0.40.0':
     optional: true
 
-  '@fictjs/compiler-linux-x64-musl@0.39.0':
+  '@fictjs/compiler-linux-x64-musl@0.40.0':
     optional: true
 
-  '@fictjs/compiler-win32-arm64-msvc@0.39.0':
+  '@fictjs/compiler-win32-arm64-msvc@0.40.0':
     optional: true
 
-  '@fictjs/compiler-win32-x64-msvc@0.39.0':
+  '@fictjs/compiler-win32-x64-msvc@0.40.0':
     optional: true
 
-  '@fictjs/compiler@0.39.0':
+  '@fictjs/compiler@0.40.0':
     dependencies:
       '@oxc-project/runtime': 0.139.0
     optionalDependencies:
-      '@fictjs/compiler-darwin-arm64': 0.39.0
-      '@fictjs/compiler-darwin-x64': 0.39.0
-      '@fictjs/compiler-linux-arm64-gnu': 0.39.0
-      '@fictjs/compiler-linux-arm64-musl': 0.39.0
-      '@fictjs/compiler-linux-x64-gnu': 0.39.0
-      '@fictjs/compiler-linux-x64-musl': 0.39.0
-      '@fictjs/compiler-win32-arm64-msvc': 0.39.0
-      '@fictjs/compiler-win32-x64-msvc': 0.39.0
+      '@fictjs/compiler-darwin-arm64': 0.40.0
+      '@fictjs/compiler-darwin-x64': 0.40.0
+      '@fictjs/compiler-linux-arm64-gnu': 0.40.0
+      '@fictjs/compiler-linux-arm64-musl': 0.40.0
+      '@fictjs/compiler-linux-x64-gnu': 0.40.0
+      '@fictjs/compiler-linux-x64-musl': 0.40.0
+      '@fictjs/compiler-win32-arm64-msvc': 0.40.0
+      '@fictjs/compiler-win32-x64-msvc': 0.40.0
 
-  '@fictjs/compose-refs@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/compose-refs@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/context-menu@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/context-menu@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/context@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/context@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/core-primitive@0.4.0': {}
+  '@fictjs/core-primitive@0.5.0': {}
 
-  '@fictjs/dialog@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/dialog@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/fict-remove-scroll': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/focus-guards': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/focus-scope': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/fict-remove-scroll': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/focus-guards': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/focus-scope': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
       aria-hidden: 1.2.6
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/direction@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/direction@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/dismissable-layer@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/dismissable-layer@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-escape-keydown': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-escape-keydown': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/dropdown-menu@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/dropdown-menu@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/fict-remove-scroll-bar@0.4.0(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/fict-remove-scroll-bar@0.5.0(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/fict-style-singleton': 0.4.0(fict@0.39.0(@fictjs/ssr@0.39.0))
-      fict: 0.39.0(@fictjs/ssr@0.39.0)
+      '@fictjs/fict-style-singleton': 0.5.0(fict@0.40.0(@fictjs/ssr@0.40.0))
+      fict: 0.40.0(@fictjs/ssr@0.40.0)
 
-  '@fictjs/fict-remove-scroll@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/fict-remove-scroll@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/fict-remove-scroll-bar': 0.4.0(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/fict-style-singleton': 0.4.0(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-sidecar': 0.4.0(@fictjs/runtime@0.39.0)
-      fict: 0.39.0(@fictjs/ssr@0.39.0)
+      '@fictjs/fict-remove-scroll-bar': 0.5.0(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/fict-style-singleton': 0.5.0(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-sidecar': 0.5.0(@fictjs/runtime@0.40.0)
+      fict: 0.40.0(@fictjs/ssr@0.40.0)
     transitivePeerDependencies:
       - '@fictjs/runtime'
 
-  '@fictjs/fict-style-singleton@0.4.0(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/fict-style-singleton@0.5.0(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      fict: 0.39.0(@fictjs/ssr@0.39.0)
+      fict: 0.40.0(@fictjs/ssr@0.40.0)
       get-nonce: 1.0.1
 
-  '@fictjs/floating-ui-dom@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/floating-ui-dom@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
       '@floating-ui/dom': 1.8.1
 
-  '@fictjs/focus-guards@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/focus-guards@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/focus-scope@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/focus-scope@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/form@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/form@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/label': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/label': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/hover-card@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/hover-card@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/popper': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/popper': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/id@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/id@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/label@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/label@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/menu@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/menu@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/fict-remove-scroll': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/focus-guards': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/focus-scope': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/popper': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/fict-remove-scroll': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/focus-guards': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/focus-scope': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/popper': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
       aria-hidden: 1.2.6
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/menubar@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/menubar@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/navigation-menu@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/navigation-menu@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/one-time-password-field@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/one-time-password-field@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-is-hydrated': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-is-hydrated': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/password-toggle-field@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/password-toggle-field@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-effect-event': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-is-hydrated': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-effect-event': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-is-hydrated': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/popover@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/popover@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/fict-remove-scroll': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/focus-guards': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/focus-scope': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/popper': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/fict-remove-scroll': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/focus-guards': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/focus-scope': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/popper': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
       aria-hidden: 1.2.6
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/popper@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/popper@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/arrow': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/floating-ui-dom': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/rect': 0.4.0
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/arrow': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/floating-ui-dom': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/rect': 0.5.0
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/portal@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/portal@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/presence@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/presence@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/primitive@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/primitive@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/progress@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/progress@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/radio-group@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/radio-group@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-previous': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-previous': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/radix-ui@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/radix-ui@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/accessible-icon': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/accordion': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/alert-dialog': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/arrow': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/aspect-ratio': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/avatar': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/checkbox': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/collapsible': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context-menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dialog': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/dropdown-menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/focus-guards': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/focus-scope': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/form': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/hover-card': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/label': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/menubar': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/navigation-menu': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/one-time-password-field': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/password-toggle-field': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/popover': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/popper': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/progress': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/radio-group': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/scroll-area': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/select': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/separator': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/slider': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/switch': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/tabs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/toast': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/toggle': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/toggle-group': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/toolbar': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/tooltip': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-effect-event': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-escape-keydown': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-is-hydrated': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/visually-hidden': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/accessible-icon': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/accordion': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/alert-dialog': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/arrow': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/aspect-ratio': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/avatar': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/checkbox': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/collapsible': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context-menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dialog': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/dropdown-menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/focus-guards': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/focus-scope': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/form': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/hover-card': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/label': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/menubar': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/navigation-menu': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/one-time-password-field': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/password-toggle-field': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/popover': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/popper': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/progress': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/radio-group': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/scroll-area': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/select': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/separator': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/slider': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/switch': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/tabs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/toast': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/toggle': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/toggle-group': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/toolbar': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/tooltip': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-effect-event': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-escape-keydown': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-is-hydrated': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/visually-hidden': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/rect@0.4.0': {}
+  '@fictjs/rect@0.5.0': {}
 
-  '@fictjs/roving-focus@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/roving-focus@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/runtime@0.39.0': {}
+  '@fictjs/runtime@0.40.0': {}
 
-  '@fictjs/scroll-area@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/scroll-area@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/select@0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))':
+  '@fictjs/select@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/menu': 0.4.0(@fictjs/runtime@0.39.0)(fict@0.39.0(@fictjs/ssr@0.39.0))
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/menu': 0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
     transitivePeerDependencies:
       - fict
 
-  '@fictjs/separator@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/separator@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/slider@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/slider@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-previous': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-previous': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/slot@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/slot@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/ssr@0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)':
+  '@fictjs/ssr@0.40.0(@fictjs/runtime@0.40.0)(fict@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
       css-select: 7.0.0
       cssomnom: 0.1.13
       htmlparser2: 12.0.0
       uhyphen: 0.2.0
     optionalDependencies:
-      fict: 0.39.0(@fictjs/ssr@0.39.0)
+      fict: 0.40.0(@fictjs/ssr@0.40.0)
 
-  '@fictjs/switch@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/switch@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-previous': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-size': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-previous': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-size': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/tabs@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/tabs@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/toast@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/toast@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/collection': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/visually-hidden': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/collection': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/visually-hidden': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/toggle-group@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/toggle-group@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/toggle': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/toggle': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/toggle@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/toggle@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/toolbar@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/toolbar@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/direction': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/roving-focus': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/separator': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/toggle-group': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/direction': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/roving-focus': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/separator': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/toggle-group': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/tooltip@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/tooltip@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/compose-refs': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/context': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/core-primitive': 0.4.0
-      '@fictjs/dismissable-layer': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/id': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/popper': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/portal': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/presence': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/slot': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-controllable-state': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/visually-hidden': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/context': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/core-primitive': 0.5.0
+      '@fictjs/dismissable-layer': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/id': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/popper': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/portal': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/presence': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/slot': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/visually-hidden': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/use-callback-ref@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-callback-ref@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/use-controllable-state@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-controllable-state@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-effect-event': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-effect-event': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/use-effect-event@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-effect-event@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/use-escape-keydown@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-escape-keydown@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-callback-ref': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-callback-ref': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/use-is-hydrated@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-is-hydrated@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/use-layout-effect@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-layout-effect@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/use-previous@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-previous@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/use-sidecar@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-sidecar@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/use-size@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/use-size@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/runtime': 0.39.0
-      '@fictjs/use-layout-effect': 0.4.0(@fictjs/runtime@0.39.0)
+      '@fictjs/runtime': 0.40.0
+      '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
-  '@fictjs/visually-hidden@0.4.0(@fictjs/runtime@0.39.0)':
+  '@fictjs/visually-hidden@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
-      '@fictjs/primitive': 0.4.0(@fictjs/runtime@0.39.0)
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/runtime': 0.40.0
 
-  '@fictjs/vite-plugin@0.39.0(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))':
+  '@fictjs/vite-plugin@0.40.0(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))':
     dependencies:
-      '@fictjs/compiler': 0.39.0
+      '@fictjs/compiler': 0.40.0
       '@jridgewell/remapping': 2.3.5
       magic-string: 0.30.21
       vite: 7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0)
@@ -4291,11 +4290,11 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fict@0.39.0(@fictjs/ssr@0.39.0):
+  fict@0.40.0(@fictjs/ssr@0.40.0):
     dependencies:
-      '@fictjs/runtime': 0.39.0
+      '@fictjs/runtime': 0.40.0
     optionalDependencies:
-      '@fictjs/ssr': 0.39.0(@fictjs/runtime@0.39.0)(fict@0.39.0)
+      '@fictjs/ssr': 0.40.0(@fictjs/runtime@0.40.0)(fict@0.40.0)
 
   file-entry-cache@11.1.7:
     dependencies:
