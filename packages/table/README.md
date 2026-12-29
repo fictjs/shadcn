@@ -4,10 +4,10 @@ Use TanStack Table 9 in Fict. This adapter provides table state, reactive option
 atom subscriptions and cell rendering. It has no React dependency.
 
 ```tsx
-import { createColumnHelper, tableFeatures } from '@tanstack/table-core'
+import { columnVisibilityFeature, createColumnHelper, tableFeatures } from '@tanstack/table-core'
 import { FlexRender, useTable } from '@fictjs/shadcn-table'
 
-const features = tableFeatures({})
+const features = tableFeatures({ columnVisibilityFeature })
 type Project = { id: string; name: string }
 const helper = createColumnHelper<typeof features, Project>()
 const columns = helper.columns([

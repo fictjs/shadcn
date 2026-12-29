@@ -95,12 +95,11 @@ export function useTable<F extends TableFeatures, T extends RowData>(
   const initial = typeof options === 'function' ? untrack(options) : options
   const table = untrack(() => constructTable<F, T>(normalize(initial)))
   Object.defineProperty(table, 'state', { get: () => table.store.state })
-  if (typeof options === 'function') {
-    createEffect(() => {
-      const latest = options()
-      untrack(() => table.setOptions(prev => ({ ...prev, ...latest, features: prev.features, atoms: prev.atoms })))
-    })
-  }
+  createEffect(() => {
+    if (typeof options !== 'function') return
+    const latest = options()
+    untrack(() => table.setOptions(prev => ({ ...prev, ...latest, features: prev.features, atoms: prev.atoms })))
+  })
   return table as FictTable<F, T>
 }
 
