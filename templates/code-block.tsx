@@ -125,7 +125,7 @@ export function CodeBlockContent(props: ContentProps) {
     >
       <code data-slot='code-block-code' class={cn('block', !wrap && 'min-w-max')}>
         {value !== undefined || typeof children === 'string'
-          ? lines().map(line => <CodeBlockLine>{line}</CodeBlockLine>)
+          ? lines().map((line, index) => <CodeBlockLine key={index}>{line}</CodeBlockLine>)
           : children}
       </code>
     </pre>
