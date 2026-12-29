@@ -2,6 +2,7 @@ import { createContext, createEffect, onDestroy, onMount, prop, untrack, useCont
 import { createSignal, reactive } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { useId } from '@fictjs/id'
+import { renderElement, type RenderProps } from './render-element'
 
 export type QuestionnaireItemStatus = 'unanswered' | 'answered' | 'skipped'
 export type QuestionnaireShortcutMode = 'letters' | 'numbers'
@@ -17,6 +18,24 @@ export type QuestionnaireInputType = 'date' | 'datetime-local' | 'email' | 'mont
 
 type ElementProps = JSX.IntrinsicElements
 type Readable<T> = T | (() => T)
+type ProgressState = { current: number; total: number; first: boolean; last: boolean }
+type ChoiceState = {
+  checked: boolean
+  disabled: boolean
+  invalid: boolean
+  shortcut: string | null
+  type: 'checkbox' | 'radio'
+}
+type InputState = { disabled: boolean; filled: boolean; invalid: boolean }
+type ActionState = {
+  current: number
+  total: number
+  visible: boolean
+  status: QuestionnaireItemStatus
+  shortcut: 'Enter' | null
+  disabled: boolean
+}
+
 type RootProps = Omit<ElementProps['form'], 'defaultValue'> & {
   item?: Readable<string>
   defaultItem?: string
@@ -32,12 +51,12 @@ type ItemProps = Omit<ElementProps['fieldset'], 'name' | 'disabled'> & {
   invalid?: Readable<boolean>
   onStatusChange?: (status: QuestionnaireItemStatus) => void
 }
-type InputProps = Omit<ElementProps['input'], 'name' | 'type' | 'form' | 'value' | 'defaultValue'> & {
+type InputProps = Omit<ElementProps['input'], 'name' | 'type' | 'form' | 'value' | 'defaultValue'> & RenderProps<'input', InputState> & {
   type?: QuestionnaireInputType
   value?: Readable<string>
   defaultValue?: string
 }
-type ChoiceProps = Omit<ElementProps['label'], 'onChange'> & {
+type ChoiceProps = Omit<ElementProps['label'], 'onChange'> & RenderProps<'label', ChoiceState> & {
   value: string
   disabled?: boolean
   checked?: Readable<boolean>
@@ -279,19 +298,9 @@ function Root(props: RootProps): JSX.Element {
   return <ScopeContext.Provider value={scope}>{element}</ScopeContext.Provider>
 }
 
-// Render callbacks receive resolved DOM attributes and track the accessors they read.
-function resolveProps<T>(attributes: Record<string, unknown>): T {
-  const values = Object.entries(attributes).map(([key, value]) => [
-    key, typeof value === 'function' && !key.startsWith('on') && key !== 'ref' ? value() : value,
-  ])
-  return Object.fromEntries(values) as T
-}
+type ProgressProps = ElementProps['div'] & RenderProps<'div', ProgressState>
 
-type ProgressProps = ElementProps['div'] & {
-  render?: (props: ElementProps['div'], state: { current: number; total: number }) => FictNode
-}
-
-function Progress({ render, ...props }: ProgressProps): JSX.Element {
+function Progress(props: ProgressProps): JSX.Element {
   const scope = useRoot()
   const label = () => scope.total() ? 'Question ' + scope.current() + ' of ' + scope.total() : ''
   const attributes = {
@@ -302,9 +311,12 @@ function Progress({ render, ...props }: ProgressProps): JSX.Element {
     'aria-valuetext': prop(label), ...progressState(scope), ...props,
     children: props.children ?? reactive(label),
   }
-  const custom = untrack(() => render)
-  if (custom) return <>{reactive(() => custom(resolveProps<ElementProps['div']>(attributes), { current: scope.current(), total: scope.total() }))}</>
-  return jsx('div', attributes)
+  return renderElement('div', attributes, {
+    get current() { return scope.current() },
+    get total() { return scope.total() },
+    get first() { return scope.first() },
+    get last() { return scope.last() },
+  })
 }
 
 function createField(scope: Scope, props: ItemProps) {
@@ -442,36 +454,40 @@ function Item(props: ItemProps): JSX.Element {
   return <FieldContext.Provider value={field}>{element}</FieldContext.Provider>
 }
 
-function Title(props: ElementProps['legend'] & { as?: 'legend' | 'h1' | 'h2' | 'h3' }): JSX.Element {
+function Title(props: ElementProps['legend'] & RenderProps<'legend'> & { as?: 'legend' | 'h1' | 'h2' | 'h3' }): JSX.Element {
   const { as = 'legend', ...rest } = props
   const field = useField()
-  return jsx(as, { ...fieldState(field), ...rest })
+  return as === 'legend' || rest.render
+    ? renderElement('legend', { ...fieldState(field), ...rest }, {})
+    : jsx(as, { ...fieldState(field), ...rest })
 }
 
-function Description(props: ElementProps['p']): JSX.Element {
+function Description(props: ElementProps['p'] & RenderProps<'p'>): JSX.Element {
   const field = useField()
   const generated = useId()
   const id = untrack(() => props.id ?? generated())
   field.describe(id, false)
-  return jsx('p', { ...fieldState(field), ...props, id })
+  return renderElement('p', { ...fieldState(field), ...props, id }, {})
 }
 
-function Choices(props: ElementProps['div']): JSX.Element {
+function Choices(props: ElementProps['div'] & RenderProps<'div', { shortcuts: QuestionnaireShortcutMode | null }>): JSX.Element {
   const field = useField()
-  return jsx('div', { ...fieldState(field), ...props })
+  return renderElement('div', { ...fieldState(field), ...props }, {
+    get shortcuts() { return field.shortcuts ?? null },
+  })
 }
 
-function ErrorMessage(props: ElementProps['p']): JSX.Element {
+function ErrorMessage(props: ElementProps['p'] & RenderProps<'p', { invalid: boolean }>): JSX.Element {
   const field = useField()
   const generated = useId()
   const id = untrack(() => props.id ?? generated())
   field.describe(id, true)
-  return jsx('p', {
+  return renderElement('p', {
     ...props, id, ...fieldState(field),
     role: prop(() => field.invalid() ? 'alert' : undefined),
     hidden: prop(() => !field.invalid()),
     children: props.children ?? reactive(() => field.required() ? 'Choose an answer to continue.' : 'Choose an answer or skip this question.'),
-  })
+  }, { get invalid() { return field.invalid() } })
 }
 
 function createChoice(field: FieldContextValue, props: ChoiceProps, id: string) {
@@ -499,7 +515,14 @@ function createChoice(field: FieldContextValue, props: ChoiceProps, id: string) 
     }
     event.currentTarget.checked = answer.selected()
   }
-  return { id, answer, change, field }
+  const state: ChoiceState = {
+    get checked() { return answer.selected() },
+    get disabled() { return answer.disabled() },
+    get invalid() { return field.invalid() },
+    get shortcut() { return answer.shortcut() ?? null },
+    get type() { return field.multiple() ? 'checkbox' as const : 'radio' as const },
+  }
+  return { id, answer, change, field, state }
 }
 
 const ChoiceContext = createContext<ReturnType<typeof createChoice> | null>(null)
@@ -525,20 +548,20 @@ function Choice(props: ChoiceProps): JSX.Element {
   const id = useId()
   const choice = createChoice(useField(), props, untrack(() => id()))
   const { value, disabled, checked, defaultChecked, onChange, ...rest } = props
-  const element = jsx('label', {
+  const element = renderElement('label', {
     ...rest, ...answerState(choice.answer), 'data-multiple': flag(choice.field.multiple),
     'data-type': prop(() => choice.field.multiple() ? 'checkbox' : 'radio'),
     'data-invalid': flag(choice.field.invalid),
-  })
+  }, choice.state)
   return <ChoiceContext.Provider value={choice}>{element}</ChoiceContext.Provider>
 }
 
-type ChoiceInputProps = Omit<ElementProps['input'], 'name' | 'type' | 'checked' | 'defaultChecked' | 'value' | 'defaultValue'>
+type ChoiceInputProps = Omit<ElementProps['input'], 'name' | 'type' | 'checked' | 'defaultChecked' | 'value' | 'defaultValue'> & RenderProps<'input', ChoiceState>
 
 function ChoiceInput(props: ChoiceInputProps): JSX.Element {
-  const { id, answer, change, field } = useChoice()
-  field.options.register(answer)
-  return jsx('input', {
+  const { id, answer, change, field, state } = useChoice()
+  untrack(() => field.options.register(answer))
+  return untrack(() => renderElement('input', {
     id, ...props, ...answerState(answer),
     type: prop(() => field.multiple() ? 'checkbox' : 'radio'),
     name: prop(() => field.skipped() ? undefined : field.field.name),
@@ -552,21 +575,21 @@ function ChoiceInput(props: ChoiceInputProps): JSX.Element {
       props.onChange?.(event)
       change(event)
     },
-  })
+  }, state))
 }
 
-function ChoiceLabel(props: ElementProps['span']): JSX.Element {
+function ChoiceLabel(props: ElementProps['span'] & RenderProps<'span'>): JSX.Element {
   const { answer } = useChoice()
-  return jsx('span', { ...props, ...answerState(answer) })
+  return renderElement('span', { ...props, ...answerState(answer) }, {})
 }
 
-function ChoiceShortcut(props: ElementProps['span']): JSX.Element {
+function ChoiceShortcut(props: ElementProps['span'] & RenderProps<'span', { shortcut: string | null }>): JSX.Element {
   const { answer } = useChoice()
-  return jsx('span', {
+  return renderElement('span', {
     'aria-hidden': true, ...props, ...answerState(answer),
     hidden: prop(() => !answer.shortcut()),
     children: props.children ?? reactive(answer.shortcut),
-  })
+  }, { get shortcut() { return answer.shortcut() ?? null } })
 }
 
 function Input(props: InputProps): JSX.Element {
@@ -587,7 +610,7 @@ function Input(props: InputProps): JSX.Element {
       if (answer.element) answer.element.value = current()
     },
   }
-  field.options.register(answer)
+  untrack(() => field.options.register(answer))
   const { value: controlled, defaultValue, ...rest } = props
   const onInput: NonNullable<ElementProps['input']['onInput']> = event => {
     props.onInput?.(event)
@@ -597,7 +620,7 @@ function Input(props: InputProps): JSX.Element {
     }
     if (event.currentTarget.value !== current()) event.currentTarget.value = current()
   }
-  return jsx('input', {
+  return untrack(() => renderElement('input', {
     type: 'text', id: id(), ...rest, ...answerState(answer),
     'aria-invalid': prop(() => field.invalid() || undefined),
     ref(node: HTMLInputElement | null) { answer.element = node; assign(props.ref, node) },
@@ -607,21 +630,24 @@ function Input(props: InputProps): JSX.Element {
     value: prop(current), onInput,
     'data-filled': flag(filled),
     'data-empty': flag(() => !filled()),
-  })
+  }, {
+    get disabled() { return answer.disabled() },
+    get filled() { return filled() },
+    get invalid() { return field.invalid() },
+  }))
 }
 
-type ActionState = { visible: boolean; status: QuestionnaireItemStatus; current: number; total: number }
-type ButtonProps = ElementProps['button'] & { render?: (props: ElementProps['button'], state: ActionState) => FictNode }
+type ButtonProps = ElementProps['button'] & RenderProps<'button', ActionState>
 
 function ActionButton(props: ButtonProps, action: Action, label: string): JSX.Element {
   const scope = useRoot()
   const hidden = () => !scope.visible(action)
-  const { render, children, ...rest } = props
+  const { children, ...rest } = props
   const onClick: NonNullable<ButtonProps['onClick']> = event => {
     props.onClick?.(event)
     if (!event.defaultPrevented && action !== 'submit') scope.navigate(action)
   }
-  const shortcut = () => !hidden() && !props.disabled && (action === 'next' || action === 'submit') ? 'Enter' : undefined
+  const shortcut = (): 'Enter' | undefined => !hidden() && !props.disabled && (action === 'next' || action === 'submit') ? 'Enter' : undefined
   const attributes = {
     type: action === 'submit' ? 'submit' : 'button',
     ...rest, ...progressState(scope), onClick,
@@ -635,11 +661,14 @@ function ActionButton(props: ButtonProps, action: Action, label: string): JSX.El
     tabIndex: prop(() => hidden() ? -1 : props.tabIndex),
     children: children ?? label,
   }
-  const custom = untrack(() => render)
-  if (custom) return <>{reactive(() => custom(resolveProps<ElementProps['button']>(attributes), {
-    current: scope.current(), total: scope.total(), status: scope.status(), visible: !hidden(),
-  }))}</>
-  return jsx('button', attributes)
+  return renderElement('button', attributes, {
+    get current() { return scope.current() },
+    get total() { return scope.total() },
+    get status() { return scope.status() },
+    get visible() { return !hidden() },
+    get shortcut() { return shortcut() ?? null },
+    get disabled() { return !!props.disabled },
+  })
 }
 
 function Previous(props: ButtonProps): JSX.Element {

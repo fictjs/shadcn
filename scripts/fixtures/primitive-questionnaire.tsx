@@ -1,11 +1,28 @@
+import type { JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Questionnaire as Q } from '@fictjs/shadcn-primitives/questionnaire'
+
+function Note(props: JSX.IntrinsicElements['input'], state: { filled: boolean; invalid: boolean }) {
+  return <input {...props} data-answer={state.filled ? 'filled' : 'blank'} data-error={String(state.invalid)} />
+}
+
+function ChoiceControl(props: JSX.IntrinsicElements['input'], state: { type: string; checked: boolean }) {
+  return <input {...props} data-kind={state.type} data-selected={String(state.checked)} />
+}
+
+function Progress(props: JSX.IntrinsicElements['div'], state: { first: boolean; last: boolean }) {
+  return <div {...props} data-edge={state.first ? 'first' : state.last ? 'last' : 'middle'} />
+}
+
+function Advance(props: JSX.IntrinsicElements['button'], state: { shortcut: string | null; status: string }) {
+  return <button {...props} data-key={state.shortcut} data-answer={state.status} />
+}
 
 function Option(props: { value: string; disabled?: boolean }) {
   return (
     <Q.Choice value={props.value} disabled={props.disabled}>
-      <Q.ChoiceInput />
-      <Q.ChoiceLabel>{props.value}</Q.ChoiceLabel>
+      <Q.ChoiceInput render={ChoiceControl} />
+      <Q.ChoiceLabel render={<strong />}>{props.value}</Q.ChoiceLabel>
       <Q.ChoiceShortcut />
     </Q.Choice>
   )
@@ -29,15 +46,15 @@ export default function Survey() {
       }}
       onReset={() => result('')}
     >
-      <Q.Progress />
+      <Q.Progress render={Progress} />
       <Q.Item name="team">
-        <Q.Title>Team</Q.Title>
+        <Q.Title render={<legend class="custom-title" />}>Team</Q.Title>
         <Q.Description>Where do you work?</Q.Description>
         <Q.Choices>
           <Option value="Unavailable" disabled />
           <Option value="Design" />
           <Option value="Product" />
-          <Q.Input aria-label="Other team" />
+          <Q.Input aria-label="Other team" render={Note} />
         </Q.Choices>
         <Q.Error />
       </Q.Item>
@@ -56,7 +73,7 @@ export default function Survey() {
       </Q.Item>
       <Q.Previous />
       <Q.Skip />
-      <Q.Next />
+      <Q.Next render={Advance} />
       <Q.Submit />
       <button type="reset">Reset</button>
       <output>{result()}</output>
