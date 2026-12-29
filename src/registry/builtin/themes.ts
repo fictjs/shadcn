@@ -1,6 +1,46 @@
+import license from '../../../templates/theme-license.txt?raw'
+import { COMPONENT_COLORS } from '../../core/templates'
 import type { RegistryEntry } from '../types'
+import palettes from './palettes.json'
+
+// HSL channels from shadcn-ui/ui apps/v4/public/r/styles/new-york.
+// Chart series map straight to SVG fill and stroke so they need actual colors.
+function tokens(values: Record<string, string>) {
+  const colors = Object.entries(values).map(([name, value]) =>
+    `  --${name}: ${name.startsWith('chart-') ? `hsl(${value})` : value};`,
+  )
+  return [...colors, '  --sidebar: hsl(var(--muted));', COMPONENT_COLORS].join('\n')
+}
+
+function palette(name: string, values: typeof palettes['theme-daylight']): RegistryEntry {
+  return {
+    name,
+    version: '0.7.0',
+    type: 'theme',
+    description: `${name.slice('theme-'.length)} palette with light and dark chart colors`,
+    dependencies: [],
+    registryDependencies: [],
+    files: [{
+      path: `{{themesDir}}/${name}.css`,
+      content: () => `/*!
+${license.trim()}
+*/
+.${name} {
+${tokens(values.light)}
+}
+
+.dark.${name},
+.dark .${name},
+.${name} .dark {
+${tokens(values.dark)}
+}
+`,
+    }],
+  }
+}
 
 export const builtinThemes: RegistryEntry[] = [
+  ...Object.entries(palettes).map(([name, colors]) => palette(name, colors)),
   {
     name: 'theme-default',
     version: '0.1.0',

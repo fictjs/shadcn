@@ -1090,9 +1090,24 @@
     "description": "Brand-oriented ocean palette"
   },
   {
+    "name": "theme-daylight",
+    "type": "theme",
+    "description": "daylight palette with light and dark chart colors"
+  },
+  {
     "name": "theme-default",
     "type": "theme",
     "description": "Default neutral theme tokens"
+  },
+  {
+    "name": "theme-emerald",
+    "type": "theme",
+    "description": "emerald palette with light and dark chart colors"
+  },
+  {
+    "name": "theme-midnight",
+    "type": "theme",
+    "description": "midnight palette with light and dark chart colors"
   },
   {
     "name": "theme-slate",

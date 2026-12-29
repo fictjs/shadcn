@@ -221,7 +221,10 @@ import * as ComponentModuleUtils from './generated/runtime/src/lib/utils.ts'
 
 import './generated/runtime/src/styles/themes/init.css'
 import './generated/runtime/src/styles/themes/theme-brand-ocean.css'
+import './generated/runtime/src/styles/themes/theme-daylight.css'
 import './generated/runtime/src/styles/themes/theme-default.css'
+import './generated/runtime/src/styles/themes/theme-emerald.css'
+import './generated/runtime/src/styles/themes/theme-midnight.css'
 import './generated/runtime/src/styles/themes/theme-slate.css'
 import './generated/runtime/src/styles/themes/theme-stone.css'
 import './generated/runtime/src/styles/themes/theme-zinc.css'
@@ -683,7 +686,10 @@ export const BlockSidebar06 = createRegistryStory('block', 'sidebar-06')
 export const BlockTablesUsersTable = createRegistryStory('block', 'tables/users-table')
 export const ThemeInit = createRegistryStory('theme', 'init')
 export const ThemeThemeBrandOcean = createRegistryStory('theme', 'theme-brand-ocean')
+export const ThemeThemeDaylight = createRegistryStory('theme', 'theme-daylight')
 export const ThemeThemeDefault = createRegistryStory('theme', 'theme-default')
+export const ThemeThemeEmerald = createRegistryStory('theme', 'theme-emerald')
+export const ThemeThemeMidnight = createRegistryStory('theme', 'theme-midnight')
 export const ThemeThemeSlate = createRegistryStory('theme', 'theme-slate')
 export const ThemeThemeStone = createRegistryStory('theme', 'theme-stone')
 export const ThemeThemeZinc = createRegistryStory('theme', 'theme-zinc')
@@ -907,7 +913,10 @@ export const __namedExportsOrder = [
   'BlockTablesUsersTable',
   'ThemeInit',
   'ThemeThemeBrandOcean',
+  'ThemeThemeDaylight',
   'ThemeThemeDefault',
+  'ThemeThemeEmerald',
+  'ThemeThemeMidnight',
   'ThemeThemeSlate',
   'ThemeThemeStone',
   'ThemeThemeZinc',

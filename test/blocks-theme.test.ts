@@ -10,6 +10,25 @@ import { runThemeApply } from '../src/commands/theme'
 import { LOCK_FILE } from '../src/core/constants'
 
 describe('blocks and themes', () => {
+  it('installs each published palette with independent light and dark SVG and sidebar colors', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-palette-'))
+    await writeFile(path.join(cwd, 'package.json'), '{"name":"palette"}\n', 'utf8')
+    await runInit({ cwd, skipInstall: true })
+    const themes = ['theme-daylight', 'theme-midnight', 'theme-emerald']
+    await runThemeApply({ cwd, themes })
+    await runThemeApply({ cwd, themes })
+    const globals = await readFile(path.join(cwd, 'src/styles/globals.css'), 'utf8')
+    for (const name of themes) {
+      expect(globals.split(`@import "./themes/${name}.css";`)).toHaveLength(2)
+      const css = await readFile(path.join(cwd, 'src/styles/themes', name + '.css'), 'utf8')
+      expect(css).toContain('Copyright (c) 2023 shadcn')
+      expect(css).toContain(`.dark.${name},`)
+      expect(css).toContain(`.dark .${name},`)
+      expect(css.match(/--chart-\d: hsl\([^)]+\);/g)).toHaveLength(10)
+      expect(css.match(/--sidebar-primary: hsl\(var\(--primary\)\);/g)).toHaveLength(2)
+    }
+  })
+
   it('installs block files with dependent ui components and applies themes', async () => {
     const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-blocks-theme-'))
     await writeFile(path.join(cwd, 'package.json'), '{"name":"sandbox"}\n', 'utf8')

@@ -10,7 +10,7 @@ export default defineConfig([
     esbuildPlugins: [{
       name: 'registry-source',
       setup(build) {
-        build.onLoad({ filter: /\.tsx?$/ }, async args => {
+        build.onLoad({ filter: /\.(?:tsx?|txt)$/ }, async args => {
           if (args.suffix !== '?raw') return
           return { contents: await readFile(args.path), loader: 'text' }
         })

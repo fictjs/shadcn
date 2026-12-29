@@ -4,7 +4,7 @@ import { getTsconfigTarget } from './layout'
 
 // Existing Fict tokens hold HSL channels. SVG presentation attributes and
 // standalone sidebar utilities need complete CSS colors in both themes.
-const COMPONENT_COLORS = `  --chart-tick: hsl(var(--muted-foreground));
+export const COMPONENT_COLORS = `  --chart-tick: hsl(var(--muted-foreground));
   --chart-grid: hsl(var(--border));
   --chart-surface: hsl(var(--background));
   --chart-muted: hsl(var(--muted));
