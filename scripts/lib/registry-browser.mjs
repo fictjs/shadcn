@@ -1,3 +1,4 @@
+import { checkConfirmation } from './confirmation-browser.mjs'
 import { checkCheckpoint } from './checkpoint-browser.mjs'
 import { checkChainOfThought } from './chain-of-thought-browser.mjs'
 import { checkReasoning } from './reasoning-browser.mjs'
@@ -114,6 +115,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkConfirmation(page, mount)
     await checkCheckpoint(page, mount)
     await checkChainOfThought(page, mount)
     await checkReasoning(page, mount)

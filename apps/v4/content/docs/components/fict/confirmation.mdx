@@ -1,0 +1,98 @@
+---
+title: Confirmation
+description: Request a decision and continue the conversation with the matching tool approval ID.
+component: true
+---
+
+<ComponentPreview name="confirmation-demo" />
+
+## Installation
+
+Install the components with `fictcn add badge bubble button item message use-chat`. Add `@shadcn/helpers@0.3.0` for the local AI SDK transport. No API key is required.
+
+This example simulates the request locally. A real service must validate the approval before performing the operation.
+
+## Usage
+
+```tsx
+import { createChat } from '@shadcn/helpers/ai-sdk'
+import { lastAssistantMessageIsCompleteWithApprovalResponses, type UIDataTypes } from 'ai/ui'
+import { useChat, type UIMessage } from '@/lib/hooks/use-chat'
+import { Badge } from '@/components/ui/badge'
+import { Bubble, BubbleContent } from '@/components/ui/bubble'
+import { Button } from '@/components/ui/button'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
+
+type PreviewMessage = UIMessage<unknown, UIDataTypes, {
+  renderPreview: { input: { theme: string }; output: { pages: number } }
+}>
+
+const question = 'Show me the new theme.'
+const script = createChat<PreviewMessage>()
+  .user(question)
+  .assistant(({ writer }) => {
+    writer.tool('renderPreview', {
+      input: { theme: 'Lagoon' },
+      needsApproval: true,
+      output: { pages: 3 },
+    })
+  })
+  .assistant(({ writer, toolCall }) => {
+    writer.text(toolCall?.approved ? 'The preview is ready.' : 'No preview was generated.')
+  })
+
+export default function ConfirmationDemoExample() {
+  const chat = useChat<PreviewMessage>({
+    transport: script.transport({ delayMs: 24 }),
+    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+  })
+  const busy = () => chat.status() === 'streaming' || chat.status() === 'submitted'
+  function decide(id: string, approved: boolean) {
+    if (!busy()) void chat.addToolApprovalResponse({ id, approved })
+  }
+  function start() {
+    if (busy()) return
+    chat.clearError()
+    if (chat.messages().length === 0) void chat.sendMessage({ text: question })
+    else chat.setMessages([])
+  }
+  return (
+    <MessageGroup class="w-full max-w-md gap-3 text-sm">
+      <Message align="end">
+        <MessageContent>
+          <Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble>
+        </MessageContent>
+      </Message>
+      {chat.messages().map(message => message.role === 'assistant' ? (
+        <Message key={message.id}>
+          <MessageContent>
+            {message.parts.map((part, index) => part.type === 'tool-renderPreview' ? (
+              <Item key={part.toolCallId} variant="outline">
+                <ItemContent>
+                  <ItemTitle>Generate a preview?</ItemTitle>
+                  <ItemDescription>Local preview of {part.input?.theme}</ItemDescription>
+                </ItemContent>
+                {part.state === 'approval-requested' ? (
+                  <ItemActions>
+                    <Button size="sm" variant="outline" disabled={busy()} onClick={() => decide(part.approval.id, false)}>Decline</Button>
+                    <Button size="sm" disabled={busy()} onClick={() => decide(part.approval.id, true)}>Approve</Button>
+                  </ItemActions>
+                ) : (
+                  <Badge variant="secondary">{part.state}</Badge>
+                )}
+              </Item>
+            ) : part.type === 'text' ? <p key={index}>{part.text}</p> : null)}
+          </MessageContent>
+        </Message>
+      ) : null)}
+      {chat.error() && <p role="alert">{chat.error()?.message}</p>}
+      <Button class="w-fit" size="sm" variant="outline" disabled={busy()} onClick={start}>
+        {chat.messages().length === 0 ? 'Start' : 'Reset'}
+      </Button>
+    </MessageGroup>
+  )
+}
+```
+
+## Examples

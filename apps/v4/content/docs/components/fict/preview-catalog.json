@@ -847,5 +847,8 @@
   ],
   "checkpoint": [
     "checkpoint-demo"
+  ],
+  "confirmation": [
+    "confirmation-demo"
   ]
 }

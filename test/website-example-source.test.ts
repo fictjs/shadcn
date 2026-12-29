@@ -81,6 +81,7 @@ import * as v from 'valibot'
 export default function Demo() { return null }`
     expect(extractFictPackageDependencies(sample)).toEqual(['valibot@1.5.0', 'zod@^4.1.8'])
     expect(extractFictPackageDependencies("import { createChat } from '@shadcn/helpers/ai-sdk'")).toEqual(['@shadcn/helpers@0.3.0'])
+    expect(extractFictPackageDependencies("import { isToolUIPart } from 'ai/ui'")).toEqual(['ai@7.1.22'])
     expect(() => validateFictExampleSource(sample)).not.toThrow()
     expect(() => validateFictExampleSource(sample.replace("'zod'", "'zod/internal'"))).toThrow('non-registry')
     expect(() => validateFictExampleSource(sample + "\nimport 'react'")).toThrow('non-registry')
@@ -1343,4 +1344,9 @@ it('uses the chain-of-thought building blocks in the live examples', () => {
 it('uses the checkpoint building blocks in the live examples', () => {
   expectCuratedFamily('checkpoint')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'checkpoint', previewName: 'checkpoint-demo' })).toContain("rows.slice(0, index + 1)")
+})
+
+it('uses the confirmation building blocks in the live examples', () => {
+  expectCuratedFamily('confirmation')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'confirmation', previewName: 'confirmation-demo' })).toContain("addToolApprovalResponse")
 })
