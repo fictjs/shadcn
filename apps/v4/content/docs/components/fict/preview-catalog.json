@@ -149,7 +149,8 @@
     "checkbox-disabled",
     "checkbox-group",
     "checkbox-table",
-    "checkbox-rtl"
+    "checkbox-rtl",
+    "checkbox-with-text"
   ],
   "collapsible": [
     "collapsible-demo",
@@ -331,7 +332,10 @@
     "input-input-group",
     "input-button-group",
     "input-form",
-    "input-rtl"
+    "input-rtl",
+    "input-with-label",
+    "input-with-text",
+    "input-with-button"
   ],
   "item": [
     "item-demo",
@@ -407,7 +411,8 @@
     "radio-group-fieldset",
     "radio-group-disabled",
     "radio-group-invalid",
-    "radio-group-rtl"
+    "radio-group-rtl",
+    "radio-fields"
   ],
   "range-calendar": [
     "range-calendar-demo"
@@ -519,7 +524,10 @@
     "textarea-disabled",
     "textarea-invalid",
     "textarea-button",
-    "textarea-rtl"
+    "textarea-rtl",
+    "textarea-with-label",
+    "textarea-with-text",
+    "textarea-with-button"
   ],
   "toast": [
     "toast-demo",

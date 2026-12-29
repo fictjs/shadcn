@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-label",
+  "type": "registry:example",
+  "description": "Styled text input example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "src/examples/input-with-label.tsx",
+      "content": "import { Input } from '@/components/ui/input'\nimport { Label } from '@/components/ui/label'\n\nexport default function InputWithLabelExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-2\">\n      <Label for=\"input-with-label\">Email</Label>\n      <Input id=\"input-with-label\" type=\"email\" placeholder=\"name@example.com\" autoComplete=\"email\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

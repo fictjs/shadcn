@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-with-label",
+  "type": "registry:example",
+  "description": "Styled textarea example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "label",
+    "textarea"
+  ],
+  "files": [
+    {
+      "path": "src/examples/textarea-with-label.tsx",
+      "content": "import { Textarea } from '@/components/ui/textarea'\nimport { Label } from '@/components/ui/label'\n\nexport default function TextareaWithLabelExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-2\">\n      <Label for=\"textarea-with-label\">Message</Label>\n      <Textarea id=\"textarea-with-label\" placeholder=\"Type your message here.\" rows={4} />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

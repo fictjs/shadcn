@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-button",
+  "type": "registry:example",
+  "description": "Styled text input example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "src/examples/input-with-button.tsx",
+      "content": "import { Input } from '@/components/ui/input'\nimport { Label } from '@/components/ui/label'\nimport { Button } from '@/components/ui/button'\nimport { $state } from 'fict'\n\nexport default function InputWithButtonExample() {\n  let submitted = $state(false)\n  return (\n    <form class=\"grid w-full max-w-sm gap-2\" onSubmit={event => {\n      event.preventDefault()\n      submitted = true\n    }}>\n      <Label for=\"input-with-button\">Email</Label>\n      <div class=\"flex gap-2\">\n        <Input id=\"input-with-button\" type=\"email\" placeholder=\"name@example.com\" autoComplete=\"email\" required onInput={() => { submitted = false }} />\n        <Button type=\"submit\">Subscribe</Button>\n      </div>\n      <span role=\"status\" class=\"text-sm\">{submitted ? 'Form validated' : ''}</span>\n    </form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-fields",
+  "type": "registry:example",
+  "description": "Radio group primitives with style wrappers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "field",
+    "radio-group"
+  ],
+  "files": [
+    {
+      "path": "src/examples/radio-fields.tsx",
+      "content": "import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'\nimport { Field, FieldContent, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'\n\nexport default function RadioFieldsExample() {\n  const plans = [\n    { id: 'free', name: 'Free', features: 'One personal workspace' },\n    { id: 'pro', name: 'Pro', features: 'Unlimited workspaces and team sharing' },\n  ]\n  return (\n    <FieldSet class=\"w-full max-w-sm\">\n      <FieldLegend>Subscription plan</FieldLegend>\n      <RadioGroup defaultValue=\"free\" aria-label=\"Subscription plan\">\n        {plans.map(plan => (\n          <Field key={plan.id} orientation=\"horizontal\">\n            <RadioGroupItem id={'billing-' + plan.id} value={plan.id} aria-describedby={plan.id + '-details'} />\n            <FieldContent>\n              <FieldLabel for={'billing-' + plan.id}>{plan.name}</FieldLabel>\n              <FieldDescription id={plan.id + '-details'}>{plan.features}</FieldDescription>\n            </FieldContent>\n          </Field>\n        ))}\n      </RadioGroup>\n    </FieldSet>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
