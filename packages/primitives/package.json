@@ -37,6 +37,10 @@
       "import": { "types": "./dist/toast.d.ts", "default": "./dist/toast.js" },
       "require": { "types": "./dist/toast.d.cts", "default": "./dist/toast.cjs" }
     },
+    "./sortable": {
+      "import": { "types": "./dist/sortable.d.ts", "default": "./dist/sortable.js" },
+      "require": { "types": "./dist/sortable.d.cts", "default": "./dist/sortable.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

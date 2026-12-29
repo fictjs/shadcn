@@ -1,3 +1,4 @@
+import sortableSource from '../../../packages/primitives/src/sortable.ts?raw'
 import tableSource from '../../../packages/table/src/index.ts?raw'
 import exampleSource from '../../../templates/example.tsx?raw'
 import useToastSource from '../../../templates/use-toast.ts?raw'
@@ -21,6 +22,9 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('use-sortable', 'Keyboard and pointer reordering with stable item identities', sortableSource, {
+    path: '{{libDir}}/hooks/use-sortable.ts',
+  }),
   componentSource('use-table', 'Reactive table state and cell rendering for TanStack Table 9', tableSource, {
     dependencies: ['@tanstack/table-core@9.0.0'],
     path: '{{libDir}}/hooks/use-table.ts',

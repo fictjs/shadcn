@@ -1,3 +1,4 @@
+import { checkSortable } from './sortable-browser.mjs'
 import { checkTableHook } from './table-hook-browser.mjs'
 import { checkTaskApp } from './task-app-browser.mjs'
 import { checkSidebarLayouts } from './sidebar-layouts-browser.mjs'
@@ -63,6 +64,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSortable(page, mount, 'registry-sortable')
     await checkTableHook(page, mount, 'registry-table-hook')
     await checkTaskApp(page, mount, 'registry-task-app')
     await checkSidebarLayouts(page, mount, 'registry-sidebar-layouts')

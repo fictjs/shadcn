@@ -370,6 +370,11 @@
     "description": "Lifecycle-aware viewport breakpoint accessor"
   },
   {
+    "name": "use-sortable",
+    "type": "ui-component",
+    "description": "Keyboard and pointer reordering with stable item identities"
+  },
+  {
     "name": "use-table",
     "type": "ui-component",
     "description": "Reactive table state and cell rendering for TanStack Table 9"
