@@ -31,6 +31,8 @@ function checkPackageTypes() {
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
     import charts = require('@fictjs/shadcn-charts')
+    import calendar = require('@fictjs/shadcn-primitives/calendar')
+    calendar.calendarSystem().days(new Date())
     import carousel = require('@fictjs/shadcn-primitives/carousel')
     charts.buildPlot({ type: 'bar', data: [] })
     carousel.createCarouselController().next()

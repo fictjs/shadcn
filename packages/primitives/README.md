@@ -57,3 +57,13 @@ one-based page navigation, progress and rotation controls outside the carousel.
 Pass it to the styled component as `controller`. Before mount or after disposal
 `getPageCount()` returns `null` and navigation returns `false`. The existing
 `setApi` interface uses zero-based Embla snap indexes.
+
+## Calendar
+
+Import `calendarSystem`, `selectDay`, `dayState` and `matchesDate` from
+`@fictjs/shadcn-primitives/calendar`. The system uses the locale's calendar
+for month boundaries, dropdowns and keyboard navigation. Inputs and outputs
+are local JavaScript dates. A date-only ISO string represents a local day.
+Single, multiple and range selection support disabled dates and predicates.
+For a range, `min` and `max` count nights, including across daylight-saving
+transitions. Set `excludeDisabled` to restart a range that crosses a disabled day.
