@@ -89,6 +89,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
   })
 
   it('shows messaging, code and form interactions with the exported compound parts', () => {
+    expectCuratedFamily('qr-code')
     expectCuratedFamily('example')
     expectCuratedFamily('attachment')
     expectCuratedFamily('bubble')
@@ -99,6 +100,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expectCuratedFamily('questionnaire')
     expectCuratedFamily('trace')
     const demos = {
+      'qr-code': ['<QRCode value={value}', 'title="Share a link"', '<Input aria-label="QR code text"'],
       example: ['<ExampleWrapper', '<Example title="Status"', '<Example title="Actions"'],
       attachment: ['<AttachmentTrigger', 'aria-pressed={details}', 'removed = true'],
       bubble: ['<Bubble align="end"', '<BubbleReactions>'],

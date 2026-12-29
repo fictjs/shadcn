@@ -42,13 +42,14 @@ function checkPackageTypes() {
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
     import { FlexRender, useTable } from '@fictjs/shadcn-table'
+    import { QRCode } from '@fictjs/shadcn-primitives/qr-code'
     import { ChartPlot } from '@fictjs/shadcn-charts'
     import { createToaster } from '@fictjs/shadcn-primitives/toast'
     const notice: string = createToaster().success('Done')
     import { createCombobox } from '@fictjs/shadcn-primitives/combobox'
     import { MessageScroller } from '@fictjs/shadcn-primitives/message-scroller'
     import { Questionnaire } from '@fictjs/shadcn-primitives/questionnaire'
-    const parts = [FlexRender, useTable, ChartPlot, createCombobox, MessageScroller, Questionnaire]
+    const parts = [QRCode, FlexRender, useTable, ChartPlot, createCombobox, MessageScroller, Questionnaire]
   `)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',

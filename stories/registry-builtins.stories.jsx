@@ -210,6 +210,7 @@ import * as ComponentModuleNavigationMenu from './generated/runtime/src/componen
 import * as ComponentModulePagination from './generated/runtime/src/components/ui/pagination.tsx'
 import * as ComponentModulePopover from './generated/runtime/src/components/ui/popover.tsx'
 import * as ComponentModuleProgress from './generated/runtime/src/components/ui/progress.tsx'
+import * as ComponentModuleQrCode from './generated/runtime/src/components/ui/qr-code.tsx'
 import * as ComponentModuleQuestionnaire from './generated/runtime/src/components/ui/questionnaire.tsx'
 import * as ComponentModuleRadioGroup from './generated/runtime/src/components/ui/radio-group.tsx'
 import * as ComponentModuleRangeCalendar from './generated/runtime/src/components/ui/range-calendar.tsx'
@@ -301,6 +302,7 @@ const liveModules = {
     'pagination': ComponentModulePagination,
     'popover': ComponentModulePopover,
     'progress': ComponentModuleProgress,
+    'qr-code': ComponentModuleQrCode,
     'questionnaire': ComponentModuleQuestionnaire,
     'radio-group': ComponentModuleRadioGroup,
     'range-calendar': ComponentModuleRangeCalendar,
@@ -559,6 +561,7 @@ export const ComponentNavigationMenu = createRegistryStory('component', 'navigat
 export const ComponentPagination = createRegistryStory('component', 'pagination')
 export const ComponentPopover = createRegistryStory('component', 'popover')
 export const ComponentProgress = createRegistryStory('component', 'progress')
+export const ComponentQrCode = createRegistryStory('component', 'qr-code')
 export const ComponentQuestionnaire = createRegistryStory('component', 'questionnaire')
 export const ComponentRadioGroup = createRegistryStory('component', 'radio-group')
 export const ComponentRangeCalendar = createRegistryStory('component', 'range-calendar')
@@ -807,6 +810,7 @@ export const __namedExportsOrder = [
   'ComponentPagination',
   'ComponentPopover',
   'ComponentProgress',
+  'ComponentQrCode',
   'ComponentQuestionnaire',
   'ComponentRadioGroup',
   'ComponentRangeCalendar',

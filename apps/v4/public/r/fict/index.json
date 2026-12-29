@@ -245,6 +245,11 @@
     "description": "Progress primitive wrapper"
   },
   {
+    "name": "qr-code",
+    "type": "ui-component",
+    "description": "Responsive SVG QR codes with an accessible label and quiet zone"
+  },
+  {
     "name": "questionnaire",
     "type": "ui-component",
     "description": "Step-by-step form with shortcuts, freeform answers, skip and validation"

@@ -573,5 +573,8 @@
   ],
   "example": [
     "example-demo"
+  ],
+  "qr-code": [
+    "qr-code-demo"
   ]
 }

@@ -1,0 +1,59 @@
+---
+title: Qr Code
+description: Responsive SVG QR codes with an accessible label and quiet zone
+component: true
+---
+
+<ComponentPreview name="qr-code-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add qr-code
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install uqr@0.1.3
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="qr-code" title="components/ui/qr-code.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { $state } from 'fict'
+import { Input } from '@/components/ui/input'
+import { QRCode } from '@/components/ui/qr-code'
+
+export default function QRCodeDemo() {
+  let value = $state('https://fictjs.org/')
+  return (
+    <div class="grid w-full max-w-sm justify-items-center gap-4">
+      <QRCode value={value} size={192} level="M" title="Share a link" />
+      <Input aria-label="QR code text" maxLength={180} value={value} onInput={event => { value = event.currentTarget.value }} />
+    </div>
+  )
+}
+```

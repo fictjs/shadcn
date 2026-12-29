@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code-demo",
+  "type": "registry:example",
+  "description": "Responsive SVG QR codes with an accessible label and quiet zone example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "input",
+    "qr-code"
+  ],
+  "files": [
+    {
+      "path": "src/examples/qr-code-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { Input } from '@/components/ui/input'\nimport { QRCode } from '@/components/ui/qr-code'\n\nexport default function QRCodeDemo() {\n  let value = $state('https://fictjs.org/')\n  return (\n    <div class=\"grid w-full max-w-sm justify-items-center gap-4\">\n      <QRCode value={value} size={192} level=\"M\" title=\"Share a link\" />\n      <Input aria-label=\"QR code text\" maxLength={180} value={value} onInput={event => { value = event.currentTarget.value }} />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

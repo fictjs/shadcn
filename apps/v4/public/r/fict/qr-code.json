@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code",
+  "type": "registry:ui",
+  "description": "Responsive SVG QR codes with an accessible label and quiet zone",
+  "dependencies": [
+    "uqr@0.1.3"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/qr-code.tsx",
+      "content": "import { createMemo, prop, type FictNode } from 'fict'\nimport { jsx } from 'fict/jsx-runtime'\nimport { encode } from 'uqr'\n\nexport interface QRCodeProps {\n  value: string | (() => string)\n  size?: number\n  level?: 'L' | 'M' | 'Q' | 'H'\n  fgColor?: string\n  bgColor?: string\n  title?: string\n  'aria-label'?: string\n  class?: string\n  id?: string\n}\n\n// Emit a path per symbol, combining consecutive dark modules in each row.\n// The four-module quiet zone is part of the viewBox even with no surrounding CSS.\nfunction geometry(value: string, level: QRCodeProps['level']) {\n  const { data, size } = encode(value, { ecc: level ?? 'M', border: 4 })\n  const segments: string[] = []\n  for (let y = 0; y < size; y++) {\n    for (let x = 0; x < size;) {\n      if (!data[y][x]) {\n        x++\n        continue\n      }\n      const start = x\n      while (x < size && data[y][x]) x++\n      segments.push('M' + start + ' ' + y + 'h' + (x - start) + 'v1H' + start + 'z')\n    }\n  }\n  return { viewBox: '0 0 ' + size + ' ' + size, d: segments.join('') }\n}\n\nexport function QRCode(props: QRCodeProps): FictNode {\n  const shape = createMemo(() => geometry(typeof props.value === 'function' ? props.value() : props.value, props.level))\n  const size = prop(() => props.size ?? 160)\n  return jsx('svg', {\n    xmlns: 'http://www.w3.org/2000/svg',\n    'data-slot': 'qr-code', role: 'img',\n    'aria-label': prop(() => props['aria-label'] ?? props.title ?? 'QR code'),\n    id: prop(() => props.id), class: prop(() => props.class),\n    width: size, height: size, viewBox: prop(() => shape().viewBox),\n    'shape-rendering': 'crispEdges',\n    children: [\n      jsx('rect', { width: '100%', height: '100%', fill: prop(() => props.bgColor ?? '#fff') }),\n      jsx('path', { fill: prop(() => props.fgColor ?? '#000'), d: prop(() => shape().d) }),\n    ],\n  })\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

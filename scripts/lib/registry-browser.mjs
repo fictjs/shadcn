@@ -1,3 +1,4 @@
+import { checkQrCode } from './qr-code-browser.mjs'
 import { checkShowcase } from './showcase-browser.mjs'
 import { checkInputGroup } from './input-group-browser.mjs'
 import { checkDashboard } from './dashboard-browser.mjs'
@@ -67,6 +68,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkQrCode(page, mount, 'registry-qr-code')
     await checkShowcase(page, mount, 'registry-showcase')
     await checkInputGroup(page, mount, 'registry-input-group')
     await checkDashboard(page, mount, 'registry-dashboard')

@@ -1,3 +1,4 @@
+import qrCodeSource from '../../../packages/primitives/src/qr-code.tsx?raw'
 import sortableSource from '../../../packages/primitives/src/sortable.ts?raw'
 import tableSource from '../../../packages/table/src/index.ts?raw'
 import exampleSource from '../../../templates/example.tsx?raw'
@@ -22,6 +23,9 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('qr-code', 'Responsive SVG QR codes with an accessible label and quiet zone', qrCodeSource, {
+    dependencies: ['uqr@0.1.3'],
+  }),
   componentSource('use-sortable', 'Keyboard and pointer reordering with stable item identities', sortableSource, {
     path: '{{libDir}}/hooks/use-sortable.ts',
   }),
