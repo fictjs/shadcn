@@ -560,5 +560,8 @@
   ],
   "code-block": [
     "code-block-demo"
+  ],
+  "time-picker": [
+    "time-picker-demo"
   ]
 }

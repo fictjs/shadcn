@@ -1,3 +1,4 @@
+import timePickerSource from '../../../templates/time-picker.tsx?raw'
 import codeBlockSource from '../../../templates/code-block.tsx?raw'
 import useHighlightedCodeSource from '../../../templates/use-highlighted-code.ts?raw'
 import highlighterSource from '../../../templates/highlighter.ts?raw'
@@ -52,5 +53,8 @@ export const compositions = [
   }),
   componentSource('code-block', 'Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback', codeBlockSource, {
     registryDependencies: ['button', 'use-highlighted-code'],
+  }),
+  componentSource('time-picker', 'Time input with native validation, minute and second precision', timePickerSource, {
+    registryDependencies: ['input'],
   }),
 ]

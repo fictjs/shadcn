@@ -205,6 +205,7 @@ import * as ComponentModuleSwitch from './generated/runtime/src/components/ui/sw
 import * as ComponentModuleTable from './generated/runtime/src/components/ui/table.tsx'
 import * as ComponentModuleTabs from './generated/runtime/src/components/ui/tabs.tsx'
 import * as ComponentModuleTextarea from './generated/runtime/src/components/ui/textarea.tsx'
+import * as ComponentModuleTimePicker from './generated/runtime/src/components/ui/time-picker.tsx'
 import * as ComponentModuleToast from './generated/runtime/src/components/ui/toast.tsx'
 import * as ComponentModuleToggle from './generated/runtime/src/components/ui/toggle.tsx'
 import * as ComponentModuleToggleGroup from './generated/runtime/src/components/ui/toggle-group.tsx'
@@ -286,6 +287,7 @@ const liveModules = {
     'table': ComponentModuleTable,
     'tabs': ComponentModuleTabs,
     'textarea': ComponentModuleTextarea,
+    'time-picker': ComponentModuleTimePicker,
     'toast': ComponentModuleToast,
     'toggle-group': ComponentModuleToggleGroup,
     'toggle': ComponentModuleToggle,
@@ -518,6 +520,7 @@ export const ComponentSwitch = createRegistryStory('component', 'switch')
 export const ComponentTable = createRegistryStory('component', 'table')
 export const ComponentTabs = createRegistryStory('component', 'tabs')
 export const ComponentTextarea = createRegistryStory('component', 'textarea')
+export const ComponentTimePicker = createRegistryStory('component', 'time-picker')
 export const ComponentToast = createRegistryStory('component', 'toast')
 export const ComponentToggle = createRegistryStory('component', 'toggle')
 export const ComponentToggleGroup = createRegistryStory('component', 'toggle-group')
@@ -737,6 +740,7 @@ export const __namedExportsOrder = [
   'ComponentTable',
   'ComponentTabs',
   'ComponentTextarea',
+  'ComponentTimePicker',
   'ComponentToast',
   'ComponentToggle',
   'ComponentToggleGroup',

@@ -958,6 +958,9 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
   })
 
   it('keeps every Date Picker source aligned with its rendered preview', () => {
+    expectCuratedFamily('time-picker')
+    const timePicker = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'time-picker', previewName: 'time-picker-demo' })
+    expect(timePicker).toContain('precision="second" value={time} onValueChange=')
     expectCuratedFamily('date-picker')
     const loadDatePicker = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'date-picker', previewName })!
     expect(loadDatePicker('date-picker-demo')).toContain("let date = $state<Date | null>(null)")

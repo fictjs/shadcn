@@ -315,6 +315,11 @@
     "description": "Styled textarea"
   },
   {
+    "name": "time-picker",
+    "type": "ui-component",
+    "description": "Time input with native validation, minute and second precision"
+  },
+  {
     "name": "toast",
     "type": "ui-component",
     "description": "Accessible toast queue and presentation components"

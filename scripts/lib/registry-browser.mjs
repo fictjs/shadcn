@@ -1,3 +1,4 @@
+import { checkTimePicker } from './time-picker-browser.mjs'
 import { checkCalendar } from './calendar-browser.mjs'
 import { checkChartBlocks } from './chart-blocks-browser.mjs'
 import { checkChart } from './chart-browser.mjs'
@@ -49,6 +50,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkTimePicker(page, mount, 'registry-time-picker')
     await checkCalendar(page, mount, 'registry-calendar')
     await checkChartBlocks(page, mount, 'registry-chart-blocks')
     await checkChart(page, mount, 'registry-chart')

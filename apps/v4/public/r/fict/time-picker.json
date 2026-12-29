@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-picker",
+  "type": "registry:ui",
+  "description": "Time input with native validation, minute and second precision",
+  "dependencies": [],
+  "registryDependencies": [
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/time-picker.tsx",
+      "content": "import { onDestroy, onMount, untrack, type JSX } from 'fict'\nimport { createSignal } from 'fict/advanced'\nimport { Input } from \"@/components/ui/input\"\nimport { cn } from \"@/lib/cn\"\n\nexport type TimePickerProps = Omit<JSX.IntrinsicElements['input'], 'type' | 'value' | 'defaultValue'> & {\n  value?: string | (() => string)\n  defaultValue?: string\n  onValueChange?: (time: string) => void\n  precision?: 'minute' | 'second'\n}\n\nexport function TimePicker(props: TimePickerProps) {\n  const {\n    class: className, value, defaultValue, precision = 'minute', step, onInput, onValueChange, ref, ...rest\n  } = props\n  const initial = untrack(() => props.defaultValue ?? '')\n  const local = createSignal(initial)\n  const current = () => typeof props.value === 'function' ? props.value() : props.value ?? local()\n  let form: HTMLFormElement | null = null\n  let input: HTMLInputElement | null = null\n  function attach(node: HTMLInputElement | null) {\n    input = node\n    if (typeof ref === 'function') ref(node)\n    else if (ref) ref.current = node\n  }\n  let pending: ReturnType<typeof setTimeout> | undefined\n  function reset(event: Event) {\n    // A microtask may run before the browser resets native inputs.\n    clearTimeout(pending)\n    pending = setTimeout(() => {\n      if (event.defaultPrevented || !input) return\n      local(initial)\n      input.value = current()\n    })\n  }\n  onMount(() => {\n    queueMicrotask(() => {\n      form = input?.form ?? null\n      form?.addEventListener('reset', reset)\n    })\n  })\n  onDestroy(() => {\n    clearTimeout(pending)\n    form?.removeEventListener('reset', reset)\n  })\n  return (\n    <Input\n      {...rest}\n      ref={attach}\n      type=\"time\"\n      data-slot=\"time-picker\"\n      class={cn('tabular-nums', className)}\n      step={step ?? (precision === 'second' ? 1 : 60)}\n      value={current()}\n      onInput={event => {\n        onInput?.(event)\n        if (event.defaultPrevented) return\n        const input = event.currentTarget\n        if (props.value === undefined) local(input.value)\n        onValueChange?.(input.value)\n        if (props.value !== undefined && current() !== input.value) input.value = current()\n      }}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}
