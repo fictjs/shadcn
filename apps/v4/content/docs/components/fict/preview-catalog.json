@@ -490,7 +490,10 @@
     "sidebar-responsive",
     "sidebar-controlled",
     "sidebar-header",
-    "sidebar-footer"
+    "sidebar-footer",
+    "sidebar-group",
+    "sidebar-group-action",
+    "sidebar-group-collapsible"
   ],
   "skeleton": [
     "skeleton-demo",

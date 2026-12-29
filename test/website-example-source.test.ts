@@ -1092,6 +1092,9 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps the Sidebar source aligned with its rendered preview', () => {
     expectCuratedFamily('sidebar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group' })).toContain("Projects")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group-action' })).toContain("toast.success")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-group-collapsible' })).toContain("SidebarGroupLabel asChild")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-controlled' })).toContain("onOpenChange={setOpen}")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-header' })).toContain("Change workspace")
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-footer' })).toContain("Account menu")

@@ -1,3 +1,4 @@
+import { checkSidebarGroups } from './sidebar-groups-browser.mjs'
 import { checkSidebarControls } from './sidebar-controls-browser.mjs'
 import { checkThemes } from './themes-browser.mjs'
 import { checkChat } from './chat-browser.mjs'
@@ -128,6 +129,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkSidebarGroups(page, mount)
     await checkSidebarControls(page, mount)
     await checkThemes(page, mount)
     await checkChat(page, mount)
