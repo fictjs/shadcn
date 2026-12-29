@@ -180,6 +180,11 @@
     "description": "Menubar wrappers"
   },
   {
+    "name": "message",
+    "type": "ui-component",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation"
+  },
+  {
     "name": "native-select",
     "type": "ui-component",
     "description": "Styled native select control"

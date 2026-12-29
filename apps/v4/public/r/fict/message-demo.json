@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-demo",
+  "type": "registry:example",
+  "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-demo.tsx",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from '@/components/ui/message'\n\nexport default function MessageDemo() {\n  return (\n    <MessageGroup class=\"w-full max-w-md\">\n      <Message>\n        <MessageAvatar>AL</MessageAvatar>\n        <MessageContent>\n          <MessageHeader>Alex</MessageHeader>\n          <Bubble variant=\"muted\"><BubbleContent>What time works for the review?</BubbleContent></Bubble>\n          <MessageFooter><time dateTime=\"09:15\">9:15 AM</time></MessageFooter>\n        </MessageContent>\n      </Message>\n      <Message align=\"end\">\n        <MessageContent>\n          <Bubble align=\"end\"><BubbleContent>I can join after lunch.</BubbleContent></Bubble>\n          <MessageFooter>Delivered</MessageFooter>\n        </MessageContent>\n      </Message>\n    </MessageGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -532,5 +532,8 @@
   ],
   "bubble": [
     "bubble-demo"
+  ],
+  "message": [
+    "message-demo"
   ]
 }

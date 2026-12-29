@@ -1,3 +1,4 @@
+import messageSource from '../../../templates/message.tsx?raw'
 import bubbleSource from '../../../templates/bubble.tsx?raw'
 import useMobileSource from '../../../templates/use-mobile.ts?raw'
 import directionSource from '../../../templates/direction.tsx?raw'
@@ -14,4 +15,5 @@ export const compositions = [
   componentSource('bubble', 'Message bubbles with alignment, reactions and slotted interactive content', bubbleSource, {
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
   }),
+  componentSource('message', 'Headings, authors, bodies and footers for both sides of a conversation', messageSource),
 ]

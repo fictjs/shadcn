@@ -29,3 +29,6 @@ describe('Responsive and internationalized layouts', () => {
 describe('bubble', () => {
   it.each(['bubble'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('message', () => {
+  it.each(['message'] as const)('exposes the %s composition API', verifyModule)
+})
