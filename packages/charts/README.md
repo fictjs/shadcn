@@ -1,0 +1,36 @@
+# @fictjs/shadcn-charts
+
+Responsive, accessible SVG charts for Fict. Import `ChartPlot` from
+`@fictjs/shadcn-charts` or install the shadcn `chart` entry for a local copy
+of the same implementation. The chart does not require a React runtime.
+
+```tsx
+import { ChartPlot } from '@fictjs/shadcn-charts'
+
+const data = [{ month: 'Jan', visits: 12 }, { month: 'Feb', visits: 21 }]
+
+export function Visits() {
+  return (
+    <ChartPlot
+      label="Monthly visits"
+      type="area"
+      data={data}
+      category="month"
+      series={[{ key: 'visits', label: 'Visits', color: 'var(--chart-1)' }]}
+      gradient
+      tooltip
+    />
+  )
+}
+```
+
+Choose `area`, `bar`, `line`, `pie`, `radar` or `radial`. Data may be an array
+or an accessor. Cartesian charts accept a `curve`, `dots`, `axes` and optional
+`stacked` or `stacked="expand"` series. A positive `innerRadius` cuts a donut
+hole in a pie. Polar angles are measured clockwise in degrees from twelve
+o'clock. Polar charts ignore negative radii and nonpositive pie weights.
+
+Pass a function to `tooltip` for custom content. Pointer hover or focus activates
+a datum. The arrow keys change points, Escape dismisses the tooltip, and Enter
+or Space calls `onSelect` when supplied. Use `buildPlot(options)` for standalone
+geometry with the same viewBox dimensions as the renderer.

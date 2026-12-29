@@ -30,9 +30,18 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import charts = require('@fictjs/shadcn-charts')
+    import carousel = require('@fictjs/shadcn-primitives/carousel')
+    charts.buildPlot({ type: 'bar', data: [] })
+    carousel.createCarouselController().next()
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { ChartPlot } from '@fictjs/shadcn-charts'
+    import { createCombobox } from '@fictjs/shadcn-primitives/combobox'
+    import { MessageScroller } from '@fictjs/shadcn-primitives/message-scroller'
+    import { Questionnaire } from '@fictjs/shadcn-primitives/questionnaire'
+    const parts = [ChartPlot, createCombobox, MessageScroller, Questionnaire]
   `)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',

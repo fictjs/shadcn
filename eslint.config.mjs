@@ -25,7 +25,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['templates/**/*.{ts,tsx}', 'packages/primitives/src/**/*.tsx'],
+    files: ['templates/**/*.{ts,tsx}', 'packages/*/src/**/*.tsx'],
     rules: {
       // Component-only options must be removed before forwarding DOM props.
       '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],

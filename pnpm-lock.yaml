@@ -39,6 +39,9 @@ importers:
       '@fictjs/runtime':
         specifier: ^0.40.0
         version: 0.40.0
+      '@fictjs/shadcn-charts':
+        specifier: workspace:*
+        version: link:packages/charts
       '@fictjs/shadcn-primitives':
         specifier: workspace:*
         version: link:packages/primitives
@@ -123,6 +126,22 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@25.9.13)(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
+
+  packages/charts:
+    dependencies:
+      '@fictjs/id':
+        specifier: ^0.5.0
+        version: 0.5.0(@fictjs/runtime@0.40.0)
+    devDependencies:
+      fict:
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
 
   packages/primitives:
     dependencies:

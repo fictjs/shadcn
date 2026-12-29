@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+
+import { buildPlot, type ChartKind } from '../packages/charts/src/layout'
+
+const kinds: ChartKind[] = ['area', 'line', 'bar', 'pie', 'radar', 'radial']
+
+describe('responsive chart geometry', () => {
+  it.each(kinds)('handles empty, invalid and signed values in %s', type => {
+    expect(buildPlot({ type, data: [] }).groups).toHaveLength(0)
+    for (const values of [[0], [0, 0], [12], [5, -3, 2], [NaN, Infinity, 0]]) {
+      const data = values.map((value, i) => ({ label: String(i), value }))
+      const plot = buildPlot({ type, data, labels: true, stacked: 'expand', grid: 'circle' })
+      const snapshot = JSON.stringify(plot, (key, value) => {
+        if (key === 'row') return undefined
+        if (typeof value === 'number') expect(Number.isFinite(value)).toBe(true)
+        return value
+      })
+      expect(snapshot).not.toMatch(/NaN|Infinity|undefined/)
+    }
+  })
+
+  it('draws both halves of full circles and retains holes in donut rings', () => {
+    const plot = buildPlot({ type: 'pie', innerRadius: 45, data: [{ value: 3 }, { value: 0 }] })
+    expect(plot.groups).toHaveLength(1)
+    const arc = String(plot.groups[0].marks[0].attrs.d)
+    expect(arc.match(/A/g)).toHaveLength(4)
+    expect(arc).toContain('A45,45')
+  })
+
+  it('stacks positive and negative series on opposite sides of zero', () => {
+    const plot = buildPlot({
+      type: 'bar', stacked: true, axes: false, padding: 0, height: 100,
+      series: [{ key: 'first' }, { key: 'second' }], data: [{ first: 3, second: -1 }],
+    })
+    const [, above, below] = plot.groups[0].marks
+    expect(above.attrs).toMatchObject({ y: 0, height: 75 })
+    expect(below.attrs).toMatchObject({ y: 75, height: 25 })
+  })
+
+  it('keeps the same height across percentage stacks with different totals', () => {
+    const plot = buildPlot({
+      type: 'bar', stacked: 'expand', axes: false, padding: 0, height: 200,
+      series: [{ key: 'first' }, { key: 'second' }], data: [{ first: 1, second: 1 }, { first: 15, second: 5 }],
+    })
+    expect(plot.groups.map(group => group.marks.slice(1).map(mark => mark.attrs.height))).toEqual([[100, 100], [150, 50]])
+  })
+})

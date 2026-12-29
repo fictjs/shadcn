@@ -1,0 +1,20 @@
+import { createSignal } from 'fict/advanced'
+import { ChartPlot } from '@fictjs/shadcn-charts'
+
+const data = [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 32 }, { label: 'Mar', value: 19 }]
+
+export default function Charts() {
+  const selected = createSignal('')
+  return (
+    <div style={{ maxWidth: '440px' }}>
+      <ChartPlot type="area" data={data} gradient dots tooltip label="Visits" onSelect={row => selected(row.label)} />
+      <ChartPlot type="area" data={data} gradient label="Sales" />
+      <ChartPlot type="pie" data={data} innerRadius={48} centerText="63" />
+      <ChartPlot type="radial" data={data} />
+      <ChartPlot type="radar" data={data} grid="circle" />
+      <ChartPlot type="line" data={data} />
+      <ChartPlot type="bar" data={data} />
+      <output>{selected()}</output>
+    </div>
+  )
+}
