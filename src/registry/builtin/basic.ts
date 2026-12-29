@@ -184,7 +184,7 @@ export function CardFooter(props: DivProps) {
   },
   {
     name: 'separator',
-    version: '0.2.0',
+    version: '0.6.0',
     type: 'ui-component',
     description: 'Visual separator based on primitives',
     dependencies: ['@fictjs/radix-ui'],
@@ -196,20 +196,23 @@ export function CardFooter(props: DivProps) {
 
 import { cn } from '${context.imports.cn}'
 
+type SeparatorRootProps = Parameters<typeof SeparatorPrimitive.Root>[0]
+
 type SeparatorProps = {
   class?: string
-  orientation?: 'horizontal' | 'vertical'
-  decorative?: boolean
+  orientation?: SeparatorRootProps['orientation']
+  decorative?: SeparatorRootProps['decorative']
   [key: string]: unknown
 }
 
 export function Separator(props: SeparatorProps) {
   const { class: className, orientation = 'horizontal', decorative = true, ...rest } = props
+  const vertical = () => (typeof orientation === 'function' ? orientation() : orientation) === 'vertical'
   return (
     <SeparatorPrimitive.Root
       decorative={decorative}
       orientation={orientation}
-      class={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}
+      class={cn('shrink-0 bg-border', vertical() ? 'h-full w-px' : 'h-px w-full', className)}
       {...rest}
     />
   )

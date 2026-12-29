@@ -106,6 +106,8 @@ async function checkSSR(names) {
       assert.ok(html.trim(), 'Empty SSR output')
       if (name === 'registry-signals') {
         assert.match(html, /aria-valuenow="25"/)
+        assert.match(html, /data-orientation="horizontal"/)
+        assert.ok(html.includes('h-px w-full'), 'The server should render a horizontal separator')
         assert.ok(html.includes('translateX(-75%)'), 'The progress indicator should agree with the server value')
       }
     } catch (cause) {
