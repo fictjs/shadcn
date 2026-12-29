@@ -370,6 +370,11 @@
     "description": "Lifecycle-aware viewport breakpoint accessor"
   },
   {
+    "name": "use-table",
+    "type": "ui-component",
+    "description": "Reactive table state and cell rendering for TanStack Table 9"
+  },
+  {
     "name": "use-toast",
     "type": "ui-component",
     "description": "Legacy toast handles backed by the shared Toaster"

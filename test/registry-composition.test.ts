@@ -74,6 +74,17 @@ describe('Combobox collections', () => {
 describe('Carousel controller', () => {
   it.each(['carousel'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Table hooks', () => {
+  it('copies the Fict adapter without requiring a workspace installation', () => {
+    const entry = getBuiltinComponent('use-table')!
+    expect(entry.dependencies).toContain('@tanstack/table-core@9.0.0')
+    const [file] = renderRegistryEntryFiles(entry, { ...DEFAULT_CONFIG, libDir: 'src/shared' })
+    expect(file.relativePath).toBe('src/shared/hooks/use-table.ts')
+    expect(file.content).toContain('export function useTable<')
+    expect(file.content).not.toMatch(/@fictjs\/shadcn-table|@tanstack\/react/)
+  })
+})
+
 describe('Chart compositions', () => {
   it.each(['chart'] as const)('exposes the %s composition API', verifyModule)
 })

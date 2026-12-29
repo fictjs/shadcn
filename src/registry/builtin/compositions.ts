@@ -1,3 +1,4 @@
+import tableSource from '../../../packages/table/src/index.ts?raw'
 import exampleSource from '../../../templates/example.tsx?raw'
 import useToastSource from '../../../templates/use-toast.ts?raw'
 import dateInputSource from '../../../templates/date-input.tsx?raw'
@@ -20,6 +21,10 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('use-table', 'Reactive table state and cell rendering for TanStack Table 9', tableSource, {
+    dependencies: ['@tanstack/table-core@9.0.0'],
+    path: '{{libDir}}/hooks/use-table.ts',
+  }),
   componentSource('direction', 'Text direction and locale context shared with Radix primitives', directionSource, {
     dependencies: ['@fictjs/radix-ui'],
   }),

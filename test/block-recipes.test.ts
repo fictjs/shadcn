@@ -9,7 +9,7 @@ function recipe(name: string) {
   const [file] = renderRegistryEntryFiles(block, { ...DEFAULT_CONFIG, componentsDir: 'src/ui', aliases: { base: '~' } })
   expect(file.content, name).not.toContain('@/components/ui')
   expect(file.content, name).toContain('~/ui/')
-  const imports = Array.from(file.content.matchAll(/from ['"]~\/ui\/([\w-]+)['"]/g), match => match[1])
+  const imports = Array.from(file.content.matchAll(/from ['"]~\/(?:ui|lib\/hooks)\/([\w-]+)['"]/g), match => match[1])
   expect(new Set(block.registryDependencies), name).toEqual(new Set(imports))
   return file.content
 }
