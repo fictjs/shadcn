@@ -17,3 +17,6 @@ function verifyModule(name: keyof typeof reference.modules) {
 describe('Content and action slots', () => {
   it.each(['alert', 'button', 'button-group', 'item'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Menus, commands and navigation', () => {
+  it.each(['tabs', 'navigation-menu', 'menubar', 'context-menu', 'command'] as const)('exposes the %s composition API', verifyModule)
+})

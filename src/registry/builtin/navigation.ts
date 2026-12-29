@@ -119,7 +119,7 @@ export function DropdownMenuSubContent(props: GenericProps) {
   },
   {
     name: 'context-menu',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -133,6 +133,7 @@ import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 import { cn } from '${context.imports.cn}'
 
 export const ContextMenu = ContextMenuPrimitive.Root
+export const ContextMenuPortal = ContextMenuPrimitive.Portal
 export const ContextMenuTrigger = ContextMenuPrimitive.Trigger
 export const ContextMenuSub = ContextMenuPrimitive.Sub
 export const ContextMenuGroup = ContextMenuPrimitive.Group
@@ -215,7 +216,7 @@ export function ContextMenuSubContent(props: GenericProps) {
   },
   {
     name: 'menubar',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Menubar wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -229,6 +230,7 @@ import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 import { cn } from '${context.imports.cn}'
 
 export const Menubar = MenubarPrimitive.Root
+export const MenubarPortal = MenubarPrimitive.Portal
 export const MenubarMenu = MenubarPrimitive.Menu
 export const MenubarGroup = MenubarPrimitive.Group
 export const MenubarRadioGroup = MenubarPrimitive.RadioGroup
@@ -302,13 +304,18 @@ export function MenubarSubContent(props: GenericProps) {
   const { class: className, ...rest } = props
   return <MenubarPrimitive.SubContent class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
 }
+
+export function MenubarLabel(props: GenericProps) {
+  const { class: className, inset, ...rest } = props
+  return <MenubarPrimitive.Label data-slot='menubar-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-medium', inset && 'ps-8', className)} {...rest} />
+}
 `,
       },
     ],
   },
   {
     name: 'tabs',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Tabs wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -329,16 +336,21 @@ type GenericProps = {
   [key: string]: unknown
 }
 
+export function tabsListVariants({ variant = 'default', class: className }: { variant?: 'default' | 'line'; class?: string } = {}) {
+  return cn(
+    'inline-flex h-9 items-center justify-center text-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col',
+    variant === 'default' ? 'rounded-lg bg-muted p-1' : 'gap-4 border-b bg-transparent p-0',
+    className,
+  )
+}
+
 export function TabsList(props: GenericProps & { variant?: 'default' | 'line' }) {
   const { class: className, variant = 'default', ...rest } = props
   return (
     <TabsPrimitive.List
       data-variant={variant}
-      class={cn(
-        'inline-flex h-9 items-center justify-center text-muted-foreground',
-        variant === 'default' ? 'rounded-lg bg-muted p-1' : 'gap-4 border-b bg-transparent p-0',
-        className,
-      )}
+      data-slot='tabs-list'
+      class={tabsListVariants({ variant, class: className })}
       {...rest}
     />
   )
@@ -446,7 +458,7 @@ export function CollapsibleContent(props: GenericProps) {
   },
   {
     name: 'navigation-menu',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Navigation menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -474,9 +486,13 @@ export function NavigationMenuList(props: GenericProps) {
   return <NavigationMenuPrimitive.List class={cn('group flex flex-1 list-none items-center justify-center space-x-1', className)} {...rest} />
 }
 
+export function navigationMenuTriggerStyle(options: { class?: string } = {}) {
+  return cn('group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50', options.class)
+}
+
 export function NavigationMenuTrigger(props: GenericProps) {
   const { class: className, ...rest } = props
-  return <NavigationMenuPrimitive.Trigger class={cn('group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground', className)} {...rest} />
+  return <NavigationMenuPrimitive.Trigger data-slot='navigation-menu-trigger' class={navigationMenuTriggerStyle({ class: className })} {...rest} />
 }
 
 export function NavigationMenuContent(props: GenericProps) {
@@ -497,6 +513,11 @@ export function NavigationMenuIndicator(props: GenericProps) {
 export function NavigationMenuViewport(props: GenericProps) {
   const { class: className, ...rest } = props
   return <NavigationMenuPrimitive.Viewport class={cn('origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow', className)} {...rest} />
+}
+
+export function NavigationMenuPositioner(props: GenericProps) {
+  const { class: className, ...rest } = props
+  return <div data-slot='navigation-menu-positioner' class={cn('absolute start-0 top-full z-50 flex w-full justify-center', className)} {...rest} />
 }
 `,
       },

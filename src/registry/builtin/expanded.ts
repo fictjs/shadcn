@@ -1152,6 +1152,11 @@ export function CommandContent(props: GenericProps) {
   const { class: className, ...rest } = props
   return <div data-slot='command-content' class={cn('overflow-hidden rounded-lg border bg-popover shadow-md', className)} {...rest} />
 }
+
+export function CommandShortcut(props: import('fict').JSX.IntrinsicElements['span']) {
+  const { class: className, ...rest } = props
+  return <span data-slot='command-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+}
 `
 
 const dataTableTemplate: TemplateFn = context => `import type { FictNode } from 'fict'
@@ -2132,7 +2137,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'command',
-    version: '0.5.0',
+    version: '0.7.0',
     description: 'Filterable command palette with controlled selection',
     content: commandTemplate,
   }),
