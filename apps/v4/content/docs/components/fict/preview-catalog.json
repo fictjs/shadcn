@@ -862,5 +862,10 @@
     "terminal-demo",
     "terminal-basic",
     "terminal-error"
+  ],
+  "stack-trace": [
+    "stack-trace-demo",
+    "stack-trace-basic",
+    "stack-trace-frames"
   ]
 }

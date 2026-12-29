@@ -1,3 +1,4 @@
+import { checkStackTrace } from './stack-trace-browser.mjs'
 import { checkTerminal } from './terminal-browser.mjs'
 import { checkTool } from './tool-browser.mjs'
 import { checkConfirmation } from './confirmation-browser.mjs'
@@ -117,6 +118,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkStackTrace(page, mount)
     await checkTerminal(page, mount)
     await checkTool(page, mount)
     await checkConfirmation(page, mount)

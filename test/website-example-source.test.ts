@@ -1366,3 +1366,10 @@ it('uses the terminal building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'terminal', previewName: 'terminal-basic' })).toContain("Exit 0")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'terminal', previewName: 'terminal-error' })).toContain("Exit 1")
 })
+
+it('uses the stack-trace building blocks in the live examples', () => {
+  expectCuratedFamily('stack-trace')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'stack-trace', previewName: 'stack-trace-demo' })).toContain("output-error")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'stack-trace', previewName: 'stack-trace-basic' })).toContain("RangeError")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'stack-trace', previewName: 'stack-trace-frames' })).toContain("3 frames")
+})
