@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-open",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-open.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceOpenExample() {\n  let open = $state(false)\n  function change(next: boolean) { open = next }\n  return (\n    <Trace class=\"max-w-md\">\n      <Button size=\"sm\" variant=\"outline\" class=\"w-fit\" aria-expanded={open} onClick={() => { open = !open }}>\n        {open ? 'Hide output' : 'Show output'}\n      </Button>\n      <TraceCollapsible open={open} onOpenChange={change}>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>›_</TraceIcon><TraceTitle>Ran pnpm test</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>6 test files passed · 38 tests passed</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

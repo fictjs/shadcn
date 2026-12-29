@@ -1,3 +1,4 @@
+import { checkTraceSamples } from './trace-samples-browser.mjs'
 import { checkQuestionnaireSamples } from './questionnaire-samples-browser.mjs'
 import { checkQuestionnaireReset } from './questionnaire-reset-browser.mjs'
 import { checkScrollSamples } from './scroll-samples-browser.mjs'
@@ -104,6 +105,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkTraceSamples(page, mount)
     await checkQuestionnaireSamples(page, mount)
     await checkQuestionnaireReset(page, mount, 'registry-questionnaire-reset')
     await checkScrollSamples(page, mount)

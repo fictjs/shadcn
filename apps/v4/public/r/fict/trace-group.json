@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-group",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-group.tsx",
+      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceGroupExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched for sidebar usage</TraceTitle></TraceLine>\n      <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Read 4 files</TraceTitle></TraceLine>\n      <TraceLine><TraceIcon>›_</TraceIcon><TraceTitle>Ran the build</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

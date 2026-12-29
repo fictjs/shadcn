@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-status",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "spinner",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-status.tsx",
+      "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceStatusExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Installed dependencies</TraceTitle></TraceLine>\n      <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Checking types</TraceTitle></TraceLine>\n      <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Browser tests</TraceTitle></TraceLine>\n      <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>Publish failed</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

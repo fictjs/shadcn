@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-steps",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-steps.tsx",
+      "content": "import { Badge } from '@/components/ui/badge'\nimport { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceStepsExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched for timeout</TraceTitle><TraceDescription>1 match</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <code>src/config.ts · line 14</code>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✎</TraceIcon><TraceTitle>Edited configuration</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockHeader><CodeBlockTitle>config.ts</CodeBlockTitle></CodeBlockHeader>\n            <CodeBlockContent>\n              <CodeBlockLine variant=\"removed\">- const timeout = 500</CodeBlockLine>\n              <CodeBlockLine variant=\"added\">+ const timeout = 1500</CodeBlockLine>\n            </CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Test suite</TraceTitle><TraceDescription><Badge variant=\"secondary\">Passed</Badge></TraceDescription></TraceLine>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

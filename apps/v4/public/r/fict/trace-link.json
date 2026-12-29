@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-link",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-link.tsx",
+      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceLinkExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <a href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Reviewed the component registry</TraceTitle></TraceLine>\n      </a>\n      <a href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Read the Fict documentation</TraceTitle></TraceLine>\n      </a>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -662,7 +662,20 @@
     "marker-link-button"
   ],
   "trace": [
-    "trace-demo"
+    "trace-demo",
+    "trace-static",
+    "trace-group",
+    "trace-status",
+    "trace-description",
+    "trace-collapsible",
+    "trace-sources",
+    "trace-link",
+    "trace-open",
+    "trace-dialog",
+    "trace-sheet",
+    "trace-commit",
+    "trace-steps",
+    "trace-turn"
   ],
   "message-scroller": [
     "message-scroller-demo",

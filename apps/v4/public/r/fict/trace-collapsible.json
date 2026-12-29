@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-collapsible",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-collapsible.tsx",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceCollapsibleExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>›_</TraceIcon><TraceTitle>Ran pnpm test</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>6 test files passed · 38 tests passed</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

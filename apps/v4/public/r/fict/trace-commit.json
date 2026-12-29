@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-commit",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "code-block",
+    "sheet",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-commit.tsx",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '@/components/ui/code-block'\nimport { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'\nimport { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceCommitExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <Sheet>\n        <SheetTrigger asChild>\n          <button type=\"button\" class=\"w-fit text-start hover:underline\">\n            <TraceLine><TraceIcon>⑂</TraceIcon><TraceTitle>Updated timeout</TraceTitle><TraceDescription>1 file changed</TraceDescription></TraceLine>\n          </button>\n        </SheetTrigger>\n        <SheetContent>\n          <SheetHeader>\n            <SheetTitle>Update request timeout</SheetTitle>\n            <SheetDescription>1 addition and 1 deletion in config.ts</SheetDescription>\n          </SheetHeader>\n          <div class=\"grid gap-2 px-4 text-sm\">\n            <CodeBlock size=\"sm\">\n              <CodeBlockHeader><CodeBlockTitle>config.ts</CodeBlockTitle></CodeBlockHeader>\n              <CodeBlockContent>\n                <CodeBlockLine variant=\"removed\">- const timeout = 500</CodeBlockLine>\n                <CodeBlockLine variant=\"added\">+ const timeout = 1500</CodeBlockLine>\n              </CodeBlockContent>\n            </CodeBlock>\n          </div>\n        </SheetContent>\n      </Sheet>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

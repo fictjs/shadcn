@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-sheet",
+  "type": "registry:example",
+  "description": "Expandable activity traces with running, pending and error states example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "sheet",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "src/examples/trace-sheet.tsx",
+      "content": "import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'\nimport { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceSheetExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <Sheet>\n        <SheetTrigger asChild>\n          <button type=\"button\" class=\"w-fit text-start hover:underline\">\n            <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched 3 files</TraceTitle></TraceLine>\n          </button>\n        </SheetTrigger>\n        <SheetContent>\n          <SheetHeader>\n            <SheetTitle>Search results</SheetTitle>\n            <SheetDescription>Files importing the Button component.</SheetDescription>\n          </SheetHeader>\n          <div class=\"grid gap-2 px-4 text-sm\">\n            <code>src/app.tsx</code>\n            <code>src/components/toolbar.tsx</code>\n            <code>src/routes/login.tsx</code>\n          </div>\n        </SheetContent>\n      </Sheet>\n    </Trace>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
