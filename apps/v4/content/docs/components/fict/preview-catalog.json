@@ -111,7 +111,8 @@
     "calendar-custom-days",
     "calendar-week-numbers",
     "calendar-rtl",
-    "calendar-multiple"
+    "calendar-multiple",
+    "calendar-form"
   ],
   "card": [
     "card-demo",
@@ -159,7 +160,9 @@
     "checkbox-group",
     "checkbox-table",
     "checkbox-rtl",
-    "checkbox-with-text"
+    "checkbox-with-text",
+    "checkbox-form-single",
+    "checkbox-form-multiple"
   ],
   "collapsible": [
     "collapsible-demo",
@@ -184,7 +187,8 @@
     "combobox-collection",
     "combobox-popover",
     "combobox-responsive",
-    "combobox-dropdown-menu"
+    "combobox-dropdown-menu",
+    "combobox-form"
   ],
   "command": [
     "command-demo",
@@ -224,7 +228,8 @@
     "date-picker-composed",
     "data-picker-with-dropdowns",
     "date-picker-with-presets",
-    "date-picker-with-range"
+    "date-picker-with-range",
+    "date-picker-form"
   ],
   "dialog": [
     "dialog-demo",
@@ -437,7 +442,8 @@
     "radio-group-disabled",
     "radio-group-invalid",
     "radio-group-rtl",
-    "radio-fields"
+    "radio-fields",
+    "radio-group-form"
   ],
   "range-calendar": [
     "range-calendar-demo"
@@ -463,7 +469,8 @@
     "select-invalid",
     "select-rtl",
     "select-search",
-    "select-autocomplete"
+    "select-autocomplete",
+    "select-form"
   ],
   "separator": [
     "separator-demo",
@@ -527,7 +534,8 @@
     "switch-disabled",
     "switch-invalid",
     "switch-sizes",
-    "switch-rtl"
+    "switch-rtl",
+    "switch-form"
   ],
   "table": [
     "table-demo",
@@ -552,7 +560,8 @@
     "textarea-rtl",
     "textarea-with-label",
     "textarea-with-text",
-    "textarea-with-button"
+    "textarea-with-button",
+    "textarea-form"
   ],
   "toast": [
     "toast-demo",

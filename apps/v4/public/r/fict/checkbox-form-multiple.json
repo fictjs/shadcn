@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-form-multiple",
+  "type": "registry:example",
+  "description": "Checkbox primitive wrapper example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/checkbox-form-multiple.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'\nimport { Form, FormDescription, FormField, FormItem, FormMessage } from '@/components/ui/form'\n\nexport default function CheckboxFormMultipleExample() {\n  let summary = $state('')\n  let error = $state('')\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = data.getAll('items').join(', ')\n      error = value ? '' : 'Choose at least one item.'\n      summary = value\n    }}>\n      <FormField name=\"items\" error={error || undefined}>\n        <FormItem>\n          <FieldSet>\n            <FieldLegend>Sidebar</FieldLegend>\n            <FormDescription>Choose at least one item to show.</FormDescription>\n            {['Recents', 'Favorites', 'Applications', 'Downloads'].map(item => (\n              <Field key={item} orientation=\"horizontal\">\n                <Checkbox name=\"items\" id={'sidebar-' + item} value={item} />\n                <FieldLabel for={'sidebar-' + item}>{item}</FieldLabel>\n              </Field>\n            ))}\n          </FieldSet>\n          <FormMessage role=\"alert\" />\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

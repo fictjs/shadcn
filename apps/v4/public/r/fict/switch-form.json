@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-form",
+  "type": "registry:example",
+  "description": "Switch primitive wrapper example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "field",
+    "form",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "src/examples/switch-form.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Switch } from '@/components/ui/switch'\nimport { Field, FieldLabel } from '@/components/ui/field'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form'\n\nexport default function SwitchFormExample() {\n  let summary = $state('')\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = data.has('marketing_emails') ? 'Marketing and security' : 'Security only'\n      summary = value\n    }}>\n      <FormField name=\"marketing_emails\">\n        <FormItem>\n          <Field orientation=\"horizontal\">\n            <FormControl><Switch /></FormControl>\n            <FormLabel>Marketing emails</FormLabel>\n          </Field>\n          <Field orientation=\"horizontal\">\n            <Switch id=\"account-alerts\" checked disabled />\n            <FieldLabel for=\"account-alerts\">Security emails</FieldLabel>\n            <input type=\"hidden\" name=\"security_emails\" value=\"on\" />\n          </Field>\n          <FormDescription>Security alerts are always enabled.</FormDescription>\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

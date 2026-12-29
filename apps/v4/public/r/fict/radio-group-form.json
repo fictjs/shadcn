@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group-form",
+  "type": "registry:example",
+  "description": "Radio group primitives with style wrappers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "field",
+    "form",
+    "radio-group"
+  ],
+  "files": [
+    {
+      "path": "src/examples/radio-group-form.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'\nimport { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'\nimport { Form, FormField, FormItem, FormMessage } from '@/components/ui/form'\n\nexport default function RadioGroupFormExample() {\n  let summary = $state('')\n  let error = $state('')\n  const choices = [\n    { value: 'all', label: 'All new messages' },\n    { value: 'mentions', label: 'Direct messages and mentions' },\n    { value: 'none', label: 'Nothing' },\n  ]\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = String(data.get('type') ?? '')\n      error = value ? '' : 'Choose an option before continuing.'\n      summary = value\n    }}>\n      <FormField name=\"type\" error={error || undefined}>\n        <FormItem>\n          <FieldSet>\n            <FieldLegend>Notify me about</FieldLegend>\n            <RadioGroup name=\"type\" aria-label=\"Notify me about\">\n              {choices.map(choice => (\n                <Field key={choice.value} orientation=\"horizontal\">\n                  <RadioGroupItem id={'notification-' + choice.value} value={choice.value} />\n                  <FieldLabel for={'notification-' + choice.value}>{choice.label}</FieldLabel>\n                </Field>\n              ))}\n            </RadioGroup>\n          </FieldSet>\n          <FormMessage role=\"alert\" />\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

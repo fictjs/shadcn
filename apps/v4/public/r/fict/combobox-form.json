@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-form",
+  "type": "registry:example",
+  "description": "Filterable combobox with controlled value and open state example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "combobox",
+    "form"
+  ],
+  "files": [
+    {
+      "path": "src/examples/combobox-form.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxEmpty } from '@/components/ui/combobox'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'\n\nexport default function ComboboxFormExample() {\n  let summary = $state('')\n  let error = $state('')\n  const languages = ['English', 'Español', '中文', 'Français', 'Italiano']\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = languages.includes(String(data.get('language'))) ? String(data.get('language')) : ''\n      error = value ? '' : 'Choose a language from the list.'\n      summary = value\n    }}>\n      <FormField name=\"language\" error={error || undefined}>\n        <FormItem>\n          <FormLabel>Language</FormLabel>\n          <Combobox items={languages} name=\"language\">\n            <FormControl name=\"\"><ComboboxInput placeholder=\"Choose a language\" /></FormControl>\n            <ComboboxContent>\n              <ComboboxEmpty>No languages found.</ComboboxEmpty>\n              <ComboboxList>\n                {languages.map(language => <ComboboxItem key={language} value={language}>{language}</ComboboxItem>)}\n              </ComboboxList>\n            </ComboboxContent>\n          </Combobox>\n          <FormDescription>Search the list to choose a language.</FormDescription>\n          <FormMessage role=\"alert\" />\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

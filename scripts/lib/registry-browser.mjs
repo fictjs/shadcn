@@ -1,3 +1,4 @@
+import { checkLegacyForms } from './legacy-forms-browser.mjs'
 import { checkFormActions } from './form-actions-browser.mjs'
 import { checkFormController } from './form-controller-browser.mjs'
 import { checkSchemaForms } from './schema-forms-browser.mjs'
@@ -93,6 +94,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkLegacyForms(page, mount)
     await checkFormActions(page, mount)
     await checkFormController(page, mount)
     await checkSchemaForms(page, mount)
