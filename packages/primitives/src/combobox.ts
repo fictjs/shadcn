@@ -157,7 +157,8 @@ export function createCombobox<T = string>(props: ComboboxOptions<T>) {
 
   return {
     items, open, setOpen, query, setQuery, inputValue, values, selectValue, removeValue, contains,
-    register, matches, label, key, activeId, move, reset,
+    register, matches, label, key, move, reset,
+    activeId: () => activeId(),
     get multiple() { return !!props.multiple },
     get disabled() { return !!props.disabled },
     get readOnly() { return !!props.readOnly },
