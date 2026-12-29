@@ -1,0 +1,38 @@
+{
+  "name": "@fictjs/shadcn-icons",
+  "version": "0.1.0",
+  "description": "Tree-shakable Lucide SVG components for Fict",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fictjs/shadcn.git",
+    "directory": "packages/icons"
+  },
+  "publishConfig": { "access": "public" },
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "lucide": "0.474.0"
+  },
+  "peerDependencies": {
+    "fict": "^0.40.0"
+  },
+  "devDependencies": {
+    "fict": "^0.40.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

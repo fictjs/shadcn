@@ -51,6 +51,9 @@ importers:
       '@fictjs/shadcn-form':
         specifier: workspace:*
         version: link:packages/form
+      '@fictjs/shadcn-icons':
+        specifier: workspace:*
+        version: link:packages/icons
       '@fictjs/shadcn-markdown':
         specifier: workspace:*
         version: link:packages/markdown
@@ -147,6 +150,9 @@ importers:
       jsqr:
         specifier: 1.4.0
         version: 1.4.0
+      lucide:
+        specifier: 0.474.0
+        version: 0.474.0
       mdast-util-from-markdown:
         specifier: 2.0.2
         version: 2.0.2
@@ -245,6 +251,22 @@ importers:
       '@tanstack/form-core':
         specifier: 1.20.0
         version: 1.20.0
+    devDependencies:
+      fict:
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/icons:
+    dependencies:
+      lucide:
+        specifier: 0.474.0
+        version: 0.474.0
     devDependencies:
       fict:
         specifier: ^0.40.0
@@ -2506,6 +2528,9 @@ packages:
 
   loupe@3.2.1:
     resolution: {integrity: sha512-CdzqowRJCeLU72bHvWqwRBBlLcMEtIvGrlvef74kMnV2AolS9Y8xUv1I0U/MNAWMhBlKIoyuEgoJ0t/bbwHbLQ==}
+
+  lucide@0.474.0:
+    resolution: {integrity: sha512-2rfORNh9fzhCUKu0ciE48ogR1Zg7hleABLO5MBF06vOb4esTtE8FbfQJiC+wveiNFoeojWKz6zXheUToRR5uIg==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -5404,6 +5429,8 @@ snapshots:
   longest-streak@3.1.0: {}
 
   loupe@3.2.1: {}
+
+  lucide@0.474.0: {}
 
   lz-string@1.5.0: {}
 

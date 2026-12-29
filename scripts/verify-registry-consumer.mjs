@@ -30,6 +30,9 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import icons = require('@fictjs/shadcn-icons')
+    import lucide = require('lucide')
+    const Download = icons.createIcon(lucide.Download)
     import themes = require('@fictjs/shadcn-themes')
     const themeScript: string = themes.getThemeScript({ defaultTheme: 'system' })
     import markdown = require('@fictjs/shadcn-markdown')
@@ -55,6 +58,11 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { Icon } from '@fictjs/shadcn-icons'
+    import { ArrowLeft } from 'lucide'
+    Icon({ icon: ArrowLeft, absoluteStrokeWidth: true, size: 32 })
+    // @ts-expect-error only named Lucide nodes
+    Icon({ icon: 'ArrowLeft' })
     import { useTheme, ThemeProvider } from '@fictjs/shadcn-themes'
     useTheme().setTheme(previous => previous === 'dark' ? 'light' : 'dark')
     // @ts-expect-error unknown preference
