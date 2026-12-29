@@ -1,0 +1,26 @@
+import { expect } from '@playwright/test'
+
+export async function checkSignals(page, mount, example) {
+  await mount(example)
+  const button = name => page.getByRole('button', { name })
+  const files = page.getByRole('progressbar', { name: 'Files' })
+  const value = files.locator('[data-slot="progress-value"]')
+  await expect(value).toHaveText('25%')
+  await expect(files.locator('[data-slot="progress-track"]')).toHaveCount(1)
+  const progress = page.getByRole('progressbar', { name: 'Upload' })
+  const indicator = progress.locator('> div')
+  await expect(progress).toHaveAttribute('aria-valuenow', '25')
+  await expect(indicator).toHaveAttribute('style', /translateX\(-75%\)/)
+  await button('Advance').click()
+  await expect(progress).toHaveAttribute('aria-valuenow', '50')
+  await expect(indicator).toHaveAttribute('style', /translateX\(-50%\)/)
+  await expect(value).toHaveText('50%')
+  await button('Double maximum').click()
+  await expect(progress).toHaveAttribute('aria-valuemax', '200')
+  await expect(indicator).toHaveAttribute('style', /translateX\(-75%\)/)
+  await expect(value).toHaveText('25%')
+  await button('Wait').click()
+  await expect(progress).toHaveAttribute('data-state', 'indeterminate')
+  await expect(indicator).toHaveAttribute('style', /translateX\(-100%\)/)
+  await expect(value).toHaveText('')
+}

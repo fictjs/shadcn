@@ -1,6 +1,6 @@
 import { createSignal } from 'fict/advanced'
 
-import { Progress } from '@/components/ui/progress'
+import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 
 export default function RegistrySignals() {
@@ -11,6 +11,11 @@ export default function RegistrySignals() {
   return (
     <div>
       <Progress aria-label="Upload" value={value} max={max} />
+      <Progress value={value} max={max}>
+        <ProgressLabel>Files</ProgressLabel>
+        <ProgressValue />
+        <ProgressTrack><ProgressIndicator /></ProgressTrack>
+      </Progress>
       <button onClick={() => value(50)}>Advance</button>
       <button onClick={() => max(200)}>Double maximum</button>
       <button onClick={() => value(null)}>Wait</button>

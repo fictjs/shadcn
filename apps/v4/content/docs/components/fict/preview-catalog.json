@@ -372,7 +372,8 @@
     "progress-demo",
     "progress-label",
     "progress-controlled",
-    "progress-rtl"
+    "progress-rtl",
+    "progress-parts"
   ],
   "radio-group": [
     "radio-group-demo",

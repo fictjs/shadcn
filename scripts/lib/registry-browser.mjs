@@ -1,3 +1,4 @@
+import { checkSignals } from './signals-browser.mjs'
 import { checkInputOtp } from './input-otp-browser.mjs'
 import { checkForm } from './form-browser.mjs'
 import { checkCodeBlock } from './code-block-browser.mjs'
@@ -60,21 +61,7 @@ async function checkInteractions(page, mount) {
   const options = page.getByRole('option')
   const button = name => page.getByRole('button', { name })
 
-  await mount('registry-signals')
-  const progress = page.getByRole('progressbar', { name: 'Upload' })
-  const indicator = progress.locator('> div')
-  await expect(progress).toHaveAttribute('aria-valuenow', '25')
-  await expect(indicator).toHaveAttribute('style', /translateX\(-75%\)/)
-  await button('Advance').click()
-  await expect(progress).toHaveAttribute('aria-valuenow', '50')
-  await expect(indicator).toHaveAttribute('style', /translateX\(-50%\)/)
-  await button('Double maximum').click()
-  await expect(progress).toHaveAttribute('aria-valuemax', '200')
-  await expect(indicator).toHaveAttribute('style', /translateX\(-75%\)/)
-  await button('Wait').click()
-  await expect(progress).toHaveAttribute('data-state', 'indeterminate')
-  await expect(indicator).toHaveAttribute('style', /translateX\(-100%\)/)
-
+  await checkSignals(page, mount, 'registry-signals')
   const rule = page.locator('#rule')
   await expect(rule).toHaveAttribute('role', 'separator')
   await expect(rule).toHaveAttribute('data-orientation', 'horizontal')

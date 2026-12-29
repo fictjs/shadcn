@@ -62,3 +62,6 @@ describe('Form control context', () => {
 describe('One-time password patterns', () => {
   it.each(['input-otp'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Progress composition', () => {
+  it.each(['progress'] as const)('exposes the %s composition API', verifyModule)
+})
