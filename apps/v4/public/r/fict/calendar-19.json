@@ -2,16 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-19",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-19",
+  "description": "Quick date presets",
   "dependencies": [],
   "registryDependencies": [
+    "button",
     "calendar",
     "card"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-19.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar19Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 19</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\n\nexport function Calendar19Block() {\n  const date = createSignal(new Date())\n  const presets = [['Today', 0], ['Tomorrow', 1], ['In a week', 7], ['In a month', 30]] as const\n  function choose(offset: number) {\n    const next = new Date()\n    next.setDate(next.getDate() + offset)\n    date(next)\n    month(next)\n  }\n  const month = createSignal(new Date())\n  return (\n    <Card class=\"w-fit gap-3 p-3\">\n      <Calendar class=\"border-0 p-0\" mode=\"single\" fixedWeeks required selected={date} month={month} onMonthChange={month}\n        onSelect={day => { if (day) date(day) }} />\n      <div class=\"grid grid-cols-2 gap-2\">\n        {presets.map(([title, offset]) => <Button key={title} variant=\"outline\" size=\"sm\" type=\"button\" onClick={() => choose(offset)}>{title}</Button>)}\n      </div>\n    </Card>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

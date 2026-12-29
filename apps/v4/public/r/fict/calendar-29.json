@@ -2,16 +2,16 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-29",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-29",
+  "description": "Schedule with natural language",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "card"
+    "date-input",
+    "label"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-29.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar29Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 29</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Label } from \"@/components/ui/label\"\nimport { DateInput, parseDateInput } from \"@/components/ui/date-input\"\n\nexport function Calendar29Block() {\n  const text = createSignal('In 2 days')\n  const date = () => parseDateInput(text())\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"schedule\">Schedule date</Label>\n      <DateInput id=\"schedule\" value={text()} onValueChange={text} placeholder=\"Tomorrow or next week\" />\n      <output class=\"text-xs text-muted-foreground\">{date()?.toDateString() ?? 'Enter a valid date'}</output>\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

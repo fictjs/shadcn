@@ -2,16 +2,18 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-27",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-27",
+  "description": "Filter analytics by date range",
   "dependencies": [],
   "registryDependencies": [
     "calendar",
-    "card"
+    "card",
+    "chart",
+    "date-picker"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-27.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar27Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 27</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Card } from \"@/components/ui/card\"\nimport { DateRangePicker } from \"@/components/ui/date-picker\"\nimport type { CalendarDateRange } from \"@/components/ui/calendar\"\nimport { ChartContainer, ChartPlot } from \"@/components/ui/chart\"\n\nexport function Calendar27Block() {\n  const data = Array.from({ length: 30 }, (_, index) => ({\n    day: new Date(2026, 3, index + 1), label: 'Apr ' + (index + 1), views: 80 + (index * 71) % 170,\n  }))\n  const range = createSignal<CalendarDateRange | undefined>({ from: data[6].day, to: data[20].day })\n  const visible = () => {\n    const { from, to } = range() ?? {}\n    return data.filter(row => (!from || row.day >= from) && (!to || row.day <= to))\n  }\n  return (\n    <Card class=\"w-full max-w-2xl gap-4 p-5\">\n      <header class=\"flex flex-wrap items-center justify-between gap-2\">\n        <strong>Web Analytics</strong>\n        <DateRangePicker value={range} onValueChange={next => range(next)} calendarProps={{\n          numberOfMonths: 1, startMonth: data[0].day, endMonth: data[29].day, showOutsideDays: false,\n        }} />\n      </header>\n      <ChartContainer config={{ views: { label: 'Visitors', color: 'var(--chart-1)' } }} class=\"border-0 p-0\">\n        <ChartPlot type=\"area\" label=\"Daily visitors\" data={visible} gradient tooltip />\n      </ChartContainer>\n    </Card>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

@@ -2,16 +2,16 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-23",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-23",
+  "description": "Choose travel dates",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "card"
+    "date-picker",
+    "label"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-23.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar23Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 23</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { Label } from \"@/components/ui/label\"\nimport { DateRangePicker } from \"@/components/ui/date-picker\"\n\nexport function Calendar23Block() {\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"travel\">Travel dates</Label>\n      <DateRangePicker id=\"travel\" name=\"from\" endName=\"to\" calendarProps={{ captionLayout: 'dropdown' }} />\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

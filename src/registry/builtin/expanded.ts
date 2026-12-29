@@ -1471,38 +1471,6 @@ export const expandedComponentRegistry: RegistryEntry[] = [
 ]
 
 const expandedBlockNames = [
-  'calendar-01',
-  'calendar-02',
-  'calendar-03',
-  'calendar-04',
-  'calendar-05',
-  'calendar-06',
-  'calendar-07',
-  'calendar-08',
-  'calendar-09',
-  'calendar-10',
-  'calendar-11',
-  'calendar-12',
-  'calendar-13',
-  'calendar-14',
-  'calendar-15',
-  'calendar-16',
-  'calendar-17',
-  'calendar-18',
-  'calendar-19',
-  'calendar-20',
-  'calendar-21',
-  'calendar-22',
-  'calendar-23',
-  'calendar-24',
-  'calendar-25',
-  'calendar-26',
-  'calendar-27',
-  'calendar-28',
-  'calendar-29',
-  'calendar-30',
-  'calendar-31',
-  'calendar-32',
   'chart-area-axes',
   'chart-area-default',
   'chart-area-gradient',
@@ -1606,7 +1574,6 @@ const expandedBlockNames = [
 ] as const
 
 type ExpandedBlockKind =
-  | 'calendar'
   | 'chart'
   | 'dashboard'
   | 'sidebar'
@@ -1615,7 +1582,6 @@ type ExpandedBlockKind =
   | 'showcase'
 
 function getExpandedBlockKind(name: string): ExpandedBlockKind {
-  if (name.startsWith('calendar-')) return 'calendar'
   if (name.startsWith('chart-')) return 'chart'
   if (name === 'dashboard-01') return 'dashboard'
   if (name.startsWith('demo-sidebar') || name.startsWith('sidebar-')) return 'sidebar'
@@ -1625,36 +1591,12 @@ function getExpandedBlockKind(name: string): ExpandedBlockKind {
 }
 
 function getExpandedBlockRegistryDependencies(kind: ExpandedBlockKind): string[] {
-  if (kind === 'calendar') return ['calendar', 'card']
   if (kind === 'chart') return ['card', 'chart']
   if (kind === 'dashboard') return ['badge', 'card', 'chart', 'sidebar']
   if (kind === 'sidebar') return ['button', 'sidebar']
   if (kind === 'login') return ['button', 'card', 'input', 'label']
   if (kind === 'otp') return ['button', 'card', 'input-otp', 'label']
   return ['alert', 'button', 'button-group', 'kbd', 'spinner']
-}
-
-function renderCalendarBlock(name: string, context: TemplateContext): string {
-  const functionName = `${toPascalCase(name)}Block`
-  const title = toTitleCase(name)
-
-  return `import { Calendar } from '${context.uiImport('calendar')}'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
-
-export function ${functionName}() {
-  return (
-    <Card class='w-full max-w-md'>
-      <CardHeader>
-        <CardTitle>${title}</CardTitle>
-        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Calendar />
-      </CardContent>
-    </Card>
-  )
-}
-`
 }
 
 function renderDashboardBlock(name: string, context: TemplateContext): string {
@@ -1875,7 +1817,6 @@ export function ${functionName}() {
 function renderExpandedBlockTemplate(name: string, context: TemplateContext): string {
   const kind = getExpandedBlockKind(name)
 
-  if (kind === 'calendar') return renderCalendarBlock(name, context)
   if (kind === 'chart') return renderChartBlock(name, context, toPascalCase(name) + 'Block')
   if (kind === 'dashboard') return renderDashboardBlock(name, context)
   if (kind === 'sidebar') return renderSidebarBlock(name, context)

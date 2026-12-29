@@ -2,16 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-12",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-12",
+  "description": "Change calendar language",
   "dependencies": [],
   "registryDependencies": [
     "calendar",
-    "card"
+    "card",
+    "native-select"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-12.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar12Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 12</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card } from \"@/components/ui/card\"\nimport { NativeSelect, NativeSelectOption } from \"@/components/ui/native-select\"\n\nexport function Calendar12Block() {\n  const locale = createSignal('es-ES')\n  return (\n    <Card class=\"w-fit gap-3 p-3\">\n      <div class=\"flex items-center justify-between\">\n        <strong>{locale() === 'es-ES' ? 'Fechas del viaje' : 'Travel dates'}</strong>\n        <NativeSelect aria-label=\"Language\" value={locale()} onChange={event => locale(event.currentTarget.value)}>\n          <NativeSelectOption value=\"es-ES\">Español</NativeSelectOption>\n          <NativeSelectOption value=\"en-US\">English</NativeSelectOption>\n        </NativeSelect>\n      </div>\n      <Calendar class=\"border-0 p-0\" mode=\"range\" numberOfMonths={2} locale={locale} />\n    </Card>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

@@ -1,3 +1,4 @@
+import { calendarBlocks } from './calendar-blocks'
 import { compositions } from './compositions'
 import { builtinBlocks as coreBuiltinBlocks } from './blocks'
 import { basicComponentRegistry } from './basic'
@@ -13,7 +14,7 @@ import type { RegistryEntry } from '../types'
 export { builtinBlocks as coreBuiltinBlocks } from './blocks'
 export { builtinThemes as coreBuiltinThemes } from './themes'
 
-export const builtinBlocks: RegistryEntry[] = [...coreBuiltinBlocks, ...expandedBlockRegistry]
+export const builtinBlocks: RegistryEntry[] = [...coreBuiltinBlocks, ...calendarBlocks, ...expandedBlockRegistry]
 export const builtinThemes: RegistryEntry[] = [...coreBuiltinThemes, ...expandedThemeRegistry]
 
 export const builtinComponents: RegistryEntry[] = [

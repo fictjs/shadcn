@@ -37,3 +37,18 @@ export function componentSource(name: string, description: string, source: strin
     ],
   }
 }
+
+/** Built-in recipes use the same import paths as examples. Resolve aliases after
+ * collecting their direct registry dependencies, including custom directories. */
+export function blockSource(name: string, description: string, source: string, dependencies: string[] = []): RegistryEntry {
+  const imported = [...source.matchAll(/\bfrom ['"]@\/components\/ui\/([\w-]+)['"]/g)].map(match => match[1])
+  return {
+    name,
+    type: 'block',
+    version: '0.7.0',
+    description,
+    dependencies,
+    registryDependencies: [...new Set(imported)].sort(),
+    files: [sourceFile('{{blocksDir}}/' + name + '.tsx', source.trim() + '\n')],
+  }
+}

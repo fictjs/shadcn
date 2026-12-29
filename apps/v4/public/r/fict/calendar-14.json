@@ -2,16 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-14",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-14",
+  "description": "Unavailable dates",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "card"
+    "calendar"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-14.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar14Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 14</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar14Block() {\n  const month = new Date()\n  const booked = [4, 6, 7, 12, 18, 22, 23, 24].map(day => new Date(month.getFullYear(), month.getMonth(), day))\n  return <Calendar mode=\"single\" disabled={booked} classNames={{ disabled: 'line-through' }} footer=\"Struck dates are fully booked\" />\n}\n",
       "type": "registry:ui"
     }
   ]

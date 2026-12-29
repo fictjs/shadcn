@@ -2,16 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-03",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-03",
+  "description": "Select up to five days",
   "dependencies": [],
   "registryDependencies": [
-    "calendar",
-    "card"
+    "calendar"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-03.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar03Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 03</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\n\nexport function Calendar03Block() {\n  const dates = createSignal<Date[]>([new Date()])\n  return (\n    <div class=\"grid w-fit gap-2\">\n      <Calendar mode=\"multiple\" numberOfMonths={2} max={5} selected={dates} onSelect={next => dates(next ?? [])} />\n      <output class=\"text-sm text-muted-foreground\">{dates().length} of 5 days selected</output>\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

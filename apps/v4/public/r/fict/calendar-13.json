@@ -2,16 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-13",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-13",
+  "description": "Choose month and year dropdowns",
   "dependencies": [],
   "registryDependencies": [
     "calendar",
-    "card"
+    "label",
+    "native-select"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-13.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar13Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 13</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Label } from \"@/components/ui/label\"\nimport { NativeSelect, NativeSelectOption } from \"@/components/ui/native-select\"\n\nexport function Calendar13Block() {\n  type Caption = 'dropdown' | 'dropdown-years' | 'dropdown-months'\n  const caption = createSignal<Caption>('dropdown')\n  return (\n    <div class=\"grid w-fit gap-3\">\n      <Calendar mode=\"single\" captionLayout={caption()} />\n      <Label class=\"flex items-center justify-between gap-2\">Dropdown\n        <NativeSelect value={caption()} onChange={event => caption(event.currentTarget.value as Caption)}>\n          <NativeSelectOption value=\"dropdown\">Month and year</NativeSelectOption>\n          <NativeSelectOption value=\"dropdown-months\">Month</NativeSelectOption>\n          <NativeSelectOption value=\"dropdown-years\">Year</NativeSelectOption>\n        </NativeSelect>\n      </Label>\n    </div>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

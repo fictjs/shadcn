@@ -2,16 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-31",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-31",
+  "description": "Agenda by day",
   "dependencies": [],
   "registryDependencies": [
+    "button",
     "calendar",
     "card"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-31.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar31Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 31</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\n\nexport function Calendar31Block() {\n  const day = createSignal(new Date())\n  const events = createSignal([\n    { day: day().toDateString(), title: 'Team sync', time: '09:30' },\n    { day: day().toDateString(), title: 'Design review', time: '14:00' },\n  ])\n  function add() {\n    events([...events(), { day: day().toDateString(), title: 'Focus time', time: '16:00' }])\n  }\n  const visible = () => events().filter(event => event.day === day().toDateString())\n  return (\n    <Card class=\"w-fit gap-3 p-4\">\n      <Calendar selected={day} required onSelect={next => { if (next) day(next) }} class=\"border-0 p-0\" />\n      <div class=\"flex items-center justify-between gap-2 border-t pt-3\">\n        <strong class=\"text-sm\">{day().toDateString()}</strong>\n        <Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={add}>Add event</Button>\n      </div>\n      <ul class=\"grid gap-2\" aria-live=\"polite\">\n        {visible().map((event, i) => <li key={i} class=\"flex justify-between rounded-lg bg-muted p-2 text-sm\">{event.title}<time>{event.time}</time></li>)}\n      </ul>\n    </Card>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

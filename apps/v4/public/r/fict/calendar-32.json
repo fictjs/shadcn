@@ -2,16 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-32",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-32",
+  "description": "Choose a date from a bottom drawer",
   "dependencies": [],
   "registryDependencies": [
+    "button",
     "calendar",
-    "card"
+    "drawer"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-32.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar32Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 32</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { createSignal } from 'fict/advanced'\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from \"@/components/ui/drawer\"\n\nexport function Calendar32Block() {\n  const open = createSignal(false)\n  const date = createSignal<Date | undefined>(undefined)\n  function select(next?: Date) {\n    date(next)\n    open(false)\n  }\n  return (\n    <Drawer open={open} onOpenChange={(next: boolean) => open(next)}>\n      <DrawerTrigger asChild><Button variant=\"outline\">{date()?.toDateString() ?? 'Pick a date'}</Button></DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Choose a date</DrawerTitle>\n          <DrawerDescription>Select the day to save and close.</DrawerDescription>\n        </DrawerHeader>\n        <Calendar class=\"mx-auto\" selected={date} onSelect={select} captionLayout=\"dropdown\" />\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

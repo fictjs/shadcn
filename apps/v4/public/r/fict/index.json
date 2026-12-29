@@ -382,162 +382,162 @@
   {
     "name": "calendar-01",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-01"
+    "description": "Single date"
   },
   {
     "name": "calendar-02",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-02"
+    "description": "Select a date across two months"
   },
   {
     "name": "calendar-03",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-03"
+    "description": "Select up to five days"
   },
   {
     "name": "calendar-04",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-04"
+    "description": "Date range in a single month"
   },
   {
     "name": "calendar-05",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-05"
+    "description": "Date range spanning two months"
   },
   {
     "name": "calendar-06",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-06"
+    "description": "Five-night minimum stay"
   },
   {
     "name": "calendar-07",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-07"
+    "description": "Minimum and maximum stay"
   },
   {
     "name": "calendar-08",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-08"
+    "description": "Prevent past dates"
   },
   {
     "name": "calendar-09",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-09"
+    "description": "Weekday reservations"
   },
   {
     "name": "calendar-10",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-10"
+    "description": "Jump to today"
   },
   {
     "name": "calendar-11",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-11"
+    "description": "Bounded months"
   },
   {
     "name": "calendar-12",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-12"
+    "description": "Change calendar language"
   },
   {
     "name": "calendar-13",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-13"
+    "description": "Choose month and year dropdowns"
   },
   {
     "name": "calendar-14",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-14"
+    "description": "Unavailable dates"
   },
   {
     "name": "calendar-15",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-15"
+    "description": "ISO week numbers"
   },
   {
     "name": "calendar-16",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-16"
+    "description": "Start and end time"
   },
   {
     "name": "calendar-17",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-17"
+    "description": "Inline time inputs"
   },
   {
     "name": "calendar-18",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-18"
+    "description": "Responsive day size"
   },
   {
     "name": "calendar-19",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-19"
+    "description": "Quick date presets"
   },
   {
     "name": "calendar-20",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-20"
+    "description": "Pick an available time slot"
   },
   {
     "name": "calendar-21",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-21"
+    "description": "Daily rates and custom captions"
   },
   {
     "name": "calendar-22",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-22"
+    "description": "Choose a date in a popover"
   },
   {
     "name": "calendar-23",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-23"
+    "description": "Choose travel dates"
   },
   {
     "name": "calendar-24",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-24"
+    "description": "Choose a date and time"
   },
   {
     "name": "calendar-25",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-25"
+    "description": "Schedule an appointment"
   },
   {
     "name": "calendar-26",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-26"
+    "description": "Start and end timestamps"
   },
   {
     "name": "calendar-27",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-27"
+    "description": "Filter analytics by date range"
   },
   {
     "name": "calendar-28",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-28"
+    "description": "Type or select a subscription date"
   },
   {
     "name": "calendar-29",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-29"
+    "description": "Schedule with natural language"
   },
   {
     "name": "calendar-30",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-30"
+    "description": "Compact localized date interval"
   },
   {
     "name": "calendar-31",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-31"
+    "description": "Agenda by day"
   },
   {
     "name": "calendar-32",
     "type": "block",
-    "description": "Expanded calendar block template for calendar-32"
+    "description": "Choose a date from a bottom drawer"
   },
   {
     "name": "chart-area-axes",

@@ -2,16 +2,18 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar-16",
   "type": "registry:block",
-  "description": "Expanded calendar block template for calendar-16",
+  "description": "Start and end time",
   "dependencies": [],
   "registryDependencies": [
     "calendar",
-    "card"
+    "card",
+    "label",
+    "time-picker"
   ],
   "files": [
     {
       "path": "src/components/blocks/calendar-16.tsx",
-      "content": "import { Calendar } from '@/components/ui/calendar'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport function Calendar16Block() {\n  return (\n    <Card class='w-full max-w-md'>\n      <CardHeader>\n        <CardTitle>Calendar 16</CardTitle>\n        <CardDescription>Calendar showcase block generated from the expanded built-in catalog.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Calendar />\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { Calendar } from \"@/components/ui/calendar\"\nimport { Card } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { TimePicker } from \"@/components/ui/time-picker\"\n\nexport function Calendar16Block() {\n  return (\n    <Card class=\"w-fit gap-4 p-3\">\n      <Calendar class=\"border-0 p-0\" mode=\"single\" defaultSelected={new Date()} />\n      <div class=\"grid grid-cols-1 gap-3 border-t pt-3\">\n        <Label class=\"grid gap-2\">Start Time <TimePicker precision=\"second\" defaultValue=\"10:30:00\" /></Label>\n        <Label class=\"grid gap-2\">End Time <TimePicker precision=\"second\" defaultValue=\"12:30:00\" /></Label>\n      </div>\n    </Card>\n  )\n}\n",
       "type": "registry:ui"
     }
   ]
