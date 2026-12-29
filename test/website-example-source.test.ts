@@ -1213,3 +1213,10 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     )).toThrow('button.ButtonGroup')
   })
 })
+
+it('uses the shimmer building blocks in the live examples', () => {
+  expectCuratedFamily('shimmer')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'shimmer', previewName: 'shimmer-once' })).toContain("shimmer-once")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'shimmer', previewName: 'shimmer-angle' })).toContain("shimmer-angle-45")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'shimmer', previewName: 'shimmer-marker' })).toContain("<MarkerIcon>")
+})

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-marker",
+  "type": "registry:example",
+  "description": "shimmer example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "marker",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/shimmer-marker.tsx",
+      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function ShimmerMarker() {\n  return (\n    <Marker role=\"status\">\n      <MarkerIcon><Spinner size=\"sm\" /></MarkerIcon>\n      <MarkerContent class=\"shimmer\">Reading three documents</MarkerContent>\n    </Marker>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

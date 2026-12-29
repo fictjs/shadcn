@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-rtl",
+  "type": "registry:example",
+  "description": "shimmer example for Fict",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/examples/shimmer-rtl.tsx",
+      "content": "export default function ShimmerRtl() {\n  return (\n    <div dir=\"rtl\" class=\"grid gap-4 text-start\">\n      <span class=\"shimmer\" lang=\"ar\">جارٍ تحميل المستندات…</span>\n      <span class=\"shimmer\" lang=\"he\">טוען מסמכים…</span>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

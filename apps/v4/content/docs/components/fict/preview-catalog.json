@@ -576,5 +576,16 @@
   ],
   "qr-code": [
     "qr-code-demo"
+  ],
+  "shimmer": [
+    "shimmer-demo",
+    "shimmer-angle",
+    "shimmer-color",
+    "shimmer-duration",
+    "shimmer-spread",
+    "shimmer-marker",
+    "shimmer-rtl",
+    "shimmer-none",
+    "shimmer-once"
   ]
 }

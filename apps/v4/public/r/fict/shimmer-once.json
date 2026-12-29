@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-once",
+  "type": "registry:example",
+  "description": "shimmer example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/examples/shimmer-once.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\n\nexport default function ShimmerOnce() {\n  let run = $state(0)\n  return (\n    <div class=\"flex items-center gap-4\">\n      {[run].map(id => <span key={id} class=\"shimmer shimmer-duration-1100 shimmer-once\">Response ready</span>)}\n      <Button variant=\"outline\" onClick={() => { run++ }}>Replay</Button>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

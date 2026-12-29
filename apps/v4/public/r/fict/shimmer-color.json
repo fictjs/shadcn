@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-color",
+  "type": "registry:example",
+  "description": "shimmer example for Fict",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/examples/shimmer-color.tsx",
+      "content": "export default function ShimmerColor() {\n  return (\n    <div class=\"grid gap-4 text-sm font-medium\">\n      <span class=\"shimmer shimmer-color-blue-500/60\">Loading workspace details</span>\n      <span class=\"shimmer shimmer-color-[#378ADD]\">Checking project permissions</span>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

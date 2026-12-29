@@ -1,0 +1,62 @@
+---
+title: Shimmer
+description: Animate a text highlight while work is in progress.
+component: true
+---
+
+<ComponentPreview name="shimmer-demo" />
+
+## Installation
+
+New Fict projects include these utilities after `fictcn init`. For an existing Tailwind 4 stylesheet, import the utilities once after Tailwind.
+
+```css
+@import "tailwindcss";
+@import "@fictjs/shadcn/tailwind.css";
+```
+
+Use `role="status"` for live updates. The highlight respects the reduced motion preference.
+
+## Usage
+
+```tsx
+export default function ShimmerDemo() {
+  return (
+    <p role="status" class="shimmer text-sm text-muted-foreground">Generating a response…</p>
+  )
+}
+```
+
+## Examples
+
+### Angle
+
+<ComponentPreview name="shimmer-angle" />
+
+### Color
+
+<ComponentPreview name="shimmer-color" />
+
+### Duration
+
+<ComponentPreview name="shimmer-duration" />
+
+### Spread
+
+<ComponentPreview name="shimmer-spread" />
+
+### Marker
+
+<ComponentPreview name="shimmer-marker" />
+
+### Rtl
+
+<ComponentPreview name="shimmer-rtl" />
+
+### None
+
+<ComponentPreview name="shimmer-none" />
+
+### Once
+
+<ComponentPreview name="shimmer-once" />

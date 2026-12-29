@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-demo",
+  "type": "registry:example",
+  "description": "shimmer example for Fict",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/examples/shimmer-demo.tsx",
+      "content": "export default function ShimmerDemo() {\n  return (\n    <p role=\"status\" class=\"shimmer text-sm text-muted-foreground\">Generating a response…</p>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
