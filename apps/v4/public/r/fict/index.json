@@ -380,6 +380,11 @@
     "description": "Shared utility helpers for classes and formatting"
   },
   {
+    "name": "app-01",
+    "type": "block",
+    "description": "Local task manager with completion, removal and cross-tab updates"
+  },
+  {
     "name": "auth/login-form",
     "type": "block",
     "description": "Authentication login form block"

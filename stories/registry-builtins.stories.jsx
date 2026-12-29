@@ -2,6 +2,7 @@
 
 import { renderRegistryEntryPreview } from './registry-runtime-preview'
 
+import * as BlockModuleApp01 from './generated/runtime/src/components/blocks/app-01.tsx'
 import * as BlockModuleAuthLoginForm from './generated/runtime/src/components/blocks/auth/login-form.tsx'
 import * as BlockModuleAuthSignupForm from './generated/runtime/src/components/blocks/auth/signup-form.tsx'
 import * as BlockModuleButton01 from './generated/runtime/src/components/blocks/button-01.tsx'
@@ -326,6 +327,7 @@ const liveModules = {
     'utils': ComponentModuleUtils,
   },
   block: {
+    'app-01': BlockModuleApp01,
     'auth/login-form': BlockModuleAuthLoginForm,
     'auth/signup-form': BlockModuleAuthSignupForm,
     'button-01': BlockModuleButton01,
@@ -578,6 +580,7 @@ export const ComponentUseHighlightedCode = createRegistryStory('component', 'use
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
 export const ComponentUseToast = createRegistryStory('component', 'use-toast')
 export const ComponentUtils = createRegistryStory('component', 'utils')
+export const BlockApp01 = createRegistryStory('block', 'app-01')
 export const BlockAuthLoginForm = createRegistryStory('block', 'auth/login-form')
 export const BlockAuthSignupForm = createRegistryStory('block', 'auth/signup-form')
 export const BlockButton01 = createRegistryStory('block', 'button-01')
@@ -822,6 +825,7 @@ export const __namedExportsOrder = [
   'ComponentUseMobile',
   'ComponentUseToast',
   'ComponentUtils',
+  'BlockApp01',
   'BlockAuthLoginForm',
   'BlockAuthSignupForm',
   'BlockButton01',

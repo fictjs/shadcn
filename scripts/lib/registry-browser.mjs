@@ -1,3 +1,4 @@
+import { checkTaskApp } from './task-app-browser.mjs'
 import { checkSidebarLayouts } from './sidebar-layouts-browser.mjs'
 import { checkSidebarPanels } from './sidebar-panels-browser.mjs'
 import { checkSidebarBlocks } from './sidebar-blocks-browser.mjs'
@@ -61,6 +62,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkTaskApp(page, mount, 'registry-task-app')
     await checkSidebarLayouts(page, mount, 'registry-sidebar-layouts')
     await checkSidebarPanels(page, mount, 'registry-sidebar-panels')
     await checkSidebarBlocks(page, mount, 'registry-sidebar-blocks')

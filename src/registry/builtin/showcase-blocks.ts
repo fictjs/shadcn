@@ -1,6 +1,8 @@
+import app01Source from '../../../templates/blocks/app-01.tsx?raw'
 import { blockSource } from './source-template'
 
 export const showcaseBlocks = [
+  blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),
   blockSource('button-01', 'A centered gradient button', `import { Button } from '@/components/ui/button'
 
 export function Button01Block() {
