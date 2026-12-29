@@ -46,3 +46,15 @@ describe('Verification codes', () => {
     }
   })
 })
+
+describe('Sidebar navigation', () => {
+  it('renders distinct grouped, collapsible, nested, floating and dropdown variants', () => {
+    const variants = ['<SidebarGroupLabel>', '<CollapsibleTrigger', '<SidebarMenuSub>', 'variant="floating"', '<CollapsibleTrigger asChild>', '<DropdownMenuContent']
+    for (const [i, part] of variants.entries()) {
+      const source = recipe('sidebar-0' + (i + 1))
+      expect(source).toContain(part)
+      expect(source).toContain('<SidebarProvider')
+      expect(source).toContain('mobile(false)')
+    }
+  })
+})

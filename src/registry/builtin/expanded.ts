@@ -1477,12 +1477,6 @@ const expandedBlockNames = [
   'demo-sidebar-menu',
   'demo-sidebar',
   'new-components-01',
-  'sidebar-01',
-  'sidebar-02',
-  'sidebar-03',
-  'sidebar-04',
-  'sidebar-05',
-  'sidebar-06',
 ] as const
 
 type ExpandedBlockKind =

@@ -1047,32 +1047,32 @@
   {
     "name": "sidebar-01",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-01"
+    "description": "Navigation grouped by section"
   },
   {
     "name": "sidebar-02",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-02"
+    "description": "Collapsible navigation sections"
   },
   {
     "name": "sidebar-03",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-03"
+    "description": "Nested navigation with submenus"
   },
   {
     "name": "sidebar-04",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-04"
+    "description": "Floating sidebar with submenus"
   },
   {
     "name": "sidebar-05",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-05"
+    "description": "Independently collapsible submenus"
   },
   {
     "name": "sidebar-06",
     "type": "block",
-    "description": "Expanded sidebar block template for sidebar-06"
+    "description": "Submenus in dropdown menus"
   },
   {
     "name": "signup-01",
