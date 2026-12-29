@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-popover",
+  "type": "registry:example",
+  "description": "Filterable combobox with controlled value and open state example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/examples/combobox-popover.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nconst statuses = ['Backlog', 'Todo', 'In progress', 'Done', 'Canceled']\n\nfunction StatusList(props: { choose: (next: string) => void }) {\n  return (\n    <Command label=\"Select status\">\n      <CommandInput placeholder=\"Filter status\" />\n      <CommandList>\n        <CommandEmpty>No status found</CommandEmpty>\n        {statuses.map(status => <CommandItem key={status} value={status} onSelect={props.choose}>{status}</CommandItem>)}\n      </CommandList>\n    </Command>\n  )\n}\n\nexport default function ComboboxPopoverExample() {\n  let open = $state(false)\n  let status = $state('')\n  function toggle(next: boolean) { open = next }\n  function choose(next: string) {\n    status = next\n    open = false\n  }\n  return (\n    <Popover open={open} onOpenChange={toggle}>\n      <PopoverTrigger asChild><Button variant=\"outline\" class=\"w-40 justify-start\">{status || 'Set status'}</Button></PopoverTrigger>\n      <PopoverContent class=\"w-56 p-0\" side=\"right\" align=\"start\">\n        <StatusList choose={choose} />\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

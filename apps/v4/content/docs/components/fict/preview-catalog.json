@@ -180,7 +180,10 @@
     "combobox-popup",
     "combobox-input-group",
     "combobox-rtl",
-    "combobox-collection"
+    "combobox-collection",
+    "combobox-popover",
+    "combobox-responsive",
+    "combobox-dropdown-menu"
   ],
   "command": [
     "command-demo",

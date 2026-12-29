@@ -1,3 +1,4 @@
+import { checkComboboxSurfaces } from './combobox-surfaces-browser.mjs'
 import { checkResponsivePath } from './responsive-path-browser.mjs'
 import { checkUploadList } from './upload-list-browser.mjs'
 import { checkToastExamples } from './toast-examples-browser.mjs'
@@ -85,6 +86,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkComboboxSurfaces(page, mount)
     await checkResponsivePath(page, mount)
     await checkUploadList(page, mount)
     await checkToastExamples(page, mount)
