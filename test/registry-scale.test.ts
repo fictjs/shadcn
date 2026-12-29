@@ -10,7 +10,7 @@ describe('builtin registry scale', () => {
     const blocks = listBuiltinBlockNames()
     const themes = listBuiltinThemeNames()
 
-    expect([components.length, blocks.length, themes.length]).toEqual([79, 160, 9])
+    expect([components.length, blocks.length, themes.length]).toEqual([80, 160, 9])
 
     expect(components).toContain('button')
     expect(blocks).toContain('auth/login-form')

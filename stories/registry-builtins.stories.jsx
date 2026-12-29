@@ -235,6 +235,7 @@ import * as ComponentModuleToggle from './generated/runtime/src/components/ui/to
 import * as ComponentModuleToggleGroup from './generated/runtime/src/components/ui/toggle-group.tsx'
 import * as ComponentModuleTooltip from './generated/runtime/src/components/ui/tooltip.tsx'
 import * as ComponentModuleTrace from './generated/runtime/src/components/ui/trace.tsx'
+import * as ComponentModuleUseChat from './generated/runtime/src/lib/hooks/use-chat.ts'
 import * as ComponentModuleUseHighlightedCode from './generated/runtime/src/lib/hooks/use-highlighted-code.ts'
 import * as ComponentModuleUseMobile from './generated/runtime/src/lib/hooks/use-mobile.ts'
 import * as ComponentModuleUseSortable from './generated/runtime/src/lib/hooks/use-sortable.ts'
@@ -327,6 +328,7 @@ const liveModules = {
     'toggle': ComponentModuleToggle,
     'tooltip': ComponentModuleTooltip,
     'trace': ComponentModuleTrace,
+    'use-chat': ComponentModuleUseChat,
     'use-highlighted-code': ComponentModuleUseHighlightedCode,
     'use-mobile': ComponentModuleUseMobile,
     'use-sortable': ComponentModuleUseSortable,
@@ -587,6 +589,7 @@ export const ComponentToggle = createRegistryStory('component', 'toggle')
 export const ComponentToggleGroup = createRegistryStory('component', 'toggle-group')
 export const ComponentTooltip = createRegistryStory('component', 'tooltip')
 export const ComponentTrace = createRegistryStory('component', 'trace')
+export const ComponentUseChat = createRegistryStory('component', 'use-chat')
 export const ComponentUseHighlightedCode = createRegistryStory('component', 'use-highlighted-code')
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
 export const ComponentUseSortable = createRegistryStory('component', 'use-sortable')
@@ -837,6 +840,7 @@ export const __namedExportsOrder = [
   'ComponentToggleGroup',
   'ComponentTooltip',
   'ComponentTrace',
+  'ComponentUseChat',
   'ComponentUseHighlightedCode',
   'ComponentUseMobile',
   'ComponentUseSortable',

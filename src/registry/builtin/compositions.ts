@@ -1,3 +1,4 @@
+import chatSource from '../../../packages/chat/src/index.ts?raw'
 import qrCodeSource from '../../../packages/primitives/src/qr-code.tsx?raw'
 import sortableSource from '../../../packages/primitives/src/sortable.ts?raw'
 import tableSource from '../../../packages/table/src/index.ts?raw'
@@ -23,6 +24,10 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('use-chat', 'Reactive AI SDK chat, stream controls and transport cleanup', chatSource, {
+    dependencies: ['ai@7.1.22', 'zod@^4.1.8'],
+    path: '{{libDir}}/hooks/use-chat.ts',
+  }),
   componentSource('qr-code', 'Responsive SVG QR codes with an accessible label and quiet zone', qrCodeSource, {
     dependencies: ['uqr@0.1.3'],
   }),
