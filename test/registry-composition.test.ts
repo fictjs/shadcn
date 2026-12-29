@@ -65,3 +65,6 @@ describe('One-time password patterns', () => {
 describe('Progress composition', () => {
   it.each(['progress'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Select controls', () => {
+  it.each(['select'] as const)('exposes the %s composition API', verifyModule)
+})

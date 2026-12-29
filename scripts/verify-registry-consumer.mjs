@@ -124,6 +124,9 @@ async function checkSSR(names) {
         assert.match(html, /data-status="unanswered"/)
         assert.doesNotMatch(html, /\[native code\]/)
       }
+      if (name === 'registry-select') {
+        assert.match(html, /data-slot="select-value"[^>]*>(?:<!--[^>]*-->)*London/)
+      }
       if (name === 'registry-signals') {
         assert.match(html, /aria-valuenow="25"/)
         assert.match(html, /data-orientation="horizontal"/)

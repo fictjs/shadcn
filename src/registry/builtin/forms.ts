@@ -1,3 +1,4 @@
+import selectSource from '../../../templates/select.tsx?raw'
 import formSource from '../../../templates/form.tsx?raw'
 import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
@@ -137,96 +138,9 @@ export function Switch(props: SwitchProps) {
       },
     ],
   },
-  {
-    name: 'select',
-    version: '0.5.0',
-    type: 'ui-component',
-    description: 'Select primitive wrappers',
+  componentSource('select', 'Searchable select menus with bounded scrolling and accessible options', selectSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
-    files: [
-      {
-        path: '{{componentsDir}}/select.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Select as SelectPrimitive } from '@fictjs/radix-ui'
-
-import { cn } from '${context.imports.cn}'
-
-export const Select = SelectPrimitive.Root
-
-type GenericProps = {
-  class?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-export function SelectTrigger(props: GenericProps) {
-  const { class: className, children, ...rest } = props
-  return (
-    <SelectPrimitive.Trigger
-      class={cn(
-        'flex h-9 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      )}
-      {...rest}
-    >
-      {children}
-    </SelectPrimitive.Trigger>
-  )
-}
-
-export function SelectValue(props: GenericProps) {
-  const { class: className, ...rest } = props
-  return <SelectPrimitive.Value class={cn('truncate', className)} {...rest} />
-}
-
-export function SelectContent(props: GenericProps) {
-  const { class: className, children, ...rest } = props
-  return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        class={cn('relative z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md', className)}
-        {...rest}
-      >
-        <SelectPrimitive.Viewport class='p-1'>{children}</SelectPrimitive.Viewport>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-  )
-}
-
-export function SelectGroup(props: GenericProps) {
-  return <SelectPrimitive.Group {...props} />
-}
-
-export function SelectLabel(props: GenericProps) {
-  const { class: className, ...rest } = props
-  return <SelectPrimitive.Label class={cn('px-2 py-1.5 text-sm font-semibold', className)} {...rest} />
-}
-
-export function SelectSeparator(props: GenericProps) {
-  const { class: className, ...rest } = props
-  return <SelectPrimitive.Separator class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
-}
-
-export function SelectItem(props: Parameters<typeof SelectPrimitive.Item>[0]) {
-  const { class: className, children, ...rest } = props
-  return (
-    <SelectPrimitive.Item
-      class={cn(
-        'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
-        className,
-      )}
-      {...rest}
-    >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator class='absolute right-2'>✓</SelectPrimitive.ItemIndicator>
-    </SelectPrimitive.Item>
-  )
-}
-`,
-      },
-    ],
-  },
+  }),
   {
     name: 'combobox',
     version: '0.5.0',

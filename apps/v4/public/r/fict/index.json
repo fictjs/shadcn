@@ -257,7 +257,7 @@
   {
     "name": "select",
     "type": "ui-component",
-    "description": "Select primitive wrappers"
+    "description": "Searchable select menus with bounded scrolling and accessible options"
   },
   {
     "name": "separator",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select-scrollable",
   "type": "registry:example",
-  "description": "Select primitive wrappers example for Fict",
+  "description": "Searchable select menus with bounded scrolling and accessible options example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "select"

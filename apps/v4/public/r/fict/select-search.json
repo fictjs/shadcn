@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-search",
+  "type": "registry:example",
+  "description": "Searchable select menus with bounded scrolling and accessible options example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "select"
+  ],
+  "files": [
+    {
+      "path": "src/examples/select-search.tsx",
+      "content": "import { Select, SelectEmpty, SelectInput, SelectItem, SelectList, SelectPopover, SelectTrigger, SelectValue } from '@/components/ui/select'\n\nexport default function SelectSearchDemo() {\n  return (\n    <Select>\n      <SelectTrigger size=\"sm\" class=\"w-56\" aria-label=\"Time zone\"><SelectValue placeholder=\"Choose a city\" /></SelectTrigger>\n      <SelectPopover placement=\"bottom start\">\n        <SelectInput placeholder=\"Find a city\" />\n        <SelectList>\n          {['Berlin', 'London', 'Shanghai', 'Sydney', 'Tokyo'].map(city => (\n            <SelectItem key={city} value={city}>{city}</SelectItem>\n          ))}\n          <SelectEmpty>No cities found.</SelectEmpty>\n        </SelectList>\n      </SelectPopover>\n    </Select>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

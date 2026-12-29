@@ -405,7 +405,8 @@
     "select-scrollable",
     "select-disabled",
     "select-invalid",
-    "select-rtl"
+    "select-rtl",
+    "select-search"
   ],
   "separator": [
     "separator-demo",
