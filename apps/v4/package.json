@@ -18,18 +18,18 @@
     "test:pages": "pnpm build:pages && node scripts/verify-pages.mjs"
   },
   "dependencies": {
-    "@fictjs/runtime": "0.39.0",
-    "@fictjs/ssr": "0.39.0",
+    "@fictjs/runtime": "0.40.0",
+    "@fictjs/ssr": "0.40.0",
     "@fontsource-variable/noto-sans-arabic": "5.3.1",
     "@fontsource-variable/noto-sans-hebrew": "5.3.1",
     "express": "^5.3.0",
-    "fict": "0.39.0",
+    "fict": "0.40.0",
     "shiki": "3.23.0"
   },
   "devDependencies": {
-    "@fictjs/compiler": "0.39.0",
-    "@fictjs/hooks": "0.31.0",
-    "@fictjs/vite-plugin": "0.39.0",
+    "@fictjs/compiler": "0.40.0",
+    "@fictjs/hooks": "0.32.0",
+    "@fictjs/vite-plugin": "0.40.0",
     "@playwright/test": "1.66.1",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
