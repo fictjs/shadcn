@@ -218,7 +218,11 @@
     "drawer-scrollable-content",
     "drawer-sides",
     "drawer-dialog",
-    "drawer-rtl"
+    "drawer-rtl",
+    "drawer-nested",
+    "drawer-non-modal",
+    "drawer-swipe-handle",
+    "drawer-snap-points"
   ],
   "dropdown-menu": [
     "dropdown-menu-demo",

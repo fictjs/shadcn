@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-snap-points",
+  "type": "registry:example",
+  "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "drawer"
+  ],
+  "files": [
+    {
+      "path": "src/examples/drawer-snap-points.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'\n\nexport default function DrawerSnapPointsExample() {\n  const stops = ['16rem', 0.65, 1] as const\n  let snap = $state<number | string | null>(stops[0])\n  return (\n    <Drawer showSwipeHandle snapPoints={stops} activeSnapPoint={snap} onSnapPointChange={point => { snap = point }}>\n      <DrawerTrigger asChild><Button variant=\"outline\">Open drawer</Button></DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Snap points</DrawerTitle>\n          <DrawerDescription>Drag or use the arrow keys on the handle to change the height.</DrawerDescription>\n        </DrawerHeader>\n        <output>Current stop {snap}</output>\n        <ul class=\"grid gap-2\">\n          {Array.from({ length: 18 }, (_, i) => <li key={i} class=\"rounded-md bg-muted p-3\">Entry {i + 1}</li>)}\n        </ul>\n        <DrawerFooter><DrawerClose asChild><Button>Close</Button></DrawerClose></DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
