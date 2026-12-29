@@ -92,3 +92,12 @@ describe('Calendar and settings panels', () => {
     }
   })
 })
+
+describe('Button showcase', () => {
+  it('uses the registry button inside a full-height centered surface', () => {
+    const source = recipe('button-01')
+    expect(source).toContain('bg-linear-to-r')
+    expect(source).toContain('place-items-center')
+    expect(source).toContain('Amazing Button')
+  })
+})

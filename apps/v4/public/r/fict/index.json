@@ -390,6 +390,11 @@
     "description": "Authentication sign-up form block"
   },
   {
+    "name": "button-01",
+    "type": "block",
+    "description": "A centered gradient button"
+  },
+  {
     "name": "calendar-01",
     "type": "block",
     "description": "Single date"

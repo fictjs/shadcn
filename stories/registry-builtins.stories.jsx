@@ -4,6 +4,7 @@ import { renderRegistryEntryPreview } from './registry-runtime-preview'
 
 import * as BlockModuleAuthLoginForm from './generated/runtime/src/components/blocks/auth/login-form.tsx'
 import * as BlockModuleAuthSignupForm from './generated/runtime/src/components/blocks/auth/signup-form.tsx'
+import * as BlockModuleButton01 from './generated/runtime/src/components/blocks/button-01.tsx'
 import * as BlockModuleCalendar01 from './generated/runtime/src/components/blocks/calendar-01.tsx'
 import * as BlockModuleCalendar02 from './generated/runtime/src/components/blocks/calendar-02.tsx'
 import * as BlockModuleCalendar03 from './generated/runtime/src/components/blocks/calendar-03.tsx'
@@ -327,6 +328,7 @@ const liveModules = {
   block: {
     'auth/login-form': BlockModuleAuthLoginForm,
     'auth/signup-form': BlockModuleAuthSignupForm,
+    'button-01': BlockModuleButton01,
     'calendar-01': BlockModuleCalendar01,
     'calendar-02': BlockModuleCalendar02,
     'calendar-03': BlockModuleCalendar03,
@@ -578,6 +580,7 @@ export const ComponentUseToast = createRegistryStory('component', 'use-toast')
 export const ComponentUtils = createRegistryStory('component', 'utils')
 export const BlockAuthLoginForm = createRegistryStory('block', 'auth/login-form')
 export const BlockAuthSignupForm = createRegistryStory('block', 'auth/signup-form')
+export const BlockButton01 = createRegistryStory('block', 'button-01')
 export const BlockCalendar01 = createRegistryStory('block', 'calendar-01')
 export const BlockCalendar02 = createRegistryStory('block', 'calendar-02')
 export const BlockCalendar03 = createRegistryStory('block', 'calendar-03')
@@ -821,6 +824,7 @@ export const __namedExportsOrder = [
   'ComponentUtils',
   'BlockAuthLoginForm',
   'BlockAuthSignupForm',
+  'BlockButton01',
   'BlockCalendar01',
   'BlockCalendar02',
   'BlockCalendar03',

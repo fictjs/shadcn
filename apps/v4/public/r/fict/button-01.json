@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-01",
+  "type": "registry:block",
+  "description": "A centered gradient button",
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/button-01.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\n\nexport function Button01Block() {\n  return (\n    <div class=\"grid min-h-svh place-items-center\">\n      <Button type=\"button\" class=\"bg-linear-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700\">\n        Amazing Button\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}
