@@ -115,7 +115,9 @@
     "card-demo",
     "card-small",
     "card-image",
-    "card-rtl"
+    "card-rtl",
+    "card-spacing",
+    "card-edge-to-edge"
   ],
   "carousel": [
     "carousel-demo",

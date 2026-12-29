@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-spacing",
+  "type": "registry:example",
+  "description": "Card layout primitives example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "src/examples/card-spacing.tsx",
+      "content": "import { $state } from 'fict'\nimport { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\nimport { Button } from '@/components/ui/button'\n\nexport default function CardSpacingExample() {\n  let step = $state('4')\n  return (\n    <div class=\"grid w-full max-w-sm justify-items-center gap-5\">\n      <ToggleGroup type=\"single\" variant=\"outline\" value={step} aria-label=\"Card spacing\"\n        onValueChange={next => { if (next) step = next }}>\n        {['4', '5', '6', '8'].map(n => <ToggleGroupItem key={n} value={n} aria-label={'Spacing ' + n}>{n}</ToggleGroupItem>)}\n      </ToggleGroup>\n      <Card class=\"w-full\" style={{ '--card-spacing': Number(step) * 4 + 'px' }}>\n        <CardHeader>\n          <CardTitle>Weekly digest</CardTitle>\n          <CardDescription>Monday morning updates</CardDescription>\n        </CardHeader>\n        <CardContent>Highlights, team changes and upcoming events.</CardContent>\n        <CardFooter><Button variant=\"outline\">Manage preferences</Button></CardFooter>\n      </Card>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
