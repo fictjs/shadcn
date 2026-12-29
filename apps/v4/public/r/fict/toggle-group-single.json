@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-single",
+  "type": "registry:example",
+  "description": "Toggle group wrappers example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "src/examples/toggle-group-single.tsx",
+      "content": "import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport default function ToggleGroupSingleExample() {\n  return (\n    <ToggleGroup type=\"single\" defaultValue=\"center\" variant=\"outline\" aria-label=\"Formatting\">\n      <ToggleGroupItem value=\"left\" aria-label=\"Left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Center\">Center</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

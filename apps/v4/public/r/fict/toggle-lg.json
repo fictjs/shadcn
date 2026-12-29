@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-lg",
+  "type": "registry:example",
+  "description": "Toggle primitive wrapper example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "toggle"
+  ],
+  "files": [
+    {
+      "path": "src/examples/toggle-lg.tsx",
+      "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleLgExample() {\n  return (\n    <Toggle size=\"lg\" variant=\"outline\" aria-label=\"Bold\"><strong>B</strong></Toggle>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

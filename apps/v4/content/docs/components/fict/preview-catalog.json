@@ -519,7 +519,10 @@
     "toggle-group-vertical",
     "toggle-group-disabled",
     "toggle-group-font-weight-selector",
-    "toggle-group-rtl"
+    "toggle-group-rtl",
+    "toggle-group-sm",
+    "toggle-group-lg",
+    "toggle-group-single"
   ],
   "toggle": [
     "toggle-demo",
@@ -527,7 +530,10 @@
     "toggle-text",
     "toggle-sizes",
     "toggle-disabled",
-    "toggle-rtl"
+    "toggle-rtl",
+    "toggle-sm",
+    "toggle-lg",
+    "toggle-with-text"
   ],
   "tooltip": [
     "tooltip-demo",

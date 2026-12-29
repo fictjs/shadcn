@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-with-text",
+  "type": "registry:example",
+  "description": "Toggle primitive wrapper example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "toggle"
+  ],
+  "files": [
+    {
+      "path": "src/examples/toggle-with-text.tsx",
+      "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleWithTextExample() {\n  return (\n    <Toggle aria-label=\"Italic text\"><em class=\"font-serif\">I</em> Italic</Toggle>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
