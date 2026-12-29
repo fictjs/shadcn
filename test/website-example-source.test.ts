@@ -1308,3 +1308,10 @@ it('uses the task building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'task', previewName: 'task-demo' })).toContain("steps.slice")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'task', previewName: 'task-basic' })).toContain("TraceCollapsible")
 })
+
+it('uses the queue building blocks in the live examples', () => {
+  expectCuratedFamily('queue')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'queue', previewName: 'queue-demo' })).toContain("data-queue")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'queue', previewName: 'queue-basic' })).toContain("2 to do")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'queue', previewName: 'queue-descriptions' })).toContain("TraceDescription")
+})

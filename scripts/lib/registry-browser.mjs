@@ -1,3 +1,4 @@
+import { checkQueue } from './queue-browser.mjs'
 import { checkTask } from './task-browser.mjs'
 import { checkPlan } from './plan-browser.mjs'
 import { checkChatHelpers } from './chat-helpers-browser.mjs'
@@ -109,6 +110,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkQueue(page, mount)
     await checkTask(page, mount)
     await checkPlan(page, mount)
     await checkChatHelpers(page, mount)

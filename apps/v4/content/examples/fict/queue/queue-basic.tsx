@@ -1,0 +1,30 @@
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+
+export default function QueueBasicExample() {
+  return (
+    <Trace class="max-w-md">
+      <TraceCollapsible defaultOpen>
+        <TraceCollapsibleTrigger>
+          <TraceLine><TraceIcon>○</TraceIcon><TraceTitle>2 to do</TraceTitle></TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <Trace class="max-w-md">
+            <TraceLine status="pending"><TraceIcon>○</TraceIcon><TraceTitle>Update the registry</TraceTitle></TraceLine>
+            <TraceLine status="pending"><TraceIcon>○</TraceIcon><TraceTitle>Publish a preview</TraceTitle></TraceLine>
+          </Trace>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+      <TraceCollapsible>
+        <TraceCollapsibleTrigger>
+          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>2 completed</TraceTitle></TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <Trace class="max-w-md">
+            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Correct the focus ring</TraceTitle></TraceLine>
+            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Add keyboard tests</TraceTitle></TraceLine>
+          </Trace>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    </Trace>
+  )
+}

@@ -823,5 +823,10 @@
   "task": [
     "task-demo",
     "task-basic"
+  ],
+  "queue": [
+    "queue-demo",
+    "queue-basic",
+    "queue-descriptions"
   ]
 }
