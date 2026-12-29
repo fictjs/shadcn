@@ -76,7 +76,7 @@ export const compositions = [
     dependencies: ['@fictjs/slot'],
   }),
   componentSource('message-scroller', 'Anchored transcript with history preservation and optional automatic following', messageScrollerSource, {
-    registryDependencies: ['button'],
+    registryDependencies: ['button', 'render-element'],
     files: [sourceFile('{{libDir}}/primitives/message-scroller.tsx', scrollerPrimitive)],
   }),
   componentSource('questionnaire', 'Step-by-step form with shortcuts, freeform answers, skip and validation', questionnaireSource, {

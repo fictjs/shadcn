@@ -1,6 +1,7 @@
-import { createContext, onDestroy, onMount, prop, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, onDestroy, onMount, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
+import { renderElement, type RenderProps } from './render-element'
 
 export type MessageScrollerDefaultScrollPosition = 'start' | 'end' | 'last-anchor'
 export type MessageScrollerScrollAlign = 'start' | 'center' | 'end' | 'nearest'
@@ -463,7 +464,8 @@ function Item(props: BoxProps & { messageId?: string; scrollAnchor?: boolean }):
   return <div data-message-id={messageId} data-scroll-anchor={scrollAnchor ? 'true' : 'false'} {...rest} />
 }
 
-type ButtonProps = JSX.IntrinsicElements['button'] & {
+type ButtonState = { active: boolean; direction: Direction }
+type ButtonProps = JSX.IntrinsicElements['button'] & RenderProps<'button', ButtonState> & {
   behavior?: ScrollBehavior
   direction?: Direction
 }
@@ -477,18 +479,19 @@ function Button(props: ButtonProps): JSX.Element {
     inert: prop(() => !active()),
     tabIndex: prop(() => active() ? tabIndex : -1),
   }
-  return (
-    <button type='button' data-direction={direction} {...rest} {...state} onClick={event => {
-      if (!active()) return
-      onClick?.(event)
-      if (event.defaultPrevented) return
-      event.currentTarget.blur()
-      if (direction === 'start') scope.commands.scrollToStart({ behavior })
-      else scope.commands.scrollToEnd({ behavior })
-    }}>
-      {children ?? 'Scroll to ' + direction}
-    </button>
-  )
+  const click: NonNullable<ButtonProps['onClick']> = event => {
+    if (!active()) return
+    onClick?.(event)
+    if (event.defaultPrevented) return
+    event.currentTarget.blur()
+    untrack(() => direction === 'start'
+      ? scope.commands.scrollToStart({ behavior })
+      : scope.commands.scrollToEnd({ behavior }))
+  }
+  return renderElement('button', {
+    type: 'button', 'data-direction': direction, ...rest, ...state,
+    onClick: click, children: children ?? 'Scroll to ' + direction,
+  }, { direction, get active() { return active() } })
 }
 
 export const MessageScroller = { Provider, Root, Viewport, Content, Item, Button }

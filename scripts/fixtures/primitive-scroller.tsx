@@ -1,8 +1,13 @@
+import type { JSX } from 'fict'
 import {
   MessageScroller as Scroller,
   useMessageScroller,
   useMessageScrollerVisibility,
 } from '@fictjs/shadcn-primitives/message-scroller'
+
+function EndButton(props: JSX.IntrinsicElements['button'], state: { active: boolean; direction: string }) {
+  return <button {...props} data-available={String(state.active)} data-target={state.direction} />
+}
 
 function Transcript() {
   const api = useMessageScroller()
@@ -19,8 +24,8 @@ function Transcript() {
           ))}
         </Scroller.Content>
       </Scroller.Viewport>
-      <Scroller.Button direction="start" behavior="instant" />
-      <Scroller.Button direction="end" behavior="instant" />
+      <Scroller.Button direction="start" behavior="instant" class="base" render={<button class="replacement" />} />
+      <Scroller.Button direction="end" behavior="instant" render={EndButton} />
       <button onClick={() => api.scrollToMessage('m4', { align: 'center' })}>Middle</button>
       <button onClick={event => {
         event.currentTarget.dataset.handled = String(api.scrollToMessage('future'))
