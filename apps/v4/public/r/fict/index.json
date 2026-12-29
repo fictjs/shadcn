@@ -365,6 +365,11 @@
     "description": "Lifecycle-aware viewport breakpoint accessor"
   },
   {
+    "name": "use-toast",
+    "type": "ui-component",
+    "description": "Legacy toast handles backed by the shared Toaster"
+  },
+  {
     "name": "utils",
     "type": "ui-component",
     "description": "Shared utility helpers for classes and formatting"

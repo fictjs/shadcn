@@ -215,6 +215,7 @@ import * as ComponentModuleTooltip from './generated/runtime/src/components/ui/t
 import * as ComponentModuleTrace from './generated/runtime/src/components/ui/trace.tsx'
 import * as ComponentModuleUseHighlightedCode from './generated/runtime/src/lib/hooks/use-highlighted-code.ts'
 import * as ComponentModuleUseMobile from './generated/runtime/src/lib/hooks/use-mobile.ts'
+import * as ComponentModuleUseToast from './generated/runtime/src/lib/hooks/use-toast.ts'
 import * as ComponentModuleUtils from './generated/runtime/src/lib/utils.ts'
 
 import './generated/runtime/src/styles/themes/init.css'
@@ -299,6 +300,7 @@ const liveModules = {
     'trace': ComponentModuleTrace,
     'use-highlighted-code': ComponentModuleUseHighlightedCode,
     'use-mobile': ComponentModuleUseMobile,
+    'use-toast': ComponentModuleUseToast,
     'utils': ComponentModuleUtils,
   },
   block: {
@@ -534,6 +536,7 @@ export const ComponentTooltip = createRegistryStory('component', 'tooltip')
 export const ComponentTrace = createRegistryStory('component', 'trace')
 export const ComponentUseHighlightedCode = createRegistryStory('component', 'use-highlighted-code')
 export const ComponentUseMobile = createRegistryStory('component', 'use-mobile')
+export const ComponentUseToast = createRegistryStory('component', 'use-toast')
 export const ComponentUtils = createRegistryStory('component', 'utils')
 export const BlockAuthLoginForm = createRegistryStory('block', 'auth/login-form')
 export const BlockAuthSignupForm = createRegistryStory('block', 'auth/signup-form')
@@ -756,6 +759,7 @@ export const __namedExportsOrder = [
   'ComponentTrace',
   'ComponentUseHighlightedCode',
   'ComponentUseMobile',
+  'ComponentUseToast',
   'ComponentUtils',
   'BlockAuthLoginForm',
   'BlockAuthSignupForm',

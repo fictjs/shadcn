@@ -1,3 +1,4 @@
+import useToastSource from '../../../templates/use-toast.ts?raw'
 import dateInputSource from '../../../templates/date-input.tsx?raw'
 import datePickerSource from '../../../templates/date-picker.tsx?raw'
 import timePickerSource from '../../../templates/time-picker.tsx?raw'
@@ -65,5 +66,9 @@ export const compositions = [
   componentSource('date-input', 'Editable English dates and relative phrases synchronized with a calendar', dateInputSource, {
     dependencies: ['chrono-node@^2.8.2'],
     registryDependencies: ['input', 'popover', 'calendar'],
+  }),
+  componentSource('use-toast', 'Legacy toast handles backed by the shared Toaster', useToastSource, {
+    path: '{{libDir}}/hooks/use-toast.ts',
+    registryDependencies: ['toast'],
   }),
 ]
