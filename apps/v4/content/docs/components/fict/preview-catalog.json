@@ -917,5 +917,8 @@
   "theme-provider": [
     "theme-provider-demo",
     "mode-toggle"
+  ],
+  "icon": [
+    "icon-demo"
   ]
 }

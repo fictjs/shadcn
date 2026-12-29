@@ -1,3 +1,4 @@
+import iconSource from '../../../packages/icons/src/index.ts?raw'
 import themeProviderSource from '../../../packages/themes/src/index.tsx?raw'
 import themeBootstrapSource from '../../../packages/themes/src/bootstrap.ts?raw'
 import createTanstackChatSource from '../../../templates/create-tanstack-chat.js?raw'
@@ -36,6 +37,9 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('icon', 'Render a named Lucide icon with accessible SVG defaults', iconSource, {
+    dependencies: ['lucide@0.474.0'],
+  }),
   componentSource('theme-provider', 'Light, dark and system preferences with storage and SSR support', themeProviderSource.replaceAll("'./bootstrap'", "'@/lib/theme-bootstrap'"), {
     files: [sourceFile('{{libDir}}/theme-bootstrap.ts', themeBootstrapSource)],
   }),

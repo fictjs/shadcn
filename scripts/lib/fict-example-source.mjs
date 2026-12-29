@@ -29,6 +29,7 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 const packages = new Map([
   ['@shadcn/helpers/ai-sdk', '@shadcn/helpers@0.3.0'],
   ['ai/ui', 'ai@7.1.22'],
+  ['lucide', 'lucide@0.474.0'],
   ['zod', 'zod@^4.1.8'],
   ['valibot', 'valibot@1.5.0'],
 ])

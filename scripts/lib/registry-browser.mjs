@@ -1,3 +1,4 @@
+import { checkIcons } from './icons-browser.mjs'
 import { checkSidebarGallery } from './sidebar-gallery-browser.mjs'
 import { checkSidebarRtl } from './sidebar-rtl-browser.mjs'
 import { checkSidebarAsync } from './sidebar-async-browser.mjs'
@@ -133,6 +134,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkIcons(page, mount)
     await checkSidebarGallery(page, mount)
     await checkSidebarRtl(page, mount)
     await checkSidebarAsync(page, mount)

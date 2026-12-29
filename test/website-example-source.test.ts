@@ -82,6 +82,7 @@ export default function Demo() { return null }`
     expect(extractFictPackageDependencies(sample)).toEqual(['valibot@1.5.0', 'zod@^4.1.8'])
     expect(extractFictPackageDependencies("import { createChat } from '@shadcn/helpers/ai-sdk'")).toEqual(['@shadcn/helpers@0.3.0'])
     expect(extractFictPackageDependencies("import { isToolUIPart } from 'ai/ui'")).toEqual(['ai@7.1.22'])
+    expect(extractFictPackageDependencies("import { Check } from 'lucide'")).toEqual(['lucide@0.474.0'])
     expect(() => validateFictExampleSource(sample)).not.toThrow()
     expect(() => validateFictExampleSource(sample.replace("'zod'", "'zod/internal'"))).toThrow('non-registry')
     expect(() => validateFictExampleSource(sample + "\nimport 'react'")).toThrow('non-registry')
@@ -1440,4 +1441,9 @@ it('uses the theme-provider building blocks in the live examples', () => {
   expectCuratedFamily('theme-provider')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'theme-provider', previewName: 'theme-provider-demo' })).toContain("useTheme()")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'theme-provider', previewName: 'mode-toggle' })).toContain("value=\"system\"")
+})
+
+it('uses the icon building blocks in the live examples', () => {
+  expectCuratedFamily('icon')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'icon', previewName: 'icon-demo' })).toContain("createIcon(Camera)")
 })

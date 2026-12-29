@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon",
+  "type": "registry:ui",
+  "description": "Render a named Lucide icon with accessible SVG defaults",
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/icon.tsx",
+      "content": "import { prop, type FictNode, type JSX } from 'fict'\nimport { reactive } from 'fict/advanced'\nimport { jsx } from 'fict/jsx-runtime'\nimport type { IconNode } from 'lucide'\n\nexport type { IconNode } from 'lucide'\n\nexport type IconProps = Omit<JSX.IntrinsicElements['svg'], 'children' | 'color' | 'size' | 'title'> & {\n  size?: number | string\n  color?: string\n  title?: string\n  'stroke-width'?: string | number\n  absoluteStrokeWidth?: boolean\n}\n\nfunction renderIcon(props: IconProps, node: () => IconNode): FictNode {\n  const rest = { ...props } as IconProps & { icon?: IconNode }\n  delete rest.icon\n  delete rest.size\n  delete rest.color\n  delete rest.title\n  delete rest.className\n  delete rest.absoluteStrokeWidth\n  delete rest.strokeWidth\n  const labelled = () => Boolean(props.title || props['aria-label'] || props['aria-labelledby'])\n  function thickness() {\n    const width = props.strokeWidth ?? props['stroke-width'] ?? 2\n    const units = Number(props.size ?? props.width ?? 24)\n    if (!props.absoluteStrokeWidth || !Number.isFinite(units) || units <= 0 || !Number.isFinite(Number(width))) return width\n    return Number(width) * 24 / units\n  }\n  return jsx('svg', {\n    ...node()[1],\n    focusable: 'false',\n    ...rest,\n    'data-slot': 'icon',\n    class: prop(() => ['lucide', props.className ?? props.class].filter(Boolean).join(' ')),\n    width: prop(() => props.width ?? props.size ?? 24),\n    height: prop(() => props.height ?? props.size ?? 24),\n    stroke: prop(() => props.stroke ?? props.color ?? 'currentColor'),\n    'stroke-width': prop(thickness),\n    role: prop(() => props.role ?? (labelled() ? 'img' : undefined)),\n    'aria-hidden': prop(() => props['aria-hidden'] ?? (labelled() ? undefined : 'true')),\n    'aria-label': prop(() => props['aria-label']),\n    'aria-labelledby': prop(() => props['aria-labelledby']),\n    children: reactive(() => [\n      props.title ? jsx('title', { children: props.title }) : null,\n      ...node()[2]?.map(([tag, attrs]) => jsx(tag, attrs)) ?? [],\n    ]),\n  })\n}\n\n/** Pass a named icon import from lucide, never an untrusted SVG payload. */\nexport function Icon(props: IconProps & { icon: IconNode }): FictNode {\n  return renderIcon(props, () => props.icon)\n}\n\nexport function createIcon(icon: IconNode) {\n  return function LucideIcon(props: IconProps): FictNode {\n    return renderIcon(props, () => icon)\n  }\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

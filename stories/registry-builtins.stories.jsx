@@ -197,6 +197,7 @@ import * as ComponentModuleExample from './generated/runtime/src/components/ui/e
 import * as ComponentModuleField from './generated/runtime/src/components/ui/field.tsx'
 import * as ComponentModuleForm from './generated/runtime/src/components/ui/form.tsx'
 import * as ComponentModuleHoverCard from './generated/runtime/src/components/ui/hover-card.tsx'
+import * as ComponentModuleIcon from './generated/runtime/src/components/ui/icon.tsx'
 import * as ComponentModuleInput from './generated/runtime/src/components/ui/input.tsx'
 import * as ComponentModuleInputGroup from './generated/runtime/src/components/ui/input-group.tsx'
 import * as ComponentModuleInputOtp from './generated/runtime/src/components/ui/input-otp.tsx'
@@ -321,6 +322,7 @@ const liveModules = {
     'field': ComponentModuleField,
     'form': ComponentModuleForm,
     'hover-card': ComponentModuleHoverCard,
+    'icon': ComponentModuleIcon,
     'input-group': ComponentModuleInputGroup,
     'input-otp': ComponentModuleInputOtp,
     'input': ComponentModuleInput,
@@ -590,6 +592,7 @@ export const ComponentExample = createRegistryStory('component', 'example')
 export const ComponentField = createRegistryStory('component', 'field')
 export const ComponentForm = createRegistryStory('component', 'form')
 export const ComponentHoverCard = createRegistryStory('component', 'hover-card')
+export const ComponentIcon = createRegistryStory('component', 'icon')
 export const ComponentInput = createRegistryStory('component', 'input')
 export const ComponentInputGroup = createRegistryStory('component', 'input-group')
 export const ComponentInputOtp = createRegistryStory('component', 'input-otp')
@@ -873,6 +876,7 @@ export const __namedExportsOrder = [
   'ComponentField',
   'ComponentForm',
   'ComponentHoverCard',
+  'ComponentIcon',
   'ComponentInput',
   'ComponentInputGroup',
   'ComponentInputOtp',

@@ -170,6 +170,11 @@
     "description": "Hover card primitive wrappers"
   },
   {
+    "name": "icon",
+    "type": "ui-component",
+    "description": "Render a named Lucide icon with accessible SVG defaults"
+  },
+  {
     "name": "input",
     "type": "ui-component",
     "description": "Styled text input"
