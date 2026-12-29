@@ -8,7 +8,10 @@ const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-regist
 const modules = new Map()
 for (const entry of listBuiltinComponentNames()) {
   for (const { relativePath, content } of renderComponentFiles(entry, DEFAULT_CONFIG)) {
+    // A private helper can share the public entry's basename.
+    if (relativePath.startsWith(DEFAULT_CONFIG.libDir + '/primitives/')) continue
     const id = relativePath.split('/').pop().replace(/\.tsx?$/, '')
+    if (modules.has(id)) throw new Error(`Duplicate public module ${id} in ${relativePath}`)
     modules.set(id, registrySymbols(relativePath, content))
   }
 }
