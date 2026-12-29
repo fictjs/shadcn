@@ -890,5 +890,8 @@
   ],
   "prompt-input": [
     "prompt-input-demo"
+  ],
+  "suggestion": [
+    "suggestion-demo"
   ]
 }

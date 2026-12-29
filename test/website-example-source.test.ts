@@ -1408,3 +1408,8 @@ it('uses the prompt-input building blocks in the live examples', () => {
   expectCuratedFamily('prompt-input')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'prompt-input', previewName: 'prompt-input-demo' })).toContain("AttachmentAction")
 })
+
+it('uses the suggestion building blocks in the live examples', () => {
+  expectCuratedFamily('suggestion')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'suggestion', previewName: 'suggestion-demo' })).toContain("suggestions.map")
+})

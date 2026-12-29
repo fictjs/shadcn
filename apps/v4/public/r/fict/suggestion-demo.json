@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggestion-demo",
+  "type": "registry:example",
+  "description": "suggestion example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "input-group",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "src/examples/suggestion-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group'\nimport { Message, MessageContent, MessageGroup } from '@/components/ui/message'\n\nconst suggestions = [\n  { title: 'Add a loading state', answer: 'Use Skeleton while you load the first page.' },\n  { title: 'Display a warning', answer: 'Use Alert with a clear title and description.' },\n  { title: 'Collect a date', answer: 'Use DatePicker with a visible label.' },\n  { title: 'Show an activity log', answer: 'Group related operations under a TraceCollapsible.' },\n  { title: 'Browse large lists', answer: 'Pair Table and Pagination to split the results.' },\n  { title: 'Render a reply', answer: 'Use MessageContent inside Message for each turn.' },\n]\n\nexport default function SuggestionDemoExample() {\n  let text = $state('')\n  let prompt = $state('')\n  function reply() {\n    const choice = suggestions.find(item => item.title === prompt)\n    return choice?.answer ?? 'Choose one of the sample questions for a local answer.'\n  }\n  function send(value: string) {\n    if (!value.trim()) return\n    prompt = value.trim()\n    text = ''\n  }\n  function input(event: Event) { text = (event.currentTarget as HTMLTextAreaElement).value }\n  function keyDown(event: KeyboardEvent) {\n    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return\n    event.preventDefault()\n    send(text)\n  }\n  function submit(event: SubmitEvent) {\n    event.preventDefault()\n    send(text)\n  }\n  return (\n    <div class=\"grid w-full max-w-lg gap-4 text-sm\">\n      {prompt && (\n        <MessageGroup>\n          <Message align=\"end\">\n            <MessageContent>\n              <Bubble align=\"end\" variant=\"muted\"><BubbleContent>{prompt}</BubbleContent></Bubble>\n            </MessageContent>\n          </Message>\n          <Message><MessageContent><p aria-live=\"polite\">{reply()}</p></MessageContent></Message>\n        </MessageGroup>\n      )}\n      <div class=\"flex flex-wrap gap-2\" aria-label=\"Suggestions\" role=\"group\">\n        {suggestions.map(item => (\n          <Button key={item.title} size=\"sm\" variant=\"outline\" class=\"rounded-full\" onClick={() => send(item.title)}>\n            {item.title}\n          </Button>\n        ))}\n      </div>\n      <form onSubmit={submit}>\n        <InputGroup>\n          <InputGroupTextarea placeholder=\"Ask about a component…\" aria-label=\"Prompt\" value={text} onInput={input} onKeyDown={keyDown} />\n          <InputGroupAddon align=\"block-end\">\n            <InputGroupButton type=\"submit\" class=\"ms-auto\" disabled={!text.trim()} variant=\"default\">Send</InputGroupButton>\n          </InputGroupAddon>\n        </InputGroup>\n      </form>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
