@@ -30,10 +30,12 @@ function Option(props: { value: string; disabled?: boolean }) {
 
 export default function Survey() {
   const result = createSignal('')
+  const numbers = createSignal(false)
   return (
     <Q.Root
       aria-label="Project survey"
-      shortcuts="letters"
+      shortcuts={numbers() ? 'numbers' : 'letters'}
+      data-mode={numbers() ? 'numeric' : 'alphabetic'}
       items={[
         { name: 'team', required: true },
         { name: 'hidden', disabled: true },
@@ -75,6 +77,7 @@ export default function Survey() {
       <Q.Skip />
       <Q.Next render={Advance} />
       <Q.Submit />
+      <button type="button" onClick={() => numbers(!numbers())}>Change shortcuts</button>
       <button type="reset">Reset</button>
       <output>{result()}</output>
     </Q.Root>

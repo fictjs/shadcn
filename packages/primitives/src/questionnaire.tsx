@@ -265,7 +265,7 @@ function createRoot(props: RootProps) {
   onDestroy(() => { disposed = true; form = null })
   return {
     current, total, first, last, active, fields, definition, status, visible, navigate,
-    handleKey, submit, reset, shortcuts: props.shortcuts,
+    handleKey, submit, reset, get shortcuts() { return props.shortcuts },
     setForm(node: HTMLFormElement | null) { form = node; assign(props.ref, node) },
   }
 }
@@ -288,13 +288,22 @@ function progressState(scope: Scope) {
   }
 }
 
-function Root(props: RootProps): JSX.Element {
-  const scope = createRoot(props)
+// Hold one form and registration scope for the lifetime of this root.
+// Reading changing settings while constructing either would remount the fields.
+function rootElement(props: RootProps, scope: Scope) {
   const { children, item, items, defaultItem, onItemChange, shortcuts, ...rest } = props
-  const element = jsx('form', {
-    noValidate: true, ...rest, ...progressState(scope), 'data-shortcuts': shortcuts, children, ref: scope.setForm,
-    onSubmit: scope.submit, onReset: scope.reset, onKeyDown: scope.handleKey,
+  const attributes = Object.fromEntries(Object.keys(rest).map(key => [
+    key, key.startsWith('on') || key === 'ref' ? rest[key as keyof typeof rest] : prop(() => props[key as keyof RootProps]),
+  ]))
+  return jsx('form', {
+    noValidate: true, ...attributes, ...progressState(scope), 'data-shortcuts': prop(() => props.shortcuts),
+    children, ref: scope.setForm, onSubmit: scope.submit, onReset: scope.reset, onKeyDown: scope.handleKey,
   })
+}
+
+function Root(props: RootProps): JSX.Element {
+  const scope = untrack(() => createRoot(props))
+  const element = untrack(() => rootElement(props, scope))
   return <ScopeContext.Provider value={scope}>{element}</ScopeContext.Provider>
 }
 
@@ -420,7 +429,7 @@ function createField(scope: Scope, props: ItemProps) {
   })
 
   return {
-    field, active, disabled, required, invalid, multiple, status, skipped, answers, shortcuts: scope.shortcuts,
+    field, active, disabled, required, invalid, multiple, status, skipped, answers, get shortcuts() { return scope.shortcuts },
     options, change, shortcut, checked, describe, describedBy, definition,
     ref(node: HTMLFieldSetElement | null) { field.element = node; assign(props.ref, node) },
   }
@@ -439,7 +448,7 @@ function fieldState(field: FieldContextValue) {
   return {
     'data-status': prop(field.status),
     'data-active': flag(field.active),
-    'data-shortcuts': field.shortcuts,
+    'data-shortcuts': prop(() => field.shortcuts),
     'data-multiple': flag(field.multiple),
     'data-required': flag(field.required),
     'data-invalid': flag(field.invalid),
