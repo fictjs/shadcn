@@ -22,8 +22,16 @@ function addModule(file, code) {
 
 const blocks = new Set()
 const previews = {}
+const examples = new Set()
+function addExamples(dir) {
+  if (!existsSync(dir)) return
+  for (const file of readdirSync(dir)) {
+    if (!file.startsWith('_') && file.endsWith('.tsx')) examples.add(path.parse(file).name)
+  }
+}
 for (const base of bases) {
   const baseDir = path.join(registry, base)
+  addExamples(path.join(baseDir, 'examples'))
   for (const folder of ['ui', 'hooks', 'lib', 'components']) {
     const dir = path.join(baseDir, folder)
     if (!existsSync(dir)) continue
@@ -57,6 +65,8 @@ for (const style of ['default', 'new-york']) {
     const item = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
     if (['registry:ui', 'registry:hook', 'registry:lib'].includes(item.type)) {
       for (const { path: modulePath, content } of item.files) addModule(modulePath, content)
+    } else if (item.type === 'registry:example') {
+      examples.add(item.name)
     } else if (item.type === 'registry:theme') {
       themes.add(item.name)
     } else if (item.type === 'registry:block' && !blocks.has(item.name) && !charts.includes(item.name)) {
@@ -65,6 +75,13 @@ for (const style of ['default', 'new-york']) {
   }
 }
 
+// The documentation examples are a separate catalog from registry/bases.
+// Include every maintained framework base but never generated index files.
+const registryExamples = [...examples].sort()
+examples.clear()
+for (const base of bases.filter(name => name.startsWith('bases/'))) {
+  addExamples(path.join(root, 'apps/v4/examples', path.basename(base)))
+}
 const snapshot = {
   charts,
   revision,
@@ -74,6 +91,8 @@ const snapshot = {
   legacyBlocks: [...legacyBlocks].sort(),
   themes: [...themes].sort(),
   previews,
+  registryExamples,
+  docsExamples: [...examples].sort(),
 }
 const output = new URL('../test/fixtures/react-registry.json', import.meta.url)
 writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n')
