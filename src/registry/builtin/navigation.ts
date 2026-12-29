@@ -3,7 +3,7 @@ import type { RegistryEntry } from '../types'
 export const navigationComponentRegistry: RegistryEntry[] = [
   {
     name: 'dropdown-menu',
-    version: '0.5.0',
+    version: '0.7.0',
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
@@ -45,11 +45,20 @@ export function DropdownMenuContent(props: GenericProps) {
   )
 }
 
-export function DropdownMenuItem(props: GenericProps) {
-  const { class: className, inset, ...rest } = props
+export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+  const { class: className, inset, variant = 'default', ...rest } = props
   return (
     <DropdownMenuPrimitive.Item
-      class={cn('relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground', inset && 'pl-8', className)}
+      data-slot='dropdown-menu-item'
+      data-inset={inset}
+      data-variant={variant}
+      class={cn(
+        'cn-dropdown-menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        inset && 'ps-8',
+        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
+        className,
+      )}
       {...rest}
     />
   )
@@ -156,11 +165,20 @@ export function ContextMenuContent(props: GenericProps) {
   )
 }
 
-export function ContextMenuItem(props: GenericProps) {
-  const { class: className, inset, ...rest } = props
+export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+  const { class: className, inset, variant = 'default', ...rest } = props
   return (
     <ContextMenuPrimitive.Item
-      class={cn('relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground', inset && 'pl-8', className)}
+      data-slot='context-menu-item'
+      data-inset={inset}
+      data-variant={variant}
+      class={cn(
+        'cn-context-menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        inset && 'ps-8',
+        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
+        className,
+      )}
       {...rest}
     />
   )
@@ -264,12 +282,20 @@ export function MenubarContent(props: GenericProps) {
   )
 }
 
-export function MenubarItem(props: GenericProps) {
+export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
   const { class: className, inset, variant = 'default', ...rest } = props
   return (
     <MenubarPrimitive.Item
+      data-slot='menubar-item'
+      data-inset={inset}
       data-variant={variant}
-      class={cn('relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground', inset && 'pl-8', variant === 'destructive' && 'text-destructive focus:bg-destructive/10', className)}
+      class={cn(
+        'cn-menubar-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        inset && 'ps-8',
+        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
+        className,
+      )}
       {...rest}
     />
   )

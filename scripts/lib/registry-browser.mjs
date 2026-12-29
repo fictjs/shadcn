@@ -1,3 +1,4 @@
+import { checkMenuVariants } from './menu-variants-browser.mjs'
 import { checkCard } from './card-browser.mjs'
 import { checkScrollArea } from './scroll-area-browser.mjs'
 import { checkDrawer } from './drawer-browser.mjs'
@@ -76,6 +77,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkMenuVariants(page, mount)
     await checkCard(page, mount)
     await checkScrollArea(page, mount, 'registry-scroll-area')
     await checkDrawer(page, mount, 'registry-drawer')
