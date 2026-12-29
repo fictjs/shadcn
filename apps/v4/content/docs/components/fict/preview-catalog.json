@@ -500,7 +500,11 @@
     "sidebar-menu-sub",
     "sidebar-menu-collapsible",
     "sidebar-rsc",
-    "sidebar-rtl"
+    "sidebar-rtl",
+    "sidebar-example",
+    "sidebar-floating-example",
+    "sidebar-icon-example",
+    "sidebar-inset-example"
   ],
   "skeleton": [
     "skeleton-demo",
