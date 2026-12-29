@@ -45,6 +45,10 @@
       "import": { "types": "./dist/qr-code.d.ts", "default": "./dist/qr-code.js" },
       "require": { "types": "./dist/qr-code.d.cts", "default": "./dist/qr-code.cjs" }
     },
+    "./command": {
+      "import": { "types": "./dist/command.d.ts", "default": "./dist/command.js" },
+      "require": { "types": "./dist/command.d.cts", "default": "./dist/command.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
