@@ -1075,6 +1075,31 @@
     "description": "Submenus in dropdown menus"
   },
   {
+    "name": "sidebar-07",
+    "type": "block",
+    "description": "Collapsible icon rail with a workspace switcher"
+  },
+  {
+    "name": "sidebar-08",
+    "type": "block",
+    "description": "Inset sidebar with secondary navigation"
+  },
+  {
+    "name": "sidebar-09",
+    "type": "block",
+    "description": "Nested mail folders with search and unread filtering"
+  },
+  {
+    "name": "sidebar-10",
+    "type": "block",
+    "description": "Navigation actions inside a popover"
+  },
+  {
+    "name": "sidebar-11",
+    "type": "block",
+    "description": "Folders and files in an expandable tree"
+  },
+  {
     "name": "signup-01",
     "type": "block",
     "description": "Signup with centered card"

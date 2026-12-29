@@ -141,6 +141,11 @@ import * as BlockModuleSidebar03 from './generated/runtime/src/components/blocks
 import * as BlockModuleSidebar04 from './generated/runtime/src/components/blocks/sidebar-04.tsx'
 import * as BlockModuleSidebar05 from './generated/runtime/src/components/blocks/sidebar-05.tsx'
 import * as BlockModuleSidebar06 from './generated/runtime/src/components/blocks/sidebar-06.tsx'
+import * as BlockModuleSidebar07 from './generated/runtime/src/components/blocks/sidebar-07.tsx'
+import * as BlockModuleSidebar08 from './generated/runtime/src/components/blocks/sidebar-08.tsx'
+import * as BlockModuleSidebar09 from './generated/runtime/src/components/blocks/sidebar-09.tsx'
+import * as BlockModuleSidebar10 from './generated/runtime/src/components/blocks/sidebar-10.tsx'
+import * as BlockModuleSidebar11 from './generated/runtime/src/components/blocks/sidebar-11.tsx'
 import * as BlockModuleSignup01 from './generated/runtime/src/components/blocks/signup-01.tsx'
 import * as BlockModuleSignup02 from './generated/runtime/src/components/blocks/signup-02.tsx'
 import * as BlockModuleSignup03 from './generated/runtime/src/components/blocks/signup-03.tsx'
@@ -453,6 +458,11 @@ const liveModules = {
     'sidebar-04': BlockModuleSidebar04,
     'sidebar-05': BlockModuleSidebar05,
     'sidebar-06': BlockModuleSidebar06,
+    'sidebar-07': BlockModuleSidebar07,
+    'sidebar-08': BlockModuleSidebar08,
+    'sidebar-09': BlockModuleSidebar09,
+    'sidebar-10': BlockModuleSidebar10,
+    'sidebar-11': BlockModuleSidebar11,
     'signup-01': BlockModuleSignup01,
     'signup-02': BlockModuleSignup02,
     'signup-03': BlockModuleSignup03,
@@ -693,6 +703,11 @@ export const BlockSidebar03 = createRegistryStory('block', 'sidebar-03')
 export const BlockSidebar04 = createRegistryStory('block', 'sidebar-04')
 export const BlockSidebar05 = createRegistryStory('block', 'sidebar-05')
 export const BlockSidebar06 = createRegistryStory('block', 'sidebar-06')
+export const BlockSidebar07 = createRegistryStory('block', 'sidebar-07')
+export const BlockSidebar08 = createRegistryStory('block', 'sidebar-08')
+export const BlockSidebar09 = createRegistryStory('block', 'sidebar-09')
+export const BlockSidebar10 = createRegistryStory('block', 'sidebar-10')
+export const BlockSidebar11 = createRegistryStory('block', 'sidebar-11')
 export const BlockSignup01 = createRegistryStory('block', 'signup-01')
 export const BlockSignup02 = createRegistryStory('block', 'signup-02')
 export const BlockSignup03 = createRegistryStory('block', 'signup-03')
@@ -925,6 +940,11 @@ export const __namedExportsOrder = [
   'BlockSidebar04',
   'BlockSidebar05',
   'BlockSidebar06',
+  'BlockSidebar07',
+  'BlockSidebar08',
+  'BlockSidebar09',
+  'BlockSidebar10',
+  'BlockSidebar11',
   'BlockSignup01',
   'BlockSignup02',
   'BlockSignup03',

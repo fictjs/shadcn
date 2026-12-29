@@ -14,6 +14,7 @@ function recipe(name: string, description: string, body: string, setup = '') {
     Popover: 'popover',
     Calendar: 'calendar',
     Button: 'button',
+    Switch: 'switch',
   }
   const tags = [...new Set(Array.from(body.matchAll(/<([A-Z]\w*)/g), match => match[1]))]
   const imports: string[] = []
@@ -229,6 +230,112 @@ const pin = `<SidebarMenuAction aria-label="Pin project" aria-pressed={pinned()}
   <span aria-hidden="true">{pinned() ? '★' : '☆'}</span>
 </SidebarMenuAction>`
 
+const switcher = `<SidebarHeader>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <SidebarMenuButton size="lg" aria-label="Switch workspace">
+        <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">{team().slice(0, 1)}</span>
+        <span class="group-data-[collapsible=icon]:hidden">{team()}</span>
+      </SidebarMenuButton>
+    </DropdownMenuTrigger>
+    <DropdownMenuPortal>
+      <DropdownMenuContent side="right" align="start">
+        {['Studio', 'Foundry', 'Gallery'].map(name => (
+          <DropdownMenuItem key={name} onSelect={() => { team(name); choose('Overview') }}>{name}</DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenuPortal>
+  </DropdownMenu>
+</SidebarHeader>`
+const secondary = `<SidebarFooter>
+${indent(group('Support', item('Help', 4) + '\n' + item('Feedback', 1)), 2)}
+</SidebarFooter>`
+
+const mailbox = `const folder = createSignal('Inbox')
+const query = createSignal('')
+const unread = createSignal(false)
+const messages = [
+  { folder: 'Inbox', subject: 'Launch checklist', unread: true },
+  { folder: 'Inbox', subject: 'Design notes', unread: false },
+  { folder: 'Drafts', subject: 'Roadmap review', unread: false },
+  { folder: 'Sent', subject: 'Quarterly report', unread: false },
+]
+const results = () => messages.filter(row => row.folder === folder() && (!unread() || row.unread)
+  && row.subject.toLowerCase().includes(query().toLowerCase()))`
+const mail = `<SidebarProvider style={{ '--sidebar-width': '22rem' }} openMobile={mobile} onOpenMobileChange={value => mobile(value)}>
+  <Sidebar position="sticky" collapsible="icon" class="overflow-hidden">
+    <div class="flex h-full min-w-0">
+      <Sidebar collapsible="none" class="w-12">
+        <SidebarContent aria-label="Mail folders">
+          <SidebarMenu class="px-2 py-4">
+${['Inbox', 'Drafts', 'Sent'].map((name, i) => `            <SidebarMenuItem>
+              <SidebarMenuButton aria-label="${name}" tooltip="${name}" isActive={folder() === '${name}'}
+                onClick={() => { folder('${name}'); query(''); unread(false) }}>
+                ${icon(i + 1)}
+              </SidebarMenuButton>
+            </SidebarMenuItem>`).join('\n')}
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <Sidebar collapsible="none" class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+        <SidebarHeader>
+          <div class="flex items-center justify-between p-1 font-semibold">
+            {folder()}
+            <label class="flex items-center gap-2 text-xs font-normal">
+              Unread <Switch size="sm" checked={unread} onCheckedChange={value => unread(value)} />
+            </label>
+          </div>
+          <SidebarInput aria-label="Search messages" type="search" value={query()} onInput={event => query(event.currentTarget.value)} />
+        </SidebarHeader>
+        <SidebarContent aria-label="Messages">
+          <SidebarMenu class="px-2">
+            {results().map(row => (
+              <SidebarMenuItem key={row.subject}>
+                <SidebarMenuButton onClick={() => choose(row.subject)} isActive={selected() === row.subject}>
+                  {row.subject}
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+            {!results().length && <SidebarMenuItem class="p-2 text-xs">No messages</SidebarMenuItem>}
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+    </div>
+  </Sidebar>
+  <SidebarInset>
+${indent(heading, 4)}
+    <h1 class="p-6 text-xl font-medium" aria-live="polite">{selected()}</h1>
+  </SidebarInset>
+</SidebarProvider>`
+const actions = `<div class="flex justify-end p-4">
+  <Popover>
+    <PopoverTrigger asChild><Button variant="outline">Page actions</Button></PopoverTrigger>
+    <PopoverPortal>
+      <PopoverContent align="end" class="w-56 overflow-hidden p-0">
+        <Sidebar collapsible="none" class="w-full border-0 bg-transparent">
+          <SidebarContent aria-label="Page actions">
+${indent(group('Go to', item('Activity', 3) + '\n' + item('History', 2)), 12)}
+          </SidebarContent>
+        </Sidebar>
+      </PopoverContent>
+    </PopoverPortal>
+  </Popover>
+</div>`
+const tree = group('Files', `<SidebarMenuItem>
+  <Collapsible defaultOpen>
+    <CollapsibleTrigger asChild>
+      <SidebarMenuButton>${icon(4)} src</SidebarMenuButton>
+    </CollapsibleTrigger>
+    <CollapsibleContent class="ps-3">
+      <SidebarMenu>
+${indent(submenu('components', ['button.tsx', 'card.tsx'], 'collapsible'), 8)}
+${indent(item('index.tsx', 2), 8)}
+      </SidebarMenu>
+    </CollapsibleContent>
+  </Collapsible>
+</SidebarMenuItem>
+${item('package.json', 2)}`)
+
 export const sidebarBlocks = [
   panel('demo-sidebar', 'Minimal workspace navigation', mainGroup, { top: '', bottom: '' }),
   panel('demo-sidebar-controlled', 'Control sidebar state outside the panel', mainGroup, {
@@ -262,4 +369,16 @@ ${content}`,
   panel('sidebar-04', 'Floating sidebar with submenus', submenus('static'), { props: 'variant="floating"' }),
   panel('sidebar-05', 'Independently collapsible submenus', submenus('collapsible')),
   panel('sidebar-06', 'Submenus in dropdown menus', submenus('dropdown')),
+  panel('sidebar-07', 'Collapsible icon rail with a workspace switcher', mainGroup + '\n' + projectGroup, {
+    props: 'collapsible="icon"', top: switcher, bottom: account,
+    setup: "const team = createSignal('Studio')",
+  }),
+  panel('sidebar-08', 'Inset sidebar with secondary navigation', mainGroup + '\n' + projectGroup, {
+    props: 'variant="inset"', bottom: secondary,
+  }),
+  recipe('sidebar-09', 'Nested mail folders with search and unread filtering', mail, mailbox),
+  panel('sidebar-10', 'Navigation actions inside a popover', mainGroup + '\n' + projectGroup, {
+    bottom: secondary, main: actions + '\n' + content,
+  }),
+  panel('sidebar-11', 'Folders and files in an expandable tree', tree, { bottom: '' }),
 ]

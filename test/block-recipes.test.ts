@@ -72,3 +72,12 @@ describe('Sidebar composition demos', () => {
     }
   })
 })
+
+describe('Sidebar mail and workspace panels', () => {
+  it('includes team switching, inset navigation, search, popovers and nested files', () => {
+    const signatures = ['Switch workspace', 'variant="inset"', 'Search messages', '<PopoverContent', 'button.tsx']
+    for (const [i, signature] of signatures.entries()) {
+      expect(recipe('sidebar-' + String(i + 7).padStart(2, '0'))).toContain(signature)
+    }
+  })
+})
