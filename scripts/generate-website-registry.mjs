@@ -4,6 +4,7 @@ import { stdout } from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import {
+  extractFictPackageDependencies,
   extractFictRegistryDependencies,
   extractFictRegistryExports,
   loadFictExampleSource,
@@ -104,7 +105,7 @@ for (const [previewName, componentName] of previews) {
       name: previewName,
       type: 'registry:example',
       description: `${entry?.description ?? componentName} example for Fict`,
-      dependencies: [],
+      dependencies: extractFictPackageDependencies(content),
       registryDependencies: extractFictRegistryDependencies(content),
       files: [{ path: `src/examples/${previewName}.tsx`, content, type: 'registry:page' }],
     }

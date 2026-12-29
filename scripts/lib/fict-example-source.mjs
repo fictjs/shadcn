@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import ts from 'typescript'
 
 const segmentPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -24,10 +25,25 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
   return `${content}\n`
 }
 
+// Only these exact external entry points are distributed in example source.
+const packages = new Map([
+  ['zod', 'zod@^4.1.8'],
+  ['valibot', 'valibot@1.5.0'],
+])
+
+function imports(content) {
+  return ts.preProcessFile(content, true, true).importedFiles.map(file => file.fileName)
+}
+
+export function extractFictPackageDependencies(content) {
+  return [...new Set(imports(content).map(id => packages.get(id)).filter(Boolean))].sort()
+}
+
 export function extractFictRegistryDependencies(content) {
   const dependencies = new Set()
-  for (const match of content.matchAll(/\bfrom\s+["']@\/(?:components\/ui|lib\/hooks)\/([^"']+)["']/g)) {
-    dependencies.add(match[1])
+  for (const id of imports(content)) {
+    const match = /^@\/(?:components\/ui|lib\/hooks)\/([a-z0-9-]+)$/.exec(id)
+    if (match) dependencies.add(match[1])
   }
   return [...dependencies].sort()
 }
@@ -78,7 +94,6 @@ export function validateFictExampleSource(content, sourcePath = 'Fict example so
     [/\bfrom\s+["'](?:recharts|react-day-picker(?:\/[^"']*)?|input-otp|@tanstack\/react-table|react-textarea-autosize)["']/, 'React-only package import'],
     [/\bfrom\s+["']@\/(?:examples|registry)\//, 'upstream website import'],
     [/\bfrom\s+["']@\/components\/(?!ui\/)/, 'website-internal component import'],
-    [/\bfrom\s+["'](?!fict["']|@\/(?:components\/ui|lib\/hooks)\/[a-z0-9-]+["']|\.\.?\/)[^"']+["']/, 'non-registry package import'],
     [/\bclassName=/, 'React className attribute'],
     [/\b(?:useState|useEffect|useMemo|useCallback)\s*\(/, 'React hook'],
   ]
@@ -87,6 +102,11 @@ export function validateFictExampleSource(content, sourcePath = 'Fict example so
     if (pattern.test(content)) {
       throw new Error(`${sourcePath} contains a ${label}; examples must use Fict syntax.`)
     }
+  }
+  for (const id of imports(content)) {
+    if (id === 'fict' || packages.has(id) || /^@\/(?:components\/ui|lib\/hooks)\/[a-z0-9-]+$/.test(id)) continue
+    if (id.startsWith('./') || id.startsWith('../')) continue
+    throw new Error(`${sourcePath} contains a non-registry package import (${id}); examples must use Fict syntax.`)
   }
 }
 

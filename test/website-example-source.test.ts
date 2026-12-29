@@ -7,6 +7,7 @@ import { DEFAULT_CONFIG } from '../src/core/constants'
 import { getBuiltinComponent, listBuiltinComponentNames } from '../src/registry'
 import { renderRegistryEntryFiles } from '../src/registry/render'
 import {
+  extractFictPackageDependencies,
   extractFictRegistryDependencies,
   extractFictRegistryExports,
   loadFictExampleSource,
@@ -71,6 +72,17 @@ import { format } from '@/lib/utils'
 export default function Demo() { return <ButtonGroup><Button>{format('Save')}</Button></ButtonGroup> }`
 
     expect(extractFictRegistryDependencies(source)).toEqual(['button', 'button-group'])
+  })
+
+  it('records validator package versions from actual imports and rejects private paths', () => {
+    const sample = `import { z } from 'zod'
+import * as v from 'valibot'
+// import { missing } from 'some-library'
+export default function Demo() { return null }`
+    expect(extractFictPackageDependencies(sample)).toEqual(['valibot@1.5.0', 'zod@^4.1.8'])
+    expect(() => validateFictExampleSource(sample)).not.toThrow()
+    expect(() => validateFictExampleSource(sample.replace("'zod'", "'zod/internal'"))).toThrow('non-registry')
+    expect(() => validateFictExampleSource(sample + "\nimport 'react'")).toThrow('non-registry')
   })
 
   it('tracks public hooks and checks their exports without admitting private files', () => {
