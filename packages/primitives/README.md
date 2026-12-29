@@ -39,3 +39,13 @@ form. An `Input` accepts freeform answers. Use `multiple` to combine them with
 fixed choices. Only selected, enabled answers appear in native `FormData`.
 Optional items can be explicitly skipped. Use `Previous`, `Skip`, `Next` and
 `Submit` to navigate, and a native reset button to restore defaults.
+
+## Combobox
+
+`createCombobox<T>(options)` from `@fictjs/shadcn-primitives/combobox` manages
+single or multiple selections, search, highlight movement and resets. Call it
+once in a Fict component. Register options with stable IDs and dispose the
+returned unregister callbacks when the options leave the tree. For objects,
+set `itemToStringLabel` for display, `itemToStringValue` for native form values
+and optionally `isItemEqualToValue` for custom equality. Controlled accessors
+remain authoritative when a parent rejects an edit.
