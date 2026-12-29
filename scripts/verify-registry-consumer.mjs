@@ -30,6 +30,10 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import forms = require('@fictjs/shadcn-form')
+    const model = forms.createForm({ defaultValues: { title: '' } })
+    model.setValue('title', 'Updated')
+    model.dispose()
     import chat = require('@fictjs/shadcn-chat')
     const initial: chat.ChatStatus = new chat.Chat().status
     import table = require('@fictjs/shadcn-table')
@@ -43,6 +47,12 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { createForm } from '@fictjs/shadcn-form'
+    const form = createForm({ defaultValues: { emails: [{ address: '' }] } })
+    const address: string = form.value('emails[0].address')
+    // @ts-expect-error the field is a string
+    form.setValue('emails[0].address', 42)
+    form.dispose()
     import { Chat, useChat } from '@fictjs/shadcn-chat'
     const initial = new Chat().messages
     import { FlexRender, useTable } from '@fictjs/shadcn-table'

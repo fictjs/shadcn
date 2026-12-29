@@ -48,6 +48,9 @@ importers:
       '@fictjs/shadcn-chat':
         specifier: workspace:*
         version: link:packages/chat
+      '@fictjs/shadcn-form':
+        specifier: workspace:*
+        version: link:packages/form
       '@fictjs/shadcn-primitives':
         specifier: workspace:*
         version: link:packages/primitives
@@ -81,6 +84,9 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
+      '@tanstack/form-core':
+        specifier: 1.20.0
+        version: 1.20.0
       '@tanstack/table-core':
         specifier: 9.0.0
         version: 9.0.0
@@ -187,6 +193,22 @@ importers:
       zod:
         specifier: ^4.1.8
         version: 4.3.6
+    devDependencies:
+      fict:
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/form:
+    dependencies:
+      '@tanstack/form-core':
+        specifier: 1.20.0
+        version: 1.20.0
     devDependencies:
       fict:
         specifier: ^0.40.0
@@ -1527,8 +1549,14 @@ packages:
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
+  '@tanstack/form-core@1.20.0':
+    resolution: {integrity: sha512-FGlKvcsusOf4756vtN1EoDI4h50r4/11eTcpF3NcnE04N/bSn2gP7cdhG6tYA0lJWzM9H1pNIzZ86uZ4MHB9eA==}
+
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
+  '@tanstack/store@0.7.7':
+    resolution: {integrity: sha512-xa6pTan1bcaqYDS9BDpSiS63qa6EoDkPN9RsRaxHuDdVDNntzq3xNwR5YKTU/V3SkSyC9T4YVOPh2zRQN0nhIQ==}
 
   '@tanstack/table-core@9.0.0':
     resolution: {integrity: sha512-IyKCc4D7d/+I9euQntlVDQ7lnilmFRKpIROBeI5/866adFy+65xWvCFPz76NZ5j2lXe/RFDvFVV7bfETmwHEMA==}
@@ -4251,7 +4279,13 @@ snapshots:
       postcss: 8.5.35
       tailwindcss: 4.3.5
 
+  '@tanstack/form-core@1.20.0':
+    dependencies:
+      '@tanstack/store': 0.7.7
+
   '@tanstack/store@0.11.3': {}
+
+  '@tanstack/store@0.7.7': {}
 
   '@tanstack/table-core@9.0.0':
     dependencies:
