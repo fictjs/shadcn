@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { execPath, stdout } from 'node:process'
+import { chdir, cwd as workingDirectory, execPath, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 
 import fict from '@fictjs/vite-plugin'
@@ -61,6 +61,18 @@ async function prepareConsumer() {
 
   const examples = path.join(cwd, 'src/examples')
   cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
+  // Compile and mount *every* installed block including legacy nested names.
+  // Type-only checks miss invalid reactive spreads and controls that fail during setup.
+  const blocks = listBuiltinBlockNames()
+  for (const name of blocks) {
+    const file = 'src/components/blocks/' + name + '.tsx'
+    const source = readFileSync(path.join(cwd, file), 'utf8')
+    const component = source.match(/^export function (\w+)\(/m)?.[1]
+    assert.ok(component, 'Block has no named root component: ' + name)
+    const alias = 'block-' + name.replaceAll('/', '-')
+    write(`src/examples/${alias}.tsx`, `export { ${component} as default } from '@/components/blocks/${name}'\n`)
+  }
+  stdout.write(`Installed ${blocks.length} standalone Fict blocks.\n`)
   const fixtures = path.join(root, 'scripts/fixtures')
   for (const file of readdirSync(fixtures).filter(file => /^registry-.*\.tsx$/.test(file))) {
     cpSync(path.join(fixtures, file), path.join(examples, file))
@@ -179,12 +191,16 @@ async function checkClient(names) {
   }
 }
 
+const previousDirectory = workingDirectory()
 try {
+  // Match a real project's working directory for Tailwind 4 source discovery.
+  chdir(cwd)
   checkPackageTypes()
   const names = await prepareConsumer()
   await checkSSR(names)
   await checkClient(names)
   stdout.write(`Verified ${names.length} Fict examples in Chromium.\n`)
 } finally {
+  chdir(previousDirectory)
   rmSync(cwd, { recursive: true, force: true })
 }
