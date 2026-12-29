@@ -166,4 +166,3 @@ export function createCombobox<T = string>(props: ComboboxOptions<T>) {
     clear() { commit([]); setQuery('', false) },
   }
 }
-
