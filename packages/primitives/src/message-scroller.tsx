@@ -147,8 +147,12 @@ function controller(props: MessageScrollerProviderProps) {
   function jump(id: string, options: MessageScrollerScrollOptions = {}) {
     const row = ids.get(id)
     if (!viewport || !row) {
+      // A restore before the first batch is a handled command. A typo in
+      // an existing transcript must not move the reader on some later append.
+      if (!row && rows.length) return false
       queued = { id, options }
-      return false
+      opened = true
+      return true
     }
     queued = null
     held = null

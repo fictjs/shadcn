@@ -53,9 +53,11 @@ export async function checkScroller(page, mount, example) {
   await expect.poll(top).toBe(360)
   await start.click()
   await expect.poll(top).toBe(0)
-  await page.getByText('Restore', { exact: true }).click()
+  const restore = page.getByText('Restore', { exact: true })
+  await restore.click()
+  await expect(restore).toHaveAttribute('data-handled', 'false')
   await add('future')
-  await expect.poll(top).toBe(880)
+  await expect.poll(top).toBe(0)
 
   // Refreshes from a history query can recreate every row, even when the
   // messages themselves have stable IDs. Preserve the current reading line.
@@ -73,4 +75,19 @@ export async function checkScroller(page, mount, example) {
   })
   await expect.poll(top).toBe(310)
   expect((await row('m4').boundingBox()).y).toBeCloseTo(reading.y)
+
+  // A restore issued before the first message arrives is queued instead.
+  await log.evaluate(node => node.querySelectorAll('[data-message-id]').forEach(item => item.remove()))
+  await expect(page.locator('output')).toHaveText('null|')
+  await restore.click()
+  await expect(restore).toHaveAttribute('data-handled', 'true')
+  await log.evaluate(node => {
+    for (const id of ['one', 'future', 'three', 'four', 'five', 'six']) {
+      const item = node.ownerDocument.createElement('div')
+      item.dataset.messageId = id
+      item.style.height = '60px'
+      node.insertBefore(item, node.querySelector('[data-message-scroller-spacer]'))
+    }
+  })
+  await expect.poll(top).toBe(60)
 }

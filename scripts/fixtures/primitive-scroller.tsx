@@ -22,7 +22,9 @@ function Transcript() {
       <Scroller.Button direction="start" behavior="instant" />
       <Scroller.Button direction="end" behavior="instant" />
       <button onClick={() => api.scrollToMessage('m4', { align: 'center' })}>Middle</button>
-      <button onClick={() => api.scrollToMessage('future')}>Restore</button>
+      <button onClick={event => {
+        event.currentTarget.dataset.handled = String(api.scrollToMessage('future'))
+      }}>Restore</button>
       <output>{snapshot()}</output>
     </Scroller.Root>
   )
