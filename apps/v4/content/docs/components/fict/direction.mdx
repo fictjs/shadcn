@@ -1,0 +1,63 @@
+---
+title: Direction
+description: Text direction and locale context shared with Radix primitives
+component: true
+---
+
+<ComponentPreview name="card-rtl" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add direction
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the runtime dependencies:</Step>
+
+```bash
+npm install @fictjs/radix-ui
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="direction" title="components/ui/direction.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DirectionProvider, useDirection, useLocale } from '@/components/ui/direction'
+
+function Greeting() {
+  const direction = useDirection()
+  const { locale } = useLocale()
+  return <p lang={locale} dir={direction()} class="rounded-md border p-4">مرحباً بكم</p>
+}
+
+export default function DirectionDemo() {
+  return <DirectionProvider locale="ar"><Greeting /></DirectionProvider>
+}
+```
+
+## Examples
+
+### Demo
+
+<ComponentPreview name="direction-demo" />

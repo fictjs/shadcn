@@ -23,3 +23,6 @@ describe('Menus, commands and navigation', () => {
 describe('Overlay composition', () => {
   it.each(['dialog', 'sheet', 'hover-card', 'popover', 'drawer', 'tooltip'] as const)('exposes the %s composition API', verifyModule)
 })
+describe('Responsive and internationalized layouts', () => {
+  it.each(['direction'] as const)('exposes the %s composition API', verifyModule)
+})

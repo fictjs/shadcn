@@ -205,7 +205,8 @@
     "dialog-rtl"
   ],
   "direction": [
-    "card-rtl"
+    "card-rtl",
+    "direction-demo"
   ],
   "drawer": [
     "drawer-demo",

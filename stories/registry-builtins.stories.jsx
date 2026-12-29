@@ -162,6 +162,7 @@ import * as ComponentModuleCommand from './generated/runtime/src/components/ui/c
 import * as ComponentModuleContextMenu from './generated/runtime/src/components/ui/context-menu.tsx'
 import * as ComponentModuleDataTable from './generated/runtime/src/components/ui/data-table.tsx'
 import * as ComponentModuleDialog from './generated/runtime/src/components/ui/dialog.tsx'
+import * as ComponentModuleDirection from './generated/runtime/src/components/ui/direction.tsx'
 import * as ComponentModuleDrawer from './generated/runtime/src/components/ui/drawer.tsx'
 import * as ComponentModuleDropdownMenu from './generated/runtime/src/components/ui/dropdown-menu.tsx'
 import * as ComponentModuleEmpty from './generated/runtime/src/components/ui/empty.tsx'
@@ -232,6 +233,7 @@ const liveModules = {
     'context-menu': ComponentModuleContextMenu,
     'data-table': ComponentModuleDataTable,
     'dialog': ComponentModuleDialog,
+    'direction': ComponentModuleDirection,
     'drawer': ComponentModuleDrawer,
     'dropdown-menu': ComponentModuleDropdownMenu,
     'empty': ComponentModuleEmpty,
@@ -453,6 +455,7 @@ export const ComponentCommand = createRegistryStory('component', 'command')
 export const ComponentContextMenu = createRegistryStory('component', 'context-menu')
 export const ComponentDataTable = createRegistryStory('component', 'data-table')
 export const ComponentDialog = createRegistryStory('component', 'dialog')
+export const ComponentDirection = createRegistryStory('component', 'direction')
 export const ComponentDrawer = createRegistryStory('component', 'drawer')
 export const ComponentDropdownMenu = createRegistryStory('component', 'dropdown-menu')
 export const ComponentEmpty = createRegistryStory('component', 'empty')
@@ -661,6 +664,7 @@ export const __namedExportsOrder = [
   'ComponentContextMenu',
   'ComponentDataTable',
   'ComponentDialog',
+  'ComponentDirection',
   'ComponentDrawer',
   'ComponentDropdownMenu',
   'ComponentEmpty',

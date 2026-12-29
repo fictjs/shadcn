@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction-demo",
+  "type": "registry:example",
+  "description": "Text direction and locale context shared with Radix primitives example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "direction"
+  ],
+  "files": [
+    {
+      "path": "src/examples/direction-demo.tsx",
+      "content": "import { DirectionProvider, useDirection, useLocale } from '@/components/ui/direction'\n\nfunction Greeting() {\n  const direction = useDirection()\n  const { locale } = useLocale()\n  return <p lang={locale} dir={direction()} class=\"rounded-md border p-4\">مرحباً بكم</p>\n}\n\nexport default function DirectionDemo() {\n  return <DirectionProvider locale=\"ar\"><Greeting /></DirectionProvider>\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

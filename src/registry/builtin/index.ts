@@ -1,3 +1,4 @@
+import { compositions } from './compositions'
 import { builtinBlocks as coreBuiltinBlocks } from './blocks'
 import { basicComponentRegistry } from './basic'
 import { dataComponentRegistry } from './data'
@@ -23,6 +24,7 @@ export const builtinComponents: RegistryEntry[] = [
   ...feedbackComponentRegistry,
   ...dataComponentRegistry,
   ...expandedComponentRegistry,
+  ...compositions,
 ]
 
 export const builtinRegistry: Record<string, RegistryEntry> = Object.fromEntries(
