@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
-import { registrySymbols } from './lib/registry-symbols.mjs'
+import { previewCards, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const root = path.resolve(argv[2])
@@ -21,6 +21,7 @@ function addModule(file, code) {
 }
 
 const blocks = new Set()
+const previews = {}
 for (const base of bases) {
   const baseDir = path.join(registry, base)
   for (const folder of ['ui', 'hooks', 'lib', 'components']) {
@@ -32,7 +33,13 @@ for (const base of bases) {
     }
   }
   for (const file of readdirSync(path.join(baseDir, 'blocks'), { withFileTypes: true })) {
-    if (file.isDirectory() && !file.name.startsWith('_')) blocks.add(file.name)
+    if (!file.isDirectory() || file.name.startsWith('_')) continue
+    blocks.add(file.name)
+    const entry = path.join(baseDir, 'blocks', file.name, 'index.tsx')
+    if (file.name.startsWith('preview') && existsSync(entry)) {
+      const names = previewCards(entry, readFileSync(entry, 'utf8'))
+      previews[file.name] = [...new Set([...(previews[file.name] ?? []), ...names])].sort()
+    }
   }
 }
 
@@ -66,6 +73,7 @@ const snapshot = {
   blocks: [...blocks].sort(),
   legacyBlocks: [...legacyBlocks].sort(),
   themes: [...themes].sort(),
+  previews,
 }
 const output = new URL('../test/fixtures/react-registry.json', import.meta.url)
 writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n')
