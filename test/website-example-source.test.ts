@@ -1418,3 +1418,9 @@ it('uses the chat building blocks in the live examples', () => {
   expectCuratedFamily('chat')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'chat', previewName: 'chat-demo' })).toContain("MessageScrollerProvider")
 })
+
+it('uses the theme-provider building blocks in the live examples', () => {
+  expectCuratedFamily('theme-provider')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'theme-provider', previewName: 'theme-provider-demo' })).toContain("useTheme()")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'theme-provider', previewName: 'mode-toggle' })).toContain("value=\"system\"")
+})

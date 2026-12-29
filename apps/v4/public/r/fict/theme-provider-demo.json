@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-provider-demo",
+  "type": "registry:example",
+  "description": "Light, dark and system preferences with storage and SSR support example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "theme-provider"
+  ],
+  "files": [
+    {
+      "path": "src/examples/theme-provider-demo.tsx",
+      "content": "import { ThemeProvider, useTheme } from '@/components/ui/theme-provider'\nimport { Button } from '@/components/ui/button'\n\nfunction ThemeButton() {\n  const theme = useTheme()\n  function toggle() {\n    theme.setTheme(theme.resolvedTheme() === 'dark' ? 'light' : 'dark')\n  }\n  return (\n    <Button variant=\"outline\" onClick={toggle}>Switch theme · {theme.resolvedTheme() ?? 'system'}</Button>\n  )\n}\n\nexport default function ThemeProviderDemoExample() {\n  return (\n    <ThemeProvider storageKey={null}>\n      <ThemeButton />\n    </ThemeProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

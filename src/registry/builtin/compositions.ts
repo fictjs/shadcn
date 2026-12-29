@@ -1,3 +1,5 @@
+import themeProviderSource from '../../../packages/themes/src/index.tsx?raw'
+import themeBootstrapSource from '../../../packages/themes/src/bootstrap.ts?raw'
 import createTanstackChatSource from '../../../templates/create-tanstack-chat.js?raw'
 import createTanstackChatTypes from '../../../templates/create-tanstack-chat.d.ts?raw'
 import tanstackChatSource from '../../../packages/tanstack-ai/src/index.ts?raw'
@@ -34,6 +36,9 @@ import directionSource from '../../../templates/direction.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
 
 export const compositions = [
+  componentSource('theme-provider', 'Light, dark and system preferences with storage and SSR support', themeProviderSource.replaceAll("'./bootstrap'", "'@/lib/theme-bootstrap'"), {
+    files: [sourceFile('{{libDir}}/theme-bootstrap.ts', themeBootstrapSource)],
+  }),
   componentSource('use-form-action', 'Abortable FormData submissions with pending, error and reset state', formActionSource, {
     path: '{{libDir}}/hooks/use-form-action.ts',
   }),

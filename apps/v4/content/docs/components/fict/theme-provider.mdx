@@ -1,0 +1,66 @@
+---
+title: Theme Provider
+description: Light, dark and system preferences with storage and SSR support
+component: true
+---
+
+<ComponentPreview name="theme-provider-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add theme-provider
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="theme-provider" title="components/ui/theme-provider.tsx" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ThemeProvider, useTheme } from '@/components/ui/theme-provider'
+import { Button } from '@/components/ui/button'
+
+function ThemeButton() {
+  const theme = useTheme()
+  function toggle() {
+    theme.setTheme(theme.resolvedTheme() === 'dark' ? 'light' : 'dark')
+  }
+  return (
+    <Button variant="outline" onClick={toggle}>Switch theme · {theme.resolvedTheme() ?? 'system'}</Button>
+  )
+}
+
+export default function ThemeProviderDemoExample() {
+  return (
+    <ThemeProvider storageKey={null}>
+      <ThemeButton />
+    </ThemeProvider>
+  )
+}
+```
+
+## Examples
+
+### Mode Toggle
+
+<ComponentPreview name="mode-toggle" />

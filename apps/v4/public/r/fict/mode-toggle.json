@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mode-toggle",
+  "type": "registry:example",
+  "description": "Light, dark and system preferences with storage and SSR support example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "theme-provider"
+  ],
+  "files": [
+    {
+      "path": "src/examples/mode-toggle.tsx",
+      "content": "import { ThemeProvider, useTheme } from '@/components/ui/theme-provider'\nimport { Button } from '@/components/ui/button'\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'\n\nfunction ModeToggle() {\n  const mode = useTheme()\n  function change(value: string) {\n    if (value === 'dark' || value === 'light' || value === 'system') mode.setTheme(value)\n  }\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Toggle theme\">\n          <span aria-hidden=\"true\" class=\"text-lg dark:hidden\">☀</span>\n          <span aria-hidden=\"true\" class=\"hidden text-lg dark:inline\">☾</span>\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuRadioGroup value={mode.theme()} onValueChange={change}>\n          <DropdownMenuRadioItem value=\"light\">Light</DropdownMenuRadioItem>\n          <DropdownMenuRadioItem value=\"dark\">Dark</DropdownMenuRadioItem>\n          <DropdownMenuRadioItem value=\"system\">System</DropdownMenuRadioItem>\n        </DropdownMenuRadioGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n\nexport default function ModeToggleExample() {\n  return (\n    <ThemeProvider storageKey=\"shadcn-mode-preview\">\n      <ModeToggle />\n    </ThemeProvider>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

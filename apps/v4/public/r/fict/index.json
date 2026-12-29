@@ -350,6 +350,11 @@
     "description": "Styled textarea"
   },
   {
+    "name": "theme-provider",
+    "type": "ui-component",
+    "description": "Light, dark and system preferences with storage and SSR support"
+  },
+  {
     "name": "time-picker",
     "type": "ui-component",
     "description": "Time input with native validation, minute and second precision"

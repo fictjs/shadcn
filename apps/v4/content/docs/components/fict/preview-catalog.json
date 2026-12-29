@@ -896,5 +896,9 @@
   ],
   "chat": [
     "chat-demo"
+  ],
+  "theme-provider": [
+    "theme-provider-demo",
+    "mode-toggle"
   ]
 }
