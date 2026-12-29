@@ -1273,3 +1273,9 @@ it('uses the form-rhf building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-rhf', previewName: 'form-rhf-password' })).toContain("<Progress")
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-rhf', previewName: 'form-rhf-array' })).toContain("<FormField class=\"grow\"")
 })
+
+it('uses the form-next building blocks in the live examples', () => {
+  expectCuratedFamily('form-next')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-next', previewName: 'form-next-demo' })).toContain("schema.safeParseAsync")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'form-next', previewName: 'form-next-complex' })).toContain("data.getAll('addons')")
+})

@@ -701,5 +701,9 @@
     "form-rhf-array",
     "form-rhf-complex",
     "form-rhf-password"
+  ],
+  "form-next": [
+    "form-next-demo",
+    "form-next-complex"
   ]
 }
