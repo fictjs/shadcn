@@ -21,6 +21,22 @@ npx @fictjs/shadcn@latest add button dialog input
 
 Generated files use Fict JSX and `@fictjs/radix-ui` 0.4. Import `src/styles/globals.css` in your application entry point to load Tailwind CSS 4 and the design tokens.
 
+## Configure Vite
+
+Map `@` to your source directory in Vite to match the default TypeScript alias. If you import `@fictjs/hooks`, add it to `optimizeDeps.exclude` and restart the dev server. With Vite 7.3.8 and the Fict 0.40.0 plugin, pre-bundling Hooks can leave derived values stale after a restart.
+
+```js
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite'
+import fict from '@fictjs/vite-plugin'
+
+export default defineConfig({
+  plugins: [fict()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  optimizeDeps: { exclude: ['@fictjs/hooks'] },
+})
+```
+
 ## Upgrade an existing project
 
 Keep `fict`, `@fictjs/runtime` and the Fict build tools on the same 0.39 release. Upgrade `@fictjs/radix-ui` to 0.4 and, if installed, `@fictjs/hooks` to 0.31. Run `fictcn init` to refresh the scaffold, then review `fictcn diff` before applying `fictcn update`. The CLI skips locally edited components. Run `fictcn doctor` to check your configuration.

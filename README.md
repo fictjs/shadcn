@@ -70,6 +70,24 @@ export default function App() {
 }
 ```
 
+### Vite development with Hooks
+
+Map `@` to the same source directory as the alias in `tsconfig.json`. If your app imports `@fictjs/hooks`, keep that package out of Vite's dependency pre-bundling. With Vite 7.3.8 and `@fictjs/vite-plugin` 0.40.0, a warm development server can lose the metadata for a derived value such as `const twice = counter.count() * 2`. The count updates but the derived text stays at its initial value.
+
+Merge these settings into `vite.config.mjs` and restart the development server. Omit the `optimizeDeps` entry if you do not import Hooks.
+
+```js
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite'
+import fict from '@fictjs/vite-plugin'
+
+export default defineConfig({
+  plugins: [fict()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  optimizeDeps: { exclude: ['@fictjs/hooks'] },
+})
+```
+
 ## Upgrading from 0.4.2
 
 Update the dependencies in your Fict app first. Keep all direct Fict runtime, compiler, SSR and Vite plugin dependencies on the same 0.39 release. If the app uses `@fictjs/hooks`, upgrade it to 0.31.
