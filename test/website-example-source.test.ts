@@ -88,6 +88,33 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expect([...coveredFamilies].sort()).toEqual(Object.keys(previewCatalog).sort())
   })
 
+  it('shows messaging, code and form interactions with the exported compound parts', () => {
+    expectCuratedFamily('attachment')
+    expectCuratedFamily('bubble')
+    expectCuratedFamily('code-block')
+    expectCuratedFamily('marker')
+    expectCuratedFamily('message')
+    expectCuratedFamily('message-scroller')
+    expectCuratedFamily('questionnaire')
+    expectCuratedFamily('trace')
+    const demos = {
+      attachment: ['<AttachmentTrigger', 'aria-pressed={details}', 'removed = true'],
+      bubble: ['<Bubble align="end"', '<BubbleReactions>'],
+      'code-block': ['<CodeBlockCopyButton value={value}', 'language="ts" lineNumbers'],
+      marker: ['<Marker variant="separator"', '<MarkerIcon>'],
+      message: ['<MessageAvatar>', '<Bubble align="end"', '<MessageFooter>Delivered'],
+      'message-scroller': ['<MessageScrollerProvider autoScroll', '<MessageScrollerButton direction="start"', '<MessageScrollerButton />'],
+      questionnaire: ['<QuestionnaireProgress', '<QuestionnaireItem name="goal"', '<QuestionnaireSubmit'],
+      trace: ['<TraceCollapsibleContent>', '<TraceLine status="running"', '<TraceLine status="pending"'],
+    }
+    for (const [family, markers] of Object.entries(demos)) {
+      const source = loadFictExampleSource({
+        exampleRoot: repositoryExampleRoot, componentName: family, previewName: family + '-demo',
+      })
+      for (const marker of markers) expect(source, family).toContain(marker)
+    }
+  })
+
   it('allows public Fict macros without allowing internal or unrelated packages', () => {
     const example = "import { $state } from 'fict'\nexport default function Demo() { return $state(1) }"
     expect(() => validateFictExampleSource(example)).not.toThrow()
@@ -1072,6 +1099,7 @@ export default function Demo() { return <ButtonGroup><Button>{format('Save')}</B
     expectCuratedFamily('field')
     const loadField = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'field', previewName })!
     const markers: Record<string, string> = {
+      'field-errors': '<FieldError errors={[...errors, errors[0]]} />',
       'field-demo': '<FieldLegend>Payment Method</FieldLegend>',
       'field-input': 'Choose a unique username for your account.',
       'field-textarea': 'Your feedback helps us improve...',
