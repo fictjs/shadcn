@@ -5,6 +5,7 @@ export async function checkModalSlots(page, mount, example) {
   const host = page.locator('#host')
   const trigger = page.getByRole('button', { name: 'Review changes' })
   await expect(trigger).toHaveAttribute('data-slot', 'alert-dialog-trigger')
+  const original = await trigger.elementHandle()
   await trigger.click()
   const dialog = page.getByRole('alertdialog', { name: 'Apply changes?' })
   await expect(dialog).toHaveAttribute('data-size', 'sm')
@@ -23,6 +24,8 @@ export async function checkModalSlots(page, mount, example) {
   await action.press('Enter')
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
+  expect(await trigger.evaluate((node, before) => node === before, original)).toBe(true)
+  await original.dispose()
   await expect(host).toHaveText('closed')
 
   const open = page.getByRole('button', { name: 'Open in owner' })

@@ -1,5 +1,6 @@
 import { createRef, onCleanup } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogPortal, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import {
@@ -24,7 +25,7 @@ export default function ModalSlots() {
       <output id="host">{hosts()}</output>
       <button type="button" onClick={() => host(sheet.current)}>Read panel ref</button>
       <AlertDialog>
-        <AlertDialogTrigger>Review changes</AlertDialogTrigger>
+        <AlertDialogTrigger asChild><Button>Review changes</Button></AlertDialogTrigger>
         <AlertDialogContent ref={host} size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia>!</AlertDialogMedia>

@@ -98,14 +98,16 @@ function RenderButton(props: RenderButtonProps) {
   )
 }
 
-// Keep each ref type paired with its rendering target after destructuring.
-function splitButtonProps(props: DefaultButtonProps) {
-  if (props.asChild) {
-    const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-    return { asChild, className, variant, size, rest }
-  }
+// Choose a host without reading the forwarded attributes. Branching on
+// a rest spread would remount the focused node on each aria-expanded change.
+function NativeButton(props: Extract<DefaultButtonProps, { asChild?: false }>) {
   const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-  return { asChild, className, variant, size, rest }
+  return <button class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size} {...rest} />
+}
+
+function SlottedButton(props: Extract<DefaultButtonProps, { asChild: true }>) {
+  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
+  return <Slot.Root class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size} {...rest} />
 }
 
 export function Button(props: DefaultButtonProps): JSX.Element
@@ -113,12 +115,8 @@ export function Button(props: RenderButtonProps): JSX.Element
 export function Button(props: ButtonProps): JSX.Element
 export function Button(props: ButtonProps) {
   if ('render' in props) return <RenderButton {...props} />
-  const { asChild, className, variant, size, rest } = splitButtonProps(props)
-  const classValue = cn(buttonVariants({ variant, size }), className)
-  if (asChild) {
-    return <Slot.Root class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
-  }
-  return <button class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
+  if (props.asChild) return <SlottedButton {...props} />
+  return <NativeButton {...props} />
 }
 
 export { buttonVariants }
