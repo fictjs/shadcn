@@ -40,7 +40,7 @@ export function Markdown(props: MarkdownProps) {
     <MarkdownPrimitive
       {...rest}
       components={custom ?? (controls ? components : undefined)}
-      class={cn(
+      class={props.typeset ? className : cn(
         'cn-markdown w-full min-w-0 space-y-3 overflow-hidden text-sm leading-6 [overflow-wrap:anywhere]',
         '[&_h1]:text-xl [&_h2]:text-lg [&_h3]:text-base [&_:is(h1,h2,h3,h4,h5,h6)]:font-semibold',
         '[&_blockquote]:border-s-2 [&_blockquote]:ps-3 [&_blockquote]:italic [&_a]:underline [&_a]:underline-offset-4',

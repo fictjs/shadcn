@@ -16,6 +16,8 @@ export interface MarkdownCodeProps {
 }
 
 export interface MarkdownOptions {
+  /** Use the optional Typeset stylesheet on the Markdown root and scroll wide tables. */
+  typeset?: boolean
   mode?: 'static' | 'streaming'
   allowImages?: boolean
   identifierPrefix?: string
@@ -150,7 +152,8 @@ export function renderMarkdown(value: string, options: MarkdownOptions = {}): Fi
             children: cell.children.map(render),
           })),
         }))
-        return jsx('div', { 'data-slot': 'markdown-table', children: jsx('table', {
+        const wrapper = options.typeset ? { class: 'typeset-scroll' } : { 'data-slot': 'markdown-table' }
+        return jsx('div', { ...wrapper, children: jsx('table', {
           children: [jsx('thead', { children: rows[0] }), jsx('tbody', { children: rows.slice(1) })],
         }) })
       }
@@ -178,7 +181,10 @@ export function Markdown(props: MarkdownProps): FictNode {
   const unique = useId()
   return jsx('div', {
     'data-slot': 'markdown',
-    class: prop(() => props.className ?? props.class),
+    class: prop(() => {
+      const name = props.className ?? props.class
+      return props.typeset ? name ? 'typeset ' + name : 'typeset' : name
+    }),
     dir: prop(() => props.dir),
     'aria-busy': prop(() => props.isAnimating),
     children: reactive(() => {
@@ -187,6 +193,7 @@ export function Markdown(props: MarkdownProps): FictNode {
         identifierPrefix: props.identifierPrefix ?? unique(),
         mode: props.mode ?? (props.isAnimating ? 'streaming' : 'static'),
         allowImages: props.allowImages,
+        typeset: props.typeset,
         components: props.components,
       })
     }),

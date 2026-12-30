@@ -75,6 +75,7 @@ import { checkBubbleSamples } from './bubble-samples-browser.mjs'
 import { checkAttachmentSamples } from './attachment-samples-browser.mjs'
 import { checkCodeSamples } from './code-samples-browser.mjs'
 import { checkMarkdown } from './markdown-browser.mjs'
+import { checkMarkdownTypeset } from './markdown-typeset-browser.mjs'
 import { checkLegacyForms } from './legacy-forms-browser.mjs'
 import { checkFormActions } from './form-actions-browser.mjs'
 import { checkFormController } from './form-controller-browser.mjs'
@@ -248,6 +249,7 @@ export async function checkBrowserExamples(url, names) {
     await checkAttachmentSamples(page, mount)
     await checkCodeSamples(page, mount)
     await checkMarkdown(page, mount)
+    await checkMarkdownTypeset(page, mount, 'registry-markdown-typeset')
     await checkLegacyForms(page, mount)
     await checkFormActions(page, mount)
     await checkFormController(page, mount)

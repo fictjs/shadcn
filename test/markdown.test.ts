@@ -8,6 +8,14 @@ function html(value: string, options?: MarkdownOptions) {
 }
 
 describe('Markdown rendering', () => {
+  it('opts into Typeset table overflow only when requested', () => {
+    const table = 'Name | Status\n--- | ---\nBuild | Ready'
+    expect(html(table)).toContain('data-slot="markdown-table"')
+    const docs = html(table, { typeset: true })
+    expect(docs).toContain('class="typeset-scroll"><table>')
+    expect(docs).not.toContain('data-slot="markdown-table"')
+  })
+
   it('renders GFM and resolves references and footnotes without injecting markup', () => {
     const result = html([
       '## Notes', '', '~~old~~ and **new**[^1]', '',
