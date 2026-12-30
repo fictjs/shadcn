@@ -33,6 +33,12 @@ import { getBuiltinExample } from '../src/registry/examples'
 import { main } from '../src/cli/main'
 import { getBuiltinBlock, getBuiltinComponent, getBuiltinTheme } from '../src/registry'
 
+async function runCreateCommand(line: string) {
+  const argv = line.split(' ')
+  expect(argv[0]).toBe('fictcn')
+  await main(['node', ...argv])
+}
+
 describe('CLI main command routing', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -147,11 +153,7 @@ describe('CLI main command routing', () => {
       const font = createFontOptions[index % createFontOptions.length].name
       const lines = buildCreateInstallCommand(item, name, font).split('\n')
       expect(lines).toHaveLength(3)
-      for (const line of lines) {
-        const args = line.split(' ')
-        expect(args.splice(0, 3)).toEqual(['pnpm', 'dlx', '@fictjs/shadcn@latest'])
-        await main(['node', 'fictcn', ...args])
-      }
+      for (const line of lines) await runCreateCommand(line)
       expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({ font }))
       expect(mocked.runThemeApply).toHaveBeenCalledWith(expect.objectContaining({ themes: [name] }))
       if (component || example) {
@@ -166,7 +168,7 @@ describe('CLI main command routing', () => {
     const design = readCreateDesign(new URLSearchParams({ preset: name, rtl: 'true', pointer: 'true' }))
     const lines = buildCreateInstallCommand(createCatalog.component[0], 'theme-default', 'inter', design).split('\n')
     expect(lines).toHaveLength(2)
-    for (const line of lines) await main(['node', 'fictcn', ...line.split(' ').slice(3)])
+    for (const line of lines) await runCreateCommand(line)
     expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({ preset: code, rtl: true, pointer: true }))
     expect(mocked.runThemeApply).not.toHaveBeenCalled()
     expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: ['button'] }))
