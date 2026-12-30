@@ -32,7 +32,7 @@ function PaginationBasic() {
   return (
     <Example title="Basic">
       <Pagination>
-        <PaginationContent>
+        <PaginationContent class="max-sm:flex-wrap max-sm:justify-center max-sm:**:data-[slot=pagination-link]:size-8 max-sm:**:data-[slot=pagination-link]:p-0">
           <PaginationItem>
             <PaginationPrevious href="#" />
           </PaginationItem>
@@ -63,7 +63,7 @@ function PaginationSimple() {
   return (
     <Example title="Simple">
       <Pagination>
-        <PaginationContent>
+        <PaginationContent class="max-sm:flex-wrap max-sm:justify-center max-sm:**:data-[slot=pagination-link]:size-8 max-sm:**:data-[slot=pagination-link]:p-0">
           <PaginationItem>
             <PaginationLink href="#">1</PaginationLink>
           </PaginationItem>
@@ -89,8 +89,8 @@ function PaginationSimple() {
 
 function PaginationIconsOnly() {
   return (
-    <Example title="With Select" containerClassName="col-span-2">
-      <div class="flex items-center justify-between gap-4">
+    <Example title="With Select" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <Field orientation="horizontal" class="w-fit">
           <FieldLabel for="select-rows-per-page">Rows per page</FieldLabel>
           <Select defaultValue="25">
@@ -108,7 +108,7 @@ function PaginationIconsOnly() {
           </Select>
         </Field>
         <Pagination class="mx-0 w-auto">
-          <PaginationContent>
+          <PaginationContent class="max-sm:flex-wrap max-sm:justify-center max-sm:**:data-[slot=pagination-link]:size-8 max-sm:**:data-[slot=pagination-link]:p-0">
             <PaginationItem>
               <PaginationPrevious href="#" />
             </PaginationItem>
