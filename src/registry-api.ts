@@ -3,7 +3,7 @@ import {
   RegistryError, RegistryFetchError, RegistryForbiddenError, RegistryGoneError, RegistryInvalidNamespaceError,
   RegistryItemNotFoundError, RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError,
   RegistryNotFoundError, RegistryParseError, RegistryUnauthorizedError, RegistryValidationError, RegistriesIndexParseError,
-  isBuiltinNamespace, isRegistryNamespace, isRegistryItemName, registriesSchema, registryDirectory, registryItemSchema,
+  gitHubItemAddress, parseGitHubRegistry, isBuiltinNamespace, isRegistryNamespace, isRegistryItemName, registriesSchema, registryDirectory, registryItemSchema,
   registryResolvedItemsTreeSchema, registrySchema, searchResultsSchema, siteUrl,
   type Registry, type RegistryItem, type RegistryItemFile,
 } from '../packages/registry/src'
@@ -87,7 +87,7 @@ export async function getRegistriesIndex(options?: { useCache?: boolean }) {
 
 export async function getRegistry(name: string, options: RegistryApiOptions & { searchParams?: RegistrySearchParams } = {}): Promise<Registry> {
   const registry = name.startsWith('@') ? name.replace(/\/registry$/, '') : name
-  if (registry !== 'builtin' && !isRegistryNamespace(registry) && !/^(?:file|https?):\/\//.test(registry)) {
+  if (registry !== 'builtin' && !parseGitHubRegistry(registry) && !isRegistryNamespace(registry) && !/^(?:file|https?):\/\//.test(registry)) {
     throw new RegistryInvalidNamespaceError(name)
   }
   return withProject(options, async (client, project) => {
@@ -164,11 +164,13 @@ export interface SearchRegistriesOptions extends RegistryApiOptions, RegistrySea
 
 function sourceLabel(source: string) {
   if (source === 'builtin') return '@fict'
-  return isRegistryNamespace(source) || validateItemAddress(source) ? source : publicRegistry(source)
+  return parseGitHubRegistry(source) || isRegistryNamespace(source) || validateItemAddress(source) ? source : publicRegistry(source)
 }
 
 function addArgument(source: string, name: string, manifest?: string) {
   if (!isRegistryItemName(name)) throw new RegistryValidationError('Invalid registry item name.')
+  const github = parseGitHubRegistry(source)
+  if (github) return gitHubItemAddress(github, name)
   if (isRegistryNamespace(source)) return source + '/' + name
   if (!validateItemAddress(source)) return name
   const url = new URL(source)

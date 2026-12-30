@@ -69,7 +69,7 @@
     "registryItems": {
       "type": "object",
       "propertyNames": { "pattern": "^[\\w-]+(?:\\.[\\w-]+)*(?:/[\\w-]+(?:\\.[\\w-]+)*)*$" },
-      "additionalProperties": { "type": "string", "pattern": "^((?:https?|file)://[^?#]+|\\./.+\\.json)$" }
+      "additionalProperties": { "type": "string", "pattern": "^((?:https?|file)://[^?#]+|\\./.+\\.json|[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+/[\\w./-]+(?:#[^\\s#]+)?)$" }
     },
     "registries": {
       "type": "object",

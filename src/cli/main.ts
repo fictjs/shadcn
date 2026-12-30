@@ -1,6 +1,8 @@
 import { Command, Option } from 'commander'
 import packageJson from '../../package.json'
 
+import { parseGitHubRegistry } from '../../packages/registry/src/github'
+import { getBuiltinBlock } from '../registry'
 import { registerRegistry } from './registry'
 import { registerPreset } from './preset'
 import { designOptions, selectedDesign } from './design'
@@ -276,12 +278,12 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('list')
     .description('List registry entries')
-    .argument('[registries...]', 'Project namespaces or registry URLs')
+    .argument('[registries...]', 'Project namespaces or registry URLs or owner/repository[#ref]')
     .option('-t, --type <type>', 'components | blocks | themes | examples | fonts | all or a search type', 'all')
     .option('-q, --query <query>', 'Filter by name or description')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
-    .option('--registry <registry>', 'Registry source (builtin, @namespace or URL)')
+    .option('--registry <registry>', 'Registry source (builtin, @namespace, owner/repository[#ref] or URL)')
     .option('--json', 'Output as JSON')
     .action(async (registries: string[], options) => {
       const types: Record<string, string> = { components: 'ui,component,hook,lib,item,file,page', blocks: 'block', themes: 'theme', examples: 'example', fonts: 'font', all: '' }
@@ -306,15 +308,16 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('search')
     .description('Search registry entries')
-    .argument('[sources...]', 'Search terms, project namespaces or registry URLs')
+    .argument('[sources...]', 'Search terms, project namespaces or registry URLs or owner/repository[#ref]')
     .option('-q, --query <query>', 'Search by item name or description')
     .option('-t, --type <types>', 'Filter by comma-separated ui, component, hook, lib, item, file, page, example, block, base, style, font or theme types')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
     .option('--json', 'Output search results and pagination as JSON')
-    .option('--registry <registry>', 'Registry source (builtin, @namespace or URL)')
+    .option('--registry <registry>', 'Registry source (builtin, @namespace, owner/repository[#ref] or URL)')
     .action(async (sources: string[], options) => {
-      const isAddress = (value: string) => /^@[\w-]+$|^(?:https?|file):\/\//.test(value)
+      const isAddress = (value: string) => /^@[\w-]+$|^(?:https?|file):\/\//.test(value) ||
+        (!getBuiltinBlock(value) && parseGitHubRegistry(value) !== undefined)
       const registries = sources.filter(isAddress)
       const query = sources.filter(value => !isAddress(value)).join(' ') || undefined
       const output = await runSearchFromRegistry(options.query ?? query ?? '', {

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { gitHubItemAddress, githubRegistrySession, parseGitHubItem, parseGitHubRegistry } from '../../packages/registry/src/github'
 import { registrySchemaUrl } from '../../packages/registry/src/urls'
 import { registryItemTypeSchema, registryPaginationSchema, type Registry } from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
@@ -211,15 +212,45 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   const plain: string[] = []
   const originals = new Set(options.names)
   const pending = new Set(originals)
+  const github = new Map<string, ReturnType<typeof githubRegistrySession>>()
   const configured = (name: string) => config.registryItems && Object.hasOwn(config.registryItems, name)
     ? config.registryItems[name] : undefined
   for (const input of pending) {
-    const explicit = originals.has(input) && !options.namedOnly && !configured(input) && isItemAddress(input)
+    const supplied = originals.has(input) && !options.namedOnly && !configured(input)
+    // Three-segment names can also belong to a custom catalog. Only interpret
+    // explicit shorthand against the built-in registry, never names from a lock.
+    const directInput = supplied && (isItemAddress(input) || source === 'builtin' && !builtinLibrary[input] && parseGitHubItem(input))
+    const explicit = Boolean(directInput)
     const addressInput = explicit ? input : configured(input)
     if (!addressInput) {
       if (originals.has(input)) requestedNames.push(input)
       if (input.startsWith('@')) qualified.push(input)
       else plain.push(input)
+      continue
+    }
+    const githubItem = parseGitHubItem(addressInput)
+    if (githubItem) {
+      const { item, registry: name } = githubItem
+      if (!explicit && item !== input) throw new Error('Expected a matching GitHub registry item name.')
+      if (originals.has(input)) requestedNames.push(item)
+      if (addresses.get(item) === addressInput) continue
+      const session = github.get(name) ?? githubRegistrySession(name)
+      github.set(name, session)
+      for (const entry of await session.items([item])) {
+        const address = gitHubItemAddress(session.source, entry.name)
+        const stored = addresses.get(entry.name) ?? configured(entry.name)
+        if (stored && stored !== address) throw new Error('Conflicting registry sources for ' + entry.name + '.')
+        if (entry.files?.some(file => typeof file.content !== 'string')) throw new Error('Missing GitHub source file.')
+        const result = await normalizeRemoteEntry(entry, {
+          requireFiles: options.requireFiles, registryUrl: 'https://raw.githubusercontent.com/',
+        })
+        if (!result) throw new Error('Invalid registry item ' + entry.name + '.')
+        addresses.set(entry.name, address)
+        direct.set(entry.name, { ...result, source: address })
+        for (const child of result.registryDependencies) {
+          if (!direct.has(child) && configured(child)) pending.add(child)
+        }
+      }
       continue
     }
     const { address, url } = itemAddress(addressInput, options.cwd ?? process.cwd())
@@ -249,7 +280,13 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   }
   let catalog: RemoteCatalog | undefined
   let entries: RegistryEntry[] = []
-  if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
+  if (!options.requireFiles && parseGitHubRegistry(source)) {
+    const raw = await githubRegistrySession(source).catalog()
+    catalog = parseCatalog(raw)
+    entries = await normalizeRemoteEntries(catalog.entries, {
+      requireFiles: false, registryUrl: 'https://raw.githubusercontent.com/',
+    })
+  } else if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
     const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS, options.search)
     catalog = parseCatalog(payload)
     const items = await normalizeRemoteEntries(catalog.entries, { requireFiles: false, registryUrl: url })

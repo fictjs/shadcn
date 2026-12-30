@@ -52,7 +52,7 @@ export async function projectRegistry(cwd: string) {
   }
 
   async function view(items: string[]) {
-    return runView({ cwd: root, items: validate(items) })
+    return runView({ cwd: root, items: validate(items), namedOnly: true })
   }
 
   async function examples(options: { query: string; registries?: string[] }) {

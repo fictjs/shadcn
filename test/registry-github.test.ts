@@ -1,3 +1,10 @@
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { runDiff, runUpdate, runView, runAdd, loadConfig } from '../src'
+import { main } from '../src/cli/main'
+import { projectRegistry } from '../src/mcp/registry'
+import { getRegistry, searchRegistries } from '../src/registry-api'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   githubRegistrySession, parseGitHubItem, parseGitHubRegistry, gitHubItemAddress,
@@ -102,4 +109,52 @@ it('reports escaping paths and cycles without opening any other URL or local pat
   expect(report.valid).toBe(false)
   expect(report.diagnostics).toHaveLength(3)
   expect(read).toHaveBeenCalledTimes(1)
+})
+
+it('supports the same GitHub source in search, validation, view, add, diff and update', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-github-'))
+  try {
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    const source = 'studio/ui#release/v1'
+    const address = 'studio/ui/cards/order#release/v1'
+    const calls = fixture()
+    vi.stubGlobal('fetch', calls)
+    const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+    const args = ['node', 'fictcn', '-c', cwd]
+    await main([...args, 'search', source, '--query', 'order', '--json'])
+    expect(JSON.parse(output.mock.calls.at(-1)![0]).items[0].name).toBe('cards/order')
+    const result = await searchRegistries([source], { cwd, query: 'order' })
+    expect(result.items[0].addCommandArgument).toBe(address)
+    expect((await getRegistry(source, { cwd })).items[0].files?.[0].content).toBeUndefined()
+    await expect(main([...args, 'registry', 'validate', source, '--json'])).rejects.toThrow('Registry validation failed')
+    expect(JSON.parse(output.mock.calls.at(-1)![0]).diagnostics[0].filePath).toBe('parts/unrelated.tsx')
+    const items = ['cards/order']
+    const view = await runView({ cwd, registry: source, items, dependencies: true })
+    expect(view.map(item => item.name)).toEqual(['price', 'button', 'cards/order'])
+    const file = path.join(cwd, 'src/components/ui/order entry.tsx')
+    calls.mockClear()
+    await runAdd({ cwd, components: [address, 'studio/ui/price#release/v1'], skipInstall: true })
+    expect(calls).toHaveBeenCalledTimes(5)
+    expect((await loadConfig(cwd)).registryItems).toEqual({ 'cards/order': address, price: 'studio/ui/price#release/v1' })
+    expect(await readFile(file, 'utf8')).toContain('edition = 1')
+    expect((await runDiff({ cwd })).changed).toEqual([])
+    vi.stubGlobal('fetch', fixture(2))
+    expect((await runDiff({ cwd })).changed).toEqual(items)
+    await runUpdate({ cwd, skipInstall: true })
+    expect(await readFile(file, 'utf8')).toContain('edition = 2')
+    expect((await runDiff({ cwd })).changed).toEqual([])
+  } finally {
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
+
+it('does not turn builtin block queries or unconfigured MCP paths into GitHub network requests', async () => {
+  const request = vi.fn()
+  vi.stubGlobal('fetch', request)
+  const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+  await main(['node', 'fictcn', 'search', 'auth/login-form'])
+  expect(output.mock.calls.at(-1)![0]).toContain('auth/login-form')
+  const registry = await projectRegistry(process.cwd())
+  await expect(registry.view(['studio/ui/price'])).rejects.toThrow()
+  expect(request).not.toHaveBeenCalled()
 })

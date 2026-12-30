@@ -1,11 +1,13 @@
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { parseGitHubItem } from '../../packages/registry/src/github'
 import { isRegistryItemName } from '../../packages/registry/src/namespace'
 import { resolvePathWithinRoot } from '../core/io'
 
 // Display the origin only. Paths and query parameters can carry private tokens.
 export function publicRegistry(value: string) {
   if (value === 'builtin') return value
+  if (parseGitHubItem(value)) return 'https://github.com'
   if (value.startsWith('./')) return 'file:'
   try {
     const url = new URL(value)
@@ -20,7 +22,9 @@ export function isItemAddress(input: string) {
 }
 
 export function validateItemAddress(input: unknown): input is string {
-  if (typeof input !== 'string' || !isItemAddress(input)) return false
+  if (typeof input !== 'string') return false
+  if (parseGitHubItem(input)) return true
+  if (!isItemAddress(input)) return false
   if (input.startsWith('./')) return !input.includes('\\') && !input.split('/').includes('..')
   try {
     const url = new URL(input)
@@ -34,7 +38,7 @@ export function validateItemAddress(input: unknown): input is string {
 export function assertRegistryItems(input: unknown): asserts input is Record<string, string> {
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !Object.entries(input).every(([key, value]) => isRegistryItemName(key) && validateItemAddress(value))) {
-    throw new Error('Expected registryItems to map item names to local JSON files or public manifest URLs.')
+    throw new Error('Expected registryItems to map item names to local JSON files, GitHub items or public manifest URLs.')
   }
 }
 
