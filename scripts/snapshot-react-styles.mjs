@@ -86,4 +86,8 @@ function write(name, data) {
   writeFileSync(new URL('../packages/styles/src/' + name, import.meta.url), JSON.stringify(data, null, 2) + '\n')
 }
 write('catalog.json', styles)
-write('classes.json', Object.fromEntries(styles.map(({ name }) => [name, readRules(name)])))
+const maps = Object.fromEntries(styles.map(({ name }) => [name, readRules(name)]))
+write('classes.json', maps)
+const translucent = new Set(Object.values(maps).map(map => map['cn-menu-translucent']))
+if (translucent.size !== 1 || !translucent.values().next().value) throw new Error('Expected a shared menu treatment.')
+write('menu.json', { translucent: maps.vega['cn-menu-translucent'] })

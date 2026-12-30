@@ -1,6 +1,6 @@
 import { parse } from '@babel/parser'
 import { expect, it } from 'vitest'
-import { createStyleMap, transformDirection, transformStyle } from '../src/utils'
+import { createStyleMap, transformDirection, transformStyle, transformFont, transformMenu } from '../src/utils'
 
 it('collects multiple apply rules, nested subjects, repeated selectors and variants', () => {
   expect(createStyleMap(`
@@ -53,3 +53,23 @@ it('escapes generated literal delimiters and keeps Tailwind selectors readable',
   expect(parsed.errors).toHaveLength(0)
   expect(transformDirection(output)).toContain('[&>span]:ms-4')
 })
+
+it('applies supported font markers while retaining the component label', () => {
+  const source = '<h1 class="cn-font-heading text-lg">cn-font-heading</h1>'
+  expect(transformFont(source)).toBe('<h1 class="text-lg">cn-font-heading</h1>')
+  expect(transformFont(source, { supportedFontMarkers: ['cn-font-heading'] }))
+    .toBe('<h1 class="font-heading text-lg">cn-font-heading</h1>')
+})
+
+it.each(['default', 'default-translucent', 'inverted', 'inverted-translucent'] as const)(
+  'composes the %s menu with local overrides', menuColor => {
+    const source = '<Menu class={cn("cn-menu-target cn-menu-translucent bg-black", props.class)} />'
+    const result = transformMenu(source, { menuColor })
+    expect(result.includes('dark')).toBe(menuColor.startsWith('inverted'))
+    expect(result.includes('before:backdrop-blur-2xl')).toBe(menuColor.endsWith('translucent'))
+    expect(result).not.toContain('cn-menu')
+    expect(result).toContain('bg-black')
+    expect(result).not.toContain('bg-popover')
+    expect(transformMenu(result, { menuColor })).toEqual(result)
+  },
+)
