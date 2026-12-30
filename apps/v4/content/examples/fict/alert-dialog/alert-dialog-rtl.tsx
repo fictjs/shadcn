@@ -1,6 +1,7 @@
 import { $state } from 'fict'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { BluetoothIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: [
@@ -16,10 +17,6 @@ const translations = {
     ['Show Dialog (sm)', 'Allow accessory to connect?', 'Do you want to allow the USB accessory to connect to this device?', "Don't allow", 'Allow', true],
   ],
 } as const
-
-function BluetoothIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 7 10 10-5 4V3l5 4L7 17" /></svg>
-}
 
 export default function AlertDialogRtlExample() {
   let language = $state<keyof typeof translations>('ar')

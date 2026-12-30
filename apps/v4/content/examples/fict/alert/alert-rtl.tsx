@@ -1,5 +1,6 @@
 import { $state } from 'fict'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { CheckCircle2Icon, InfoIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: [
@@ -43,8 +44,9 @@ export default function AlertRtlExample() {
         <option value="en">English</option>
       </select>
       <div class="grid gap-4" dir={direction()}>
-        {translations[language].map(([title, description]) => (
+        {translations[language].map(([title, description], index) => (
           <Alert key={title}>
+            {index === 0 ? <CheckCircle2Icon /> : <InfoIcon />}
             <AlertTitle>{title}</AlertTitle>
             <AlertDescription>{description}</AlertDescription>
           </Alert>

@@ -5,12 +5,13 @@
   "description": "Avatar primitives with badges, sizes, and groups example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "avatar"
+    "avatar",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/avatar-badge-icon.tsx",
-      "content": "import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\n\nfunction PlusIcon() {\n  return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" /></svg>\n}\n\nexport default function AvatarBadgeIconExample() {\n  return <Avatar><AvatarImage class=\"grayscale\" src=\"https://github.com/pranathip.png\" alt=\"@pranathip\" /><AvatarFallback>PP</AvatarFallback><AvatarBadge><PlusIcon /></AvatarBadge></Avatar>\n}\n",
+      "content": "import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { PlusIcon } from '@/lib/example-icons'\n\nexport default function AvatarBadgeIconExample() {\n  return <Avatar><AvatarImage class=\"grayscale\" src=\"https://github.com/pranathip.png\" alt=\"@pranathip\" /><AvatarFallback>PP</AvatarFallback><AvatarBadge><PlusIcon /></AvatarBadge></Avatar>\n}\n",
       "type": "registry:page",
       "target": "src/examples/avatar-badge-icon.tsx"
     }

@@ -5,12 +5,13 @@
   "description": "Avatar primitives with badges, sizes, and groups example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "avatar"
+    "avatar",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/avatar-group-count-icon.tsx",
-      "content": "import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'\n\nfunction PlusIcon() {\n  return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" /></svg>\n}\n\nexport default function AvatarGroupCountIconExample() {\n  return (\n    <AvatarGroup class=\"grayscale\">\n      <Avatar><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/maxleiter.png\" alt=\"@maxleiter\" /><AvatarFallback>LR</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/evilrabbit.png\" alt=\"@evilrabbit\" /><AvatarFallback>ER</AvatarFallback></Avatar>\n      <AvatarGroupCount><PlusIcon /></AvatarGroupCount>\n    </AvatarGroup>\n  )\n}\n",
+      "content": "import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'\nimport { PlusIcon } from '@/lib/example-icons'\n\nexport default function AvatarGroupCountIconExample() {\n  return (\n    <AvatarGroup class=\"grayscale\">\n      <Avatar><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/maxleiter.png\" alt=\"@maxleiter\" /><AvatarFallback>LR</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/evilrabbit.png\" alt=\"@evilrabbit\" /><AvatarFallback>ER</AvatarFallback></Avatar>\n      <AvatarGroupCount><PlusIcon /></AvatarGroupCount>\n    </AvatarGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/avatar-group-count-icon.tsx"
     }

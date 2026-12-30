@@ -300,8 +300,8 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
     expect(loadBadge('badge-demo').match(/<Badge(?:\s|>)/g)).toHaveLength(4)
     expect(loadBadge('badge-variants')).toContain('<Badge variant="ghost">Ghost</Badge>')
-    expect(loadBadge('badge-icon')).toContain('<VerifiedIcon />Verified')
-    expect(loadBadge('badge-icon')).toContain('Bookmark<BookmarkIcon />')
+    expect(loadBadge('badge-icon')).toContain('<BadgeCheckIcon data-icon="inline-start" />Verified')
+    expect(loadBadge('badge-icon')).toContain('Bookmark<BookmarkIcon data-icon="inline-end" />')
     expect(loadBadge('badge-spinner')).toContain('<Spinner data-icon="inline-start" />Deleting')
     expect(loadBadge('badge-link')).toContain('<Badge asChild>')
     expect(loadBadge('badge-link')).toContain('<a href="#link">')

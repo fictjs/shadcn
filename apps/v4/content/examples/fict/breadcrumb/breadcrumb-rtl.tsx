@@ -1,15 +1,13 @@
 import { $state } from 'fict'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ChevronDownIcon, DotIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: { home: 'الرئيسية', components: 'المكونات', documentation: 'التوثيق', themes: 'السمات', github: 'جيت هاب', breadcrumb: 'مسار التنقل' },
   he: { home: 'בית', components: 'רכיבים', documentation: 'תיעוד', themes: 'ערכות נושא', github: 'גיטהאב', breadcrumb: 'פירורי לחם' },
   en: { home: 'Home', components: 'Components', documentation: 'Documentation', themes: 'Themes', github: 'GitHub', breadcrumb: 'Breadcrumb' },
 } as const
-
-function DotIcon() { return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="2.5" /></svg> }
-function ChevronDownIcon() { return <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg> }
 
 export default function BreadcrumbRtlExample() {
   let language = $state<keyof typeof translations>('ar')
