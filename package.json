@@ -82,6 +82,7 @@
   },
   "dependencies": {
     "@babel/parser": "7.29.15",
+    "@fictjs/create-fict": "0.2.0",
     "@modelcontextprotocol/server": "2.4.0",
     "commander": "^14.0.3",
     "cross-spawn": "^7.1.2",

@@ -40,6 +40,8 @@ export interface FictcnLock {
 }
 
 export interface InitOptions extends DesignOptions {
+  template?: 'kit' | 'vite' | 'start'
+  name?: string
   components?: string[]
   reinstall?: boolean
   silent?: boolean

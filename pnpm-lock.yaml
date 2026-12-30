@@ -14,6 +14,9 @@ importers:
       '@babel/parser':
         specifier: 7.29.15
         version: 7.29.15
+      '@fictjs/create-fict':
+        specifier: 0.2.0
+        version: 0.2.0
       '@modelcontextprotocol/server':
         specifier: 2.4.0
         version: 2.4.0
@@ -876,6 +879,11 @@ packages:
   '@fictjs/core-primitive@0.5.0':
     resolution: {integrity: sha512-DIpBp+A9bBjB1pmxs/DVsVxISAjR3fsNwMQNRGm5qRESjlZbOfRx8ZPEmnOiH3+B1fPuTv339dO+L4+dXyjkIw==}
     engines: {node: '>=22.13.0'}
+
+  '@fictjs/create-fict@0.2.0':
+    resolution: {integrity: sha512-PcRK3TVotuw3CECglnPylFo0XKwZPxslIyEr6Ccm91Kx8XR6xI/NUWWhk4DLo6zSCOKhlxjq89+1DGkKZ8XEDA==}
+    engines: {node: '>=22.18.0', pnpm: '>=9.0.0'}
+    hasBin: true
 
   '@fictjs/dialog@0.5.0':
     resolution: {integrity: sha512-5mASXEXict4M9qpgCPB6isRs8VfksEZvMF1Wy5MuV2Qe+oHBmEAkqLImxVZA93ImiHTceVxtDzvsSY5banHSpA==}
@@ -2117,6 +2125,10 @@ packages:
   cac@6.7.14:
     resolution: {integrity: sha512-b6Ilus+c3RrdDk+JhLKUAQfzzgLEPy6wcXqS7f/xe1EETvsDP6GORG7SFuOs6cID5YkqchW/LXZbX5bc8j7ZcQ==}
     engines: {node: '>=8'}
+
+  cac@7.1.1:
+    resolution: {integrity: sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw==}
+    engines: {node: '>=20.19.0'}
 
   cacheable@2.6.0:
     resolution: {integrity: sha512-VluBvpFvZJHlgdtHed9KbiYojHJowXnGMeA2ynHZ5YtFHNx5upeqnwuw3U0C3IWRbjjolaRxC+l18zr96ei3KA==}
@@ -3748,6 +3760,11 @@ snapshots:
 
   '@fictjs/core-primitive@0.5.0': {}
 
+  '@fictjs/create-fict@0.2.0':
+    dependencies:
+      cac: 7.1.1
+      picocolors: 1.1.1
+
   '@fictjs/dialog@0.5.0(@fictjs/runtime@0.40.0)(fict@0.40.0(@fictjs/ssr@0.40.0))':
     dependencies:
       '@fictjs/compose-refs': 0.5.0(@fictjs/runtime@0.40.0)
@@ -5101,6 +5118,8 @@ snapshots:
       load-tsconfig: 0.2.5
 
   cac@6.7.14: {}
+
+  cac@7.1.1: {}
 
   cacheable@2.6.0:
     dependencies:

@@ -90,8 +90,10 @@ export async function main(argv: string[]): Promise<void> {
     })
 
   designOptions(program.command('init')
-    .description('Initialize the current project for fictcn')
+    .description('Initialize an existing Fict project or create a new app')
     .argument('[components...]', 'Optional registry items to install'))
+    .addOption(new Option('-t, --template <template>', 'New project starter').choices(['kit', 'vite', 'start']))
+    .option('-n, --name <name>', 'New project directory under --cwd')
     .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
     .addOption(new Option('-b, --base <name>', 'Fict component primitives').choices(['radix']))
     .option('--reinstall', 'Restore components recorded in the lockfile without replacing local edits')
@@ -105,6 +107,8 @@ export async function main(argv: string[]): Promise<void> {
       await runInit({
         ...location(),
         ...(components.length ? { components } : {}),
+        ...(options.name !== undefined && { name: options.name }),
+        ...(options.template && { template: options.template }),
         ...(options.defaults ? { preset: 'nova' } : {}),
         ...(options.reinstall ? { reinstall: true } : {}),
         ...(options.silent ? { silent: true } : {}),

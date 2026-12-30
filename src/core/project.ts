@@ -58,6 +58,11 @@ export async function runPackageManagerInstall(
   return runPackageManager(pm, projectRoot, buildInstallArgs(pm, dependencies, dev), silent, 'installation')
 }
 
+export async function installProject(pm: PackageManager, root: string, silent = false) {
+  const args = pm === 'pnpm' ? ['install', '--ignore-workspace'] : ['install']
+  return runPackageManager(pm, root, args, silent, 'installation')
+}
+
 export async function removeCliDependency(pm: PackageManager, projectRoot: string, silent = false) {
   return runPackageManager(pm, projectRoot, [pm === 'npm' ? 'uninstall' : 'remove', '@fictjs/shadcn'], silent, 'removal')
 }

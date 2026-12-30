@@ -26,10 +26,19 @@ import { planInstallation } from './plan'
 import type { FictcnConfig, InitOptions } from '../core/types'
 
 export async function runInit(options: InitOptions = {}): Promise<void> {
+  if (options.template !== undefined || options.name !== undefined) {
+    const { createProject } = await import('./create')
+    return createProject(options, initialize)
+  }
+  await initialize(options)
+}
+
+async function initialize(options: InitOptions, alias?: string) {
   const log = (message: string) => { if (!options.silent) console.log(message) }
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
   const previous = await loadConfig(projectRoot)
+  if (alias) previous.aliases = { ...previous.aliases, base: alias }
   const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
   if (!isDeepStrictEqual(config, previous) && await exists(resolvePathWithinRoot(projectRoot, CONFIG_FILE))) {
     throw new Error('Use fictcn apply to change the design of an initialized project.')
@@ -76,12 +85,12 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   await ensureTailwindConfig(projectRoot, config, dryRun)
   await ensurePostcssConfig(projectRoot, dryRun)
 
+  const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
+  const runtime = new Set([...RUNTIME_DEPENDENCIES.map(name => name === 'cn' ? CN_PACKAGE : name), ...fonts, ...(plan?.dependencies ?? [])])
   if (!options.skipInstall && !dryRun) {
     const packageManager = await detectPackageManager(projectRoot)
 
     log(colors.cyan(`Installing dependencies via ${packageManager}...`))
-    const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
-    const runtime = new Set([...RUNTIME_DEPENDENCIES.map(name => name === 'cn' ? CN_PACKAGE : name), ...fonts, ...(plan?.dependencies ?? [])])
     await runPackageManagerInstall(packageManager, projectRoot, [...runtime], false, options.silent)
     await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true, options.silent)
   }
@@ -98,6 +107,7 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   } else {
     log(colors.green('fictcn init completed.'))
   }
+  return { dependencies: [...runtime], devDependencies: DEV_DEPENDENCIES }
 }
 
 // Match the published 0.4.2 scaffold exactly, apart from line endings and theme imports.

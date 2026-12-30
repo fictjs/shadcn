@@ -1,0 +1,64 @@
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { tmpdir } from 'node:os'
+import { afterEach, beforeEach, expect, it } from 'vitest'
+import { main } from '../src/cli/main'
+import { loadConfig, runDiff, runInit } from '../src'
+
+let cwd: string
+const root = () => path.join(cwd, 'demo')
+const read = (file: string) => readFile(path.join(root(), file), 'utf8')
+const options = () => ({ cwd, name: 'demo', silent: true, skipInstall: true })
+beforeEach(async () => {
+  cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-create-'))
+  await writeFile(path.join(cwd, 'package.json'), '{"name":"parent"}')
+})
+afterEach(async () => { await rm(cwd, { recursive: true, force: true }) })
+
+it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under the selected directory', async template => {
+  await main(['node', 'fictcn', 'init', 'accordion', '-t', template, '-n', 'demo', '--preset', 'nova', '--rtl', '-c', cwd, '-s', '--skip-install'])
+  const pkg = JSON.parse(await read('package.json'))
+  const alias = template === 'vite' ? '@' : '~'
+  const entry = template === 'vite' ? 'src/main.tsx' : 'src/entry-client.ts'
+  const page = template === 'vite' ? 'src/App.tsx' : 'src/routes/index.tsx'
+  expect(pkg.name).toBe('demo')
+  expect(pkg.dependencies).toMatchObject({
+    fict: '^0.40.0', '@fictjs/radix-ui': '^0.5.0', cn: '0.5.2', '@fontsource-variable/geist': expect.any(String),
+  })
+  expect(pkg.devDependencies).toMatchObject({
+    '@fictjs/vite-plugin': '^0.40.0', tailwindcss: expect.stringMatching(/^\^4/), postcss: expect.any(String),
+  })
+  expect(JSON.stringify(pkg)).not.toContain('workspace:')
+  expect(await read(entry)).toContain("import './styles/globals.css'")
+  expect(await read(page)).toContain("from '" + alias + "/components/ui/button'")
+  expect(await read('src/components/ui/accordion.tsx')).toContain("from '" + alias + "/lib/cn'")
+  expect(JSON.parse(await read('tsconfig.json')).compilerOptions.paths[alias + '/*']).toEqual(['./src/*'])
+  expect((await loadConfig(root())).design?.rtl).toBe(true)
+  if (template === 'vite') expect(await read('vite.config.ts')).toContain('plugins: [fict()]')
+  else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
+  expect((await runDiff({ cwd: root() })).changed).toEqual([])
+  expect(await readdir(cwd)).toEqual(['demo', 'package.json'])
+})
+
+it('previews and preflights the full graph without leaving a starter on failure', async () => {
+  await runInit({ ...options(), dryRun: true })
+  expect(await readdir(cwd)).toEqual(['package.json'])
+  await expect(runInit({ ...options(), components: ['missing-item'] })).rejects.toThrow(/Unknown registry/)
+  await expect(runInit({ ...options(), preset: 'missing-preset' })).rejects.toThrow()
+  expect(await readdir(cwd)).toEqual(['package.json'])
+  await mkdir(root())
+  await runInit(options())
+  expect(await read('src/App.tsx')).toContain('Button')
+})
+
+it('does not overwrite a nonempty directory, symlink or an ancestor even with --force', async () => {
+  await mkdir(root())
+  await writeFile(path.join(root(), 'keep.txt'), 'existing')
+  await expect(runInit({ ...options(), force: true })).rejects.toThrow('empty project directory')
+  expect(await read('keep.txt')).toEqual('existing')
+  await symlink(root(), path.join(cwd, 'link'), 'junction')
+  for (const name of ['link', '../other', '.', 'node_modules', '--bad']) {
+    await expect(runInit({ ...options(), name, force: true })).rejects.toThrow()
+  }
+  expect(await readdir(root())).toEqual(['keep.txt'])
+})
