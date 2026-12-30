@@ -2959,6 +2959,28 @@
     "rtl",
     "tasks"
   ],
+  "showcaseData": {
+    "dashboard": {
+      "dashboardTableRows": {
+        "count": 68,
+        "sha256": "aa1001da6f4e577ea01ffc21a995831e0b4b91500c88232015d0e04ff7db9f64"
+      },
+      "visitorChartData": {
+        "count": 91,
+        "sha256": "a6761de4b315184bd4bc12ce62d51b4945e5d67a5b49c9cdaa0065cb4a6a9a17"
+      },
+      "monthlyVisits": {
+        "count": 6,
+        "sha256": "416c28e9395d5f8f6d8f5da5432c8209c9fba23b3554ab042c9001fc80417469"
+      }
+    },
+    "tasks": {
+      "taskRows": {
+        "count": 100,
+        "sha256": "b705ad1cd79e44f70b2586f70b16d91776e70e3a12e229399532de7eda9ee293"
+      }
+    }
+  },
   "rtlGallery": [
     "appearance-settings",
     "button-group-demo",

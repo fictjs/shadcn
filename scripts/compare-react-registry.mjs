@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { getShadcnRegistryIndex, listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
+import { rowSnapshot, staticRows } from './lib/static-data.mjs'
 import { documentIconNames, renderedIconKeys } from './lib/gallery-icons.mjs'
 import { compoundMembers, galleryTitles, jsxTags, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
@@ -90,6 +91,18 @@ for (const slug of reference.showcases) {
   const entry = item.files?.find(file => file.path.endsWith('/' + name + '.tsx'))
   if (item.type !== 'registry:block' || item.name !== name || !entry?.content) {
     missing.push(`Invalid showcase ${name}`)
+  } else if (reference.showcaseData[slug]) {
+    const file = item.files.find(file => file.path.endsWith('/' + name + '-data.ts'))
+    if (!file?.content) {
+      missing.push(`Missing data file for ${name}`)
+      continue
+    }
+    for (const [key, expected] of Object.entries(reference.showcaseData[slug])) {
+      const actual = rowSnapshot(staticRows(file.path, file.content, key))
+      if (actual.sha256 !== expected.sha256 || actual.count !== expected.count) {
+        missing.push(`Different rows in ${name}.${key} (expected ${expected.count}, found ${actual.count})`)
+      }
+    }
   } else if (slug === 'rtl') {
     const cases = literalAttributes(entry.path, entry.content, 'data-example')
     for (const id of reference.rtlGallery) {

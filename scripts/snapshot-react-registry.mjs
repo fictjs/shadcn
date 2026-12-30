@@ -1,11 +1,13 @@
 // Usage: node scripts/snapshot-react-registry.mjs /path/to/shadcn-ui/ui
 // Read source files as syntax only. Never run code from the reference checkout.
+import { deepStrictEqual } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
+import { rowSnapshot, staticRows } from './lib/static-data.mjs'
 import { cliReference } from './lib/cli-reference.mjs'
 import { referenceProps } from './lib/registry-props.mjs'
 import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols, registryTools } from './lib/registry-symbols.mjs'
@@ -148,6 +150,26 @@ const rtlGallery = readdirSync(path.join(routes, 'rtl/components'))
   .map(file => path.parse(file).name)
   .sort()
 if (!showcases.length || !rtlGallery.length) throw new Error('Missing featured example routes or RTL components')
+// The showcase and the four published dashboard variants share the same
+// reports, time series and detail drawer data. Reject drift between them.
+function dashboardData(directory) {
+  const chart = name => {
+    const file = path.join(directory, 'components', name + '.tsx')
+    return staticRows(file, readFileSync(file, 'utf8'), 'chartData')
+  }
+  return {
+    dashboardTableRows: rowSnapshot(JSON.parse(readFileSync(path.join(directory, 'data.json'), 'utf8'))),
+    visitorChartData: rowSnapshot(chart('chart-area-interactive')),
+    monthlyVisits: rowSnapshot(chart('data-table').map(({ month, ...values }) => ({ label: month, ...values }))),
+  }
+}
+const showcaseData = {
+  dashboard: dashboardData(path.join(routes, 'dashboard')),
+  tasks: { taskRows: rowSnapshot(JSON.parse(readFileSync(path.join(routes, 'tasks/data/tasks.json'), 'utf8'))) },
+}
+for (const base of ['bases/radix', 'bases/aria', 'bases/base', 'new-york-v4']) {
+  deepStrictEqual(dashboardData(path.join(registry, base, 'blocks/dashboard-01')), showcaseData.dashboard)
+}
 // Use Radix (the Fict component base) for the exact icon combinations.
 const galleryIcons = {}
 const radix = path.join(registry, 'bases/radix')
@@ -210,6 +232,7 @@ const snapshot = {
   previews,
   homeCards,
   showcases,
+  showcaseData,
   rtlGallery,
   galleryIcons,
   docsIcons: Object.fromEntries([...docsIcons.keys()].sort().map(key => [key, docsIcons.get(key)])),

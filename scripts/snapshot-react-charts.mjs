@@ -5,6 +5,7 @@ import path from 'node:path'
 import { argv, stdout } from 'node:process'
 import { URL } from 'node:url'
 import ts from 'typescript'
+import { literal, staticRows } from './lib/static-data.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const charts = path.join(argv[2], 'apps/v4/registry/new-york-v4/charts')
@@ -12,22 +13,6 @@ const seriesTags = ['Area', 'Bar', 'Line', 'Pie', 'Radar', 'RadialBar']
 const records = {}
 const datasets = {}
 const names = new Map()
-
-function literal(node) {
-  if (ts.isStringLiteral(node)) return node.text
-  if (ts.isNumericLiteral(node)) return Number(node.text)
-  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -literal(node.operand)
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map(literal)
-  if (ts.isObjectLiteralExpression(node)) {
-    return Object.fromEntries(node.properties.map(prop => {
-      if (!ts.isPropertyAssignment(prop)) throw new Error('Expected a literal property.')
-      const value = prop.initializer
-      return [prop.name.text, prop.name.text === 'icon' && ts.isIdentifier(value) ? value.text : literal(value)]
-    }))
-  }
-  if (ts.isSatisfiesExpression(node) || ts.isAsExpression(node)) return literal(node.expression)
-  throw new Error('Unsupported chart data expression ' + node.getText().slice(0, 60))
-}
 
 function jsxText(node) {
   if (ts.isJsxText(node)) return node.text
@@ -129,9 +114,7 @@ for (const name of readdirSync(charts).filter(file => /^chart-.*\.tsx$/.test(fil
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 deepStrictEqual(Object.keys(records), [...reference.charts].sort())
 const dashboard = new URL('../templates/blocks/dashboard-01-data.ts', import.meta.url)
-const tree = ts.createSourceFile(dashboard.pathname, readFileSync(dashboard, 'utf8'), ts.ScriptTarget.Latest, true)
-const visits = tree.statements.filter(ts.isVariableStatement).flatMap(s => [...s.declarationList.declarations])
-deepStrictEqual(datasets.daily, literal(visits.find(n => n.name.text === 'visitorChartData').initializer))
+deepStrictEqual(datasets.daily, staticRows(dashboard.pathname, readFileSync(dashboard, 'utf8'), 'visitorChartData'))
 delete datasets.daily
 
 // Keep one row and one recipe per line so changed values are easy to review.
