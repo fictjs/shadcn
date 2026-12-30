@@ -5625,6 +5625,30 @@ test.describe("Fict shadcn website", () => {
     await expect(first.locator(".block-display-open")).toHaveAttribute("href", "/preview/index.html?item=dashboard-01&layout=block")
   })
 
+  test("standalone dashboard explains service actions on desktop and mobile", async ({ page }) => {
+    await page.goto("/preview/index.html?item=dashboard-01&layout=block")
+    const notice = page.locator('[data-slot="toast"][data-type="info"]')
+    const unavailable = "This service is unavailable in the local example."
+    const account = page.getByRole("button", { name: "Account menu" })
+    await account.press("Enter")
+    await page.getByRole("menuitem", { name: "Log out" }).click()
+    await expect(notice).toContainText("Log out")
+    await expect(notice).toContainText(unavailable)
+    await expect(account).toBeFocused()
+    await page.getByRole("button", { name: "More for Reports" }).click()
+    await page.getByRole("menuitem", { name: "Share" }).click()
+    await expect(notice).toContainText("Share Reports")
+    await page.getByRole("button", { name: "Analytics", exact: true }).click()
+    await page.setViewportSize({ width: 375, height: 740 })
+    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.getByRole("button", { name: "Inbox" }).click()
+    await expect(page.getByRole("navigation", { name: "Workspace" })).toBeHidden()
+    await expect(notice).toBeVisible()
+    await expect(notice).toContainText("Inbox")
+    await expect(notice).toContainText(unavailable)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Analytics")
+  })
+
   test("every published block has a preview and a matching install command", async ({ page, request }) => {
     const index = await (await request.get("/r/fict/index.json")).json() as Array<{ name: string; type: string }>
     const blocks = index.filter(item => item.type === "block").map(item => item.name)
