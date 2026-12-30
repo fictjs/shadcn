@@ -69,7 +69,6 @@ export interface DocContentBlock {
   filePath?: string
   code?: string
   language?: string
-  highlightedCode?: HighlightedCode
   styleName?: string
   variant?: string
   links?: { title: string; href: string }[]

@@ -9,12 +9,12 @@ import type {
   DocInlineNode,
   DocPage,
   DocSummary,
-  HighlightedCode,
   ResolvedRoute,
   ThemeEntry,
 } from "./types"
 import { LiveExamplePage } from "./example-pages"
 import { withSiteBasePath } from "./site-path"
+import { highlightCode } from "./highlight-code"
 import { writeClipboardText } from "./clipboard"
 import {
   buildCreateInstallCommand,
@@ -3788,7 +3788,7 @@ function renderDocBlock(block: DocContentBlock, key: string) {
     <HighlightedCodeBlock
       className="doc-code"
       code={block.text}
-      highlightedCode={block.highlightedCode}
+      language={block.language}
       key={key}
     />
   ) : block.kind === "list" ? (
@@ -3899,13 +3899,12 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
       direction: block.direction || "ltr",
       filePath: block.filePath || "",
       code: block.code || "",
-      highlightedCode: block.highlightedCode,
+      language: block.language,
       headingText: block.title || block.filePath || block.text,
       name: block.name || block.text,
       live: !inlinePreviewNames.has(block.name || block.text),
       family: getDocPreviewFamily(block.name || block.text),
       previewCode: block.code ? truncateDocCode(block.code, 2) : "",
-      previewHighlightedCode: block.highlightedCode ? truncateHighlightedCode(block.highlightedCode, 2) : undefined,
     }
   })
 
@@ -3935,7 +3934,7 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
               <HighlightedCodeBlock
                 className="doc-component-snippet"
                 code={data.previewCode}
-                highlightedCode={data.previewHighlightedCode}
+                language={data.language}
               />
               <button
                 type="button"
@@ -3951,7 +3950,7 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
               <HighlightedCodeBlock
                 className="doc-component-full-code"
                 code={data.code}
-                highlightedCode={data.highlightedCode}
+                language={data.language}
                 fullPreview
                 hidden
               />
@@ -3971,7 +3970,7 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
             <HighlightedCodeBlock
               className="doc-code doc-component-source-code"
               code={data.code}
-              highlightedCode={data.highlightedCode}
+              language={data.language}
             />
           ) : (
             <p>Source is not available for this registry entry yet.</p>
@@ -3985,12 +3984,12 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
 function HighlightedCodeBlock(props: {
   className: string
   code: string
-  highlightedCode?: HighlightedCode
+  language?: string
   fullPreview?: boolean
   hidden?: boolean
   key?: string
 }) {
-  const highlightedCode = untrack(() => props.highlightedCode)
+  const highlightedCode = untrack(() => highlightCode(props.code, props.language))
   const className = highlightedCode
     ? `${props.className} shiki shiki-themes github-light-default github-dark`
     : props.className
@@ -7451,18 +7450,6 @@ function getDocPreviewFamily(name: string): string {
 function truncateDocCode(value: string, lineLimit: number): string {
   const lines = value.split("\n")
   return lines.length <= lineLimit ? value : `${lines.slice(0, lineLimit).join("\n")}\n...`
-}
-
-function truncateHighlightedCode(value: HighlightedCode, lineLimit: number): HighlightedCode {
-  if (value.lines.length <= lineLimit) return value
-
-  return {
-    ...value,
-    lines: [
-      ...value.lines.slice(0, lineLimit),
-      { tokens: [{ content: "...", style: "" }] },
-    ],
-  }
 }
 
 function ComponentsPage(props: { components: string[] }) {

@@ -107,6 +107,16 @@ test.describe("Fict shadcn website", () => {
     await expect(page).toHaveTitle("New Project - Fict shadcn")
   })
 
+  test("renders syntax highlighting without serializing token trees into the resumability snapshot", async ({ request }) => {
+    const response = await request.get("/docs/components/fict/select")
+    expect(response.ok()).toBe(true)
+    const html = await response.text()
+    expect(html).toContain('class="shiki-token"')
+    const snapshot = html.match(/<script id="__FICT_SNAPSHOT__"[^>]*>([\s\S]*?)<\/script>/)?.[1]
+    expect(snapshot).toBeTruthy()
+    expect(snapshot).not.toMatch(/"highlightedCode"\s*:|"tokens"\s*:/)
+  })
+
   test("every component documentation route renders real previews and complete source", async ({ page }) => {
     test.setTimeout(120_000)
     await page.goto("/docs/components/fict/accordion")

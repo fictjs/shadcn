@@ -28,14 +28,19 @@ const languageAliases: Record<string, (typeof supportedLanguages)[number]> = {
   yml: "yaml",
 }
 
-const highlighter = await createHighlighter({
-  themes: ["github-light-default", "github-dark"],
-  langs: [...supportedLanguages],
-})
+// Token trees are server presentation data. Never attach them to route,
+// content-block or component props that the resumability snapshot retains.
+const highlighter = import.meta.env.SSR
+  ? await createHighlighter({
+      themes: ["github-light-default", "github-dark"],
+      langs: [...supportedLanguages],
+    })
+  : null
 
 const highlightCache = new Map<string, HighlightedCode>()
 
-export function highlightCode(code: string, requestedLanguage = "text"): HighlightedCode {
+export function highlightCode(code: string, requestedLanguage = "text"): HighlightedCode | undefined {
+  if (!highlighter) return undefined
   const language = normalizeCodeLanguage(requestedLanguage)
   const cacheKey = `${language}\0${code}`
   const cached = highlightCache.get(cacheKey)

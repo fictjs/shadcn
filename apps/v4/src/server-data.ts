@@ -16,7 +16,7 @@ import type {
   ResolvedRoute,
   ThemeEntry,
 } from "./types"
-import { highlightCode, normalizeCodeLanguage } from "./highlight-code"
+import { normalizeCodeLanguage } from "./highlight-code"
 import { stripSiteBasePath } from "./site-path"
 
 interface SiteCatalog {
@@ -1471,7 +1471,6 @@ function parseDocBody(body: string): {
         filePath: registryItem?.path,
         code: registryItem?.content,
         language,
-        highlightedCode: registryItem?.content ? highlightCode(registryItem.content, language) : undefined,
       })
       index += 1
       continue
@@ -1496,7 +1495,6 @@ function parseDocBody(body: string): {
         kind: "code",
         text: code,
         language,
-        highlightedCode: highlightCode(code, language),
       })
       continue
     }
