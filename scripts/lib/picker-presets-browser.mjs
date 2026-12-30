@@ -27,9 +27,23 @@ export async function checkPickerPresets(page, mount) {
   await expect(page.getByRole('combobox', { name: 'Choose the Month' })).toBeVisible()
   await expect(page.getByRole('combobox', { name: 'Choose the Year' })).toBeVisible()
   await page.keyboard.press('Escape')
-  await mount('date-picker-with-range')
-  await expect(trigger).toContainText(' – ')
-  await expect(trigger.locator('svg')).toHaveAttribute('data-icon-name', 'CalendarIcon')
-  await trigger.click()
-  await expect(page.getByRole('grid')).toHaveCount(2)
+  const size = page.viewportSize()
+  try {
+    await page.setViewportSize({ width: 360, height: 460 })
+    await mount('date-picker-with-range')
+    await expect(trigger).toContainText(' – ')
+    await expect(trigger.locator('svg')).toHaveAttribute('data-icon-name', 'CalendarIcon')
+    await trigger.click()
+    const panel = page.locator('[data-slot="popover-content"]')
+    await expect(page.getByRole('grid')).toHaveCount(2)
+    await expect(panel).toBeInViewport({ ratio: 0.99 })
+    await expect.poll(() => panel.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
+    const lastDay = page.getByRole('grid').nth(1).locator('[data-date]:not([data-outside-month])').last()
+    await lastDay.scrollIntoViewIfNeeded()
+    await expect(lastDay).toBeInViewport()
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+  } finally {
+    if (size) await page.setViewportSize(size)
+  }
 }

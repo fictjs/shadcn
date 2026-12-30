@@ -274,7 +274,11 @@ function PopoverSurface(props: PopoverContentProps) {
       data-slot='popover-content'
       side={resolveSide(side, direction())}
       sideOffset={sideOffset}
-      class={cn('z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-popover-content', className)}
+      class={cn(
+        'z-50 w-72 max-h-[var(--radix-popover-content-available-height)] max-w-[var(--radix-popover-content-available-width)] overflow-auto overscroll-contain',
+        'rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none',
+        'cn-popover-content', className,
+      )}
       {...rest}
     />
   )
