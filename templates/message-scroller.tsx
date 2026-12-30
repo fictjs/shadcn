@@ -35,7 +35,7 @@ export function MessageScrollerViewport(props: Parameters<typeof Primitive.Viewp
 
 export function MessageScrollerContent(props: Parameters<typeof Primitive.Content>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <Primitive.Content data-slot='message-scroller-content' class={cn('flex h-max min-h-full flex-col', className)} {...rest} />
+  return <Primitive.Content data-slot='message-scroller-content' class={cn('flex h-max min-h-full flex-col', 'cn-message-scroller-content', className)} {...rest} />
 }
 
 export function MessageScrollerItem(props: Parameters<typeof Primitive.Item>[0]) {

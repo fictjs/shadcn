@@ -21,6 +21,8 @@ export function CodeBlock(props: CodeBlockProps) {
       class={cn(
         'relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-muted/40 text-sm',
         'data-[size=sm]:text-xs data-[variant=destructive]:border-destructive/40 data-[variant=destructive]:bg-destructive/5',
+        'cn-code-block',
+        variant === 'destructive' ? 'cn-code-block-variant-destructive' : 'cn-code-block-variant-default',
         className,
       )}
       {...rest}
@@ -30,17 +32,17 @@ export function CodeBlock(props: CodeBlockProps) {
 
 export function CodeBlockHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='code-block-header' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-b px-4 py-2', className)} {...rest} />
+  return <div data-slot='code-block-header' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-b px-4 py-2', 'cn-code-block-header', className)} {...rest} />
 }
 
 export function CodeBlockTitle(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='code-block-title' class={cn('min-w-0 truncate font-mono text-xs font-medium', className)} {...rest} />
+  return <div data-slot='code-block-title' class={cn('min-w-0 truncate font-mono text-xs font-medium', 'cn-code-block-title', className)} {...rest} />
 }
 
 export function CodeBlockActions(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='code-block-actions' class={cn('ms-auto flex shrink-0 items-center gap-1', className)} {...rest} />
+  return <div data-slot='code-block-actions' class={cn('ms-auto flex shrink-0 items-center gap-1', 'cn-code-block-actions', className)} {...rest} />
 }
 
 type CopyProps = Omit<JSX.IntrinsicElements['button'], 'value'> &
@@ -73,7 +75,7 @@ export function CodeBlockCopyButton(props: CopyProps) {
         data-slot='code-block-copy-button'
         variant={variant}
         size={size}
-        class={className}
+        class={cn('cn-code-block-copy-button', className)}
         aria-label={copied() ? 'Copied' : 'Copy'}
         data-copied={copied() || undefined}
         onClick={copy}
@@ -119,6 +121,7 @@ export function CodeBlockContent(props: ContentProps) {
         'min-h-0 min-w-0 overflow-auto py-3 text-start font-mono leading-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
         wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : 'whitespace-pre',
         lineNumbers && '[&_[data-slot=code-block-line]]:before:me-4 [&_[data-slot=code-block-line]]:before:inline-block [&_[data-slot=code-block-line]]:before:min-w-6 [&_[data-slot=code-block-line]]:before:text-end [&_[data-slot=code-block-line]]:before:text-muted-foreground [&_[data-slot=code-block-line]]:before:content-[counter(line)]',
+        'cn-code-block-content',
         className,
       )}
       {...rest}
@@ -144,6 +147,10 @@ export function CodeBlockLine(props: LineProps) {
       class={cn(
         'block min-h-lh px-4 [counter-increment:line]',
         'data-[variant=added]:bg-emerald-500/15 data-[variant=removed]:bg-red-500/15 data-[variant=highlighted]:bg-primary/10',
+        'cn-code-block-line',
+        variant === 'added' && 'cn-code-block-line-variant-added',
+        variant === 'removed' && 'cn-code-block-line-variant-removed',
+        variant === 'highlighted' && 'cn-code-block-line-variant-highlighted',
         className,
       )}
       {...rest}
@@ -155,5 +162,5 @@ export function CodeBlockLine(props: LineProps) {
 
 export function CodeBlockFooter(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='code-block-footer' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-t px-4 py-2 text-xs text-muted-foreground', className)} {...rest} />
+  return <div data-slot='code-block-footer' class={cn('flex min-w-0 shrink-0 items-center gap-2 border-t px-4 py-2 text-xs text-muted-foreground', 'cn-code-block-footer', className)} {...rest} />
 }
