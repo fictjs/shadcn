@@ -54,8 +54,8 @@ function Links(props: { items: string[][] }) {
 
 export default function NavigationMenuDemoExample() {
   return (
-    <NavigationMenu>
-      <NavigationMenuList>
+    <NavigationMenu class="max-w-full [&>div]:min-w-0">
+      <NavigationMenuList class="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>

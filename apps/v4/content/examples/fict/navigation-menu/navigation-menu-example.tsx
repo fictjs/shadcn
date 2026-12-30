@@ -51,8 +51,8 @@ export default function NavigationMenuExample() {
   return (
     <ExampleWrapper class="lg:grid-cols-1">
       <Example title="Basic">
-        <NavigationMenu aria-label="Quick start">
-          <NavigationMenuList>
+        <NavigationMenu class="max-w-full [&>div]:min-w-0" aria-label="Quick start">
+          <NavigationMenuList class="flex-wrap">
             <GuideLinks />
             <StatusLinks />
             <NavigationMenuItem>
@@ -75,7 +75,7 @@ function GuideLinks() {
       <NavigationMenuItem>
         <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul class="w-96">
+          <ul class="max-w-[calc(100vw-3rem)] w-96">
             <ListItem href="/docs" title="Introduction">
               Re-usable components built with Tailwind CSS.
             </ListItem>
@@ -91,7 +91,7 @@ function GuideLinks() {
       <NavigationMenuItem>
         <NavigationMenuTrigger>Components</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul class="grid w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+          <ul class="grid max-w-[calc(100vw-3rem)] w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {components.map(component => (
               <ListItem key={component.title} title={component.title} href={component.href}>
                 {component.description}
@@ -139,8 +139,8 @@ function StatusLinks() {
 function NavigationMenuWithViewport() {
   return (
     <Example title="With Viewport">
-      <NavigationMenu>
-        <NavigationMenuList>
+      <NavigationMenu class="max-w-full [&>div]:min-w-0">
+        <NavigationMenuList class="flex-wrap">
           <GuideLinks />
           <NavigationMenuItem>
             <NavigationMenuLink asChild class={navigationMenuTriggerStyle()}>
@@ -156,8 +156,8 @@ function NavigationMenuWithViewport() {
 function NavigationMenuWithoutViewport() {
   return (
     <Example title="Without Viewport">
-      <NavigationMenu viewport={false}>
-        <NavigationMenuList>
+      <NavigationMenu class="max-w-full [&>div]:min-w-0" viewport={false}>
+        <NavigationMenuList class="flex-wrap">
           <NavigationMenuItem>
             <NavigationMenuLink asChild class={navigationMenuTriggerStyle()}>
               <a href="/docs">Documentation</a>
@@ -166,7 +166,7 @@ function NavigationMenuWithoutViewport() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>List</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul class="w-72">
+              <ul class="max-w-[calc(100vw-3rem)] w-72">
                 <li>
                   <NavigationMenuLink asChild>
                     <a href="#">
