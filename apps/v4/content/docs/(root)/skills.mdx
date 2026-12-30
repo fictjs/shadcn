@@ -1,0 +1,33 @@
+---
+title: Skills
+description: Give a coding assistant the Fict component workflow, project conventions and registry checks.
+---
+
+## Use the bundled skill
+
+The source checkout contains `skills/fictcn`. New CLI builds also include it in `node_modules/@fictjs/shadcn/skills/fictcn`. Use the folder from the same version as the project CLI. The skill includes instructions for Fict composition, designs, registry authoring and a read-only showcase check.
+
+If your client discovers project skills under `.agents/skills`, run these commands from the project root after installing a build that includes the skill. Review an existing installation before replacing it.
+
+```bash
+mkdir -p .agents/skills
+test -e .agents/skills/fictcn || cp -R node_modules/@fictjs/shadcn/skills/fictcn .agents/skills/
+```
+
+For another client, register the same directory in its project skill settings. Keep `SKILL.md` and its sibling directories together.
+
+## Ask about an existing project
+
+Try a request such as “Use `$fictcn` to review the task form. Check the project's date and time controls and show the proposed changes before installing anything.”
+
+The skill uses `fictcn info --json`, `fictcn docs` and `fictcn view` to find actual component names, providers and aliases. The optional [MCP server](/docs/mcp) exposes read-only registry tools. Installing a skill does not configure an MCP server.
+
+## Check a showcase
+
+Run the bundled helper in a TypeScript application. Adjust the two paths to match the project.
+
+```bash
+node .agents/skills/fictcn/scripts/showcase-coverage.mjs src/components/ui src/examples
+```
+
+It reports modules with a direct value import and lists missing modules. Use the report to find examples worth adding. Review focus, visual states and server rendering separately.

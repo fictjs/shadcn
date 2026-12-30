@@ -59,7 +59,8 @@
   },
   "files": [
     "dist",
-    "schemas"
+    "schemas",
+    "skills/fictcn"
   ],
   "engines": {
     "node": ">=22.13.0"
