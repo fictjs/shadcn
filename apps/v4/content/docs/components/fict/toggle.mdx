@@ -98,3 +98,4 @@ export default function ToggleExample() {
 
 - Use `pressed` with `onPressedChange` or initialize with `defaultPressed`.
 - `variant` supports `default` and `outline`. Name a toggle consistently in both states.
+- Pass `defaultSelected` or `isSelected` with `onChange` to receive a boolean. Without these selection props, `onChange` remains a native event listener. Use `isDisabled` to disable the control.

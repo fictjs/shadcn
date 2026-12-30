@@ -3,6 +3,7 @@ import comboboxSource from '../../../templates/combobox.tsx?raw'
 import selectSource from '../../../templates/select.tsx?raw'
 import formSource from '../../../templates/form.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
+import { booleanSelection } from './boolean-selection'
 import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
@@ -17,18 +18,34 @@ export const formComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/checkbox.tsx',
-        content: context => `import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
 
-type CheckboxProps = Parameters<typeof CheckboxPrimitive.Root>[0] & {
-  indeterminate?: boolean | (() => boolean | undefined)
+type NativeProps = Parameters<typeof CheckboxPrimitive.Root>[0]
+${booleanSelection('Checkbox')}
+
+type CheckboxOptions = {
+  isDisabled?: NativeProps['disabled']
+  isInvalid?: boolean
+  indeterminate?: Selected
+  isIndeterminate?: Selected
   indicatorClass?: string
 }
 
+type CheckboxProps = CheckboxOptions & SelectionProps
+export function Checkbox(props: CheckboxOptions & SelectedProps): JSX.Element
+export function Checkbox(props: CheckboxOptions & NativeSelectionProps): JSX.Element
+export function Checkbox(props: CheckboxProps): JSX.Element
 export function Checkbox(props: CheckboxProps) {
-  const { class: classProp, className = classProp, indicatorClass, checked, indeterminate, children, ...rest } = props
+  const events = selectionEvents(props)
+  const {
+    class: classProp, className = classProp, indicatorClass, children,
+    isSelected, defaultSelected, isIndeterminate, isDisabled, isInvalid, onChange, onCheckedChange,
+    checked = isSelected, indeterminate = isIndeterminate, disabled, defaultChecked, ...rest
+  } = props
   const state = () => {
     if (typeof indeterminate === 'function' ? indeterminate() : indeterminate) return 'indeterminate' as const
     return typeof checked === 'function' ? checked() : checked
@@ -36,6 +53,8 @@ export function Checkbox(props: CheckboxProps) {
 
   return (
     <CheckboxPrimitive.Root data-slot='checkbox' checked={state}
+      defaultChecked={defaultChecked ?? defaultSelected} disabled={disabled ?? isDisabled}
+      aria-invalid={isInvalid} {...events}
       class={cn(
         'group/checkbox peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         'cn-checkbox',
@@ -114,19 +133,36 @@ export function RadioGroupItem(props: ItemProps) {
     files: [
       {
         path: '{{componentsDir}}/switch.tsx',
-        content: context => `import { Switch as SwitchPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Switch as SwitchPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type SwitchProps = Parameters<typeof SwitchPrimitive.Root>[0] & {
+type NativeProps = Parameters<typeof SwitchPrimitive.Root>[0]
+${booleanSelection('Switch')}
+
+type SwitchOptions = {
+  isDisabled?: NativeProps['disabled']
+  isInvalid?: boolean
   thumbClass?: string
   size?: 'default' | 'sm'
 }
 
+type SwitchProps = SwitchOptions & SelectionProps
+export function Switch(props: SwitchOptions & SelectedProps): JSX.Element
+export function Switch(props: SwitchOptions & NativeSelectionProps): JSX.Element
+export function Switch(props: SwitchProps): JSX.Element
 export function Switch(props: SwitchProps) {
-  const { class: classProp, className = classProp, thumbClass, size = 'default', ...rest } = props
+  const events = selectionEvents(props)
+  const {
+    class: classProp, className = classProp, thumbClass, size = 'default',
+    isSelected, defaultSelected, isDisabled, isInvalid, onChange, onCheckedChange,
+    checked, defaultChecked, disabled, ...rest
+  } = props
   return (
     <SwitchPrimitive.Root data-slot='switch'
+      checked={checked ?? isSelected} defaultChecked={defaultChecked ?? defaultSelected}
+      disabled={disabled ?? isDisabled} aria-invalid={isInvalid} {...events}
       data-size={size}
       class={cn(
         'peer group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[state=checked]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
@@ -237,7 +273,8 @@ export function Slider(props: SliderProps) {
     files: [
       {
         path: '{{componentsDir}}/toggle.tsx',
-        content: context => `import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -263,12 +300,26 @@ const toggleVariants = cva(
   },
 )
 
-type ToggleProps = Parameters<typeof TogglePrimitive.Root>[0] & VariantProps<typeof toggleVariants>
+type NativeProps = Parameters<typeof TogglePrimitive.Root>[0]
+${booleanSelection('Toggle')}
 
+type ToggleOptions = VariantProps<typeof toggleVariants> & {
+  isDisabled?: NativeProps['disabled']
+}
+
+type ToggleProps = ToggleOptions & SelectionProps
+export function Toggle(props: ToggleOptions & SelectedProps): JSX.Element
+export function Toggle(props: ToggleOptions & NativeSelectionProps): JSX.Element
+export function Toggle(props: ToggleProps): JSX.Element
 export function Toggle(props: ToggleProps) {
-  const { class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
+  const events = selectionEvents(props)
+  const {
+    class: classProp, className = classProp, variant = 'default', size = 'default', children,
+    isSelected, defaultSelected, isDisabled, onChange, onPressedChange, pressed, defaultPressed, disabled, ...rest
+  } = props
   return (
-    <TogglePrimitive.Root data-slot='toggle' data-size={size} data-variant={variant} class={cn(toggleVariants({ variant, size }), className)} {...rest}>
+    <TogglePrimitive.Root pressed={pressed ?? isSelected} defaultPressed={defaultPressed ?? defaultSelected}
+      disabled={disabled ?? isDisabled} {...events} data-slot='toggle' data-size={size} data-variant={variant} class={cn(toggleVariants({ variant, size }), className)} {...rest}>
       {children}
     </TogglePrimitive.Root>
   )

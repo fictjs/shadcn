@@ -115,3 +115,4 @@ export default function CheckboxExample() {
 
 - Pass `checked` and `onCheckedChange` for controlled state. For a mixed selection, set `checked="indeterminate"` or pass `indeterminate={someSelected}` alongside a boolean `checked`. Activating a mixed checkbox requests `true`.
 - Use `defaultChecked` to set the initial state. Supply a visible label and a `name` when submitting a form.
+- Pass `defaultSelected` or `isSelected` with `onChange` to receive a boolean. Without these selection props, `onChange` remains a native event listener. Use `isDisabled` to disable the control. Use `isIndeterminate` to expose mixed state and `isInvalid` to mark a validation error.

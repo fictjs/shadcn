@@ -75,6 +75,8 @@ export const radios = <RadioGroup value={() => 'monthly'} onValueChange={value =
 // @ts-expect-error values in a radio group must be strings
 export const invalidChoice = <RadioGroup value={12} />
 
+// @ts-expect-error Selected-state mode emits a boolean.
+export const invalidPin = <Toggle isSelected onChange={(event: Event) => event.preventDefault()} />
 export const pin = <Toggle onPressedChange={pressed => pressed.valueOf()} pressed={() => true}>Pin</Toggle>
 // @ts-expect-error a toggle reports boolean state
 export const invalidToggle = <Toggle onPressedChange={(value: string) => value} />

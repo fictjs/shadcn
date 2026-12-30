@@ -99,3 +99,4 @@ export default function SwitchExample() {
 
 - `size` accepts `sm` or `default`. Use `defaultChecked` for the initial state.
 - For a controlled switch, pass a boolean `checked` and update it from `onCheckedChange`.
+- Pass `defaultSelected` or `isSelected` with `onChange` to receive a boolean. Without these selection props, `onChange` remains a native event listener. Use `isDisabled` to disable the control.
