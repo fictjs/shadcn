@@ -1098,6 +1098,23 @@ a {
   outline-offset: 2px;
 }
 
+.create-design-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.create-design-actions button {
+  font-size: 0.8125rem;
+  padding: 0 0.75rem;
+}
+
+.create-design-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .create-preset-heading {
   display: flex;
   align-items: center;

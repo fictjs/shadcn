@@ -16,6 +16,10 @@ export function CreatePresetControls() {
           <option value="custom" disabled>Custom</option>
         </select>
       </div>
+      <div class="create-design-actions">
+        <button class="button button-ghost" type="button" data-design-undo aria-keyshortcuts="Control+Z Meta+Z" disabled>Undo</button>
+        <button class="button button-ghost" type="button" data-design-redo aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" disabled>Redo</button>
+      </div>
       <dialog class="create-open-preset" aria-labelledby="open-preset-title">
         <form>
           <h3 id="open-preset-title">Open preset</h3>

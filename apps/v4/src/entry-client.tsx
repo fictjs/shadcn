@@ -6,7 +6,7 @@ import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
 import {
-  changesFromControl, configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
+  configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
 } from "./create-design"
 import { wireDesignActions } from "./create-design-actions"
 import { writeClipboardText } from "./clipboard"
@@ -6228,11 +6228,7 @@ function wireCreateRoute(): void {
     renderControls()
     void renderPreview()
   }
-  wireDesignActions(routeShell, changeDesign)
-  routeShell.addEventListener("change", event => {
-    const next = changesFromControl(design, event.target)
-    if (next) changeDesign(next)
-  })
+  wireDesignActions(routeShell, () => design, changeDesign)
 
   routeShell.addEventListener("click", (event) => {
     const target = event.target
