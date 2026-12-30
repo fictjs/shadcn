@@ -39,12 +39,11 @@ export async function installPlan(
       continue
     }
 
-    const fileHashes: Record<string, string> = {}
+    const fileHashes = Object.fromEntries(files.map(file => [file.relativePath, file.hash]))
     for (const file of files) {
       if (!dryRun) {
         await upsertTextFile(projectRoot, file.relativePath, file.content)
       }
-      fileHashes[file.relativePath] = file.hash
     }
 
     if (report) {

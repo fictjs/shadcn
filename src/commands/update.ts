@@ -44,7 +44,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
   for (const target of groups) {
     const lockMap = lock[`${target.kind}s`]
     const lockEntry = lockMap[target.entry.name]
-    const fileHashes: Record<string, string> = {}
+    const fileHashes = Object.fromEntries(target.files.map(file => [file.relativePath, file.hash]))
     const relativePath = target.conflicts[0]
     if (relativePath) {
       skipped.add(target.entry.name)
@@ -59,7 +59,6 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       if (!dryRun) {
         await upsertTextFile(projectRoot, rendered.relativePath, rendered.content)
       }
-      fileHashes[rendered.relativePath] = rendered.hash
     }
 
     if (!dryRun && recordInstallation(lockMap, target.entry, target.entry.source ?? registry.source, fileHashes)) {

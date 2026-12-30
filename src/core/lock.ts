@@ -18,6 +18,9 @@ export function recordInstallation(
     return false
   }
 
-  entries[name] = { name, version, source, installedAt: new Date().toISOString(), files }
+  Object.defineProperty(entries, name, {
+    value: { name, version, source, installedAt: new Date().toISOString(), files },
+    enumerable: true, writable: true, configurable: true,
+  })
   return true
 }

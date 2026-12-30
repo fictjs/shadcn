@@ -170,3 +170,18 @@ it('lists and searches across project namespaces before pagination, without fetc
     logger.mockRestore()
   }
 })
+
+it('only removes shared files after their last owner and ignores inherited keys', async () => {
+  await runAdd({ cwd, components: ['button', '@fict/button', 'theme-slate', '@shadcn/theme-slate'], skipInstall: true })
+  const button = 'src/components/ui/button.tsx'
+  const css = 'src/styles/globals.css'
+  const original = await read(button)
+  expect((await runRemove({ cwd, entries: ['constructor', '__proto__'] })).missing).toHaveLength(2)
+  await runRemove({ cwd, entries: ['@fict/button', 'theme-slate'] })
+  expect(await read(button)).toBe(original)
+  expect(await read(css)).toContain('theme-slate.css')
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  await runRemove({ cwd, entries: ['button', '@shadcn/theme-slate'] })
+  await expect(read(button)).rejects.toMatchObject({ code: 'ENOENT' })
+  expect(await read(css)).not.toContain('theme-slate.css')
+})

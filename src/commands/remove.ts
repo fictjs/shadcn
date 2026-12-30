@@ -57,6 +57,17 @@ export async function runRemove(options: RemoveOptions): Promise<RemoveResult> {
   const skipped = new Set<string>()
   const removedThemeFiles = new Set<string>()
 
+  // The same output may be shared by a bundle, an alias and a bare control.
+  // Keep it (and its global import) until the final owner has been removed.
+  const owners = new Map<string, number>()
+  for (const group of [lock.components, lock.themes, lock.blocks]) {
+    for (const item of Object.values(group)) {
+      for (const file of Object.keys(item.files)) {
+        const target = path.resolve(projectRoot, file)
+        owners.set(target, (owners.get(target) ?? 0) + 1)
+      }
+    }
+  }
   for (const target of targets) {
     const conflictPath = await findConflictPath(projectRoot, target.lockEntry, Boolean(options.force))
     if (conflictPath) {
@@ -71,11 +82,14 @@ export async function runRemove(options: RemoveOptions): Promise<RemoveResult> {
 
     if (!dryRun) {
       for (const relativePath of Object.keys(target.lockEntry.files)) {
-        await rm(resolvePathWithinRoot(projectRoot, relativePath), { force: true })
-      }
-
-      for (const file of Object.keys(target.lockEntry.files)) {
-        if (target.kind === 'theme' || file.startsWith(getThemesDir(config) + '/registry/')) removedThemeFiles.add(file)
+        const location = resolvePathWithinRoot(projectRoot, relativePath)
+        const remaining = owners.get(location)! - 1
+        owners.set(location, remaining)
+        if (remaining) continue
+        await rm(location, { force: true })
+        if (target.kind === 'theme' || relativePath.startsWith(getThemesDir(config) + '/registry/')) {
+          removedThemeFiles.add(relativePath)
+        }
       }
 
       delete lockMapFor(lock, target.kind)[target.name]
@@ -111,21 +125,21 @@ export async function runRemove(options: RemoveOptions): Promise<RemoveResult> {
 function resolveRemovalTargets(lock: FictcnLock, entryName: string): RemovalTarget[] {
   const targets: RemovalTarget[] = []
 
-  if (lock.components[entryName]) {
+  if (Object.hasOwn(lock.components, entryName)) {
     targets.push({
       kind: 'component',
       name: entryName,
       lockEntry: lock.components[entryName],
     })
   }
-  if (lock.blocks[entryName]) {
+  if (Object.hasOwn(lock.blocks, entryName)) {
     targets.push({
       kind: 'block',
       name: entryName,
       lockEntry: lock.blocks[entryName],
     })
   }
-  if (lock.themes[entryName]) {
+  if (Object.hasOwn(lock.themes, entryName)) {
     targets.push({
       kind: 'theme',
       name: entryName,
