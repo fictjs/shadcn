@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { copyExamples } from './lib/copy-examples.mjs'
 import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { stdout } from 'node:process'
@@ -126,5 +127,7 @@ for (const { name, type } of index) {
   if (type === 'theme' && name !== 'init') picker.theme.push(name)
 }
 fs.writeFileSync(path.join(rootDir, 'apps/v4/registry/create-items.json'), `${JSON.stringify(picker, null, 2)}\n`, 'utf8')
+
+await copyExamples(rootDir)
 
 stdout.write(`Generated ${entries.length} registry entries and ${previews.size} Fict examples in ${path.relative(rootDir, outputRoot)}\n`)
