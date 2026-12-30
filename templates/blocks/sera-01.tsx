@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
+import { ArrowRightIcon } from '@/lib/example-icons'
 
 const covers = [
   { name: 'Headland', sky: '#d5d6bf', hills: '#566953', land: '#283b36', sun: '#fff1bf' },
@@ -193,7 +194,7 @@ export function Sera01Block() {
       <div class="grid min-w-0 gap-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class={top ? eyebrow : titleClass}>{top ? 'Top editorial' : 'Article directory'}</h2>
-          {top ? <Button variant="link" onClick={() => navigate('Articles')}>All articles →</Button> :
+          {top ? <Button variant="link" onClick={() => navigate('Articles')}>All articles <ArrowRightIcon class="size-4 rtl:rotate-180" /></Button> :
             <Button onClick={() => edit()}>New article</Button>}
         </div>
         {!top ? (
