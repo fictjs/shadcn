@@ -265,20 +265,18 @@ function TaskHeader(props: { column: TaskColumn }) {
 function TaskActions(props: {
   task: Task
   model: Tasks
-  show: (task: Task, remove: boolean, trigger: HTMLElement | null) => void
+  show: (task: Task, remove: boolean) => void
 }) {
-  // The row is keyed by ID. Reuse the trigger while its task fields change.
-  const label = untrack(() => 'Actions for ' + props.task.id)
-  let button: HTMLElement | null = null
+  const id = untrack(() => props.task.id)
   let dialog = false
   function show(remove: boolean) {
     dialog = true
-    props.show(props.task, remove, button)
+    props.show(props.task, remove)
   }
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" ref={node => { button = node }} aria-label={label}>
+        <Button variant="ghost" size="icon-sm" data-task-action={id} aria-label={'Actions for ' + id}>
           <MoreHorizontalIcon size={16} />
         </Button>
       </DropdownMenuTrigger>
@@ -310,11 +308,26 @@ export function Tasks01Block() {
   const editing = createSignal<Task | null>(null)
   const deleting = createSignal(false)
   const open = () => !!editing()
-  let trigger: HTMLElement | null = null
-  function show(task: Task, remove: boolean, target: HTMLElement | null) {
-    trigger = target
+  let root: HTMLElement | null = null
+  let origin: { id: string; index: number } | undefined
+  function show(task: Task, remove: boolean) {
+    origin = { id: task.id, index: rows().findIndex(row => row.id === task.id) }
     deleting(remove)
     editing(task)
+  }
+  function restoreFocus(event: Event) {
+    if (!origin || !root?.isConnected || open()) return
+    const { id, index } = origin
+    origin = undefined
+    // An edit can reorder the list or remove a row from the current filter.
+    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-task-action]'))
+    const target = actions.find(button => button.dataset.taskAction === id)
+      ?? actions[Math.min(index, actions.length - 1)]
+      ?? root.querySelector<HTMLInputElement>('input[type="search"]')
+    if (target) {
+      event.preventDefault()
+      target.focus()
+    }
   }
   function save(event: SubmitEvent) {
     event.preventDefault()
@@ -330,7 +343,7 @@ export function Tasks01Block() {
     editing(null)
   }
   return (
-    <main class="mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 gap-5 p-4 sm:p-8">
+    <main ref={node => { root = node }} class="mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 gap-5 p-4 sm:p-8">
       <header>
         <h1 class="text-2xl font-semibold tracking-tight">Welcome back!</h1>
         <p class="text-sm text-muted-foreground">Here's a list of your tasks for this month.</p>
@@ -371,7 +384,7 @@ export function Tasks01Block() {
       <TaskPagination model={model} />
       <Dialog open={open} onOpenChange={value => { if (!value) editing(null) }}>
         <DialogPortal>
-          <DialogContent onCloseAutoFocus={(event: Event) => { if (trigger?.isConnected) { event.preventDefault(); trigger.focus() } }}>
+          <DialogContent onCloseAutoFocus={restoreFocus}>
             <DialogHeader>
               <DialogTitle>{deleting() ? 'Delete task' : 'Edit task'}</DialogTitle>
               <DialogDescription>{deleting() ? 'Remove ' + editing()?.id + ' from this list?' : 'Change the title, status or priority.'}</DialogDescription>
