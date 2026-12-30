@@ -256,7 +256,7 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
       },
     ],
   },
-  componentSource('tooltip', 'Tooltip primitive wrappers', tooltipSource, {
+  componentSource('tooltip', 'Tooltip primitive wrappers', tooltipSource + '\n' + portalComponents('Tooltip', 'tooltip') + '\n', {
     dependencies: ['@fictjs/radix-ui'],
     registryDependencies: ['direction'],
   }),

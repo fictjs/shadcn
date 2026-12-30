@@ -16,6 +16,7 @@ export async function checkGalleryTooltips(page, mount) {
   await mount('kbd-example')
   const save = page.getByRole('button', { name: 'Save changes' })
   await save.scrollIntoViewIfNeeded()
+  await save.evaluate(() => new Promise(resolve => globalThis.requestAnimationFrame(() => resolve())))
   await save.focus()
   await expect(tip).toContainText('Save Changes')
   await page.keyboard.press('Escape')

@@ -235,7 +235,7 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain('export function TooltipTrigger(')
     expect(source).toContain('delayDuration = 0')
     expect(source).toContain('data-slot="tooltip-trigger"')
-    expect(source).toContain('<TooltipPortal container={container}>')
+    expect(source).toContain('<TooltipPortal container={container} forceMount={props.forceMount}>')
     expect(source).toContain('<TooltipPrimitive.Arrow data-slot="tooltip-arrow"')
     expect(source).toContain('export const TooltipTriggerEl = TooltipPrimitive.Trigger')
   })
