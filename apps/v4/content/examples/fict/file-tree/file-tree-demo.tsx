@@ -1,6 +1,7 @@
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { ChevronRightIcon, FileIcon, FolderIcon } from '@/lib/example-icons'
 
 type Entry = { path: string; children?: Entry[] }
 const entries: Entry[] = [
@@ -22,7 +23,8 @@ function FileNode(props: { entry: Entry; current: string; choose: (path: string)
     <Collapsible defaultOpen>
       <CollapsibleTrigger asChild>
         <Button variant="ghost" size="sm" class="group w-full justify-start">
-          <span aria-hidden="true" class="transition-transform group-aria-expanded:rotate-90">›</span>
+          <ChevronRightIcon class="transition-transform group-aria-expanded:rotate-90" />
+          <FolderIcon />
           {label()}
         </Button>
       </CollapsibleTrigger>
@@ -40,7 +42,7 @@ function FileNode(props: { entry: Entry; current: string; choose: (path: string)
       aria-current={entry.path === current ? 'true' : undefined}
       onClick={() => choose(entry.path)}
     >
-      <span aria-hidden="true">▤</span>
+      <FileIcon />
       {label()}
     </Button>
   )

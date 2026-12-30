@@ -2,6 +2,7 @@ import { $state } from 'fict'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import { FileIcon } from '@/lib/example-icons'
 
 const samples = [
   { name: 'Report.pdf', percent: 45, status: '2 min remaining' },
@@ -16,9 +17,7 @@ export default function FileUploadListExample() {
       {files.map(file => (
         <Item key={file.name} variant="outline" size="sm">
           <ItemMedia variant="icon">
-            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" class="size-5">
-              <path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M8 12h8M8 16h6" />
-            </svg>
+            <FileIcon class="size-5" />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{file.name}</ItemTitle>
