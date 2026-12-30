@@ -129,6 +129,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('bubble')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'bubble', previewName: 'bubble-example' })).toContain("BubbleReactionsButtons")
     expectCuratedFamily('code-block')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'code-block', previewName: 'code-block-example' })).toContain("function CodeBlockStreamed")
     expectCuratedFamily('marker')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'marker', previewName: 'marker-example' })).toContain("MarkerDrawer")
     expectCuratedFamily('message')

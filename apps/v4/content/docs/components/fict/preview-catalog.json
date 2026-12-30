@@ -811,7 +811,8 @@
     "code-block-tabs",
     "code-block-typeset",
     "code-block-chat",
-    "code-block-trace"
+    "code-block-trace",
+    "code-block-example"
   ],
   "time-picker": [
     "time-picker-demo"
