@@ -143,10 +143,10 @@ function config() {
 async function checkDirection(page) {
   for (const [id, dir, next] of [['project', 'rtl', 'ArrowLeft'], ['provider', 'ltr', 'ArrowRight']]) {
     const root = page.locator('#' + id + '-direction')
-    for (const slot of ['accordion', 'radio-group', 'tabs', 'toggle-group', 'navigation-menu', 'input-otp', 'scroll-area', 'slider']) {
+    for (const slot of ['accordion', 'menubar', 'radio-group', 'tabs', 'toggle-group', 'navigation-menu', 'input-otp', 'scroll-area', 'slider']) {
       await expect(root.locator('[data-slot=' + slot + ']')).toHaveAttribute('dir', dir)
     }
-    for (const slot of ['accordion-trigger', 'radio-group-item', 'tabs-trigger', 'toggle-group-item', 'navigation-menu-link']) {
+    for (const slot of ['accordion-trigger', 'menubar-trigger', 'radio-group-item', 'tabs-trigger', 'toggle-group-item', 'navigation-menu-link']) {
       const items = root.locator('[data-slot=' + slot + ']')
       await items.first().press(next)
       await expect(items.nth(1)).toBeFocused()
@@ -299,7 +299,9 @@ try {
   await build({ ...config(), build: { ssr: path.join(root, 'server.tsx'), outDir: 'dist-ssr' } })
   const { html } = await import(pathToFileURL(path.join(root, 'dist-ssr/server.js')).href)
   for (const dir of ['ltr', 'rtl']) {
-    assert.match(html, new RegExp(`<div(?=[^>]*data-slot="accordion")(?=[^>]* dir="${dir}")[^>]*>`))
+    for (const slot of ['accordion', 'menubar']) {
+      assert.match(html, new RegExp(`<div(?=[^>]*data-slot="${slot}")(?=[^>]* dir="${dir}")[^>]*>`))
+    }
   }
   for (const { name } of componentStyles) assert.ok(html.includes(`id="${name}"`))
   for (const library of iconLibraries) assert.ok(html.includes(`data-icon-library="${library}"`))

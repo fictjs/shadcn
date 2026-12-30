@@ -581,7 +581,12 @@ export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
   return (
     <RootMenu.Provider value={{ direction, close: () => change(null) }}>
       <Branches.Provider value={[]}>
-        <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} dir={direction()} value={current()} onValueChange={change} />
+        <MenubarPrimitive.Root
+          data-slot='menubar'
+          class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)}
+          {...rest} dir={direction()} {...{ 'attr:dir': direction() }}
+          value={current()} onValueChange={change}
+        />
       </Branches.Provider>
     </RootMenu.Provider>
   )

@@ -3,6 +3,7 @@ import { Accordion, AccordionItem, AccordionTrigger } from '@/components/ui/acco
 import { DirectionProvider } from '@/components/ui/direction'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
+import { Menubar, MenubarMenu, MenubarTrigger } from '@/components/ui/menubar'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/components/ui/navigation-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -31,6 +32,11 @@ function Controls() {
       <ToggleGroup type="single">
         {items.map(item => <ToggleGroupItem key={item} value={item}>{item}</ToggleGroupItem>)}
       </ToggleGroup>
+      <Menubar>
+        {items.map(item => (
+          <MenubarMenu key={item}><MenubarTrigger>{item}</MenubarTrigger></MenubarMenu>
+        ))}
+      </Menubar>
       <NavigationMenu viewport={false}>
         <NavigationMenuList>
           {items.map(item => (
