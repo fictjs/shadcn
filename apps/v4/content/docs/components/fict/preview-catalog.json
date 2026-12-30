@@ -220,7 +220,8 @@
     "context-menu-radio",
     "context-menu-destructive",
     "context-menu-sides",
-    "context-menu-rtl"
+    "context-menu-rtl",
+    "context-menu-example"
   ],
   "data-table": [
     "data-table-demo",
@@ -278,7 +279,8 @@
     "dropdown-menu-avatar",
     "dropdown-menu-complex",
     "dropdown-menu-rtl",
-    "dropdown-menu-dialog"
+    "dropdown-menu-dialog",
+    "dropdown-menu-example"
   ],
   "empty": [
     "empty-demo",
@@ -412,7 +414,8 @@
     "menubar-radio",
     "menubar-submenu",
     "menubar-icons",
-    "menubar-rtl"
+    "menubar-rtl",
+    "menubar-example"
   ],
   "native-select": [
     "native-select-demo",

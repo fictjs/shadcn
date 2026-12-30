@@ -970,6 +970,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Context Menu source aligned with its rendered preview', () => {
     expectCuratedFamily('context-menu')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'context-menu', previewName: 'context-menu-example' })).toContain("setShowDeveloperTools")
     const loadContextMenu = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'context-menu', previewName })!
     expect(loadContextMenu('context-menu-demo')).toContain('<ContextMenuCheckboxItem')
     expect(loadContextMenu('context-menu-submenu')).toContain('<ContextMenuSub>')
@@ -985,6 +986,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Dropdown Menu source aligned with its rendered preview', () => {
     expectCuratedFamily('dropdown-menu')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'dropdown-menu', previewName: 'dropdown-menu-example' })).toContain("setNotifications")
     const loadDropdownMenu = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'dropdown-menu', previewName })!
     expect(loadDropdownMenu('dropdown-menu-demo')).toContain('<DropdownMenuShortcut>')
     expect(loadDropdownMenu('dropdown-menu-submenu')).toContain('<DropdownMenuSub>')
@@ -1236,6 +1238,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Menubar source aligned with its rendered preview', () => {
     expectCuratedFamily('menubar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'menubar', previewName: 'menubar-example' })).toContain("setShowBookmarks")
     const loadMenubar = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'menubar', previewName })!
     expect(loadMenubar('menubar-demo')).toContain('<MenubarCheckboxItem checked>Full URLs</MenubarCheckboxItem>')
     expect(loadMenubar('menubar-demo')).toContain('<MenubarItem>Search the web</MenubarItem>')
