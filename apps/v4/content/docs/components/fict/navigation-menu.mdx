@@ -95,3 +95,4 @@ export default function NavigationMenuExample() {
 - Use `align="start"`, `"center"` or `"end"` on `NavigationMenu` to align the shared viewport with the menu. Start and end follow the writing direction. `side` also accepts `"top"`, `"bottom"`, `"left"`, `"right"`, `"inline-start"` and `"inline-end"`.
 - Set `sideOffset` and `alignOffset` in pixels. A positive alignment offset moves the panel inward from the selected edge. Top and bottom panels shift horizontally to keep their links on screen. Allow room on the chosen side.
 - Use `viewport={false}` for panels under individual items. To position the shared viewport yourself, disable the automatic viewport and add one `NavigationMenuPositioner` after the list.
+- `NavigationMenuLink` accepts a link in `render`. Set `active` for the current page. A custom `NavigationMenuTrigger` button receives the normal label and chevron when it has no children of its own.

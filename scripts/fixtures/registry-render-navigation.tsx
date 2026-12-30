@@ -1,4 +1,8 @@
 import { createSignal } from 'fict/advanced'
+import {
+  NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger,
+  NavigationMenuLink, NavigationMenuContent,
+} from '@/components/ui/navigation-menu'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 
@@ -16,6 +20,19 @@ export default function NavigationTargets() {
           <DropdownMenuItem render={<a href="#help">Help</a>} closeOnClick={false} />
         </DropdownMenuContent>
       </DropdownMenu>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuLink active render={<a href="#start" />}>Home</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger render={<Button />}>More</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink render={<a href="#guides" />}>Guides</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
       <output>{actions()}</output>
     </div>
   )

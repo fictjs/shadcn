@@ -3,6 +3,7 @@ import { autoUpdate } from '@fictjs/floating-ui-dom'
 import { NavigationMenu as Primitive } from '@fictjs/radix-ui'
 import { ChevronDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
+import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 
 type PrimitiveProps<T extends keyof typeof Primitive> = Parameters<(typeof Primitive)[T]>[0]
 
@@ -46,14 +47,18 @@ export function navigationMenuTriggerStyle(options: Pick<PrimitiveProps<'Trigger
   )
 }
 
-export function NavigationMenuTrigger(props: PrimitiveProps<'Trigger'>) {
-  const { class: classProp, className = classProp, asChild, children, ...rest } = props
+export function NavigationMenuTrigger(props: PrimitiveProps<'Trigger'> & RenderTarget) {
+  const { class: classProp, className = classProp, asChild, render, children, ...rest } = props
   const classes = navigationMenuTriggerStyle({ className: cn(className) })
   if (asChild) return <Primitive.Trigger asChild data-slot="navigation-menu-trigger" class={classes} {...rest}>{children}</Primitive.Trigger>
   return (
-    <Primitive.Trigger data-slot="navigation-menu-trigger" class={classes} {...rest}>
-      {children}
-      <ChevronDownIcon class={cn('ms-1 size-3 transition-transform group-data-[state=open]:rotate-180', 'cn-navigation-menu-trigger-icon')} />
+    <Primitive.Trigger asChild={render != null} data-slot="navigation-menu-trigger" class={classes} {...rest}>
+      {renderChild(render, () => (
+        <>
+          {children}
+          <ChevronDownIcon class={cn('ms-1 size-3 transition-transform group-data-[state=open]:rotate-180', 'cn-navigation-menu-trigger-icon')} />
+        </>
+      ))}
     </Primitive.Trigger>
   )
 }
@@ -116,14 +121,17 @@ export function NavigationMenuContent(props: PrimitiveProps<'Content'>) {
   )
 }
 
-export function NavigationMenuLink(props: PrimitiveProps<'Link'>) {
-  const { class: classProp, className = classProp, ...rest } = props
+export function NavigationMenuLink(props: PrimitiveProps<'Link'> & RenderTarget) {
+  const { render, asChild, children, class: classProp, className = classProp, ...rest } = props
   return (
     <Primitive.Link
+      asChild={asChild || render != null}
       data-slot="navigation-menu-link"
       class={cn('block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring', 'cn-navigation-menu-link', className)}
       {...rest}
-    />
+    >
+      {renderChild(render, () => children)}
+    </Primitive.Link>
   )
 }
 
