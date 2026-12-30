@@ -70,7 +70,7 @@ function controls(kind: string) {
 `,
     input: `
         <Select value={month} onValueChange={selectMonth}>
-          <SelectTrigger aria-label="Month" class="mt-2 w-36 rounded-lg"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Month" class="w-36 rounded-lg"><SelectValue /></SelectTrigger>
           <SelectContent align="end" class="rounded-xl">
             {data.map(row => (
               <SelectItem key={row.label} value={row.label.toLowerCase()} textValue={row.label}>
@@ -90,7 +90,7 @@ function controls(kind: string) {
 `,
     input: `
         <Select value={range} onValueChange={value => range(value)}>
-          <SelectTrigger aria-label="Period" class="mt-2 w-40 rounded-lg"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Period" class="w-40 rounded-lg"><SelectValue /></SelectTrigger>
           <SelectContent align="end" class="rounded-xl">
             <SelectItem value="90d">Last 3 months</SelectItem>
             <SelectItem value="30d">Last 30 days</SelectItem>
@@ -191,6 +191,13 @@ const formatDate = (date: unknown) => fullDate.format(new Date(String(date)))`)
   const series = hint ? ' tickFormatter={formatWeekday}' + (activities ? ' series={[{ key: "running" }, { key: "swimming" }]}' : '')
     : byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
     : monthlyAxis ? ' tickFormatter={formatMonth}' : ''
+  const heading = chartHasSelect(name) ? `<CardHeader class="flex flex-wrap items-center justify-between gap-2">
+        <div class="grid min-w-0 gap-1">
+          <CardTitle>${title}</CardTitle>
+          <CardDescription>${subtitle}</CardDescription>
+        </div>` : `<CardHeader>
+        <CardTitle>${title}</CardTitle>
+        <CardDescription>${subtitle}</CardDescription>`
   const trend = footer ? `
       <CardFooter class="flex-col items-start gap-2 text-sm">
         <div class="flex items-center gap-2 font-medium">
@@ -211,9 +218,7 @@ ${helpers.length ? '\n' + helpers.join('\n\n') + '\n' : ''}
 export function ${functionName}() {
 ${state}  return (
     <Card class="w-full">
-      <CardHeader>
-        <CardTitle>${title}</CardTitle>
-        <CardDescription>${subtitle}</CardDescription>${input}
+      ${heading}${input}
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} class="border-0 p-0">
