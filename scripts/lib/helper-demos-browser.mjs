@@ -1,6 +1,21 @@
 import { expect } from '@playwright/test'
 
 export async function checkHelperDemos(page, mount) {
+  await mount('aria-selection-demo')
+  const day = name => page.getByRole('button', { name, exact: true })
+  const days = page.locator('output')
+  await expect(days).toHaveText('Mon')
+  await expect(day('Wed')).toBeDisabled()
+  await day('Tue').press('Space')
+  await expect(day('Tue')).toBeFocused()
+  await expect(days).toHaveText('Mon, Tue')
+  await day('Fri').click({ modifiers: ['Shift'] })
+  await expect(days).toHaveText('Tue, Thu, Fri')
+  await day('Select all').click()
+  await expect(days).toHaveText('Mon, Tue, Thu, Fri')
+  await day('Thu').press('Enter')
+  await expect(day('Thu')).toHaveAttribute('aria-pressed', 'false')
+  await expect(days).toHaveText('Mon, Tue, Fri')
   await mount('render-element-demo')
   const host = page.getByRole('button')
   await host.click()

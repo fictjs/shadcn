@@ -1,0 +1,19 @@
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
+  "name": "aria-selection-demo",
+  "type": "registry:example",
+  "description": "Manage single, multiple and range selection by stable key. example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "aria-selection",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/examples/aria-selection-demo.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { createKeySelection } from '@/lib/primitives/aria-selection'\n\nconst days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']\n\nexport default function WorkingDays() {\n  const selected = createKeySelection<string>({\n    selectionMode: 'multiple',\n    keys: days,\n    defaultSelectedKeys: ['Mon'],\n    disabledKeys: ['Wed'],\n  })\n  return (\n    <div class=\"grid w-full max-w-sm gap-3\">\n      <div class=\"flex items-center justify-between gap-2\">\n        <h3 id=\"working-days\" class=\"text-sm font-medium\">Working days</h3>\n        <Button size=\"xs\" variant=\"ghost\" onClick={() => selected.selectAll()}>Select all</Button>\n      </div>\n      <div role=\"group\" aria-labelledby=\"working-days\" class=\"flex flex-wrap gap-1\">\n        {days.map(day => (\n          <Button\n            key={day}\n            size=\"sm\"\n            variant={selected.has(day) ? 'default' : 'outline'}\n            aria-pressed={selected.has(day)}\n            disabled={selected.isDisabled(day)}\n            onClick={event => selected.toggle(day, event.shiftKey)}\n          >{day}</Button>\n        ))}\n      </div>\n      <p class=\"text-sm text-muted-foreground\">Hold Shift to select a range. Wednesday is unavailable.</p>\n      <output class=\"text-sm\">{days.filter(day => selected.has(day)).join(', ') || 'No days selected'}</output>\n    </div>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "src/examples/aria-selection-demo.tsx"
+    }
+  ]
+}

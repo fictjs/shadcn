@@ -18,6 +18,13 @@
     "description": "Alert dialog wrappers"
   },
   {
+    "name": "aria-selection",
+    "type": "ui-component",
+    "version": "0.7.0",
+    "subtype": "lib",
+    "description": "Manage single, multiple and range selection by stable key."
+  },
+  {
     "name": "aspect-ratio",
     "type": "ui-component",
     "version": "0.2.0",
@@ -2209,6 +2216,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "aria-selection-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Manage single, multiple and range selection by stable key. example for Fict"
   },
   {
     "name": "aspect-ratio-demo",

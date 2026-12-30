@@ -1570,6 +1570,14 @@ it('uses the use-mobile building blocks in the live examples', () => {
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-mobile', previewName: 'use-mobile-demo' })).toContain("useIsMobile()")
 })
 
+it('uses stable keys for ranges in the live selection example', () => {
+  expectCuratedFamily('aria-selection')
+  const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'aria-selection', previewName: 'aria-selection-demo' })
+  expect(extractFictRegistryDependencies(source)).toEqual(['aria-selection', 'button'])
+  expect(source).toContain('selected.toggle(day, event.shiftKey)')
+  expect(source).toContain('aria-pressed={selected.has(day)}')
+})
+
 it('uses the render-element building blocks in the live examples', () => {
   expectCuratedFamily('render-element')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'render-element', previewName: 'render-element-demo' })).toContain("renderElement('button'")

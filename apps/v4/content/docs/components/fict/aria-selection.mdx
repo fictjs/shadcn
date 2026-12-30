@@ -1,0 +1,94 @@
+---
+title: Aria Selection
+description: Manage single, multiple and range selection by stable key.
+component: true
+---
+
+<ComponentPreview name="aria-selection-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+Use the [source CLI](/docs/installation#use-the-source-cli) for this version.
+
+```bash
+fictcn add aria-selection
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="aria-selection" path="src/lib/primitives/aria-selection.ts" title="lib/primitives/aria-selection.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+To run the Usage example, also install its supporting files.
+
+```bash
+fictcn add button
+```
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { createKeySelection } from '@/lib/primitives/aria-selection'
+
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+
+export default function WorkingDays() {
+  const selected = createKeySelection<string>({
+    selectionMode: 'multiple',
+    keys: days,
+    defaultSelectedKeys: ['Mon'],
+    disabledKeys: ['Wed'],
+  })
+  return (
+    <div class="grid w-full max-w-sm gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="working-days" class="text-sm font-medium">Working days</h3>
+        <Button size="xs" variant="ghost" onClick={() => selected.selectAll()}>Select all</Button>
+      </div>
+      <div role="group" aria-labelledby="working-days" class="flex flex-wrap gap-1">
+        {days.map(day => (
+          <Button
+            key={day}
+            size="sm"
+            variant={selected.has(day) ? 'default' : 'outline'}
+            aria-pressed={selected.has(day)}
+            disabled={selected.isDisabled(day)}
+            onClick={event => selected.toggle(day, event.shiftKey)}
+          >{day}</Button>
+        ))}
+      </div>
+      <p class="text-sm text-muted-foreground">Hold Shift to select a range. Wednesday is unavailable.</p>
+      <output class="text-sm">{days.filter(day => selected.has(day)).join(', ') || 'No days selected'}</output>
+    </div>
+  )
+}
+```
+
+## API Reference
+
+- Call `createKeySelection` once per collection. Pass `keys` in the order displayed and provide a getter when that order changes.
+- Choose `selectionMode="single"` or `"multiple"`. Read `has(key)` for each control and call `toggle(key, event.shiftKey)` to support range selection.
+- Use `defaultSelectedKeys` for initial choices. Use `selectedKeys` and `onSelectionChange` together for controlled selection. The callback receives a fresh set or `"all"`.
+- Set `disabledKeys` to skip unavailable items. Set `disallowEmptySelection` to keep at least one choice after the user has selected an item.

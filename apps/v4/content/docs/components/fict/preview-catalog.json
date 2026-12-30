@@ -28,6 +28,9 @@
     "alert-rtl",
     "alert-example"
   ],
+  "aria-selection": [
+    "aria-selection-demo"
+  ],
   "aspect-ratio": [
     "aspect-ratio-demo",
     "aspect-ratio-square",
