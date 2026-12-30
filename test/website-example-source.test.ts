@@ -134,6 +134,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('message')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'message', previewName: 'message-example' })).toContain("<StructuredMessage />")
     expectCuratedFamily('message-scroller')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'message-scroller', previewName: 'message-scroller-example' })).toContain("conversation.messages()")
     expectCuratedFamily('questionnaire')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'questionnaire', previewName: 'questionnaire-example' })).toContain("QuestionnaireCardQuestions")
     expectCuratedFamily('trace')

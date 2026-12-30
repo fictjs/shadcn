@@ -765,7 +765,8 @@
     "message-scroller-anchoring",
     "message-scroller-previous-context",
     "message-scroller-streaming",
-    "message-scroller-animation"
+    "message-scroller-animation",
+    "message-scroller-example"
   ],
   "questionnaire": [
     "questionnaire-demo",
