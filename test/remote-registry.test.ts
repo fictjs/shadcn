@@ -14,7 +14,10 @@ import { runDiff } from '../src/commands/diff'
 import { runListFromRegistry } from '../src/commands/list'
 import { runSearchFromRegistry } from '../src/commands/search'
 import { runUpdate } from '../src/commands/update'
-import { LOCK_FILE } from '../src/core/constants'
+import { DEFAULT_CONFIG, LOCK_FILE } from '../src/core/constants'
+import { builtinBlocks, builtinComponents, builtinThemes } from '../src/registry/builtin'
+import { renderRegistryEntryFiles } from '../src/registry/render'
+import { loadRegistryDataset } from '../src/registry/source'
 
 describe('remote registry support', () => {
   const servers: Array<ReturnType<typeof createServer>> = []
@@ -81,6 +84,27 @@ describe('remote registry support', () => {
     }))
     await expect(runAdd({ cwd, components: ['badge'], skipInstall: true })).rejects.toThrow('does not match')
     await expect(readFile(path.join(cwd, 'button.tsx'))).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
+  it('renders every website entry at the same custom paths and aliases as the offline CLI', async () => {
+    const registry = pathToFileURL(path.resolve('apps/v4/public/r/fict/index.json')).href
+    const remote = await loadRegistryDataset({ registry, requireFiles: true })
+    const config = {
+      ...DEFAULT_CONFIG,
+      componentsDir: 'client/kit/ui', libDir: 'client/support',
+      css: 'design/tokens.css', aliases: { base: '~' },
+    }
+    for (const [published, builtins] of [
+      [remote.components, builtinComponents],
+      [remote.blocks, builtinBlocks],
+      [remote.themes, builtinThemes],
+    ] as const) {
+      for (const local of builtins) {
+        const item = published[local.name]
+        expect(item?.version, local.name).toBe(local.version)
+        expect(renderRegistryEntryFiles(item, config), local.name).toEqual(renderRegistryEntryFiles(local, config))
+      }
+    }
   })
 
   it('lists remote entries from an index endpoint', async () => {

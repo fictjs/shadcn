@@ -3,9 +3,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadConfig } from '../core/config'
+import { getBlocksDir } from '../core/layout'
 import { findProjectRoot } from '../core/project'
 import { builtinBlocks, builtinComponents, builtinThemes } from './builtin'
-import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
+import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile, TemplateContext } from './types'
 
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
@@ -479,8 +480,22 @@ async function normalizeRemoteFile(
 
   return {
     path: targetPath,
-    content: () => content,
+    content: context => remapRegistryImports(content, context),
   }
+}
+
+// Public manifests contain the default project's paths. Rewrite only module
+// specifiers in the Fict registry namespaces, leaving data and packages alone.
+function remapRegistryImports(source: string, context: TemplateContext): string {
+  return source.replace(
+    /\b(from\s*|import\s*(?:\(\s*)?)(['"])@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)\2/g,
+    (_, prefix: string, quote: string, directory: string, name: string) => {
+      const target = directory === 'components/ui' ? context.uiImport(name)
+        : directory === 'lib' ? context.aliasFor(`${context.config.libDir}/${name}`)
+          : context.aliasFor(`${getBlocksDir(context.config)}/${name}`)
+      return prefix + quote + target + quote
+    },
+  )
 }
 
 function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryType): string {
@@ -495,6 +510,10 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
       { sourcePrefix: 'src/lib/registry/styles/', targetPrefix: '{{themesDir}}/' },
       { sourcePrefix: 'src/lib/registry/lib/', targetPrefix: '{{libDir}}/' },
       { sourcePrefix: 'src/lib/registry/hooks/', targetPrefix: '{{libDir}}/hooks/' },
+      { sourcePrefix: 'src/components/ui/', targetPrefix: '{{componentsDir}}/' },
+      { sourcePrefix: 'src/components/blocks/', targetPrefix: '{{blocksDir}}/' },
+      { sourcePrefix: 'src/styles/themes/', targetPrefix: '{{themesDir}}/' },
+      { sourcePrefix: 'src/lib/', targetPrefix: '{{libDir}}/' },
     ]
 
     for (const mapping of mappings) {
@@ -506,7 +525,7 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
     }
 
     const legacyBlockSuffix = findPathSuffix(normalized, 'blocks/')
-    if (entryType === 'block' && legacyBlockSuffix !== null) {
+    if (mappedPath === normalized && entryType === 'block' && legacyBlockSuffix !== null) {
       mappedPath = `{{blocksDir}}/${legacyBlockSuffix}`
     }
   }
