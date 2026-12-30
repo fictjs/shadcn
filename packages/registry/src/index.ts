@@ -1,3 +1,4 @@
+export * from './github'
 export * from './urls'
 export * from './errors'
 export * from './schema'

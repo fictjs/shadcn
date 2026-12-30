@@ -38,10 +38,14 @@ const message = (error: unknown) => error instanceof Error ? error.message : Str
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 
-function sourceFile(root: string, directory: string, relative: string) {
+function sourceFile(root: string, directory: string, relative: string, remote: boolean) {
   const file = relative.replaceAll('\\', '/')
   if (!file || /^(?:[a-z][a-z\d+.-]*:|\/)/i.test(file) || file.split('/').includes('..')) {
     throw new Error('Expected a local relative path without parent traversal.')
+  }
+  if (remote) {
+    if (/\p{Cc}/u.test(file) || path.posix.normalize(file) === '.') throw new Error('Invalid registry source file.')
+    return path.posix.join(directory, file)
   }
   const absolute = resolvePathWithinRoot(root, resolvePathWithinRoot(directory, file))
   if (absolute === directory) throw new Error('Expected a file, received a directory.')
@@ -49,9 +53,14 @@ function sourceFile(root: string, directory: string, relative: string) {
 }
 
 /** Read every branch independently so a broken include cannot hide unrelated errors. */
-async function inspectSources(options: RegistrySourceOptions, files: true | false | string) {
-  const root = path.resolve(options.cwd ?? process.cwd())
-  const entry = path.resolve(root, options.registryFile ?? 'registry.json')
+async function inspectSources(
+  options: RegistrySourceOptions, files: boolean | ReadonlySet<string>, reader?: (file: string) => Promise<string>,
+) {
+  const paths = reader ? path.posix : path
+  const root = reader ? '.' : path.resolve(options.cwd ?? process.cwd())
+  const entry = reader ? 'registry.json' : path.resolve(root, options.registryFile ?? 'registry.json')
+  const source = (directory: string, file: string) => sourceFile(root, directory, file, Boolean(reader))
+  const text = reader ?? ((file: string) => readFile(file, 'utf8'))
   const diagnostics: RegistryDiagnostic[] = []
   const registryFilePaths: string[] = []
   const sources = new Set<string>()
@@ -70,17 +79,17 @@ async function inspectSources(options: RegistrySourceOptions, files: true | fals
       diagnostics.push({ registryFile: file, message: text, itemName, filePath, ...(code && { code }) })
     }
     if (depth > 32) return problem('Registry includes exceed the maximum depth of 32.')
-    if (path.basename(file) !== 'registry.json') return problem('Expected a file named registry.json.')
+    if (paths.basename(file) !== 'registry.json') return problem('Expected a file named registry.json.')
     registryFilePaths.push(file)
     let canonical: string
     let json: unknown
     try {
-      canonical = await realpath(resolvePathWithinRoot(root, file))
+      canonical = reader ? file : await realpath(resolvePathWithinRoot(root, file))
       if (visiting.has(canonical)) return problem('Circular registry include.')
       if (visited.has(canonical)) return problem('Registry included more than once.')
       visited.add(canonical)
       sources.add(canonical)
-      json = JSON.parse(await readFile(file, 'utf8'))
+      json = JSON.parse(await text(file))
     } catch (error) {
       return problem(message(error), undefined, undefined, error instanceof SyntaxError ? 'PARSE_ERROR' : 'LOCAL_FILE_ERROR')
     }
@@ -98,7 +107,7 @@ async function inspectSources(options: RegistrySourceOptions, files: true | fals
     if (json.items !== undefined && !Array.isArray(json.items)) problem('Expected an array of items.')
     if (json.include !== undefined && !Array.isArray(json.include)) problem('Expected an array of includes.')
     visiting.add(canonical)
-    const directory = usesInclude ? path.dirname(file) : root
+    const directory = usesInclude ? paths.dirname(file) : root
     for (const value of Array.isArray(json.items) ? json.items : []) {
       count++
       const parsed = registryItemSchema.safeParse(value)
@@ -139,17 +148,17 @@ async function inspectSources(options: RegistrySourceOptions, files: true | fals
       for (const input of item.files ?? []) {
         try {
           if (input.target !== undefined) registryFileTarget(input.target)
-          const location = sourceFile(root, directory, input.path)
-          if (input.content === undefined && (files === true || files === item.name)) {
+          const location = source(directory, input.path)
+          if (input.content === undefined && (files === true || (files && files.has(item.name)))) {
             try {
-              sources.add(await realpath(location))
-              input.content = await readFile(location, 'utf8')
+              sources.add(reader ? location : await realpath(location))
+              input.content = await text(location)
             } catch (error) {
               problem(message(error), item.name, location, 'LOCAL_FILE_ERROR')
               continue
             }
           }
-          input.path = path.relative(usesInclude ? path.dirname(entry) : root, location).split(path.sep).join('/')
+          input.path = paths.relative(usesInclude ? paths.dirname(entry) : root, location).split(paths.sep).join('/')
         } catch (error) {
           problem(message(error), item.name, input.path)
         }
@@ -162,7 +171,7 @@ async function inspectSources(options: RegistrySourceOptions, files: true | fals
         continue
       }
       try {
-        await read(sourceFile(root, directory, include), depth + 1)
+        await read(source(directory, include), depth + 1)
       } catch (error) {
         problem(message(error), undefined, include)
       }
@@ -196,6 +205,13 @@ async function inspectSources(options: RegistrySourceOptions, files: true | fals
   return { root, registry, report, sources }
 }
 
+// Remote sources use only POSIX paths and the supplied reader. No include or
+// item path from an external registry is passed to a local filesystem API.
+export async function inspectRegistrySource(reader: (file: string) => Promise<string>, files: boolean | ReadonlySet<string>) {
+  const { registry, report } = await inspectSources({}, files, reader)
+  return { registry, report }
+}
+
 export function inspectRegistry(options: RegistrySourceOptions = {}) {
   return inspectSources(options, true)
 }
@@ -204,7 +220,7 @@ export type LoadRegistryOptions = RegistrySourceOptions
 
 /** Resolve includes and check their structure. Source bytes are read only for the requested item. */
 async function loadSources(options: LoadRegistryOptions, selected: false | string) {
-  const { registry, report } = await inspectSources(options, selected)
+  const { registry, report } = await inspectSources(options, selected === false ? false : new Set([selected]))
   const first = report.diagnostics[0]
   if (first?.code === 'LOCAL_FILE_ERROR') throw new RegistryLocalFileError(first.filePath ?? first.registryFile, first)
   if (first?.code === 'PARSE_ERROR') throw new RegistryParseError(first.registryFile, first)
