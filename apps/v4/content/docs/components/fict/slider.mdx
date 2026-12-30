@@ -99,3 +99,4 @@ export default function SliderExample() {
 - `value` and `defaultValue` are arrays. Each entry creates one thumb. `min`, `max` and `step` define the available values.
 - Use `onValueChange` for live feedback and `onValueCommit` to save a completed change.
 - For a single thumb, `aria-label` or `aria-labelledby` names the slider. Multiple thumbs share a named group and keep distinct accessible names.
+- Pass a number for one thumb or an array for one or more thumbs. `onChange` and `onChangeEnd` receive the same shape, including for one-element arrays. `onValueChange` and `onValueCommit` take precedence. The slider supports `minValue`, `maxValue` and `isDisabled`.

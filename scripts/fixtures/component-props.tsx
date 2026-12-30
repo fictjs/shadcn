@@ -4,6 +4,7 @@ import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } fr
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
 import { ToggleGroup } from '@/components/ui/toggle-group'
 import { Accordion, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
+import { Slider } from '@/components/ui/slider'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Toggle } from '@/components/ui/toggle'
 import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
@@ -71,6 +72,10 @@ export const details = <AccordionContent forceMount={() => true} onFocus={event 
 // @ts-expect-error AccordionContent cannot mount conditionally on a string
 export const invalidPanel = <AccordionContent forceMount="always" />
 
+export const amount = <Slider value={5} onChange={n => n.toFixed(2)} />
+export const endpoints = <Slider defaultValue={[3, 4]} onValueChange={values => values.join(',')} />
+// @ts-expect-error Scalar defaults and controlled range values cannot be combined.
+export const inconsistentSlider = <Slider defaultValue={5} value={[2]} />
 export const radios = <RadioGroup value={() => 'monthly'} onValueChange={value => value.toUpperCase()} />
 // @ts-expect-error values in a radio group must be strings
 export const invalidChoice = <RadioGroup value={12} />

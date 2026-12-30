@@ -236,30 +236,76 @@ export function Switch(props: SwitchProps) {
     files: [
       {
         path: '{{componentsDir}}/slider.tsx',
-        content: context => `import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
+        content: context => `import type { JSX } from 'fict'
+import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type SliderProps = Parameters<typeof SliderPrimitive.Root>[0]
+type NativeProps = Parameters<typeof SliderPrimitive.Root>[0]
+type SharedProps = Omit<NativeProps, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'onChange'> & {
+  minValue?: NativeProps['min']
+  maxValue?: NativeProps['max']
+  isDisabled?: NativeProps['disabled']
+}
+type Scalar = number | (() => number)
+type ScalarProps = SharedProps & {
+  value?: Scalar
+  defaultValue?: Scalar
+  onChange?: (value: number) => void
+  onChangeEnd?: (value: number) => void
+  onValueChange?: (value: number) => void
+  onValueCommit?: (value: number) => void
+} & ({ value: Scalar } | { defaultValue: Scalar })
+type RangeProps = SharedProps & Pick<NativeProps, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> & {
+  onChange?: NativeProps['onValueChange']
+  onChangeEnd?: NativeProps['onValueCommit']
+}
+type SliderProps = ScalarProps | RangeProps
 
-function sliderValues(value: SliderProps['value']) {
+function read(value: SliderProps['value']) {
   return typeof value === 'function' ? value() : value
 }
 
+function sliderValues(value: SliderProps['value']) {
+  const current = read(value)
+  return typeof current === 'number' ? [current] : current
+}
+
+function scalar(props: SliderProps): props is ScalarProps {
+  return typeof (read(props.value) ?? read(props.defaultValue)) === 'number'
+}
+
+export function Slider(props: ScalarProps): JSX.Element
+export function Slider(props: RangeProps): JSX.Element
+export function Slider(props: SliderProps): JSX.Element
 export function Slider(props: SliderProps) {
   const {
     class: classProp, className = classProp, children,
     'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid,
-    ...rest
+    min, max, minValue, maxValue, isDisabled, disabled = isDisabled, value, defaultValue,
+    onChange, onChangeEnd, onValueChange, onValueCommit, ...rest
   } = props
-  const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
+  const values = () => sliderValues(value)
+  const initial = () => sliderValues(defaultValue)
+  const thumbCount = () => (values() ?? initial())?.length ?? 1
+  const change = (next: number[]) => {
+    if (scalar(props)) (props.onValueChange ?? props.onChange)?.(next[0]!)
+    else (props.onValueChange ?? props.onChange)?.(next)
+  }
+  const commit = (next: number[]) => {
+    if (scalar(props)) (props.onValueCommit ?? props.onChangeEnd)?.(next[0]!)
+    else (props.onValueCommit ?? props.onChangeEnd)?.(next)
+  }
   // A single track is named on its focusable thumb. Range sliders keep the
   // primitive's distinct per-thumb names and share the name of their group.
   const group = () => children != null || thumbCount() > 1
   const thumbName = group() ? {} : { 'aria-label': label, 'aria-labelledby': labelledBy }
-  const disabled = () => typeof props.disabled === 'function' ? props.disabled() : props.disabled
+  const inactive = () => typeof disabled === 'function' ? disabled() : disabled
   return (
     <SliderPrimitive.Root data-slot='slider'
+      min={min ?? minValue} max={max ?? maxValue} disabled={disabled}
+      value={values} defaultValue={initial}
+      onValueChange={change} onValueCommit={commit}
       role={group() && (label || labelledBy) ? 'group' : undefined}
       aria-label={group() ? label : undefined}
       aria-labelledby={group() ? labelledBy : undefined}
@@ -278,7 +324,7 @@ export function Slider(props: SliderProps) {
               {...thumbName}
               aria-describedby={describedBy}
               aria-invalid={invalid}
-              aria-disabled={disabled() || undefined}
+              aria-disabled={inactive() || undefined}
               class={cn('block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-slider-thumb')}
             />
           ))}
