@@ -97,3 +97,8 @@ export default function SourcesDemoExample() {
 ### Basic
 
 <ComponentPreview name="sources-basic" />
+
+## API Reference
+
+- Read the most recent reply with `lastMessage()`. The example filters `source-url` parts to HTTP and HTTPS URLs and keeps the first occurrence of each URL in reply order.
+- Place the count in `TraceCollapsibleTrigger` and the links in `TraceCollapsibleContent`. Render the assistant text separately with `getMessageText` so citations stay out of the reply body.

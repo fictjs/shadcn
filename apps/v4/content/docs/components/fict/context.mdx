@@ -57,3 +57,8 @@ export default function ContextDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Set `limit` to the context capacity and populate `rows` with the token counts you want to display. The sample sums the rows and passes a rounded percentage to `Progress`. Use non-overlapping counts when a provider includes reasoning tokens in its output total.
+- `HoverCard` receives `open` and `onOpenChange`. Its button also opens the details on click and exposes the expanded state. Keep the percentage visible on the button for readers who never open the card.

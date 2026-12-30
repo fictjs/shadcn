@@ -72,3 +72,8 @@ export default function FileTreeDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Each entry has a stable `path`. A `children` array makes it a folder rendered with `Collapsible`. Use full paths as keys so files in different folders can share a name.
+- Keep the selected path above the recursive `FileNode` components. `choose(path)` updates the leaf’s `aria-current` state and the selection survives closing a folder.
