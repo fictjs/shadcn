@@ -1,6 +1,7 @@
 import { checkMenuFocus } from './menu-focus-browser.mjs'
 import { checkMenuBranches } from './menu-branches-browser.mjs'
 import { checkModalSlots } from './modal-slots-browser.mjs'
+import { checkHoverDelay } from './hover-delay-browser.mjs'
 import { checkGroupSelection } from './group-selection-browser.mjs'
 import { checkControlSlots } from './control-slots-browser.mjs'
 import { checkHighlightHook } from './highlight-hook-browser.mjs'
@@ -191,6 +192,7 @@ export async function checkBrowserExamples(url, names) {
     await checkAvatar(page, mount)
     await checkControlSlots(page, mount, 'registry-control-slots')
     await checkGroupSelection(page, mount, 'registry-group-selection')
+    await checkHoverDelay(page, mount, 'registry-hover-delay')
     await checkHighlightHook(page, mount)
     await checkChatHooks(page, mount)
     await checkFormHooks(page, mount)

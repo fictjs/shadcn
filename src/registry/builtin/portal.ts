@@ -1,6 +1,6 @@
 // Each installed module owns a scope. An explicit portal controls its content,
 // while nested roots start a fresh scope, even for two dialogs of the same kind.
-export function portalComponents(name: string, slot: string, primitive = name) {
+export function portalComponents(name: string, slot: string, primitive = name, privateRoot?: string) {
   return `const PortalScope = createContext({ open: (): boolean => true, portalled: false })
 
 function readOpen(value?: boolean | (() => boolean | undefined)) {
@@ -17,7 +17,7 @@ function createScope(props: Parameters<typeof ${primitive}Primitive.Root>[0]) {
   return { open, change, portalled: false }
 }
 
-export function ${name}(props: Parameters<typeof ${primitive}Primitive.Root>[0]) {
+${privateRoot ? 'function ' + privateRoot : 'export function ' + name}(props: Parameters<typeof ${primitive}Primitive.Root>[0]) {
   const scope = untrack(() => createScope(props))
   return (
     <PortalScope.Provider value={scope}>

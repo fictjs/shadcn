@@ -343,16 +343,56 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
-        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+        content: context => `import { createContext, onDestroy, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-${portalComponents('HoverCard', 'hover-card')}
-export function HoverCardTrigger(props: Parameters<typeof HoverCardPrimitive.Trigger>[0]) {
-  return <HoverCardPrimitive.Trigger data-slot='hover-card-trigger' {...props} />
+${portalComponents('HoverCard', 'hover-card', 'HoverCard', 'HoverCardRoot')}
+
+type RootProps = Parameters<typeof HoverCardPrimitive.Root>[0]
+type TriggerProps = Parameters<typeof HoverCardPrimitive.Trigger>[0] & {
+  delay?: RootProps['openDelay']
+  closeDelay?: RootProps['closeDelay']
+}
+type Delays = { active?: TriggerProps }
+const TriggerDelays = createContext<Delays | null>(null)
+function readDelay(delay: RootProps['openDelay']) {
+  return typeof delay === 'function' ? delay() : delay
+}
+
+export function HoverCard(props: RootProps) {
+  const delays: Delays = {}
+  const open = () => readDelay(delays.active?.delay) ?? readDelay(props.openDelay)
+  const close = () => readDelay(delays.active?.closeDelay) ?? readDelay(props.closeDelay)
+  return (
+    <TriggerDelays.Provider value={delays}>
+      <HoverCardRoot {...props} openDelay={open} closeDelay={close} />
+    </TriggerDelays.Provider>
+  )
+}
+
+export function HoverCardTrigger(props: TriggerProps) {
+  const delays = useContext(TriggerDelays)
+  const { delay, closeDelay, onPointerEnter, onFocus, ...rest } = props
+  // Set the active trigger before the primitive schedules its own timer.
+  onDestroy(() => { if (delays?.active === props) delays.active = undefined })
+  return (
+    <HoverCardPrimitive.Trigger
+      data-slot='hover-card-trigger'
+      {...rest}
+      onPointerEnter={event => {
+        onPointerEnter?.(event)
+        if (delays && !event.defaultPrevented && event.pointerType !== 'touch') delays.active = props
+      }}
+      onFocus={event => {
+        onFocus?.(event)
+        if (delays && !event.defaultPrevented) delays.active = props
+      }}
+    />
+  )
 }
 export const HoverCardTriggerEl = HoverCardTrigger
 

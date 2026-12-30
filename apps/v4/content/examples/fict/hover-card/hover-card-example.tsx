@@ -26,8 +26,8 @@ function HoverCardSides() {
     <Example title="Sides">
       <div class="flex flex-wrap items-center justify-center gap-4">
         {HOVER_CARD_SIDES.map(side => (
-          <HoverCard key={side} openDelay={100} closeDelay={100}>
-            <HoverCardTrigger asChild>
+          <HoverCard key={side}>
+            <HoverCardTrigger asChild delay={100} closeDelay={100}>
               <Button variant="outline" class="capitalize style-sera:uppercase">
                 {side.replace('-', ' ')}
               </Button>
