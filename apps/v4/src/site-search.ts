@@ -106,6 +106,14 @@ export function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] 
     keywords: "create new project starter template theme font",
   })
 
+  pushEntry({
+    href: "/sera",
+    title: "Sera",
+    kind: "Page",
+    description: "Try the Sera preset in a working editorial dashboard.",
+    keywords: "style typography preset publishing article editor photo media library",
+  })
+
   for (const doc of route.docs) {
     const href = doc.slug ? `/docs/${doc.slug}` : "/docs"
     const isComponentDoc = doc.slug.startsWith("components/")

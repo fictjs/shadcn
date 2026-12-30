@@ -67,3 +67,34 @@ test("Sera controls and media fit narrow screens", async ({ page }) => {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(300)
   }
 })
+
+test("the Sera page shares its style and block with Create", async ({ page }) => {
+  await page.goto("/themes")
+  await page.getByRole("link", { name: "Introducing Sera" }).click()
+  await expect(page).toHaveURL(/\/sera$/)
+  const heading = page.getByRole("heading", { name: "Introducing Sera" })
+  await expect(heading).toHaveCSS("font-family", /Playfair Display/)
+  const frame = page.frameLocator(".sera-frame")
+  await expect(frame.getByRole("heading", { name: "Audience analytics" })).toBeVisible()
+  const fits = async () => {
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await expect.poll(() => frame.locator("#preview").evaluate(node =>
+      node.scrollWidth <= node.ownerDocument.documentElement.clientWidth &&
+      Math.abs(node.getBoundingClientRect().height - node.ownerDocument.documentElement.clientHeight) < 2,
+    )).toBe(true)
+  }
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await fits()
+  }
+  await frame.getByRole("button", { name: "Media" }).click()
+  await fits()
+  await page.getByRole("button", { name: "Toggle theme" }).click()
+  await expect(frame.locator("html")).toHaveClass(/dark/)
+  await expect(frame.getByRole("button", { name: "Dunes" })).toBeVisible()
+  await expect(page.getByRole("link", { name: "View block source" })).toHaveAttribute("href", "/blocks/dashboard#sera-01")
+  await page.getByRole("link", { name: "Open in Create" }).click()
+  await expect(page.locator(".create-command-code code")).toContainText("init --preset " + preset)
+  await expect(page.locator(".create-command-code code")).toContainText("blocks add sera-01")
+  await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", "sera-01")
+})

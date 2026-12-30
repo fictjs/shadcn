@@ -16,6 +16,7 @@ import { LiveExamplePage } from "./example-pages"
 import { docExampleLinks, formatDisplayLabel } from "./site-search"
 import { withSiteBasePath } from "./site-path"
 import { highlightCode } from "./highlight-code"
+import { SeraPage } from "./sera-page"
 import { TypesetPage } from "./typeset-page"
 import { CreatePresetControls } from "./create-customizer"
 import { writeClipboardText } from "./clipboard"
@@ -734,6 +735,7 @@ export function App(props: AppProps) {
           {route.kind === "themes" ? <ThemesPage themes={route.themes} activeThemeName={activeThemeName} onThemeChange={handleThemeChange} /> : null}
           {route.kind === "colors" ? <ColorsPage /> : null}
           {route.kind === "typeset" ? <TypesetPage /> : null}
+          {route.kind === "sera" ? <SeraPage /> : null}
           {route.kind === "not-found" ? <NotFoundPage pathname={route.pathname} /> : null}
         </main>
 
@@ -7410,6 +7412,7 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
           <a class="button" href="#themes">
             Browse Themes
           </a>
+          <a class="button button-ghost" href={withSiteBasePath("/sera")}>Introducing Sera</a>
           <a class="button button-ghost" href={withSiteBasePath("/docs/theming")}>
             Documentation
           </a>

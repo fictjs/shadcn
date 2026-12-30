@@ -58,7 +58,8 @@ async function start() {
   preferred.addEventListener("change", syncAppearance)
   const dispose = render(() => <Demo />, root)
   let resize: ResizeObserver | undefined
-  if (layout === "chart" && frame && frame.getAttribute("data-registry-item") === name) {
+  if (frame && frame.getAttribute("data-registry-item") === name &&
+      (layout === "chart" || frame.getAttribute("data-fit-content") === "true")) {
     resize = new ResizeObserver(() => {
       const height = Math.ceil(root.getBoundingClientRect().height)
       if (height > 0) frame.setAttribute("style", `height: ${height}px`)

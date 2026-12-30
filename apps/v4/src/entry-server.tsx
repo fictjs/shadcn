@@ -65,6 +65,7 @@ export function getStaticRoutes(): string[] {
     "/",
     "/create",
     "/typeset",
+    "/sera",
     "/docs",
     "/components",
     ...route.docs.map((doc) => (doc.slug ? `/docs/${doc.slug}` : "/docs")),

@@ -1,0 +1,44 @@
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/noto-sans";
+
+.sera-page .sera-intro {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 3vw, 3rem) 1rem;
+  font-family: "Noto Sans Variable", sans-serif;
+}
+
+.sera-intro h1 {
+  margin: 0;
+  font-family: "Playfair Display Variable", Georgia, serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.sera-intro p {
+  margin: 0;
+  max-width: 41rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--muted-foreground);
+}
+
+.sera-intro .cta-row { margin-top: 0; justify-content: start; flex-wrap: wrap; }
+.sera-intro .button {
+  border-radius: 0;
+  font-size: .75rem;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.sera-stage { padding-block: clamp(1rem, 4vw, 3rem); }
+.sera-frame {
+  display: block;
+  width: 100%;
+  height: 55rem;
+  border: none;
+  outline: 1px solid var(--border);
+  background: var(--background);
+}

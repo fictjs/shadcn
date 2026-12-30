@@ -123,6 +123,10 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
     }
   }
 
+  if (pathname === "/sera") {
+    return { kind: "sera", status: 200, pathname, pageTitle: withSiteTitle("Introducing Sera"), ...basePayload }
+  }
+
   if (pathname === "/typeset") {
     return { kind: "typeset", status: 200, pathname, pageTitle: withSiteTitle("Typeset"), ...basePayload }
   }

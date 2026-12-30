@@ -115,6 +115,7 @@ export type RouteKind =
   | "home"
   | "create"
   | "typeset"
+  | "sera"
   | "docs-index"
   | "docs-detail"
   | "components"
