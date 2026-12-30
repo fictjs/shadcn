@@ -6,6 +6,7 @@ import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
+import { referenceProps } from './lib/registry-props.mjs'
 import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
@@ -156,6 +157,11 @@ const snapshot = {
   packageExports,
   revision,
   bases,
+  radixProps: referenceProps([
+    path.join(root, 'apps/v4/examples/radix'),
+    ...['bases/radix', 'new-york-v4'].flatMap(base =>
+      ['examples', 'blocks', 'charts'].map(folder => path.join(registry, base, folder))),
+  ]),
   slots: Object.fromEntries([...slots.keys()].sort().map(id => [id, slots.get(id)])),
   modules: Object.fromEntries([...modules.keys()].sort().map(key => [key, [...modules.get(key)].sort()])),
   blocks: [...blocks].sort(),

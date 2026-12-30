@@ -22,6 +22,7 @@ import {
 import { materializeGuideSnippets } from './lib/guide-snippets.mjs'
 import { checkMcp } from './lib/mcp-stdio.mjs'
 import { checkBrowserExamples } from './lib/registry-browser.mjs'
+import { registryPropChecks } from './lib/registry-props.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const require = createRequire(import.meta.url)
@@ -330,6 +331,10 @@ async function prepareConsumer() {
     ], { cwd, stdio: 'inherit' })
   } else {
     write('src/component-props.tsx', readFileSync(path.join(fixtures, 'component-props.tsx'), 'utf8'))
+    const { radixProps } = JSON.parse(readFileSync(path.join(root, 'test/fixtures/react-registry.json'), 'utf8'))
+    const checks = registryPropChecks(radixProps)
+    write('src/registry-props.ts', checks.source)
+    stdout.write(`Checking ${checks.count} UI prop names used by Radix and New York v4.\n`)
     const snippets = materializeGuideSnippets(cwd)
     stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
     execFileSync(execPath, [

@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+
+import { componentProps, registryPropChecks } from '../scripts/lib/registry-props.mjs'
+import { radixProps } from './fixtures/react-registry.json'
+
+describe('consumer prop coverage', () => {
+  it('resolves aliased imports and retains only explicit UI component props', () => {
+    const props = componentProps('sample.tsx', `
+      import { Select as Root, SelectValue } from '@/registry/bases/radix/ui/select'
+      import { Button } from './controls'
+      const usage = <Root {...options} multiple key="a" aria-label="Pick" className="gap-2">
+        <Button variant="secondary" />
+        <SelectValue ref={value} placeholder="Select" data-slot="value" />
+        <SelectValue placeholder="Again" />
+      </Root>
+    `)
+    expect([...props].sort()).toEqual(['select.Select.className', 'select.Select.multiple', 'select.SelectValue.placeholder'])
+  })
+
+  it('checks the generated UI imports, retaining the label exception only on the reference side', () => {
+    const checks = registryPropChecks(radixProps)
+    expect(radixProps).toContain('field.FieldLabel.defaultChecked')
+    expect(checks.count).toBe(radixProps.length - 1)
+    const lines = checks.source.split('\n')
+    expect(lines.find(line => line.includes("'chart.ChartTooltip'"))).toContain('"defaultIndex"')
+    expect(lines.find(line => line.includes("'checkbox.Checkbox'"))).toContain('"defaultChecked"')
+    expect(lines.find(line => line.includes("'field.FieldLabel'"))).not.toContain('"defaultChecked"')
+  })
+})

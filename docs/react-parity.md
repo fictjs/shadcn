@@ -9,6 +9,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | Reference | What the checks compare |
 | --- | --- |
 | 72 modules | 436 named exports, including types, and 405 `data-slot` names |
+| 620 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix and New York v4 blocks, charts and examples |
 | 65 blocks and 70 charts | Current and legacy names, chart families and the cards in three preview layouts |
 | 752 distinct examples | Installable manifests for the union of the source and documentation example directories |
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
@@ -48,7 +49,9 @@ pnpm verify:parity
 pnpm test
 ```
 
-`verify:parity` checks names and structure. It cannot establish identical event order, visual output or TypeScript signatures across renderers. Run the [consumer and packaging checks](../README.md#development) and [website tests](../apps/v4/README.md#verify-the-application) for runtime, keyboard, RTL, SSR, styling and navigation coverage. The Pages test builds and verifies a local static export.
+`verify:parity` checks names and structure. `pnpm verify:registry` additionally checks UI prop names in the installed TypeScript source, including attributes on aliased imports. It skips spreads, refs, keys, `aria-*` and `data-*`. The snapshot keeps the upstream `FieldLabel.defaultChecked` usage in `field-checkbox` for visibility. The check excludes that input-only attribute on the label. Use `defaultChecked` on `Checkbox` in Fict.
+
+The consumer suite exercises specific prop values through examples and browser tests. It cannot establish identical event order, visual output or TypeScript signatures across renderers. Run the [consumer and packaging checks](../README.md#development) and [website tests](../apps/v4/README.md#verify-the-application) for runtime, keyboard, RTL, SSR, styling and navigation coverage. The Pages test builds and verifies a local static export.
 
 ### Updating the reference
 
