@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { defaultPresets } from '../packages/styles/src/preset'
+import { defaultPresets, presetValues } from '../packages/styles/src/preset'
 import {
-  registryBaseConfigSchema, configJsonSchema, registryResolvedItemsTreeSchema, searchResultsSchema, rawConfigSchema,
+  registryBaseColorSchema, registryBaseConfigSchema, configJsonSchema, registryResolvedItemsTreeSchema, searchResultsSchema, rawConfigSchema,
 } from '../packages/registry/src/schema'
 import {
   registryChunkSchema, registryItemSchema, registrySchema, type Registry,
@@ -64,4 +64,15 @@ it('validates presets, resolved installation trees and search pages', () => {
   }
   expect(searchResultsSchema.parse(result)).toEqual(result)
   expect(searchResultsSchema.safeParse({ ...result, pagination: { ...result.pagination, offset: -1 } }).success).toBe(false)
+})
+
+it('serves both light and dark registry colors for every preset base and legacy slate', () => {
+  for (const name of [...presetValues.baseColor, 'slate']) {
+    const data = JSON.parse(readFileSync('apps/v4/public/r/colors/' + name + '.json', 'utf8'))
+    const colors = registryBaseColorSchema.parse(data)
+    for (const mode of ['light', 'dark'] as const) {
+      expect(colors.inlineColors[mode].primary).toBeTruthy()
+      expect(colors.cssVarsV4?.[mode]?.background).toBeTruthy()
+    }
+  }
 })
