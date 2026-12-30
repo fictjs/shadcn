@@ -85,8 +85,13 @@ type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { show
 ${contentRef}
 
 function DialogSurface(props: DialogContentProps) {
+  const options = useContext(PortalScope).root
   const branch = useOverlayBranch()
-  const { onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ref, asChild, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const {
+    onFocusOutside, onInteractOutside, onPointerDownOutside,
+    class: classProp, className = classProp, ref, asChild, children,
+    showCloseButton = options?.showCloseButton ?? true, closeLabel = options?.closeLabel ?? 'Close', ...rest
+  } = props
   return (
     <>
       <DialogOverlay />
@@ -100,7 +105,7 @@ function DialogSurface(props: DialogContentProps) {
           data-slot='dialog-content'
           class={cn(
             'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
-            'cn-dialog-content',
+            'cn-dialog-content', options?.className ?? options?.class,
             className,
           )}
           {...rest}
@@ -201,8 +206,12 @@ export function AlertDialogOverlay(props: Parameters<typeof DialogPrimitive.Over
 ${contentRef}
 
 function AlertDialogSurface(props: AlertDialogContentProps) {
+  const options = useContext(PortalScope).root
   const branch = useOverlayBranch()
-  const { onFocusOutside, class: classProp, className = classProp, ref, asChild, children, size = 'default', onOpenAutoFocus, ...rest } = props
+  const {
+    onFocusOutside, class: classProp, className = classProp, ref, asChild, children,
+    size = options?.size ?? 'default', onOpenAutoFocus, ...rest
+  } = props
   function focusCancel(event: Event) {
     onOpenAutoFocus?.(event)
     if (event.defaultPrevented) return
@@ -225,7 +234,7 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
           class={cn(
             'group/alert-dialog-content fixed left-1/2 top-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
             size === 'sm' ? 'max-w-xs' : 'max-w-lg',
-            'cn-alert-dialog-content',
+            'cn-alert-dialog-content', options?.className ?? options?.class,
             className,
           )}
           {...rest}
@@ -540,8 +549,14 @@ export function SheetOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0
 ${contentRef}
 
 function SheetSurface(props: SheetContentProps) {
+  const options = useContext(PortalScope).root
   const branch = useOverlayBranch()
-  const { onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ref, asChild, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const {
+    onFocusOutside, onInteractOutside, onPointerDownOutside,
+    class: classProp, className = classProp, ref, asChild, children,
+    side = options?.side ?? 'right', overlay,
+    showCloseButton = options?.showCloseButton ?? true, closeLabel = options?.closeLabel ?? 'Close', ...rest
+  } = props
   return (
     <>
       {overlay === undefined ? <SheetOverlay /> : overlay}
@@ -552,7 +567,7 @@ function SheetSurface(props: SheetContentProps) {
           onInteractOutside={branch.guard(onInteractOutside)}
           onPointerDownOutside={branch.guard(onPointerDownOutside)}
           asChild={asChild} data-slot='sheet-content' data-side={side}
-          class={cn(sheetVariants({ side }), 'cn-sheet-content', className)}
+          class={cn(sheetVariants({ side }), 'cn-sheet-content', options?.className ?? options?.class, className)}
           {...rest}
         >
           {ref && <ContentRef target={ref} />}

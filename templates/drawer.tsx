@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/sheet'
 
 export type DrawerDirection = 'top' | 'right' | 'bottom' | 'left'
-export type DrawerProps = Parameters<typeof Sheet>[0] & {
+export type DrawerProps = Pick<Parameters<typeof Sheet>[0], 'open' | 'defaultOpen' | 'onOpenChange' | 'children' | 'modal'> & {
   direction?: DrawerDirection
   swipeDirection?: 'up' | 'down' | 'left' | 'right'
   showSwipeHandle?: boolean

@@ -2,8 +2,15 @@
 // while nested roots start a fresh scope, even for two dialogs of the same kind.
 export function portalComponents(name: string, slot: string, primitive = name, privateRoot?: string) {
   const floating = ['Popover', 'Tooltip', 'HoverCard'].includes(name)
-  const settings = floating ? ' & PlacementProps' : ''
-  const omitted = floating ? 'placement, offset, crossOffset, class: classProp, className' : ''
+  // Keep root-level defaults in context, out of the primitive DOM props.
+  // Content can still override them, including inside an explicit portal.
+  const inherited = floating ? ['placement', 'offset', 'crossOffset']
+    : name === 'AlertDialog' ? ['size']
+      : name === 'Sheet' ? ['showCloseButton', 'closeLabel', 'side']
+        : ['showCloseButton', 'closeLabel']
+  const keys = [...inherited, 'class', 'className'].map(key => "'" + key + "'").join(' | ')
+  const settings = floating ? ' & PlacementProps' : ` & Pick<${name}ContentProps, ${keys}>`
+  const omitted = [...inherited, 'class: classProp', 'className'].join(', ')
   return `type PortalRootProps = Parameters<typeof ${primitive}Primitive.Root>[0]${settings}
 type PortalState = { open: () => boolean; portalled: boolean; root?: PortalRootProps }
 const PortalScope = createContext<PortalState>({ open: () => true, portalled: false })
@@ -23,10 +30,11 @@ function createScope(props: PortalRootProps) {
 }
 
 ${privateRoot ? 'function ' + privateRoot : 'export function ' + name}(props: PortalRootProps) {
-  const scope = untrack(() => createScope(props))${omitted ? `\n  const { ${omitted}, ...root } = props` : ''}
+  const scope = untrack(() => createScope(props))
+  const { ${omitted}, ...root } = props
   return (
     <PortalScope.Provider value={scope}>
-      <${primitive}Primitive.Root data-slot='${slot}' {...${omitted ? 'root' : 'props'}} open={scope.open} onOpenChange={scope.change} />
+      <${primitive}Primitive.Root data-slot='${slot}' {...root} open={scope.open} onOpenChange={scope.change} />
     </PortalScope.Provider>
   )
 }
