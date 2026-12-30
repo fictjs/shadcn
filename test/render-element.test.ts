@@ -1,11 +1,28 @@
 import { renderToString } from '@fictjs/ssr'
 import { prop } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { describe, expect, it } from 'vitest'
 
-import { renderElement } from '../packages/primitives/src/render-element'
+import { renderChild, renderElement } from '../packages/primitives/src/render-element'
 
 describe('primitive host rendering', () => {
+  it('supplies live slot content to native elements and components without mutating the host', () => {
+    const label = createSignal('Previous')
+    const read = () => label()
+    const link = jsx('a', { href: '#details' })
+    const button = jsx((props: { children?: string }) => jsx('button', { children: props.children }), {})
+    const hosts = [link, button].map(host => renderChild(host, read))
+    for (const value of ['Next', 'Done']) {
+      label(value)
+      for (const host of hosts) expect(renderToString(() => host)).toContain(value)
+    }
+    expect(renderToString(() => link)).not.toContain('Done')
+    const named = jsx('span', { children: 'Explicit' })
+    expect(renderChild(named, read)).toBe(named)
+    expect(renderChild(null, read)).toBe('Done')
+  })
+
   it('keeps default host attributes and exposes the live state to callbacks', () => {
     const state = { active: true, label: 'Next' }
     const result = renderToString(() => renderElement('button', {

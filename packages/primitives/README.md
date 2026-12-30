@@ -154,6 +154,6 @@ Each import below is relative to `@fictjs/shadcn-primitives`.
 | `/command` | Register options with `createCommand().register` and call the returned cleanup when an option unmounts. Use `setQuery` to filter and `activeId()` for the highlighted option. |
 | `/drawer` | Call `resolveDrawerDrag(options, distance, elapsed)` with pixels and milliseconds. Positive distance moves toward the closing edge. A `null` result requests dismissal. |
 | `/qr-code` | Render `QRCode` with `value` and a descriptive `title`. The SVG includes a four-module quiet zone. |
-| `/render-element` | Use `renderElement(tag, props, state)` to render a default element, slot a supplied node or let a callback use the host props and state. |
+| `/render-element` | Use `renderChild(render, () => props.children)` for a slotted element with a live label. Use `renderElement(tag, props, state)` to render a default element, slot a supplied node or let a callback use the host props and state. |
 | `/resizable` | Use `createPanelGroup` for panel registration and resizing. Save and restore percentages with `api.getLayout()` and `api.setLayout(layout)`. |
 | `/sortable` | Supply visible row IDs and `onMove` to `useSortable`. Pass the same IDs to `moveItem` to preserve the positions of filtered rows. |
