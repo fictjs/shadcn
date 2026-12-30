@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { assertPackageSpec } from '../core/dependency'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
 import { remapRegistryImports } from './context'
@@ -437,6 +438,7 @@ async function normalizeRemoteEntry(
   }
 
   const dependencies = mergeStringArrays(entry.dependencies, entry.devDependencies)
+  if (options.requireFiles) dependencies.forEach(assertPackageSpec)
 
   return {
     name,

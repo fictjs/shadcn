@@ -1,5 +1,6 @@
 import { dirname, resolve } from 'node:path'
-import { spawn } from 'node:child_process'
+import spawn from 'cross-spawn'
+import { assertPackageSpec } from './dependency'
 
 import { exists } from './io'
 
@@ -52,13 +53,13 @@ export async function runPackageManagerInstall(
 ): Promise<void> {
   if (dependencies.length === 0) return
 
+  dependencies.forEach(assertPackageSpec)
   const args = buildInstallArgs(pm, dependencies, dev)
 
   await new Promise<void>((resolvePromise, rejectPromise) => {
     const child = spawn(pm, args, {
       cwd: projectRoot,
       stdio: 'inherit',
-      shell: process.platform === 'win32',
     })
 
     child.on('exit', code => {
@@ -78,7 +79,7 @@ export async function runPackageManagerInstall(
 function buildInstallArgs(pm: PackageManager, dependencies: string[], dev: boolean): string[] {
   switch (pm) {
     case 'pnpm':
-      return [dev ? 'add' : 'add', dev ? '-D' : '', ...dependencies].filter(Boolean)
+      return dev ? ['add', '-D', ...dependencies] : ['add', ...dependencies]
     case 'npm':
       return ['install', dev ? '--save-dev' : '--save', ...dependencies]
     case 'yarn':

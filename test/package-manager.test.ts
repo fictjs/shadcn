@@ -4,6 +4,7 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { assertPackageSpec } from '../src/core/dependency'
 import { detectPackageManager, runPackageManagerInstall } from '../src/core/project'
 
 const ORIGINAL_USER_AGENT = process.env.npm_config_user_agent
@@ -51,6 +52,17 @@ describe('detectPackageManager', () => {
 
     await expect(detectPackageManager(cwd)).resolves.toBe('npm')
   })
+})
+
+describe('registry package arguments', () => {
+  it.each(['alpha', '@scope/lib@^1.2.3', 'local@npm:@scope/remote@next', 'zod@>=4 <5', 'ai@7.1.22'])(
+    'supports %s', value => expect(() => assertPackageSpec(value)).not.toThrow(),
+  )
+  it.each(['--help', 'a b', '@lib', '../local', 'file:package', 'https://example.com/package', 'name@npm:--bad'])(
+    'rejects %s before invoking the package manager', async value => {
+      await expect(runPackageManagerInstall('npm', tmpdir(), [value])).rejects.toThrow(/Invalid registry package/)
+    },
+  )
 })
 
 describe('runPackageManagerInstall', () => {

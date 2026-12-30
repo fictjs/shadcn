@@ -39,6 +39,18 @@ describe('remote registry support', () => {
     }
   })
 
+  it('checks package names in the install plan before writing the dependency tree', async () => {
+    const { registryUrl } = await startRegistryServer(servers, [{
+      name: 'field', type: 'registry:ui', dependencies: ['--help'],
+      files: [{ path: 'ui/field.tsx', content: 'export const Field = 1' }],
+    }])
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-packages-'))
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: registryUrl }))
+    await expect(runAdd({ cwd, components: ['field'], skipInstall: true })).rejects.toThrow(/Invalid registry package/)
+    await expect(readFile(path.join(cwd, LOCK_FILE))).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('loads only the requested website manifests and follows newly discovered dependencies', async () => {
     const calls: string[] = []
     const { registryUrl } = await startCustomRegistryServer(servers, (request, response) => {
