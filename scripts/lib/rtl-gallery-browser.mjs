@@ -6,6 +6,7 @@ export async function checkRtlGallery(page, mount, example) {
   const language = root.getByRole('combobox', { name: 'Preview language' })
   const button = name => root.getByRole('button', { name, exact: true })
   await expect(root.locator('[data-example]')).toHaveCount(16)
+  await expect(root.locator('[data-example=button-group-demo] svg[data-icon-library]').first()).toBeVisible()
   await expect(root).toHaveAttribute('lang', 'ar')
   await expect(root).toHaveCSS('direction', 'rtl')
   const note = root.locator('[data-example=field-demo] textarea')

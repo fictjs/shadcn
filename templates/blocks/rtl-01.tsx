@@ -1,8 +1,4 @@
 import { createSignal } from 'fict/advanced'
-import {
-  Archive, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, CircleAlert, Clock,
-  Command as CommandIcon, Globe, Info, Mic, Minus, MoreHorizontal, Paperclip, Plus, Search, Star,
-} from 'lucide'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -21,7 +17,6 @@ import {
   Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldLegend,
   FieldSeparator, FieldSet, FieldTitle,
 } from '@/components/ui/field'
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import {
   InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea,
@@ -35,6 +30,26 @@ import { Spinner } from '@/components/ui/spinner'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { rtlLabels } from './rtl-01-data'
+import {
+  ArchiveIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CircleAlertIcon,
+  ClockIcon,
+  CommandIcon,
+  GlobeIcon,
+  InfoIcon,
+  MicIcon,
+  MinusIcon,
+  MoreHorizontalIcon,
+  PaperclipIcon,
+  PlusIcon,
+  SearchIcon,
+  StarIcon,
+} from '@/lib/example-icons'
 
 type Language = keyof typeof rtlLabels
 type Section = { text: (typeof rtlLabels)[Language] }
@@ -117,11 +132,11 @@ function Appearance(props: Section) {
         <FieldDescription>{t().gpuDescription}</FieldDescription>
         <ButtonGroup aria-label={t().numberOfGpus}>
           <Button variant="outline" size="icon" aria-label={t().decrement} disabled={count() <= 1} onClick={() => count(count() - 1)}>
-            <Icon icon={Minus} size={16} />
+            <MinusIcon size={16} />
           </Button>
           <ButtonGroupText><output aria-label={t().numberOfGpus}>{number(props.text.payment.locale, count())}</output></ButtonGroupText>
           <Button variant="outline" size="icon" aria-label={t().increment} disabled={count() >= 8} onClick={() => count(count() + 1)}>
-            <Icon icon={Plus} size={16} />
+            <PlusIcon size={16} />
           </Button>
         </ButtonGroup>
       </Field>
@@ -148,7 +163,7 @@ function PriceAndAccount(props: Section) {
         <InputGroupAddon>
           <Popover>
             <PopoverTrigger asChild>
-              <InputGroupButton size="icon-xs" aria-label={t().info}><Icon icon={Info} size={16} /></InputGroupButton>
+              <InputGroupButton size="icon-xs" aria-label={t().info}><InfoIcon size={16} /></InputGroupButton>
             </PopoverTrigger>
             <PopoverContent dir="rtl" class="grid max-w-[calc(100vw-2rem)] gap-2 text-sm">
               <strong>{t().priceInfo}</strong><p>{t().priceDescription}</p>
@@ -158,7 +173,7 @@ function PriceAndAccount(props: Section) {
         <InputGroupAddon align="inline-end">
           <InputGroupText>{t().currency}</InputGroupText>
           <InputGroupButton size="icon-xs" aria-label={t().favorite} aria-pressed={favorite()} onClick={() => favorite(!favorite())}>
-            <Icon icon={Star} class={favorite() ? 'size-4 fill-current' : 'size-4'} />
+            <StarIcon class={favorite() ? 'size-4 fill-current' : 'size-4'} />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
@@ -170,7 +185,7 @@ function PriceAndAccount(props: Section) {
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm" aria-pressed={verified()} onClick={() => verified(!verified())}>
-              {verified() && <Icon icon={Check} size={16} />}{account().enable}
+              {verified() && <CheckIcon size={16} />}{account().enable}
             </Button>
           </ItemActions>
         </Item>
@@ -218,13 +233,13 @@ function Examples(props: Section) {
       </div>
       <ButtonGroup data-example="button-group-input-group" class="w-full">
         <Button variant="outline" size="icon" aria-label={message().add} aria-expanded={attachment()} onClick={() => attachment(!attachment())}>
-          <Icon icon={Plus} size={16} />
+          <PlusIcon size={16} />
         </Button>
         <InputGroup>
           <InputGroupInput placeholder={voice() ? message().voicePlaceholder : message().messagePlaceholder} />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size="icon-xs" aria-label={message().voiceMode} aria-pressed={voice()} onClick={() => voice(!voice())}>
-              <Icon icon={Mic} size={16} />
+              <MicIcon size={16} />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
@@ -240,7 +255,7 @@ function Examples(props: Section) {
       <div class="grid gap-4" data-example="input-group-demo">
         <InputGroup>
           <InputGroupInput type="search" placeholder={search().search} aria-label={search().search} />
-          <InputGroupAddon><Icon icon={Search} size={16} /></InputGroupAddon>
+          <InputGroupAddon><SearchIcon size={16} /></InputGroupAddon>
           <InputGroupAddon align="inline-end">{search().results}</InputGroupAddon>
         </InputGroup>
         <InputGroup dir="ltr">
@@ -249,7 +264,7 @@ function Examples(props: Section) {
           <InputGroupAddon align="inline-end">
             <Popover>
               <PopoverTrigger asChild>
-                <InputGroupButton size="icon-xs" aria-label={props.text.price.info}><Icon icon={Info} size={16} /></InputGroupButton>
+                <InputGroupButton size="icon-xs" aria-label={props.text.price.info}><InfoIcon size={16} /></InputGroupButton>
               </PopoverTrigger>
               <PopoverContent dir="rtl">{search().tooltipContent}</PopoverContent>
             </Popover>
@@ -260,10 +275,10 @@ function Examples(props: Section) {
             onInput={event => prompt(event.currentTarget.value)} />
           <InputGroupAddon align="block-end" class="flex-wrap">
             <InputGroupButton size="icon-xs" variant="outline" aria-label={search().add} aria-expanded={file()}
-              onClick={() => file(!file())}><Icon icon={Plus} size={16} /></InputGroupButton>
+              onClick={() => file(!file())}><PlusIcon size={16} /></InputGroupButton>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <InputGroupButton>{search()[mode()]}<Icon icon={ChevronDown} size={16} /></InputGroupButton>
+                <InputGroupButton>{search()[mode()]}<ChevronDownIcon size={16} /></InputGroupButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" align="start" dir="rtl">
                 {(['auto', 'agent', 'manual'] as const).map(key => (
@@ -274,7 +289,7 @@ function Examples(props: Section) {
             <InputGroupText class="ms-auto">{search().used}</InputGroupText>
             <InputGroupButton size="icon-xs" variant="default" aria-label={search().send} aria-disabled={!prompt().trim()} class="aria-disabled:opacity-50"
               onClick={() => { if (prompt().trim()) { sent(prompt().trim()); prompt('') } }}>
-              <Icon icon={ArrowUp} size={16} />
+              <ArrowUpIcon size={16} />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
@@ -283,7 +298,7 @@ function Examples(props: Section) {
         <InputGroup>
           <InputGroupInput placeholder="shadcn" aria-label="shadcn" />
           <InputGroupAddon align="inline-end">
-            <Icon icon={Check} class="size-4 rounded-full bg-primary p-0.5 text-primary-foreground" />
+            <CheckIcon class="size-4 rounded-full bg-primary p-0.5 text-primary-foreground" />
           </InputGroupAddon>
         </InputGroup>
       </div>
@@ -328,7 +343,7 @@ function Prompt(props: Section) {
           <Popover open={selecting} onOpenChange={selecting}>
             <PopoverTrigger asChild>
               <InputGroupButton aria-label={t().addContext} title={t().mentionTooltip} class="min-w-0 max-w-full">
-                <Icon icon={Plus} size={16} />
+                <PlusIcon size={16} />
                 <span class="truncate">{context().length ? context().map(label).join(' · ') : t().addContext}</span>
               </InputGroupButton>
             </PopoverTrigger>
@@ -341,14 +356,14 @@ function Prompt(props: Section) {
                     {pages.map(page => (
                       <CommandItem key={page} value={page} textValue={t()[page]} data-checked={context().includes(page)}
                         onSelect={() => toggle(page)}>
-                        {t()[page]}{context().includes(page) && <Icon icon={Check} size={16} />}
+                        {t()[page]}{context().includes(page) && <CheckIcon size={16} />}
                       </CommandItem>
                     ))}
                   </CommandGroup>
                   <CommandGroup heading={t().users}>
                     {users.map(user => (
                       <CommandItem key={user} value={user} onSelect={() => toggle(user)}>
-                        <bdi>{user}</bdi>{context().includes(user) && <Icon icon={Check} size={16} />}
+                        <bdi>{user}</bdi>{context().includes(user) && <CheckIcon size={16} />}
                       </CommandItem>
                     ))}
                   </CommandGroup>
@@ -359,7 +374,7 @@ function Prompt(props: Section) {
         </InputGroupAddon>
         <InputGroupAddon align="block-end" class="flex-wrap">
           <InputGroupButton size="icon-sm" aria-label={t().attachFile} aria-expanded={attach()} onClick={() => attach(!attach())}>
-            <Icon icon={Paperclip} size={16} />
+            <PaperclipIcon size={16} />
           </InputGroupButton>
           <NativeSelect aria-label={t().selectAgentMode} title={t().selectModel} size="sm">
             <NativeSelectOption value="auto">{t().auto}</NativeSelectOption>
@@ -370,7 +385,7 @@ function Prompt(props: Section) {
             <PopoverTrigger asChild>
               <InputGroupButton size="icon-sm" aria-label={t().allSources}
                 title={label(source())}>
-                <Icon icon={Globe} size={16} />
+                <GlobeIcon size={16} />
               </InputGroupButton>
             </PopoverTrigger>
             <PopoverContent dir="rtl" align="start" class="w-64 p-0">
@@ -383,7 +398,7 @@ function Prompt(props: Section) {
                       <CommandItem key={key} value={key} textValue={label(key)}
                         onSelect={() => { source(key); sourcing(false) }}>
                         {key in t() ? label(key) : <><bdi>{key}</bdi> · {t().workspace}</>}
-                        {source() === key && <Icon icon={Check} size={16} />}
+                        {source() === key && <CheckIcon size={16} />}
                       </CommandItem>
                     ))}
                   </CommandGroup>
@@ -393,7 +408,7 @@ function Prompt(props: Section) {
             </PopoverContent>
           </Popover>
           <InputGroupButton class="ms-auto aria-disabled:opacity-50" size="icon-sm" variant="default" aria-label={t().send}
-            aria-disabled={!draft().trim()} onClick={save}><Icon icon={ArrowUp} size={16} /></InputGroupButton>
+            aria-disabled={!draft().trim()} onClick={save}><ArrowUpIcon size={16} /></InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       {attach() && <Input type="file" aria-label={t().attachFile} />}
@@ -422,18 +437,18 @@ function Actions(props: Section) {
       <div data-example="button-group-demo" class="grid min-w-0 gap-2">
         <ButtonGroup aria-label={t().moreOptions} class="max-w-full">
           <Button size="icon-sm" variant="outline" aria-label={t().goBack} onClick={() => selected(null)}>
-            <Icon icon={ArrowRight} size={16} />
+            <ArrowRightIcon size={16} />
           </Button>
           {([
-            { key: 'archive', icon: Archive }, { key: 'report', icon: CircleAlert }, { key: 'snooze', icon: Clock },
+            { key: 'archive', icon: () => <ArchiveIcon size={16} /> }, { key: 'report', icon: () => <CircleAlertIcon size={16} /> }, { key: 'snooze', icon: () => <ClockIcon size={16} /> },
           ] as const).map(action => (
             <Button key={action.key} size="icon-sm" variant="outline" aria-label={t()[action.key]} onClick={() => selected(action.key)}>
-              <Icon icon={action.icon} size={16} />
+              {action.icon()}
             </Button>
           ))}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="icon-sm" variant="outline" aria-label={t().moreOptions}><Icon icon={MoreHorizontal} size={16} /></Button>
+              <Button size="icon-sm" variant="outline" aria-label={t().moreOptions}><MoreHorizontalIcon size={16} /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent dir="rtl">
               {(['markAsRead', 'addToCalendar', 'addToList'] as const).map(key => (
@@ -462,18 +477,18 @@ function Actions(props: Section) {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <ButtonGroup data-example="button-group-nested">
           <Button size="icon-sm" variant="outline" aria-label={props.text.navigation.previous} disabled={index() <= 1}
-            onClick={() => index(index() - 1)}><Icon icon={ArrowRight} size={16} /></Button>
+            onClick={() => index(index() - 1)}><ArrowRightIcon size={16} /></Button>
           <ButtonGroupText>{number(props.text.navigation.locale, index())}</ButtonGroupText>
           <Button size="icon-sm" variant="outline" aria-label={props.text.navigation.next} disabled={index() >= 9}
-            onClick={() => index(index() + 1)}><Icon icon={ArrowLeft} size={16} /></Button>
+            onClick={() => index(index() + 1)}><ArrowLeftIcon size={16} /></Button>
         </ButtonGroup>
         <ButtonGroup data-example="button-group-popover">
           <Button variant="outline" size="sm" onClick={() => selected('agentTasks')}>
-            <Icon icon={CommandIcon} size={16} />{copilot().copilot}
+            <CommandIcon size={16} />{copilot().copilot}
           </Button>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="icon-sm" aria-label={copilot().openPopover}><Icon icon={ChevronDown} size={16} /></Button>
+              <Button variant="outline" size="icon-sm" aria-label={copilot().openPopover}><ChevronDownIcon size={16} /></Button>
             </PopoverTrigger>
             <PopoverContent dir="rtl" class="grid max-w-[calc(100vw-2rem)] gap-3">
               <FieldLabel class="grid gap-2">
@@ -499,7 +514,7 @@ function Actions(props: Section) {
       </FieldSet>
       <Empty data-example="spinner-empty" class="border px-3">
         <EmptyHeader>
-          <EmptyMedia>{progressing() ? <Spinner aria-label={props.text.badges.loading} /> : <Icon icon={Check} />}</EmptyMedia>
+          <EmptyMedia>{progressing() ? <Spinner aria-label={props.text.badges.loading} /> : <CheckIcon />}</EmptyMedia>
           <EmptyTitle>{progressing() ? props.text.progress.title : props.text.ready}</EmptyTitle>
           {progressing() && <EmptyDescription>{props.text.progress.description}</EmptyDescription>}
         </EmptyHeader>
