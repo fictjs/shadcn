@@ -827,9 +827,18 @@ export function CollapsibleTrigger(props: Parameters<typeof CollapsiblePrimitive
   return <CollapsiblePrimitive.Trigger data-slot='collapsible-trigger' class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest} />
 }
 
-export function CollapsibleContent(props: Parameters<typeof CollapsiblePrimitive.Content>[0] & SlotProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <CollapsiblePrimitive.Content data-slot='collapsible-content' class={cn('overflow-hidden text-sm', className)} {...rest} />
+type ContentProps = Parameters<typeof CollapsiblePrimitive.Content>[0] & SlotProps & { keepMounted?: boolean }
+
+export function CollapsibleContent(props: ContentProps) {
+  const { class: classProp, className = classProp, keepMounted, forceMount, ...rest } = props
+  return (
+    <CollapsiblePrimitive.Content
+      data-slot='collapsible-content'
+      forceMount={keepMounted || forceMount}
+      class={cn('overflow-hidden text-sm', keepMounted && 'data-[state=closed]:hidden', className)}
+      {...rest}
+    />
+  )
 }
 `,
       },

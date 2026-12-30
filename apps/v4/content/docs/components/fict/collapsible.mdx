@@ -87,3 +87,4 @@ export default function CollapsibleExample() {
 
 - `defaultOpen` sets initial visibility. Use `open` and `onOpenChange` to coordinate it with other UI.
 - `CollapsibleTrigger` toggles the content. Use `asChild` to supply a custom button.
+- Use `<CollapsibleContent keepMounted>` to hide closed content without unmounting its children. `forceMount` leaves visibility and exit animation styling to you.

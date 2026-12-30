@@ -23,7 +23,7 @@ export default function TraceTurnExample() {
             <TraceTitle>Worked for 3.4s, 1 command failed</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
