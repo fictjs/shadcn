@@ -176,6 +176,50 @@ export function ${menu}SubContent(props: Omit<SubContentProps, 'side'> & PortalO
 }`
 }
 
+function actionItem(menu: 'DropdownMenu' | 'ContextMenu', slot: string) {
+  return `export function ${menu}Item(props: Parameters<typeof ${menu}Primitive.Item>[0] & Selection & RenderTarget & {
+  inset?: boolean
+  variant?: 'default' | 'destructive'
+  isDisabled?: boolean
+  onAction?: () => void
+  href?: string
+  target?: string
+  rel?: string
+}) {
+  const selection = useSelection(() => props)
+  const {
+    render, asChild, children, class: classProp, className = classProp, inset, variant = 'default',
+    closeOnClick, isDisabled, disabled, onAction, href, target, rel, ...rest
+  } = props
+  const unavailable = () => isDisabled || (typeof disabled === 'function' ? disabled() : disabled)
+  const link = !asChild && href != null && render == null
+  return (
+    <${menu}Primitive.Item
+      data-slot='${slot}-item'
+      asChild={asChild || render != null || link}
+      disabled={unavailable}
+      data-inset={inset}
+      data-variant={variant}
+      class={cn(
+        'group/${slot}-item relative flex cursor-default items-center select-none outline-none', 'cn-${slot}-item gap-2 rounded-sm px-2 py-1.5 text-sm',
+        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        inset && 'ps-8',
+        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
+        className,
+      )}
+      {...rest}
+      {...selection}
+      onSelect={event => {
+        selection.onSelect(event)
+        if (!event.defaultPrevented) onAction?.()
+      }}
+    >
+      {renderChild(link ? <a href={unavailable() ? undefined : href} target={target} rel={rel} /> : render, () => children)}
+    </${menu}Primitive.Item>
+  )
+}`
+}
+
 function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
   const slot = menu === 'Menubar' ? 'menubar' : menu === 'DropdownMenu' ? 'dropdown-menu' : 'context-menu'
   return `export function ${menu}SubTrigger(props: Parameters<typeof ${menu}Primitive.SubTrigger>[0] & { inset?: boolean }) {
@@ -286,29 +330,7 @@ function Surface(props: ContentProps) {
   )
 }
 
-export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & Selection & RenderTarget & { inset?: boolean; variant?: 'default' | 'destructive' }) {
-  const selection = useSelection(() => props)
-  const { render, asChild, children, class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
-  return (
-    <DropdownMenuPrimitive.Item
-      data-slot='dropdown-menu-item'
-      asChild={asChild || render != null}
-      data-inset={inset}
-      data-variant={variant}
-      class={cn(
-        'group/dropdown-menu-item relative flex cursor-default items-center select-none outline-none', 'cn-dropdown-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
-        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-        inset && 'ps-8',
-        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
-        className,
-      )}
-      {...rest}
-      {...selection}
-    >
-      {renderChild(render, () => children)}
-    </DropdownMenuPrimitive.Item>
-  )
-}
+${actionItem('DropdownMenu', 'dropdown-menu')}
 
 export function DropdownMenuCheckboxItem(props: CheckboxProps) {
   const selection = useSelection(() => props)
@@ -400,6 +422,8 @@ import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(conte
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0]) {
   const { open, defaultOpen, onOpenChange, ...rest } = props
   const [current, change] = useControllableState<boolean>({
@@ -440,26 +464,7 @@ function Surface(props: ContentProps) {
   )
 }
 
-export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
-  const selection = useSelection(() => props)
-  const { class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
-  return (
-    <ContextMenuPrimitive.Item
-      data-slot='context-menu-item'
-      data-inset={inset}
-      data-variant={variant}
-      class={cn(
-        'group/context-menu-item relative flex cursor-default items-center select-none outline-none', 'cn-context-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
-        'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-        inset && 'ps-8',
-        variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
-        className,
-      )}
-      {...rest}
-      {...selection}
-    />
-  )
-}
+${actionItem('ContextMenu', 'context-menu')}
 
 export function ContextMenuCheckboxItem(props: CheckboxProps) {
   const selection = useSelection(() => props)

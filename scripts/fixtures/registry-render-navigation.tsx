@@ -18,6 +18,9 @@ export default function NavigationTargets() {
             onSelect={() => actions(actions() + 'select')}
           >Overview</DropdownMenuItem>
           <DropdownMenuItem render={<a href="#help">Help</a>} closeOnClick={false} />
+          <DropdownMenuItem href="#archived" isDisabled onAction={() => actions('disabled')}>Archived</DropdownMenuItem>
+          <DropdownMenuItem href="#cancel" onSelect={event => event.preventDefault()} onAction={() => actions('cancelled')}>Cancel</DropdownMenuItem>
+          <DropdownMenuItem href="#docs" onAction={() => actions('opened')}>Docs</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <NavigationMenu>
