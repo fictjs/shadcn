@@ -1573,6 +1573,7 @@ it('uses the use-mobile building blocks in the live examples', () => {
 it('uses stable keys for ranges in the live selection example', () => {
   expectCuratedFamily('aria-selection')
   const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'aria-selection', previewName: 'aria-selection-demo' })
+  if (!source) throw new Error('The aria-selection demo source is missing')
   expect(extractFictRegistryDependencies(source)).toEqual(['aria-selection', 'button'])
   expect(source).toContain('selected.toggle(day, event.shiftKey)')
   expect(source).toContain('aria-pressed={selected.has(day)}')
