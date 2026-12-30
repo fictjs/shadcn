@@ -148,7 +148,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
       example: ['<ExampleWrapper', '<Example title="Status"', '<Example title="Actions"'],
       attachment: ['<AttachmentTrigger', 'aria-pressed={details}', 'removed = true'],
       bubble: ['<Bubble align="end"', '<BubbleReactions>'],
-      'code-block': ['<CodeBlockCopyButton value={value}', 'language="ts" lineNumbers'],
+      'code-block': ['<CodeBlockCopyButton value={value}', "useHighlightedCode(value, 'ts')", 'wrap={wrapped} lineNumbers'],
       marker: ['<Marker variant="separator"', '<MarkerIcon>'],
       message: ['<MessageAvatar>', '<Bubble align="end"', '<MessageFooter>Delivered'],
       'message-scroller': ['<MessageScrollerProvider autoScroll', '<MessageScrollerButton direction="start"', '<MessageScrollerButton />'],

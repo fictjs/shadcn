@@ -5,12 +5,15 @@
   "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "code-block"
+    "button",
+    "code-block",
+    "example-icons",
+    "use-highlighted-code"
   ],
   "files": [
     {
       "path": "src/examples/code-block-demo.tsx",
-      "content": "import {\n  CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton,\n  CodeBlockFooter, CodeBlockHeader, CodeBlockTitle,\n} from '@/components/ui/code-block'\n\nexport default function CodeBlockDemo() {\n  const value = 'export function greeting(name: string) {\\n  return \"Hello, \" + name\\n}'\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>greeting.ts</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={value} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={value} language=\"ts\" lineNumbers />\n      <CodeBlockFooter>TypeScript</CodeBlockFooter>\n    </CodeBlock>\n  )\n}\n",
+      "content": "import { useHighlightedCode } from '@/lib/hooks/use-highlighted-code'\nimport { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport {\n  CodeBlock,\n  CodeBlockActions,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n  CodeBlockHeader,\n  CodeBlockLine,\n  CodeBlockTitle,\n} from '@/components/ui/code-block'\nimport { DownloadIcon, FileCodeIcon, WrapTextIcon } from '@/lib/example-icons'\n\nexport default function CodeBlockDemo() {\n  const value = `export function greeting(name: string) {\n  const recipient = name.trim() || \"friend\"\n  return \"Hello, \" + recipient + \"! Your workspace is ready. Open the dashboard to get started.\"\n}`\n  const lines = useHighlightedCode(value, 'ts')\n  let wrapped = $state(false)\n  function download() {\n    const url = URL.createObjectURL(new Blob([value], { type: 'text/plain;charset=utf-8' }))\n    const link = document.createElement('a')\n    link.href = url\n    link.download = 'greeting.ts'\n    link.click()\n    setTimeout(() => URL.revokeObjectURL(url), 0)\n  }\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle class=\"flex items-center gap-2\">\n          <FileCodeIcon class=\"size-4 shrink-0\" />\n          <span class=\"truncate\">greeting.ts</span>\n        </CodeBlockTitle>\n        <CodeBlockActions>\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label=\"Wrap lines\"\n            aria-pressed={wrapped}\n            onClick={() => {\n              wrapped = !wrapped\n            }}\n          >\n            <WrapTextIcon />\n          </Button>\n          <Button variant=\"ghost\" size=\"icon-xs\" aria-label=\"Download\" onClick={download}>\n            <DownloadIcon />\n          </Button>\n          <CodeBlockCopyButton value={value} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent wrap={wrapped} lineNumbers>\n        {lines().map((line, index) => (\n          <CodeBlockLine key={index} variant={index === 2 ? 'highlighted' : 'default'}>\n            {line}\n          </CodeBlockLine>\n        ))}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/code-block-demo.tsx"
     }

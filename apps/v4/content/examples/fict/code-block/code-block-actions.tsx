@@ -1,6 +1,14 @@
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
-import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from '@/components/ui/code-block'
+import { DownloadIcon, TerminalIcon, WrapTextIcon } from '@/lib/example-icons'
 
 export default function CodeBlockActionsExample() {
   const logs = 'Compiled 39 files into dist/index.js and generated declarations in dist/index.d.ts in 0.45s'
@@ -16,10 +24,25 @@ export default function CodeBlockActionsExample() {
   return (
     <CodeBlock class="max-w-lg">
       <CodeBlockHeader>
-        <CodeBlockTitle>Terminal</CodeBlockTitle>
+        <CodeBlockTitle class="flex items-center gap-2">
+          <TerminalIcon class="size-4 shrink-0" />
+          Terminal
+        </CodeBlockTitle>
         <CodeBlockActions>
-          <Button variant="ghost" size="xs" aria-pressed={wrapped} onClick={() => { wrapped = !wrapped }}>Wrap</Button>
-          <Button variant="ghost" size="xs" onClick={download}>Download</Button>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Wrap lines"
+            aria-pressed={wrapped}
+            onClick={() => {
+              wrapped = !wrapped
+            }}
+          >
+            <WrapTextIcon />
+          </Button>
+          <Button variant="ghost" size="icon-xs" aria-label="Download" onClick={download}>
+            <DownloadIcon />
+          </Button>
           <CodeBlockCopyButton value={logs} />
         </CodeBlockActions>
       </CodeBlockHeader>
