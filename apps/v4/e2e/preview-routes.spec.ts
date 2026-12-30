@@ -147,7 +147,7 @@ test("the Playground restores shared controls without sharing drafts or unrelate
 })
 
 test("featured examples preview the exact block named in the install command and guide", async ({ page, request }) => {
-  for (const name of ["dashboard", "tasks", "playground", "authentication"]) {
+  for (const name of ["dashboard", "tasks", "playground", "authentication", "rtl"]) {
     const query = "?item=" + name + "&preset=lyra"
     const target = name + "-01"
     await page.goto("/create" + query)
@@ -156,5 +156,30 @@ test("featured examples preview the exact block named in the install command and
     expect(await (await request.get("/init/md" + query)).text()).toContain("fictcn blocks add " + target)
     await page.goto("/examples/fict/" + name)
     await expect(page.locator("#preview")).toHaveAttribute("data-ready", target)
+  }
+})
+
+test("the RTL gallery switches languages without losing state or overflowing narrow layouts", async ({ page }) => {
+  await page.goto("/view/fict-nova/rtl-01")
+  await expect(page.locator("#preview")).toHaveAttribute("data-ready", "rtl-01")
+  const gallery = page.locator('[data-slot="rtl-components"]')
+  await expect(gallery.locator("[data-example]")).toHaveCount(16)
+  await gallery.getByRole("button", { name: "أرشفة", exact: true }).click()
+  const result = gallery.locator('[data-example="button-group-demo"] output')
+  for (const width of [320, 375, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 760 })
+    for (const [language, label] of [["he", "ארכיון"], ["ar", "أرشفة"]]) {
+      await gallery.getByLabel("Preview language").selectOption(language)
+      await expect(result).toHaveText(label)
+      await expect(gallery).toHaveAttribute("lang", language)
+      await expect(gallery).toHaveCSS("direction", "rtl")
+      await expect(gallery.locator('[data-example="notion-prompt-form"]')).toBeVisible({ visible: width !== 1024 })
+      await page.evaluate(() => document.fonts.ready)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      expect(await gallery.locator("button, input, select, textarea").evaluateAll(elements => elements.every(element => {
+        const rect = element.getBoundingClientRect()
+        return !rect.width || (rect.left >= -1 && rect.right <= window.innerWidth + 1)
+      })), language + " at " + width).toBe(true)
+    }
   }
 })

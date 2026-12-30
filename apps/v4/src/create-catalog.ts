@@ -80,6 +80,14 @@ const createExampleItems: CreateCatalogItem[] = [
     description: "An account form with email and GitHub sign-in states.",
     kind: "example",
   },
+  {
+    key: "example:rtl",
+    id: "rtl",
+    block: "rtl-01",
+    title: "RTL",
+    description: "Direction-aware forms, commands and menus in Arabic and Hebrew.",
+    kind: "example",
+  },
 ]
 
 const createBlockItems: CreateCatalogItem[] = [

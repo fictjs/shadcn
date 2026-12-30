@@ -1388,6 +1388,12 @@
     "description": "Four streaming AI SDK chat examples with transcripts, attachments and a group conversation"
   },
   {
+    "name": "rtl-01",
+    "type": "block",
+    "version": "0.7.0",
+    "description": "Arabic and Hebrew components with localized fields, actions and overlays"
+  },
+  {
     "name": "sera-01",
     "type": "block",
     "version": "0.7.0",
