@@ -1013,5 +1013,14 @@
   ],
   "use-form-action": [
     "use-form-action-demo"
+  ],
+  "create-tanstack-chat": [
+    "create-tanstack-chat-demo"
+  ],
+  "use-tanstack-chat": [
+    "use-tanstack-chat-demo"
+  ],
+  "use-chat": [
+    "use-chat-demo"
   ]
 }

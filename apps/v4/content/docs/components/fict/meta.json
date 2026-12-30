@@ -28,6 +28,7 @@
     "confirmation",
     "context",
     "context-menu",
+    "create-tanstack-chat",
     "data-table",
     "date-input",
     "date-picker",
@@ -108,11 +109,13 @@
     "tooltip",
     "trace",
     "typography",
+    "use-chat",
     "use-form",
     "use-form-action",
     "use-mobile",
     "use-sortable",
     "use-table",
+    "use-tanstack-chat",
     "use-toast",
     "utils"
   ]

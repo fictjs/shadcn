@@ -1569,3 +1569,18 @@ it('uses the use-form-action building blocks in the live examples', () => {
   expectCuratedFamily('use-form-action')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-form-action', previewName: 'use-form-action-demo' })).toContain("data.get('points')")
 })
+
+it('uses the create-tanstack-chat building blocks in the live examples', () => {
+  expectCuratedFamily('create-tanstack-chat')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'create-tanstack-chat', previewName: 'create-tanstack-chat-demo' })).toContain("script.get(count)")
+})
+
+it('uses the use-tanstack-chat building blocks in the live examples', () => {
+  expectCuratedFamily('use-tanstack-chat')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-tanstack-chat', previewName: 'use-tanstack-chat-demo' })).toContain("chat.sendMessage(")
+})
+
+it('uses the use-chat building blocks in the live examples', () => {
+  expectCuratedFamily('use-chat')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-chat', previewName: 'use-chat-demo' })).toContain("chat.sendMessage(")
+})

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "create-tanstack-chat-demo",
+  "type": "registry:example",
+  "description": "Local scripted transport for TanStack AI conversations example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "create-tanstack-chat"
+  ],
+  "files": [
+    {
+      "path": "src/examples/create-tanstack-chat-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { createChat } from '@/lib/hooks/create-tanstack-chat'\nimport { Button } from '@/components/ui/button'\n\nexport default function CreateTanstackChatDemoExample() {\n  const script = createChat().user('What is next?').assistant('Review the draft.')\n  let count = $state(1)\n  return (\n    <div class=\"grid max-w-sm gap-3\">\n      <ol class=\"grid gap-2 text-sm\">\n        {script.get(count).map(message => (\n          <li key={message.id}><strong>{message.role}: </strong>\n            {message.parts.map(part => part.type === 'text' ? part.content : '')}\n          </li>\n        ))}\n      </ol>\n      <Button variant=\"outline\" onClick={() => count = count === 1 ? 2 : 1}>\n        {count === 1 ? 'Show answer' : 'Hide answer'}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

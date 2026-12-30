@@ -4,9 +4,6 @@ import { getBuiltinComponent } from '../registry'
 const baseUrl = 'https://fictjs.github.io/shadcn'
 const guides = new Map(Object.entries(previews))
 const associatedGuides: Record<string, keyof typeof previews> = {
-  'create-tanstack-chat': 'tanstack-ai-helper',
-  'use-tanstack-chat': 'tanstack-ai-helper',
-  'use-chat': 'chat',
   'use-highlighted-code': 'code-block',
 }
 

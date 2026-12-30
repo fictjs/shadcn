@@ -3181,6 +3181,12 @@
     "description": "Context menu wrappers example for Fict"
   },
   {
+    "name": "create-tanstack-chat-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Local scripted transport for TanStack AI conversations example for Fict"
+  },
+  {
     "name": "data-picker-with-dropdowns",
     "type": "registry:example",
     "version": "0.7.0",
@@ -6367,6 +6373,12 @@
     "description": "typography example for Fict"
   },
   {
+    "name": "use-chat-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Reactive AI SDK chat, stream controls and transport cleanup example for Fict"
+  },
+  {
     "name": "use-form-action-demo",
     "type": "registry:example",
     "version": "0.7.0",
@@ -6395,6 +6407,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "Reactive table state and cell rendering for TanStack Table 9 example for Fict"
+  },
+  {
+    "name": "use-tanstack-chat-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "TanStack AI streams, structured responses and cancellation for Fict example for Fict"
   },
   {
     "name": "use-toast-demo",
