@@ -488,7 +488,7 @@ type SpinnerProps = JSX.IntrinsicElements['span'] & VariantProps<typeof spinnerV
 
 export function Spinner(props: SpinnerProps) {
   const { class: classProp, className = classProp, size, ...rest } = props
-  return <span role='status' aria-label='Loading' class={cn(spinnerVariants({ size }), className)} {...rest} />
+  return <span data-slot='spinner' role='status' aria-label='Loading' class={cn(spinnerVariants({ size }), className)} {...rest} />
 }
 `
 

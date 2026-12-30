@@ -28,14 +28,14 @@ export function Checkbox(props: CheckboxProps) {
   const { class: classProp, className = classProp, indicatorClass, children, ...rest } = props
 
   return (
-    <CheckboxPrimitive.Root
+    <CheckboxPrimitive.Root data-slot='checkbox'
       class={cn(
         'peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...rest}
     >
-      <CheckboxPrimitive.Indicator class={cn('flex items-center justify-center text-[10px]', indicatorClass)}>
+      <CheckboxPrimitive.Indicator data-slot='checkbox-indicator' class={cn('flex items-center justify-center text-[10px]', indicatorClass)}>
         {children ?? '✓'}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
@@ -71,20 +71,20 @@ type ItemProps = Parameters<typeof RadioGroupPrimitive.Item>[0] & {
 
 export function RadioGroup(props: GroupProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <RadioGroupPrimitive.Root class={cn('grid gap-2', className)} {...rest} />
+  return <RadioGroupPrimitive.Root data-slot='radio-group' class={cn('grid gap-2', className)} {...rest} />
 }
 
 export function RadioGroupItem(props: ItemProps) {
   const { class: classProp, className = classProp, indicatorClass, children, ...rest } = props
   return (
-    <RadioGroupPrimitive.Item
+    <RadioGroupPrimitive.Item data-slot='radio-group-item'
       class={cn(
         'aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...rest}
     >
-      <RadioGroupPrimitive.Indicator class={cn('flex items-center justify-center', indicatorClass)}>
+      <RadioGroupPrimitive.Indicator data-slot='radio-group-indicator' class={cn('flex items-center justify-center', indicatorClass)}>
         {children ?? <span class='block h-2.5 w-2.5 rounded-full bg-current' />}
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
@@ -116,16 +116,16 @@ type SwitchProps = Parameters<typeof SwitchPrimitive.Root>[0] & {
 export function Switch(props: SwitchProps) {
   const { class: classProp, className = classProp, thumbClass, size = 'default', ...rest } = props
   return (
-    <SwitchPrimitive.Root
+    <SwitchPrimitive.Root data-slot='switch'
       data-size={size}
       class={cn(
-        'peer inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[state=checked]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'peer group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[state=checked]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         size === 'sm' ? 'h-4 w-7' : 'h-5 w-9',
         className,
       )}
       {...rest}
     >
-      <SwitchPrimitive.Thumb
+      <SwitchPrimitive.Thumb data-slot='switch-thumb'
         class={cn(
           'pointer-events-none block rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=unchecked]:translate-x-0',
           size === 'sm'
@@ -174,17 +174,17 @@ export function Slider(props: SliderProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
   return (
-    <SliderPrimitive.Root
+    <SliderPrimitive.Root data-slot='slider'
       class={cn('relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', className)}
       {...rest}
     >
       {children ?? (
         <>
-          <SliderPrimitive.Track class='relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5'>
-            <SliderPrimitive.Range class='absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full' />
+          <SliderPrimitive.Track data-slot='slider-track' class='relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5'>
+            <SliderPrimitive.Range data-slot='slider-range' class='absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full' />
           </SliderPrimitive.Track>
           {Array.from({ length: thumbCount() }, (_, index) => (
-            <SliderPrimitive.Thumb key={index} class='block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50' />
+            <SliderPrimitive.Thumb data-slot='slider-thumb' key={index} class='block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50' />
           ))}
         </>
       )}
@@ -240,9 +240,9 @@ type ToggleProps = VariantProps<typeof toggleVariants> & {
 }
 
 export function Toggle(props: ToggleProps) {
-  const { class: classProp, className = classProp, variant, size, children, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
   return (
-    <TogglePrimitive.Root class={cn(toggleVariants({ variant, size }), className)} {...rest}>
+    <TogglePrimitive.Root data-slot='toggle' data-size={size} data-variant={variant} class={cn(toggleVariants({ variant, size }), className)} {...rest}>
       {children}
     </TogglePrimitive.Root>
   )
@@ -323,7 +323,7 @@ export function ToggleGroup(props: GroupProps) {
 }
 
 export function ToggleGroupItem(props: ItemProps) {
-  const { class: classProp, className = classProp, variant, size, children, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
   const context = useContext(ToggleGroupContext)
   const resolvedVariant = context.variant ?? variant
   const resolvedSize = context.size ?? size

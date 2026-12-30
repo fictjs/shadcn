@@ -18,7 +18,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '${context.imports.cn}'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+  'group/button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
   {
     variants: {
       variant: {
@@ -54,12 +54,12 @@ export type ButtonProps = VariantProps<typeof buttonVariants> & (
 
 export function Button(props: ButtonProps) {
   if (props.asChild) {
-    const { asChild, class: classProp, className = classProp, variant, size, ...rest } = props
+    const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
     const classValue = cn(buttonVariants({ variant, size }), className)
     return <Slot.Root class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
   }
 
-  const { asChild, class: classProp, className = classProp, variant, size, ...rest } = props
+  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
   const classValue = cn(buttonVariants({ variant, size }), className)
   return <button class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
 }
@@ -215,7 +215,7 @@ export function Separator(props: SeparatorProps) {
   const { class: classProp, className = classProp, orientation = 'horizontal', decorative = true, ...rest } = props
   const vertical = () => (typeof orientation === 'function' ? orientation() : orientation) === 'vertical'
   return (
-    <SeparatorPrimitive.Root
+    <SeparatorPrimitive.Root data-slot='separator'
       decorative={decorative}
       orientation={orientation}
       class={cn('shrink-0 bg-border', vertical() ? 'h-full w-px' : 'h-px w-full', className)}
@@ -362,7 +362,7 @@ type LabelProps = Parameters<typeof LabelPrimitive.Root>[0]
 
 export function Label(props: LabelProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <LabelPrimitive.Root class={cn('text-sm font-medium leading-none', className)} {...rest} />
+  return <LabelPrimitive.Root data-slot='label' class={cn('text-sm font-medium leading-none', className)} {...rest} />
 }
 `,
       },
@@ -386,7 +386,7 @@ type InputProps = JSX.IntrinsicElements['input']
 export function Input(props: InputProps) {
   const { class: classProp, className = classProp, type = 'text', ...rest } = props
   return (
-    <input
+    <input data-slot='input'
       type={type}
       class={cn(
         'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
@@ -418,7 +418,7 @@ type TextareaProps = JSX.IntrinsicElements['textarea']
 export function Textarea(props: TextareaProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <textarea
+    <textarea data-slot='textarea'
       class={cn(
         'min-h-20 flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
         className,
