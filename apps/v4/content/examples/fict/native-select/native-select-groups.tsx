@@ -6,7 +6,7 @@ import {
 
 export default function NativeSelectGroupsExample() {
   return (
-    <NativeSelect>
+    <NativeSelect aria-label="Department">
       <NativeSelectOption value="">Select department</NativeSelectOption>
       <NativeSelectOptGroup label="Engineering">
         <NativeSelectOption value="frontend">Frontend</NativeSelectOption>

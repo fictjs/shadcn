@@ -158,7 +158,7 @@ function InputWithNativeSelect() {
     <Example title="With Native Select">
       <div class="flex w-full gap-2">
         <Input type="tel" placeholder="(555) 123-4567" class="flex-1" />
-        <NativeSelect defaultValue="+1">
+        <NativeSelect aria-label="Calling code" defaultValue="+1">
           <NativeSelectOption value="+1">+1</NativeSelectOption>
           <NativeSelectOption value="+44">+44</NativeSelectOption>
           <NativeSelectOption value="+46">+46</NativeSelectOption>

@@ -18,7 +18,7 @@ export default function NativeSelectExample() {
 function NativeSelectBasic() {
   return (
     <Example title="Basic">
-      <NativeSelect>
+      <NativeSelect aria-label="Fruit">
         <NativeSelectOption value="">Select a fruit</NativeSelectOption>
         <NativeSelectOption value="apple">Apple</NativeSelectOption>
         <NativeSelectOption value="banana">Banana</NativeSelectOption>
@@ -35,7 +35,7 @@ function NativeSelectBasic() {
 function NativeSelectWithGroups() {
   return (
     <Example title="With Groups">
-      <NativeSelect>
+      <NativeSelect aria-label="Food">
         <NativeSelectOption value="">Select a food</NativeSelectOption>
         <NativeSelectOptGroup label="Fruits">
           <NativeSelectOption value="apple">Apple</NativeSelectOption>
@@ -56,13 +56,13 @@ function NativeSelectSizes() {
   return (
     <Example title="Sizes">
       <div class="flex flex-col gap-4">
-        <NativeSelect size="sm">
+        <NativeSelect aria-label="Fruit (small)" size="sm">
           <NativeSelectOption value="">Select a fruit</NativeSelectOption>
           <NativeSelectOption value="apple">Apple</NativeSelectOption>
           <NativeSelectOption value="banana">Banana</NativeSelectOption>
           <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
         </NativeSelect>
-        <NativeSelect size="default">
+        <NativeSelect aria-label="Fruit (default)" size="default">
           <NativeSelectOption value="">Select a fruit</NativeSelectOption>
           <NativeSelectOption value="apple">Apple</NativeSelectOption>
           <NativeSelectOption value="banana">Banana</NativeSelectOption>
@@ -94,7 +94,7 @@ function NativeSelectWithField() {
 function NativeSelectDisabled() {
   return (
     <Example title="Disabled">
-      <NativeSelect disabled>
+      <NativeSelect aria-label="Fruit (disabled)" disabled>
         <NativeSelectOption value="">Disabled</NativeSelectOption>
         <NativeSelectOption value="apple">Apple</NativeSelectOption>
         <NativeSelectOption value="banana">Banana</NativeSelectOption>
@@ -107,7 +107,7 @@ function NativeSelectDisabled() {
 function NativeSelectInvalid() {
   return (
     <Example title="Invalid">
-      <NativeSelect aria-invalid="true">
+      <NativeSelect aria-label="Fruit (invalid)" aria-invalid="true">
         <NativeSelectOption value="">Error state</NativeSelectOption>
         <NativeSelectOption value="apple">Apple</NativeSelectOption>
         <NativeSelectOption value="banana">Banana</NativeSelectOption>

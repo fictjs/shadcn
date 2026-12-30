@@ -2,7 +2,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 
 export default function NativeSelectInvalidExample() {
   return (
-    <NativeSelect aria-invalid="true">
+    <NativeSelect aria-label="Fruit" aria-invalid="true">
       <NativeSelectOption value="">Error state</NativeSelectOption>
       <NativeSelectOption value="apple">Apple</NativeSelectOption>
       <NativeSelectOption value="banana">Banana</NativeSelectOption>

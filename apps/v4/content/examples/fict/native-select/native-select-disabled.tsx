@@ -2,7 +2,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 
 export default function NativeSelectDisabledExample() {
   return (
-    <NativeSelect disabled>
+    <NativeSelect aria-label="Fruit" disabled>
       <NativeSelectOption value="">Disabled</NativeSelectOption>
       <NativeSelectOption value="apple">Apple</NativeSelectOption>
       <NativeSelectOption value="banana">Banana</NativeSelectOption>

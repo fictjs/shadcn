@@ -40,6 +40,7 @@ export default function NativeSelectRtlExample() {
   return (
     <div class="grid gap-4">
       <select
+        aria-label="Preview language"
         value={language}
         onChange={event => {
           language = event.currentTarget.value as keyof typeof translations
@@ -49,7 +50,7 @@ export default function NativeSelectRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <NativeSelect dir={text().dir}>
+      <NativeSelect aria-label={text().options[0][1]} dir={text().dir}>
         {text().options.map(([value, label]) => (
           <NativeSelectOption key={value} value={value}>{label}</NativeSelectOption>
         ))}

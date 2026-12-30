@@ -903,7 +903,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     const loadNativeSelect = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'native-select', previewName })!
     expect(loadNativeSelect('native-select-demo')).toContain('Select status')
     expect(loadNativeSelect('native-select-groups')).toContain('<NativeSelectOptGroup label="Operations">')
-    expect(loadNativeSelect('native-select-disabled')).toContain('<NativeSelect disabled>')
+    expect(loadNativeSelect('native-select-disabled')).toContain('<NativeSelect aria-label="Fruit" disabled>')
     expect(loadNativeSelect('native-select-invalid')).toContain('aria-invalid="true"')
     expect(loadNativeSelect('native-select-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
     expect(loadNativeSelect('native-select-rtl')).toContain('dir={text().dir}')

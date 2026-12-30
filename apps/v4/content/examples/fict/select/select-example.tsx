@@ -370,7 +370,7 @@ function SelectInline() {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <NativeSelect class="w-[140px]">
+        <NativeSelect aria-label="Sort by" class="w-[140px]">
           <NativeSelectOption value="">Sort by</NativeSelectOption>
           <NativeSelectOption value="name">Name</NativeSelectOption>
           <NativeSelectOption value="date">Date</NativeSelectOption>
