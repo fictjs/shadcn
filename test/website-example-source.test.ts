@@ -1033,7 +1033,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadContextMenu('context-menu-destructive')).toContain('variant="destructive"')
     expect(loadContextMenu('context-menu-sides')).toContain('side="right"')
     expect(loadContextMenu('context-menu-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
-    expect(loadContextMenu('context-menu-rtl')).toContain('<ContextMenuCheckboxItem checked>{t.bookmarks}</ContextMenuCheckboxItem>')
+    expect(loadContextMenu('context-menu-rtl')).toContain('checked={bookmarks}')
     expect(loadContextMenu('context-menu-rtl')).toContain('<ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>')
   })
 
@@ -1302,7 +1302,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('menubar')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'menubar', previewName: 'menubar-example' })).toContain("setShowBookmarks")
     const loadMenubar = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'menubar', previewName })!
-    expect(loadMenubar('menubar-demo')).toContain('<MenubarCheckboxItem checked>Full URLs</MenubarCheckboxItem>')
+    expect(loadMenubar('menubar-demo')).toContain('checked={urls}')
     expect(loadMenubar('menubar-demo')).toContain('<MenubarItem>Search the web</MenubarItem>')
     expect(loadMenubar('menubar-demo')).toContain('<MenubarItem inset>Hide Sidebar</MenubarItem>')
     expect(loadMenubar('menubar-checkbox')).toContain('Always Show Bookmarks Bar')
@@ -1312,7 +1312,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadMenubar('menubar-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
     expect(loadMenubar('menubar-rtl')).toContain('כרטיסייה חדשה')
     expect(loadMenubar('menubar-rtl')).toContain("searchWeb: 'البحث على الويب'")
-    expect(loadMenubar('menubar-rtl')).toContain('<MenubarCheckboxItem checked>{t.urls}</MenubarCheckboxItem>')
+    expect(loadMenubar('menubar-rtl')).toContain('checked={urls}')
   })
 
   it.each([

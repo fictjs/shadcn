@@ -176,6 +176,11 @@ function MenubarWithSubmenu() {
 }
 
 function MenubarWithCheckboxes() {
+  let bookmarks = $state(false)
+  let urls = $state(true)
+  let strike = $state(true)
+  let code = $state(false)
+  let superscript = $state(false)
   return (
     <Example title="With Checkboxes">
       <Menubar>
@@ -183,8 +188,8 @@ function MenubarWithCheckboxes() {
           <MenubarTrigger>View</MenubarTrigger>
           <MenubarContent class="w-64">
             <MenubarGroup>
-              <MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
-              <MenubarCheckboxItem checked>Always Show Full URLs</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked={bookmarks} onCheckedChange={value => { bookmarks = value === true }}>Always Show Bookmarks Bar</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked={urls} onCheckedChange={value => { urls = value === true }}>Always Show Full URLs</MenubarCheckboxItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
@@ -200,9 +205,9 @@ function MenubarWithCheckboxes() {
         <MenubarMenu>
           <MenubarTrigger>Format</MenubarTrigger>
           <MenubarContent>
-            <MenubarCheckboxItem checked>Strikethrough</MenubarCheckboxItem>
-            <MenubarCheckboxItem>Code</MenubarCheckboxItem>
-            <MenubarCheckboxItem>Superscript</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked={strike} onCheckedChange={value => { strike = value === true }}>Strikethrough</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked={code} onCheckedChange={value => { code = value === true }}>Code</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked={superscript} onCheckedChange={value => { superscript = value === true }}>Superscript</MenubarCheckboxItem>
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
@@ -355,6 +360,10 @@ function MenubarWithShortcuts() {
 }
 
 function MenubarFormat() {
+  let strike = $state(true)
+  let code = $state(false)
+  let ruler = $state(false)
+  let grid = $state(true)
   return (
     <Example title="Format">
       <Menubar>
@@ -377,16 +386,16 @@ function MenubarFormat() {
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarCheckboxItem checked>Strikethrough</MenubarCheckboxItem>
-              <MenubarCheckboxItem>Code</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked={strike} onCheckedChange={value => { strike = value === true }}>Strikethrough</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked={code} onCheckedChange={value => { code = value === true }}>Code</MenubarCheckboxItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
           <MenubarTrigger>View</MenubarTrigger>
           <MenubarContent>
-            <MenubarCheckboxItem>Show Ruler</MenubarCheckboxItem>
-            <MenubarCheckboxItem checked>Show Grid</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked={ruler} onCheckedChange={value => { ruler = value === true }}>Show Ruler</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked={grid} onCheckedChange={value => { grid = value === true }}>Show Grid</MenubarCheckboxItem>
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem inset>Zoom In</MenubarItem>

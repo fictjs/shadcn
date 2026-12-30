@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -16,6 +17,9 @@ import {
 } from '@/components/ui/context-menu'
 
 export default function ContextMenuDemoExample() {
+  let bookmarks = $state(true)
+  let urls = $state(false)
+  let person = $state('pedro')
   return (
     <ContextMenu>
       <ContextMenuTrigger class="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -57,12 +61,12 @@ export default function ContextMenuDemoExample() {
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuCheckboxItem checked>Show Bookmarks</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem checked={bookmarks} onCheckedChange={value => { bookmarks = value === true }}>Show Bookmarks</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem checked={urls} onCheckedChange={value => { urls = value === true }}>Show Full URLs</ContextMenuCheckboxItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuRadioGroup value="pedro">
+          <ContextMenuRadioGroup value={person} onValueChange={value => { person = value }}>
             <ContextMenuLabel>People</ContextMenuLabel>
             <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
             <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
