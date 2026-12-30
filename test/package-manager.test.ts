@@ -100,6 +100,19 @@ describe('runPackageManagerInstall', () => {
     }
   }, 10_000)
 
+  unixOnlyIt('opts into pnpm root installation only for the selected workspace root', async () => {
+    const root = await mkdtemp(path.join(tmpdir(), 'fictcn-pm-root-'))
+    const ui = await mkdtemp(path.join(root, 'child-'))
+    await writeFile(path.join(root, 'pnpm-workspace.yaml'), 'packages: ["child-*"]')
+    const argsPath = path.join(root, 'pnpm.args')
+    const bin = await createFakePackageManagerBinary('pnpm', argsPath, 0)
+    process.env.PATH = `${bin}${path.delimiter}${ORIGINAL_PATH}`
+    await runPackageManagerInstall('pnpm', root, ['@fictjs/shadcn@latest'], true)
+    expect(await readFile(argsPath, 'utf8')).toBe('add --workspace-root -D @fictjs/shadcn@latest')
+    await runPackageManagerInstall('pnpm', ui, ['cn@0.5.2'])
+    expect(await readFile(argsPath, 'utf8')).toBe('add cn@0.5.2')
+  })
+
   unixOnlyIt('skips spawn when dependency list is empty', async () => {
     const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-pm-run-empty-'))
     const argsPath = path.join(cwd, 'npm.args')

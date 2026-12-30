@@ -106,7 +106,13 @@ export async function runPackageManagerInstall(
   if (dependencies.length === 0) return
 
   dependencies.forEach(assertPackageSpec)
-  return runPackageManager(pm, projectRoot, buildInstallArgs(pm, dependencies, dev), silent, 'installation')
+  const args = buildInstallArgs(pm, dependencies, dev)
+  // Only opt into a root add when the selected package is itself the pnpm
+  // root. A shared UI package gets its own dependencies, even in a monorepo.
+  if (pm === 'pnpm' && await exists(resolvePathWithinRoot(projectRoot, 'pnpm-workspace.yaml'))) {
+    args.splice(1, 0, '--workspace-root')
+  }
+  return runPackageManager(pm, projectRoot, args, silent, 'installation')
 }
 
 export async function installProject(pm: PackageManager, root: string, silent = false, workspace = false) {
