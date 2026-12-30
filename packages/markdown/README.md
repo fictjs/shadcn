@@ -17,7 +17,11 @@ The input can be a string or an accessor. `isAnimating` sets `aria-busy` and sel
 Import `@fictjs/shadcn-typeset/typeset.css` after your reset or Tailwind import and pass `typeset` to enable scoped typography and scrollable tables. Supply a preset class through `class`. The extra stylesheet is optional.
 
 ```tsx
-<Markdown typeset class="typeset-docs" value={source} />
+import { Markdown } from '@fictjs/shadcn-markdown'
+
+export function Article(props: { source: string }) {
+  return <Markdown typeset class="typeset-docs" value={props.source} />
+}
 ```
 
 Pass `components={{ code: renderCode }}` to render a fenced block. The renderer receives `code`, `language`, `meta` and `incomplete`. Treat this data as untrusted text.
