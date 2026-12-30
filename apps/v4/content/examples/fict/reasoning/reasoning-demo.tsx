@@ -4,14 +4,25 @@ import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
 import { Spinner } from '@/components/ui/spinner'
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+import { CircleCheckIcon } from '@/lib/component-icons'
 
-const question = "Which stage took longest?"
-const script = createChat().user(question).assistant(({ writer }) => {
-  writer.reasoning('The build finished in 18 seconds. Uploading the preview assets took 92 seconds.', { delayMs: 38 })
-  writer.sleep(260)
-  writer.text('The upload was the slowest stage.')
-})
+const question = 'Which stage took longest?'
+const script = createChat()
+  .user(question)
+  .assistant(({ writer }) => {
+    writer.reasoning('The build finished in 18 seconds. Uploading the preview assets took 92 seconds.', { delayMs: 38 })
+    writer.sleep(260)
+    writer.text('The upload was the slowest stage.')
+  })
 
 export default function ReasoningDemoExample() {
   const chat = useChat({
@@ -38,14 +49,21 @@ export default function ReasoningDemoExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">
           <Trace class="max-w-md">
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon>{running() ? <Spinner /> : "✓"}</TraceIcon><TraceTitle>{running() ? 'Reading timings' : 'Timing summary'}</TraceTitle></TraceLine>
+                <TraceLine>
+                  <TraceIcon>{running() ? <Spinner /> : <CircleCheckIcon />}</TraceIcon>
+                  <TraceTitle>{running() ? 'Reading timings' : 'Timing summary'}</TraceTitle>
+                </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <p class="whitespace-pre-line">{summary()?.text}</p>

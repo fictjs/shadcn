@@ -5,12 +5,13 @@
   "description": "reasoning example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "component-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/reasoning-basic.tsx",
-      "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function ReasoningBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Timing summary</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <p>The build finished in 18 seconds. Uploading the preview assets took 92 seconds.</p>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "content": "import {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from '@/components/ui/trace'\nimport { CircleCheckIcon } from '@/lib/component-icons'\n\nexport default function ReasoningBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine>\n            <TraceIcon>\n              <CircleCheckIcon />\n            </TraceIcon>\n            <TraceTitle>Timing summary</TraceTitle>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <p>The build finished in 18 seconds. Uploading the preview assets took 92 seconds.</p>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/reasoning-basic.tsx"
     }
