@@ -78,3 +78,33 @@ it('uses the existing TypeScript config in mixed projects and validates the opti
   await write('fictcn.json', '{"tsx":"false"}')
   await expect(loadConfig(cwd)).rejects.toThrow('Field "tsx" must be a boolean')
 })
+
+it.each([true, false])('prevents an edited tsx flag from abandoning locked files (initial tsx=%s)', async tsx => {
+  const options = { cwd, skipInstall: true }
+  await runInit({ ...options, tsx })
+  await runAdd({ ...options, components: ['button'], path: 'src/shop/submit.tsx' })
+  const installed = 'src/shop/submit.' + (tsx ? 'tsx' : 'jsx')
+  const before = await loadLock(cwd)
+  const config = await loadConfig(cwd)
+  await write(installed, '// Local edit\n' + await read(installed))
+  await write('fictcn.json', JSON.stringify({ ...config, tsx: !tsx }))
+  const message = /tsx.*src\/shop\/submit/
+  await expect(runUpdate({ ...options, force: true })).rejects.toThrow(message)
+  await expect(runAdd({ ...options, overwrite: true, components: ['button-demo'] })).rejects.toThrow(message)
+  await expect(runInit({ ...options, force: true, reinstall: true })).rejects.toThrow(message)
+  expect(await loadLock(cwd)).toEqual(before)
+  expect(await read(installed)).toContain('// Local edit')
+  await expect(read('src/components/ui/button.' + (tsx ? 'jsx' : 'tsx'))).rejects.toMatchObject({ code: 'ENOENT' })
+  await write('fictcn.json', JSON.stringify(config))
+  expect((await runDiff({ cwd })).changed).toContain('button')
+})
+
+it('rejects switching the output language for normal paths without confusing shipped JS or declarations', async () => {
+  const options = { cwd, skipInstall: true }
+  await runInit({ ...options, tsx: false, components: ['button', 'use-tanstack-chat'] })
+  await runUpdate(options)
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  await expect(runAdd({ ...options, config: { tsx: true }, components: ['button'] }))
+    .rejects.toThrow(/tsx.*button\.jsx/)
+  await expect(read('src/components/ui/button.tsx')).rejects.toMatchObject({ code: 'ENOENT' })
+})

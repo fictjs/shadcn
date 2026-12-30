@@ -17,6 +17,26 @@ interface Override {
   names?: string[]
 }
 
+// Replacing an entry in the lock must not detach its old JSX/TSX files.
+// Compare the canonical paths first so --path mappings survive reinstallation.
+export function checkOutputLanguage(config: FictcnConfig, lock: FictcnLock, targets: TargetEntry[]) {
+  const alternate = { ...config, tsx: config.tsx === false }
+  for (const { entry, kind } of targets) {
+    const entries = lock[`${kind}s`]
+    if (!Object.hasOwn(entries, entry.name)) continue
+    const installed = entries[entry.name]!
+    const tracked = (path: string) => Object.hasOwn(installed.files, installed.targets?.[path] ?? path)
+    for (const file of entry.files) {
+      const current = resolveTemplatePath(file.path, config)
+      if (tracked(current)) continue
+      const previous = resolveTemplatePath(file.path, alternate)
+      if (previous === current || !tracked(previous)) continue
+      const location = installed.targets?.[previous] ?? previous
+      throw new Error(`Restore tsx: ${alternate.tsx} in fictcn.json before updating ${location}. Existing files cannot be converted in place.`)
+    }
+  }
+}
+
 // Map canonical registry paths to project destinations. A later installation
 // can import a file that was relocated by an earlier, independent add.
 export async function registryDestinations(config: FictcnConfig, lock: FictcnLock, override: Override) {

@@ -8,7 +8,7 @@ import { hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot } fr
 import { findProjectRoot } from '../core/project'
 import type { FictcnConfig } from '../core/types'
 import { ensureTrailingNewline } from '../core/text'
-import { registryDestinations } from '../registry/destinations'
+import { checkOutputLanguage, registryDestinations } from '../registry/destinations'
 import { getInstallDependencies, renderRegistryEntryFiles, type RenderedRegistryFile } from '../registry/render'
 import { loadRegistryCatalog, loadRegistryDataset } from '../registry/source'
 import { resolveTargetEntries, type TargetEntry } from '../registry/targets'
@@ -66,6 +66,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const targets = resolveTargetEntries(lock, names, registry,
     mode === 'themes' ? 'theme' : mode === 'blocks' ? 'block' : undefined)
 
+  checkOutputLanguage(config, lock, targets)
   const destinations = await registryDestinations(config, lock, { root: projectRoot, path: options.path, targets, names })
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[]; targets?: Record<string, string> })[] = []
