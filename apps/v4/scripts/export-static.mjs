@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { staticReferences } from './static-references.mjs'
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const clientRoot = path.join(appRoot, 'dist', 'client')
@@ -51,13 +52,12 @@ assert.equal(notFound.status, 404, 'The static 404 route must return a 404 resul
 writeFileSync(path.join(staticRoot, '404.html'), renderDocument(notFound))
 writeFileSync(path.join(staticRoot, '.nojekyll'), '')
 
-const escapedRootReference = /(?:href|src|action)=["']\/(?!\/|shadcn(?:\/|["']))/
 for (const route of routes) {
   const html = readFileSync(routeOutputPath(route), 'utf8')
-  assert.ok(
-    !escapedRootReference.test(html),
-    `Static route contains an unscoped root path: ${route}`,
-  )
+  for (const target of staticReferences(html).paths) {
+    assert.ok(target === '/shadcn' || target.startsWith('/shadcn/'),
+      `Static route ${route} contains an unscoped root path ${target}`)
+  }
 }
 
 console.log(`Exported ${routes.length} static routes to ${path.relative(appRoot, staticRoot)}`)

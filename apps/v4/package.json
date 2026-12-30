@@ -17,7 +17,7 @@
     "verify:compiler": "node scripts/verify-compiler.mjs",
     "verify:published": "node scripts/verify-published-packages.mjs",
     "test:e2e": "playwright test -c playwright.config.ts",
-    "test:pages": "pnpm build:pages && node scripts/verify-pages.mjs"
+    "test:pages": "node --test scripts/static-references.test.mjs && pnpm build:pages && node scripts/verify-pages.mjs"
   },
   "dependencies": {
     "@fictjs/floating-ui-dom": "0.5.0",
@@ -89,6 +89,7 @@
     "@types/mdast": "4.0.4",
     "@types/node": "^24.19.5",
     "autoprefixer": "^10.7.1",
+    "htmlparser2": "12.0.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",

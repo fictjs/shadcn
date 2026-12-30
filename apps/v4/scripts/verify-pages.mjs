@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 import { chromium, expect } from '@playwright/test'
 import express from 'express'
+import { staticReferences } from './static-references.mjs'
 
 const site = '/shadcn'
 const root = fileURLToPath(new URL('../dist/static/', import.meta.url))
@@ -29,9 +30,9 @@ const expectedPreviews = new Set()
 for (const file of files) {
   if (!file.endsWith('.html')) continue
   const html = readFileSync(path.join(root, file), 'utf8')
-  for (const [, value] of html.matchAll(/\s(?:href|src|action)="(\/[^"]*)"/g)) checkTarget(value, file)
-  const ids = new Set(Array.from(html.matchAll(/ id="([^"]+)"/g), match => match[1]))
-  for (const [, name] of html.matchAll(/ data-doc-preview-name="([^"]+)"/g)) {
+  const { paths, ids, previews } = staticReferences(html)
+  for (const target of paths) checkTarget(target, file)
+  for (const name of previews) {
     assert.ok(ids.has('example-' + name), `${file}: missing anchor for ${name}`)
     expectedPreviews.add('example-' + name)
   }
@@ -103,8 +104,8 @@ try {
 
   // SSR paths and links created by a resumed interaction must stay under the same base.
   const checkPaths = async () => {
-    const paths = await page.locator('[href], [src], [action]').evaluateAll(elements =>
-      elements.flatMap(element => ['href', 'src', 'action'].map(key => element.getAttribute(key))),
+    const paths = await page.locator('[href], [src], [action], [formaction]').evaluateAll(elements =>
+      elements.flatMap(element => ['href', 'src', 'action', 'formaction'].map(key => element.getAttribute(key))),
     )
     for (const value of paths) checkTarget(value, page.url())
   }

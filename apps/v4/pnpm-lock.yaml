@@ -210,6 +210,9 @@ importers:
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
+      htmlparser2:
+        specifier: 12.0.0
+        version: 12.0.0
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
