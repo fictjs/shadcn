@@ -8,8 +8,8 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ChartContainer, ChartPlot, type ChartKind } from '@/components/ui/chart'
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChartContainer, ChartPlot, ChartTooltip, ChartTooltipContent, type ChartKind } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DatePicker } from '@/components/ui/date-picker'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
@@ -62,6 +62,50 @@ function Metric(props: { name: string; title: string; summary: string; kind: Cha
         <ChartPlot label={props.title} type={props.kind} data={rows} tooltip height={140} gradient />
       </ChartContainer>
     </Tile>
+  )
+}
+
+const visits = [
+  { month: 'January', visitors: 186 },
+  { month: 'February', visitors: 305 },
+  { month: 'March', visitors: 237 },
+  { month: 'April', visitors: 73 },
+  { month: 'May', visitors: 209 },
+  { month: 'June', visitors: 214 },
+]
+
+function AnalyticsCard() {
+  const expanded = createSignal(false)
+  return (
+    <Card data-preview="AnalyticsCard" size="sm" class="mb-4 break-inside-avoid overflow-hidden pb-0">
+      <CardHeader class="flex flex-wrap justify-between gap-2">
+        <div>
+          <CardTitle>Analytics</CardTitle>
+          <CardDescription>418.2K Visitors <Badge>+10%</Badge></CardDescription>
+        </div>
+        <CardAction>
+          <Button variant="outline" size="sm" aria-expanded={expanded()} onClick={() => expanded(!expanded())}>
+            {expanded() ? 'Hide Analytics' : 'View Analytics'}
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <ChartContainer config={{ visitors: { label: 'Visitors', color: 'var(--chart-1)' } }} class="rounded-none border-0 p-0">
+        <ChartPlot type="area" label="Monthly visitors" data={visits} category="month" height={154} curve="linear" gradient />
+        <ChartTooltip cursor={false} defaultIndex={2} content={<ChartTooltipContent indicator="line" hideLabel />} />
+      </ChartContainer>
+      {expanded() && (
+        <CardContent class="pb-3">
+          <dl class="grid grid-cols-2 gap-2 text-sm tabular-nums">
+            {visits.map(row => (
+              <div key={row.month} class="flex flex-wrap justify-between gap-1">
+                <dt class="text-muted-foreground">{row.month}</dt>
+                <dd>{row.visitors}</dd>
+              </div>
+            ))}
+          </dl>
+        </CardContent>
+      )}
+    </Card>
   )
 }
 
@@ -280,7 +324,7 @@ export function PreviewBlock() {
         <Label class="grid gap-3">File <Input type="file" onChange={event => attachment(event.currentTarget.files?.[0]?.name ?? '')} /></Label>
         <output class="truncate">{attachment() || 'No file selected'}</output>
       </Tile>
-      <Metric name="AnalyticsCard" title="Monthly growth" summary="+18.4%" kind="area" samples={[2, 9, 3, 6, 10, 14, 18]} />
+      <AnalyticsCard />
       <Tile name="UsageCard" title="Compute credits">
         <ChartContainer class="mx-auto w-40 border-0 p-0" config={{ value: { label: 'Used' } }}>
           <ChartPlot type="radial" height={136} data={[{ label: 'Used', value: 68 }]} label="68% used" />
