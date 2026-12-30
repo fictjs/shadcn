@@ -21,7 +21,6 @@ export async function checkChartBlocks(page, mount, example) {
     await area.last().press('Escape')
   }
   const firstBar = plot('bar').first().locator('[data-chart-point]').first()
-  await expect(firstBar).toHaveAccessibleName('Jan, Desktop 186')
   const bar = firstBar.locator('rect[data-series]')
   await expect(bar).toHaveCSS('fill', 'rgb(37, 99, 235)')
   const theme = page.locator('html')
@@ -31,8 +30,25 @@ export async function checkChartBlocks(page, mount, example) {
   } finally {
     await theme.evaluate(root => root.classList.remove('dark'))
   }
-  await page.getByRole('button', { name: /Mobile/ }).click()
-  await expect(firstBar).toHaveAccessibleName('Jan, Mobile 80')
+  for (const kind of ['bar', 'line']) {
+    const graph = plot(kind).first()
+    const controls = graph.locator('xpath=ancestor::*[@data-slot="card"][1]').getByRole('group', { name: 'Device' })
+    const points = graph.locator('[data-chart-point]')
+    await expect(points).toHaveCount(91)
+    await expect(points.first().locator('text')).toHaveText('Apr 1')
+    const desktop = controls.getByRole('button', { name: /Desktop.*24,828/ })
+    const mobile = controls.getByRole('button', { name: /Mobile.*25,010/ })
+    await expect(desktop).toHaveAttribute('aria-pressed', 'true')
+    await expect(points.first()).toHaveAccessibleName('Apr 1, 2024, Desktop 222')
+    await mobile.click()
+    await expect(mobile).toHaveAttribute('aria-pressed', 'true')
+    await expect(points.first()).toHaveAccessibleName('Apr 1, 2024, Mobile 150')
+    await points.last().focus()
+    await expect(page.getByRole('tooltip')).toContainText('Jun 30, 2024')
+    await expect(page.getByRole('tooltip')).toContainText('Mobile400')
+    await desktop.click()
+    await expect(points.last()).toHaveAccessibleName('Jun 30, 2024, Desktop 446')
+  }
   const picker = page.getByLabel('Browser', { exact: true })
   await picker.selectOption('2')
   await expect(plot('pie')).toContainText('Firefox')

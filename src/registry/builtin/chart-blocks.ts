@@ -11,12 +11,12 @@ const plots: Record<string, Record<string, string>> = {
   },
   bar: {
     active: 'activeIndex={2} colorByDatum', default: 'rounded={6}', horizontal: 'horizontal',
-    interactive: 'rounded={4}', 'label-custom': 'horizontal axes={false} labels={formatLabel}',
+    interactive: 'axes="x" rounded={0}', 'label-custom': 'horizontal axes={false} labels={formatLabel}',
     label: 'labels', mixed: 'horizontal colorByDatum', multiple: '', negative: 'colorByDatum labels', stacked: 'stacked',
   },
   line: {
     default: 'curve="smooth"', 'dots-colors': 'dots="color"', 'dots-custom': 'dots="square"',
-    dots: 'dots', interactive: 'dots', 'label-custom': 'dots labels={formatLabel}',
+    dots: 'dots', interactive: 'axes="x"', 'label-custom': 'dots labels={formatLabel}',
     label: 'dots labels', linear: 'curve="linear"', multiple: '', step: 'curve="step"',
   },
   pie: {
@@ -57,8 +57,8 @@ const tooltips: Record<string, string> = {
 
 // Each recipe can be installed alone. Emit stable day labels so the same
 // April–June series renders identically across server and browser time zones.
-function daily() {
-  const formatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+function daily(includeYear: boolean) {
+  const formatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: includeYear ? 'numeric' : undefined, timeZone: 'UTC' })
   const rows = visitorChartData.map(({ date, desktop, mobile }) =>
     `  { label: '${formatter.format(new Date(date))}', desktop: ${desktop}, mobile: ${mobile} },`)
   return '[\n' + rows.join('\n') + '\n]'
@@ -114,10 +114,10 @@ function controls(kind: string) {
     state: `  const metric = createSignal<'desktop' | 'mobile'>('desktop')
 `,
     input: `
-        <div role="group" aria-label="Device" class="mt-3 flex gap-2">
+        <div role="group" aria-label="Device" class="mt-3 flex flex-wrap gap-2">
           {(['desktop', 'mobile'] as const).map(key => (
             <button key={key} type="button" class="rounded-md border px-3 py-2 text-sm aria-pressed:bg-muted" aria-pressed={metric() === key} onClick={() => metric(key)}>
-              {config[key].label} · {data.reduce((sum, row) => sum + row[key], 0)}
+              {config[key].label} · {data.reduce((sum, row) => sum + row[key], 0).toLocaleString('en-US')}
             </button>
           ))}
         </div>`,
@@ -139,15 +139,16 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const byBrowser = donuts || kind === 'radial' || variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
   const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
   const legend = !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
-  const data = byPeriod ? daily() : variant === 'negative' ? signed : byBrowser ? browsers : monthly
-  const description = byPeriod ? 'Showing total visitors for the last 3 months'
+  const data = byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
+  const description = byPeriod || byDevice ? 'Showing total visitors for the last 3 months'
     : (byBrowser ? 'Visitors by browser' : 'Monthly visitors') + ' · January – June'
-  const title = byPeriod ? 'Area Chart - Interactive' : [kind, 'chart', ...parts].filter(word => word !== 'default' && !(word === 'chart' && hint))
+  const title = byPeriod || byDevice ? kind[0].toUpperCase() + kind.slice(1) + ' Chart - Interactive' : [kind, 'chart', ...parts].filter(word => word !== 'default' && !(word === 'chart' && hint))
     .map(word => word[0].toUpperCase() + word.slice(1)).join(' ')
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
   if (legend) imports.push('ChartLegend')
+  if (byDevice) helpers.push("const formatDay = (label: string) => label.split(',')[0]")
   if (options.includes('formatLabel')) {
     imports.push('type ChartDatum')
     const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
@@ -170,7 +171,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const details = hint ? `
           <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} />` : ''
   const legendItems = donuts && !dual ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
-  const series = byDevice ? ' series={[{ key: metric() }]}' : ''
+  const series = byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}' : ''
   return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
 import { ${imports.join(', ')} } from '${context.uiImport('chart')}'
 
