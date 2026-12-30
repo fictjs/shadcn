@@ -59,17 +59,17 @@ const createExampleItems: CreateCatalogItem[] = [
   {
     key: "example:tasks",
     id: "tasks",
-    block: "tables/users-table",
+    block: "tasks-01",
     title: "Tasks Example",
-    description: "A task and issue tracker build using Tanstack Table.",
+    description: "A task and issue tracker with faceted filters powered by TanStack Table.",
     kind: "example",
   },
   {
     key: "example:playground",
     id: "playground",
-    block: "new-components-01",
+    block: "playground-01",
     title: "Playground",
-    description: "The OpenAI Playground built using the components.",
+    description: "A prompt workspace with model settings, local presets and request previews.",
     kind: "example",
   },
 ]

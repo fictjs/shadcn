@@ -6103,7 +6103,7 @@ function wireCreateRoute(): void {
       : '<p class="create-empty-state">No matching items.</p>'
   }
 
-  const renderPreview = async () => {
+  const renderPreview = () => {
     syncLocation()
     const activeItem = getActiveItem()
     const switcher = routeShell.querySelector<HTMLElement>(".create-preview-layouts")
@@ -6127,56 +6127,25 @@ function wireCreateRoute(): void {
     badgeSpans[3].textContent = state.template
     commandCode.textContent = project.render(activeItem, design)
 
-    // A customized showcase renders the same starter block the command installs.
-    if (!activeItem.block || design.preset) {
-      const target = activeItem.block ?? activeItem.id
-      let frame = previewStageShell.querySelector<HTMLIFrameElement>("iframe[data-registry-item]")
-      if (!frame || frame.dataset.registryItem !== target || (frame.dataset.designKey ?? "") !== previewKey(design)) {
-        const stage = document.createElement("div")
-        stage.className = `create-preview-stage create-preview-stage-${state.kind}`
-        const layout = activeItem.block ? "block" : state.kind === "block" || state.kind === "chart" ? state.kind : "demo"
-        const query = new URLSearchParams({ item: target, layout })
-        frame = document.createElement("iframe")
-        frame.className = "registry-preview"
-        frame.title = `Live example of ${activeItem.title}`
-        frame.dataset.registryItem = target
-        configurePreview(frame, design, state.theme, state.font)
-        frame.src = withSiteBasePath(`/preview/index.html?${query}`)
-        stage.append(frame)
-        previewStageShell.replaceChildren(stage)
-      } else {
-        configurePreview(frame, design, state.theme, state.font)
-      }
-      return
+    // Featured examples must preview the same block that the CLI installs.
+    const target = activeItem.block ?? activeItem.id
+    let frame = previewStageShell.querySelector<HTMLIFrameElement>("iframe[data-registry-item]")
+    if (!frame || frame.dataset.registryItem !== target || (frame.dataset.designKey ?? "") !== previewKey(design)) {
+      const stage = document.createElement("div")
+      stage.className = `create-preview-stage create-preview-stage-${state.kind}`
+      const layout = activeItem.block ? "block" : state.kind === "block" || state.kind === "chart" ? state.kind : "demo"
+      const query = new URLSearchParams({ item: target, layout })
+      frame = document.createElement("iframe")
+      frame.className = "registry-preview"
+      frame.title = `Live example of ${activeItem.title}`
+      frame.dataset.registryItem = target
+      configurePreview(frame, design, state.theme, state.font)
+      frame.src = withSiteBasePath(`/preview/index.html?${query}`)
+      stage.append(frame)
+      previewStageShell.replaceChildren(stage)
+    } else {
+      configurePreview(frame, design, state.theme, state.font)
     }
-
-    if (state.kind === "example") {
-      previewStageShell.innerHTML = '<div class="create-preview-stage create-preview-stage-example"><div class="example-fallback"><h3>Loading preview...</h3></div></div>'
-      const previewStage = previewStageShell.querySelector(".create-preview-stage")
-      if (!(previewStage instanceof HTMLElement)) {
-        return
-      }
-
-      try {
-        const response = await fetch(withSiteBasePath(`/examples/${activeItem.id}`))
-        if (!response.ok) {
-          throw new Error(`Failed to load example ${activeItem.id}`)
-        }
-
-        const html = await response.text()
-        const parsed = new DOMParser().parseFromString(html, "text/html")
-        const preview = parsed.querySelector(".example-live-stage > *") || parsed.querySelector(".tasks-example")
-        if (preview instanceof HTMLElement) {
-          previewStage.innerHTML = preview.outerHTML
-          return
-        }
-      } catch {
-        // Fall back to the description only if this preview is still selected.
-      }
-      if (!previewStageShell.contains(previewStage)) return
-    }
-
-    previewStageShell.innerHTML = `<div class="create-preview-stage"><div class="example-fallback"><h3>${escapeHtml(activeItem.title)}</h3><p>${escapeHtml(activeItem.description)}</p></div></div>`
   }
 
   const renderControls = () => {
@@ -6199,16 +6168,16 @@ function wireCreateRoute(): void {
     })
   }
 
-  const render = async () => {
+  const render = () => {
     renderControls()
     renderList()
-    await renderPreview()
+    renderPreview()
   }
 
   const changeDesign = (next: typeof design) => {
     design = next
     renderControls()
-    void renderPreview()
+    renderPreview()
   }
   wireDesignActions(routeShell, () => design, changeDesign, () => ({ ...project.settings(), item: getActiveItem() }))
 
@@ -6224,7 +6193,7 @@ function wireCreateRoute(): void {
       Object.assign(state, createDefaults)
       project.reset()
       filterInput.value = ""
-      void render()
+      render()
       return
     }
 
@@ -6233,7 +6202,7 @@ function wireCreateRoute(): void {
       state.kind = "block"
       state.itemId = layout
       filterInput.value = ""
-      void render()
+      render()
       return
     }
 
@@ -6245,7 +6214,7 @@ function wireCreateRoute(): void {
       list.scrollTop = 0
       state.kind = nextKind
       state.itemId = createCatalog[nextKind][0].id
-      void render()
+      render()
       return
     }
 
@@ -6264,7 +6233,7 @@ function wireCreateRoute(): void {
       itemButton.setAttribute("aria-pressed", "true")
       choosePanel("preview")
       if (singlePanel.matches) routeShell.querySelector<HTMLButtonElement>('[data-create-panel="preview"]')?.focus()
-      void renderPreview()
+      renderPreview()
       return
     }
 
@@ -6280,7 +6249,7 @@ function wireCreateRoute(): void {
       if (!key) return
       state[key] = nextValue
       renderControls()
-      void renderPreview()
+      renderPreview()
     }
   })
 
@@ -6288,7 +6257,7 @@ function wireCreateRoute(): void {
     renderList()
   })
 
-  void render()
+  render()
   const current = list.querySelector<HTMLElement>(".is-active")
   if (current) list.scrollTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top
 }

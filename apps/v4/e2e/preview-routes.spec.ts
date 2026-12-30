@@ -145,3 +145,16 @@ test("the Playground restores shared controls without sharing drafts or unrelate
   await expect(page.getByLabel("Prompt", { exact: true })).toHaveValue("")
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
+
+test("featured examples preview the exact block named in the install command and guide", async ({ page, request }) => {
+  for (const name of ["dashboard", "tasks", "playground"]) {
+    const query = "?item=" + name + "&preset=lyra"
+    const target = name + "-01"
+    await page.goto("/create" + query)
+    await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", target)
+    await expect(page.locator(".create-command-code")).toContainText("blocks add " + target)
+    expect(await (await request.get("/init/md" + query)).text()).toContain("fictcn blocks add " + target)
+    await page.goto("/examples/fict/" + name)
+    await expect(page.locator("#preview")).toHaveAttribute("data-ready", target)
+  }
+})
