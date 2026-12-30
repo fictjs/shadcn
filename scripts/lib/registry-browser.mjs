@@ -154,6 +154,7 @@ import { checkTableHook } from './table-hook-browser.mjs'
 import { checkRtlGallery } from './rtl-gallery-browser.mjs'
 import { checkAuthentication } from './authentication-browser.mjs'
 import { checkPlayground } from './playground-browser.mjs'
+import { checkConfirmDelete } from './confirm-delete-browser.mjs'
 import { checkTaskTable } from './task-table-browser.mjs'
 import { checkTaskApp } from './task-app-browser.mjs'
 import { checkSidebarLayouts } from './sidebar-layouts-browser.mjs'
@@ -377,6 +378,7 @@ export async function checkBrowserExamples(url, names) {
     await checkRtlGallery(page, mount, 'block-rtl-01')
     await checkAuthentication(page, mount, 'block-authentication-01')
     await checkPlayground(page, mount, 'block-playground-01')
+    await checkConfirmDelete(page, mount, 'block-dialogs-confirm-delete')
     await checkTaskTable(page, mount, 'block-tasks-01')
     await checkTaskApp(page, mount, 'registry-task-app')
     await checkSidebarLayouts(page, mount, 'registry-sidebar-layouts')

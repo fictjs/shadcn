@@ -329,7 +329,7 @@ import { Button } from '${context.uiImport('button')}'
 export function ConfirmDeleteBlock() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
+      <AlertDialogTrigger asChild>
         <Button variant='destructive'>Delete project</Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
