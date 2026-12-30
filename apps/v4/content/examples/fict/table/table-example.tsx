@@ -408,21 +408,21 @@ function TableWithInput() {
           <TableRow>
             <TableCell class="font-medium">Wireless Mouse</TableCell>
             <TableCell>
-              <Input type="number" defaultValue="1" class="h-8 w-20" min="0" />
+              <Input type="number" aria-label="Wireless Mouse quantity" defaultValue="1" class="h-8 w-20" min="0" />
             </TableCell>
             <TableCell>$29.99</TableCell>
           </TableRow>
           <TableRow>
             <TableCell class="font-medium">Mechanical Keyboard</TableCell>
             <TableCell>
-              <Input type="number" defaultValue="2" class="h-8 w-20" min="0" />
+              <Input type="number" aria-label="Mechanical Keyboard quantity" defaultValue="2" class="h-8 w-20" min="0" />
             </TableCell>
             <TableCell>$129.99</TableCell>
           </TableRow>
           <TableRow>
             <TableCell class="font-medium">USB-C Hub</TableCell>
             <TableCell>
-              <Input type="number" defaultValue="1" class="h-8 w-20" min="0" />
+              <Input type="number" aria-label="USB-C Hub quantity" defaultValue="1" class="h-8 w-20" min="0" />
             </TableCell>
             <TableCell>$49.99</TableCell>
           </TableRow>
