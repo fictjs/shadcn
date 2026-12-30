@@ -48,21 +48,16 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
   let disposed = false
   let validated = false
   let subscription: (() => void) | undefined
-  let controller: AbortController | undefined
+  let active: { cancel: () => void } | undefined
   const failure = createSignal<unknown>(undefined)
   const submitted = createSignal(false)
   const submitting = createSignal(false)
 
   function build(values: T) {
-    const core = new FormApi({
+    return new FormApi({
       defaultValues: values,
       validators: { onChange: options.schema },
-      onSubmit: async ({ value }) => {
-        const request = controller
-        if (request && !request.signal.aborted && core === api) await options.onSubmit?.({ value, signal: request.signal })
-      },
     })
-    return core
   }
 
   let api = build(defaults)
@@ -78,9 +73,13 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
   function detach() {
     subscription?.()
     subscription = undefined
-    const previous = controller
-    controller = undefined
-    previous?.abort()
+  }
+
+  function cancelSubmit() {
+    const previous = active
+    active = undefined
+    submitting(false)
+    previous?.cancel()
   }
 
   function issues(name: Path<T> | '' = '') {
@@ -101,11 +100,11 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
       throw new Error('Invalid field path')
     }
     connect()
-    controller?.abort()
     batch(() => {
       submitted(false)
       failure(undefined)
       api.setFieldValue(name, next)
+      cancelSubmit()
       // Headless fields have no FieldApi instance to run change validators.
       if (validated || options.validateOn === 'change') validate()
     })
@@ -113,27 +112,34 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
 
   async function submit(event?: { preventDefault: () => void }) {
     event?.preventDefault()
-    if (disposed || controller) return false
-    connect()
-    validated = true
-    const request = new AbortController()
-    controller = request
-    const instance = api
-    const values = instance.state.values
-    submitted(false)
-    failure(undefined)
-    submitting(true)
+    if (disposed || active) return false
+    const controller = new AbortController()
+    let release!: () => void
+    const cancelled = new Promise<void>(resolve => { release = resolve })
+    const request = { cancel() { release(); controller.abort() } }
+    active = request
     try {
-      await instance.handleSubmit()
-      const success = controller === request && !request.signal.aborted && instance.state.values === values && instance.state.isSubmitSuccessful
-      if (success) submitted(true)
-      return success
+      batch(() => {
+        submitted(false)
+        failure(undefined)
+        submitting(true)
+      })
+      // This binding has only synchronous change validators. Keep the async
+      // callback outside FormApi so a cancelled request cannot block a retry.
+      if (!validate()) return false
+      const value = api.state.values
+      await Promise.resolve()
+      if (active !== request) return false
+      await Promise.race([options.onSubmit?.({ value, signal: controller.signal }), cancelled])
+      if (active !== request) return false
+      submitted(true)
+      return true
     } catch (error) {
-      if (controller === request && !request.signal.aborted) failure(error)
+      if (active === request) failure(error)
       return false
     } finally {
-      if (controller === request) {
-        controller = undefined
+      if (active === request) {
+        active = undefined
         submitting(false)
       }
     }
@@ -143,14 +149,13 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
     if (disposed) return
     detach()
     if (values !== undefined) defaults = values
-    // An old async submit can finish after reset. It must only write to its own store.
     api = build(defaults)
     validated = false
     batch(() => {
       state(api.state)
-      submitting(false)
       submitted(false)
       failure(undefined)
+      cancelSubmit()
     })
   }
 
@@ -173,6 +178,7 @@ export function createForm<T extends object>(options: FormOptions<T>): FormBindi
       if (disposed) return
       disposed = true
       detach()
+      cancelSubmit()
     },
   }
 }

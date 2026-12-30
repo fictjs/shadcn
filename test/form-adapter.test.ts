@@ -130,6 +130,50 @@ describe('Fict form binding', () => {
     expect(form.failure()).toBeUndefined()
   })
 
+  it('allows a retry while an aborted callback ignores cancellation', async () => {
+    let start!: () => void
+    let reject!: (error: Error) => void
+    const started = new Promise<void>(resolve => { start = resolve })
+    const stalled = new Promise<void>((_, fail) => { reject = fail })
+    const onSubmit = vi.fn<(event: { value: { name: string }; signal: AbortSignal }) => Promise<void>>()
+      .mockImplementationOnce(() => { start(); return stalled })
+      .mockResolvedValue(undefined)
+    const form = createForm({ defaultValues: { name: 'first' }, onSubmit })
+    const first = form.submit()
+    await started
+    form.setValue('name', 'edited')
+    expect(onSubmit.mock.calls[0][0].signal.aborted).toBe(true)
+    expect(form.submitting()).toBe(false)
+    expect(await form.submit()).toBe(true)
+    expect(onSubmit.mock.calls[1][0].value.name).toBe('edited')
+    expect(await first).toBe(false)
+    reject(new Error('Too late'))
+    await Promise.resolve()
+    expect(form.submitted()).toBe(true)
+    expect(form.failure()).toBeUndefined()
+    form.dispose()
+  })
+
+  it('submits only the latest valid values on same-turn edits', async () => {
+    const onSubmit = vi.fn()
+    const form = createForm({
+      defaultValues: { name: 'initial' },
+      schema: z.object({ name: z.string().min(1, 'Required') }),
+      onSubmit,
+    })
+    const discarded = form.submit()
+    form.setValue('name', '')
+    expect(form.error('name')).toBe('Required')
+    const invalid = form.submit()
+    form.setValue('name', 'latest')
+    expect(await form.submit()).toBe(true)
+    expect(await discarded).toBe(false)
+    expect(await invalid).toBe(false)
+    expect(onSubmit).toHaveBeenCalledOnce()
+    expect(onSubmit.mock.calls[0][0].value).toEqual({ name: 'latest' })
+    form.dispose()
+  })
+
   it('recovers from submission rejection and never reports success after subsequent edits', async () => {
     const error = new Error('Temporary failure')
     const onSubmit = vi.fn().mockRejectedValueOnce(error).mockResolvedValue(undefined)

@@ -48,8 +48,9 @@ export function Contact() {
   To change the array, supply an immutable updater to `setValue`.
 - `reset(values?)` clears errors and replaces defaults when values are provided.
   Edits, reset and disposal abort pending submissions. Pass the supplied signal to
-  network operations. `submit()` returns a promise of a success boolean and
-  `failure()` exposes a rejected submission.
+  network operations. A cancelled `submit()` resolves to `false` immediately,
+  even if the callback keeps running. You can submit the edited values right
+  away. `failure()` exposes a rejected submission for the current values.
 - `useForm` releases its subscription on component disposal. Call `dispose()`
   yourself if you start a standalone binding with `createForm`.
 
