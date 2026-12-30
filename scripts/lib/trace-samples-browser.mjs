@@ -12,6 +12,16 @@ export async function checkTraceSamples(page, mount) {
   await expect(button('Show output')).toHaveAttribute('aria-expanded', 'false')
   await mount('trace-status')
   await expect(page.locator('[aria-busy=true][data-slot=trace-line]')).toContainText('Checking types')
+  const running = page.locator('[data-status=running] [data-slot=trace-title]')
+  await expect(running).toHaveCSS('animation-name', 'tw-shimmer')
+  await expect(page.locator('[data-status=pending] [data-slot=trace-title]')).toHaveCSS('animation-name', 'none')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  try {
+    await expect(running).toHaveCSS('animation-name', 'none')
+    await expect(running).toHaveCSS('background-image', 'none')
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  }
   await mount('trace-dialog')
   await button('Looked up project documentation').click()
   await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(2)

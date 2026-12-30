@@ -35,7 +35,7 @@ export function TraceIcon(props: JSX.IntrinsicElements['span']) {
 
 export function TraceTitle(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='trace-title' class={cn('truncate font-medium motion-safe:group-data-[status=running]/trace-line:animate-pulse', className)} {...rest} />
+  return <span data-slot='trace-title' class={cn('min-w-0 truncate font-medium motion-safe:group-data-[status=running]/trace-line:shimmer', className)} {...rest} />
 }
 
 export function TraceDescription(props: JSX.IntrinsicElements['span']) {
