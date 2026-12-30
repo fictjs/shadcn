@@ -5,12 +5,13 @@
   "description": "Transcript dividers and status markers with slotted triggers example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "marker"
   ],
   "files": [
     {
       "path": "src/examples/marker-border.tsx",
-      "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerBorderExample() {\n  return (\n    <Marker variant=\"border\" class=\"max-w-sm border-primary text-primary\">\n      <MarkerContent>2 new messages</MarkerContent>\n    </Marker>\n  )\n}\n",
+      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\nimport { FileTextIcon, GitBranchIcon, SearchIcon } from '@/lib/example-icons'\n\nexport default function MarkerBorderExample() {\n  return (\n    <div class=\"flex w-full max-w-sm flex-col gap-3 py-12\">\n      <Marker variant=\"border\">\n        <MarkerIcon>\n          <GitBranchIcon />\n        </MarkerIcon>\n        <MarkerContent>Switched to release-candidate</MarkerContent>\n      </Marker>\n      <Marker variant=\"border\">\n        <MarkerIcon>\n          <SearchIcon />\n        </MarkerIcon>\n        <MarkerContent>Reviewed 8 related files</MarkerContent>\n      </Marker>\n      <Marker variant=\"border\">\n        <MarkerIcon>\n          <FileTextIcon />\n        </MarkerIcon>\n        <MarkerContent>Opened implementation notes</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n\n/*\nAdapted from shadcn/ui, https://github.com/shadcn-ui/ui\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:page",
       "target": "src/examples/marker-border.tsx"
     }

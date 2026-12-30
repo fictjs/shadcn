@@ -5,12 +5,14 @@
   "description": "Transcript dividers and status markers with slotted triggers example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "marker"
+    "example-icons",
+    "marker",
+    "spinner"
   ],
   "files": [
     {
       "path": "src/examples/marker-demo.tsx",
-      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\n\nexport default function MarkerDemo() {\n  return (\n    <div class=\"w-full max-w-sm\">\n      <Marker variant=\"separator\"><MarkerContent>Yesterday</MarkerContent></Marker>\n      <p class=\"py-3 text-sm\">The design handoff is complete.</p>\n      <Marker variant=\"border\" class=\"text-primary\">\n        <MarkerIcon>●</MarkerIcon>\n        <MarkerContent>3 unread messages</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n",
+      "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\nimport { Spinner } from '@/components/ui/spinner'\nimport { GitBranchIcon, SearchIcon } from '@/lib/example-icons'\n\nexport default function MarkerDemo() {\n  return (\n    <div class=\"flex w-full max-w-sm flex-col gap-8 py-12\">\n      <Marker>\n        <MarkerIcon>\n          <GitBranchIcon />\n        </MarkerIcon>\n        <MarkerContent>Switched to a new branch</MarkerContent>\n      </Marker>\n      <Marker role=\"status\">\n        <MarkerIcon>\n          <Spinner />\n        </MarkerIcon>\n        <MarkerContent class=\"shimmer\">Thinking...</MarkerContent>\n      </Marker>\n      <Marker variant=\"separator\">\n        <MarkerContent>Conversation compacted</MarkerContent>\n      </Marker>\n      <Marker>\n        <MarkerIcon>\n          <SearchIcon />\n        </MarkerIcon>\n        <MarkerContent>Explored 4 files</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n\n/*\nAdapted from shadcn/ui, https://github.com/shadcn-ui/ui\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:page",
       "target": "src/examples/marker-demo.tsx"
     }
