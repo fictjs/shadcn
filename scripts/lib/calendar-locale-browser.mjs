@@ -14,6 +14,10 @@ export async function checkCalendarLocale(page, mount, example) {
   await expect(day('english', '2024-03-20')).toHaveText('20')
   await day('english', '2024-03-20').press('ArrowLeft')
   await expect(day('english', '2024-03-19')).toBeFocused()
+  for (const [id, friday, sunday] of [['persian', 'weekend', 'weekday'], ['english', 'weekday', 'weekend']]) {
+    await expect(day(id, '2024-03-22').locator('span')).toHaveAttribute('data-day-type', friday)
+    await expect(day(id, '2024-03-24').locator('span')).toHaveAttribute('data-day-type', sunday)
+  }
   await expect(page.locator('#document')).toHaveCSS('direction', 'rtl')
   for (const [label, locale, dir, content] of [
     ['Local date', 'fa-IR-u-ca-persian', 'rtl', '۱'],

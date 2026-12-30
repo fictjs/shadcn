@@ -43,6 +43,7 @@ export type CalendarCellRenderProps = {
   isUnavailable: boolean
   isReadOnly: boolean
   isToday: boolean
+  readonly isWeekend: boolean
   isSelected: boolean
   isSelectionStart: boolean
   isSelectionEnd: boolean
@@ -526,6 +527,7 @@ export function CalendarGrid(props: CalendarGridProps) {
         isOutsideMonth: modifiers.outside, isOutsideVisibleRange: !context.contains(day),
         isDisabled: modifiers.disabled, isUnavailable: modifiers.unavailable,
         isReadOnly: !!context.props.readOnly, isToday: modifiers.today,
+        get isWeekend() { return system.isWeekend(day) },
         isSelected: modifiers.selected, isSelectionStart: modifiers.rangeStart, isSelectionEnd: modifiers.rangeEnd,
       })
     }
