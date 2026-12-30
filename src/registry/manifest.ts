@@ -37,6 +37,7 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
     ...(entry.title && { title: entry.title }),
     description: entry.description,
     dependencies: getInstallDependencies(entry, config),
+    ...(entry.devDependencies?.length && { devDependencies: entry.devDependencies }),
     registryDependencies: entry.registryDependencies,
     files,
   }

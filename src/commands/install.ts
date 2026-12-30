@@ -69,10 +69,11 @@ export async function installPlan(
   if (!options.skipInstall && !dryRun) {
     const dependencies = Array.from(plan.dependencies).sort((left, right) => left.localeCompare(right))
 
-    if (dependencies.length > 0) {
+    if (dependencies.length || plan.devDependencies.length) {
       const packageManager = await detectPackageManager(projectRoot)
       log(colors.cyan(`Installing component dependencies via ${packageManager}...`))
       await runPackageManagerInstall(packageManager, projectRoot, dependencies, false, options.silent)
+      await runPackageManagerInstall(packageManager, projectRoot, plan.devDependencies, true, options.silent)
     }
   }
 

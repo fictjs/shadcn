@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { runView } from '../src/commands/view'
+import { runUpdate } from '../src/commands/update'
 import { runAdd } from '../src/commands/add'
 
 const ORIGINAL_PATH = process.env.PATH ?? ''
@@ -85,6 +87,30 @@ describe('runAdd edge cases', () => {
 
     expect(result.added).toContain('remote-dep-button')
     expect(await readFile(argsPath, 'utf8')).toBe('install --save @tanstack/react-query zod')
+  })
+
+  unixOnlyIt('retains dev-only tools in view, add and update without moving runtime packages', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-dev-only-'))
+    const argsPath = path.join(cwd, 'npm.args')
+    const registryPath = path.join(cwd, 'index.json')
+    const devDependencies = ['@types/node', 'zod', '@team/lib@2']
+    const components = ['edition']
+    await writeFile(path.join(cwd, 'package.json'), JSON.stringify({ dependencies: { zod: '4' } }))
+    await writeFile(path.join(cwd, 'package-lock.json'), '{}')
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: pathToFileURL(registryPath).href }))
+    await writeFile(registryPath, JSON.stringify([{
+      name: 'edition', type: 'registry:item', dependencies: ['@team/lib@1'], devDependencies,
+    }]))
+    const bin = await createFakePackageManagerBinary('npm', argsPath, 0)
+    process.env.PATH = bin + path.delimiter + ORIGINAL_PATH
+    const [view] = await runView({ cwd, items: components })
+    expect(view.dependencies).toEqual(['@team/lib@1'])
+    expect(view.devDependencies).toEqual(devDependencies)
+    await runAdd({ cwd, components })
+    expect(await readFile(argsPath, 'utf8')).toBe('install --save-dev @types/node')
+    await writeFile(argsPath, '')
+    await runUpdate({ cwd })
+    expect(await readFile(argsPath, 'utf8')).toBe('install --save-dev @types/node')
   })
 
   unixOnlyIt('deduplicates dependency lists merged from dependencies and devDependencies', async () => {

@@ -37,6 +37,7 @@ export interface RegistryEntry {
   title?: string
   description: string
   dependencies: string[]
+  devDependencies?: string[]
   designDependencies?: (design: NonNullable<FictcnConfig['design']>) => string[]
   registryDependencies: string[]
   files: RegistryTemplateFile[]

@@ -27,7 +27,7 @@ interface ConflictDetail {
 }
 
 export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResult> {
-  const { projectRoot, config, registry, lock, groups, dependencies, stylesheet } = await planInstallation({
+  const { projectRoot, config, registry, lock, groups, dependencies, devDependencies, stylesheet } = await planInstallation({
     ...options, components: options.components ?? [], overwrite: options.force,
   }, 'update')
   const dryRun = Boolean(options.dryRun)
@@ -77,7 +77,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
     await saveLock(projectRoot, lock)
   }
 
-  if (!options.skipInstall && !dryRun && dependencies.size > 0) {
+  if (!options.skipInstall && !dryRun && (dependencies.size || devDependencies.length)) {
     const packageManager = await detectPackageManager(projectRoot)
     await runPackageManagerInstall(
       packageManager,
@@ -85,6 +85,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       Array.from(dependencies).sort((left, right) => left.localeCompare(right)),
       false,
     )
+    await runPackageManagerInstall(packageManager, projectRoot, devDependencies, true)
   }
 
   if (updated.size > 0) {

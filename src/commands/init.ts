@@ -5,6 +5,7 @@ import colors from 'picocolors'
 import semver from 'semver'
 
 import { configureDesign, designFonts } from '../../packages/styles/src/design'
+import { developmentOnly } from '../core/dependency'
 import { rewriteDesignCss } from '../core/design-css'
 import { CN_PACKAGE, CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig, loadLock } from '../core/config'
@@ -101,6 +102,7 @@ async function initialize(options: InitOptions) {
 
   const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
   const runtime = new Set([...RUNTIME_DEPENDENCIES.map(name => name === 'cn' ? CN_PACKAGE : name), ...fonts, ...(plan?.dependencies ?? [])])
+  const devDependencies = developmentOnly(runtime, [...DEV_DEPENDENCIES, ...(plan?.devDependencies ?? [])])
   if (!options.skipInstall && !dryRun) {
     const packageManager = await detectPackageManager(projectRoot)
 
@@ -109,8 +111,8 @@ async function initialize(options: InitOptions) {
     const kitPostcss = kit?.upgradeTailwind || initialized && config.css === 'src/styles.css' &&
       await readTextIfExists(resolvePathWithinRoot(projectRoot, 'postcss.config.cjs')) === createPostcssConfig('cjs')
     const dev = kitPostcss
-      ? DEV_DEPENDENCIES.map(name => name === 'tailwindcss' || name === '@tailwindcss/postcss' ? name + '@^4' : name)
-      : DEV_DEPENDENCIES
+      ? devDependencies.map(name => name === 'tailwindcss' || name === '@tailwindcss/postcss' ? name + '@^4' : name)
+      : devDependencies
     await runPackageManagerInstall(packageManager, projectRoot, dev, true, options.silent)
   }
 
@@ -126,7 +128,7 @@ async function initialize(options: InitOptions) {
   } else {
     log(colors.green('fictcn init completed.'))
   }
-  return { dependencies: [...runtime], devDependencies: DEV_DEPENDENCIES }
+  return { dependencies: [...runtime], devDependencies }
 }
 
 // Match the published 0.4.2 scaffold exactly, apart from line endings and theme imports.

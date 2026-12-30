@@ -600,9 +600,10 @@ async function normalizeRemoteEntry(
     return null
   }
 
-  const dependencies = mergeStringArrays(entry.dependencies, entry.devDependencies)
+  const dependencies = mergeStringArrays(entry.dependencies)
+  const devDependencies = mergeStringArrays(entry.devDependencies)
   if (font && !dependencies.includes(font.dependency)) dependencies.push(font.dependency)
-  if (options.requireFiles) dependencies.forEach(assertPackageSpec)
+  if (options.requireFiles) [...dependencies, ...devDependencies].forEach(assertPackageSpec)
 
   let designDependencies: RegistryEntry['designDependencies']
   // A JSON manifest contains the rendered default glyphs. Only restore the
@@ -637,6 +638,7 @@ async function normalizeRemoteEntry(
     title: normalizeString(entry.title) ?? undefined,
     description: normalizeString(entry.description) ?? '',
     dependencies,
+    ...(devDependencies.length && { devDependencies }),
     designDependencies,
     registryDependencies: normalizeStringArray(entry.registryDependencies),
     files,

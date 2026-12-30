@@ -1,8 +1,9 @@
 import path from 'node:path'
 
+import { developmentOnly } from '../core/dependency'
 import { loadConfig, loadLock } from '../core/config'
 import { getThemesDir } from '../core/layout'
-import { hashContent, readTextIfExists, resolvePathWithinRoot } from '../core/io'
+import { hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
 import type { FictcnConfig } from '../core/types'
 import { ensureTrailingNewline } from '../core/text'
@@ -67,6 +68,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[]; targets?: Record<string, string> })[] = []
   const dependencies = new Set<string>()
+  const tools = new Set<string>()
   const imports = new Map<string, string>()
   for (const target of targets) {
     const files: PlannedFile[] = []
@@ -86,6 +88,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
     const moved = files.flatMap(file => file.originalPath ? [[file.originalPath, file.relativePath]] : [])
     groups.push({ ...target, files, conflicts, targets: moved.length ? Object.fromEntries(moved) : undefined })
     if (conflicts.length) continue
+    for (const dependency of target.entry.devDependencies ?? []) tools.add(dependency)
     for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
     for (const { originalPath, relativePath } of files) {
       if (relativePath.endsWith('.css') && (target.kind === 'theme' || (originalPath ?? relativePath).startsWith(getThemesDir(config) + '/registry/'))) {
@@ -108,5 +111,9 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
     return { relativePath: config.css, current, content, changed }
   }
   const stylesheet = await readStylesheet()
-  return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet, readStylesheet, dependencies }
+  const existing = tools.size
+    ? await readJsonFile<{ dependencies?: Record<string, string> }>(resolvePathWithinRoot(projectRoot, 'package.json'))
+    : {}
+  const devDependencies = developmentOnly([...dependencies, ...Object.keys(existing.dependencies ?? {})], tools)
+  return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet, readStylesheet, dependencies, devDependencies }
 }
