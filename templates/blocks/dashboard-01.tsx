@@ -32,6 +32,8 @@ import {
   CheckCircle2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
   GripVerticalIcon,
   LoaderIcon,
   TrendingDownIcon,
@@ -162,7 +164,7 @@ function Reports() {
   const columns = untrack(() => reportColumns(report => editing(report)))
   const table = useTable(() => ({
     features, columns, data: data(), getRowId: row => row.id,
-    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
     autoResetPageIndex: false,
   }))
   const rows = () => table.getRowModel().rows
@@ -177,6 +179,7 @@ function Reports() {
     },
   })
   const count = () => table.getFilteredSelectedRowModel().rows.length
+  const pageSize = () => String(table.state.pagination.pageSize)
   const pageCount = () => Math.max(1, table.getPageCount())
   function save(event: SubmitEvent) {
     event.preventDefault()
@@ -258,16 +261,22 @@ function Reports() {
         {sorted() ? 'Clear column sorting to reorder.' : 'Drag a handle or press Space, use arrow keys, then press Space again.'}
       </p>
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <output>{count()} of {table.getFilteredRowModel().rows.length} selected</output>
-        <div class="flex items-center gap-2">
-          <NativeSelect size="sm" aria-label="Rows per page" value={table.state.pagination.pageSize}
-            onChange={event => table.setPageSize(Number(event.currentTarget.value))}>
-            <NativeSelectOption value="5">5</NativeSelectOption>
-            <NativeSelectOption value="10">10</NativeSelectOption>
-          </NativeSelect>
-          Page {table.state.pagination.pageIndex + 1} of {pageCount()}
+        <output class="text-muted-foreground">{count()} of {table.getFilteredRowModel().rows.length} row(s) selected.</output>
+        <div class="flex flex-wrap items-center gap-2">
+          <span>Rows per page</span>
+          <Select value={pageSize} onValueChange={value => table.setPageSize(Number(value))}>
+            <SelectTrigger size="sm" class="w-20" aria-label="Rows per page"><SelectValue /></SelectTrigger>
+            <SelectContent side="top">
+              {[10, 20, 30, 40, 50].map(size => <SelectItem key={size} value={String(size)}>{size}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+        <span class="tabular-nums">Page {table.state.pagination.pageIndex + 1} of {pageCount()}</span>
+        <div class="flex gap-2">
+          <Button aria-label="First page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsLeftIcon class="size-4 rtl:rotate-180" /></Button>
           <Button aria-label="Previous page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeftIcon class="size-4 rtl:rotate-180" /></Button>
           <Button aria-label="Next page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRightIcon class="size-4 rtl:rotate-180" /></Button>
+          <Button aria-label="Last page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsRightIcon class="size-4 rtl:rotate-180" /></Button>
         </div>
       </div>
       <Drawer direction="right" open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
