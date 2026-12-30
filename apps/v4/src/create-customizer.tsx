@@ -63,6 +63,18 @@ export function CreatePresetControls() {
             <span class="copy-icon-done">Copied</span>
           </button>
         </div>
+        <div class="create-design-download">
+          <label for="preset-scope">Export</label>
+          <select id="preset-scope" data-preset-scope>
+            <option value="all">Full preset</option>
+            <option value="theme">Theme only</option>
+            <option value="font">Fonts only</option>
+            <option value="theme,font">Theme and fonts</option>
+          </select>
+          <button type="button" class="button button-outline" data-download-preset="json">Registry JSON</button>
+          <button type="button" class="button button-outline" data-download-preset="md">Setup guide</button>
+          <p role="alert" hidden>Download failed. Check your connection and try again.</p>
+        </div>
       </div>
     </section>
   )

@@ -132,3 +132,21 @@ export function namedPresetFiles() {
   }
   return files
 }
+
+export function downloadPreset(design: ExportDesign, scope: string, json: boolean) {
+  const input = { ...design, only: parseDesignParts(scope === "all" ? null : scope) }
+  const item = registryBase(input)
+  const content = json ? JSON.stringify(item, null, 2) + "\n" : initMarkdown(input)
+  const type = json ? "application/json" : "text/markdown"
+  const url = URL.createObjectURL(new Blob([content], { type: type + ";charset=utf-8" }))
+  const anchor = document.createElement("a")
+  anchor.download = item.name + (json ? ".json" : ".md")
+  anchor.href = url
+  document.body.append(anchor)
+  try {
+    anchor.click()
+  } finally {
+    anchor.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+}

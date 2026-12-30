@@ -61,6 +61,32 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
     reflect()
   })
   reflect()
+  const scope = panel.querySelector<HTMLSelectElement>("[data-preset-scope]")
+  const downloadError = panel.querySelector<HTMLElement>(".create-design-download [role=alert]")
+  if (scope && downloadError) {
+    panel.querySelector("[data-create-reset]")?.addEventListener("click", () => {
+      scope.value = "all"
+      downloadError.hidden = true
+    })
+    for (const button of Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-download-preset]"))) {
+      button.addEventListener("click", async () => {
+        const { preset, rtl, pointer } = get()
+        if (!preset) return
+        const only = scope.value
+        const json = button.dataset.downloadPreset === "json"
+        downloadError.hidden = true
+        button.disabled = true
+        try {
+          const { downloadPreset } = await import("./create-export")
+          downloadPreset({ preset, rtl, pointer }, only, json)
+        } catch {
+          downloadError.hidden = false
+        } finally {
+          button.disabled = false
+        }
+      })
+    }
+  }
   const copy = panel.querySelector<HTMLButtonElement>("[data-copy-preset]")
   copy?.addEventListener("click", () => {
     const code = panel.querySelector("[data-design-editor] output")?.textContent

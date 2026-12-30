@@ -39,7 +39,7 @@ The style determines the component classes. A preset also supplies design tokens
 
 From [Create](/create), choose a preset and copy its code. To use the same typography, palette, component classes and icon library for future installs, run `fictcn init --preset sera` in a new app or `fictcn apply sera` in an initialized one. A shared Create URL also carries direction and pointer preferences.
 
-Each named preset has a static registry item and a Markdown guide. Download the [Sera registry item](/r/presets/sera.json) and [setup instructions](/r/presets/sera.md) for an example. Save the JSON as `sera.json` inside your app and run `fictcn add ./sera.json` to install its CSS and local font faces. This keeps your project's existing component style and icon settings.
+For a custom design, select the settings to export under **Design**, then choose **Registry JSON** or **Setup guide**. Your browser creates the file locally. Each named preset also has a static registry item and a Markdown guide. Download the [Sera registry item](/r/presets/sera.json) and [setup instructions](/r/presets/sera.md) for an example. Save the JSON as `sera.json` inside your app and run `fictcn add ./sera.json` to install its CSS and local font faces. This keeps your project's existing component style and icon settings.
 
 When running the Node website, `/init?preset=sera` returns JSON and `/init/md?preset=sera` returns Markdown. Both accept a preset name or code, `rtl=true`, `pointer=true` and `only=theme`, `only=font` or `only=theme,font`. Use files under `/r/presets/` when hosting statically.
 
