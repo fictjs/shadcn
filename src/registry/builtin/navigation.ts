@@ -304,7 +304,7 @@ export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrim
       class={cn('cn-context-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
         <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
       </ContextMenuPrimitive.ItemIndicator>
@@ -321,7 +321,7 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
       class={cn('cn-context-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
         ●
       </ContextMenuPrimitive.ItemIndicator>
       {children}
