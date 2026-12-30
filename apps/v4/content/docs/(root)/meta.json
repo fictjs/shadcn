@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "javascript",
     "monorepo",
     "fictcn-json",
     "package-imports",

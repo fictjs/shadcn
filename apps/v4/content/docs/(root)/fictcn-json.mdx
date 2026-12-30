@@ -9,6 +9,7 @@ description: Configure component paths, styling, aliases, and registry sources.
 {
   "$schema": "https://fictjs.github.io/shadcn/schema.json",
   "version": 1,
+  "tsx": true,
   "style": "tailwind-css-vars",
   "componentsDir": "src/components/ui",
   "libDir": "src/lib",
@@ -22,6 +23,10 @@ description: Configure component paths, styling, aliases, and registry sources.
 ```
 
 Use the builtin registry for the maintained Fict components. A custom HTTP or file registry can be configured when your project owns additional Fict templates.
+
+## Source language
+
+The optional `tsx` field defaults to `true` for TypeScript and TSX. Use `fictcn init --javascript` to select `false` and generate JavaScript and JSX. The [JavaScript guide](/docs/javascript) covers alias configuration, existing projects and the lock file.
 
 ## Source paths
 

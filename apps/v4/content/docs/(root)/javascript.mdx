@@ -1,0 +1,57 @@
+---
+title: JavaScript
+description: Generate Fict components, examples and project templates as JavaScript and JSX.
+---
+
+## Create a JavaScript app
+
+Use the [source CLI](/docs/installation) with `--javascript` or `-j`. The [Create workspace](/create?project=studio&tsx=false&item=button-group-example) also offers JavaScript under New project. The starter installs the selected example and makes it the home page.
+
+```bash
+fictcn init --template vite --name studio --javascript --preset nova button-group-example
+cd studio
+pnpm dev
+```
+
+The same option works with `--template kit`, `--template start` and [shared UI workspaces](/docs/monorepo). The generated code keeps Fict JSX and reactive primitives for the Fict compiler. A project can still include declaration files such as `.d.ts` for editor support.
+
+## Initialize an existing app
+
+Before adding the first component, run the following commands in your Fict app.
+
+```bash
+fictcn init --javascript
+fictcn add button
+fictcn add button-group-example --view button.jsx
+```
+
+The initializer writes `"tsx": false` to [fictcn.json](/docs/fictcn-json). It also recognizes a project with `jsconfig.json` and no `tsconfig.json`, or a Kit project with a JavaScript client entry. Use `--no-tsx` for the same explicit selection. In a mixed project, `--javascript` enables `allowJs` in an existing `tsconfig.json`.
+
+Use the alias configured by your bundler. Here is the default mapping in `jsconfig.json` for Vite.
+
+```json
+{
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "fict",
+    "allowJs": true,
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+## Use the generated component
+
+Import the local source from a `.jsx` file. Kit uses `~` in place of `@`. The [installation guide](/docs/installation) covers the stylesheet and Vite plugin.
+
+```jsx
+import { Button } from "@/components/ui/button"
+
+export default function SaveButton({ onSave }) {
+  return <Button type="button" onClick={onSave}>Save</Button>
+}
+```
+
+## Keep updates consistent
+
+The CLI records generated paths in `fictcn.lock.json`. Keep the chosen language for the lifetime of the installation. Changing `tsx` by hand can leave old files and conflicting module paths. To change languages, initialize a separate project, reinstall the same items and carry over your own edits. Run `fictcn diff` and `fictcn doctor` after moving them.
