@@ -19,6 +19,15 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it('identifies series dots separately from transparent hover targets', () => {
+    const data = [{ a: 10, b: 15 }, { a: 2, b: 3 }]
+    const series = [{ key: 'a' }, { key: 'b' }]
+    const square = buildPlot({ type: 'line', dots: 'square', data, series })
+    expect(square.groups[0].marks.filter(mark => mark.dotSeries !== undefined).map(mark => mark.type)).toEqual(['rect', 'rect'])
+    const radar = buildPlot({ type: 'radar', dots: true, data, series })
+    expect(radar.groups[1].marks.filter(mark => mark.type === 'circle').map(mark => mark.dotSeries)).toEqual([undefined, 0, 1])
+  })
+
   it('centers custom multiline radar labels and fills only the outside grid', () => {
     const plot = buildPlot({ type: 'radar', gridFill: true, labels: () => '186/80\nJanuary', data: [{ value: 186 }] })
     const labels = plot.groups[0].marks.filter(mark => mark.type === 'text')

@@ -3,7 +3,7 @@ import { useId } from '@fictjs/id'
 import { ChartPlot as Plot, createChartInteraction, type ChartDatum, type ChartPlotProps, type ChartSeries } from '@/lib/charts'
 import { cn } from '@/lib/cn'
 
-export type { ChartDatum, ChartKind, ChartPlotProps, ChartSeries } from '@/lib/charts'
+export type { ChartDatum, ChartDotProps, ChartKind, ChartPlotProps, ChartSeries } from '@/lib/charts'
 
 export type ChartConfig = Record<string, {
   label?: FictNode

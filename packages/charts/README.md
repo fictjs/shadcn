@@ -42,6 +42,10 @@ Line and area plots support `curve="natural"` for a natural cubic spline and
 `linear` and `step` draw straight segments and steps. The default `smooth`
 uses horizontal tangents at each point.
 
+Pass `dots` a function to draw a custom SVG marker on a line, area or radar
+plot. Its `ChartDotProps` include `cx`, `cy`, `color`, `datum` and `seriesIndex`.
+A function may return `null` to omit an individual marker.
+
 Radar charts accept `radiusAxisAngle` to display numeric ticks along a
 radius in degrees clockwise from the top. Set `axes={false}` to omit the
 category names. The value ticks follow the series scale and `gridLevels`.

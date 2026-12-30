@@ -13,6 +13,7 @@ export type ChartRecipe = {
   grid?: boolean
   curve?: string
   gradient?: boolean
+  dotIcon?: string
   stacked?: boolean | string
   tooltip?: boolean
   data: string
@@ -49,6 +50,7 @@ export function chartRows(recipe: ChartRecipe, year: boolean) {
 export function chartIcons(recipe: ChartRecipe) {
   const icons = new Set<string>()
   if (recipe.footer) icons.add('TrendingUpIcon')
+  if (recipe.dotIcon) icons.add(recipe.dotIcon)
   for (const entry of Object.values(recipe.config)) if (entry.icon) icons.add(entry.icon + 'Icon')
   return [...icons]
 }

@@ -68,6 +68,7 @@ function readChart(name) {
       if ((tag === 'XAxis' || tag === 'YAxis') && !node.attributes.properties.some(p => p.name?.text === 'hide')) {
         axes.add(tag[0].toLowerCase())
       }
+      if (tag === 'GitCommitVertical') card.dotIcon = tag + 'Icon'
       if (tag === 'linearGradient') card.gradient = true
       if (tag === 'AreaChart' && attribute('stackOffset')?.text === 'expand') card.stacked = 'expand'
       if (tag === 'Line' || tag === 'Area') {

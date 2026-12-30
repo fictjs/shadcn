@@ -11,7 +11,7 @@ const plots: Record<string, Record<string, string>> = {
     negative: 'colorByDatum rounded={0} labels={formatLabel}', stacked: 'stacked rounded={4}',
   },
   line: {
-    'dots-colors': 'dots="color"', 'dots-custom': 'dots="square"', dots: 'dots',
+    'dots-colors': 'dots="color"', dots: 'dots',
     'label-custom': 'dots labels={formatLabel}', label: 'dots labels',
   },
   pie: {
@@ -99,6 +99,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
     plots[kind]?.[variant],
     recipe.axes === 'none' ? 'axes={false}' : recipe.axes && recipe.axes !== 'xy' && `axes="${recipe.axes}"`,
     recipe.grid === false && 'grid={false}',
+    recipe.dotIcon && 'dots={renderDot}',
     recipe.curve && `curve="${recipe.curve}"`,
     recipe.gradient && 'gradient',
     recipe.stacked === 'expand' ? 'stacked="expand"' : recipe.stacked && 'stacked',
@@ -116,6 +117,12 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
   if (legend) imports.push('ChartLegend')
+  if (recipe.dotIcon) {
+    imports.push('type ChartDotProps')
+    helpers.push(`function renderDot({ cx, cy, color }: ChartDotProps) {
+  return <${recipe.dotIcon} x={cx - 12} y={cy - 12} size={24} stroke={color} fill="var(--background)" />
+}`)
+  }
   const monthlyAxis = recipe.axes && recipe.axes !== 'none' && !interactive && !hint && !['mixed', 'active'].includes(variant)
   if (byDevice) helpers.push("const formatDay = (label: string) => label.split(',')[0]")
   if (monthlyAxis) helpers.push('const formatMonth = (label: string) => label.slice(0, 3)')

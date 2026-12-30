@@ -49,7 +49,7 @@ export interface LayoutOptions {
 
 type Position = { x: number; y: number }
 type Attributes = Record<string, string | number | undefined>
-type Mark = { type: 'path' | 'rect' | 'circle' | 'text'; attrs: Attributes; text?: string }
+type Mark = { type: 'path' | 'rect' | 'circle' | 'text'; attrs: Attributes; text?: string; dotSeries?: number }
 type PlotGroup = Position & { datum: ChartDatum; marks: Mark[] }
 export type Plot = {
   width: number
@@ -222,7 +222,9 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
           ...(options.activeIndex === i ? { stroke: fill, 'stroke-width': 3, 'fill-opacity': 0.75 } : {}),
         } })
       } else if (options.dots || data.length === 1 || options.activeIndex === i) {
-        marks.push(dot({ x: mid, y: end }, options.dots === 'color' ? datum.color : fill, options.activeIndex === i ? 6 : 4, options.dots === 'square'))
+        const mark = dot({ x: mid, y: end }, options.dots === 'color' ? datum.color : fill, options.activeIndex === i ? 6 : 4, options.dots === 'square')
+        mark.dotSeries = k
+        marks.push(mark)
       }
       if (options.labels) {
         const x = sideways ? end + 5 : type === 'bar' ? pos + barSize / 2 : mid
@@ -294,8 +296,10 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       const position = onRing(datum.index, outer + 17)
       marks.push(dot(anchor, 'transparent', 12))
       marks[0].attrs.stroke = 'none'
-      if (options.dots) for (const value of datum.values) {
-        marks.push(dot(onRing(datum.index, radius(value.value)), value.color))
+      if (options.dots) for (const [k, value] of datum.values.entries()) {
+        const mark = dot(onRing(datum.index, radius(value.value)), value.color)
+        mark.dotSeries = k
+        marks.push(mark)
       }
       if (options.axes !== false) {
         const label = options.labels ? labelFor(options, datum, datum.values[0].value) : datum.label

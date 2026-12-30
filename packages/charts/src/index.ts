@@ -8,7 +8,16 @@ import { buildPlot, type ChartDatum, type LayoutOptions, type Plot } from './lay
 export { buildPlot } from './layout'
 export type { ChartDatum, ChartKind, ChartSeries, LayoutOptions, Plot } from './layout'
 
-export type ChartPlotProps = Omit<LayoutOptions, 'data'> & {
+export type ChartDotProps = {
+  cx: number
+  cy: number
+  color: string
+  datum: ChartDatum
+  seriesIndex: number
+}
+
+export type ChartPlotProps = Omit<LayoutOptions, 'data' | 'dots'> & {
+  dots?: LayoutOptions['dots'] | ((point: ChartDotProps) => FictNode)
   data: readonly object[] | (() => readonly object[])
   class?: string
   className?: string
@@ -84,7 +93,10 @@ function makeChart(props: ChartPlotProps, id: string) {
   const rows = createMemo(() => typeof props.data === 'function' ? props.data() : props.data)
   // The default selection can also be read before the SVG mounts. Pointer
   // and keyboard changes reuse the groups that were drawn in the SVG.
-  const options = createMemo(() => ({ ...props, data: rows() }))
+  const options = createMemo(() => {
+    const { dots, ...settings } = props
+    return { ...settings, data: rows(), dots: typeof dots === 'function' ? true : dots }
+  })
   const layout = () => buildPlot(options())
   const active = createSignal<Group | null>(null)
   const interaction = untrack(() => props.interaction)
@@ -130,7 +142,16 @@ function makeChart(props: ChartPlotProps, id: string) {
     const plot = layout()
     const sideways = props.type === 'bar' && props.horizontal
     const reversed = props.reversed && (props.type === 'bar' || props.type === 'line' || props.type === 'area')
-    const marks = (values: Mark[]) => values.map((mark, index) => draw(mark, index, id))
+    const dots = props.dots
+    const marks = (values: Mark[], datum?: ChartDatum) => values.map((mark, index) => {
+      if (typeof dots !== 'function' || !datum || mark.dotSeries === undefined) return draw(mark, index, id)
+      const seriesIndex = mark.dotSeries
+      const children = dots({
+        cx: Number(mark.attrs.cx), cy: Number(mark.attrs.cy),
+        color: datum.values[seriesIndex].color, datum, seriesIndex,
+      })
+      return jsx('g', { 'data-chart-dot': seriesIndex, children }, index)
+    })
     const label = props.label ?? props.type + ' chart'
     if (!data.length) return jsx('div', { role: 'status', children: props.empty ?? 'No data' })
     const title = jsx('title', { children: label })
@@ -183,7 +204,7 @@ function makeChart(props: ChartPlotProps, id: string) {
               points?.[(index + delta + points.length) % points.length]?.focus()
             }
           },
-          children: marks(group.marks),
+          children: marks(group.marks, group.datum),
         }, group.datum.index)),
         jsx('g', { children: marks(plot.foreground) }, 'foreground'),
       ],
