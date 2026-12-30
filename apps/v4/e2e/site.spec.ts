@@ -1,3 +1,4 @@
+import previewCatalog from "../content/docs/components/fict/preview-catalog.json" with { type: "json" }
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 async function waitForClientReady(page: Page) {
@@ -113,14 +114,23 @@ test.describe("Fict shadcn website", () => {
     const routes = await page.locator('a[href^="/docs/components/fict/"]').evaluateAll(links =>
       [...new Set(links.map(link => new URL((link as HTMLAnchorElement).href).pathname))]
     )
-    expect(routes.length).toBeGreaterThan(50)
+    const expectedRoutes = Object.keys(previewCatalog).map(name => "/docs/components/fict/" + name)
+    expect(routes.sort()).toEqual(expectedRoutes.sort())
 
     for (const route of routes) {
       const response = await page.goto(route)
       expect(response?.ok(), route).toBe(true)
       await waitForClientReady(page)
       const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-      expect(await previews.count(), route).toBeGreaterThan(0)
+      const family = route.split("/").at(-1) as keyof typeof previewCatalog
+      const links = await previews.evaluateAll(cards => cards.map(card => {
+        const name = card.getAttribute("data-doc-preview-name")
+        const link = card.querySelector<HTMLAnchorElement>("a.open-registry-preview")
+        const frame = card.querySelector<HTMLIFrameElement>("iframe.registry-preview")
+        const url = link && new URL(link.href)
+        return [name, url?.pathname, url?.searchParams.get("item"), !frame || frame.src === link?.href]
+      }))
+      expect(links, route).toEqual(previewCatalog[family].map(name => [name, "/preview/index.html", name, true]))
       for (const previewText of await previews.allTextContents()) {
         expect(previewText, route).not.toContain("Registry preview surface")
       }
@@ -132,6 +142,34 @@ test.describe("Fict shadcn website", () => {
         expect(await code.locator(".shiki-line").count(), route).toBeGreaterThan(1)
       }
     }
+  })
+
+  test("the compiled gallery supports keyboard tooltips and follows the site color mode", async ({ page }) => {
+    await page.goto("/docs/components/fict/button-group#example-button-group-example")
+    await waitForClientReady(page)
+    const gallery = page.frameLocator('iframe[data-registry-item="button-group-example"]')
+    const input = gallery.getByRole("textbox", { name: "Message draft" })
+    await input.scrollIntoViewIfNeeded()
+    await input.focus()
+    await input.press("Tab")
+    await expect(gallery.getByRole("button", { name: "Voice mode" })).toBeFocused()
+    await expect(gallery.getByRole("tooltip")).toHaveText("Voice Mode")
+    await page.keyboard.press("Escape")
+    await expect(gallery.getByRole("tooltip")).toHaveCount(0)
+    await page.locator("html").evaluate(root => root.classList.add("dark"))
+    await expect(gallery.locator("html")).toHaveClass(/dark/)
+    await page.locator("html").evaluate(root => root.classList.remove("dark"))
+    await expect(gallery.locator("html")).not.toHaveClass(/dark/)
+  })
+
+  test("a newly registered guide loads the compiled component and offers its matching source", async ({ page }) => {
+    await page.goto("/docs/components/fict/use-table")
+    const card = page.locator('#example-use-table-demo')
+    const table = card.frameLocator('iframe[data-registry-item="use-table-demo"]')
+    await table.getByRole("button", { name: "Next" }).click()
+    await expect(table.getByRole("cell")).toHaveText(["Lin", "Viewer"])
+    await card.getByRole("button", { name: "View Code" }).click()
+    await expect(card.locator("[data-doc-preview-full-code]")).toContainText("table.nextPage()")
   })
 
   test("examples root keeps catalog controls while detail routes stay focused", async ({ page }) => {
@@ -443,7 +481,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["accordion"].length)
 
     const expectedStageHeights = [300, 300, 480, 300, 320, 448, 352]
     for (let index = 0; index < expectedStageHeights.length; index += 1) {
@@ -506,7 +544,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["alert"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -563,7 +601,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["alert-dialog"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "224px")
     }
@@ -647,7 +685,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["aspect-ratio"].length)
     const expectedStageHeights = [288, 288, 384, 448]
     for (let index = 0; index < expectedStageHeights.length; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS(
@@ -709,7 +747,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(10)
+    await expect(previews).toHaveCount(previewCatalog["avatar"].length)
     for (let index = 0; index < 9; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -779,7 +817,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["badge"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -852,7 +890,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["breadcrumb"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -929,7 +967,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(15)
+    await expect(previews).toHaveCount(previewCatalog["button"].length)
     for (let index = 0; index < 14; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1000,7 +1038,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(12)
+    await expect(previews).toHaveCount(previewCatalog["button-group"].length)
     for (let index = 0; index < 11; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1095,7 +1133,7 @@ test.describe("Fict shadcn website", () => {
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const calendars = page.locator('[data-slot="calendar"]')
-    await expect(previews).toHaveCount(11)
+    await expect(previews).toHaveCount(previewCatalog["calendar"].length)
     await expect(calendars).toHaveCount(11)
 
     const expectedSizes = [
@@ -1193,7 +1231,7 @@ test.describe("Fict shadcn website", () => {
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const cards = page.locator('[data-slot="card"]')
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["card"].length)
     await expect(cards).toHaveCount(4)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "480px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
@@ -1255,7 +1293,7 @@ test.describe("Fict shadcn website", () => {
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const carousels = page.locator('[data-slot="carousel"]')
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["carousel"].length)
     await expect(carousels).toHaveCount(7)
     const sizes = [
       ["320px", "352px"],
@@ -1330,7 +1368,7 @@ test.describe("Fict shadcn website", () => {
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const charts = page.locator("[data-doc-chart]")
-    await expect(previews).toHaveCount(8)
+    await expect(previews).toHaveCount(previewCatalog["chart"].length)
     await expect(charts).toHaveCount(7)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "438px")
     for (let index = 1; index <= 5; index += 1) {
@@ -1398,7 +1436,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(12)
+    await expect(previews).toHaveCount(previewCatalog["combobox"].length)
     for (let index = 0; index < 11; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1508,7 +1546,7 @@ test.describe("Fict shadcn website", () => {
       ["combobox-invalid", 'aria-invalid="true"'],
       ["combobox-disabled", "disabled />"],
       ["combobox-auto-highlight", "<Combobox autoHighlight>"],
-      ["combobox-popup", '<ComboboxTrigger class="w-64">', 'aria-label="Search countries"', "New Zealand"],
+      ["combobox-popup", '<ComboboxTrigger aria-label="Country" class="w-64">', 'aria-label="Search countries"', "New Zealand"],
       ["combobox-input-group", "<GlobeIcon />", "(GMT-5) Toronto"],
       ["combobox-rtl", "$state<keyof typeof translations>", "dir={text().dir}"],
     ] as const
@@ -1525,7 +1563,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["command"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "392px")
     for (let index = 1; index <= 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
@@ -1615,7 +1653,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(11)
+    await expect(previews).toHaveCount(previewCatalog["context-menu"].length)
     for (let index = 0; index < 10; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1724,7 +1762,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(2)
+    await expect(previews).toHaveCount(previewCatalog["data-table"].length)
     const demoStage = previews.nth(0).locator(".doc-component-preview-stage")
     const rtlStage = previews.nth(1).locator(".doc-component-preview-stage")
     expect((await demoStage.boundingBox())!.height).toBeGreaterThan(450)
@@ -1806,7 +1844,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["dialog"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1880,7 +1918,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["drawer"].length)
     for (let index = 0; index < 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -1999,7 +2037,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(13)
+    await expect(previews).toHaveCount(previewCatalog["dropdown-menu"].length)
     for (let index = 0; index < 12; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -2113,7 +2151,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["empty"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
     }
@@ -2193,7 +2231,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(13)
+    await expect(previews).toHaveCount(previewCatalog["field"].length)
     expect((await previews.allInnerTexts()).join(" ")).not.toContain("Registry preview surface")
     const expectedStageHeights = ["850px", "288px", "288px", "288px", "288px", "288px", "512px", "288px", "288px", "288px", "384px", "755.25px", "500px"]
     for (let index = 0; index < expectedStageHeights.length; index += 1) {
@@ -2374,7 +2412,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(3)
+    await expect(previews).toHaveCount(previewCatalog["hover-card"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "320px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
@@ -2470,7 +2508,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(15)
+    await expect(previews).toHaveCount(previewCatalog["input"].length)
     for (let index = 0; index < 13; index += 1) await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(13).locator(".doc-component-preview-stage")).toHaveCSS("height", "512px")
     await expect(previews.nth(14).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
@@ -2598,7 +2636,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(14)
+    await expect(previews).toHaveCount(previewCatalog["input-group"].length)
     const stageHeights = [416, 192, 192, 384, 416, 320, 320, 288, 160, 224, 320, 384, 224, 544]
     for (let index = 0; index < stageHeights.length; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", `${stageHeights[index]}px`)
@@ -2719,7 +2757,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(10)
+    await expect(previews).toHaveCount(previewCatalog["input-otp"].length)
     for (let index = 0; index < 8; index += 1) await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(8).locator(".doc-component-preview-stage")).toHaveCSS("height", "480px")
     await expect(previews.nth(9).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
@@ -2831,7 +2869,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(11)
+    await expect(previews).toHaveCount(previewCatalog["item"].length)
     const stageHeights = [288, 384, 384, 288, 288, 288, 384, 384, 288, 288, 352]
     for (let index = 0; index < stageHeights.length; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS(
@@ -3010,7 +3048,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(3)
+    await expect(previews).toHaveCount(previewCatalog["label"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "704px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
@@ -3078,7 +3116,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["menubar"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3193,7 +3231,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["native-select"].length)
     for (let index = 0; index < 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3277,7 +3315,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(2)
+    await expect(previews).toHaveCount(previewCatalog["navigation-menu"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "448px")
 
@@ -3361,7 +3399,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["pagination"].length)
     for (let index = 0; index < 3; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3434,7 +3472,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["popover"].length)
     for (let index = 0; index < 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3530,7 +3568,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["progress"].length)
     for (let index = 0; index < 3; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3597,7 +3635,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["radio-group"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -3682,7 +3720,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["resizable"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "320px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
@@ -3761,7 +3799,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(3)
+    await expect(previews).toHaveCount(previewCatalog["scroll-area"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "512px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "432px")
@@ -3825,7 +3863,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["select"].length)
     for (let index = 0; index < 6; index += 1) await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(6).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
 
@@ -3917,7 +3955,7 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/docs/components/fict/separator")
     await waitForClientReady(page)
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["separator"].length)
     for (let index = 0; index < 4; index += 1) await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(4).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
 
@@ -3973,7 +4011,7 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/docs/components/fict/sheet")
     await waitForClientReady(page)
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["sheet"].length)
     for (let index = 0; index < 3; index += 1) await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(3).locator(".doc-component-preview-stage")).toHaveCSS("height", "352px")
 
@@ -4101,7 +4139,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["skeleton"].length)
     for (const name of ["skeleton-demo", "skeleton-avatar", "skeleton-text", "skeleton-form", "skeleton-table"]) {
       await expect(page.locator(`[data-doc-preview-name="${name}"] .doc-component-preview-stage`)).toHaveCSS("height", "288px")
     }
@@ -4167,7 +4205,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["slider"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4256,7 +4294,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["sonner"].length)
     for (let index = 0; index < 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4335,7 +4373,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(8)
+    await expect(previews).toHaveCount(previewCatalog["spinner"].length)
     for (let index = 0; index < 7; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4417,7 +4455,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(7)
+    await expect(previews).toHaveCount(previewCatalog["switch"].length)
     for (let index = 0; index < 6; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4505,7 +4543,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(4)
+    await expect(previews).toHaveCount(previewCatalog["table"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "480px")
     await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
@@ -4574,7 +4612,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["tabs"].length)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
     for (let index = 1; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
@@ -4675,7 +4713,7 @@ test.describe("Fict shadcn website", () => {
       ["typography-muted", "Enter your email address."],
       ["typography-rtl", "$state<keyof typeof translations>", "מיסוי הצחוק"],
     ] as const
-    await expect(page.locator(".doc-component-card:not(.doc-component-card-source)")).toHaveCount(expectedSources.length)
+    await expect(page.locator(".doc-component-card:not(.doc-component-card-source)")).toHaveCount(previewCatalog.typography.length)
     const inlineCode = page.locator('[data-doc-preview-name="typography-inline-code"]')
     await expect(inlineCode).toContainText("@fictjs/radix-ui")
     await expect(inlineCode).not.toContainText("@radix-ui/react-alert-dialog")
@@ -4694,7 +4732,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["textarea"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4766,7 +4804,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["toggle"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4841,7 +4879,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(8)
+    await expect(previews).toHaveCount(previewCatalog["toggle-group"].length)
     for (let index = 0; index < 7; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -4941,7 +4979,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["tooltip"].length)
     for (let index = 0; index < 4; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -5029,7 +5067,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(6)
+    await expect(previews).toHaveCount(previewCatalog["kbd"].length)
     for (let index = 0; index < 5; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS(
         "height",
@@ -5145,7 +5183,7 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-    await expect(previews).toHaveCount(5)
+    await expect(previews).toHaveCount(previewCatalog["collapsible"].length)
     for (let index = 0; index < 3; index += 1) {
       await expect(previews.nth(index).locator(".doc-component-preview-stage")).toHaveCSS("height", "288px")
     }
@@ -5226,7 +5264,7 @@ test.describe("Fict shadcn website", () => {
 
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const checkboxes = page.getByRole("checkbox")
-    await expect(previews).toHaveCount(8)
+    await expect(previews).toHaveCount(previewCatalog["checkbox"].length)
     await expect(checkboxes).toHaveCount(21)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "320px")
     for (let index = 1; index <= 6; index += 1) {

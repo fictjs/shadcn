@@ -1,5 +1,6 @@
 import { $effect, $state, Fragment, untrack } from "fict"
 
+import inlinePreviews from "./inline-previews.json"
 import { THEMES, type ThemeColors } from "../registry/themes"
 import { colors as tailwindColors } from "../registry/_legacy-colors"
 import type {
@@ -3901,6 +3902,7 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
       highlightedCode: block.highlightedCode,
       headingText: block.title || block.filePath || block.text,
       name: block.name || block.text,
+      live: !inlinePreviewNames.has(block.name || block.text),
       family: getDocPreviewFamily(block.name || block.text),
       previewCode: block.code ? truncateDocCode(block.code, 2) : "",
       previewHighlightedCode: block.highlightedCode ? truncateHighlightedCode(block.highlightedCode, 2) : undefined,
@@ -3915,8 +3917,18 @@ function DocComponentBlock(props: { block: DocContentBlock }) {
     >
       {data.kind === "component-preview" ? (
         <>
-          <div class="doc-component-preview-stage" dir={data.direction}>
-            <DocComponentPreviewSurface family={data.family} name={data.name} />
+          <div class="doc-component-preview-stage" dir={data.direction} data-preview-mode={data.live ? "registry" : "inline"}>
+            {data.live ? <RegistryPreview name={data.name} /> : <DocComponentPreviewSurface family={data.family} name={data.name} />}
+            <a
+              class="open-registry-preview"
+              href={registryPreviewUrl(data.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open live example in a new tab"
+              aria-label="Open live example in a new tab"
+            >
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
           {data.previewCode ? (
             <div class="doc-component-code" data-doc-preview-code-expanded="false">
@@ -4011,6 +4023,26 @@ function HighlightedCodeBlock(props: {
           : props.code}
       </code>
     </pre>
+  )
+}
+
+// These specific examples also have a server-rendered, interactive docs
+// presentation. New registry IDs should never inherit a different demo by prefix.
+const inlinePreviewNames = new Set(inlinePreviews)
+
+function registryPreviewUrl(name: string, layout = "demo") {
+  return withSiteBasePath(`/preview/index.html?item=${encodeURIComponent(name)}&layout=${layout}`)
+}
+
+function RegistryPreview(props: { name: string; layout?: "demo" | "block" }) {
+  return (
+    <iframe
+      class="registry-preview"
+      title={`Live example of ${props.name}`}
+      src={registryPreviewUrl(props.name, props.layout)}
+      loading="lazy"
+      data-registry-item={props.name}
+    />
   )
 }
 
@@ -4140,90 +4172,8 @@ function DocComponentPreviewSurface(props: { family: string; name: string }) {
     <DocAlertPreview name={props.name} />
   ) : family === "accordion" ? (
     <DocAccordionPreview name={props.name} />
-  ) : family === "button-group" || family === "toggle" || family === "toggle-group" ? (
-    <div class="doc-preview-chip-row">
-      <span class="is-primary">Primary</span>
-      <span>Outline</span>
-      <span>Ghost</span>
-    </div>
-  ) : family === "input" || family === "input-group" || family === "select" || family === "native-select" || family === "combobox" || family === "textarea" || family === "field" || family === "input-otp" ? (
-    <div class="doc-preview-form-stack">
-      <div class="doc-preview-input-row">
-        <span>Email</span>
-        <strong>name@example.com</strong>
-      </div>
-      <div class="doc-preview-input-row">
-        <span>Status</span>
-        <strong>Ready</strong>
-      </div>
-      <div class="doc-preview-meter">
-        <span></span>
-      </div>
-    </div>
-  ) : family === "card" || family === "alert" || family === "alert-dialog" || family === "dialog" || family === "drawer" || family === "sheet" || family === "popover" || family === "hover-card" ? (
-    <div class="doc-preview-card-shell">
-      <h4>Ready to ship</h4>
-      <p>Compose accessible surfaces with clear hierarchy and actions.</p>
-      <div class="doc-preview-chip-row">
-        <span class="is-primary">Continue</span>
-        <span>Cancel</span>
-      </div>
-    </div>
-  ) : family === "table" || family === "data-table" ? (
-    <div class="doc-preview-table-shell">
-      <div class="doc-preview-table-row doc-preview-table-row-head">
-        <span>Status</span>
-        <span>Team</span>
-        <span>Owner</span>
-      </div>
-      <div class="doc-preview-table-row">
-        <span>Done</span>
-        <span>Design</span>
-        <span>CN</span>
-      </div>
-      <div class="doc-preview-table-row">
-        <span>Review</span>
-        <span>Growth</span>
-        <span>MK</span>
-      </div>
-    </div>
-  ) : family === "chart" ? (
-    <svg class="doc-preview-chart" viewBox="0 0 320 140" role="img" aria-label="Component chart preview">
-      <path d="M20 106 L72 78 L124 90 L176 54 L228 64 L280 34 L280 124 L20 124 Z" class="doc-preview-chart-fill" />
-      <path d="M20 106 L72 78 L124 90 L176 54 L228 64 L280 34" class="doc-preview-chart-line" />
-    </svg>
-  ) : family === "tabs" || family === "collapsible" || family === "navigation-menu" || family === "menubar" || family === "context-menu" || family === "dropdown-menu" || family === "breadcrumb" || family === "pagination" || family === "sidebar" ? (
-    <div class="doc-preview-nav-shell">
-      <div class="doc-preview-chip-row">
-        <span class="is-primary">Overview</span>
-        <span>Usage</span>
-        <span>API</span>
-      </div>
-      <div class="doc-preview-card-shell doc-preview-card-shell-compact">
-        <p>Structured navigation and progressive disclosure.</p>
-      </div>
-    </div>
-  ) : family === "typography" || family === "kbd" ? (
-    <div class="doc-preview-type-stack">
-      <strong>The quick brown fox jumps over the lazy dog.</strong>
-      <p>Purposeful type, rhythm, and hierarchy.</p>
-      <div class="doc-preview-chip-row">
-        <span>⌘</span>
-        <span>K</span>
-      </div>
-    </div>
-  ) : family === "empty" || family === "skeleton" || family === "spinner" || family === "progress" || family === "separator" ? (
-    <div class="doc-preview-feedback-shell">
-      <div class="doc-preview-spinner"></div>
-      <div class="doc-preview-meter">
-        <span class="is-wide"></span>
-      </div>
-    </div>
   ) : (
-    <div class="doc-preview-card-shell">
-      <h4>{formatDisplayLabel(family || "component preview")}</h4>
-      <p>Registry preview surface for this documentation example.</p>
-    </div>
+    <RegistryPreview name={props.name} />
   )
 }
 

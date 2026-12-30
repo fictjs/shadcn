@@ -13619,3 +13619,54 @@ body[data-dashboard-drawer-open="true"] {
     gap: 2rem;
   }
 }
+
+/* Keep the dedicated example runner independent of the documentation theme. */
+.registry-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--background);
+}
+
+.doc-component-preview-stage {
+  position: relative;
+}
+
+.doc-component-card[data-doc-preview-name] .doc-component-preview-stage[data-preview-mode="registry"] {
+  display: block;
+  height: clamp(24rem, 65dvh, 40rem);
+  min-height: 24rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.doc-body a.open-registry-preview {
+  position: absolute;
+  text-decoration: none;
+  font: 500 1.125rem/1 var(--font-sans);
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+
+.doc-body a.open-registry-preview:hover,
+.doc-body a.open-registry-preview:focus-visible {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+@media (pointer: coarse) {
+  .doc-body a.open-registry-preview {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
