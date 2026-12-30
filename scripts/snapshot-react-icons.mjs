@@ -105,4 +105,5 @@ for (const [library, [pkg, version]] of Object.entries(libraries)) {
   }
   writeFileSync(path.join(glyphs, library + '.ts'), output.join('\n') + '\n')
 }
+writeFileSync(path.join(target, 'src/glyph-names.json'), JSON.stringify(Object.fromEntries(names), null, 2) + '\n')
 stdout.write(`Mapped ${uses} icon uses to ${names.size} component glyphs in ${Object.keys(libraries).length} libraries.\n`)

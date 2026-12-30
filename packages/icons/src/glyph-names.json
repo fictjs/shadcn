@@ -1,0 +1,149 @@
+{
+  "ChevronDownIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconChevronDown",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "ArrowDown01Icon"
+  },
+  "ChevronUpIcon": {
+    "lucide": "ChevronUpIcon",
+    "tabler": "IconChevronUp",
+    "phosphor": "CaretUpIcon",
+    "remixicon": "RiArrowUpSLine",
+    "hugeicons": "ArrowUp01Icon"
+  },
+  "ChevronRightIcon": {
+    "lucide": "ChevronRightIcon",
+    "tabler": "IconChevronRight",
+    "phosphor": "CaretRightIcon",
+    "remixicon": "RiArrowRightSLine",
+    "hugeicons": "ArrowRight01Icon"
+  },
+  "MoreHorizontalIcon": {
+    "lucide": "MoreHorizontalIcon",
+    "tabler": "IconDots",
+    "phosphor": "DotsThreeIcon",
+    "remixicon": "RiMoreLine",
+    "hugeicons": "MoreHorizontalCircle01Icon"
+  },
+  "CalendarChevronLeftIcon": {
+    "lucide": "ChevronLeftIcon",
+    "tabler": "IconChevronLeft",
+    "phosphor": "CaretLeftIcon",
+    "remixicon": "RiArrowLeftSLine",
+    "hugeicons": "ArrowLeftIcon"
+  },
+  "CalendarChevronRightIcon": {
+    "lucide": "ChevronRightIcon",
+    "tabler": "IconChevronRight",
+    "phosphor": "CaretRightIcon",
+    "remixicon": "RiArrowRightSLine",
+    "hugeicons": "ArrowRightIcon"
+  },
+  "CalendarChevronDownIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconChevronDown",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "ArrowDownIcon"
+  },
+  "ChevronLeftIcon": {
+    "lucide": "ChevronLeftIcon",
+    "tabler": "IconChevronLeft",
+    "phosphor": "CaretLeftIcon",
+    "remixicon": "RiArrowLeftSLine",
+    "hugeicons": "ArrowLeft01Icon"
+  },
+  "CheckIcon": {
+    "lucide": "CheckIcon",
+    "tabler": "IconCheck",
+    "phosphor": "CheckIcon",
+    "remixicon": "RiCheckLine",
+    "hugeicons": "Tick02Icon"
+  },
+  "CopyIcon": {
+    "lucide": "CopyIcon",
+    "tabler": "IconCopy",
+    "phosphor": "CopyIcon",
+    "remixicon": "RiFileCopyLine",
+    "hugeicons": "Copy01Icon"
+  },
+  "XIcon": {
+    "lucide": "XIcon",
+    "tabler": "IconX",
+    "phosphor": "XIcon",
+    "remixicon": "RiCloseLine",
+    "hugeicons": "Cancel01Icon"
+  },
+  "SearchIcon": {
+    "lucide": "SearchIcon",
+    "tabler": "IconSearch",
+    "phosphor": "MagnifyingGlassIcon",
+    "remixicon": "RiSearchLine",
+    "hugeicons": "SearchIcon"
+  },
+  "MinusIcon": {
+    "lucide": "MinusIcon",
+    "tabler": "IconMinus",
+    "phosphor": "MinusIcon",
+    "remixicon": "RiSubtractLine",
+    "hugeicons": "MinusSignIcon"
+  },
+  "ArrowDownIcon": {
+    "lucide": "ArrowDownIcon",
+    "tabler": "IconArrowDown",
+    "phosphor": "ArrowDownIcon",
+    "remixicon": "RiArrowDownLine",
+    "hugeicons": "ArrowDown02Icon"
+  },
+  "SelectorIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconSelector",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "UnfoldMoreIcon"
+  },
+  "PanelLeftIcon": {
+    "lucide": "PanelLeftIcon",
+    "tabler": "IconLayoutSidebar",
+    "phosphor": "SidebarIcon",
+    "remixicon": "RiSideBarLine",
+    "hugeicons": "SidebarLeftIcon"
+  },
+  "CircleCheckIcon": {
+    "lucide": "CircleCheckIcon",
+    "tabler": "IconCircleCheck",
+    "phosphor": "CheckCircleIcon",
+    "remixicon": "RiCheckboxCircleLine",
+    "hugeicons": "CheckmarkCircle02Icon"
+  },
+  "InfoIcon": {
+    "lucide": "InfoIcon",
+    "tabler": "IconInfoCircle",
+    "phosphor": "InfoIcon",
+    "remixicon": "RiInformationLine",
+    "hugeicons": "InformationCircleIcon"
+  },
+  "TriangleAlertIcon": {
+    "lucide": "TriangleAlertIcon",
+    "tabler": "IconAlertTriangle",
+    "phosphor": "WarningIcon",
+    "remixicon": "RiErrorWarningLine",
+    "hugeicons": "Alert02Icon"
+  },
+  "OctagonXIcon": {
+    "lucide": "OctagonXIcon",
+    "tabler": "IconAlertOctagon",
+    "phosphor": "XCircleIcon",
+    "remixicon": "RiCloseCircleLine",
+    "hugeicons": "MultiplicationSignCircleIcon"
+  },
+  "Loader2Icon": {
+    "lucide": "Loader2Icon",
+    "tabler": "IconLoader",
+    "phosphor": "SpinnerIcon",
+    "remixicon": "RiLoaderLine",
+    "hugeicons": "Loading03Icon"
+  }
+}

@@ -4,6 +4,7 @@ import selectors from 'postcss-selector-parser'
 import { rewriteClassLiterals } from '../packages/registry/src/classes'
 import type { StyleMap } from '../packages/styles/src'
 
+export { transformIcons } from './core/icon-transform'
 export type { StyleMap } from '../packages/styles/src'
 export { transformRegistryImports, applyRtlMapping, transformDirection } from '../packages/registry/src/transform'
 

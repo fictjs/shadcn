@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { transformIcons } from '../src/utils'
 import {
   getIconModuleSpecifier, iconLibraries, parseImportTemplate, parseUsageTemplate,
 } from '../packages/icons/src/templates'
@@ -28,4 +29,23 @@ it('preserves declarative wrapper attributes and finds the actual glyph import',
   })
   expect(parseUsageTemplate('malformed')).toEqual({ componentName: 'ICON', attributes: {} })
   expect(parseUsageTemplate('<Icon nope=' + '{'.repeat(100000) + ' />').attributes).toEqual({})
+})
+
+
+it('uses calendar-specific shapes, avoids collisions and preserves arbitrary attributes', () => {
+  const input = [
+    "import { IconPlaceholder as Glyph } from './icon-placeholder';",
+    'const CheckIcon = 1',
+    'const a = <Glyph lucide="CheckIcon" class="w-4" />',
+    'const b = <Glyph lucide={"ChevronLeftIcon"} hugeicons="ArrowLeftIcon" {...props} />',
+  ].join('\n')
+  const output = transformIcons(input, { iconLibrary: 'hugeicons' })
+  expect(output).toContain("import { CheckIcon as FictCheckIcon, CalendarChevronLeftIcon } from '@fictjs/shadcn-icons/hugeicons';")
+  expect(output).toContain('<FictCheckIcon class="w-4" />')
+  expect(output).toContain('<CalendarChevronLeftIcon {...props} />')
+  expect(transformIcons(output, { iconLibrary: 'hugeicons' })).toBe(output)
+  for (const extra of ['<Glyph lucide={dynamic} />', '<Glyph lucide="CustomIcon" />', 'Glyph']) {
+    const mixed = input + '\nconst c = ' + extra
+    expect(transformIcons(mixed, { iconLibrary: 'tabler' })).toBe(mixed)
+  }
 })
