@@ -1,14 +1,34 @@
 ---
 title: RTL
-description: Build right-to-left interfaces with Fict shadcn.
+description: Set reading direction, adjust logical spacing and migrate existing Fict components.
 ---
 
-Set `dir="rtl"` on the application container and prefer logical Tailwind properties such as `ms-*`, `me-*`, `ps-*`, and `pe-*` in custom components.
+## Start with the document
+
+Add `dir="rtl"` and the correct `lang` attribute to the document for an RTL application. New [project templates](/docs/installation) accept `--rtl`. In an existing project, enable the direction default with `fictcn apply --rtl` and set the HTML attributes in your application shell.
+
+## Give a subtree its own direction
+
+Use [DirectionProvider](/docs/components/fict/direction) with a locale or direction when an interface contains both writing directions. Keep the DOM direction and the provider in sync so keyboard navigation and portalled menus follow the same convention.
 
 ```tsx
-export function ArabicLayout(props: { children?: unknown }) {
-  return <div dir="rtl" lang="ar">{props.children}</div>
+import type { FictNode } from 'fict'
+import { DirectionProvider } from '@/components/ui/direction'
+
+export function ArabicLayout(props: { children?: FictNode }) {
+  return (
+    <DirectionProvider locale="ar">
+      <div dir="rtl" lang="ar">{props.children}</div>
+    </DirectionProvider>
+  )
 }
 ```
 
-Fict shadcn previews marked RTL exercise the same component source under right-to-left layout.
+## Migrate existing classes
+
+```bash
+fictcn migrate rtl 'src/routes/**/*.tsx' --dry-run
+fictcn migrate rtl 'src/routes/**/*.tsx' --yes
+```
+
+Review the proposed changes before confirming. Keep layout spacing logical with `ms-*`, `me-*`, `ps-*` and `pe-*`. Retain physical sides for UI elements whose position must stay fixed in screen coordinates. Check arrow keys, menu alignment, mixed-direction inputs and mobile drawers in the [RTL example](/examples/rtl).
