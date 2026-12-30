@@ -7,6 +7,7 @@ import {
   InputGroupTextarea,
 } from '@/components/ui/input-group'
 import { Spinner } from '@/components/ui/spinner'
+import { SearchIcon } from '@/lib/component-icons'
 
 const translations = {
   ar: {
@@ -50,6 +51,7 @@ const translations = {
 export default function InputGroupRtlExample() {
   let language = $state<keyof typeof translations>('ar')
   const text = () => translations[language]
+  let note = $state('')
   return (
     <div class="grid gap-4">
       <select
@@ -66,6 +68,9 @@ export default function InputGroupRtlExample() {
       <div class="grid gap-3" dir={text().dir}>
         <InputGroup>
           <InputGroupInput placeholder={text().search} dir={text().dir} />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
           <InputGroupAddon align="inline-end">{text().results}</InputGroupAddon>
         </InputGroup>
         <InputGroup>
@@ -81,17 +86,36 @@ export default function InputGroupRtlExample() {
             {text().savingStatus}
           </InputGroupAddon>
         </InputGroup>
-        <label class="grid gap-2">
-          {text().textarea}
+        <div class="grid gap-2">
+          <label for="rtl-textarea">{text().textarea}</label>
           <InputGroup>
-            <InputGroupTextarea placeholder={text().comment} dir={text().dir} />
+            <InputGroupTextarea
+              id="rtl-textarea"
+              value={note}
+              onInput={event => {
+                note = event.currentTarget.value
+              }}
+              maxLength={280}
+              placeholder={text().comment}
+              dir={text().dir}
+            />
             <InputGroupAddon align="block-end">
-              <span>0/280</span>
-              <InputGroupButton class="ml-auto">{text().post}</InputGroupButton>
+              <span>{note.length}/280</span>
+              <InputGroupButton
+                variant="default"
+                size="sm"
+                class="ms-auto"
+                disabled={!note.trim()}
+                onClick={() => {
+                  note = ''
+                }}
+              >
+                {text().post}
+              </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <small>{text().footer}</small>
-        </label>
+        </div>
       </div>
     </div>
   )

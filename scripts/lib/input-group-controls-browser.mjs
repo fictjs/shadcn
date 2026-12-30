@@ -63,4 +63,10 @@ export async function checkInputGroupControls(page, mount) {
   await expect(email).toHaveValue('')
   await expect(feedback).toHaveValue('')
   await expect(page.locator('output')).toBeEmpty()
+  await mount('input-group-rtl')
+  await page.getByLabel('Preview language').selectOption('en')
+  await page.locator('textarea').fill('notes')
+  await expect(page.getByText('5/280')).toBeVisible()
+  await page.getByRole('button', { name: 'Post' }).click()
+  await expect(page.locator('textarea')).toHaveValue('')
 }
