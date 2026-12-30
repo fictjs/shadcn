@@ -35,12 +35,18 @@ for (const story of stories) {
     page.on('pageerror', onPageError)
 
     try {
+      await page.route(url => ['http:', 'https:'].includes(url.protocol) && url.hostname !== '127.0.0.1', route =>
+        route.request().resourceType() === 'image'
+          ? route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' })
+          : route.abort(),
+      )
       await page.goto(`/iframe.html?id=${story.id}&viewMode=story`, { waitUntil: 'domcontentloaded' })
 
       const storyRoot = page.locator('#storybook-root')
       await expect(storyRoot).toBeVisible({ timeout: 10_000 })
       await expect(storyRoot.getByRole('heading', { name: story.name, exact: true, level: 1 })).toBeVisible({ timeout: 10_000 })
-      await expect(storyRoot.getByText('live preview')).toBeVisible({ timeout: 10_000 })
+      await expect(storyRoot.locator('[data-live-heading]')).toHaveText('live preview')
+      await expect(storyRoot.locator('[data-live-preview] > *').first()).toBeAttached()
 
       for (const errorText of UNEXPECTED_UI_ERRORS) {
         await expect(storyRoot.getByText(errorText).first()).not.toBeVisible()
@@ -62,12 +68,12 @@ test('the compiled Combobox story filters options and commits a selection', asyn
   await page.goto(`/iframe.html?id=${story.id}&viewMode=story`)
   const root = page.locator('#storybook-root')
   const input = root.getByRole('combobox')
-  const options = root.getByRole('option')
+  const options = page.getByRole('option')
   await input.click()
-  await expect(options).toHaveCount(3)
-  await input.fill('fic')
+  await expect(options).toHaveCount(5)
+  await input.fill('svel')
   await expect(options).toHaveCount(1)
   await options.click()
-  await expect(input).toHaveValue('fict')
+  await expect(input).toHaveValue('SvelteKit')
   await expect(options).toHaveCount(0)
 })

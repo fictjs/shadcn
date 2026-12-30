@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { materializePreviews } from '../apps/v4/scripts/preview-files.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -43,215 +44,62 @@ function toIdentifier(prefix, name, used) {
   return uniqueId
 }
 
-function ensurePosixPath(value) {
-  return value.replace(/\\/g, '/')
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'apps/v4/content/docs/components/fict/preview-catalog.json'), 'utf8'))
+const examples = registryModule.listBuiltinExampleNames()
+const entries = new Map()
+
+function writeFile(target, source) {
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, source)
 }
 
-function ensureDir(targetPath) {
-  fs.mkdirSync(path.dirname(targetPath), { recursive: true })
+function add(entry) {
+  const item = registryModule.renderRegistryManifest(entry, registryModule.DEFAULT_CONFIG)
+  if (entries.has(entry.name)) throw new Error('Duplicate story: ' + entry.name)
+  entries.set(entry.name, { ...item, version: entry.version })
 }
 
-function writeFile(targetPath, content) {
-  ensureDir(targetPath)
-  fs.writeFileSync(targetPath, content, 'utf8')
-}
-
-function collectAllRegistryEntries() {
-  const allEntries = new Map()
-  const saveEntry = entry => {
-    const key = `${entry.type}:${entry.name}`
-    allEntries.set(key, entry)
-  }
-
-  for (const name of componentNames) {
-    for (const entry of registryModule.resolveBuiltinComponentGraph([name])) {
-      saveEntry(entry)
-    }
-  }
-
-  for (const name of blockNames) {
-    for (const entry of registryModule.resolveBuiltinBlockGraph([name])) {
-      saveEntry(entry)
-    }
-  }
-
-  for (const name of themeNames) {
-    const entry = registryModule.getBuiltinTheme(name)
-    if (entry) {
-      saveEntry(entry)
-    }
-  }
-
-  return [...allEntries.values()]
-}
-
-function pickPrimaryFile(entry, renderedFiles) {
-  const preferredPrefixes =
-    entry.type === 'ui-component'
-      ? ['src/components/ui/', 'src/lib/hooks/', 'src/lib/']
-      : entry.type === 'block'
-        ? ['src/components/blocks/']
-        : ['src/styles/themes/']
-
-  for (const prefix of preferredPrefixes) {
-    const match = renderedFiles.find(file => file.relativePath.startsWith(prefix))
-    if (match) return match
-  }
-
-  const tsx = renderedFiles.find(file => file.relativePath.endsWith('.tsx'))
-  if (tsx) return tsx
-  const ts = renderedFiles.find(file => file.relativePath.endsWith('.ts'))
-  if (ts) return ts
-  return renderedFiles[0]
-}
-
-const runtimeConfig = {
-  ...registryModule.DEFAULT_CONFIG,
-  componentsDir: 'src/components/ui',
-  libDir: 'src/lib',
-  css: 'src/styles/globals.css',
-  tailwindConfig: 'tailwind.config.cjs',
-  aliases: {
-    base: '@',
-  },
-}
+for (const name of componentNames) add(registryModule.getBuiltinComponent(name))
+for (const name of blockNames) add(registryModule.getBuiltinBlock(name))
+for (const name of themeNames) add(registryModule.getBuiltinTheme(name))
+for (const name of examples) add(registryModule.getBuiltinExample(name))
 
 fs.rmSync(runtimeRoot, { recursive: true, force: true })
+writeFile(path.join(runtimeRoot, 'package.json'), '{"name":"storybook-consumer","private":true,"type":"module"}\n')
+await registryModule.runInit({ cwd: runtimeRoot, skipInstall: true })
+const css = path.join(runtimeRoot, registryModule.DEFAULT_CONFIG.css)
+writeFile(css, fs.readFileSync(css, 'utf8').replace('@import "tailwindcss";', '@import "tailwindcss" source(none);'))
+const targets = materializePreviews(runtimeRoot, entries, catalog)
 
-const entries = collectAllRegistryEntries()
-for (const entry of entries) {
-  const renderedFiles = registryModule.renderRegistryEntryFiles(entry, runtimeConfig)
-  for (const file of renderedFiles) {
-    writeFile(path.join(runtimeRoot, file.relativePath), file.content)
+// Put each story's code and component in the same lazy chunk. A nested block
+// ID such as auth/login-form still resolves relative to its own generated file.
+for (const item of entries.values()) {
+  if (item.type === 'registry:example') continue
+  const target = targets.get(item.name)
+  const modulePath = path.join(runtimeRoot, 'items', item.name + '.js')
+  const specifier = path.relative(path.dirname(modulePath), path.join(runtimeRoot, target?.path ?? item.files[0].path))
+    .replaceAll('\\', '/')
+  const statement = target
+    ? `export { ${target.component} as Demo } from '${specifier}'`
+    : `import '${specifier}'`
+  writeFile(modulePath, `${statement}\nexport const entry = ${JSON.stringify(item)}\n`)
+}
+
+function stories(title, groups, relativePath) {
+  const ids = new Set()
+  const lines = [
+    `import { createRegistryStory } from '${relativePath}registry-runtime-preview'`,
+    '',
+    `export default { title: 'Fict Shadcn/${title}', parameters: { layout: 'fullscreen' } }`,
+    '',
+  ]
+  for (const [kind, names] of Object.entries(groups)) {
+    for (const name of names) {
+      const id = toIdentifier(kind[0].toUpperCase() + kind.slice(1), name, ids)
+      lines.push(`export const ${id} = createRegistryStory('${kind}', '${name}')`)
+    }
   }
+  return lines.join('\n') + '\n'
 }
 
-writeFile(
-  path.join(runtimeRoot, 'src/lib/cn.ts'),
-  `import { clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
-
-export function cn(...inputs: unknown[]): string {
-  return twMerge(clsx(inputs))
-}
-`,
-)
-
-const templateContext = {
-  config: runtimeConfig,
-  imports: {
-    cn: '@/lib/cn',
-    variants: '@/lib/variants',
-  },
-  aliasFor: relativePath => '@/' + relativePath,
-  uiImport: componentName => '@/components/ui/' + componentName,
-}
-
-const usedIds = new Set()
-const importLines = []
-const moduleMapLines = {
-  component: [],
-  block: [],
-}
-const themeImportLines = []
-const storyExports = []
-
-for (const name of componentNames) {
-  const entry = registryModule.getBuiltinComponent(name)
-  if (!entry) continue
-  const rendered = registryModule.renderRegistryEntryFiles(entry, runtimeConfig)
-  const primary = pickPrimaryFile(entry, rendered)
-  const importId = toIdentifier('ComponentModule', name, usedIds)
-  const importPath = './generated/runtime/' + ensurePosixPath(primary.relativePath)
-  importLines.push(`import * as ${importId} from '${importPath}'`)
-  moduleMapLines.component.push(`    '${name}': ${importId},`)
-  storyExports.push({ identifier: toIdentifier('Component', name, usedIds), kind: 'component', name })
-}
-
-for (const name of blockNames) {
-  const entry = registryModule.getBuiltinBlock(name)
-  if (!entry) continue
-  const rendered = registryModule.renderRegistryEntryFiles(entry, runtimeConfig)
-  const primary = pickPrimaryFile(entry, rendered)
-  const importId = toIdentifier('BlockModule', name, usedIds)
-  const importPath = './generated/runtime/' + ensurePosixPath(primary.relativePath)
-  importLines.push(`import * as ${importId} from '${importPath}'`)
-  moduleMapLines.block.push(`    '${name}': ${importId},`)
-  storyExports.push({ identifier: toIdentifier('Block', name, usedIds), kind: 'block', name })
-}
-
-for (const name of themeNames) {
-  const entry = registryModule.getBuiltinTheme(name)
-  if (!entry) continue
-  const rendered = registryModule.renderRegistryEntryFiles(entry, runtimeConfig)
-  const primary = pickPrimaryFile(entry, rendered)
-  const importPath = './generated/runtime/' + ensurePosixPath(primary.relativePath)
-  themeImportLines.push(`import '${importPath}'`)
-  storyExports.push({ identifier: toIdentifier('Theme', name, usedIds), kind: 'theme', name })
-}
-
-const lines = []
-lines.push('/** @jsxImportSource fict */')
-lines.push('')
-lines.push("import { renderRegistryEntryPreview } from './registry-runtime-preview'")
-lines.push('')
-lines.push(...importLines.sort((left, right) => left.localeCompare(right)))
-lines.push('')
-lines.push(...themeImportLines.sort((left, right) => left.localeCompare(right)))
-lines.push('')
-lines.push('const liveModules = {')
-lines.push('  component: {')
-lines.push(...moduleMapLines.component.sort((left, right) => left.localeCompare(right)))
-lines.push('  },')
-lines.push('  block: {')
-lines.push(...moduleMapLines.block.sort((left, right) => left.localeCompare(right)))
-lines.push('  },')
-lines.push('}')
-lines.push('')
-lines.push('const meta = {')
-lines.push("  title: 'Fict Shadcn/Builtin Registry',")
-lines.push('  parameters: {')
-lines.push("    layout: 'fullscreen',")
-lines.push('  },')
-lines.push('}')
-lines.push('')
-lines.push('export default meta')
-lines.push('')
-lines.push('function createRegistryStory(kind, name) {')
-lines.push('  return {')
-lines.push("    name: kind + '/' + name,")
-lines.push('    render: () => renderRegistryEntryPreview(kind, name, liveModules),')
-lines.push('  }')
-lines.push('}')
-lines.push('')
-for (const entry of storyExports) {
-  lines.push(`export const ${entry.identifier} = createRegistryStory('${entry.kind}', '${entry.name}')`)
-}
-lines.push('')
-lines.push('export const __namedExportsOrder = [')
-for (const entry of storyExports) {
-  lines.push(`  '${entry.identifier}',`)
-}
-lines.push(']')
-lines.push('')
-
-writeFile(outputPath, lines.join('\n'))
-
-const previewMetaPath = path.join(rootDir, 'stories/generated/runtime/.generated-meta.json')
-writeFile(
-  previewMetaPath,
-  `${JSON.stringify(
-    {
-      generatedAt: new Date().toISOString(),
-      entries: {
-        components: componentNames.length,
-        blocks: blockNames.length,
-        themes: themeNames.length,
-      },
-      runtimeFiles: entries.length,
-      templateContext,
-    },
-    null,
-    2,
-  )}\n`,
-)
+writeFile(outputPath, stories('Builtin Registry', { component: componentNames, block: blockNames, theme: themeNames }, './'))

@@ -28,6 +28,7 @@ const config = {
 
     return {
       ...baseConfig,
+      build: { ...baseConfig.build, minify: false, reportCompressedSize: false },
       plugins: [
         ...(baseConfig.plugins ?? []),
         fict({ include: ['stories/generated/runtime/src/**/*.{ts,tsx}'] }),
