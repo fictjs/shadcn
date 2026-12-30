@@ -22,9 +22,11 @@ async function checkAccessibleControls(page, name) {
       .filter(field => field.getClientRects().length && !field.closest('[aria-hidden=true]') &&
         !field.labels?.length && !field.ariaLabel && !field.hasAttribute('aria-labelledby') && !field.title && !field.placeholder)
       .map(field => field.id || field.dataset.slot || field.name || field.type)
-    return { duplicateIds, missingControls, unnamedFields }
+    const invalidClasses = Array.from(element.querySelectorAll('[class*="=>"], [class*="[object Object]"], [class^="function "]'))
+      .map(node => [node.dataset.slot || node.tagName, node.getAttribute('class')])
+    return { duplicateIds, missingControls, unnamedFields, invalidClasses }
   })
-  expect(issues, name).toEqual({ duplicateIds: [], missingControls: [], unnamedFields: [] })
+  expect(issues, name).toEqual({ duplicateIds: [], missingControls: [], unnamedFields: [], invalidClasses: [] })
 }
 
 export async function checkMountedGallery(page, name) {
