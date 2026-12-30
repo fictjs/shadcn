@@ -3,7 +3,7 @@ import path from 'node:path'
 
 // Both the isolated website and Storybook compile the exact sources a CLI
 // consumer would install. Reject inconsistent manifests before writing files.
-export function materializePreviews(root, entries, catalog) {
+export function collectPreviewFiles(entries, catalog) {
   const files = new Map()
   const targets = new Map()
   for (const item of entries.values()) {
@@ -16,7 +16,7 @@ export function materializePreviews(root, entries, catalog) {
       }
       files.set(file.path, file.content)
     }
-    if (item.type === 'registry:style') continue
+    if (item.type === 'registry:style' || item.type === 'registry:font') continue
     if (item.type === 'registry:block') {
       const file = item.files.find(file => file.path === 'src/components/blocks/' + item.name + '.tsx')
       const component = file?.content.match(/^export function (\w+)\(/m)?.[1]
@@ -31,6 +31,11 @@ export function materializePreviews(root, entries, catalog) {
     if (!example) throw new Error('Missing direct example for ' + item.name)
     targets.set(item.name, { path: example.files[0].path, component: 'default' })
   }
+  return { targets, files }
+}
+
+export function materializePreviews(root, entries, catalog) {
+  const { targets, files } = collectPreviewFiles(entries, catalog)
   for (const [name, source] of files) {
     const file = path.join(root, name)
     fs.mkdirSync(path.dirname(file), { recursive: true })

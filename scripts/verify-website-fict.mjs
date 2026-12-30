@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { collectPreviewFiles } from '../apps/v4/scripts/preview-files.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { stdout } from 'node:process'
@@ -110,9 +111,11 @@ assert.deepEqual(
   [...previewNames].sort(),
   'The installable example index must match the website catalog.',
 )
+const previewEntries = new Map()
 for (const entry of registryIndex) {
   expectedRegistryFiles.add(`${entry.name}.json`)
   const item = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
+  previewEntries.set(entry.name, item)
   assert.equal(item.$schema, itemSchema.$id, entry.name)
   if (entry.type === 'registry:example') assert.equal(item.type, 'registry:example', entry.name)
   if (entry.type === 'ui-component') {
@@ -132,6 +135,14 @@ for (const entry of registryIndex) {
       : file.path.startsWith('src/components/blocks/') ? 'registry:component'
       : file.path.endsWith('.css') ? 'registry:style' : 'registry:ui'
     assert.equal(file.type, expected, `${entry.name} / ${file.path}`)
+  }
+}
+const preview = collectPreviewFiles(previewEntries, previewCatalog)
+for (const { name, type } of registryIndex) {
+  const hasDemo = ['registry:example', 'block', 'ui-component'].includes(type)
+  assert.equal(preview.targets.has(name), hasDemo, 'Wrong preview target for ' + name)
+  for (const file of previewEntries.get(name).files) {
+    assert.equal(preview.files.get(file.path), file.content, name)
   }
 }
 for (const previewName of previewNames) expectedRegistryFiles.add(`${previewName}.json`)
