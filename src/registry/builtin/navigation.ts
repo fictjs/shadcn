@@ -70,6 +70,30 @@ function useSelection() {
 }
 type ContentProps = Omit<Parameters<typeof ${menu}Primitive.Content>[0], 'side'> & { side?: SideProp }
 type SubContentProps = Parameters<typeof ${menu}Primitive.SubContent>[0]
+const SubInput = createContext<{ keyboard: boolean } | null>(null)
+export function ${menu}Sub(props: Parameters<typeof ${menu}Primitive.Sub>[0]) {
+  const input = { keyboard: false }
+  return (
+    <SubInput.Provider value={input}>
+      <${menu}Primitive.Sub data-slot='${slot}-sub' {...props} />
+    </SubInput.Provider>
+  )
+}
+
+// The primitive retries initial focus on a timer. Focus once to avoid
+// undoing the first arrow key, without taking focus on pointer-opened branches.
+function focusMenu(event: Event) {
+  const panel = event.currentTarget
+  if (event.defaultPrevented || !(panel instanceof HTMLElement)) return
+  const first = Array.from(panel.querySelectorAll<HTMLElement>(
+    '[data-menu-item]:not([data-disabled]):not([disabled]):not([aria-disabled="true"]):not([hidden])',
+  )).find(item => item.closest('[role="menu"]') === panel)
+  if (first) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
 type OutsideEvents = Pick<ContentProps,
   'onInteractOutside' | 'onFocusOutside' | 'onPointerDownOutside'>
 
@@ -93,11 +117,16 @@ export function ${menu}Content(props: ContentProps & PortalOptions) {
   const ancestors = useContext(Branches)
   const id = useId()
   const events = branchEvents(id(), () => props)
-  const { portalled, container, ...rest } = props
+  const { portalled, container, onOpenAutoFocus, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
       <Branches.Provider value={[...ancestors, id()]}>
-        <Surface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events} />
+        <Surface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events}
+          onOpenAutoFocus={event => {
+            onOpenAutoFocus?.(event)
+            focusMenu(event)
+          }}
+        />
       </Branches.Provider>
     </Layer>
   )
@@ -105,14 +134,23 @@ export function ${menu}Content(props: ContentProps & PortalOptions) {
 
 export function ${menu}SubContent(props: Omit<SubContentProps, 'side'> & PortalOptions & { side?: SubmenuSideProp }) {
   const direction = useMenuDirection()
+  const input = useContext(SubInput)
   const ancestors = useContext(Branches)
   const id = useId()
   const events = branchEvents(id(), () => props)
-  const { portalled, container, ...rest } = props
+  const { portalled, container, onOpenAutoFocus, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
       <Branches.Provider value={[...ancestors, id()]}>
-        <SubSurface {...rest} side={resolveSide(props.side, direction())} data-menu-ancestors={ancestors.join(' ')} {...events} />
+        <SubSurface {...rest} side={resolveSide(props.side, direction())} data-menu-ancestors={ancestors.join(' ')} {...events}
+          onOpenAutoFocus={event => {
+            onOpenAutoFocus?.(event)
+            if (input?.keyboard) {
+              input.keyboard = false
+              focusMenu(event)
+            }
+          }}
+        />
       </Branches.Provider>
     </Layer>
   )
@@ -122,13 +160,26 @@ export function ${menu}SubContent(props: Omit<SubContentProps, 'side'> & PortalO
 function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
   const slot = menu === 'Menubar' ? 'menubar' : menu === 'DropdownMenu' ? 'dropdown-menu' : 'context-menu'
   return `export function ${menu}SubTrigger(props: Parameters<typeof ${menu}Primitive.SubTrigger>[0] & { inset?: boolean }) {
-  const { class: classProp, className = classProp, inset, onSelect, children, ...rest } = props
+  const input = useContext(SubInput)
+  const direction = useMenuDirection()
+  const { class: classProp, className = classProp, inset, onKeyDown, onPointerMove, onSelect, children, ...rest } = props
   return (
     <${menu}Primitive.SubTrigger
       data-slot='${slot}-sub-trigger'
       data-inset={inset}
       class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'ps-8', 'cn-${slot}-sub-trigger', className)}
+      onKeyDown={event => {
+        onKeyDown?.(event)
+        if (input) input.keyboard = !event.defaultPrevented && (
+          event.key === 'Enter' || event.key === ' ' || event.key === (direction() === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
+        )
+      }}
+      onPointerMove={event => {
+        if (input) input.keyboard = false
+        onPointerMove?.(event)
+      }}
       onSelect={event => {
+        if (input) input.keyboard = false
         onSelect?.(event)
         // Pointer movement can already have opened this branch before the click.
         const trigger = event.currentTarget as HTMLElement | null
@@ -191,9 +242,6 @@ export function DropdownMenuGroup(props: Parameters<typeof DropdownMenuPrimitive
   return <DropdownMenuPrimitive.Group data-slot='dropdown-menu-group' {...props} />
 }
 ${menuPortal('DropdownMenu', 'dropdown-menu')}
-export function DropdownMenuSub(props: Parameters<typeof DropdownMenuPrimitive.Sub>[0]) {
-  return <DropdownMenuPrimitive.Sub data-slot='dropdown-menu-sub' {...props} />
-}
 
 export function DropdownMenuTrigger(props: Parameters<typeof DropdownMenuPrimitive.Trigger>[0]) {
   return <DropdownMenuPrimitive.Trigger data-slot='dropdown-menu-trigger' {...props} />
@@ -339,9 +387,6 @@ export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[
 ${menuPortal('ContextMenu', 'context-menu')}
 export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
   return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' {...props} />
-}
-export function ContextMenuSub(props: Parameters<typeof ContextMenuPrimitive.Sub>[0]) {
-  return <ContextMenuPrimitive.Sub data-slot='context-menu-sub' {...props} />
 }
 export function ContextMenuGroup(props: Parameters<typeof ContextMenuPrimitive.Group>[0]) {
   return <ContextMenuPrimitive.Group data-slot='context-menu-group' {...props} />
@@ -496,9 +541,6 @@ export function MenubarGroup(props: Parameters<typeof MenubarPrimitive.Group>[0]
 }
 export function MenubarRadioGroup(props: Parameters<typeof MenubarPrimitive.RadioGroup>[0]) {
   return <MenubarPrimitive.RadioGroup data-slot='menubar-radio-group' {...props} />
-}
-export function MenubarSub(props: Parameters<typeof MenubarPrimitive.Sub>[0]) {
-  return <MenubarPrimitive.Sub data-slot='menubar-sub' {...props} />
 }
 
 export function MenubarTrigger(props: Parameters<typeof MenubarPrimitive.Trigger>[0]) {
