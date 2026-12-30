@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { storyNameFromExport, toId } from 'storybook/internal/csf'
+
 export type RegistryStoryKind = 'component' | 'block' | 'theme'
 
 export interface RegistryStory {
@@ -27,7 +29,7 @@ export function listRegistryStories(kind?: RegistryStoryKind): RegistryStory[] {
       exportName,
       kind: entryKind,
       name,
-      id: `${STORYBOOK_TITLE_ID}--${toStoryId(entryKind + '/' + name)}`,
+      id: toId(STORYBOOK_TITLE_ID, storyNameFromExport(exportName)),
     })
   }
 
@@ -45,12 +47,4 @@ export function listRegistryStories(kind?: RegistryStoryKind): RegistryStory[] {
 function getRegistryStoryFilePath(): string {
   const dirname = path.dirname(fileURLToPath(import.meta.url))
   return path.resolve(dirname, '../stories/registry-builtins.stories.jsx')
-}
-
-function toStoryId(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
 }

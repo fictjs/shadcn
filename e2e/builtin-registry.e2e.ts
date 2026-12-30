@@ -39,7 +39,7 @@ for (const story of stories) {
 
       const storyRoot = page.locator('#storybook-root')
       await expect(storyRoot).toBeVisible({ timeout: 10_000 })
-      await expect(storyRoot.getByRole('heading', { name: story.name })).toBeVisible({ timeout: 10_000 })
+      await expect(storyRoot.getByRole('heading', { name: story.name, exact: true, level: 1 })).toBeVisible({ timeout: 10_000 })
       await expect(storyRoot.getByText('live preview')).toBeVisible({ timeout: 10_000 })
 
       for (const errorText of UNEXPECTED_UI_ERRORS) {
