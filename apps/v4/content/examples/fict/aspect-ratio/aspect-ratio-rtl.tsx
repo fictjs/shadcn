@@ -13,7 +13,7 @@ export default function AspectRatioRtlExample() {
 
   return (
     <div class="grid gap-4">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <figure class="grid gap-2" dir={direction()}>
         <AspectRatio ratio={16 / 9} class="w-96 overflow-hidden rounded-md">
           <img class="h-full w-full object-cover grayscale dark:brightness-20" src="https://avatar.vercel.sh/shadcn1" alt="Photo" />

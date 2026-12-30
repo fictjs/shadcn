@@ -14,7 +14,7 @@ export default function ComboboxRtlExample() {
 
   return (
     <Field dir={text().dir} class="mx-auto w-full max-w-xs">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <FieldLabel>{text().label}</FieldLabel>
       <Combobox multiple autoHighlight defaultValue={['technology']}>
         <ComboboxChips><ComboboxValue>{values => <>{values.map(value => <ComboboxChip key={value} value={value}>{text().values[['technology', 'design', 'business'].indexOf(value)]}</ComboboxChip>)}<ComboboxChipsInput placeholder={text().placeholder} /></>}</ComboboxValue></ComboboxChips>

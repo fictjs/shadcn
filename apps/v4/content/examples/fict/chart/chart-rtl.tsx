@@ -14,6 +14,6 @@ export default function ChartRtlExample() {
   const data = () => values.map((value, index) => ({ label: text().months[index], value: value[0], secondaryValue: value[1] })).reverse()
 
   return (
-    <div class="grid gap-4"><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><ChartContainer dir={text().dir}><BarSparkline data={data} dir={text().dir} showGrid showAxis showTooltip primaryLabel={text().desktop} secondaryLabel={text().mobile} /><ChartLegend items={[{ label: text().desktop }, { label: text().mobile, colorClass: 'bg-primary/45' }]} /></ChartContainer></div>
+    <div class="grid gap-4"><select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><ChartContainer dir={text().dir}><BarSparkline data={data} dir={text().dir} showGrid showAxis showTooltip primaryLabel={text().desktop} secondaryLabel={text().mobile} /><ChartLegend items={[{ label: text().desktop }, { label: text().mobile, colorClass: 'bg-primary/45' }]} /></ChartContainer></div>
   )
 }

@@ -13,6 +13,6 @@ export default function TextareaRtlExample() {
   const text = () => translations[language]
 
   return (
-    <div class="grid gap-2" dir={text().dir}><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><Label for="feedback">{text().label}</Label><p class="text-sm text-muted-foreground">{text().description}</p><Textarea id="feedback" dir={text().dir} placeholder={text().placeholder} rows={4} /></div>
+    <div class="grid gap-2" dir={text().dir}><select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><Label for="feedback">{text().label}</Label><p class="text-sm text-muted-foreground">{text().description}</p><Textarea id="feedback" dir={text().dir} placeholder={text().placeholder} rows={4} /></div>
   )
 }

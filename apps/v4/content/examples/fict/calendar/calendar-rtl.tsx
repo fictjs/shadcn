@@ -14,7 +14,7 @@ export default function CalendarRtlExample() {
 
   return (
     <div class="grid gap-4">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof languages }}>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof languages }}>
         <option value="ar">Arabic (العربية)</option>
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>

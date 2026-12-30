@@ -25,6 +25,7 @@ export default function SwitchRtlExample() {
   return (
     <div class="grid gap-4">
       <select
+        aria-label="Preview language"
         value={language}
         onChange={event => {
           language = event.currentTarget.value as keyof typeof translations

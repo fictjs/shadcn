@@ -17,7 +17,7 @@ export default function BreadcrumbRtlExample() {
   const text = () => translations[language]
 
   return (
-    <div class="grid gap-4"><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
+    <div class="grid gap-4"><select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <Breadcrumb dir={direction()}><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="/">{text().home}</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator><DotIcon /></BreadcrumbSeparator><BreadcrumbItem><DropdownMenu><DropdownMenuTrigger asChild><button class="flex items-center gap-1">{text().components}<ChevronDownIcon /></button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>{text().documentation}</DropdownMenuItem><DropdownMenuItem>{text().themes}</DropdownMenuItem><DropdownMenuItem>{text().github}</DropdownMenuItem></DropdownMenuContent></DropdownMenu></BreadcrumbItem><BreadcrumbSeparator><DotIcon /></BreadcrumbSeparator><BreadcrumbItem><BreadcrumbPage>{text().breadcrumb}</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
     </div>
   )

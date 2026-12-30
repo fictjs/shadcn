@@ -12,6 +12,6 @@ export default function ToggleRtlExample() {
   const text = () => translations[language]
 
   return (
-    <div class="grid gap-4"><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><Toggle dir={text().dir} variant="outline" size="sm" aria-label="Toggle bookmark">{text().bookmark}</Toggle></div>
+    <div class="grid gap-4"><select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><Toggle dir={text().dir} variant="outline" size="sm" aria-label="Toggle bookmark">{text().bookmark}</Toggle></div>
   )
 }

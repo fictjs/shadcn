@@ -16,7 +16,7 @@ export default function DrawerRtlExample() {
 
   return (
     <div class="grid gap-4">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <Drawer>
         <DrawerTrigger asChild><Button variant="outline">{text().trigger}</Button></DrawerTrigger>
         <DrawerContent dir={text().dir} data-lang={text().dir === 'rtl' ? language : undefined}>

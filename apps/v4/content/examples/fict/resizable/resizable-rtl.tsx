@@ -13,7 +13,7 @@ export default function ResizableRtlExample() {
 
   return (
     <div class="grid gap-4">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}>
         <option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option>
       </select>
       <ResizablePanelGroup dir={text().dir} direction="horizontal" class="max-w-md">
