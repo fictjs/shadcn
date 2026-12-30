@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
+import { defaultPresets } from '../packages/styles/src/preset'
+import {
+  registryBaseConfigSchema, configJsonSchema, registryResolvedItemsTreeSchema, searchResultsSchema, rawConfigSchema,
+} from '../packages/registry/src/schema'
 import {
   registryChunkSchema, registryItemSchema, registrySchema, type Registry,
 } from '../packages/registry/src/schema'
@@ -35,4 +39,29 @@ it('validates every published website item including the destination of each exa
     expect(item.name).toBe(name)
     if (item.type === 'registry:example') expect(item.files?.[0].target).toBe('src/examples/' + name + '.tsx')
   }
+})
+
+it('keeps overrides sparse while defaulting complete portable workspace settings', () => {
+  const config = { style: 'nova', aliases: { components: '@/components' }, tailwind: { baseColor: 'neutral' } }
+  expect(registryBaseConfigSchema.parse(config)).toEqual(config)
+  expect(rawConfigSchema.safeParse(config).success).toBe(false)
+  const complete = rawConfigSchema.parse({
+    ...config, aliases: { ...config.aliases, utils: '@/lib/utils' }, tailwind: { ...config.tailwind, css: 'style.css' },
+  })
+  expect(complete).toMatchObject({ tsx: true, rsc: false, tailwind: { cssVariables: true } })
+  expect(registryItemSchema.safeParse({ type: 'registry:base', name: 'wrong', config: { menuColor: 'unknown' } }).success).toBe(false)
+})
+
+it('validates presets, resolved installation trees and search pages', () => {
+  const presets = Object.entries(defaultPresets).map(([name, preset]) => ({ name, base: 'fict', ...preset }))
+  expect(configJsonSchema.parse({ presets }).presets).toEqual(presets)
+  expect(registryResolvedItemsTreeSchema.parse({ dependencies: ['cn'] })).toEqual({ dependencies: ['cn'] })
+  expect(registryResolvedItemsTreeSchema.safeParse({ fonts: [{ name: 'inter' }] }).success).toBe(false)
+  const result = {
+    items: [{ registry: '@demo', name: 'card', addCommandArgument: '@demo/card' }],
+    pagination: { total: 1, limit: 1, offset: 0, hasMore: false },
+    errors: [{ registry: '@unavailable', message: 'offline' }],
+  }
+  expect(searchResultsSchema.parse(result)).toEqual(result)
+  expect(searchResultsSchema.safeParse({ ...result, pagination: { ...result.pagination, offset: -1 } }).success).toBe(false)
 })
