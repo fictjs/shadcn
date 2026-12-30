@@ -51,7 +51,20 @@ Follow the manual steps for [direction](/docs/components/fict/direction).
 ## Usage
 
 ```tsx
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
+
+export default function TooltipExample() {
+  return (
+    <TooltipProvider delayDuration={300}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button type="button">Save draft</button>
+        </TooltipTrigger>
+        <TooltipContent side="top">Save without publishing</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}
 ```
 
 ## Examples
@@ -75,3 +88,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 ### Example
 
 <ComponentPreview name="tooltip-example" />
+
+## API Reference
+
+- Every `Tooltip` needs a `TooltipProvider` ancestor, including during server rendering. Multiple tooltips can share one provider. The Fict wrapper defaults `delayDuration` to zero.
+- Use `asChild` for a focusable trigger. Keep the trigger label meaningful without the hint. Press Escape to dismiss the tooltip.

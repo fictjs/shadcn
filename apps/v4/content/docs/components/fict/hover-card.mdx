@@ -51,7 +51,18 @@ Follow the manual steps for [direction](/docs/components/fict/direction).
 ## Usage
 
 ```tsx
-import { HoverCard, HoverCardContent, HoverCardTriggerEl } from "@/components/ui/hover-card"
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card"
+
+export default function HoverCardExample() {
+  return (
+    <HoverCard openDelay={200} closeDelay={120}>
+      <HoverCardTrigger asChild>
+        <a href="/team">Engineering team</a>
+      </HoverCardTrigger>
+      <HoverCardContent>Maintainers of the component library.</HoverCardContent>
+    </HoverCard>
+  )
+}
 ```
 
 ## Examples
@@ -67,3 +78,8 @@ import { HoverCard, HoverCardContent, HoverCardTriggerEl } from "@/components/ui
 ### Example
 
 <ComponentPreview name="hover-card-example" />
+
+## API Reference
+
+- `openDelay` and `closeDelay` are measured in milliseconds. `HoverCardTriggerEl` is an alias for `HoverCardTrigger`.
+- Use `HoverCardContent` for optional context. Keep essential actions available through the trigger itself.

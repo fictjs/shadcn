@@ -53,14 +53,28 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ```tsx
 import {
   Sheet,
-  SheetClose,
+  SheetTrigger,
   SheetContent,
-  SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
+  SheetDescription,
+  SheetClose,
 } from "@/components/ui/sheet"
+
+export default function SheetExample() {
+  return (
+    <Sheet>
+      <SheetTrigger>Review items</SheetTrigger>
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>Your cart</SheetTitle>
+          <SheetDescription>Two items are ready to order.</SheetDescription>
+        </SheetHeader>
+        <SheetClose>Continue shopping</SheetClose>
+      </SheetContent>
+    </Sheet>
+  )
+}
 ```
 
 ## Examples
@@ -80,3 +94,8 @@ import {
 ### Example
 
 <ComponentPreview name="sheet-example" />
+
+## API Reference
+
+- `side` on `SheetContent` accepts `top`, `right`, `bottom` and `left`. It defaults to `right`.
+- Use `open` with `onOpenChange` for a controlled sheet. `SheetContent` accepts `container` and `portalled` for the portal.

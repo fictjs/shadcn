@@ -45,7 +45,31 @@ Follow the manual steps for [toast](/docs/components/fict/toast).
 ## Usage
 
 ```tsx
-import { SonnerProvider, SonnerViewport, useSonner } from "@/components/ui/sonner"
+import { Button } from '@/components/ui/button'
+import { SonnerProvider, SonnerViewport, useSonner } from '@/components/ui/sonner'
+
+function ToastButton() {
+  const { show } = useSonner()
+
+  const showToast = () => {
+    show({
+      title: 'Event has been created',
+      description: 'Sunday, December 03, 2023 at 9:00 AM',
+      action: { label: 'Undo' },
+    })
+  }
+
+  return <Button variant="outline" onClick={showToast}>Show Toast</Button>
+}
+
+export default function SonnerDemoExample() {
+  return (
+    <SonnerProvider>
+      <ToastButton />
+      <SonnerViewport />
+    </SonnerProvider>
+  )
+}
 ```
 
 ## Examples
@@ -69,3 +93,8 @@ import { SonnerProvider, SonnerViewport, useSonner } from "@/components/ui/sonne
 ### Example
 
 <ComponentPreview name="sonner-example" />
+
+## API Reference
+
+- `SonnerProvider` and `SonnerViewport` share the Fict toast manager. Call `useSonner` in a child of the provider.
+- Pass `title`, `description` and an optional `action` to `show`. Keep one viewport for each independently managed region.

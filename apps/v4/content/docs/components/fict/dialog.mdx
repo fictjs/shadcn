@@ -51,7 +51,30 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "@/components/ui/dialog"
+
+export default function DialogExample() {
+  return (
+    <Dialog>
+      <DialogTrigger>View details</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Deployment details</DialogTitle>
+          <DialogDescription>All checks passed.</DialogDescription>
+        </DialogHeader>
+        <DialogClose>Done</DialogClose>
+      </DialogContent>
+    </Dialog>
+  )
+}
 ```
 
 ## Examples
@@ -79,3 +102,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 ### Example
 
 <ComponentPreview name="dialog-example" />
+
+## API Reference
+
+- Control visibility with `open` and `onOpenChange` or use `defaultOpen` for the initial state.
+- `DialogContent` uses a portal by default. Set `container` to choose its host or `portalled={false}` for inline rendering.
+- Use `closeLabel` for a localized close button. Provide a visible `DialogClose` action if hiding the default button.

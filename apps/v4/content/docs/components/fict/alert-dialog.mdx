@@ -51,7 +51,35 @@ Follow the manual steps for [button](/docs/components/fict/button).
 ## Usage
 
 ```tsx
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog"
+
+export default function AlertDialogExample() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger>Discard changes</AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Discard this draft?</AlertDialogTitle>
+          <AlertDialogDescription>Unsaved edits will be lost.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep editing</AlertDialogCancel>
+          <AlertDialogAction>Discard</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
 ```
 
 ## Examples
@@ -83,3 +111,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 ### Example
 
 <ComponentPreview name="alert-dialog-example" />
+
+## API Reference
+
+- Use `AlertDialogTitle` to identify the decision and `AlertDialogDescription` to explain its consequences.
+- Keep `AlertDialogCancel` available as a safe exit. Attach the confirmed action to `AlertDialogAction`.

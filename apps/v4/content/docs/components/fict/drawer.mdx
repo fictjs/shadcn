@@ -49,14 +49,29 @@ Follow the manual steps for [sheet](/docs/components/fict/sheet).
 ```tsx
 import {
   Drawer,
-  DrawerClose,
+  DrawerTrigger,
   DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
 } from "@/components/ui/drawer"
+
+export default function DrawerExample() {
+  return (
+    <Drawer direction="bottom">
+      <DrawerTrigger>Delivery options</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Delivery</DrawerTitle>
+          <DrawerDescription>Collect in store or ship to your address.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter><DrawerClose>Done</DrawerClose></DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
 ```
 
 ## Examples
@@ -96,3 +111,9 @@ import {
 ### Example
 
 <ComponentPreview name="drawer-example" />
+
+## API Reference
+
+- `direction` is the edge the drawer opens from. It defaults to `bottom`.
+- Use `snapPoints` for intermediate stops. Pair `activeSnapPoint` with `onSnapPointChange` for a controlled position.
+- `handleOnly` limits dragging to the handle. Keep a `DrawerClose` button for keyboard and pointer users.
