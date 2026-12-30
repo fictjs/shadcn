@@ -1,6 +1,18 @@
 import { expect } from '@playwright/test'
 
 export async function checkPickerPresets(page, mount) {
+  await mount('date-picker-input')
+  const input = page.getByRole('textbox', { name: 'Subscription Date' })
+  await input.fill('2024-02-29')
+  await input.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-expanded', 'true')
+  const selected = page.locator('[data-date="2024-02-29"]')
+  await expect(selected).toHaveAttribute('aria-selected', 'true')
+  await expect(selected).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('Enter')
+  await expect(input).toHaveValue('February 28, 2024')
+  await expect(input).toHaveAttribute('aria-expanded', 'false')
   await mount('date-picker-with-presets')
   const trigger = page.locator('[data-slot=date-picker]')
   await expect(trigger).toHaveText('Pick a date')

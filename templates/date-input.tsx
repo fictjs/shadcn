@@ -31,7 +31,7 @@ export type DateInputProps = Omit<JSX.IntrinsicElements['input'], 'type' | 'valu
 export function DateInput(props: DateInputProps) {
   const {
     class: classProp, className = classProp, onValueChange, onDateChange, formatDate, referenceDate, defaultValue, triggerLabel,
-    value, onInput, disabled, readOnly, ...rest
+    value, onInput, onKeyDown, disabled, readOnly, ...rest
   } = props
   const open = createSignal(false)
   const text = createSignal(untrack(() => props.defaultValue ?? ''))
@@ -60,6 +60,13 @@ export function DateInput(props: DateInputProps) {
       <Input
         type="text" disabled={disabled} readOnly={readOnly} class={cn('pe-10', className)}
         value={current()} aria-invalid={current().length > 0 && !parsed()}
+        aria-haspopup="dialog" aria-expanded={open()}
+        onKeyDown={event => {
+          onKeyDown?.(event)
+          if (event.defaultPrevented || event.isComposing || event.key !== 'ArrowDown' || disabled || readOnly) return
+          event.preventDefault()
+          toggle(true)
+        }}
         onInput={event => {
           onInput?.(event)
           if (!event.defaultPrevented) change(event.currentTarget.value)

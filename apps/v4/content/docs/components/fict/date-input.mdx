@@ -63,3 +63,9 @@ export default function DateInputDemo() {
   )
 }
 ```
+
+## API Reference
+
+- Use `value` and `onValueChange` for controlled text or `defaultValue` for an initial value. `onDateChange` receives the parsed local date, or `undefined` for empty or invalid input.
+- `parseDateInput(text, referenceDate)` accepts an ISO calendar date or a complete English phrase. Set `referenceDate` to make relative expressions predictable. `formatDate` controls the text inserted by calendar selection.
+- Press Arrow Down in an editable input to open the calendar. Use arrow keys to move between days, Enter to select and Escape to dismiss. Set `triggerLabel` to translate the button label.
