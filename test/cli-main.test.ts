@@ -7,7 +7,6 @@ const mocked = vi.hoisted(() => ({
   runUpdate: vi.fn(),
   runRemove: vi.fn(),
   runDoctor: vi.fn(),
-  runList: vi.fn(),
   runListFromRegistry: vi.fn(),
   runSearchFromRegistry: vi.fn(),
   runBlocksInstall: vi.fn(),
@@ -21,7 +20,6 @@ vi.mock('../src/commands/update', () => ({ runUpdate: mocked.runUpdate }))
 vi.mock('../src/commands/remove', () => ({ runRemove: mocked.runRemove }))
 vi.mock('../src/commands/doctor', () => ({ runDoctor: mocked.runDoctor }))
 vi.mock('../src/commands/list', () => ({
-  runList: mocked.runList,
   runListFromRegistry: mocked.runListFromRegistry,
 }))
 vi.mock('../src/commands/search', () => ({ runSearchFromRegistry: mocked.runSearchFromRegistry }))
@@ -37,7 +35,6 @@ describe('CLI main command routing', () => {
     vi.clearAllMocks()
     mocked.runDiff.mockResolvedValue({ changed: [], patches: [] })
     mocked.runDoctor.mockResolvedValue({ ok: true, issues: [] })
-    mocked.runList.mockReturnValue('builtin-list-output')
     mocked.runListFromRegistry.mockResolvedValue('remote-list-output')
     mocked.runSearchFromRegistry.mockResolvedValue('remote-search-output')
     process.exitCode = undefined
@@ -63,6 +60,17 @@ describe('CLI main command routing', () => {
     expect(mocked.runAdd).toHaveBeenCalledWith({
       components: [], all: true, overwrite: true, skipInstall: false, dryRun: true,
     })
+  })
+
+  it('routes a project path before or after the command without changing process state', async () => {
+    const cwd = process.cwd()
+    await main(['node', 'fictcn', '-c', './one', 'init', '--dry-run'])
+    await main(['node', 'fictcn', 'add', 'select-example', '--cwd', './two', '--skip-install'])
+    await main(['node', 'fictcn', 'blocks', 'add', 'login-01', '-c', './three'])
+    expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({ cwd: './one' }))
+    expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ cwd: './two' }))
+    expect(mocked.runBlocksInstall).toHaveBeenCalledWith(expect.objectContaining({ cwd: './three' }))
+    expect(process.cwd()).toBe(cwd)
   })
 
   it('routes init and update command flags', async () => {
@@ -204,17 +212,17 @@ describe('CLI main command routing', () => {
     logSpy.mockRestore()
   })
 
-  it('routes blocks list and theme list through builtin listing', async () => {
-    mocked.runList
-      .mockReturnValueOnce('block-list-output')
-      .mockReturnValueOnce('theme-list-output')
+  it('routes blocks list and theme list through the same project registry as add', async () => {
+    mocked.runListFromRegistry
+      .mockResolvedValueOnce('block-list-output')
+      .mockResolvedValueOnce('theme-list-output')
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
 
     await main(['node', 'fictcn', 'blocks', 'list'])
     await main(['node', 'fictcn', 'theme', 'list'])
 
-    expect(mocked.runList).toHaveBeenNthCalledWith(1, { type: 'blocks' })
-    expect(mocked.runList).toHaveBeenNthCalledWith(2, { type: 'themes' })
+    expect(mocked.runListFromRegistry).toHaveBeenNthCalledWith(1, { type: 'blocks' })
+    expect(mocked.runListFromRegistry).toHaveBeenNthCalledWith(2, { type: 'themes' })
     expect(logSpy).toHaveBeenNthCalledWith(1, 'block-list-output')
     expect(logSpy).toHaveBeenNthCalledWith(2, 'theme-list-output')
     logSpy.mockRestore()

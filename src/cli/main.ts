@@ -6,7 +6,7 @@ import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
 import { runDoctor } from '../commands/doctor'
 import { runInit } from '../commands/init'
-import { runList, runListFromRegistry } from '../commands/list'
+import { runListFromRegistry } from '../commands/list'
 import { runRemove } from '../commands/remove'
 import { runSearchFromRegistry } from '../commands/search'
 import { runThemeApply } from '../commands/theme'
@@ -14,11 +14,16 @@ import { runUpdate } from '../commands/update'
 
 export async function main(argv: string[]): Promise<void> {
   const program = new Command()
+  const location = (): { cwd?: string } => {
+    const { cwd } = program.opts<{ cwd?: string }>()
+    return cwd ? { cwd } : {}
+  }
 
   program
     .name('fictcn')
     .description('Fict shadcn-style code distribution CLI')
     .version(packageJson.version)
+    .option('-c, --cwd <cwd>', 'Use a different project directory')
 
   program
     .command('init')
@@ -28,6 +33,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--dry-run', 'Preview changes without writing files')
     .action(async options => {
       await runInit({
+        ...location(),
         force: Boolean(options.force),
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),
@@ -44,6 +50,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--dry-run', 'Preview changes without writing files')
     .action(async (components: string[], options) => {
       await runAdd({
+        ...location(),
         components,
         ...(options.all ? { all: true } : {}),
         overwrite: Boolean(options.overwrite),
@@ -54,10 +61,10 @@ export async function main(argv: string[]): Promise<void> {
 
   program
     .command('diff')
-    .description('Show local file differences against the builtin registry')
+    .description('Show local file differences against the configured registry')
     .argument('[entries...]', 'Optional registry entry names (components/blocks/themes)')
     .action(async (entries?: string[]) => {
-      const result = await runDiff({ components: entries })
+      const result = await runDiff({ ...location(), components: entries })
       if (result.patches.length === 0) {
         console.log('No registry drift detected.')
         return
@@ -67,13 +74,14 @@ export async function main(argv: string[]): Promise<void> {
 
   program
     .command('update')
-    .description('Update installed registry entries from the builtin registry')
+    .description('Update installed registry entries from the configured registry')
     .argument('[entries...]', 'Optional registry entry names (components/blocks/themes)')
     .option('--force', 'Override local file changes')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
     .action(async (entries: string[] | undefined, options) => {
       await runUpdate({
+        ...location(),
         components: entries,
         force: Boolean(options.force),
         skipInstall: Boolean(options.skipInstall),
@@ -90,6 +98,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--dry-run', 'Preview changes without deleting files')
     .action(async (entries: string[], options) => {
       await runRemove({
+        ...location(),
         entries,
         force: Boolean(options.force),
         dryRun: Boolean(options.dryRun),
@@ -100,7 +109,7 @@ export async function main(argv: string[]): Promise<void> {
     .command('doctor')
     .description('Validate project setup and dependency health')
     .action(async () => {
-      const result = await runDoctor()
+      const result = await runDoctor(location().cwd)
       if (!result.ok) {
         process.exitCode = 1
       }
@@ -118,6 +127,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--json', 'Output as JSON')
     .action(async options => {
       const output = await runListFromRegistry({
+        ...location(),
         json: Boolean(options.json),
         type: options.type,
         registry: options.registry,
@@ -132,12 +142,13 @@ export async function main(argv: string[]): Promise<void> {
     .option('--registry <registry>', 'Registry source (`builtin` or URL to remote registry)')
     .action(async (query, options) => {
       const output = await runSearchFromRegistry(query, {
+        ...location(),
         registry: options.registry,
       })
       console.log(output.length === 0 ? 'No registry entries matched the query.' : output)
     })
 
-  const blocks = program.command('blocks').description('Manage built-in blocks')
+  const blocks = program.command('blocks').description('Manage registry blocks')
 
   blocks
     .command('add')
@@ -148,6 +159,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--dry-run', 'Preview changes without writing files')
     .action(async (blockNames: string[], options) => {
       await runBlocksInstall({
+        ...location(),
         blocks: blockNames,
         overwrite: Boolean(options.overwrite),
         skipInstall: Boolean(options.skipInstall),
@@ -158,11 +170,11 @@ export async function main(argv: string[]): Promise<void> {
   blocks
     .command('list')
     .description('List available blocks')
-    .action(() => {
-      console.log(runList({ type: 'blocks' }))
+    .action(async () => {
+      console.log(await runListFromRegistry({ ...location(), type: 'blocks' }))
     })
 
-  const theme = program.command('theme').description('Manage built-in themes')
+  const theme = program.command('theme').description('Manage registry themes')
 
   theme
     .command('apply')
@@ -172,6 +184,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--dry-run', 'Preview changes without writing files')
     .action(async (themes: string[], options) => {
       await runThemeApply({
+        ...location(),
         themes,
         overwrite: Boolean(options.overwrite),
         dryRun: Boolean(options.dryRun),
@@ -181,8 +194,8 @@ export async function main(argv: string[]): Promise<void> {
   theme
     .command('list')
     .description('List available themes')
-    .action(() => {
-      console.log(runList({ type: 'themes' }))
+    .action(async () => {
+      console.log(await runListFromRegistry({ ...location(), type: 'themes' }))
     })
 
   await program.parseAsync(argv)
