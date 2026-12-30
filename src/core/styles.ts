@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
+import { mapStyleGroups } from '../../packages/styles/src/markers'
 import catalog from '../../packages/styles/src/catalog.json'
 import type { StyleName, StyleMap } from '../../packages/styles/src'
 import type { FictcnStyle } from './types'
@@ -27,14 +28,8 @@ function styleMap(style: StyleName): StyleMap {
   return map
 }
 
-// A style group is a separate literal starting with its cn-* marker. The
-// remaining utilities in that literal are the original Fict defaults. Keep
-// structural classes and consumer overrides in their own cn() arguments.
 export function renderStyleGroups(source: string, style: FictcnStyle): string {
   if (style === 'tailwind-css-vars' || !source.includes('cn-')) return source
   const map = styleMap(style)
-  return source.replace(/(["'])(cn-[\w-]+)(?: [^"'\\\r\n]*)?\1/g, (original, _quote, key: keyof StyleMap) => {
-    const classes = map[key]
-    return classes === undefined ? original : JSON.stringify(classes)
-  })
+  return mapStyleGroups(source, key => JSON.stringify(map[key]))
 }
