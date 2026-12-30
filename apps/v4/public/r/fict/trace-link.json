@@ -5,12 +5,13 @@
   "description": "Expandable activity traces with running, pending and error states example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/trace-link.tsx",
-      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceLinkExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <a href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Reviewed the component registry</TraceTitle></TraceLine>\n      </a>\n      <a href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Read the Fict documentation</TraceTitle></TraceLine>\n      </a>\n    </Trace>\n  )\n}\n",
+      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\nimport { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GlobeIcon } from '@/lib/example-icons'\n\nexport default function TraceLinkExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <a href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine>\n          <TraceIcon>\n            <FileTextIcon />\n          </TraceIcon>\n          <TraceTitle>Reviewed the component registry</TraceTitle>\n          <TraceIcon>\n            <ChevronRightIcon class=\"rtl:-scale-x-100\" />\n          </TraceIcon>\n        </TraceLine>\n      </a>\n      <a href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\" class=\"hover:underline\">\n        <TraceLine>\n          <TraceIcon>\n            <GlobeIcon />\n          </TraceIcon>\n          <TraceTitle>Read the Fict documentation</TraceTitle>\n          <TraceIcon>\n            <ArrowUpRightIcon />\n          </TraceIcon>\n          <span class=\"sr-only\"> (opens in a new tab)</span>\n        </TraceLine>\n      </a>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/trace-link.tsx"
     }

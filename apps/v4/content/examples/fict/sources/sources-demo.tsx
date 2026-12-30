@@ -3,15 +3,26 @@ import { useChat, getMessageText } from '@/lib/hooks/use-chat'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+import { ArrowUpRightIcon, GlobeIcon } from '@/lib/example-icons'
 
-const question = "Where can I find Fict components?"
-const script = createChat().user(question).assistant(({ writer }) => {
-  writer.text('Start with the Fict docs and the shadcn registry.')
-  writer.sourceUrl({ url: 'https://fictjs.com', title: 'Fict docs' })
-  writer.sourceUrl({ url: 'https://github.com/fictjs/shadcn', title: 'Fict shadcn' })
-  writer.sourceUrl({ url: 'https://fictjs.com', title: 'Fict docs' })
-})
+const question = 'Where can I find Fict components?'
+const script = createChat()
+  .user(question)
+  .assistant(({ writer }) => {
+    writer.text('Start with the Fict docs and the shadcn registry.')
+    writer.sourceUrl({ url: 'https://fictjs.com', title: 'Fict docs' })
+    writer.sourceUrl({ url: 'https://github.com/fictjs/shadcn', title: 'Fict shadcn' })
+    writer.sourceUrl({ url: 'https://fictjs.com', title: 'Fict docs' })
+  })
 
 export default function SourcesDemoExample() {
   const chat = useChat({
@@ -37,7 +48,11 @@ export default function SourcesDemoExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">
@@ -45,15 +60,28 @@ export default function SourcesDemoExample() {
           <Trace class="max-w-md">
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Used {sources().length} sources</TraceTitle></TraceLine>
+                <TraceLine>
+                  <TraceIcon>
+                    <GlobeIcon />
+                  </TraceIcon>
+                  <TraceTitle>Used {sources().length} sources</TraceTitle>
+                </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <Trace>
                   {sources().map(source => (
                     <a key={source.url} href={source.url} target="_blank" rel="noreferrer" class="hover:underline">
                       <TraceLine>
-                        <TraceTitle>{source.title || source.url}<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
-                        <TraceIcon>↗</TraceIcon>
+                        <TraceIcon>
+                          <GlobeIcon />
+                        </TraceIcon>
+                        <TraceTitle>
+                          {source.title || source.url}
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </TraceTitle>
+                        <TraceIcon>
+                          <ArrowUpRightIcon />
+                        </TraceIcon>
                       </TraceLine>
                     </a>
                   ))}

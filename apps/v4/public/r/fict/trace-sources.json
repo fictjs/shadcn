@@ -5,12 +5,13 @@
   "description": "Expandable activity traces with running, pending and error states example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/trace-sources.tsx",
-      "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceSourcesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Read 2 sources</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <a class=\"block underline\" href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\">Fict documentation ↗</a>\n          <a class=\"block underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\">Fict shadcn source ↗</a>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "content": "import {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from '@/components/ui/trace'\nimport { ArrowUpRightIcon, GlobeIcon } from '@/lib/example-icons'\n\nexport default function TraceSourcesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine>\n            <TraceIcon>\n              <GlobeIcon />\n            </TraceIcon>\n            <TraceTitle>Read 2 sources</TraceTitle>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <a class=\"block underline\" href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\">\n            <TraceLine>\n              <TraceIcon>\n                <GlobeIcon />\n              </TraceIcon>\n              <TraceTitle>Fict documentation</TraceTitle>\n              <TraceIcon>\n                <ArrowUpRightIcon />\n              </TraceIcon>\n              <span class=\"sr-only\"> (opens in a new tab)</span>\n            </TraceLine>\n          </a>\n          <a class=\"block underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\">\n            <TraceLine>\n              <TraceIcon>\n                <GlobeIcon />\n              </TraceIcon>\n              <TraceTitle>Fict shadcn source</TraceTitle>\n              <TraceIcon>\n                <ArrowUpRightIcon />\n              </TraceIcon>\n              <span class=\"sr-only\"> (opens in a new tab)</span>\n            </TraceLine>\n          </a>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/trace-sources.tsx"
     }
