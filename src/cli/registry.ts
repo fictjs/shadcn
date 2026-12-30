@@ -4,6 +4,21 @@ import type { Command } from 'commander'
 export function registerRegistry(program: Command) {
   const registry = program.command('registry').description('Validate and distribute a custom Fict registry')
   const cwd = () => path.resolve(program.opts<{ cwd?: string }>().cwd ?? process.cwd())
+  for (const parent of [program, registry]) {
+    parent.command('build')
+      .description('Build registry item manifests, catalog and index')
+      .argument('[registry]', 'Registry source', 'registry.json')
+      .option('-o, --output <path>', 'Output directory', 'public/r')
+      .option('-v, --verbose', 'List all generated files')
+      .option('--dry-run', 'Check inputs and outputs without writing')
+      .action(async (registryFile, options) => {
+        const { buildRegistry } = await import('../../packages/registry/src/build')
+        const result = await buildRegistry({ cwd: cwd(), registryFile, outputDir: options.output, dryRun: options.dryRun })
+        console.log(`${options.dryRun ? 'Would build' : 'Built'} ${result.items} items in ${result.outputDir}`)
+        if (options.verbose) for (const file of result.files) console.log('  - ' + path.relative(cwd(), file))
+      })
+  }
+
   registry.command('validate')
     .description('Check a local registry, includes, targets and dependencies')
     .argument('[registry]', 'Registry source', 'registry.json')

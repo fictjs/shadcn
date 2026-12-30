@@ -71,6 +71,7 @@ interface RemoteRegistryEntry {
 }
 
 interface RemoteRegistryContainer {
+  $schema?: unknown
   entries?: unknown
   items?: unknown
 }
@@ -241,7 +242,7 @@ async function fetchRemoteRegistryEntries(source: string, options: RegistryDatas
 
 async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
   const now = Date.now()
-  const cached = remoteRegistryCache.get(url)
+  const cached = url.startsWith('file:') ? undefined : remoteRegistryCache.get(url)
   const rawEntries =
     cached && cached.expiresAt > now ? cached.entries : await fetchAndCacheRemoteRegistryEntries(url)
 
@@ -344,7 +345,12 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
     return container.entries as RemoteRegistryEntry[]
   }
   if (Array.isArray(container.items)) {
-    return container.items as RemoteRegistryEntry[]
+    const items = container.items as RemoteRegistryEntry[]
+    if (container.$schema !== 'https://ui.shadcn.com/schema/registry.json') return items
+    // Standard build catalogs describe author-side file paths. Only item
+    // manifests contain distributable contents and install destinations.
+    return items.map(entry => Array.isArray(entry?.files) && entry.files.some(file => file?.content === undefined)
+      ? { ...entry, files: undefined } : entry)
   }
 
   throw new Error('Remote registry payload must provide an "entries" or "items" array.')
@@ -569,7 +575,7 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
 
 async function readRemoteRegistryFile(sourcePath: string, registryUrl: string): Promise<string> {
   const fileUrl = resolveRemoteFileUrl(sourcePath, registryUrl)
-  const cached = remoteRegistryFileCache.get(fileUrl)
+  const cached = fileUrl.startsWith('file:') ? undefined : remoteRegistryFileCache.get(fileUrl)
   const now = Date.now()
   if (cached && cached.expiresAt > now) {
     return cached.content

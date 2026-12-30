@@ -1,0 +1,69 @@
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import { afterEach, beforeEach, expect, it } from 'vitest'
+
+import { buildRegistry, registryItemSchema, registrySchema } from '../packages/registry/src'
+import { runAdd, runDiff, runUpdate, runView } from '../src'
+import { main } from '../src/cli/main'
+
+let cwd: string
+const root = { name: 'shop', homepage: 'https://example.org' }
+async function put(name: string, content: string | object) {
+  const file = path.join(cwd, name)
+  await mkdir(path.dirname(file), { recursive: true })
+  await writeFile(file, typeof content === 'string' ? content : JSON.stringify(content))
+}
+const read = (file: string) => readFile(path.join(cwd, file), 'utf8')
+beforeEach(async () => { cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-build-')) })
+afterEach(async () => { await rm(cwd, { recursive: true, force: true }) })
+
+it.each(['index', 'registry'])('builds and consumes nested manifests through %s.json', async index => {
+  await put('registry.json', { ...root, include: ['ui/registry.json'], items: [{
+    name: 'addons/news', type: 'registry:item', registryDependencies: ['title'],
+    files: [{ type: 'registry:file', path: 'source.ts', target: '@lib/news.ts' }],
+  }] })
+  await put('source.ts', 'export const edition = 1')
+  await put('ui/registry.json', { items: [{
+    name: 'title', type: 'registry:ui', files: [{ type: 'registry:ui', path: 'title.tsx' }],
+  }] })
+  await put('ui/title.tsx', 'export const Title = () => <h1>News</h1>')
+  const args = ['node', 'fictcn', '-c', cwd, 'registry', 'build', '--output', 'out']
+  await main([...args, '--dry-run'])
+  expect(await readdir(cwd)).not.toContain('out')
+  await main(args)
+  const catalog = registrySchema.parse(JSON.parse(await read('out/registry.json')))
+  expect(catalog.include).toBeUndefined()
+  expect(catalog.items[1].files).toEqual([{ path: 'ui/title.tsx', type: 'registry:ui' }])
+  const manifest = registryItemSchema.parse(JSON.parse(await read('out/addons/news.json')))
+  expect(manifest.files?.[0].content).toBe('export const edition = 1')
+  const project = path.join(cwd, 'consumer')
+  const registry = pathToFileURL(path.join(cwd, 'out', index + '.json')).href
+  await put('consumer/package.json', '{}')
+  await put('consumer/fictcn.json', { registry, libDir: 'src/helpers' })
+  const items = ['addons/news']
+  const view = await runView({ cwd: project, items, dependencies: true })
+  expect(view.map(item => item.name)).toEqual(['title', 'addons/news'])
+  await runAdd({ cwd: project, components: items, skipInstall: true })
+  expect(await read('consumer/src/components/ui/title.tsx')).toContain('<h1>News</h1>')
+  expect(await read('consumer/src/helpers/news.ts')).toContain('edition = 1')
+  expect((await runDiff({ cwd: project })).changed).toEqual([])
+  await put('source.ts', 'export const edition = 2')
+  await main(['node', 'fictcn', 'build', 'registry.json', '-c', cwd, '-o', 'out'])
+  expect((await runDiff({ cwd: project })).changed).toEqual(items)
+  await runUpdate({ cwd: project, skipInstall: true })
+  expect(await read('consumer/src/helpers/news.ts')).toContain('edition = 2')
+})
+
+it('checks every output path and source before the first write', async () => {
+  const original = { ...root, items: [{ name: 'first', type: 'registry:lib' }] }
+  await put('registry.json', original)
+  await expect(buildRegistry({ cwd, outputDir: '.' })).rejects.toThrow('would replace a source')
+  await expect(buildRegistry({ cwd, outputDir: '../outside' })).rejects.toThrow('escapes project root')
+  expect(JSON.parse(await read('registry.json'))).toEqual(original)
+  expect(await readdir(cwd)).toEqual(['registry.json'])
+  await put('registry.json', { ...root, items: [...original.items, { name: 'first.json/child', type: 'registry:lib' }] })
+  await expect(buildRegistry({ cwd })).rejects.toThrow('also an output directory')
+  expect(await readdir(cwd)).toEqual(['registry.json'])
+})
