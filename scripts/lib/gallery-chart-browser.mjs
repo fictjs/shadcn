@@ -1,6 +1,18 @@
 import { expect } from '@playwright/test'
 
 export async function checkGalleryChart(page, mount) {
+  await mount('chart-demo')
+  const point = page.locator('[data-chart-point]').first()
+  for (const [device, value] of [['Desktop', '222'], ['Mobile', '150']]) {
+    const series = page.getByRole('button', { name: new RegExp(device) })
+    await series.click()
+    await expect(series).toHaveAttribute('aria-pressed', 'true')
+    await expect(point).toHaveAccessibleName('Apr 1, ' + device + ' ' + value)
+    await point.focus()
+    await expect(page.getByRole('tooltip')).toHaveText('Apr 1' + device + value)
+    await point.press('Escape')
+  }
+
   await mount('chart-example')
   const plots = page.locator('[data-chart-type]')
   await expect(plots).toHaveCount(6)

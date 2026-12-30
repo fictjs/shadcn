@@ -1894,8 +1894,10 @@ function wireDocCharts(): void {
       row.append(label, number)
       tooltip.append(row)
     }
-    addRow("Desktop", desktop)
-    if (mobile !== "0") addRow("Mobile", mobile)
+    const active = chart.closest(".doc-chart-demo-card")
+      ?.querySelector<HTMLButtonElement>('[data-doc-chart-series][aria-pressed="true"]')?.dataset.docChartSeries
+    if (active !== "mobile") addRow("Desktop", desktop)
+    if (active !== "desktop") addRow("Mobile", mobile)
     const rect = bar.getBoundingClientRect()
     tooltip.style.left = `${Math.round(rect.left + rect.width / 2 + 10)}px`
     tooltip.style.top = `${Math.round(rect.top + 10)}px`
@@ -1916,6 +1918,7 @@ function wireDocCharts(): void {
     const series = target.closest<HTMLButtonElement>("[data-doc-chart-series]")
     const card = series?.closest<HTMLElement>(".doc-chart-demo-card")
     if (!series || !card) return
+    hide(card)
     const key = series.dataset.docChartSeries === "mobile" ? "Mobile" : "Desktop"
     card.querySelectorAll<HTMLButtonElement>("[data-doc-chart-series]").forEach((button) => button.setAttribute("aria-pressed", button === series ? "true" : "false"))
     card.querySelectorAll<SVGRectElement>("[data-doc-chart-value-desktop]").forEach((bar) => {

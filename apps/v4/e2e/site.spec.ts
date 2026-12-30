@@ -1420,11 +1420,15 @@ test.describe("Fict shadcn website", () => {
     const firstBar = charts.nth(0).locator("[data-doc-chart-bar]").first()
     await firstBar.hover()
     await expect(charts.nth(0).getByRole("tooltip")).toContainText("Apr 1")
-    await expect(charts.nth(0).getByRole("tooltip")).toContainText("222")
+    const seriesTooltip = charts.nth(0).getByRole("tooltip")
+    await expect(seriesTooltip.locator("span")).toHaveText(["Desktop222"])
     const initialHeight = await firstBar.locator("rect").getAttribute("height")
     await demo.getByRole("button", { name: /Mobile/ }).click()
     await expect(demo.getByRole("button", { name: /Mobile/ })).toHaveAttribute("aria-pressed", "true")
     expect(await firstBar.locator("rect").getAttribute("height")).not.toBe(initialHeight)
+    await expect(seriesTooltip).toBeHidden()
+    await firstBar.hover()
+    await expect(seriesTooltip.locator("span")).toHaveText(["Mobile150"])
 
     for (let index = 1; index <= 5; index += 1) {
       await expect(charts.nth(index)).toHaveCSS("width", "509px")
