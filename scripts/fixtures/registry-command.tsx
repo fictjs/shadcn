@@ -10,7 +10,7 @@ export default function CommandFixture() {
   let search = $state('')
   return (
     <div>
-      <Command loop onValueChange={value => { selected = value }}>
+      <Command label="Search results" loop onValueChange={value => { selected = value }}>
         <CommandInput value={search} onValueChange={value => { search = value }} aria-label="Quick search" />
         <CommandList>
           <CommandEmpty>No items</CommandEmpty>
@@ -30,7 +30,7 @@ export default function CommandFixture() {
         <CommandTrigger>Quick menu</CommandTrigger>
         <CommandDialog title="Choose action">
           <CommandInput placeholder="Action" />
-          <CommandList><CommandItem onSelect={value => { selected = value }}>Run job</CommandItem></CommandList>
+          <CommandList aria-label="Available actions"><CommandItem onSelect={value => { selected = value }}>Run job</CommandItem></CommandList>
         </CommandDialog>
       </Command>
       <button type="button" onClick={() => { open = true }}>Standalone menu</button>

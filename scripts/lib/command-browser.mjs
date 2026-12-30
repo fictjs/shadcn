@@ -3,6 +3,7 @@ import { expect } from '@playwright/test'
 export async function checkCommand(page, mount, example) {
   await mount(example)
   const input = page.getByRole('combobox', { name: 'Quick search' })
+  await expect(page.getByRole('listbox')).toHaveAccessibleName('Search results')
   const active = page.getByRole('option', { selected: true })
   const output = page.locator('output')
   const search = page.locator('[data-slot="command-input-wrapper"] [data-slot="input-group-addon"] svg')
@@ -44,6 +45,7 @@ export async function checkCommand(page, mount, example) {
   const dialog = page.getByRole('dialog')
   await nested.click()
   await expect(dialog).toHaveAccessibleName('Choose action')
+  await expect(dialog.getByRole('listbox')).toHaveAccessibleName('Available actions')
   await expect(dialog.getByRole('combobox')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(dialog).toBeHidden()
@@ -53,6 +55,7 @@ export async function checkCommand(page, mount, example) {
   await standalone.click()
   await expect(indicator(dialog.getByRole('option', { name: /Profile/ }))).toBeHidden()
   await expect(dialog).toHaveAccessibleName('Jump to')
+  await expect(dialog.getByRole('listbox')).toHaveAccessibleName('Jump to')
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(standalone).toBeFocused()

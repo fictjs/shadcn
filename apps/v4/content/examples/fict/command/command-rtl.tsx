@@ -13,6 +13,7 @@ import { CalculatorIcon, CalendarIcon, CreditCardIcon, SettingsIcon, SmileIcon, 
 
 const translations = {
   ar: {
+    commands: 'الأوامر',
     dir: 'rtl',
     placeholder: 'اكتب أمرًا أو ابحث...',
     empty: 'لم يتم العثور على نتائج.',
@@ -21,6 +22,7 @@ const translations = {
     items: ['التقويم', 'البحث عن الرموز التعبيرية', 'الآلة الحاسبة', 'الملف الشخصي', 'الفوترة', 'الإعدادات'],
   },
   he: {
+    commands: 'פקודות',
     dir: 'rtl',
     placeholder: 'הקלד פקודה או חפש...',
     empty: 'לא נמצאו תוצאות.',
@@ -29,6 +31,7 @@ const translations = {
     items: ['לוח שנה', "חפש אמוג'י", 'מחשבון', 'פרופיל', 'חיוב', 'הגדרות'],
   },
   en: {
+    commands: 'Commands',
     dir: 'ltr',
     placeholder: 'Type a command or search...',
     empty: 'No results found.',
@@ -52,7 +55,7 @@ export default function CommandRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <Command dir={t.dir} class="w-full max-w-sm rounded-lg border">
+      <Command label={t.commands} dir={t.dir} class="w-full max-w-sm rounded-lg border">
         <CommandInput dir={t.dir} placeholder={t.placeholder} />
         <CommandList>
           <CommandEmpty>{t.empty}</CommandEmpty>

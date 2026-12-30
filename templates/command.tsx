@@ -21,12 +21,13 @@ type ItemProps = Omit<Button, 'onSelect' | 'value'> & {
   onSelect?: (value: string, event: MouseEvent) => void
 }
 
-function createScope(props: CommandOptions, id: string) {
+function createScope(props: CommandProps, id: string) {
   const model = createCommand(props)
   const open = createSignal(false)
   const listId = createSignal(id)
   let trigger: HTMLElement | undefined
   return {
+    label: () => props.label ?? props['aria-label'],
     model, open: () => open(), setOpen: (value: boolean) => open(value),
     listId: () => listId(), setListId: (value: string) => listId(value),
     show(node: HTMLElement) { trigger = node; open(true) },
@@ -72,7 +73,10 @@ type CommandDialogProps = Omit<Div, 'title'> & {
 export function CommandDialog(props: CommandDialogProps) {
   const outer = useContext(CommandContext)
   const id = useId()
-  const scope = untrack(() => outer ?? createScope({}, id()))
+  const scope = untrack(() => ({
+    ...(outer ?? createScope({}, id())),
+    label: () => props.title ?? props['aria-label'] ?? outer?.label(),
+  }))
   const { class: classProp, className = classProp, children, title, description = 'Search for a command to run.',
     showCloseButton = false, defaultOpen, open: controlledOpen, onOpenChange, modal = true, ...rest } = props
   if (untrack(() => defaultOpen === true)) scope.setOpen(true)
@@ -202,7 +206,8 @@ export function CommandList(props: Div & { renderEmptyState?: () => FictNode }) 
   const { id, class: classProp, className = classProp, children, renderEmptyState, ...rest } = props
   untrack(() => { if (id) scope.setListId(id) })
   return (
-    <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', 'cn-command-list', className)} {...rest}>
+    <div id={scope.listId()} role="listbox" aria-label={scope.label() ?? 'Commands'} data-slot="command-list"
+      class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', 'cn-command-list', className)} {...rest}>
       {children}
       {renderEmptyState ? <EmptyState render={renderEmptyState} /> : null}
     </div>
