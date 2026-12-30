@@ -8,6 +8,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   parseRegistryName, registryConfigSchema, resolveRegistryRequest,
 } from '../packages/registry/src'
+import { main } from '../src/cli/main'
 import { loadConfig, runAdd, runApply, runDiff, runInfo, runListFromRegistry, runRemove, runSearchFromRegistry, runUpdate, runView } from '../src'
 
 let cwd: string
@@ -125,4 +126,27 @@ it('keeps authenticated requests separate from the lock, errors, redirects and o
     server.close()
     await once(server, 'close')
   }
+})
+
+it('adds multiple registry templates to JSONC atomically and preserves existing definitions', async () => {
+  const initial = '{\r\n  // Custom library\r\n  "libDir": "utils",\r\n}\r\n'
+  await put('fictcn.json', initial)
+  const args = ['node', 'fictcn', '-c', cwd, 'registry', 'add', '--silent']
+  const team = '@team=https://one.example.com/{name}.json?lang=zh'
+  const local = '@local=file:///tmp/collection/{name}.json'
+  await main([...args, team, local, '--dry-run'])
+  await expect(main([...args, team, '@bad=file:///tmp/missing.json'])).rejects.toThrow('template')
+  expect(await read('fictcn.json')).toBe(initial)
+  await main([...args, team, local])
+  const changed = await read('fictcn.json')
+  expect(changed).toContain('// Custom library\r\n')
+  expect((await loadConfig(cwd)).registries).toEqual({
+    '@team': 'https://one.example.com/{name}.json?lang=zh', '@local': 'file:///tmp/collection/{name}.json',
+  })
+  await main([...args, team, '@local', '@fict'])
+  const replace = team.replace('one.example', 'two.example')
+  await expect(main([...args, replace])).rejects.toThrow('--force')
+  expect(await read('fictcn.json')).toBe(changed)
+  await main([...args, replace, '--force'])
+  expect(await read('fictcn.json')).toContain('two.example')
 })

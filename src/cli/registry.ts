@@ -19,6 +19,20 @@ export function registerRegistry(program: Command) {
       })
   }
 
+  registry.command('add')
+    .description('Configure project registries using @namespace=url')
+    .argument('<registries...>', 'For example, @team=https://example.org/r/{name}.json')
+    .option('-f, --force', 'Replace an existing registry definition')
+    .option('-s, --silent', 'Mute output')
+    .option('--dry-run', 'Validate without changing the project')
+    .action(async (registries, options) => {
+      const { runRegistryAdd } = await import('../commands/registry-add')
+      const changes = await runRegistryAdd({ ...options, cwd: cwd(), registries })
+      if (!options.silent) console.log(changes.length
+        ? (options.dryRun ? 'Would configure ' : 'Configured ') + changes.join(', ')
+        : 'All registries are already configured.')
+    })
+
   registry.command('validate')
     .description('Check a local registry, includes, targets and dependencies')
     .argument('[registry]', 'Registry source', 'registry.json')

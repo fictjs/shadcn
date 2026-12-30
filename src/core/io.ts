@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { parse, type ParseError } from 'jsonc-parser'
+import { applyEdits, modify, parse, type ParseError } from 'jsonc-parser'
 
 import { resolvePathWithinRoot } from '../../packages/registry/src/paths'
 import type { WriteFileResult } from './types'
@@ -65,6 +65,15 @@ export async function readJsoncFile<T>(targetPath: string): Promise<T> {
   }
 
   return parsed
+}
+
+export function patchJsonc(text: string, keys: string[], value: unknown) {
+  const formattingOptions = {
+    insertSpaces: !/^\t+"/m.test(text),
+    tabSize: text.match(/^( +)"/m)?.[1].length || 2,
+    eol: text.includes('\r\n') ? '\r\n' : '\n',
+  }
+  return applyEdits(text, modify(text, keys, value, { formattingOptions }))
 }
 
 export async function writeJsonFile(targetPath: string, value: unknown): Promise<void> {

@@ -1,5 +1,4 @@
 import { isDeepStrictEqual } from 'node:util'
-import { applyEdits, modify } from 'jsonc-parser'
 
 import {
   configureDesign, designFlags, designFonts, designKeys, type DesignOptions,
@@ -7,7 +6,7 @@ import {
 import { loadConfig, loadLock, saveLock } from '../core/config'
 import { CONFIG_FILE, LOCK_FILE } from '../core/constants'
 import { rewriteDesignCss } from '../core/design-css'
-import { hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { hashContent, patchJsonc, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnConfig } from '../core/types'
@@ -43,13 +42,8 @@ function nextConfig(previous: FictcnConfig, options: ApplyOptions): FictcnConfig
 }
 
 function patchConfig(text: string, previous: FictcnConfig, next: FictcnConfig) {
-  const formattingOptions = {
-    insertSpaces: !/^\t+"/m.test(text),
-    tabSize: text.match(/^( +)"/m)?.[1].length || 2,
-    eol: text.includes('\r\n') ? '\r\n' : '\n',
-  }
   const patch = (keys: string[], value: unknown) => {
-    text = applyEdits(text, modify(text, keys, value, { formattingOptions }))
+    text = patchJsonc(text, keys, value)
   }
   if (previous.style !== next.style) patch(['style'], next.style)
   if (!previous.design && next.design) patch(['design'], next.design)
