@@ -40,6 +40,7 @@ import {
   Columns3Icon,
   GripVerticalIcon,
   LoaderIcon,
+  PlusIcon,
   TrendingDownIcon,
   TrendingUpIcon,
 } from '@/lib/example-icons'
@@ -257,7 +258,7 @@ function ReportForm(props: { report: Report | null; save: (event: SubmitEvent) =
         <ReportChoice name="reviewer" label="Reviewer" value={props.report?.reviewer} options={[...reviewers, 'Emily Whalen', 'Assign reviewer']} />
       </FieldGroup>
       <DrawerFooter class="flex-col gap-2 p-0 sm:flex-col">
-        <Button type="submit">Save changes</Button>
+        <Button type="submit">{props.report?.id === '' ? 'Create section' : 'Save changes'}</Button>
         <DrawerClose asChild><Button type="button" variant="outline">Cancel</Button></DrawerClose>
       </DrawerFooter>
     </form>
@@ -286,8 +287,14 @@ function Reports() {
     data(data().map(row => row.id === id ? { ...row, [field]: value } : row))
     toast.success('Saved ' + current.header)
   }
+  let serial = 0
+  const nextId = () => 'local-' + ++serial
   let root: HTMLElement | null = null
   let origin: { id: string; index: number } | undefined
+  function add() {
+    origin = { id: '', index: 0 }
+    editing({ id: '', header: '', type: 'Narrative', status: 'Not Started', target: 1, limit: 0, reviewer: 'Assign reviewer' })
+  }
   function edit(report: Report) {
     origin = { id: report.id, index: rows().findIndex(row => row.id === report.id) }
     editing(report)
@@ -296,6 +303,11 @@ function Reports() {
     if (!origin || !root?.isConnected || open()) return
     const { id, index } = origin
     origin = undefined
+    if (!id) {
+      event.preventDefault()
+      root.querySelector<HTMLButtonElement>('[data-add-section]')?.focus()
+      return
+    }
     // Sorting and filtering can move the edited row or remove it from this page.
     const links = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-section-link]'))
     const target = links.find(link => link.dataset.sectionLink === id)
@@ -340,7 +352,17 @@ function Reports() {
       ...report, header, type: String(form.get('type')), status: String(form.get('status')),
       reviewer: String(form.get('reviewer')), target: Number(form.get('target')), limit: Number(form.get('limit')),
     }
-    data(data().map(row => row.id === next.id ? next : row))
+    if (!next.id) {
+      next.id = nextId()
+      view('outline')
+      table.resetColumnFilters()
+      table.resetSorting()
+      table.firstPage()
+      data([next, ...data()])
+      origin = { id: next.id, index: 0 }
+    } else {
+      data(data().map(row => row.id === next.id ? next : row))
+    }
     editing(null)
   }
   return (
@@ -361,19 +383,24 @@ function Reports() {
               </TabsTrigger>
             ))}
           </TabsList>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild><Button variant="outline" size="sm"><Columns3Icon class="size-4" />Columns</Button></DropdownMenuTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuContent align="end">
-                {table.getAllLeafColumns().filter(col => col.getCanHide()).map(col => (
-                  <DropdownMenuCheckboxItem key={col.id} checked={col.getIsVisible()}
-                    onCheckedChange={value => col.toggleVisibility(value === true)}>
-                    {String(col.columnDef.header)}
-                  </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenuPortal>
-          </DropdownMenu>
+          <div class="flex flex-wrap items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button variant="outline" size="sm"><Columns3Icon class="size-4" />Columns</Button></DropdownMenuTrigger>
+              <DropdownMenuPortal>
+                <DropdownMenuContent align="end">
+                  {table.getAllLeafColumns().filter(col => col.getCanHide()).map(col => (
+                    <DropdownMenuCheckboxItem key={col.id} checked={col.getIsVisible()}
+                      onCheckedChange={value => col.toggleVisibility(value === true)}>
+                      {String(col.columnDef.header)}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenuPortal>
+            </DropdownMenu>
+            <Button variant="outline" size="sm" aria-label="Add Section" data-add-section="" onClick={add}>
+              <PlusIcon class="size-4" /><span class="hidden @lg/main:inline">Add Section</span>
+            </Button>
+          </div>
         </div>
         <TabsContent value="outline" class="grid grid-cols-1 gap-4">
           <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
@@ -455,10 +482,10 @@ function Reports() {
         <DrawerPortal>
           <DrawerContent onCloseAutoFocus={restoreFocus}>
             <DrawerHeader>
-              <DrawerTitle>{editing()?.header}</DrawerTitle>
-              <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
+              <DrawerTitle>{editing()?.header || 'Add Section'}</DrawerTitle>
+              <DrawerDescription>{editing()?.id ? 'Showing total visitors for the last 6 months' : 'Add a section to this report outline.'}</DrawerDescription>
             </DrawerHeader>
-            {!mobile() && (
+            {editing()?.id && !mobile() && (
               <div class="grid gap-4">
                 <ChartContainer config={chart} class="border-0 p-0">
                   <ChartPlot class="text-primary" type="area" label="Monthly visitors" curve="natural"
