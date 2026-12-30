@@ -44,6 +44,7 @@ function generate() {
     for (const part of ['Button', 'Input', 'Card', 'Switch']) {
       imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
     }
+    imports.push(`import { NativeSelect as ${title}Native } from '@/components/${folder}/native-select'`)
     imports.push(`import { InputGroup as ${title}Group, InputGroupInput as ${title}Control, InputGroupAddon as ${title}Addon } from '@/components/${folder}/input-group'`)
     imports.push(`import { Progress as ${title}Progress, ProgressLabel as ${title}Label, ProgressTrack as ${title}Track } from '@/components/${folder}/progress'`)
     demos.push(`<section id="${name}">
@@ -56,6 +57,7 @@ function generate() {
           <${title}Control aria-label="Search" />
           <${title}Addon>Find</${title}Addon>
         </${title}Group>
+        <${title}Native aria-label="Language"><option>Português</option></${title}Native>
         <${title}Switch aria-label="Volume" />
         <${title}Switch aria-label="Mute" size="sm" />
         <${title}Progress value={40}>
@@ -117,6 +119,16 @@ async function check(url) {
       await expect(switches).toHaveCount(2)
       for (const dir of ['ltr', 'rtl']) {
         await section.evaluate((node, direction) => node.setAttribute('dir', direction), dir)
+        const select = section.getByRole('combobox', { name: 'Language' })
+        const selectBox = await select.boundingBox()
+        const icon = await section.locator('[data-slot=native-select-icon]').boundingBox()
+        const iconAtStart = icon.x + icon.width / 2 < selectBox.x + selectBox.width / 2
+        expect(iconAtStart, name + ' ' + dir + ' select icon').toBe(dir === 'rtl')
+        const clearance = await select.evaluate(node => {
+          const css = globalThis.getComputedStyle(node)
+          return parseFloat(css.paddingInlineEnd) - parseFloat(css.paddingInlineStart)
+        })
+        expect(clearance, name + ' ' + dir + ' select padding').toBeGreaterThan(0)
         for (const button of await switches.all()) {
           const thumb = () => button.evaluate(track => {
             const rail = track.getBoundingClientRect()

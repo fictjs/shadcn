@@ -343,7 +343,7 @@ export function SidebarItem(props: ButtonProps) {
   return (
     <button
       type='button'
-      class={cn('flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm text-left transition-colors hover:bg-accent hover:text-accent-foreground', className)}
+      class={cn('flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm text-start transition-colors hover:bg-accent hover:text-accent-foreground', className)}
       {...rest}
     />
   )

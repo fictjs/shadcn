@@ -60,7 +60,7 @@ export function ScrollBar(props: ScrollBarProps) {
       orientation={orientation}
       class={cn(
         'flex select-none touch-none p-0.5 transition-colors',
-        orientation === 'vertical' ? 'h-full w-2.5 border-l border-l-transparent' : 'h-2.5 w-full border-t border-t-transparent',
+        orientation === 'vertical' ? 'h-full w-2.5 border-s border-s-transparent' : 'h-2.5 w-full border-t border-t-transparent',
         'cn-scroll-area-scrollbar',
         className,
       )}

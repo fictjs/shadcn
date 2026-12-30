@@ -393,7 +393,7 @@ export function ItemDescription(props: ParagraphProps) {
 
 export function ItemTrailing(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-actions' class={cn('ml-auto shrink-0', 'cn-item-actions', className)} {...rest} />
+  return <div data-slot='item-actions' class={cn('ms-auto shrink-0', 'cn-item-actions', className)} {...rest} />
 }
 
 export const ItemActions = ItemTrailing
@@ -450,12 +450,12 @@ export function NativeSelect(props: SelectProps) {
         data-slot='native-select'
         data-size={size}
         class={cn(
-          'h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent py-1 pl-2.5 pr-8 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-7 rtl:pl-8 rtl:pr-2.5',
+          'h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent py-1 ps-2.5 pe-8 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-7',
           'cn-native-select',
         )}
         {...rest}
       />
-      <svg data-slot='native-select-icon' class={cn('pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground rtl:left-2.5 rtl:right-auto', 'cn-native-select-icon')} viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6' /></svg>
+      <svg data-slot='native-select-icon' class={cn('pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground', 'cn-native-select-icon')} viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6' /></svg>
     </div>
   )
 }

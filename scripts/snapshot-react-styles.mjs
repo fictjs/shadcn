@@ -32,6 +32,25 @@ if (!styles.length || new Set(styles.map(style => style.name)).size !== styles.l
   throw new Error('Empty or duplicate style catalog.')
 }
 
+// One class map works for both directions, including nested direction providers.
+// Keep centered positions and explicitly physical slide edges in physical coordinates.
+const logical = {
+  ml: 'ms', mr: 'me', pl: 'ps', pr: 'pe', left: 'start', right: 'end',
+  'text-left': 'text-start', 'text-right': 'text-end', 'border-l': 'border-s', 'border-r': 'border-e',
+  'rounded-l': 'rounded-s', 'rounded-r': 'rounded-e', 'rounded-tl': 'rounded-ss',
+  'rounded-tr': 'rounded-se', 'rounded-bl': 'rounded-es', 'rounded-br': 'rounded-ee',
+}
+
+function logicalClass(key, value) {
+  if (['cn-drawer-content', 'cn-drawer-popup', 'cn-sheet-content'].includes(key)) return value
+  if (/(?:^|:)(?:left|right)-1\/2$/.test(value)) return value
+  const at = value.lastIndexOf(':') + 1
+  return value.slice(0, at) + value.slice(at).replace(
+    /^(-?)(ml|mr|pl|pr|left|right|text-left|text-right|border-[lr]|rounded-[tb]?[lr])(?=-|!|$)/,
+    (_, sign, utility) => sign + logical[utility],
+  )
+}
+
 function readRules(name) {
   if (!/^[a-z0-9-]+$/.test(name)) throw new Error('Invalid style name.')
   const file = path.join(registry, 'styles', `style-${name}.css`)
@@ -54,7 +73,8 @@ function readRules(name) {
           values.push('rtl:' + value.replace(':translate-x-', ':-translate-x-'))
         }
         // The conditional card layout must not affect other card content.
-        values.push(match[2] ? `[&:has(>_[data-slot=questionnaire-choices])]:${value}` : value)
+        const utility = logicalClass(key, value)
+        values.push(match[2] ? `[&:has(>_[data-slot=questionnaire-choices])]:${utility}` : utility)
       }
     }
     if (values.length) classes[key] = [classes[key], ...values].filter(Boolean).join(' ')

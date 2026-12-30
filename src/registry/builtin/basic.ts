@@ -282,7 +282,7 @@ export function AvatarFallback(props: GenericProps) {
 
 export function AvatarBadge(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='avatar-badge' class={cn('absolute bottom-0 right-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', 'cn-avatar-badge', className)} {...rest} />
+  return <span data-slot='avatar-badge' class={cn('absolute bottom-0 end-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', 'cn-avatar-badge', className)} {...rest} />
 }
 
 export function AvatarGroup(props: GenericProps) {
