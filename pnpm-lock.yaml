@@ -63,6 +63,9 @@ importers:
       '@fictjs/shadcn-primitives':
         specifier: workspace:*
         version: link:packages/primitives
+      '@fictjs/shadcn-styles':
+        specifier: workspace:*
+        version: link:packages/styles
       '@fictjs/shadcn-table':
         specifier: workspace:*
         version: link:packages/table
@@ -342,6 +345,15 @@ importers:
       fict:
         specifier: ^0.40.0
         version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/styles:
+    devDependencies:
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
