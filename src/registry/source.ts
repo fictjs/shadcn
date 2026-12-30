@@ -39,7 +39,7 @@ const REMOTE_REGISTRY_RETRY_DELAY_MS = readPositiveIntEnv('FICTCN_REGISTRY_RETRY
 const REMOTE_REGISTRY_CACHE_TTL_MS = readPositiveIntEnv('FICTCN_REGISTRY_CACHE_TTL_MS', 10_000)
 const REMOTE_REGISTRY_FETCH_CONCURRENCY = readPositiveIntEnv('FICTCN_REGISTRY_FETCH_CONCURRENCY', 16)
 const ALLOWED_REMOTE_PROTOCOLS = new Set(['http:', 'https:', 'file:'])
-const ALLOWED_TEMPLATE_PATH_TOKENS = new Set(['componentsDir', 'blocksDir', 'examplesDir', 'themesDir', 'libDir'])
+const ALLOWED_TEMPLATE_PATH_TOKENS = new Set(['componentsDir', 'componentRoot', 'blocksDir', 'examplesDir', 'themesDir', 'libDir'])
 
 const remoteRegistryCache = new Map<
   string,
@@ -492,6 +492,8 @@ async function normalizeRemoteFile(
 
   const file = value as {
     path?: unknown
+    target?: unknown
+    type?: unknown
     content?: unknown
   }
 
@@ -500,7 +502,9 @@ async function normalizeRemoteFile(
     return null
   }
 
-  const targetPath = normalizeRemoteFilePath(sourcePath, entryType)
+  const targetPath = file.target === undefined
+    ? normalizeRemoteFilePath(sourcePath, entryType, file.type)
+    : registryFileTarget(file.target)
   const content =
     typeof file.content === 'string' ? file.content : await readRemoteRegistryFile(sourcePath, registryUrl)
 
@@ -510,7 +514,35 @@ async function normalizeRemoteFile(
   }
 }
 
-function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryType): string {
+const targetDirectories: Record<string, string> = {
+  '@components': '{{componentRoot}}',
+  '@ui': '{{componentsDir}}',
+  '@hooks': '{{libDir}}/hooks',
+  '@lib': '{{libDir}}',
+}
+
+export function registryFileTarget(target: unknown): string {
+  if (typeof target !== 'string' || !target.trim() || Array.from(target).some(char => char.charCodeAt(0) < 32) ||
+      /^[a-z][a-z0-9+.-]*:/i.test(target.trim())) {
+    throw new Error('Invalid registry file target.')
+  }
+  const normalized = target.trim().replaceAll('\\', '/')
+  const [alias, ...rest] = normalized.split('/')
+  if (!alias.startsWith('@')) return sanitizeRemoteTemplatePath(normalized)
+  if (!Object.hasOwn(targetDirectories, alias) || !rest.join('/')) throw new Error(`Invalid registry target alias: ${alias}`)
+  return sanitizeRemoteTemplatePath([targetDirectories[alias], ...rest].join('/'))
+}
+
+const typeDirectories: Record<string, string> = {
+  'registry:ui': '{{componentsDir}}',
+  'registry:component': '{{componentRoot}}',
+  'registry:hook': '{{libDir}}/hooks',
+  'registry:lib': '{{libDir}}',
+  'registry:style': '{{themesDir}}',
+  'registry:example': '{{examplesDir}}',
+}
+
+function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryType, fileType: unknown): string {
   const normalized = toRemotePathForMapping(sourcePath)
   let mappedPath = normalized
 
@@ -540,6 +572,10 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
     const legacyBlockSuffix = findPathSuffix(normalized, 'blocks/')
     if (mappedPath === normalized && entryType === 'block' && legacyBlockSuffix !== null) {
       mappedPath = `{{blocksDir}}/${legacyBlockSuffix}`
+    }
+    if (mappedPath === normalized && typeof fileType === 'string' && Object.hasOwn(typeDirectories, fileType)) {
+      sanitizeRemoteTemplatePath(normalized)
+      mappedPath = typeDirectories[fileType] + '/' + path.posix.basename(normalized)
     }
   }
 
@@ -648,6 +684,9 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
     normalized === 'component' ||
     normalized === 'registry:example' ||
     normalized === 'registry:component' ||
+    normalized === 'registry:item' ||
+    normalized === 'registry:file' ||
+    normalized === 'registry:page' ||
     normalized === 'registry:ui' ||
     normalized === 'registry:hook' ||
     normalized === 'registry:lib' ||

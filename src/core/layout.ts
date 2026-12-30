@@ -28,12 +28,16 @@ export function getTailwindContentGlobs(config: FictcnConfig, includeExamples = 
   return Array.from(new Set(directories.map(directory => `./${normalizeRelativePath(directory)}/**/*.{ts,tsx}`)))
 }
 
-export function getBlocksDir(config: FictcnConfig): string {
+export function getComponentsRoot(config: FictcnConfig): string {
   const normalizedComponentsDir = normalizeRelativePath(config.componentsDir)
   const baseDir = normalizedComponentsDir.endsWith('/ui')
     ? path.posix.dirname(normalizedComponentsDir)
     : normalizedComponentsDir
-  return `${baseDir}/blocks`
+  return baseDir
+}
+
+export function getBlocksDir(config: FictcnConfig): string {
+  return `${getComponentsRoot(config)}/blocks`
 }
 
 export function getExamplesDir(config: FictcnConfig): string {

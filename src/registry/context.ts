@@ -1,4 +1,4 @@
-import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getExamplesDir, getThemesDir } from '../core/layout'
+import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getComponentsRoot, getExamplesDir, getThemesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
 import type { TemplateContext } from './types'
 
@@ -17,6 +17,7 @@ export function createTemplateContext(config: FictcnConfig): TemplateContext {
 export function resolveTemplatePath(templatePath: string, config: FictcnConfig): string {
   return templatePath
     .replaceAll('{{componentsDir}}', config.componentsDir)
+    .replaceAll('{{componentRoot}}', getComponentsRoot(config))
     .replaceAll('{{blocksDir}}', getBlocksDir(config))
     .replaceAll('{{examplesDir}}', getExamplesDir(config))
     .replaceAll('{{themesDir}}', getThemesDir(config))
