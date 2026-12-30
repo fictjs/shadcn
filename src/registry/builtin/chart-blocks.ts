@@ -1,6 +1,6 @@
 import { visitorChartData } from '../../../templates/blocks/dashboard-01-data'
 import type { TemplateContext } from '../types'
-import { cards } from './chart-content.json'
+import { chartConfig, chartRows, recipes } from './chart-data'
 
 // Each installed block is a standalone example. Keep unused variants, imports,
 // data and controls out of the generated consumer code.
@@ -23,9 +23,9 @@ const plots: Record<string, Record<string, string>> = {
   pie: {
     'donut-active': 'innerRadius={62} activeIndex={0}',
     'donut-text': 'innerRadius={65} centerText={total} centerLabel="Visitors"',
-    donut: 'innerRadius={58}', interactive: 'innerRadius={58} activeIndex={selected()} onSelect={selectSlice} centerText={String(data[selected()].desktop)} centerLabel={data[selected()].label}',
+    donut: 'innerRadius={58}', interactive: 'innerRadius={58} activeIndex={selected()} onSelect={selectSlice} centerText={String(data[selected()].desktop)} centerLabel="Visitors"',
     'label-custom': 'labels={formatLabel}', 'label-list': 'labels={formatLabel} innerRadius={40}',
-    label: 'labels', legend: '', 'separator-none': 'separator={0}', simple: '', stacked: 'stacked',
+    label: 'labels', legend: '', 'separator-none': 'separator={0}', simple: '', stacked: 'stacked series={[{ key: "mobile" }, { key: "desktop" }]}',
   },
   radar: {
     default: 'grid="polygon"', dots: 'dots', 'grid-circle-fill': 'grid="circle" gridFill',
@@ -95,8 +95,8 @@ function controls(kind: string) {
   const selectSlice = (datum: ChartDatum) => selected(datum.index)
 `,
     input: `
-        <select aria-label="Browser" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={selected()} onChange={(event: Event) => selected(Number((event.currentTarget as HTMLSelectElement).value))}>
-          {data.map((row, i) => <option key={row.label} value={i}>{row.label}</option>)}
+        <select aria-label="Month" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={data[selected()].label.toLowerCase()} onChange={(event: Event) => selected((event.currentTarget as HTMLSelectElement).selectedIndex)}>
+          {data.map(row => <option key={row.label} value={row.label.toLowerCase()}>{row.label}</option>)}
         </select>`,
   }
   if (kind === 'area') return {
@@ -139,9 +139,10 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const donuts = kind === 'pie'
   const byBrowser = donuts || kind === 'radial' || variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
   const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
-  const legend = !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
-  const data = byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
-  const { title, subtitle } = cards[name as keyof typeof cards]
+  const recipe = recipes[name]
+  const legend = donuts ? recipe.legend : !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
+  const data = donuts ? chartRows(recipe, false) : byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
+  const { title, subtitle } = recipe
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
@@ -152,7 +153,9 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
     const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
     helpers.push(`const formatLabel = (value: number, datum: ChartDatum) => ${label}`)
   }
-  if (options.includes('total')) helpers.push('const total = String(data.reduce((sum, row) => sum + row.desktop, 0))')
+  if (options.includes('total')) helpers.push(donuts
+    ? "const total = data.reduce((sum, row) => sum + row.visitors, 0).toLocaleString('en-US')"
+    : 'const total = String(data.reduce((sum, row) => sum + row.desktop, 0))')
   if (donuts && interactive) imports.push('type ChartDatum')
   const tooltipProps = tooltips[variant] ?? ''
   if (hint) {
@@ -166,6 +169,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   }
   const mobile = dual ? `
   mobile: { label: 'Mobile', color: 'var(--chart-2)'${icons ? ', icon: () => <span aria-hidden="true">▯</span>' : ''} },` : ''
+  const config = donuts ? chartConfig(recipe) : `  desktop: { label: '${dual ? 'Desktop' : 'Visitors'}', color: 'var(--chart-1)'${icons ? ', icon: () => <span aria-hidden="true">▣</span>' : ''} },${mobile}`
   const details = hint ? `
           <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} />` : ''
   const legendItems = donuts && !dual ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
@@ -175,7 +179,7 @@ import { ${imports.join(', ')} } from '${context.uiImport('chart')}'
 
 const data = ${data}
 const config = {
-  desktop: { label: '${dual ? 'Desktop' : 'Visitors'}', color: 'var(--chart-1)'${icons ? ', icon: () => <span aria-hidden="true">▣</span>' : ''} },${mobile}
+${config}
 } satisfies ChartConfig
 ${helpers.length ? '\n' + helpers.join('\n\n') + '\n' : ''}
 export function ${functionName}() {
@@ -187,7 +191,7 @@ ${state}  return (
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} class="border-0 p-0">
-          <ChartPlot type="${plot}" label="${title}" data={${byPeriod ? 'visible' : 'data'}}${series}${options ? ' ' + options : ''}${hint ? '' : ' tooltip'} />${details}${legend ? '\n          <ChartLegend' + legendItems + ' />' : ''}
+          <ChartPlot type="${plot}" label="${title}" data={${byPeriod ? 'visible' : 'data'}}${series}${options ? ' ' + options : ''}${hint || (donuts && !recipe.tooltip) ? '' : ' tooltip'} />${details}${legend ? '\n          <ChartLegend' + legendItems + ' />' : ''}
         </ChartContainer>
       </CardContent>
     </Card>

@@ -1,5 +1,7 @@
 import { ChartAreaInteractiveBlock } from '@/components/blocks/chart-area-interactive'
 import { ChartBarInteractiveBlock } from '@/components/blocks/chart-bar-interactive'
+import { ChartPieStackedBlock } from '@/components/blocks/chart-pie-stacked'
+import { ChartPieDonutTextBlock } from '@/components/blocks/chart-pie-donut-text'
 import { ChartPieInteractiveBlock } from '@/components/blocks/chart-pie-interactive'
 import { ChartLineInteractiveBlock } from '@/components/blocks/chart-line-interactive'
 import { ChartLineDotsCustomBlock } from '@/components/blocks/chart-line-dots-custom'
@@ -13,6 +15,8 @@ export default function ChartBlockFixture() {
       <ChartAreaInteractiveBlock />
       <ChartBarInteractiveBlock />
       <ChartPieInteractiveBlock />
+      <ChartPieStackedBlock />
+      <ChartPieDonutTextBlock />
       <ChartLineInteractiveBlock />
       <ChartLineDotsCustomBlock />
       <ChartRadarGridCircleBlock />

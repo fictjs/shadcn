@@ -72,6 +72,13 @@ function readChart(name) {
   }
   visit(tree)
   const rows = values.chartData ?? values.desktopData
+  for (const row of rows) {
+    if (!row.fill) continue
+    const key = /^var\(--color-([a-z]+)\)$/.exec(row.fill)?.[1]
+    const color = values.chartConfig[key]?.color
+    if (!color) throw new Error('Missing palette entry for ' + row.fill)
+    row.fill = color
+  }
   if (values.mobileData) {
     deepStrictEqual(rows.map(row => row.month), values.mobileData.map(row => row.month))
     rows.forEach((row, i) => { row.mobile = values.mobileData[i].mobile })
