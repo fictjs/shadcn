@@ -29,6 +29,11 @@ async function checkChartCard(page, name) {
     const iconCount = Object.values(card.config).filter(entry => entry.icon).length
     await expect(legend.locator('svg[data-icon-name]'), name).toHaveCount(iconCount)
   }
+  if (card.axes) {
+    await expect(plot.locator('path[stroke-dasharray="3 3"]'), name).toHaveCount(card.grid ? 5 : 0)
+    const ticks = plot.locator('g:not([data-chart-point]) > text')
+    await expect(ticks, name).toHaveCount(card.axes === 'xy' ? 5 : 0)
+  }
   if (card.curve) {
     const paths = plot.locator('path[data-series]')
     const selected = name === 'chart-line-interactive' ? 1 : card.series.length

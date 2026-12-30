@@ -9,6 +9,8 @@ export type ChartRecipe = {
   subtitle: string
   footer?: string
   legend?: boolean
+  axes?: string
+  grid?: boolean
   curve?: string
   gradient?: boolean
   stacked?: boolean | string

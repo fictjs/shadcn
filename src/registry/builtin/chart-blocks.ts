@@ -5,13 +5,14 @@ import { chartConfig, chartIcons, chartRows, recipes } from './chart-data'
 // data and controls out of the generated consumer code.
 const plots: Record<string, Record<string, string>> = {
   bar: {
-    active: 'activeIndex={2} colorByDatum', default: 'rounded={6}', horizontal: 'horizontal',
-    interactive: 'axes="x" rounded={0}', 'label-custom': 'horizontal axes={false} labels={formatLabel}',
-    label: 'labels', mixed: 'horizontal colorByDatum', multiple: '', negative: 'colorByDatum labels', stacked: 'stacked',
+    active: 'activeIndex={2} colorByDatum rounded={8}', default: 'rounded={8}', horizontal: 'horizontal rounded={5}',
+    interactive: 'rounded={0}', 'label-custom': 'horizontal rounded={4} labels={formatLabel}',
+    label: 'labels rounded={8}', mixed: 'horizontal rounded={5} colorByDatum', multiple: 'rounded={4}',
+    negative: 'colorByDatum rounded={0} labels={formatLabel}', stacked: 'stacked rounded={4}',
   },
   line: {
     'dots-colors': 'dots="color"', 'dots-custom': 'dots="square"', dots: 'dots',
-    interactive: 'axes="x"', 'label-custom': 'dots labels={formatLabel}', label: 'dots labels',
+    'label-custom': 'dots labels={formatLabel}', label: 'dots labels',
   },
   pie: {
     'donut-active': 'innerRadius={62} activeIndex={0}',
@@ -96,7 +97,8 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   if (!recipe) throw new Error('Unknown chart block ' + name)
   const options = [
     plots[kind]?.[variant],
-    kind === 'area' && variant !== 'axes' && 'axes="x"',
+    recipe.axes === 'none' ? 'axes={false}' : recipe.axes && recipe.axes !== 'xy' && `axes="${recipe.axes}"`,
+    recipe.grid === false && 'grid={false}',
     recipe.curve && `curve="${recipe.curve}"`,
     recipe.gradient && 'gradient',
     recipe.stacked === 'expand' ? 'stacked="expand"' : recipe.stacked && 'stacked',
@@ -114,8 +116,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
   if (legend) imports.push('ChartLegend')
-  const monthlyAxis = !byPeriod && !byDevice && ['area', 'bar', 'line'].includes(kind) &&
-    !['mixed', 'active', 'dots-colors', 'label-custom'].includes(variant)
+  const monthlyAxis = recipe.axes && recipe.axes !== 'none' && !interactive && !hint && !['mixed', 'active'].includes(variant)
   if (byDevice) helpers.push("const formatDay = (label: string) => label.split(',')[0]")
   if (monthlyAxis) helpers.push('const formatMonth = (label: string) => label.slice(0, 3)')
   if (options.includes('formatLabel')) {
@@ -123,8 +124,10 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
     if (kind === 'radar') {
       helpers.push("const formatLabel = (_: number, datum: ChartDatum) => datum.values.map(item => item.value).join('/') + '\\n' + datum.label")
     } else {
-      const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
-      helpers.push(`const formatLabel = (value: number, datum: ChartDatum) => ${label}`)
+      const category = ['label-list', 'negative'].includes(variant) || kind === 'radial' || kind === 'line'
+      helpers.push(category
+        ? 'const formatLabel = (_: number, datum: ChartDatum) => datum.label'
+        : "const formatLabel = (value: number, datum: ChartDatum) => datum.label + ' · ' + value")
     }
   }
   if (options.includes('total')) {
@@ -159,7 +162,7 @@ const formatDate = (date: unknown) => fullDate.format(new Date(String(date)))`)
           <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} cursor={false} defaultIndex={1} />` : ''
   const legendItems = donuts ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
   const activities = hint && variant === 'label-custom'
-  const series = hint ? ' axes="x" grid={false} tickFormatter={formatWeekday}' + (activities ? ' series={[{ key: "running" }, { key: "swimming" }]}' : '')
+  const series = hint ? ' tickFormatter={formatWeekday}' + (activities ? ' series={[{ key: "running" }, { key: "swimming" }]}' : '')
     : byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
     : monthlyAxis ? ' tickFormatter={formatMonth}' : ''
   const trend = footer ? `

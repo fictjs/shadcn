@@ -40,6 +40,7 @@ function readChart(name) {
   const filename = path.join(charts, name + '.tsx')
   const tree = ts.createSourceFile(filename, readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true)
   const card = {}
+  const axes = new Set()
   const values = {}
   const series = []
   function visit(node) {
@@ -60,6 +61,13 @@ function readChart(name) {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText()
       const attribute = key => node.attributes.properties.find(p => p.name?.text === key)?.initializer
+      if (tag === 'CartesianGrid') card.grid = true
+      if (tag === 'CartesianGrid' || tag === 'BarChart' || tag === 'AreaChart' || tag === 'LineChart') {
+        card.grid ??= false
+      }
+      if ((tag === 'XAxis' || tag === 'YAxis') && !node.attributes.properties.some(p => p.name?.text === 'hide')) {
+        axes.add(tag[0].toLowerCase())
+      }
       if (tag === 'linearGradient') card.gradient = true
       if (tag === 'AreaChart' && attribute('stackOffset')?.text === 'expand') card.stacked = 'expand'
       if (tag === 'Line' || tag === 'Area') {
@@ -80,6 +88,7 @@ function readChart(name) {
     ts.forEachChild(node, visit)
   }
   visit(tree)
+  if (typeof card.grid === 'boolean') card.axes = [...axes].sort().join('') || 'none'
   const rows = values.chartData ?? values.desktopData
   for (const row of rows) {
     if (!row.fill) continue
