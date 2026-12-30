@@ -4,6 +4,7 @@ import packageJson from '../../package.json'
 import { runAdd } from '../commands/add'
 import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
+import { runInfo } from '../commands/info'
 import { runDoctor } from '../commands/doctor'
 import { runInit } from '../commands/init'
 import { runListFromRegistry } from '../commands/list'
@@ -58,6 +59,24 @@ export async function main(argv: string[]): Promise<void> {
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),
       })
+    })
+
+  program
+    .command('info')
+    .description('Show project settings, package manager and installed registry items')
+    .option('--json', 'Output as JSON')
+    .action(async options => {
+      const info = await runInfo(location().cwd)
+      if (options.json) console.log(JSON.stringify(info, null, 2))
+      else console.log([
+        `${info.project} (${info.packageManager}) — ${info.root}`,
+        `Fict ${info.fict ?? 'not declared'} · ${info.initialized ? info.config.style : 'uninitialized'}`,
+        `Registry  ${info.config.registry}`,
+        `Components  ${info.config.componentsDir}`,
+        `Library  ${info.config.libDir}`,
+        `CSS  ${info.config.css}`,
+        ...Object.entries(info.installed).map(([kind, names]) => `${kind} (${names.length})  ${names.join(', ')}`),
+      ].join('\n'))
     })
 
   program
