@@ -73,3 +73,4 @@ export default function DirectionDemo() {
 - `DirectionProvider` accepts `direction`, `dir` and `locale`. An explicit `direction` wins over `dir`. A supplied locale can infer the direction from its script. Without overrides, nested providers inherit the parent settings.
 - `useLocale()` returns the active locale and direction. `useDirection(dir?)` returns an accessor. Use `dir` on the DOM container as well, especially for [mixed-language sections](/docs/rtl).
 - `resolveSide(side, dir)` maps `inline-start` and `inline-end` to physical sides and preserves `top`, `bottom`, `left` and `right`. `I18nProvider` is an alias of `DirectionProvider`.
+- `resolvePlacement(placement, direction)` translates logical sides and edge alignments to physical sides and start, center or end alignment. For example, `start top` opens to the right at the top edge in RTL.

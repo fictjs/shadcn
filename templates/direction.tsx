@@ -27,6 +27,26 @@ export function resolveSide(side: SideProp | undefined, dir: TextDirection): Phy
   return value
 }
 
+type Vertical = 'top' | 'bottom'
+type Horizontal = 'left' | 'right' | 'start' | 'end' | 'inline-start' | 'inline-end'
+type Align = 'start' | 'center' | 'end'
+export type OverlayPlacement = Vertical | Horizontal
+  | `${Vertical} ${Align | 'left' | 'right'}`
+  | `${Horizontal} ${Align | Vertical}`
+
+export function resolvePlacement(placement: OverlayPlacement | undefined, dir: TextDirection):
+  { side?: PhysicalSide; align?: Align } {
+  if (!placement) return {}
+  const [base, edge] = placement.split(' ')
+  const side = resolveSide(base === 'start' ? 'inline-start' : base === 'end' ? 'inline-end' : base as OverlaySide, dir)
+  if (edge === 'left' || edge === 'right') {
+    return { side, align: (edge === 'left') === (dir === 'ltr') ? 'start' : 'end' }
+  }
+  if (edge === 'top' || edge === 'start') return { side, align: 'start' }
+  if (edge === 'bottom' || edge === 'end') return { side, align: 'end' }
+  return { side, align: 'center' }
+}
+
 function localeDirection(locale: string): TextDirection {
   const script = new Intl.Locale(locale).maximize().script
   return script && /^(Arab|Hebr|Syrc|Thaa|Nkoo|Adlm|Rohg|Samr|Mand|Yezi)$/.test(script) ? 'rtl' : 'ltr'

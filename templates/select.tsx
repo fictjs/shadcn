@@ -2,7 +2,7 @@ import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX 
 import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
-import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
+import { resolvePlacement, resolveSide, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
@@ -424,7 +424,7 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
   side?: SideProp
   container?: Element | DocumentFragment | null
   alignItemWithTrigger?: boolean
-  placement?: 'bottom' | 'bottom start' | 'bottom end' | 'top' | 'top start' | 'top end'
+  placement?: OverlayPlacement
   offset?: number
   crossOffset?: number
   dir?: 'ltr' | 'rtl'
@@ -435,6 +435,7 @@ export function SelectPopover(props: ContentProps) {
   const display = useContext(DisplayContext)
   const direction = useDirection()
   const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
+  const located = () => resolvePlacement(placement, props.dir ?? direction())
   const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side)) ? 'item-aligned' : 'popper')
   return (
     <ViewportContext.Provider value={viewport}>
@@ -449,8 +450,9 @@ export function SelectPopover(props: ContentProps) {
           )}
           data-align-trigger={layout() === 'item-aligned'}
           position={layout()}
-          side={resolveSide(side, props.dir ?? direction()) ?? (placement?.startsWith('top') ? 'top' : 'bottom')}
-          align={placement === 'top' || placement === 'bottom' ? 'center' : placement?.endsWith('end') ? 'end' : 'start'}
+          dir={placement ? props.dir ?? direction() : undefined}
+          side={resolveSide(side, props.dir ?? direction()) ?? located().side ?? 'bottom'}
+          align={located().align ?? 'start'}
           sideOffset={offset ?? 4}
           alignOffset={crossOffset ?? 0}
           onOpenAutoFocus={event => {

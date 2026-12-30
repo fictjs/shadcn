@@ -1,11 +1,11 @@
 import { createContext, createMemo, mergeProps, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { isReactive } from 'fict/advanced'
-import { autoUpdate, flip, offset, shift, size, useFloating, type Placement, type Side } from '@fictjs/floating-ui-dom'
+import { autoUpdate, flip, offset, shift, size, useFloating, type Placement } from '@fictjs/floating-ui-dom'
 import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
 
 import { renderElement, type RenderProps } from '@fictjs/shadcn-primitives/render-element'
-import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
+import { resolvePlacement, resolveSide, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
 import { CheckIcon, ChevronDownIcon, XIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
@@ -371,16 +371,16 @@ type ContentProps = DivProps & {
   align?: 'start' | 'end' | 'center'
   sideOffset?: number
   alignOffset?: number
-  placement?: Side | `${Side} ${'start' | 'end'}`
+  placement?: OverlayPlacement
   offset?: number
   crossOffset?: number
   avoidCollisions?: boolean
 }
 
 function placementFor(props: ContentProps, direction: 'ltr' | 'rtl'): Placement {
-  const [base, edge] = props.placement?.split(' ') ?? []
-  const side = resolveSide(props.side, direction) ?? base ?? 'bottom'
-  const align = props.align ?? edge ?? (props.placement ? 'center' : 'start')
+  const fallback = resolvePlacement(props.placement, direction)
+  const side = resolveSide(props.side, direction) ?? fallback.side ?? 'bottom'
+  const align = props.align ?? fallback.align ?? 'start'
   return (align === 'center' ? side : side + '-' + align) as Placement
 }
 
@@ -419,6 +419,7 @@ export function ComboboxContent(props: ContentProps) {
   return model.open() || forceMount ? (
     <div
       data-slot='combobox-content'
+      dir={placement ? direction() : undefined}
       hidden={!visible()}
       data-empty={model.hasMatches() ? undefined : ''}
       data-side={floating.placement().split('-')[0]}
