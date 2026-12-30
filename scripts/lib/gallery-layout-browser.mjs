@@ -3,6 +3,18 @@ import { expect } from '@playwright/test'
 export async function checkGalleryLayout(page, mount) {
   await mount('aspect-ratio-demo')
   await expect(page.locator('[data-slot="aspect-ratio"] img')).toHaveCount(1)
+  await mount('tabs-vertical')
+  const tabs = page.getByRole('tab')
+  await expect(page.getByRole('tablist')).toHaveCSS('flex-direction', 'column')
+  await expect(page.locator('[data-slot="tabs"]')).toHaveAttribute('data-orientation', 'vertical')
+  await tabs.first().press('ArrowDown')
+  await expect(tabs.nth(1)).toBeFocused()
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+  await expect(tabs.nth(1)).toHaveAttribute('data-slot', 'tabs-trigger')
+  await mount('tabs-demo')
+  await page.getByRole('tab', { name: 'Reports' }).click()
+  await expect(page.getByRole('tabpanel')).toHaveAttribute('data-slot', 'tabs-content')
+  await expect(page.getByRole('tabpanel')).toContainText('reports ready')
   await mount('table-demo')
   await expect(page.locator('[data-slot="table-container"] table[data-slot="table"]')).toHaveCount(1)
   for (const [part, count] of Object.entries({ header: 1, body: 1, footer: 1, caption: 1, head: 4, row: 9, cell: 30 })) {
