@@ -6,7 +6,8 @@
     "accordion-disabled",
     "accordion-borders",
     "accordion-card",
-    "accordion-rtl"
+    "accordion-rtl",
+    "accordion-example"
   ],
   "alert-dialog": [
     "alert-dialog-demo",
@@ -15,7 +16,8 @@
     "alert-dialog-media",
     "alert-dialog-small-media",
     "alert-dialog-destructive",
-    "alert-dialog-rtl"
+    "alert-dialog-rtl",
+    "alert-dialog-example"
   ],
   "alert": [
     "alert-demo",
@@ -23,13 +25,15 @@
     "alert-destructive",
     "alert-action",
     "alert-colors",
-    "alert-rtl"
+    "alert-rtl",
+    "alert-example"
   ],
   "aspect-ratio": [
     "aspect-ratio-demo",
     "aspect-ratio-square",
     "aspect-ratio-portrait",
-    "aspect-ratio-rtl"
+    "aspect-ratio-rtl",
+    "aspect-ratio-example"
   ],
   "avatar": [
     "avatar-demo",
@@ -41,7 +45,8 @@
     "avatar-group-count-icon",
     "avatar-size",
     "avatar-dropdown",
-    "avatar-rtl"
+    "avatar-rtl",
+    "avatar-example"
   ],
   "badge": [
     "badge-demo",
@@ -125,7 +130,8 @@
     "card-rtl",
     "card-spacing",
     "card-edge-to-edge",
-    "card-with-form"
+    "card-with-form",
+    "card-example"
   ],
   "carousel": [
     "carousel-demo",
@@ -283,7 +289,8 @@
     "empty-input-group",
     "empty-rtl",
     "empty-icon",
-    "empty-card"
+    "empty-card",
+    "empty-example"
   ],
   "field": [
     "field-demo",
@@ -518,7 +525,8 @@
     "skeleton-text",
     "skeleton-form",
     "skeleton-table",
-    "skeleton-rtl"
+    "skeleton-rtl",
+    "skeleton-example"
   ],
   "slider": [
     "slider-demo",

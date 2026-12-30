@@ -217,6 +217,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('provides curated Fict source for every Accordion preview', () => {
     expectCuratedFamily('accordion')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'accordion', previewName: 'accordion-example' })).toContain("AccordionMultiple")
 
     const multipleSource = loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -295,6 +296,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Alert source aligned with its rendered preview', () => {
     expectCuratedFamily('alert')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'alert', previewName: 'alert-example' })).toContain("AlertAction")
 
     const loadAlert = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -316,6 +318,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Alert Dialog source aligned with its rendered preview', () => {
     expectCuratedFamily('alert-dialog')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'alert-dialog', previewName: 'alert-dialog-example' })).toContain("AlertDialogMedia")
 
     const loadDialog = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -357,6 +360,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Avatar source aligned with its rendered preview', () => {
     expectCuratedFamily('avatar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'avatar', previewName: 'avatar-example' })).toContain("AvatarGroupCount")
 
     const loadAvatar = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -399,6 +403,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Card source aligned with its rendered preview', () => {
     expectCuratedFamily('card')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'card', previewName: 'card-example' })).toContain("spacingOptions")
 
     const loadCard = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -521,6 +526,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Empty source aligned with its rendered preview', () => {
     expectCuratedFamily('empty')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'empty', previewName: 'empty-example' })).toContain("EmptyMedia")
     const loadEmpty = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'empty', previewName })!
     expect(loadEmpty('empty-demo')).toContain('No Projects Yet')
     expect(loadEmpty('empty-outline')).toContain('Cloud Storage Empty')
@@ -674,6 +680,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Skeleton source aligned with its rendered preview', () => {
     expectCuratedFamily('skeleton')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'skeleton', previewName: 'skeleton-example' })).toContain("Skeleton")
     const loadSkeleton = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'skeleton', previewName })!
     expect(loadSkeleton('skeleton-demo')).toContain('class="size-12 rounded-full"')
     expect(loadSkeleton('skeleton-demo')).toContain('class="h-4 w-[250px]"')
