@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { expect } from '@playwright/test'
 
 export async function checkChat(page, mount) {
@@ -10,8 +11,21 @@ export async function checkChat(page, mount) {
   await expect(button('Send')).toBeDisabled()
   await button('Prompt ideas').click()
   await page.getByRole('menuitem', { name: 'Suggested question' }).click()
+  const select = async name => {
+    await button('Prompt ideas').click()
+    await page.getByRole('menuitem', { name }).click()
+  }
+  await select('Web Search')
+  await button('Clear context').click()
+  await select('Deep Research')
+  const picker = page.waitForEvent('filechooser')
+  await select('Add Photos & Files')
+  await (await picker).setFiles({ name: 'icons.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg />') })
+  await expect(page.getByText('Deep Research · icons.svg')).toBeVisible()
   await draft.press('Enter')
   await expect(button('Stop')).toBeVisible()
+  await expect(button('Clear context')).toHaveCount(0)
+  await expect(page.locator('[data-slot=message]').first()).toContainText('Deep Research · icons.svg')
   await expect(page.getByText('Save', { exact: true })).toBeVisible()
   await expect(draft).toHaveValue(/verify the changes/)
   await button('Inspect toolbar').click()
