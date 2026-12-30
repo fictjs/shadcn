@@ -1,3 +1,5 @@
+import { Ellipsis } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
@@ -15,7 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 function MoreIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+  return <Icon icon={Ellipsis} size={16} />
 }
 
 export default function ButtonGroupDemoExample() {

@@ -3,14 +3,17 @@
   "name": "button-with-icon",
   "type": "registry:example",
   "description": "Accessible button with variants example for Fict",
-  "dependencies": [],
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
   "registryDependencies": [
-    "button"
+    "button",
+    "icon"
   ],
   "files": [
     {
       "path": "src/examples/button-with-icon.tsx",
-      "content": "import { Button } from '@/components/ui/button'\n\nfunction BranchIcon() {\n  return <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"5\" r=\"2\" /><circle cx=\"18\" cy=\"6\" r=\"2\" /><circle cx=\"6\" cy=\"19\" r=\"2\" /><path d=\"M6 7v10M8 7c4 0 4 5 8 5\" /></svg>\n}\n\nexport default function ButtonWithIconExample() {\n  return <Button variant=\"outline\" size=\"sm\"><BranchIcon />New Branch</Button>\n}\n",
+      "content": "import { GitBranch } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction BranchIcon() {\n  return <Icon icon={GitBranch} size={16} />\n}\n\nexport default function ButtonWithIconExample() {\n  return <Button variant=\"outline\" size=\"sm\" class=\"gap-2\"><BranchIcon />New Branch</Button>\n}\n",
       "type": "registry:page"
     }
   ]

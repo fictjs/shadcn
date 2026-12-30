@@ -1,7 +1,9 @@
+import { ArrowUpRight } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 
 function ArrowUpRightIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+  return <Icon icon={ArrowUpRight} size={16} />
 }
 
 export default function ButtonSizeExample() {

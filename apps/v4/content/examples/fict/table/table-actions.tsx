@@ -1,3 +1,5 @@
+import { Ellipsis } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -5,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 const products = [['Wireless Mouse', '$29.99'], ['Mechanical Keyboard', '$129.99'], ['USB-C Hub', '$49.99']] as const
 
 function MoreIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+  return <Icon icon={Ellipsis} size={16} />
 }
 
 export default function TableActionsExample() {

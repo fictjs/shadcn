@@ -1,11 +1,13 @@
+import { AppWindow, Code } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 function AppWindowIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>
+  return <Icon icon={AppWindow} size={16} />
 }
 
 function CodeIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></svg>
+  return <Icon icon={Code} size={16} />
 }
 
 export default function TabsIconsExample() {

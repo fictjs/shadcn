@@ -1,7 +1,9 @@
+import { ArrowUp } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 
 function ArrowUpIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5" /></svg>
+  return <Icon icon={ArrowUp} size={16} />
 }
 
 export default function ButtonRoundedExample() {

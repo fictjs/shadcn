@@ -1,7 +1,11 @@
+import { CircleHelp, File, Folder, Save, Settings, Trash2 } from 'lucide'
+import { Icon as LucideIcon } from '@/components/ui/icon'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'
 
-function Icon(props: { name: string }) {
-  return <svg aria-label={props.name} viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h6" /></svg>
+const icons = { File, Folder, Save, Settings, Help: CircleHelp, Trash: Trash2 }
+
+function Icon(props: { name: keyof typeof icons }) {
+  return <LucideIcon icon={icons[props.name]} size={16} />
 }
 
 export default function MenubarIconsExample() {
