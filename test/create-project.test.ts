@@ -123,3 +123,20 @@ it('keeps workspace staging isolated and accepts the explicit single-project opt
   await main(['node', 'fictcn', 'init', '-n', 'demo', '--no-monorepo', '-c', cwd, '-s', '--skip-install'])
   expect(await read('src/App.tsx')).toContain('Count is')
 })
+
+it.each([false, true])('resolves local JSON from the requested cwd when staging a starter (monorepo %s)', async monorepo => {
+  const file = path.join(cwd, 'welcome.json')
+  await writeFile(file, JSON.stringify({
+    name: 'local-greeting', type: 'registry:ui', envVars: { GREETING: 'Hello' },
+    files: [{ path: 'greeting.tsx', type: 'registry:ui', content: 'export const Greeting = () => <span>Hello</span>' }],
+  }))
+  const project = { ...options(), monorepo, components: ['./welcome.json'] }
+  await runInit({ ...project, dryRun: true })
+  await expect(read('package.json')).rejects.toMatchObject({ code: 'ENOENT' })
+  await runInit(project)
+  const prefix = monorepo ? 'packages/ui/' : ''
+  expect(await read(prefix + 'src/components/ui/greeting.tsx')).toContain('export const Greeting')
+  expect(await read(prefix + '.env.local')).toBe('GREETING=Hello\n')
+  expect(await read(prefix + 'fictcn.json')).not.toContain('.fictcn-new-')
+  expect((await runDiff({ cwd: root() })).changed).toEqual([])
+})

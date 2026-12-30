@@ -6,6 +6,7 @@ import { loadConfig } from '../core/config'
 import { DEFAULT_CONFIG, DEV_DEPENDENCIES } from '../core/constants'
 import { configureDesign } from '../../packages/styles/src/design'
 import { createPostcssConfig } from '../core/templates'
+import { isItemAddress, itemAddress } from '../registry/addresses'
 import { getBuiltinTheme, listBuiltinBlockNames } from '../registry'
 import { listBuiltinExampleNames } from '../registry/examples'
 import { createTemplateContext } from '../registry/context'
@@ -237,7 +238,10 @@ export async function createProject(options: InitOptions, initialize: Initialize
     await upsertTextFile(root, '.gitignore', ignore.trimEnd() + '\n.env\n.env.*\n!.env.example\n')
     const page = vite ? 'src/App.tsx' : 'src/routes/index.tsx'
     const selection = selectedPage(options.components ?? [])
-    const items = [...new Set([...(selection ? [] : ['button']), ...(options.components ?? [])])]
+    // Local manifests live next to the calling project, outside the
+    // temporary staging directory that becomes the destination.
+    const requested = (options.components ?? []).map(item => isItemAddress(item) ? itemAddress(item, parent).url : item)
+    const items = [...new Set([...(selection ? [] : ['button']), ...requested])]
     const deps = await initialize({
       ...options, cwd: library, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
     })
