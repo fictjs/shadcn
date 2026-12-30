@@ -23,6 +23,7 @@ export default function Controls() {
       <RadioGroup defaultValue="all"><RadioGroupItem value="all" aria-label="All" /></RadioGroup>
       <Slider defaultValue={[20, 50]} />
       <Switch aria-label="WiFi" />
+      <Switch size="sm" aria-label="Bluetooth" />
       <Toggle>Mute</Toggle>
       <Button>Send</Button>
       <Button asChild><a href="#help">Help</a></Button>

@@ -75,7 +75,7 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain("size?: 'default' | 'sm'")
     expect(source).toContain('data-size={size}')
     expect(source).toContain("size === 'sm' ? 'h-4 w-7' : 'h-5 w-9'")
-    expect(source).toContain("'h-3 w-3 data-[state=checked]:translate-x-3'")
+    expect(source).toContain("'h-3 w-3 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3'")
   })
 
   it('renders the Native Select API used by website examples', () => {

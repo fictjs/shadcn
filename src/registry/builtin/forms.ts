@@ -129,8 +129,8 @@ export function Switch(props: SwitchProps) {
         class={cn(
           'pointer-events-none block rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=unchecked]:translate-x-0',
           size === 'sm'
-            ? 'h-3 w-3 data-[state=checked]:translate-x-3'
-            : 'h-4 w-4 data-[state=checked]:translate-x-4',
+            ? 'h-3 w-3 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3'
+            : 'h-4 w-4 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
           thumbClass,
         )}
       />

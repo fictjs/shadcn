@@ -5,7 +5,7 @@ export async function checkControlSlots(page, mount, example) {
   const slot = name => page.locator('[data-slot="' + name + '"]')
   for (const name of ['label', 'input', 'input-group-control', 'textarea', 'separator', 'checkbox', 'checkbox-indicator',
     'radio-group', 'radio-group-item', 'radio-group-indicator', 'slider', 'slider-track', 'slider-range',
-    'switch', 'switch-thumb', 'toggle', 'spinner']) {
+    'toggle', 'spinner']) {
     await expect(slot(name), name).toHaveCount(1)
   }
   await expect(slot('slider-thumb')).toHaveCount(2)
@@ -20,4 +20,21 @@ export async function checkControlSlots(page, mount, example) {
   await expect(slot('checkbox')).toHaveAttribute('aria-checked', 'false')
   await slot('toggle').click()
   await expect(slot('toggle')).toHaveAttribute('aria-pressed', 'true')
+  await expect(slot('switch-thumb')).toHaveCount(2)
+  for (const root of await slot('switch').all()) {
+    const position = () => root.evaluate(button => {
+      const track = button.getBoundingClientRect()
+      const thumb = button.querySelector('[data-slot="switch-thumb"]').getBoundingClientRect()
+      return Math.sign((thumb.left + thumb.right) - (track.left + track.right))
+    })
+    for (const direction of ['ltr', 'rtl']) {
+      await root.evaluate((button, dir) => button.setAttribute('dir', dir), direction)
+      const start = direction === 'ltr' ? -1 : 1
+      await expect.poll(position).toBe(start)
+      await root.press('Space')
+      await expect.poll(position).toBe(-start)
+      await root.press('Space')
+      await expect.poll(position).toBe(start)
+    }
+  }
 }
