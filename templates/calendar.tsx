@@ -222,7 +222,9 @@ function createCalendarScope(props: CalendarProps) {
 function focusDay(root: HTMLElement | null, day: Date) {
   queueMicrotask(() => {
     const selector = '[data-date="' + dateKey(day) + '"]:not([data-outside-month])'
-    root?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
+    // Let the browser reveal the day when keyboard navigation moves
+    // into a different month in a scrollable popover.
+    root?.querySelector<HTMLElement>(selector)?.focus()
   })
 }
 
