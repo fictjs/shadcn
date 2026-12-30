@@ -61,3 +61,27 @@ test("the sitemap lists canonical routes and excludes duplicate page aliases", a
   expect(urls).not.toContain(origin + "/charts")
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: " + origin + "/sitemap.xml")
 })
+
+test("social cards use canonical static PNGs and support custom titles on the server", async ({ page, request }) => {
+  const png = async (url: string) => {
+    const response = await request.get(url)
+    expect(response.status()).toBe(200)
+    expect(response.headers()["content-type"]).toContain("image/png")
+    const bytes = await response.body()
+    expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a")
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 628])
+    return bytes
+  }
+  await page.goto("/components")
+  const path = "/og/docs/components.png"
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", origin + path)
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", origin + path)
+  const first = await png(path)
+  expect(first.equals(await png("/og/index.png"))).toBe(false)
+  const sample = await png("/og?title=Colors%20%26%20Styles&description=First")
+  expect(sample.equals(await png("/og?title=Colors%20%26%20Styles&description=Second"))).toBe(false)
+  expect(sample.equals(await png("/og?title=Other&description=First"))).toBe(false)
+  for (const query of ["title=", "title=x&title=y", "description=" + "a".repeat(421), "title=%00"]) {
+    expect((await request.get("/og?" + query)).status()).toBe(400)
+  }
+})

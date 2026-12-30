@@ -1,6 +1,6 @@
 import { docAliases } from "./doc-aliases"
 import { docsOrigin } from "./doc-markdown"
-import { canonicalPath, escapeMarkup } from "./document-head"
+import { canonicalPath, escapeMarkup, shareCard } from "./document-head"
 import { resolveRoute } from "./server-data"
 
 const changelog = docsOrigin + "/docs/changelog"
@@ -64,6 +64,18 @@ export function getStaticRoutes(): string[] {
   ]
 
   return Array.from(new Set(routes))
+}
+
+export function shareCards() {
+  const cards = new Map<string, ReturnType<typeof shareCard>>()
+  for (const url of new Set(getStaticRoutes().map(canonicalPath))) {
+    const route = resolveRoute(url)
+    if (route.status !== 200) throw new Error("Invalid canonical page " + url)
+    const card = shareCard(route)
+    if (cards.has(card.path)) throw new Error("Duplicate image " + card.path)
+    cards.set(card.path, card)
+  }
+  return cards
 }
 
 export function sitemap() {

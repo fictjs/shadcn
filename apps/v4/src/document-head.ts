@@ -25,10 +25,19 @@ export function canonicalPath(pathname: string) {
   return pathname === "/components" ? "/docs/components" : docAliases.get(pathname) ?? pathname
 }
 
+export function shareCard(route: ResolvedRoute) {
+  const canonical = canonicalPath(route.pathname)
+  return {
+    path: "/og" + (canonical === "/" ? "/index" : canonical) + ".png",
+    title: route.pageTitle.replace(/ - Fict shadcn$/, ""),
+    description: route.doc?.description || route.activeExample?.description || descriptions[route.kind] || descriptions.home!,
+  }
+}
+
 export function documentHead(route: ResolvedRoute) {
+  const card = shareCard(route)
   const title = escapeMarkup(route.pageTitle)
-  const description = escapeMarkup(route.doc?.description || route.activeExample?.description ||
-    descriptions[route.kind] || descriptions.home!)
+  const description = escapeMarkup(card.description)
   const head = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -37,6 +46,7 @@ export function documentHead(route: ResolvedRoute) {
     head.push('<meta name="robots" content="noindex" />')
   } else {
     const canonical = escapeMarkup(docsOrigin + canonicalPath(route.pathname))
+    const image = escapeMarkup(docsOrigin + card.path)
     head.push(
       `<link rel="canonical" href="${canonical}" />`,
       `<meta property="og:url" content="${canonical}" />`,
@@ -44,9 +54,14 @@ export function documentHead(route: ResolvedRoute) {
       '<meta property="og:type" content="website" />',
       `<meta property="og:title" content="${title}" />`,
       `<meta property="og:description" content="${description}" />`,
-      `<meta property="og:image" content="${docsOrigin}/opengraph-image.png" />`,
+      `<meta property="og:image" content="${image}" />`,
+      '<meta property="og:image:type" content="image/png" />',
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="628" />',
+      `<meta property="og:image:alt" content="${title}" />`,
       '<meta name="twitter:card" content="summary_large_image" />',
-      `<meta name="twitter:image" content="${docsOrigin}/twitter-image.png" />`,
+      `<meta name="twitter:image" content="${image}" />`,
+      `<meta name="twitter:image:alt" content="${title}" />`,
     )
   }
   return head.join("\n    ")

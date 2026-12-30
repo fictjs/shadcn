@@ -50,6 +50,11 @@ for (const file of files) {
   assert.ok(url, 'Missing canonical link in ' + file)
   assert.equal(new URL(url).origin, 'https://fictjs.github.io')
   checkTarget(new URL(url).pathname, file)
+  const image = page.match(/<meta property="og:image" content="([^"]+)"/)?.[1]
+  const pathname = new URL(url).pathname.slice(site.length)
+  assert.equal(image, 'https://fictjs.github.io/shadcn/og' + (pathname === '/' ? '/index' : pathname) + '.png', file)
+  assert.ok(page.includes('name="twitter:image" content="' + image + '"'), file)
+  checkTarget(new URL(image).pathname, file)
   canonical.add(url)
 }
 const sitemap = readFileSync(path.join(root, 'sitemap.xml'), 'utf8')

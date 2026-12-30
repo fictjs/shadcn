@@ -55,6 +55,7 @@
     "@fontsource/instrument-serif": "6.0.0",
     "@hugeicons/core-free-icons": "1.2.1",
     "@internationalized/date": "3.12.3",
+    "@napi-rs/canvas": "1.2.1",
     "@shadcn/helpers": "0.3.0",
     "@tanstack/ai": "0.40.0",
     "@tanstack/ai-client": "0.20.0",

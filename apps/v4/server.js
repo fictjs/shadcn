@@ -75,6 +75,26 @@ async function createServer() {
     res.json(source.searchPages(query))
   })
 
+  app.get("/og", async (req, res) => {
+    const { title = "Fict shadcn", description = "" } = req.query
+    if (typeof title !== "string" || typeof description !== "string" || !title.trim() ||
+        title.length > 160 || description.length > 420 || (title + description).includes("\0")) {
+      return res.status(400).type("text/plain").send("Invalid title or description")
+    }
+    const { shareImage } = await import("./scripts/share-image.mjs")
+    res.set("Cache-Control", "public, max-age=3600").type("png").send(await shareImage({ title, description }))
+  })
+
+  if (!isProduction) {
+    app.get(/^\/og\/.+\.png$/, async (req, res, next) => {
+      const { shareCards } = await vite.ssrLoadModule("/src/feeds.ts")
+      const card = shareCards().get(req.path)
+      if (!card) return next()
+      const { shareImage } = await import("./scripts/share-image.mjs")
+      res.type("png").send(await shareImage(card))
+    })
+  }
+
   app.get(["/rss.xml", "/sitemap.xml", "/robots.txt"], async (req, res) => {
     const source = serverAssets ?? await vite.ssrLoadModule("/src/feeds.ts")
     if (req.path === "/robots.txt") return res.type("text/plain").send(source.robots())

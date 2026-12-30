@@ -9,7 +9,7 @@ import "./styles.css"
 export { previewPaths, previewDocument } from "./preview-routes"
 export { getSearchIndex, searchPages } from "./search-assets"
 export { initMarkdown, namedPresetFiles, parseExportQuery, registryBase } from "./create-export"
-export { changelogRss, getStaticRoutes, sitemap, robots } from "./feeds"
+export { changelogRss, getStaticRoutes, sitemap, robots, shareCards } from "./feeds"
 export { getMarkdownFiles } from "./markdown-assets"
 
 // SSR and static export both load the build manifest before importing this module.
