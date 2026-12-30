@@ -24,6 +24,8 @@ import { runUpdate } from '../commands/update'
 
 export async function main(argv: string[]): Promise<void> {
   const program = new Command()
+  const baseOption = () => new Option('-b, --base <name>', 'Fict components using Fict Radix primitives')
+    .choices(['fict', 'radix'])
   const location = (): { cwd?: string } => {
     const { cwd } = program.opts<{ cwd?: string }>()
     return cwd ? { cwd } : {}
@@ -103,7 +105,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--monorepo', 'Create an app and a shared UI workspace')
     .option('--no-monorepo', 'Create a single app (the default)')
     .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
-    .addOption(new Option('-b, --base <name>', 'Fict component primitives').choices(['radix']))
+    .addOption(baseOption())
     .option('--reinstall', 'Restore items recorded in the lockfile without replacing local edits')
     .option('--no-reinstall', 'Skip restoring installed components')
     .option('-y, --yes', 'Run non-interactively (the default)')
@@ -207,6 +209,7 @@ export async function main(argv: string[]): Promise<void> {
     .command('docs')
     .description('Find Fict documentation, source and installable examples')
     .argument('<names...>', 'Components, hooks or example names')
+    .addOption(baseOption())
     .option('--json', 'Output as JSON')
     .action((names: string[], options) => {
       const results = runDocs(names)

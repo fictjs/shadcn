@@ -21,11 +21,13 @@ Choose [JavaScript](/docs/javascript) with `-j`, `--javascript` or `--no-tsx` du
 ```bash
 fictcn list --type blocks
 fictcn search @fict --query calendar --type ui,example --limit 5 --offset 0 --json
-fictcn docs calendar date-picker
+fictcn docs calendar date-picker --base fict
 fictcn view button-group-example --dependencies
 ```
 
 `list` and `search` accept [registry namespaces](/docs/registry) and sources. `docs` shows the guide, source and examples. `view` returns item manifests as JSON with paths and imports resolved for this project.
+
+The Fict component base uses `@fictjs/radix-ui`. The `init` and `docs` commands accept `--base fict` or `--base radix` for this same implementation. Both link to Fict guides.
 
 ## Add source files
 

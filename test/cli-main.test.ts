@@ -93,6 +93,25 @@ describe('CLI main command routing', () => {
     }))
   })
 
+  it('uses the Fict documentation for both names of the Fict Radix base', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    try {
+      for (const base of ['fict', 'radix']) {
+        await main(['node', 'fictcn', 'init', '--base', base, '--dry-run'])
+        await main(['node', 'fictcn', 'docs', '-b', base, 'button-group-example', '--json'])
+        expect(JSON.parse(log.mock.calls.at(-1)![0])).toMatchObject({
+          base: 'fict', results: [{
+            component: 'button-group-example', base: 'fict',
+            links: { docs: 'https://fictjs.github.io/shadcn/docs/components/fict/button-group' },
+          }],
+        })
+      }
+      expect(mocked.runInit).toHaveBeenCalledTimes(2)
+    } finally {
+      log.mockRestore()
+    }
+  })
+
   it('routes init and update command flags', async () => {
     await main(['node', 'fictcn', 'init', '--force', '--skip-install', '--dry-run'])
     expect(mocked.runInit).toHaveBeenCalledWith({
