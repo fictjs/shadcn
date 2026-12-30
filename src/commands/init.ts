@@ -133,7 +133,7 @@ async function writeScaffoldFile(
 async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dryRun: boolean): Promise<void> {
   const aliasPathKey = getAliasPathKey(config.aliases.base)
   const aliasPathTarget = getAliasPathTarget(config)
-  const tsconfigPath = path.resolve(projectRoot, 'tsconfig.json')
+  const tsconfigPath = resolvePathWithinRoot(projectRoot, 'tsconfig.json')
   const existing = await readTextIfExists(tsconfigPath)
 
   if (existing === null) {
@@ -171,7 +171,7 @@ async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dr
 async function ensureTailwindConfig(projectRoot: string, config: FictcnConfig, dryRun: boolean): Promise<void> {
   const contentGlobs = getTailwindContentGlobs(config)
   const tailwindConfigPath = config.tailwindConfig
-  const absolutePath = path.resolve(projectRoot, tailwindConfigPath)
+  const absolutePath = resolvePathWithinRoot(projectRoot, tailwindConfigPath)
   const packageType = await readPackageModuleType(projectRoot)
   const defaultModuleFormat = inferTailwindModuleFormatFromPath(tailwindConfigPath, packageType)
   if (!(await exists(absolutePath))) {

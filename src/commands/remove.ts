@@ -173,7 +173,7 @@ function lockMapFor(lock: FictcnLock, kind: RegistryKind): Record<string, LockEn
 }
 
 async function removeThemeImports(projectRoot: string, globalsCssPath: string, removedThemeFiles: string[]): Promise<void> {
-  const globalsRaw = await readTextIfExists(path.resolve(projectRoot, globalsCssPath))
+  const globalsRaw = await readTextIfExists(resolvePathWithinRoot(projectRoot, globalsCssPath))
   if (globalsRaw === null) {
     return
   }

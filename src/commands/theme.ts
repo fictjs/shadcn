@@ -45,7 +45,7 @@ export async function runThemeApply(options: ThemeApplyOptions): Promise<AddResu
   const updated: string[] = []
   const skipped: string[] = []
 
-  const globalsCssPath = path.resolve(projectRoot, config.css)
+  const globalsCssPath = resolvePathWithinRoot(projectRoot, config.css)
   const globalsCssRaw = (await readTextIfExists(globalsCssPath)) ?? ''
   let nextGlobals = globalsCssRaw
 

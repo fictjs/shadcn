@@ -1,12 +1,10 @@
-import path from 'node:path'
-
 import { isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
-import { exists, readJsonFile, readJsoncFile, sortRecord, writeJsonFile } from './io'
+import { exists, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
 import type { FictcnConfig, FictcnLock } from './types'
 
 export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
-  const configPath = path.resolve(projectRoot, CONFIG_FILE)
+  const configPath = resolvePathWithinRoot(projectRoot, CONFIG_FILE)
   if (!(await exists(configPath))) {
     return { ...DEFAULT_CONFIG }
   }
@@ -36,13 +34,13 @@ export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
 }
 
 export async function ensureConfigFile(projectRoot: string, config: FictcnConfig): Promise<void> {
-  const configPath = path.resolve(projectRoot, CONFIG_FILE)
+  const configPath = resolvePathWithinRoot(projectRoot, CONFIG_FILE)
   if (await exists(configPath)) return
   await saveConfig(projectRoot, config)
 }
 
 export async function saveConfig(projectRoot: string, config: FictcnConfig): Promise<void> {
-  const configPath = path.resolve(projectRoot, CONFIG_FILE)
+  const configPath = resolvePathWithinRoot(projectRoot, CONFIG_FILE)
   await writeJsonFile(configPath, {
     ...config,
     aliases: sortRecord(config.aliases),
@@ -50,7 +48,7 @@ export async function saveConfig(projectRoot: string, config: FictcnConfig): Pro
 }
 
 export async function loadLock(projectRoot: string): Promise<FictcnLock> {
-  const lockPath = path.resolve(projectRoot, LOCK_FILE)
+  const lockPath = resolvePathWithinRoot(projectRoot, LOCK_FILE)
   if (!(await exists(lockPath))) {
     return {
       ...DEFAULT_LOCK,
@@ -77,7 +75,7 @@ export async function loadLock(projectRoot: string): Promise<FictcnLock> {
 }
 
 export async function saveLock(projectRoot: string, lock: FictcnLock): Promise<void> {
-  const lockPath = path.resolve(projectRoot, LOCK_FILE)
+  const lockPath = resolvePathWithinRoot(projectRoot, LOCK_FILE)
   await writeJsonFile(lockPath, {
     ...lock,
     components: sortRecord(lock.components),
