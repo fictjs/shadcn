@@ -9,7 +9,14 @@ import { cn } from '@/lib/cn'
 type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
 type ItemData = { value: string | null; label: FictNode }
 type DisplayProps = { items?: readonly ItemData[]; placeholder?: FictNode | (() => FictNode) }
-type SelectProps = RootProps & DisplayProps & { multiple?: false }
+type SelectProps = RootProps & DisplayProps & { multiple?: false; itemToStringValue?: never }
+type ObjectProps<T extends object> = Omit<SelectProps, 'value' | 'defaultValue' | 'onValueChange' | 'items' | 'itemToStringValue'> & {
+  itemToStringValue: (item: T) => string
+  items?: readonly T[]
+  value?: T | null | (() => T | null | undefined)
+  defaultValue?: T | null | (() => T | null | undefined)
+  onValueChange?: (item: T | null) => void
+}
 type Values = readonly string[] | (() => readonly string[] | undefined)
 type MultipleProps = Omit<RootProps, 'value' | 'defaultValue' | 'onValueChange'> & DisplayProps & {
   multiple: true
@@ -24,29 +31,37 @@ function read<T>(input: T | (() => T)): T {
 
 // The primitive's static scan cannot see keyed JSX maps before the portal
 // mounts. Read marked accessors only, never invoke arbitrary child callbacks.
-function itemLabel(node: unknown, value: string, depth = 0): FictNode | undefined {
+function itemLabel(node: unknown, value: string, objects?: ObjectSelection, depth = 0): FictNode | undefined {
   if (depth > 32 || !node) return
-  if (isReactive(node)) return itemLabel(node(), value, depth + 1)
+  if (isReactive(node)) return itemLabel(node(), value, objects, depth + 1)
   if (Array.isArray(node)) {
     for (const child of node) {
-      const label = itemLabel(child, value, depth + 1)
+      const label = itemLabel(child, value, objects, depth + 1)
       if (label !== undefined) return label
     }
   } else if (typeof node === 'object' && 'type' in node && 'props' in node) {
     const attrs = node.props as { value?: unknown; children?: unknown; textValue?: string } | undefined
     if (node.type === SelectItem || node.type === SelectPrimitive.Item) {
-      const candidate = attrs?.value
-      if ((isReactive(candidate) ? candidate() : candidate) === value) {
+      const candidate = isReactive(attrs?.value) ? attrs.value() : attrs?.value
+      if ((objects && candidate && typeof candidate === 'object' ? objects.key(candidate) : candidate) === value) {
         const children = attrs?.children
         return (isReactive(children) ? children() : children) as FictNode
       }
     } else if (node.type !== SelectTrigger) {
-      return itemLabel(attrs?.children, value, depth + 1)
+      return itemLabel(attrs?.children, value, objects, depth + 1)
     }
   }
 }
 
+type ObjectSelection = {
+  key: (item: object) => string
+  current: () => object | null
+  label: (value: string) => FictNode
+  register: (option: () => string | object) => () => void
+}
+
 type SelectDisplay = {
+  objects?: ObjectSelection
   multiple?: {
     values: () => string[]
     toggle: (value: string) => void
@@ -58,26 +73,87 @@ type SelectDisplay = {
 }
 const DisplayContext = createContext<SelectDisplay | null>(null)
 
-export function Select(props: SelectProps | MultipleProps) {
-  return props.multiple ? <MultipleSelect {...props} /> : <SingleSelect {...props} />
+export function Select(props: SelectProps | MultipleProps): JSX.Element
+export function Select<T extends object>(props: ObjectProps<T>): JSX.Element
+export function Select<T extends object>(props: SelectProps | MultipleProps | ObjectProps<T>) {
+  if (props.multiple) return <MultipleSelect {...props} />
+  if (props.itemToStringValue) return <ObjectSelect {...props} />
+  return <SingleSelect {...props} />
 }
 
-function SingleSelect(props: SelectProps) {
-  const { onValueChange, multiple, items, placeholder, ...rest } = props
+// Only serialized keys enter Radix and the native form. Resolve an activated
+// option while its portal is still mounted, retaining the original object for
+// render callbacks, including items supplied by a child component.
+function createObjectSelection<T extends object>(props: ObjectProps<T>) {
+  const initial = read(props.defaultValue) ?? null
+  const local = createSignal<T | null>(initial)
+  const options = new Set<() => string | object>()
+  function key(item: object) {
+    const value = props.itemToStringValue(item as T)
+    if (typeof value !== 'string' || !value) throw new Error('itemToStringValue must return a non-empty string.')
+    return value
+  }
+  function current() {
+    const controlled = read(props.value)
+    return controlled === undefined ? local() : controlled
+  }
+  const objects: ObjectSelection = {
+    key, current,
+    label(value) {
+      const item = props.items?.find(option => key(option) === value)
+      return item && 'label' in item ? item.label as FictNode : undefined
+    },
+    register(option) {
+      options.add(option)
+      return () => { options.delete(option) }
+    },
+  }
+  function find(value: string) {
+    if (!value) return null
+    for (const option of options) {
+      const item = option()
+      if (typeof item === 'object' && key(item) === value) return item as T
+    }
+    // A native form reset can select an item while the popup is closed.
+    return props.items?.find(item => key(item) === value) ?? (initial && key(initial) === value ? initial : null)
+  }
+  function change(value: string) {
+    const next = find(value)
+    if (read(props.value) === undefined) local(next)
+    props.onValueChange?.(next)
+  }
+  function value() {
+    const next = read(props.value)
+    return next === undefined ? undefined : next === null ? '' : key(next)
+  }
+  return { objects, change, value, initial: initial === null ? undefined : key(initial) }
+}
+
+function ObjectSelect<T extends object>(props: ObjectProps<T>) {
+  const model = untrack(() => createObjectSelection(props))
+  const { itemToStringValue, items, value, defaultValue, onValueChange, ...rest } = props
+  return (
+    <SingleSelect {...rest} objects={model.objects} value={model.value} defaultValue={model.initial} onValueChange={model.change} />
+  )
+}
+
+function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
+  const { onValueChange, multiple, items, placeholder, objects, ...rest } = props
   const initial = untrack(() => typeof props.defaultValue === 'function' ? props.defaultValue() : props.defaultValue)
   const local = createSignal(initial)
   const current = () => (typeof props.value === 'function' ? props.value() : props.value) ?? local()
   const display: SelectDisplay = {
+    objects,
     label(placeholder) {
       const value = current()
-      return value ? items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
+      return value ? items?.find(item => item.value === value)?.label ?? objects?.label(value) ?? itemLabel(props.children, value, objects)
         : placeholder ?? read(props.placeholder) ?? items?.find(item => item.value === null)?.label
     },
     empty: () => !current(),
     required: () => !!(typeof props.required === 'function' ? props.required() : props.required),
   }
   const change = (value: string) => {
-    if (props.value === undefined) local(value)
+    if (read(props.value) === undefined) local(value)
     onValueChange?.(value)
   }
   return (
@@ -195,18 +271,24 @@ export function SelectTrigger(props: TriggerProps) {
   )
 }
 
-type ValueProps = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placeholder' | 'children'> & {
-  children?: FictNode | ((values: string[]) => FictNode)
+type ValueProps<T> = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placeholder' | 'children'> & {
+  children?: FictNode | ((value: T) => FictNode)
   placeholder?: FictNode | (() => FictNode)
 }
 
-export function SelectValue(props: ValueProps) {
+export function SelectValue<T = string[]>(props: ValueProps<T>) {
   const display = useContext(DisplayContext)
   const { class: classProp, className = classProp, children, placeholder, ...rest } = props
+  function content() {
+    if (typeof children === 'function') {
+      const value = display?.objects ? display.objects.current() : display?.multiple?.values() ?? []
+      if (value !== null) return children(value as T)
+    } else if (children != null) return children
+    return display?.label(read(placeholder)) ?? <SelectPrimitive.Value />
+  }
   return (
     <span data-slot='select-value' class={cn('inline-flex min-w-0 items-center gap-2 truncate [&_svg]:size-4', 'cn-select-value', className)} {...rest}>
-      {typeof children === 'function' ? children(display?.multiple?.values() ?? []) :
-        children ?? display?.label(typeof placeholder === 'function' ? placeholder() : placeholder) ?? <SelectPrimitive.Value />}
+      {content()}
     </span>
   )
 }
@@ -467,16 +549,24 @@ export function SelectSeparator(props: Parameters<typeof SelectPrimitive.Separat
   return <SelectPrimitive.Separator data-slot='select-separator' class={cn('-mx-1 my-1 h-px bg-border', 'cn-select-separator', className)} {...rest} />
 }
 
-type ItemProps = Parameters<typeof SelectPrimitive.Item>[0] & { textValue?: string }
+type ItemProps = Omit<Parameters<typeof SelectPrimitive.Item>[0], 'value'> & { value: string | object; textValue?: string }
 
 export function SelectItem(props: ItemProps) {
   const viewport = useContext(ViewportContext)
-  const multiple = useContext(DisplayContext)?.multiple
-  const { class: classProp, className = classProp, children, textValue, disabled, onClick, asChild, ...rest } = props
+  const display = useContext(DisplayContext)
+  const multiple = display?.multiple
+  const objects = display?.objects
+  if (objects) onDestroy(objects.register(() => props.value))
+  const { class: classProp, className = classProp, children, textValue, disabled, onClick, asChild, value, ...rest } = props
+  function key() {
+    if (typeof props.value === 'string') return props.value
+    if (!objects) throw new Error('Object-valued SelectItem requires itemToStringValue on Select.')
+    return objects.key(props.value)
+  }
   const matches = () => {
     const search = viewport?.search()
     const text = textValue ?? (typeof children === 'string' ? children : '')
-    return !search || searchText(text + ' ' + props.value).includes(search)
+    return !search || searchText(text + ' ' + key()).includes(search)
   }
   const unavailable = () => !matches() || !!(typeof disabled === 'function' ? disabled() : disabled)
   const group = useContext(GroupFilters)
@@ -488,9 +578,10 @@ export function SelectItem(props: ItemProps) {
     'cn-select-item', className,
   )
   if (multiple) {
-    const selected = () => multiple.values().includes(props.value)
+    const selected = () => multiple.values().includes(key())
     return (
       <SelectPrimitive.Item
+        value={key()}
         {...rest}
         asChild
         class={styles}
@@ -499,7 +590,7 @@ export function SelectItem(props: ItemProps) {
           onClick?.(event)
           if (event.defaultPrevented || unavailable()) return
           event.preventDefault()
-          multiple.toggle(props.value)
+          multiple.toggle(key())
         }}
       >
         <div data-slot="select-item" hidden={!matches()}
@@ -512,6 +603,7 @@ export function SelectItem(props: ItemProps) {
   }
   return (
     <SelectPrimitive.Item
+      value={key()}
       data-slot='select-item'
       hidden={!matches()}
       disabled={unavailable}

@@ -11,6 +11,7 @@ import { checkCollectionHooks } from './collection-hooks-browser.mjs'
 import { checkHelperDemos } from './helper-demos-browser.mjs'
 import { checkMountedGallery } from './gallery-check.mjs'
 import { checkGallerySelect } from './gallery-select-browser.mjs'
+import { checkSelectObjects } from './select-objects-browser.mjs'
 import { checkSelectMultiple } from './select-multiple-browser.mjs'
 import { checkGallerySides } from './gallery-sides-browser.mjs'
 import { checkLogicalSides } from './logical-sides-browser.mjs'
@@ -198,6 +199,7 @@ export async function checkBrowserExamples(url, names) {
     await checkHelperDemos(page, mount)
     await checkGallerySelect(page, mount)
     await checkSelectMultiple(page, mount, 'registry-select-multiple')
+    await checkSelectObjects(page, mount, 'registry-select-objects')
     await checkGallerySides(page, mount)
     await checkLogicalSides(page, mount, 'registry-logical-sides')
     await checkGalleryDrawer(page, mount)

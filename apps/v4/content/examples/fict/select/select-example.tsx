@@ -4,7 +4,6 @@ import {
   ExampleChartLineIcon,
   ExampleChartLineIcon2,
 } from '@/lib/example-icons'
-import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -423,24 +422,21 @@ const plans = [
   },
 ]
 
+function planName(plan: (typeof plans)[number]) {
+  return plan.name
+}
+
 function SelectPlan() {
-  let plan = $state<string>(plans[0].name)
-  function setPlan(value: string) {
-    plan = value
-  }
-
-  const selectedPlan = plans.find(p => p.name === plan)
-
   return (
     <Example title="Subscription Plan">
-      <Select value={plan} onValueChange={setPlan}>
+      <Select defaultValue={plans[0]} itemToStringValue={planName}>
         <SelectTrigger class="h-auto! w-72">
-          <SelectValue>{selectedPlan && <SelectPlanItem plan={selectedPlan} />}</SelectValue>
+          <SelectValue>{(value: (typeof plans)[number]) => <SelectPlanItem plan={value} />}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
             {plans.map(plan => (
-              <SelectItem key={plan.name} value={plan.name}>
+              <SelectItem key={plan.name} value={plan}>
                 <SelectPlanItem plan={plan} />
               </SelectItem>
             ))}

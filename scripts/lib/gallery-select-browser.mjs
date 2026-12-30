@@ -2,6 +2,12 @@ import { expect } from '@playwright/test'
 
 export async function checkGallerySelect(page, mount) {
   await mount('select-example')
+  const plan = page.locator('[data-slot=example]').filter({ hasText: 'Subscription Plan' }).getByRole('combobox')
+  await expect(plan).toContainText('Starter')
+  await plan.click()
+  await page.getByRole('option', { name: /Professional/ }).click()
+  await expect(plan).toContainText('Ideal for growing teams')
+  await expect(plan).not.toContainText('[object Object]')
   const fruit = page.getByRole('combobox', { name: 'Choose fruits' })
   const choice = name => page.getByRole('option', { name, exact: true })
   await fruit.click()
