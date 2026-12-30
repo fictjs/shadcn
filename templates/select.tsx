@@ -8,22 +8,36 @@ import { cn } from '@/lib/cn'
 
 type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
 type ItemData = { value: string | null; label: FictNode }
-type DisplayProps = { items?: readonly ItemData[]; placeholder?: FictNode | (() => FictNode) }
-type SelectProps = RootProps & DisplayProps & { multiple?: false; itemToStringValue?: never }
-type ObjectProps<T extends object> = Omit<SelectProps, 'value' | 'defaultValue' | 'onValueChange' | 'items' | 'itemToStringValue'> & {
+type ControlProps = Pick<JSX.IntrinsicElements['button'], 'class' | 'className' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'> & {
+  isDisabled?: RootProps['disabled']
+  isInvalid?: boolean
+}
+type DisplayProps = ControlProps & { items?: readonly ItemData[]; placeholder?: FictNode | (() => FictNode) }
+type KeyValue = string | null | (() => string | null | undefined)
+type SelectProps = Omit<RootProps, 'value' | 'defaultValue'> & DisplayProps & {
+  multiple?: false
+  selectionMode?: 'single'
+  itemToStringValue?: never
+  value?: KeyValue
+  defaultValue?: KeyValue
+  onChange?: RootProps['onValueChange']
+}
+type ObjectProps<T extends object> = Omit<SelectProps, 'value' | 'defaultValue' | 'onValueChange' | 'onChange' | 'items' | 'itemToStringValue'> & {
   itemToStringValue: (item: T) => string
   items?: readonly T[]
   value?: T | null | (() => T | null | undefined)
   defaultValue?: T | null | (() => T | null | undefined)
   onValueChange?: (item: T | null) => void
+  onChange?: (item: T | null) => void
 }
 type Values = readonly string[] | (() => readonly string[] | undefined)
 type MultipleProps = Omit<RootProps, 'value' | 'defaultValue' | 'onValueChange'> & DisplayProps & {
-  multiple: true
+  itemToStringValue?: never
   value?: Values
   defaultValue?: Values
   onValueChange?: (values: string[]) => void
-}
+  onChange?: (values: string[]) => void
+} & ({ multiple: true; selectionMode?: 'multiple' } | { selectionMode: 'multiple'; multiple?: true })
 
 function read<T>(input: T | (() => T)): T {
   return typeof input === 'function' ? (input as () => T)() : input
@@ -40,9 +54,9 @@ function itemLabel(node: unknown, value: string, objects?: ObjectSelection, dept
       if (label !== undefined) return label
     }
   } else if (typeof node === 'object' && 'type' in node && 'props' in node) {
-    const attrs = node.props as { value?: unknown; children?: unknown; textValue?: string } | undefined
+    const attrs = node.props as { id?: string; value?: unknown; children?: unknown; textValue?: string } | undefined
     if (node.type === SelectItem || node.type === SelectPrimitive.Item) {
-      const candidate = isReactive(attrs?.value) ? attrs.value() : attrs?.value
+      const candidate = isReactive(attrs?.value) ? attrs.value() : attrs?.value ?? attrs?.id
       if ((objects && candidate && typeof candidate === 'object' ? objects.key(candidate) : candidate) === value) {
         const children = attrs?.children
         return (isReactive(children) ? children() : children) as FictNode
@@ -61,6 +75,7 @@ type ObjectSelection = {
 }
 
 type SelectDisplay = {
+  control: ControlProps
   objects?: ObjectSelection
   multiple?: {
     values: () => string[]
@@ -76,7 +91,7 @@ const DisplayContext = createContext<SelectDisplay | null>(null)
 export function Select(props: SelectProps | MultipleProps): JSX.Element
 export function Select<T extends object>(props: ObjectProps<T>): JSX.Element
 export function Select<T extends object>(props: SelectProps | MultipleProps | ObjectProps<T>) {
-  if (props.multiple) return <MultipleSelect {...props} />
+  if (props.multiple || props.selectionMode === 'multiple') return <MultipleSelect {...props} />
   if (props.itemToStringValue) return <ObjectSelect {...props} />
   return <SingleSelect {...props} />
 }
@@ -120,7 +135,8 @@ function createObjectSelection<T extends object>(props: ObjectProps<T>) {
   function change(value: string) {
     const next = find(value)
     if (read(props.value) === undefined) local(next)
-    props.onValueChange?.(next)
+    const notify = props.onValueChange ?? props.onChange
+    notify?.(next)
   }
   function value() {
     const next = read(props.value)
@@ -131,19 +147,27 @@ function createObjectSelection<T extends object>(props: ObjectProps<T>) {
 
 function ObjectSelect<T extends object>(props: ObjectProps<T>) {
   const model = untrack(() => createObjectSelection(props))
-  const { itemToStringValue, items, value, defaultValue, onValueChange, ...rest } = props
+  const { itemToStringValue, items, value, defaultValue, onValueChange, onChange, ...rest } = props
   return (
     <SingleSelect {...rest} objects={model.objects} value={model.value} defaultValue={model.initial} onValueChange={model.change} />
   )
 }
 
 function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
-  const { onValueChange, multiple, items, placeholder, objects, ...rest } = props
-  const initial = untrack(() => typeof props.defaultValue === 'function' ? props.defaultValue() : props.defaultValue)
+  const {
+    onValueChange, onChange, multiple, selectionMode, items, placeholder, objects, disabled, isDisabled,
+    value, defaultValue, class: classProp, className, isInvalid,
+    'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...rest
+  } = props
+  const initial = untrack(() => read(defaultValue) ?? undefined)
   const local = createSignal(initial)
-  const current = () => (typeof props.value === 'function' ? props.value() : props.value) ?? local()
+  const key = () => {
+    const current = read(value)
+    return current === null ? '' : current
+  }
+  const current = () => key() ?? local()
   const display: SelectDisplay = {
-    objects,
+    control: props, objects,
     label(placeholder) {
       const value = current()
       return value ? items?.find(item => item.value === value)?.label ?? objects?.label(value) ?? itemLabel(props.children, value, objects)
@@ -154,11 +178,12 @@ function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
   }
   const change = (value: string) => {
     if (read(props.value) === undefined) local(value)
-    onValueChange?.(value)
+    const notify = onValueChange ?? onChange
+    notify?.(value)
   }
   return (
     <DisplayContext.Provider value={display}>
-      <SelectPrimitive.Root data-slot='select' onValueChange={change} {...rest} />
+      <SelectPrimitive.Root data-slot='select' value={key} defaultValue={initial} onValueChange={change} disabled={disabled ?? isDisabled} {...rest} />
     </DisplayContext.Provider>
   )
 }
@@ -184,11 +209,12 @@ function createMultiple(props: MultipleProps) {
     control?.ownerDocument.addEventListener('reset', reset)
   }
   function toggle(value: string) {
-    if (read(props.disabled)) return
+    if (read(props.disabled ?? props.isDisabled)) return
     const entries = values()
     const next = entries.includes(value) ? entries.filter(item => item !== value) : [...entries, value]
     if (props.value === undefined) local(next)
-    props.onValueChange?.(next)
+    const notify = props.onValueChange ?? props.onChange
+    notify?.(next)
     queueMicrotask(() => {
       if (!control) return
       control.dispatchEvent(new Event('input', { bubbles: true }))
@@ -196,6 +222,7 @@ function createMultiple(props: MultipleProps) {
     })
   }
   const display: SelectDisplay = {
+    control: props,
     multiple: { values, toggle, trigger },
     empty: () => values().length === 0,
     required: () => !!read(props.required),
@@ -219,16 +246,20 @@ function markSelected(node: HTMLOptionElement | null) {
 
 function MultipleSelect(props: MultipleProps) {
   const model = untrack(() => createMultiple(props))
-  const { multiple, value, defaultValue, onValueChange, name, required, form, items, placeholder, children, ...rest } = props
+  const {
+    multiple, selectionMode, value, defaultValue, onValueChange, onChange, name, required, form, items, placeholder, children,
+    disabled, isDisabled, class: classProp, className, isInvalid,
+    'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...rest
+  } = props
   onDestroy(() => model.bind(null))
   return (
     <DisplayContext.Provider value={model.display}>
-      <SelectPrimitive.Root data-slot='select' {...rest}>
+      <SelectPrimitive.Root data-slot='select' disabled={disabled ?? isDisabled} {...rest}>
         {children}
       </SelectPrimitive.Root>
       <select
         class="sr-only" tabIndex={-1} aria-hidden="true" data-slot="select-native"
-        multiple name={read(name)} form={read(form)} required={read(required)} disabled={read(props.disabled)}
+        multiple name={read(name)} form={read(form)} required={read(required)} disabled={read(disabled ?? isDisabled)}
         ref={model.bind}
         onInvalid={event => { event.preventDefault(); model.trigger.current?.focus() }}
       >
@@ -252,6 +283,10 @@ export function SelectTrigger(props: TriggerProps) {
         else if (ref) ref.current = node
       }}
       aria-required={display?.required() || undefined}
+      aria-label={display?.control['aria-label']}
+      aria-labelledby={display?.control['aria-labelledby']}
+      aria-describedby={display?.control['aria-describedby']}
+      aria-invalid={display?.control['aria-invalid'] ?? display?.control.isInvalid}
       data-placeholder={display?.empty() ? '' : undefined}
       data-slot='select-trigger'
       data-size={size}
@@ -259,7 +294,7 @@ export function SelectTrigger(props: TriggerProps) {
         'flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm outline-none',
         'data-[size=sm]:h-8 data-[placeholder]:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
         'cn-select-trigger',
-        className,
+        display?.control.className ?? display?.control.class, className,
       )}
       {...rest}
     >
@@ -557,19 +592,24 @@ export function SelectSeparator(props: Parameters<typeof SelectPrimitive.Separat
   return <SelectPrimitive.Separator data-slot='select-separator' class={cn('-mx-1 my-1 h-px bg-border', 'cn-select-separator', className)} {...rest} />
 }
 
-type ItemProps = Omit<Parameters<typeof SelectPrimitive.Item>[0], 'value'> & { value: string | object; textValue?: string }
+type ItemProps = Omit<Parameters<typeof SelectPrimitive.Item>[0], 'id' | 'value'> & {
+  textValue?: string
+  isDisabled?: RootProps['disabled']
+} & ({ value: string | object; id?: string } | { id: string; value?: never })
 
 export function SelectItem(props: ItemProps) {
   const viewport = useContext(ViewportContext)
   const display = useContext(DisplayContext)
   const multiple = display?.multiple
   const objects = display?.objects
-  if (objects) onDestroy(objects.register(() => props.value))
-  const { class: classProp, className = classProp, children, textValue, disabled, onClick, asChild, value, ...rest } = props
+  const option = () => props.value ?? props.id!
+  if (objects) onDestroy(objects.register(option))
+  const { class: classProp, className = classProp, children, textValue, isDisabled, disabled = isDisabled, onClick, asChild, value, ...rest } = props
   function key() {
-    if (typeof props.value === 'string') return props.value
+    const item = option()
+    if (typeof item === 'string') return item
     if (!objects) throw new Error('Object-valued SelectItem requires itemToStringValue on Select.')
-    return objects.key(props.value)
+    return objects.key(item)
   }
   const matches = () => {
     const search = viewport?.search()
