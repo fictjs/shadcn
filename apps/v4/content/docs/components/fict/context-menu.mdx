@@ -122,3 +122,4 @@ export default function ContextMenuExample() {
 - Menu items, checkboxes and radio items accept `closeOnClick` for pointer and keyboard selection. An explicit `closeOnSelect` takes precedence.
 - `ContextMenuItem` accepts `href` for a link and `onAction` for activation. Set `disabled` or `isDisabled` to block both. Calling `preventDefault()` in `onSelect` cancels the action, navigation and automatic dismissal.
 - Set `selectionMode="single"` or `"multiple"` on `ContextMenu`, a group or submenu content. Give each item a unique string `id`. Use `selectedKeys` with `onSelectionChange` to preserve choices when groups remount. Multiple selections keep the menu open unless `closeOnSelect` is set.
+- Set `placement`, `offset`, `crossOffset` and classes on the root to position the panel. Explicit `side`, `align`, `sideOffset` and `alignOffset` on the content take precedence. Logical sides follow `dir`.

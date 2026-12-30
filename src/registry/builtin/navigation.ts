@@ -48,7 +48,7 @@ const Branches = createContext<readonly string[]>([])
 type Direction = 'ltr' | 'rtl'
 type SubmenuSide = 'left' | 'right' | 'inline-start' | 'inline-end'
 type SubmenuSideProp = SubmenuSide | (() => SubmenuSide | undefined)
-const RootMenu = createContext<{ close(): void; direction(): Direction } | null>(null)
+const RootMenu = createContext<{ close(): void; direction(): Direction${menu === 'Menubar' ? '' : '; position?: PlacementProps'} } | null>(null)
 
 function useRootDirection(read: () => Direction | (() => Direction | undefined) | undefined) {
   const inherited = useDirection()
@@ -304,7 +304,7 @@ import { useControllableState } from '@fictjs/radix-ui/internal'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
 
@@ -312,9 +312,9 @@ ${menuChoices}
 
 ${renderTarget}
 
-export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0] & MenuChoices) {
+export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0] & MenuChoices & PlacementProps) {
   const choices = useChoices(() => props)
-  const { open, defaultOpen, onOpenChange, ${choiceKeys}, ...rest } = props
+  const { open, defaultOpen, onOpenChange, placement, offset, crossOffset, class: classProp, className, ${choiceKeys}, ...rest } = props
   const [current, change] = useControllableState<boolean>({
     prop: () => typeof open === 'function' ? open() : open,
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
@@ -322,7 +322,7 @@ export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root
   })
   const direction = useRootDirection(() => props.dir)
   return (
-    <RootMenu.Provider value={{ direction, close: () => change(false) }}>
+    <RootMenu.Provider value={{ direction, position: props, close: () => change(false) }}>
       <Branches.Provider value={[]}>
         <Choices.Provider value={choices}>
           <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
@@ -342,12 +342,15 @@ ${slottedControl('DropdownMenuTrigger', 'DropdownMenuPrimitive.Trigger', 'dropdo
 
 function Surface(props: ContentProps) {
   const direction = useMenuDirection()
+  const options = useContext(RootMenu)?.position
   const { side, class: classProp, className = classProp, ...rest } = props
+  const position = overlayPosition(options, side, direction())
   return (
     <DropdownMenuPrimitive.Content
       data-slot='dropdown-menu-content'
-      side={resolveSide(side, direction())}
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-dropdown-menu-content', className)}
+      side={position.side} align={position.align} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-dropdown-menu-content', options?.className ?? options?.class, className)}
       {...rest}
     />
   )
@@ -434,7 +437,7 @@ import { useControllableState } from '@fictjs/radix-ui/internal'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
 
@@ -442,9 +445,9 @@ ${menuChoices}
 
 ${renderTarget}
 
-export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0] & MenuChoices) {
+export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0] & MenuChoices & PlacementProps) {
   const choices = useChoices(() => props)
-  const { open, defaultOpen, onOpenChange, ${choiceKeys}, ...rest } = props
+  const { open, defaultOpen, onOpenChange, placement, offset, crossOffset, class: classProp, className, ${choiceKeys}, ...rest } = props
   const [current, change] = useControllableState<boolean>({
     prop: () => typeof open === 'function' ? open() : open,
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
@@ -452,7 +455,7 @@ export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[
   })
   const direction = useRootDirection(() => props.dir)
   return (
-    <RootMenu.Provider value={{ direction, close: () => change(false) }}>
+    <RootMenu.Provider value={{ direction, position: props, close: () => change(false) }}>
       <Branches.Provider value={[]}>
         <Choices.Provider value={choices}>
           <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
@@ -472,12 +475,15 @@ export function ContextMenuRadioGroup(props: Parameters<typeof ContextMenuPrimit
 
 function Surface(props: ContentProps) {
   const direction = useMenuDirection()
+  const options = useContext(RootMenu)?.position
   const { side, class: classProp, className = classProp, ...rest } = props
+  const position = overlayPosition(options, side, direction())
   return (
     <ContextMenuPrimitive.Content
       data-slot='context-menu-content'
-      side={resolveSide(side, direction())}
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-context-menu-content', className)}
+      side={position.side} align={position.align} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-context-menu-content', options?.className ?? options?.class, className)}
       {...rest}
     />
   )

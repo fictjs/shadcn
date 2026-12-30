@@ -47,6 +47,28 @@ export function resolvePlacement(placement: OverlayPlacement | undefined, dir: T
   return { side, align: 'center' }
 }
 
+export type PlacementProps = {
+  placement?: OverlayPlacement
+  offset?: number
+  crossOffset?: number
+  class?: string
+  className?: string
+}
+
+// Content props are spread after these defaults. Floating UI reverses an
+// alignment-axis offset on the end edge, while a cross offset keeps its sign.
+export function overlayPosition(options: PlacementProps | undefined, side: SideProp | undefined, dir: TextDirection, gap?: number) {
+  const placement = resolvePlacement(options?.placement, dir)
+  const cross = options?.crossOffset
+  return {
+    side: resolveSide(side, dir) ?? placement.side,
+    align: placement.align,
+    sideOffset: options?.offset ?? gap,
+    alignOffset: cross !== undefined && placement.align === 'end' ? -cross : cross,
+    dir: options?.placement ? dir : undefined,
+  }
+}
+
 function localeDirection(locale: string): TextDirection {
   const script = new Intl.Locale(locale).maximize().script
   return script && /^(Arab|Hebr|Syrc|Thaa|Nkoo|Adlm|Rohg|Samr|Mand|Yezi)$/.test(script) ? 'rtl' : 'ltr'

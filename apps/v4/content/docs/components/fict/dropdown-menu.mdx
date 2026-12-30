@@ -143,3 +143,4 @@ export default function DropdownMenuExample() {
 - `DropdownMenuTrigger` and `DropdownMenuItem` accept `render`. Supply a button or a link and keep menu selection, focus handling and keyboard navigation on the same element.
 - `DropdownMenuItem` accepts `href` for a link and `onAction` for activation. Set `disabled` or `isDisabled` to block both. Calling `preventDefault()` in `onSelect` cancels the action, navigation and automatic dismissal.
 - Set `selectionMode="single"` or `"multiple"` on `DropdownMenu`, a group or submenu content. Give each item a unique string `id`. Use `selectedKeys` with `onSelectionChange` to preserve choices when groups remount. Multiple selections keep the menu open unless `closeOnSelect` is set.
+- Set `placement`, `offset`, `crossOffset` and classes on the root to position the panel. Explicit `side`, `align`, `sideOffset` and `alignOffset` on the content take precedence. Logical sides follow `dir`.
