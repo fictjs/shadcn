@@ -1232,9 +1232,10 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     const loadCommand = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'command', previewName })!
     expect(loadCommand('command-demo')).toContain('<CommandItem value="calculator" disabled>')
     expect(loadCommand('command-basic')).toContain('<CommandTrigger class="rounded-md border px-4 py-2">Open Menu</CommandTrigger>')
-    expect(loadCommand('command-shortcuts')).toContain('Profile <span class="ml-auto">⌘P</span>')
+    expect(loadCommand('command-shortcuts')).toContain('<CommandShortcut>⌘P</CommandShortcut>')
     expect(loadCommand('command-groups')).toContain('<CommandSeparator />')
-    expect(loadCommand('command-scrollable')).toContain("['Tools', ['Calculator', 'Calendar', 'Image Editor', 'Code Editor']]")
+    expect(loadCommand('command-scrollable').match(/<CommandItem value=/g)).toHaveLength(23)
+    expect(loadCommand('command-scrollable')).toContain('<CommandShortcut>⇧⌘N</CommandShortcut>')
     expect(loadCommand('command-scrollable')).toContain('<CommandList class="max-h-72">')
     expect(loadCommand('command-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
     expect(loadCommand('command-rtl')).toContain('הקלד פקודה או חפש...')

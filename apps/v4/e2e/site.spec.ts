@@ -1645,9 +1645,9 @@ test.describe("Fict shadcn website", () => {
     await expect(rtl.locator("[data-doc-command-item]").first()).toContainText("Calendar")
 
     const expectedSources = [
-      ["command-demo", 'value="calculator" disabled', "Profile <span", "⌘P"],
+      ["command-demo", 'value="calculator" disabled', "<UserIcon />", "<CommandShortcut>⌘P</CommandShortcut>"],
       ["command-basic", "<CommandTrigger", "Open Menu"],
-      ["command-shortcuts", "Profile <span", "⌘P"],
+      ["command-shortcuts", "<UserIcon />", "<CommandShortcut>⌘P</CommandShortcut>"],
       ["command-groups", "<CommandSeparator />", "Billing"],
       ["command-scrollable", "Help & Support", "<CommandList class=\"max-h-72\">"],
       ["command-rtl", "$state<keyof typeof translations>", "הקלד פקודה או חפש..."],

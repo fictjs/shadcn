@@ -1,14 +1,53 @@
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from '@/components/ui/command'
+import { CalculatorIcon, CalendarIcon, CreditCardIcon, SettingsIcon, SmileIcon, UserIcon } from '@/lib/example-icons'
 
 export default function CommandDemoExample() {
   return (
-    <Command class="w-full max-w-96 rounded-lg border">
+    <Command class="w-full max-w-sm rounded-lg border">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Suggestions"><CommandItem value="calendar">Calendar</CommandItem><CommandItem value="emoji">Search Emoji</CommandItem><CommandItem value="calculator" disabled>Calculator</CommandItem></CommandGroup>
+        <CommandGroup heading="Suggestions">
+          <CommandItem value="calendar">
+            <CalendarIcon />
+            <span>Calendar</span>
+          </CommandItem>
+          <CommandItem value="emoji">
+            <SmileIcon />
+            <span>Search Emoji</span>
+          </CommandItem>
+          <CommandItem value="calculator" disabled>
+            <CalculatorIcon />
+            <span>Calculator</span>
+          </CommandItem>
+        </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Settings"><CommandItem value="profile">Profile <span class="ml-auto">⌘P</span></CommandItem><CommandItem value="billing">Billing <span class="ml-auto">⌘B</span></CommandItem><CommandItem value="settings">Settings <span class="ml-auto">⌘S</span></CommandItem></CommandGroup>
+        <CommandGroup heading="Settings">
+          <CommandItem value="profile">
+            <UserIcon />
+            <span>Profile</span>
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="billing">
+            <CreditCardIcon />
+            <span>Billing</span>
+            <CommandShortcut>⌘B</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="settings">
+            <SettingsIcon />
+            <span>Settings</span>
+            <CommandShortcut>⌘S</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
       </CommandList>
     </Command>
   )
