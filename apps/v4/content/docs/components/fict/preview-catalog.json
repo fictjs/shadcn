@@ -1022,5 +1022,8 @@
   ],
   "use-chat": [
     "use-chat-demo"
+  ],
+  "use-highlighted-code": [
+    "use-highlighted-code-demo"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-highlighted-code-demo",
+  "type": "registry:example",
+  "description": "Lazy syntax highlighting with incremental line updates and plain text fallback example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "label",
+    "textarea",
+    "use-highlighted-code"
+  ],
+  "files": [
+    {
+      "path": "src/examples/use-highlighted-code-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { useHighlightedCode } from '@/lib/hooks/use-highlighted-code'\nimport { Textarea } from '@/components/ui/textarea'\nimport { Label } from '@/components/ui/label'\n\nexport default function UseHighlightedCodeDemoExample() {\n  let code = $state('export const count = 42')\n  const lines = useHighlightedCode(() => code, 'ts')\n  return (\n    <div class=\"grid w-full max-w-lg gap-3\">\n      <Label for=\"sample-code\">TypeScript input</Label>\n      <Textarea id=\"sample-code\" class=\"font-mono text-sm\" value={code} onInput={event => code = event.currentTarget.value} />\n      <pre class=\"overflow-x-auto rounded-md border p-3 text-sm\"><code>{lines().map((line, index) => (\n        <span class=\"block min-h-[1lh]\" key={index}>{line}</span>\n      ))}</code></pre>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

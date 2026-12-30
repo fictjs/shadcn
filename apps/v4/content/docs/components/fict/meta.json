@@ -112,6 +112,7 @@
     "use-chat",
     "use-form",
     "use-form-action",
+    "use-highlighted-code",
     "use-mobile",
     "use-sortable",
     "use-table",

@@ -1584,3 +1584,8 @@ it('uses the use-chat building blocks in the live examples', () => {
   expectCuratedFamily('use-chat')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-chat', previewName: 'use-chat-demo' })).toContain("chat.sendMessage(")
 })
+
+it('uses the use-highlighted-code building blocks in the live examples', () => {
+  expectCuratedFamily('use-highlighted-code')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-highlighted-code', previewName: 'use-highlighted-code-demo' })).toContain("useHighlightedCode(() => code")
+})

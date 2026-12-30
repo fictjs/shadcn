@@ -3,17 +3,13 @@ import { getBuiltinComponent } from '../registry'
 
 const baseUrl = 'https://fictjs.github.io/shadcn'
 const guides = new Map(Object.entries(previews))
-const associatedGuides: Record<string, keyof typeof previews> = {
-  'use-highlighted-code': 'code-block',
-}
 
 export function runDocs(names: string[]) {
   return names.map(component => {
     const family = guides.has(component) ? component
-      : Object.hasOwn(associatedGuides, component) ? associatedGuides[component]
-        : [...guides].find(([, examples]) => examples.includes(component))?.[0]
-    const examples = family ? guides.get(family) ?? [] : []
+      : [...guides].find(([, examples]) => examples.includes(component))?.[0]
     if (!family) throw new Error(`Unknown Fict guide: ${component}`)
+    const examples = guides.get(family) ?? []
     const docs = `docs/components/fict/${family}`
     const source = getBuiltinComponent(component) || examples.includes(component) ? component : examples[0]
     return {

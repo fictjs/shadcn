@@ -6391,6 +6391,12 @@
     "description": "Typed TanStack Form fields and Standard Schema validation for Fict example for Fict"
   },
   {
+    "name": "use-highlighted-code-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Lazy syntax highlighting with incremental line updates and plain text fallback example for Fict"
+  },
+  {
     "name": "use-mobile-demo",
     "type": "registry:example",
     "version": "0.7.0",
