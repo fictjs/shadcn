@@ -4,25 +4,40 @@ import { type UIDataTypes } from 'ai/ui'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
-import { Spinner } from '@/components/ui/spinner'
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+import { Circle, CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon } from '@/lib/example-icons'
 
 type Report = { completed: number; finding?: string }
-type ReviewMessage = UIMessage<unknown, UIDataTypes, {
-  review: { input: { task: string }; output: Report }
-}>
-
-const steps = ["Read the manifest", "Check peer ranges", "Review the lockfile"]
-
-const question = "Why did the install change?"
-const script = createChat<ReviewMessage>().user(question).assistant(({ writer }) => {
-  const review = writer.tool('review', { input: { task: 'Review dependencies' } })
-  for (let index = 0; index < steps.length; index++) {
-    review.output({ completed: index }, { preliminary: true }).sleep(420)
+type ReviewMessage = UIMessage<
+  unknown,
+  UIDataTypes,
+  {
+    review: { input: { task: string }; output: Report }
   }
-  review.output({ completed: steps.length, finding: 'The lockfile includes a newer peer.' })
-  writer.text('The peer range allows a newer patch version.')
-})
+>
+
+const steps = ['Read the manifest', 'Check peer ranges', 'Review the lockfile']
+
+const question = 'Why did the install change?'
+const script = createChat<ReviewMessage>()
+  .user(question)
+  .assistant(({ writer }) => {
+    const review = writer.tool('review', { input: { task: 'Review dependencies' } })
+    for (let index = 0; index < steps.length; index++) {
+      review.output({ completed: index }, { preliminary: true }).sleep(420)
+    }
+    review.output({ completed: steps.length, finding: 'The lockfile includes a newer peer.' })
+    writer.text('The peer range allows a newer patch version.')
+  })
 
 export default function SubagentDemoExample() {
   const chat = useChat<ReviewMessage>({
@@ -55,20 +70,53 @@ export default function SubagentDemoExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">
           <Trace class="max-w-md">
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon>◇</TraceIcon><TraceTitle>Dependency reviewer</TraceTitle><TraceDescription>{active() ? 'Working' : 'Complete'}</TraceDescription></TraceLine>
+                <TraceLine
+                  status={
+                    chat.error() || current()?.state === 'output-error' ? 'error' : active() ? 'running' : undefined
+                  }
+                >
+                  <TraceIcon>
+                    {chat.error() || current()?.state === 'output-error' ? (
+                      <CircleAlertIcon />
+                    ) : active() ? (
+                      <LoaderCircleIcon class="motion-safe:animate-spin" />
+                    ) : (
+                      <CircleCheckIcon />
+                    )}
+                  </TraceIcon>
+                  <TraceTitle>Dependency reviewer</TraceTitle>
+                  <TraceDescription>
+                    {chat.error() || current()?.state === 'output-error' ? 'Failed' : active() ? 'Working' : 'Complete'}
+                  </TraceDescription>
+                </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <Trace>
                   {steps.slice(0, done() + 1).map((step, index) => (
-                    <TraceLine key={step} status={index < done() ? undefined : index === done() && active() ? 'running' : 'pending'}>
-                      <TraceIcon>{index < done() ? '✓' : index === done() && active() ? <Spinner /> : '○'}</TraceIcon>
+                    <TraceLine
+                      key={step}
+                      status={index < done() ? undefined : index === done() && active() ? 'running' : 'pending'}
+                    >
+                      <TraceIcon>
+                        {index < done() ? (
+                          <CircleCheckIcon />
+                        ) : index === done() && active() ? (
+                          <LoaderCircleIcon class="motion-safe:animate-spin" />
+                        ) : (
+                          <Circle />
+                        )}
+                      </TraceIcon>
                       <TraceTitle>{step}</TraceTitle>
                     </TraceLine>
                   ))}
