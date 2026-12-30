@@ -47,7 +47,19 @@ npm install @fictjs/radix-ui
 ## Usage
 
 ```tsx
+import { $state } from "fict"
 import { Slider } from "@/components/ui/slider"
+
+export default function SliderExample() {
+  let volume = $state([40])
+  return (
+    <div class="grid gap-3">
+      <span id="volume-label">Volume {volume[0]}%</span>
+      <Slider aria-labelledby="volume-label" value={volume}
+        onValueChange={next => { volume = next }} min={0} max={100} step={5} />
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -79,3 +91,9 @@ import { Slider } from "@/components/ui/slider"
 ### Example
 
 <ComponentPreview name="slider-example" />
+
+## API Reference
+
+- `value` and `defaultValue` are arrays. Each entry creates one thumb. `min`, `max` and `step` define the available values.
+- Use `onValueChange` for live feedback and `onValueCommit` to save a completed change.
+- For a single thumb, `aria-label` or `aria-labelledby` names the slider. Multiple thumbs share a named group and keep distinct accessible names.

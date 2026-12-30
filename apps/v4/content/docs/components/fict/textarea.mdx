@@ -41,7 +41,24 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 ## Usage
 
 ```tsx
+import { $state } from "fict"
 import { Textarea } from "@/components/ui/textarea"
+
+export default function SummaryEditor() {
+  let summary = $state("")
+  return (
+    <div class="grid gap-2">
+      <label for="summary">Summary</label>
+      <Textarea
+        id="summary"
+        value={summary}
+        maxLength={280}
+        onInput={event => { summary = event.currentTarget.value }}
+      />
+      <span>{summary.length}/280</span>
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -85,3 +102,8 @@ import { Textarea } from "@/components/ui/textarea"
 ### Example
 
 <ComponentPreview name="textarea-example" />
+
+## API Reference
+
+- `Textarea` accepts native textarea attributes, including `rows`, `maxLength`, `readOnly` and `required`.
+- Pass `aria-invalid` on validation failure. Use `aria-describedby` to associate help text or errors.

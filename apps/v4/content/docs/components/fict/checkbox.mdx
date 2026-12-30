@@ -52,6 +52,15 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
+
+export default function CheckboxExample() {
+  return (
+    <label class="flex items-center gap-2">
+      <Checkbox name="notifications" defaultChecked />
+      Email me when the report is ready
+    </label>
+  )
+}
 ```
 
 ## Examples
@@ -99,3 +108,8 @@ import { Checkbox } from "@/components/ui/checkbox"
 ### Example
 
 <ComponentPreview name="checkbox-example" />
+
+## API Reference
+
+- Pass `checked` and `onCheckedChange` for controlled state. A mixed selection can use `"indeterminate"`.
+- Use `defaultChecked` to set the initial state. Supply a visible label and a `name` when submitting a form.

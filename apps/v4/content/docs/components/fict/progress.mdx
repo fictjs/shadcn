@@ -47,7 +47,16 @@ npm install @fictjs/radix-ui @fictjs/id
 ## Usage
 
 ```tsx
-import { Progress } from "@/components/ui/progress"
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
+
+export default function ProgressExample() {
+  return (
+    <Progress value={3} max={5}>
+      <ProgressLabel>Files uploaded</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  )
+}
 ```
 
 ## Examples
@@ -71,3 +80,9 @@ import { Progress } from "@/components/ui/progress"
 ### Example
 
 <ComponentPreview name="progress-example" />
+
+## API Reference
+
+- `value` defaults to zero and `max` to 100. Set `value={null}` while the completion fraction is unknown.
+- `ProgressLabel` names the bar. `ProgressValue` formats the value as a percentage unless you pass `getValueLabel`.
+- Use `ProgressTrack` and `ProgressIndicator` to place the bar explicitly among custom children.

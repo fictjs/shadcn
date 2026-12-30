@@ -52,6 +52,16 @@ Follow the manual steps for [toggle](/docs/components/fict/toggle).
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+
+export default function ToggleGroupExample() {
+  return (
+    <ToggleGroup type="single" aria-label="Text alignment" defaultValue="start" spacing={0}>
+      <ToggleGroupItem value="start">Start</ToggleGroupItem>
+      <ToggleGroupItem value="center">Center</ToggleGroupItem>
+      <ToggleGroupItem value="end">End</ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
 ```
 
 ## Examples
@@ -99,3 +109,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 ### Example
 
 <ComponentPreview name="toggle-group-example" />
+
+## API Reference
+
+- `type="single"` selects one value. `type="multiple"` uses an array of values.
+- `orientation` controls layout and keyboard movement. Set `spacing` to zero to join neighboring items.

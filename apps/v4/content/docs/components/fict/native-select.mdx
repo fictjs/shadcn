@@ -46,6 +46,15 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 
 ```tsx
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+
+export default function NativeSelectExample() {
+  return (
+    <NativeSelect name="interval" aria-label="Report interval" defaultValue="week">
+      <NativeSelectOption value="day">Daily</NativeSelectOption>
+      <NativeSelectOption value="week">Weekly</NativeSelectOption>
+    </NativeSelect>
+  )
+}
 ```
 
 ## Examples
@@ -69,3 +78,8 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 ### Example
 
 <ComponentPreview name="native-select-example" />
+
+## API Reference
+
+- Use `name` for native form submission and read the current option through `onChange`.
+- `size` supports `sm` and `default`. Use `NativeSelectOptGroup` with a `label` for related choices.

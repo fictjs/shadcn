@@ -48,6 +48,10 @@ npm install @fictjs/radix-ui class-variance-authority
 
 ```tsx
 import { Toggle } from "@/components/ui/toggle"
+
+export default function ToggleExample() {
+  return <Toggle variant="outline" aria-label="Bold">B</Toggle>
+}
 ```
 
 ## Examples
@@ -87,3 +91,8 @@ import { Toggle } from "@/components/ui/toggle"
 ### Example
 
 <ComponentPreview name="toggle-example" />
+
+## API Reference
+
+- Use `pressed` with `onPressedChange` or initialize with `defaultPressed`.
+- `variant` supports `default` and `outline`. Name a toggle consistently in both states.

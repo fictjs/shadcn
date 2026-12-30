@@ -48,6 +48,15 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { Switch } from "@/components/ui/switch"
+
+export default function SwitchExample() {
+  return (
+    <div class="flex items-center gap-2">
+      <Switch id="live-updates" name="live" defaultChecked />
+      <label for="live-updates">Live updates</label>
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -83,3 +92,8 @@ import { Switch } from "@/components/ui/switch"
 ### Example
 
 <ComponentPreview name="switch-example" />
+
+## API Reference
+
+- `size` accepts `sm` or `default`. Use `defaultChecked` for the initial state.
+- For a controlled switch, pass a boolean `checked` and update it from `onCheckedChange`.

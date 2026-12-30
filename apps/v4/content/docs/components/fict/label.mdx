@@ -48,6 +48,15 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { Label } from "@/components/ui/label"
+
+export default function LabelExample() {
+  return (
+    <div class="grid gap-2">
+      <Label for="member-email">Email address</Label>
+      <input id="member-email" type="email" name="email" />
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -63,3 +72,8 @@ import { Label } from "@/components/ui/label"
 ### Example
 
 <ComponentPreview name="label-example" />
+
+## API Reference
+
+- Set `for` to the `id` of a labelable element in the same document. Clicking the label will focus that control.
+- For a group with a non-native container, give the title an `id` and reference it with `aria-labelledby`.

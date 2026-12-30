@@ -45,7 +45,18 @@ Follow the manual steps for [button](/docs/components/fict/button), [input](/doc
 ## Usage
 
 ```tsx
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { InputGroup, InputGroupInput, InputGroupAddon, InputGroupText } from "@/components/ui/input-group"
+
+export default function InputGroupExample() {
+  return (
+    <InputGroup>
+      <InputGroupInput aria-label="Site name" placeholder="team" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>.example.com</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
 ```
 
 ## Examples
@@ -145,3 +156,8 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 ### Example
 
 <ComponentPreview name="input-group-example" />
+
+## API Reference
+
+- Use `InputGroupInput` or `InputGroupTextarea` as the editable control. Label it independently of the surrounding adornments.
+- `InputGroupAddon` places content at `inline-start`, `inline-end`, `block-start` or `block-end`. Put a clickable action in `InputGroupButton`.

@@ -48,6 +48,15 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+export default function RadioGroupExample() {
+  return (
+    <RadioGroup name="delivery" defaultValue="weekly" aria-label="Digest frequency">
+      <label class="flex items-center gap-2"><RadioGroupItem value="daily" /> Daily</label>
+      <label class="flex items-center gap-2"><RadioGroupItem value="weekly" /> Weekly</label>
+    </RadioGroup>
+  )
+}
 ```
 
 ## Examples
@@ -87,3 +96,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 ### Example
 
 <ComponentPreview name="radio-group-example" />
+
+## API Reference
+
+- Give every `RadioGroupItem` a distinct `value` and a label. Name the group separately.
+- Set `defaultValue` for the initial selection. Use `value` with `onValueChange` to control it.
