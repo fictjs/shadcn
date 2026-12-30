@@ -63,6 +63,7 @@ function generate() {
     }
     imports.push(`import { Alert as ${title}Alert, AlertTitle as ${title}Title } from '@/components/${folder}/alert'`)
     imports.push(`import { Avatar as ${title}Avatar, AvatarGroup as ${title}Avatars, AvatarGroupCount as ${title}Count } from '@/components/${folder}/avatar'`)
+    imports.push(`import { RadioGroup as ${title}Radios, RadioGroupItem as ${title}Radio } from '@/components/${folder}/radio-group'`)
     const combo = ['Combobox', 'ComboboxInput', 'ComboboxContent', 'ComboboxEmpty', 'ComboboxList', 'ComboboxItem']
     imports.push(`import { ${combo.map(part => part + ' as ' + title + part).join(', ')} } from '@/components/${folder}/combobox'`)
     imports.push(`import { NativeSelect as ${title}Native } from '@/components/${folder}/native-select'`)
@@ -91,6 +92,10 @@ function generate() {
           </${title}ComboboxContent>
         </${title}Combobox>
         <${title}Native aria-label="Language"><option>Português</option></${title}Native>
+        <${title}Radios aria-label="Format" defaultValue="text">
+          <${title}Radio value="text" aria-label="Text" />
+          <${title}Radio value="audio" aria-label="Audio" />
+        </${title}Radios>
         <${title}Switch aria-label="Volume" />
         <${title}Switch aria-label="Mute" size="sm" />
         <${title}Progress value={40}>
@@ -174,6 +179,13 @@ async function check(url) {
       await expect(section.getByRole('button', { name: 'Send' })).toHaveCSS('height', height)
       await expect(section.getByRole('button', { name: 'Plus' })).toHaveCSS('width', height)
       await expect(section.getByRole('link')).toHaveCSS('height', '48px')
+      const radio = label => section.getByRole('radio', { name: label, exact: true })
+      const marker = label => radio(label).locator('[data-slot=radio-group-indicator]')
+      await expect(marker('Text')).toBeVisible()
+      await expect(marker('Audio')).toBeHidden()
+      await radio('Audio').click()
+      await expect(marker('Text')).toBeHidden()
+      await expect(marker('Audio')).toBeVisible()
       const group = section.locator('[data-slot=input-group]')
       await expect(group).toHaveCSS('height', height)
       const addon = group.locator('[data-slot=input-group-addon]')

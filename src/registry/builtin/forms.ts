@@ -141,7 +141,7 @@ export function RadioGroupItem(props: ItemProps) {
       )}
       {...rest}
     >
-      <RadioGroupPrimitive.Indicator data-slot='radio-group-indicator' class={cn('relative flex items-center justify-center', 'cn-radio-group-indicator', indicatorClass)}>
+      <RadioGroupPrimitive.Indicator data-slot='radio-group-indicator' class={cn('relative flex items-center justify-center data-[state=unchecked]:hidden', 'cn-radio-group-indicator', indicatorClass)}>
         {children ?? <span class='cn-radio-group-indicator-icon block h-2.5 w-2.5 rounded-full bg-current' />}
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
