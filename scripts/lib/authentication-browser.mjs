@@ -6,6 +6,7 @@ export async function checkAuthentication(page, mount, example) {
   const email = page.getByRole('textbox', { name: 'Email' })
   const submit = button('Sign In with Email')
   const github = button('GitHub')
+  await expect(github.locator('svg[data-icon-library]')).toBeVisible()
   await expect(email).toHaveAccessibleDescription(/Local demo/)
   await button('Login').click()
   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()

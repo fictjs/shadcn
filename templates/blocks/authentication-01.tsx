@@ -1,13 +1,12 @@
 import { useId } from '@fictjs/id'
 import { onDestroy } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { Command, Github } from 'lucide'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogPortal, DialogTitle } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '@/components/ui/field'
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
+import { CommandIcon, GithubIcon } from '@/lib/example-icons'
 
 export function Authentication01Block() {
   const hint = useId()
@@ -32,7 +31,7 @@ export function Authentication01Block() {
   return (
     <main class="relative mx-auto grid min-h-svh w-full min-w-0 grid-cols-1 lg:grid-cols-2">
       <aside class="hidden flex-col justify-between gap-12 bg-primary/5 p-10 lg:flex">
-        <div class="flex items-center gap-2 text-lg font-medium"><Icon icon={Command} /> Acme Inc</div>
+        <div class="flex items-center gap-2 text-lg font-medium"><CommandIcon /> Acme Inc</div>
         <figure class="max-w-lg space-y-3">
           <blockquote class="text-xl leading-relaxed text-balance">
             “I use the same building blocks for a quick prototype and the product our customers use every day.”
@@ -67,7 +66,7 @@ export function Authentication01Block() {
               </Field>
               <FieldSeparator>Or continue with</FieldSeparator>
               <Button variant="outline" type="button" disabled={!!busy()} onClick={() => signIn('GitHub')}>
-                {busy() === 'GitHub' ? <Spinner aria-hidden="true" /> : <Icon icon={Github} size={16} />} GitHub
+                {busy() === 'GitHub' ? <Spinner aria-hidden="true" /> : <GithubIcon size={16} />} GitHub
               </Button>
             </FieldGroup>
           </form>
