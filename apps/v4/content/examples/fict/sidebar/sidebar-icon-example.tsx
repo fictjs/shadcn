@@ -3,35 +3,67 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarTrigger } from '@/components/ui/sidebar'
+import {
+  BookOpen, BotIcon, ChevronRightIcon, ChevronsUpDownIcon, FrameIcon, GalleryVerticalEndIcon,
+  MapIcon, MoreHorizontalIcon, PieChartIcon, Settings2Icon, TerminalSquareIcon,
+} from '@/lib/example-icons'
+
+const workspaces = [
+  { name: 'North Studio', plan: 'Enterprise' },
+  { name: 'Design Lab', plan: 'Team' },
+  { name: 'Field Notes', plan: 'Free' },
+]
+const platform = [
+  { title: 'Playground', icon: () => <TerminalSquareIcon />, pages: ['History', 'Starred', 'Preferences'] },
+  { title: 'Models', icon: () => <BotIcon />, pages: ['Genesis', 'Explorer', 'Quantum'] },
+  { title: 'Documentation', icon: () => <BookOpen />, pages: ['Introduction', 'Get Started', 'Installation', 'Tutorials', 'Changelog', 'Accessibility'] },
+  { title: 'Settings', icon: () => <Settings2Icon />, pages: ['General', 'Team', 'Billing', 'Limits'] },
+]
+const projects = [
+  { name: 'Design Engineering', icon: () => <FrameIcon /> },
+  { name: 'Sales & Marketing', icon: () => <PieChartIcon /> },
+  { name: 'Travel', icon: () => <MapIcon /> },
+]
 
 export default function SidebarIconExampleExample() {
   let active = $state('Introduction')
   let mobile = $state(false)
+  let expanded = $state(true)
+  let groups = $state(['Documentation'])
+  function setGroup(name: string, open: boolean) {
+    if (open && !mobile) expanded = true
+    const rest = groups.filter(group => group !== name)
+    groups = open ? [...rest, name] : rest
+  }
   function choose(page: string) {
     active = page
     mobile = false
   }
-  let team = $state('North Studio')
+  let team = $state(workspaces[0].name)
   function changeTeam(name: string) { team = name }
   return (
-    <SidebarProvider class="min-h-0 overflow-hidden rounded-xl border" cookieName={false} openMobile={mobile} onOpenMobileChange={value => { mobile = value }}>
-      <Sidebar position="sticky" class="h-80" collapsible="icon">
+    <SidebarProvider class="min-h-0 overflow-hidden rounded-xl border" cookieName={false} open={expanded} onOpenChange={value => { expanded = value }} openMobile={mobile} onOpenMobileChange={value => { mobile = value }}>
+      <Sidebar position="sticky" class="h-[36rem]" collapsible="icon">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton aria-label="Change workspace" size="lg">
-                    <span aria-hidden="true">◆</span>
-                    <span>{team}</span>
-                    <span class="ms-auto" aria-hidden="true">⌄</span>
+                    <GalleryVerticalEndIcon />
+                    <span class="grid group-data-[collapsible=icon]:sr-only">
+                      <span class="truncate font-medium">{team}</span>
+                      <span class="truncate text-xs">{workspaces.find(item => item.name === team)?.plan}</span>
+                    </span>
+                    <ChevronsUpDownIcon class="ms-auto group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
                   <DropdownMenuRadioGroup value={team} onValueChange={changeTeam}>
-                    <DropdownMenuRadioItem value="North Studio">North Studio</DropdownMenuRadioItem>
-                    <DropdownMenuRadioItem value="Design Lab">Design Lab</DropdownMenuRadioItem>
+                    {workspaces.map(item => (
+                      <DropdownMenuRadioItem key={item.name} value={item.name}>{item.name}</DropdownMenuRadioItem>
+                    ))}
                   </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -40,59 +72,36 @@ export default function SidebarIconExampleExample() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Documentation</SidebarGroupLabel>
+            <SidebarGroupLabel>Platform</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                <SidebarMenuItem>
-                  <Collapsible defaultOpen>
-                    <CollapsibleTrigger asChild>
-                      <SidebarMenuButton class="group/trigger" tooltip="Getting started">
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
-                        <span>Getting started</span>
-                        <span aria-hidden="true" class="ms-auto group-aria-expanded/trigger:rotate-90">›</span>
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={active === 'Introduction'}>
-                            <button type="button" onClick={() => choose('Introduction')}>Introduction</button>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={active === 'Installation'}>
-                            <button type="button" onClick={() => choose('Installation')}>Installation</button>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <Collapsible>
-                    <CollapsibleTrigger asChild>
-                      <SidebarMenuButton class="group/trigger" tooltip="Guides">
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
-                        <span>Guides</span>
-                        <span aria-hidden="true" class="ms-auto group-aria-expanded/trigger:rotate-90">›</span>
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={active === 'Theming'}>
-                            <button type="button" onClick={() => choose('Theming')}>Theming</button>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={active === 'Accessibility'}>
-                            <button type="button" onClick={() => choose('Accessibility')}>Accessibility</button>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </SidebarMenuItem>
+                {platform.map(section => (
+                  <SidebarMenuItem key={section.title}>
+                    <Collapsible
+                      open={(expanded || mobile) && groups.includes(section.title)}
+                      onOpenChange={value => setGroup(section.title, value)}
+                    >
+                      <CollapsibleTrigger asChild>
+                        <SidebarMenuButton class="group/trigger" tooltip={section.title} isActive={section.pages.includes(active)}>
+                          {section.icon()}
+                          <span class="group-data-[collapsible=icon]:sr-only">{section.title}</span>
+                          <ChevronRightIcon class="ms-auto transition-transform group-aria-expanded/trigger:rotate-90 group-data-[collapsible=icon]:hidden rtl:-scale-x-100" />
+                        </SidebarMenuButton>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <SidebarMenuSub>
+                          {section.pages.map(page => (
+                            <SidebarMenuSubItem key={page}>
+                              <SidebarMenuSubButton asChild isActive={active === page}>
+                                <button type="button" onClick={() => choose(page)}>{page}</button>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  </SidebarMenuItem>
+                ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -100,21 +109,23 @@ export default function SidebarIconExampleExample() {
             <SidebarGroupLabel>Projects</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Design" isActive={active === 'Design'} onClick={() => choose('Design')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5z M5 9h14 M10 9v11" /></svg>
-                    <span class="group-data-[collapsible=icon]:sr-only">Design</span>
-                  </SidebarMenuButton>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <SidebarMenuAction aria-label="More actions for Design">…</SidebarMenuAction>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent side="right" align="start">
-                      <DropdownMenuItem onSelect={() => choose('Design overview')}>View project</DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => choose('Design settings')}>Project settings</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </SidebarMenuItem>
+                {projects.map(project => (
+                  <SidebarMenuItem key={project.name}>
+                    <SidebarMenuButton tooltip={project.name} isActive={active === project.name} onClick={() => choose(project.name)}>
+                      {project.icon()}
+                      <span class="group-data-[collapsible=icon]:sr-only">{project.name}</span>
+                    </SidebarMenuButton>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <SidebarMenuAction aria-label={'More actions for ' + project.name}><MoreHorizontalIcon /></SidebarMenuAction>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent side="right" align="start">
+                        <DropdownMenuItem onSelect={() => choose(project.name + ' overview')}>View project</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => choose(project.name + ' settings')}>Project settings</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </SidebarMenuItem>
+                ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -127,7 +138,7 @@ export default function SidebarIconExampleExample() {
                   <SidebarMenuButton aria-label="Account menu" size="lg">
                     <Avatar class="size-7"><AvatarFallback>LL</AvatarFallback></Avatar>
                     <span>Logan Lee</span>
-                    <span class="ms-auto" aria-hidden="true">⌃</span>
+                    <ChevronsUpDownIcon class="ms-auto group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" side="top">
@@ -135,7 +146,9 @@ export default function SidebarIconExampleExample() {
                   <DropdownMenuItem onSelect={() => choose('Profile')}>Profile</DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => choose('Billing')}>Billing</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onSelect={() => choose('Preferences')}>Preferences</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => choose('Preferences')}>Settings</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => choose('Signed out')}>Log out</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </SidebarMenuItem>
