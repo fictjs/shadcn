@@ -63,7 +63,7 @@ function useMenuDirection() {
   return root?.direction ?? inherited
 }
 
-type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean }
+type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean; closeOnClick?: boolean }
 
 type CheckState = boolean | 'indeterminate'
 type CheckboxProps = Parameters<typeof ${menu}Primitive.CheckboxItem>[0] & Selection & {
@@ -71,14 +71,20 @@ type CheckboxProps = Parameters<typeof ${menu}Primitive.CheckboxItem>[0] & Selec
   defaultChecked?: CheckState
 }
 
-function useSelection() {
+function useSelection(read: () => Selection) {
   const parents = useContext(Branches)
   const root = useContext(RootMenu)
-  return (props: Selection, event: Event) => {
-    props.onSelect?.(event)
-    if (parents.length < 2 || !root || props.closeOnSelect === false || event.defaultPrevented) return
-    // Let the primitive finish toggling checkbox/radio state before unmounting its ancestors.
-    queueMicrotask(() => { if (!event.defaultPrevented) root.close() })
+  const close = () => read().closeOnSelect ?? read().closeOnClick
+  return {
+    // The primitive forwards closeOnSelect to MenuItemImpl. Preventing the
+    // select event instead would also cancel a checkbox or radio change.
+    get closeOnSelect() { return close() },
+    onSelect(event: Event) {
+      read().onSelect?.(event)
+      if (parents.length < 2 || !root || close() === false || event.defaultPrevented) return
+      // Let the primitive finish toggling before unmounting its ancestors.
+      queueMicrotask(() => { if (!event.defaultPrevented) root.close() })
+    },
   }
 }
 type ContentProps = Omit<Parameters<typeof ${menu}Primitive.Content>[0], 'side'> & { side?: SideProp }
@@ -281,8 +287,8 @@ function Surface(props: ContentProps) {
 }
 
 export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
   return (
     <DropdownMenuPrimitive.Item
       data-slot='dropdown-menu-item'
@@ -296,14 +302,14 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
         className,
       )}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     />
   )
 }
 
 export function DropdownMenuCheckboxItem(props: CheckboxProps) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, closeOnClick, ...rest } = props
   ${menuCheckboxState}
   return (
     <DropdownMenuPrimitive.CheckboxItem
@@ -312,7 +318,7 @@ export function DropdownMenuCheckboxItem(props: CheckboxProps) {
       {...rest}
       checked={current()}
       onCheckedChange={change}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator start-2')}>
         <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
@@ -324,14 +330,14 @@ export function DropdownMenuCheckboxItem(props: CheckboxProps) {
 }
 
 export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, closeOnClick, ...rest } = props
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot='dropdown-menu-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator start-2')}>
         <CheckIcon class='size-4' />
@@ -432,8 +438,8 @@ function Surface(props: ContentProps) {
 }
 
 export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
   return (
     <ContextMenuPrimitive.Item
       data-slot='context-menu-item'
@@ -447,14 +453,14 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
         className,
       )}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     />
   )
 }
 
 export function ContextMenuCheckboxItem(props: CheckboxProps) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, closeOnClick, ...rest } = props
   ${menuCheckboxState}
   return (
     <ContextMenuPrimitive.CheckboxItem
@@ -463,7 +469,7 @@ export function ContextMenuCheckboxItem(props: CheckboxProps) {
       {...rest}
       checked={current()}
       onCheckedChange={change}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator start-2')}>
         <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
@@ -475,14 +481,14 @@ export function ContextMenuCheckboxItem(props: CheckboxProps) {
 }
 
 export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, closeOnClick, ...rest } = props
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot='context-menu-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator start-2')}>
         <CheckIcon class='size-4' />
@@ -593,8 +599,8 @@ function Surface(props: ContentProps) {
 }
 
 export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
   return (
     <MenubarPrimitive.Item
       data-slot='menubar-item'
@@ -608,14 +614,14 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
         className,
       )}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     />
   )
 }
 
 export function MenubarCheckboxItem(props: CheckboxProps) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, closeOnClick, ...rest } = props
   ${menuCheckboxState}
   return (
     <MenubarPrimitive.CheckboxItem
@@ -624,7 +630,7 @@ export function MenubarCheckboxItem(props: CheckboxProps) {
       {...rest}
       checked={current()}
       onCheckedChange={change}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-checkbox-item-indicator')}>
         <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
@@ -636,14 +642,14 @@ export function MenubarCheckboxItem(props: CheckboxProps) {
 }
 
 export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
-  const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const selection = useSelection(() => props)
+  const { class: classProp, className = classProp, children, inset, closeOnClick, ...rest } = props
   return (
     <MenubarPrimitive.RadioItem
       data-slot='menubar-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
-      onSelect={event => select(props, event)}
+      {...selection}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-radio-item-indicator')}>
         <CheckIcon class='size-4' />

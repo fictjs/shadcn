@@ -33,7 +33,7 @@ export default function MenuBranches() {
                 <DropdownMenuSubContent>
                   <input aria-label="Search" />
                   <DropdownMenuItem onSelect={event => event.preventDefault()}>Cancel</DropdownMenuItem>
-                  <DropdownMenuItem closeOnSelect={false}>Stay</DropdownMenuItem>
+                  <DropdownMenuItem closeOnClick={false}>Stay</DropdownMenuItem>
                   <DropdownMenuItem onSelect={selected}>Choose</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
@@ -52,7 +52,7 @@ export default function MenuBranches() {
                 <ContextMenuSubContent>
                   <input aria-label="Search" />
                   <ContextMenuItem onSelect={event => event.preventDefault()}>Cancel</ContextMenuItem>
-                  <ContextMenuItem closeOnSelect={false}>Stay</ContextMenuItem>
+                  <ContextMenuItem closeOnClick={false}>Stay</ContextMenuItem>
                   <ContextMenuItem onSelect={selected}>Choose</ContextMenuItem>
                 </ContextMenuSubContent>
               </ContextMenuSub>
@@ -71,7 +71,7 @@ export default function MenuBranches() {
                 <MenubarSubContent>
                   <input aria-label="Search" />
                   <MenubarItem onSelect={event => event.preventDefault()}>Cancel</MenubarItem>
-                  <MenubarItem closeOnSelect={false}>Stay</MenubarItem>
+                  <MenubarItem closeOnClick={false}>Stay</MenubarItem>
                   <MenubarItem onSelect={selected}>Choose</MenubarItem>
                 </MenubarSubContent>
               </MenubarSub>

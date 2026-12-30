@@ -119,3 +119,4 @@ export default function ContextMenuExample() {
 - `ContextMenuTrigger` defines the target for a context click or long press. Provide a visible alternative for essential actions.
 - Handle commands through `onSelect` on `ContextMenuItem`. Use `disabled` for commands that are unavailable.
 - `ContextMenuCheckboxItem` accepts `defaultChecked` for an initial check mark or `"indeterminate"` for a mixed state. Use `closeOnSelect={false}` to toggle several choices. Use `checked` and `onCheckedChange` to retain choices when the panel unmounts.
+- Menu items, checkboxes and radio items accept `closeOnClick` for pointer and keyboard selection. An explicit `closeOnSelect` takes precedence.
