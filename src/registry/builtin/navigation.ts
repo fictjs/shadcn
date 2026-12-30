@@ -487,7 +487,10 @@ import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-export const Accordion = AccordionPrimitive.Root
+export function Accordion(props: Parameters<typeof AccordionPrimitive.Root>[0]) {
+  const { class: classProp, className = classProp, ...rest } = props
+  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', className)} {...rest} />
+}
 
 type GenericProps = {
   class?: string
@@ -498,22 +501,40 @@ type GenericProps = {
 
 export function AccordionItem(props: Parameters<typeof AccordionPrimitive.Item>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Item class={cn('border-b', className)} {...rest} />
+  return <AccordionPrimitive.Item data-slot='accordion-item' class={cn('border-b', className)} {...rest} />
 }
 
 export function AccordionTrigger(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
+  const { class: classProp, className = classProp, children, ...rest } = props
+  const styles = cn('group/accordion-trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start font-medium transition-all hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', className)
   return (
-    <AccordionPrimitive.Trigger
-      class={cn('flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline', className)}
-      {...rest}
-    />
+    <AccordionPrimitive.Header class='flex'>
+      {props.asChild ? (
+        <AccordionPrimitive.Trigger data-slot='accordion-trigger' class={styles} {...rest}>{children}</AccordionPrimitive.Trigger>
+      ) : (
+        <AccordionPrimitive.Trigger data-slot='accordion-trigger' class={styles} {...rest}>
+          {children}
+          <svg data-slot='accordion-trigger-icon' aria-hidden='true' class='mt-0.5 size-4 shrink-0 transition-transform group-aria-expanded/accordion-trigger:rotate-180' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+            <path d='m6 9 6 6 6-6' />
+          </svg>
+        </AccordionPrimitive.Trigger>
+      )}
+    </AccordionPrimitive.Header>
   )
 }
 
 export function AccordionContent(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Content class={cn('overflow-hidden text-sm', className)} {...rest} />
+  const { class: classProp, className = classProp, children, ...rest } = props
+  if (props.asChild) {
+    return <AccordionPrimitive.Content data-slot='accordion-content' class={cn('overflow-hidden text-sm', className)} {...rest}>{children}</AccordionPrimitive.Content>
+  }
+  return (
+    <AccordionPrimitive.Content data-slot='accordion-content' class='overflow-hidden text-sm' {...rest}>
+      <div data-slot='accordion-content-inner' class={cn('pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4', className)}>
+        {children}
+      </div>
+    </AccordionPrimitive.Content>
+  )
 }
 `,
       },
@@ -534,7 +555,9 @@ import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-export const Collapsible = CollapsiblePrimitive.Root
+export function Collapsible(props: Parameters<typeof CollapsiblePrimitive.Root>[0]) {
+  return <CollapsiblePrimitive.Root data-slot='collapsible' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -545,12 +568,12 @@ type GenericProps = {
 
 export function CollapsibleTrigger(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <CollapsiblePrimitive.Trigger class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest} />
+  return <CollapsiblePrimitive.Trigger data-slot='collapsible-trigger' class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest} />
 }
 
 export function CollapsibleContent(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <CollapsiblePrimitive.Content class={cn('overflow-hidden text-sm', className)} {...rest} />
+  return <CollapsiblePrimitive.Content data-slot='collapsible-content' class={cn('overflow-hidden text-sm', className)} {...rest} />
 }
 `,
       },
