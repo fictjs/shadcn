@@ -37,6 +37,10 @@ also support Up and Down for moving between rows.
 A positive `innerRadius` cuts a donut hole in a pie. Polar angles are measured clockwise in degrees from twelve
 o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 
+Radar charts accept `radiusAxisAngle` to display numeric ticks along a
+radius in degrees clockwise from the top. Set `axes={false}` to omit the
+category names. The value ticks follow the series scale and `gridLevels`.
+
 For partial radial charts, set `grid="circle"` to draw complete rings behind
 the values. Use `gridFill` for a track as thick as the ring. Angles start at
 the top and increase clockwise. Labels follow the starting angle.

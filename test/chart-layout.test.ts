@@ -19,6 +19,17 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it('places radar value ticks along the series scale independently of category labels', () => {
+    const data = [{ label: 'one', value: 12 }, { label: 'two', value: 24 }]
+    const options = { type: 'radar', data, innerRadius: 12, outerRadius: 84, gridLevels: 2 } as const
+    const plot = buildPlot({ ...options, radiusAxisAngle: 90, axes: false })
+    expect(plot.foreground.map(mark => mark.text)).toEqual(['0', '12', '24'])
+    expect(plot.foreground.map(mark => mark.attrs.x)).toEqual([232, 268, 304])
+    expect(plot.groups[0].marks.some(mark => mark.type === 'text')).toBe(false)
+    expect(buildPlot(options).groups[0].marks.at(-1)?.text).toBe('one')
+    expect(buildPlot({ ...options, radiusAxisAngle: NaN }).foreground).toEqual([])
+  })
+
   it('keeps circular reference rings independent of the radial sweep and count', () => {
     const single = buildPlot({
       type: 'radial', grid: 'circle', startAngle: 180, endAngle: 80, data: [{ value: 30 }],

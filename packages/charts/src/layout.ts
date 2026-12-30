@@ -18,6 +18,8 @@ export interface LayoutOptions {
   grid?: boolean | 'circle' | 'polygon'
   gridFill?: boolean
   gridLevels?: number
+  /** Draw radar value ticks at this angle in degrees clockwise from the top. */
+  radiusAxisAngle?: number
   spokes?: boolean
   axes?: boolean | 'x' | 'y'
   tickFormatter?: (label: string, index: number) => string
@@ -246,8 +248,8 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
   if (options.type === 'radar') {
     const angle = (i: number) => start + i * Math.PI * 2 / data.length
     const onRing = (i: number, distance: number) => point(center, distance, angle(i))
+    const levels = Math.min(20, Math.floor(positive(options.gridLevels, 4)))
     if (options.grid !== false) {
-      const levels = Math.min(20, Math.floor(positive(options.gridLevels, 4)))
       for (let ring = levels; ring > 0; ring--) {
         const distance = outer * ring / levels
         const attrs = {
@@ -264,6 +266,16 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       }
     }
     const radius = (value: number) => inner + Math.max(0, value) / max * (outer - inner)
+    if (options.radiusAxisAngle !== undefined && Number.isFinite(options.radiusAxisAngle)) {
+      const axis = options.radiusAxisAngle * Math.PI / 180
+      for (let i = 0; i <= levels; i++) {
+        const value = max * i / levels
+        const at = point(center, radius(value), axis)
+        plot.foreground.push(text(at.x, at.y + 4, String(round(value)), {
+          'paint-order': 'stroke', stroke: surface, 'stroke-width': 3, 'pointer-events': 'none',
+        }))
+      }
+    }
     for (let k = 0; k < count; k++) {
       const color = data[0].values[k].color
       const points = data.map(item => onRing(item.index, radius(item.values[k].value)))
@@ -280,8 +292,10 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       if (options.dots) for (const value of datum.values) {
         marks.push(dot(onRing(datum.index, radius(value.value)), value.color))
       }
-      const label = options.labels ? labelFor(options, datum, datum.values[0].value) : datum.label
-      marks.push(text(position.x, position.y + 4, label))
+      if (options.axes !== false) {
+        const label = options.labels ? labelFor(options, datum, datum.values[0].value) : datum.label
+        marks.push(text(position.x, position.y + 4, label))
+      }
       plot.groups.push({ datum, marks, ...anchor })
     }
   } else if (options.type === 'pie') {
