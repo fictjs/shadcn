@@ -1254,13 +1254,13 @@ test.describe("Fict shadcn website", () => {
     const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
     const cards = page.locator('[data-slot="card"]')
     await expect(previews).toHaveCount(previewCatalog["card"].length)
-    await expect(cards).toHaveCount(4)
+    await expect(cards).toHaveCount(3)
     await expect(previews.nth(0).locator(".doc-component-preview-stage")).toHaveCSS("height", "480px")
-    await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "384px")
+    await expect(previews.nth(1).locator(".doc-component-preview-stage")).toHaveCSS("height", "704px")
     await expect(previews.nth(2).locator(".doc-component-preview-stage")).toHaveCSS("height", "512px")
     await expect(previews.nth(3).locator(".doc-component-preview-stage")).toHaveCSS("height", "544px")
 
-    const expectedHeights = ["357px", "172.25px", "379px", "357px"]
+    const expectedHeights = ["357px", "379px", "357px"]
     for (let index = 0; index < expectedHeights.length; index += 1) {
       await expect(cards.nth(index)).toHaveCSS("width", "384px")
       await expect(cards.nth(index)).toHaveCSS("height", expectedHeights[index])
@@ -1276,12 +1276,23 @@ test.describe("Fict shadcn website", () => {
     await demo.getByLabel("Password").fill("secret")
     await expect(demo.getByLabel("Password")).toHaveValue("secret")
 
-    const small = cards.nth(1)
-    await expect(small).toHaveAttribute("data-size", "sm")
-    await expect(small.getByRole("button", { name: "Action" })).toHaveCSS("height", "32px")
-    await expect(small.locator('[data-slot="card-footer"]')).toHaveCSS("border-top-width", "1px")
+    const host = page.locator('iframe[data-registry-item="card-small"]')
+    await host.scrollIntoViewIfNeeded()
+    const frame = host.contentFrame()
+    const compact = frame.locator('[data-slot=card][data-size=sm]')
+    await expect(compact).toHaveCount(2)
+    await expect(compact.first()).toHaveCSS("width", "384px")
+    const action = frame.getByRole("button", { name: "Action" })
+    await expect(action).toHaveCSS("height", "32px")
+    await action.click()
+    await expect(frame.getByText(/Compact spacing/)).toBeVisible()
+    await frame.getByRole("button", { name: "Set up scheduled reports" }).press("Enter")
+    await frame.getByRole("combobox", { name: "Schedule" }).selectOption("Daily")
+    await expect(compact.last()).toContainText("Daily snapshots")
+    await frame.getByRole("button", { name: "Done" }).click()
+    await expect(frame.getByRole("combobox", { name: "Schedule" })).toBeHidden()
 
-    const image = cards.nth(2)
+    const image = cards.nth(1)
     await expect(image.getByRole("img", { name: "Event cover" })).toHaveCSS("height", "216px")
     await expect(image.locator('[data-slot="badge"]')).toHaveText("Featured")
     await expect(image.getByRole("button", { name: "View Event" })).toBeVisible()
@@ -1290,10 +1301,10 @@ test.describe("Fict shadcn website", () => {
     await expect(rtl.getByRole("button", { name: "تسجيل الدخول", exact: true })).toBeVisible()
     await rtl.getByLabel("Preview language").selectOption("he")
     await expect(rtl.getByRole("heading", { name: "התחבר לחשבון שלך" })).toBeVisible()
-    await expect(cards.nth(3)).toHaveAttribute("dir", "rtl")
+    await expect(cards.nth(2)).toHaveAttribute("dir", "rtl")
     await rtl.getByLabel("Preview language").selectOption("en")
     await expect(rtl.getByRole("heading", { name: "Login to your account" })).toBeVisible()
-    await expect(cards.nth(3)).toHaveAttribute("dir", "ltr")
+    await expect(cards.nth(2)).toHaveAttribute("dir", "ltr")
 
     const expectedSources = [
       ["card-demo", "<CardAction>", '<Input id="password" type="password"'],

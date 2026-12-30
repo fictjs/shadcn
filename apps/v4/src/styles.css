@@ -2578,7 +2578,7 @@ h1 {
 .doc-component-card[data-doc-preview-name="calendar-rtl"] .doc-component-preview-stage { display: block; height: 28rem; min-height: 28rem; padding: 0; }
 
 .doc-component-card[data-doc-preview-name="card-demo"] .doc-component-preview-stage { height: 30rem; min-height: 30rem; }
-.doc-component-card[data-doc-preview-name="card-small"] .doc-component-preview-stage { height: 24rem; min-height: 24rem; }
+
 .doc-component-card[data-doc-preview-name="card-image"] .doc-component-preview-stage { height: 32rem; min-height: 32rem; }
 .doc-component-card[data-doc-preview-name="card-rtl"] .doc-component-preview-stage { display: block; height: 34rem; min-height: 34rem; padding: 0; }
 
@@ -4070,12 +4070,6 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-card-password-label a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .doc-card-footer { display: flex; height: 105px; min-height: 0; flex: 0 0 105px; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--border); padding: 1rem 1rem 0.5rem; }
 .doc-card-footer .doc-button { width: 100%; flex: 0 0 auto; }
-.doc-card.is-small { height: 172.25px; gap: 0.75rem; padding-top: 0.75rem; }
-.doc-card.is-small .doc-card-header { height: 43.25px; flex-basis: 43.25px; display: block; padding: 0 0.75rem; }
-.doc-card.is-small .doc-card-header p { margin-top: 0.125rem; white-space: nowrap; }
-.doc-card.is-small .doc-card-content { height: 40px; flex-basis: 40px; padding: 0 0.75rem; }
-.doc-card.is-small .doc-card-footer { height: 53px; flex: 0 0 53px; padding: 0.75rem 0.75rem 0.5rem; }
-.doc-card.is-small .doc-button { height: 2rem; }
 .doc-card.is-image { height: 379px; gap: 1rem; padding: 0; }
 .doc-card.is-image > img,
 .doc-card-image-shade { position: relative; z-index: 1; width: calc(100% + 2px); height: 216px; flex: 0 0 216px; margin-inline: -1px; object-fit: cover; filter: brightness(0.6) grayscale(1); }
@@ -13550,6 +13544,11 @@ body[data-dashboard-drawer-open="true"] {
 }
 
 /* Keep compact demos at their documented heights while rendering their real controls. */
+.doc-component-card[data-doc-preview-name="card-small"] .doc-component-preview-stage[data-preview-mode="registry"] {
+  height: 44rem;
+  min-height: 44rem;
+}
+
 .doc-component-card[data-doc-preview-name="button-with-icon"] .doc-component-preview-stage[data-preview-mode="registry"] {
   height: 288px;
   min-height: 288px;

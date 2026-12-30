@@ -4968,13 +4968,7 @@ function DocCarouselPreview(props: { name: string }) {
 function DocCardPreview(props: { name: string }) {
   const name = untrack(() => props.name)
   const isRtl = name === "card-rtl"
-  const content = name === "card-small" ? (
-    <article class="doc-card is-small" data-slot="card" data-size="sm">
-      <header class="doc-card-header" data-slot="card-header"><h4 data-slot="card-title">Small Card</h4><p data-slot="card-description">This card uses the small size variant.</p></header>
-      <div class="doc-card-content" data-slot="card-content"><p>The card component supports a size prop that can be set to &quot;sm&quot; for a more compact appearance.</p></div>
-      <footer class="doc-card-footer" data-slot="card-footer"><button type="button" class="doc-button is-outline is-sm" data-slot="button">Action</button></footer>
-    </article>
-  ) : name === "card-image" ? (
+  const content = name === "card-image" ? (
     <article class="doc-card is-image" data-slot="card">
       <div class="doc-card-image-shade" aria-hidden="true"></div><img src="https://avatar.vercel.sh/shadcn1" alt="Event cover" />
       <header class="doc-card-header" data-slot="card-header"><div class="doc-card-action" data-slot="card-action"><span class="doc-badge is-secondary" data-slot="badge">Featured</span></div><h4 data-slot="card-title">Design systems meetup</h4><p data-slot="card-description">A practical talk on component APIs, accessibility, and shipping faster.</p></header>
