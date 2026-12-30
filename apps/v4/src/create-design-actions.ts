@@ -97,10 +97,12 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
     dialog.close()
     change(next)
   })
-  document.addEventListener("keydown", event => {
-    const target = event.target
+  const handleKey = (event: KeyboardEvent) => {
+    // Elements in a demo belong to a different window, so instanceof checks
+    // against the outer document would miss focused controls.
+    const target = event.target as HTMLElement | null
     if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey ||
-        dialog.open || target instanceof HTMLElement && (target.isContentEditable || target.closest("input, select, textarea"))) return
+        dialog.open || target?.isContentEditable || target?.closest?.("input, select, textarea, [role=textbox]")) return
     const key = event.key.toLowerCase()
     if ((event.metaKey || event.ctrlKey) && (key === "z" || key === "y" && event.ctrlKey)) {
       event.preventDefault()
@@ -118,5 +120,12 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
       event.preventDefault()
       open()
     }
-  })
+  }
+  document.addEventListener("keydown", handleKey)
+  const listen = (frame: HTMLIFrameElement) => frame.contentDocument?.addEventListener("keydown", handleKey)
+  panel.querySelectorAll<HTMLIFrameElement>(".create-preview-stage iframe.registry-preview").forEach(listen)
+  panel.addEventListener("load", event => {
+    const frame = event.target
+    if (frame instanceof HTMLIFrameElement && frame.matches(".create-preview-stage iframe.registry-preview")) listen(frame)
+  }, true)
 }
