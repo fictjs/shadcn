@@ -975,6 +975,20 @@ function CreatePage() {
                       <option value="monorepo">Monorepo with shared UI</option>
                     </select>
                   </label>
+                  <label>
+                    Language
+                    <select data-project-language>
+                      <option value="tsx">TypeScript (TSX)</option>
+                      <option value="jsx">JavaScript (JSX)</option>
+                    </select>
+                  </label>
+                  <label>
+                    Colors
+                    <select data-project-colors>
+                      <option value="variables">CSS variables</option>
+                      <option value="inline">Inline utilities</option>
+                    </select>
+                  </label>
                   <p role="alert" id="project-name-error" hidden>Use a project name like my-app, without spaces or paths.</p>
                 </div>
               </div>

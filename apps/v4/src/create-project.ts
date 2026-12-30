@@ -12,6 +12,8 @@ export function wireProjectControls(
   const input = fields.querySelector<HTMLInputElement>("[data-project-name]")!
   const template = fields.querySelector<HTMLSelectElement>("[data-project-template]")!
   const layout = fields.querySelector<HTMLSelectElement>("[data-project-layout]")!
+  const language = fields.querySelector<HTMLSelectElement>("[data-project-language]")!
+  const colors = fields.querySelector<HTMLSelectElement>("[data-project-colors]")!
   const error = fields.querySelector<HTMLElement>("#project-name-error")!
   const copy = root.querySelector<HTMLButtonElement>("[data-create-copy]")!
   const project = params.get("project") ?? ""
@@ -19,19 +21,27 @@ export function wireProjectControls(
   if (enabled) input.value = project
   layout.value = enabled && params.get("monorepo") === "true" ? "monorepo" : "single"
 
+  language.value = enabled && params.get("tsx") === "false" ? "jsx" : "tsx"
+  colors.value = enabled && params.get("cssVariables") === "false" ? "inline" : "variables"
+
   targets.forEach(button => button.addEventListener("click", () => {
     enabled = button.dataset.createTarget === "new"
     change()
   }))
   input.addEventListener("input", change)
   layout.addEventListener("change", change)
+  language.addEventListener("change", change)
+  colors.addEventListener("change", change)
   template.addEventListener("change", () => {
     if (isProjectTemplate(template.value)) state.template = template.value
     change()
   })
 
   const settings = () => enabled
-    ? { project: input.value, template: state.template, monorepo: layout.value === "monorepo" }
+    ? {
+      project: input.value, template: state.template, monorepo: layout.value === "monorepo",
+      tsx: language.value === "tsx", cssVariables: colors.value === "variables",
+    }
     : undefined
   return {
     settings,
@@ -39,12 +49,17 @@ export function wireProjectControls(
       enabled = false
       input.value = "my-app"
       layout.value = "single"
+      language.value = "tsx"
+      colors.value = "variables"
     },
     write(params: URLSearchParams) {
-      if (enabled && isProjectName(input.value)) params.set("project", input.value)
-      else params.delete("project")
-      if (enabled && isProjectName(input.value) && layout.value === "monorepo") params.set("monorepo", "true")
-      else params.delete("monorepo")
+      const project = isProjectName(input.value) && settings()
+      for (const key of ["project", "monorepo", "tsx", "cssVariables"]) params.delete(key)
+      if (!project) return
+      params.set("project", project.project)
+      if (project.monorepo) params.set("monorepo", "true")
+      if (!project.tsx) params.set("tsx", "false")
+      if (!project.cssVariables) params.set("cssVariables", "false")
     },
     render(item: CreateCatalogItem, design: CreateDesign) {
       heading.textContent = enabled ? "Create a Fict app" : "Install in your Fict project"

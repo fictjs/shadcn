@@ -6,11 +6,11 @@ import {
   type PresetConfig, type PresetKey,
 } from "../../../packages/styles/src/preset"
 import { THEMES } from "../registry/themes"
-import { findCreateItem, itemCommand, type CreateCatalogItem } from "./create-catalog"
+import { findCreateItem, itemCommand, outputFlags, type CreateCatalogItem, type CreateFormat } from "./create-catalog"
 import { normalizeCreatePreset } from "./create-design"
 import { docsOrigin } from "./doc-markdown"
 
-export interface ExportDesign {
+export interface ExportDesign extends CreateFormat {
   preset: PresetConfig
   pointer: boolean
   rtl: boolean
@@ -26,10 +26,10 @@ export function parseExportQuery(query: URLSearchParams): ExportDesign {
     if (query.getAll(key).length > 1) throw new Error("Duplicate " + key)
     return query.get(key)
   }
-  const flag = (key: string) => {
+  const flag = (key: string, fallback = false) => {
     const value = read(key)
     if (value !== null && value !== "false" && value !== "true") throw new Error("Invalid " + key)
-    return value === "true"
+    return value === null ? fallback : value === "true"
   }
   const base = read("base")
   if (base !== null && base !== "fict" && !isPresetBase(base)) throw new Error("Invalid base")
@@ -59,6 +59,7 @@ export function parseExportQuery(query: URLSearchParams): ExportDesign {
     pointer: flag("pointer"), rtl: flag("rtl"), only: parseDesignParts(read("only")),
     ...(template && { template }),
     ...(project && { project }), monorepo, item,
+    tsx: flag("tsx", true), cssVariables: flag("cssVariables", true),
   }
 }
 
@@ -68,9 +69,11 @@ function command(design: ExportDesign, initial: boolean) {
   const template = design.template
     ? " --template " + design.template + " --name " + (design.project ?? "my-app") + (design.monorepo ? " --monorepo" : "")
     : ""
-  const start = initial ? "fictcn init" + template + " --preset " : "fictcn apply "
+  const args = outputFlags(design, initial)
+  const start = initial ? ["fictcn init" + template, ...args, "--preset "].join(" ") : "fictcn apply "
   return start + code + (design.rtl ? " --rtl" : initial ? "" : " --no-rtl") +
     (design.pointer ? " --pointer" : initial ? "" : " --no-pointer") +
+    (!initial && args.length ? " " + args.join(" ") : "") +
     (initial && design.item ? " " + (design.item.block ?? design.item.id) : "")
 }
 
@@ -120,6 +123,8 @@ export function initMarkdown(input: ExportDesign) {
   if (input.project) url.searchParams.set("project", input.project)
   if (input.monorepo) url.searchParams.set("monorepo", "true")
   if (input.item) url.searchParams.set("item", input.item.id)
+  if (input.tsx === false) url.searchParams.set("tsx", "false")
+  if (input.cssVariables === false) url.searchParams.set("cssVariables", "false")
   const lines = [
     "# Fict shadcn · " + defaultPresets[input.preset.style].title,
     "",

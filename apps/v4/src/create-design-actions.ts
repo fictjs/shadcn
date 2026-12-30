@@ -14,7 +14,7 @@ function parseInput(text: string) {
 
 export function wireDesignActions(
   panel: HTMLElement, get: () => CreateDesign, update: (value: CreateDesign) => void,
-  guideSettings: () => Pick<ExportDesign, "project" | "template" | "monorepo" | "item">,
+  guideSettings: () => Pick<ExportDesign, "project" | "template" | "monorepo" | "tsx" | "cssVariables" | "item">,
 ) {
   const locks = new Set<string>()
   const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-design-lock]")

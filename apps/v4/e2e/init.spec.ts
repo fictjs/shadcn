@@ -94,3 +94,43 @@ test("setup guide downloads preserve the project and selected item", async ({ pa
     expect((await request.get("/init/md?preset=sera&" + extra)).status()).toBe(400)
   }
 })
+
+test("Create keeps JavaScript and inline color choices in the starter command and guide", async ({ page, request }) => {
+  const path = "?preset=sera&project=reports&template=start&monorepo=true&item=button-group-example"
+  await page.goto("/create" + path)
+  const language = page.getByRole("combobox", { name: "Language", exact: true })
+  const colors = page.getByRole("combobox", { name: "Colors", exact: true })
+  const code = page.locator(".create-command-code code")
+  await language.selectOption("jsx")
+  await colors.selectOption("inline")
+  const initial = "init --template start --name reports --monorepo --javascript --no-css-variables --preset b4xFeBLg4O button-group-example"
+  await expect(code).toContainText(initial)
+  await expect(page).toHaveURL(/tsx=false&cssVariables=false/)
+  await page.reload()
+  await expect(language).toHaveValue("jsx")
+  await expect(colors).toHaveValue("inline")
+  const pending = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Setup guide" }).click()
+  const guide = await readFile(await (await pending).path(), "utf8")
+  const query = path + "&tsx=false&cssVariables=false"
+  expect(guide).toEqual(await (await request.get("/init/md" + query)).text())
+  expect(guide).toContain("fictcn " + initial + "\ncd reports\npnpm dev")
+  expect(guide).toContain("fictcn apply b4xFeBLg4O --no-rtl --no-pointer --no-css-variables --dry-run")
+  expect(guide.match(/--javascript/g)).toHaveLength(1)
+  expect(guide).toContain("tsx=false&cssVariables=false")
+  for (const extra of ["tsx=yes", "tsx=true&tsx=false", "cssVariables=0"]) {
+    expect((await request.get("/init/md" + path + "&" + extra)).status()).toBe(400)
+  }
+  const partial = await (await request.get("/init/md" + query + "&only=theme,font")).text()
+  expect(partial).not.toMatch(/--javascript|--no-css-variables/)
+  await page.getByRole("button", { name: "Current project" }).click()
+  await expect(page).not.toHaveURL(/tsx=|cssVariables=/)
+  await expect(code).not.toContainText("--javascript")
+  await expect(code).not.toContainText("--no-css-variables")
+  await page.locator("[data-create-reset]").click()
+  await page.getByRole("button", { name: "New project" }).click()
+  await expect(language).toHaveValue("tsx")
+  await expect(colors).toHaveValue("variables")
+  await colors.selectOption("inline")
+  await expect(code).toContainText("--no-css-variables --font inter theme-default button")
+})

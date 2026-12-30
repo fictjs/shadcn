@@ -175,9 +175,21 @@ export function itemCommand(item: CreateCatalogItem) {
     : `blocks add ${item.block ?? item.id}`
 }
 
+export interface CreateFormat {
+  tsx?: boolean
+  cssVariables?: boolean
+}
+
+export function outputFlags(format: CreateFormat, initial = true) {
+  return [
+    ...(initial && format.tsx === false ? ["--javascript"] : []),
+    ...(format.cssVariables === false ? ["--no-css-variables"] : []),
+  ]
+}
+
 export function buildCreateInstallCommand(
   item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign,
-  project?: { name: string; template: string; monorepo?: boolean },
+  project?: CreateFormat & { name: string; template: string; monorepo?: boolean },
 ): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
   const install = itemCommand(item)
@@ -186,7 +198,7 @@ export function buildCreateInstallCommand(
     if (!isProjectTemplate(project.template) || !isProjectName(project.name)) return ""
     const settings = design?.preset ? ["--preset", encodePreset(design.preset), ...flags] : ["--font", font, theme]
     const layout = project.monorepo ? ["--monorepo"] : []
-    const init = [cli, "init --template", project.template, "--name", project.name, ...layout, ...settings, item.block ?? item.id].join(" ")
+    const init = [cli, "init --template", project.template, "--name", project.name, ...layout, ...outputFlags(project), ...settings, item.block ?? item.id].join(" ")
     return [init, `cd ${project.name}`, "pnpm dev"].join("\n")
   }
   if (design?.preset) {
