@@ -1,6 +1,7 @@
 import { Command, Option } from 'commander'
 import packageJson from '../../package.json'
 
+import { registerPreset } from './preset'
 import { designOptions, selectedDesign } from './design'
 import { runApply } from '../commands/apply'
 import { runAdd } from '../commands/add'
@@ -29,6 +30,8 @@ export async function main(argv: string[]): Promise<void> {
     .description('Fict shadcn-style code distribution CLI')
     .version(packageJson.version)
     .option('-c, --cwd <cwd>', 'Use a different project directory')
+
+  registerPreset(program)
 
   designOptions(program.command('init')
     .description('Initialize the current project for fictcn'))

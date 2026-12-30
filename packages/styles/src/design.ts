@@ -24,6 +24,13 @@ export function configureDesign(current: { style: NonNullable<DesignOptions['sty
   const style = options.style ?? selection?.style ?? current.style
   if (style !== 'tailwind-css-vars' && !isPresetValue('style', style)) throw new Error(`Unknown component style: ${style}`)
   const design: Design = { ...current.design }
+  if (options.preset && /^https?:\/\//i.test(options.preset)) {
+    const params = new URL(options.preset).searchParams
+    for (const flag of designFlags) {
+      const value = params.get(flag)
+      if (value === 'true' || value === 'false') design[flag] = value === 'true'
+    }
+  }
   for (const key of [...designKeys, ...designFlags]) {
     const value = options[key] ?? (key === 'rtl' || key === 'pointer' ? undefined : selection?.[key])
     if (value !== undefined) Object.assign(design, { [key]: value })
