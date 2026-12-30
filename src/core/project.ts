@@ -1,8 +1,9 @@
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import spawn from 'cross-spawn'
 import { assertPackageSpec } from './dependency'
 
-import { exists } from './io'
+import { CONFIG_FILE } from './constants'
+import { exists, readJsoncFile, resolvePathWithinRoot } from './io'
 
 export type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun'
 
@@ -14,7 +15,7 @@ const LOCK_FILE_TO_PM: Array<{ lockFile: string; pm: PackageManager }> = [
   { lockFile: 'bun.lock', pm: 'bun' },
 ]
 
-export async function findProjectRoot(startDir: string): Promise<string> {
+export async function findPackageRoot(startDir: string): Promise<string> {
   const initial = resolve(startDir)
   let current = initial
 
@@ -31,10 +32,60 @@ export async function findProjectRoot(startDir: string): Promise<string> {
   }
 }
 
+interface WorkspacePackage {
+  name?: string
+  workspaces?: string[] | { packages?: string[] }
+  fictcn?: { ui?: string }
+  dependencies?: Record<string, string>
+  devDependencies?: Record<string, string>
+}
+
+async function manifest(root: string): Promise<WorkspacePackage> {
+  const file = resolvePathWithinRoot(root, 'package.json')
+  return (await readJsoncFile<WorkspacePackage>(file).catch(() => null)) ?? {}
+}
+
+// Only route through declared package directories or their direct children.
+// An unrelated enclosing workspace must never silently take ownership.
+function includesPackage(pkg: WorkspacePackage, root: string, child: string) {
+  const list = Array.isArray(pkg.workspaces) ? pkg.workspaces : pkg.workspaces?.packages
+  if (!Array.isArray(list)) return false
+  const name = relative(root, child).replaceAll('\\', '/')
+  return Boolean(name) && (list.includes(name) || list.includes(dirname(name).replaceAll('\\', '/') + '/*'))
+}
+
+async function parentWorkspace(root: string) {
+  const parent = await findPackageRoot(dirname(root)).catch(() => null)
+  if (!parent || parent === root) return
+  const pkg = await manifest(parent)
+  if (includesPackage(pkg, parent, root)) return { root: parent, pkg }
+}
+
+export async function findProjectRoot(startDir: string): Promise<string> {
+  const local = await findPackageRoot(startDir)
+  if (await exists(resolve(local, CONFIG_FILE))) return local
+  const member = await manifest(local)
+  const workspace = member.fictcn?.ui !== undefined ? { root: local, pkg: member } : await parentWorkspace(local)
+  const ui = workspace?.pkg.fictcn?.ui
+  if (!workspace || ui === undefined) return local
+  const { root, pkg } = workspace
+  if (typeof ui !== 'string' || !ui) throw new Error('Expected a workspace package path in package.json#fictcn.ui.')
+  const target = resolvePathWithinRoot(root, ui)
+  if (!includesPackage(pkg, root, target) || !await exists(resolvePathWithinRoot(target, CONFIG_FILE))) {
+    throw new Error('package.json#fictcn.ui must reference a workspace with a fictcn.json file.')
+  }
+  const { name } = await manifest(target)
+  if (!name) throw new Error('The shared UI workspace must have a package name.')
+  if (local !== root && !member.dependencies?.[name] && !member.devDependencies?.[name]) return local
+  return target
+}
+
 export async function detectPackageManager(projectRoot: string): Promise<PackageManager> {
-  for (const entry of LOCK_FILE_TO_PM) {
-    if (await exists(resolve(projectRoot, entry.lockFile))) {
-      return entry.pm
+  const root = resolve(projectRoot)
+  for (const directory of [root, (await parentWorkspace(root))?.root]) {
+    if (!directory) continue
+    for (const entry of LOCK_FILE_TO_PM) {
+      if (await exists(resolve(directory, entry.lockFile))) return entry.pm
     }
   }
 

@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { createInterface } from 'node:readline/promises'
 import { parse, type ParseError } from 'jsonc-parser'
 import { exists, patchJsonc, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
-import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
+import { detectPackageManager, findPackageRoot, runPackageManagerInstall } from '../core/project'
 
 const clients = {
   claude: ['.mcp.json', 'mcpServers'],
@@ -43,7 +43,7 @@ function record(value: unknown): value is Record<string, unknown> {
 export async function runMcpInit(options: McpInitOptions) {
   const client = await chooseClient(options.client)
   const cwd = path.resolve(options.cwd ?? process.cwd())
-  const root = await findProjectRoot(cwd).catch(() => cwd)
+  const root = await findPackageRoot(cwd).catch(() => cwd)
   const pkg = resolvePathWithinRoot(root, 'package.json')
   const manifest = !(await exists(pkg)) ? undefined
     : await readJsonFile<{ dependencies?: Record<string, string>; devDependencies?: Record<string, string> }>(pkg)
