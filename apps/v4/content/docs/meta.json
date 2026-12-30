@@ -3,6 +3,7 @@
   "pages": [
     "components",
     "(root)",
-    "registry"
+    "registry",
+    "installation"
   ]
 }

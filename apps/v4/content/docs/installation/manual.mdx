@@ -1,0 +1,44 @@
+---
+title: Manual installation
+description: Copy the styling scaffold and one registry component into an existing Fict app by hand.
+---
+
+## Start with a working Fict project
+
+Use Fict 0.40 and a compatible compiler. Configure the TypeScript and bundler alias `@` to point at `src`. The [Vite example](/docs/installation) shows the relevant settings.
+
+```bash
+pnpm add @fictjs/radix-ui@^0.5.0 class-variance-authority cn@0.5.2
+pnpm add -D tailwindcss@4 @tailwindcss/postcss@4 postcss autoprefixer tailwindcss-animate
+```
+
+## Bring in the theme
+
+Copy the four files in `apps/v4/preview/scaffold` from this checkout into the project with the same relative paths. Review changes to existing files before merging. The scaffold includes `tailwind.config.ts`, `src/styles/globals.css`, `src/lib/cn.ts` and `src/lib/variants.ts`.
+
+Enable the PostCSS plugins in `postcss.config.mjs`. Merge the entries with any existing plugins.
+
+```js
+export default {
+  plugins: {
+    '@tailwindcss/postcss': { base: import.meta.dirname },
+    autoprefixer: {},
+  },
+}
+```
+
+Import `./styles/globals.css` from the entry under `src`.
+
+## Copy a control
+
+Open the [Button manifest](/r/fict/button.json) and save the first file's decoded `content` as `src/components/ui/button.tsx`. Keep its imports intact. For larger items, follow the full `registryDependencies` graph and install the packages in each manifest.
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function CancelAction(props: { onCancel: () => void }) {
+  return <Button variant="outline" onClick={props.onCancel}>Cancel</Button>
+}
+```
+
+Run the application build and test the control. Files copied manually have no installation snapshot. To use CLI updates later, review the [configuration](/docs/fictcn-json), run `fictcn init` and compare each control with `fictcn add button --diff` before installing.

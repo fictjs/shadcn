@@ -1,0 +1,46 @@
+---
+title: Vite
+description: Set up a Fict single-page application with Tailwind CSS 4 and editable component files.
+---
+
+## Start with a client app
+
+Use the [source CLI](/docs/installation) from this checkout until the next release. Run these commands in the parent directory of a new project.
+
+```bash
+fictcn init --template vite --name studio --preset nova button-demo
+cd studio
+pnpm dev
+```
+
+Open the URL printed by Vite. The starter imports `src/styles/globals.css` in `src/main.tsx` and renders the example from `src/App.tsx`. Replace the app body with your own composition when ready.
+
+## Add to an existing Vite project
+
+Use `@fictjs/vite-plugin` and the Fict JSX import source. Follow the [Vite configuration](/docs/installation) for the alias and dependency optimizer. Run these commands from the application directory.
+
+```bash
+fictcn init
+fictcn add button
+fictcn doctor
+```
+
+Import the generated global stylesheet once in the application entry. Use this as `src/App.tsx`.
+
+```tsx
+import { $state } from 'fict'
+import { Button } from '@/components/ui/button'
+
+export default function App() {
+  let saved = $state(false)
+  return (
+    <Button onClick={() => { saved = !saved }}>
+      {saved ? 'Saved' : 'Save changes'}
+    </Button>
+  )
+}
+```
+
+## Verify
+
+Run `pnpm typecheck` and `pnpm build` in the starter. Preview the generated `dist` directory using `pnpm preview`. Tab to the button and press Enter to check that state updates after the production build. See [dark mode](/docs/dark-mode) for the theme switcher.

@@ -1,0 +1,26 @@
+---
+title: Static Kit
+description: Prerender a Kit application with the static adapter and keep client interactions.
+---
+
+## Create a static app
+
+The `start` template uses `@fictjs/adapter-static`. It shares the Kit route layout and `~` alias with the [Node template](/docs/installation/kit). Use the [source CLI](/docs/installation) for this template.
+
+```bash
+fictcn init --template start --name handbook --preset vega calendar-01
+cd handbook
+pnpm typecheck
+pnpm build
+pnpm preview
+```
+
+Open the local URL, reload the page and use the calendar. Initial content should be present in the HTML, and the calendar controls should work after the client takes over.
+
+## Prepare the site
+
+Edit `src/routes/index.tsx` to change the home page. The template selects the adapter in `fict.config.ts`. Keep browser-dependent work out of server rendering. A static host cannot answer per-request server actions or keep secrets on the client.
+
+Build again and publish the contents of `dist/static` to your static host. Test a direct request to each public route, the host's handling of missing paths and the generated asset URLs under the deployment base path.
+
+For a shared library, create a [monorepo](/docs/monorepo) and build from its root. The web app's static output is under `apps/web/dist/static`.
