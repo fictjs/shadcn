@@ -8,6 +8,8 @@ export async function checkDashboard(page, mount, example) {
   await expect(rows).toHaveCount(5)
   const plot = page.locator('[data-chart-type=area]')
   const points = plot.locator('[data-chart-point]')
+  const height = () => plot.evaluate(svg => Math.round(svg.getBoundingClientRect().height))
+  await expect.poll(height).toBe(250)
   await expect(points).toHaveCount(91)
   await expect(points.first()).toHaveAccessibleName('Apr 1, Mobile 150, Desktop 222')
   await expect(page.getByText('49,838 visits · Last 3 months')).toBeVisible()
@@ -20,7 +22,10 @@ export async function checkDashboard(page, mount, example) {
   await expect(points).toHaveCount(31)
   const viewport = page.viewportSize()
   try {
-    await page.setViewportSize({ width: 375, height: 760 })
+    for (const width of [768, 767, 375]) {
+      await page.setViewportSize({ width, height: 760 })
+      await expect.poll(height).toBe(250)
+    }
     const range = page.getByRole('combobox', { name: 'Chart period' })
     await expect(range).toHaveText('Last 7 days')
     await expect(points).toHaveCount(8)

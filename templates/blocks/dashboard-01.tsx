@@ -94,7 +94,7 @@ function Analytics() {
         </CardHeader>
         <CardContent class="px-2 pt-4 sm:px-6">
           <ChartContainer class="border-0 p-0" config={chart}>
-            <ChartPlot type="area" label="Visitors by device" class="text-primary" width={mobile() ? 340 : 800} height={250}
+            <ChartPlot type="area" label="Visitors by device" class="text-primary" responsive width={800} height={250}
               data={visible} axes="x" curve="natural" gradient stacked tooltip />
           </ChartContainer>
         </CardContent>
