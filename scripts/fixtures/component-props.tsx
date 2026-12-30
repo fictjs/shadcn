@@ -54,6 +54,8 @@ export function Activity() {
 
 // @ts-expect-error a controlled trace needs a change handler
 export const frozen = <TraceCollapsible open />
+// @ts-expect-error Controlled expansion needs its change callback.
+export const frozenExpansion = <TraceCollapsible isExpanded />
 // @ts-expect-error the trigger renders its own chevron beside the label
 export const extraTrigger = <TraceCollapsibleTrigger asChild />
 // @ts-expect-error the trace content supplies its own inner wrapper

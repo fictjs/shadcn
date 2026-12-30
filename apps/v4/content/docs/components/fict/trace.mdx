@@ -136,3 +136,4 @@ export default function TraceDemo() {
 - Use `TraceLine` with `TraceIcon`, `TraceTitle` and `TraceDescription`. Its `status` accepts `running`, `pending` or `error`. A running line sets `aria-busy`. Omit the status for a completed step.
 - Use `defaultOpen` for local disclosure state. If you pass `open` to `TraceCollapsible`, also supply `onOpenChange`. The trigger owns its chevron and the content owns its inner container. Put your label and details inside those components.
 - `TraceCollapsibleContent keepMounted` preserves nested disclosures and form state while a step is collapsed.
+- `TraceCollapsible` accepts `defaultExpanded`, or the paired `isExpanded` and `onExpandedChange` props for controlled visibility.

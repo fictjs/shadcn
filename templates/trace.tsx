@@ -44,9 +44,10 @@ export function TraceDescription(props: JSX.IntrinsicElements['span']) {
 }
 
 type DisclosureProps = Parameters<typeof Collapsible>[0]
-type TraceCollapsibleProps = Omit<DisclosureProps, 'asChild' | 'open'> & (
-  | { open?: undefined }
-  | { open: DisclosureProps['open']; onOpenChange: NonNullable<DisclosureProps['onOpenChange']> }
+type TraceCollapsibleProps = Omit<DisclosureProps, 'asChild' | 'open' | 'isExpanded'> & (
+  | { open?: undefined; isExpanded?: undefined }
+  | { open: DisclosureProps['open']; isExpanded?: never; onOpenChange: NonNullable<DisclosureProps['onOpenChange']> }
+  | { isExpanded: DisclosureProps['isExpanded']; open?: never; onExpandedChange: NonNullable<DisclosureProps['onExpandedChange']> }
 )
 
 export function TraceCollapsible(props: TraceCollapsibleProps) {

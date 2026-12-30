@@ -854,11 +854,26 @@ ${renderTarget}
 
 type SlotProps = RenderTarget & { asChild?: boolean }
 
-export function Collapsible(props: Parameters<typeof CollapsiblePrimitive.Root>[0] & SlotProps) {
-  const { asChild, render, children, ...rest } = props
+type RootProps = Parameters<typeof CollapsiblePrimitive.Root>[0]
+type CollapsibleProps = RootProps & SlotProps & {
+  isExpanded?: RootProps['open']
+  defaultExpanded?: RootProps['defaultOpen']
+  onExpandedChange?: RootProps['onOpenChange']
+  isDisabled?: RootProps['disabled']
+}
+
+export function Collapsible(props: CollapsibleProps) {
+  const {
+    asChild, render, children, isExpanded, defaultExpanded, onExpandedChange, isDisabled,
+    open, defaultOpen, onOpenChange, disabled, ...rest
+  } = props
   const host = { asChild: asChild || render != null }
   return (
-    <CollapsiblePrimitive.Root data-slot='collapsible' {...host} {...rest}>
+    <CollapsiblePrimitive.Root
+      data-slot='collapsible' {...host} {...rest}
+      open={open ?? isExpanded} defaultOpen={defaultOpen ?? defaultExpanded}
+      onOpenChange={onOpenChange ?? onExpandedChange} disabled={disabled ?? isDisabled}
+    >
       {renderChild(render, () => children)}
     </CollapsiblePrimitive.Root>
   )
