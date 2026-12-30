@@ -33,6 +33,8 @@ The CLI derives the blocks and examples directories from `componentsDir`. A one-
 
 Use `fictcn init --preset nova` in a new project. The CLI records the component style separately from `design`, which holds the selected palettes, font families, icon library, radius, menu controls, direction and pointer settings. Change an existing design with `fictcn apply` to update both the configuration and the generated files. [Theming](/docs/theming) explains the individual controls.
 
+The optional top-level `cssVariables` flag defaults to `true`. Choose `false` for [inlined light and dark utilities](/docs/theming). Use `fictcn apply --no-css-variables` to change an existing installation so the CLI also refreshes tracked sources.
+
 ## Registry sources
 
 The `registry` field selects the default catalog. A `registries` map adds named catalogs. The same map can be inherited from `package.json`. `registryItems` tracks directly installed items so the CLI can resolve future diffs and updates. Keep credentials in environment variables. See [Registry](/docs/registry) for configuration and build examples.
