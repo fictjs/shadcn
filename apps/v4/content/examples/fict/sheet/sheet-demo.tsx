@@ -19,7 +19,6 @@ export default function SheetDemoExample() {
         <Button variant="outline">Open</Button>
       </SheetTrigger>
       <SheetContent>
-        <SheetClose class="absolute right-4 top-4" aria-label="Close">×</SheetClose>
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
           <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>

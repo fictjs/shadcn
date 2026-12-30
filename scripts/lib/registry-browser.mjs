@@ -22,6 +22,7 @@ import { checkGalleryQuestionnaire } from './gallery-questionnaire-browser.mjs'
 import { checkGalleryConversation } from './gallery-conversation-browser.mjs'
 import { checkPaginationLabels } from './pagination-labels-browser.mjs'
 import { checkGalleryItems } from './gallery-items-browser.mjs'
+import { checkSheetExamples } from './sheet-examples-browser.mjs'
 import { checkGalleryOverlays } from './gallery-overlays-browser.mjs'
 import { checkGalleryPanels } from './gallery-panels-browser.mjs'
 import { checkComboboxGallery } from './combobox-gallery-browser.mjs'
@@ -205,6 +206,7 @@ export async function checkBrowserExamples(url, names) {
     await checkGalleryConversation(page, mount)
     await checkPaginationLabels(page, mount)
     await checkGalleryItems(page, mount)
+    await checkSheetExamples(page, mount)
     await checkGalleryOverlays(page, mount)
     await checkGalleryPanels(page, mount)
     await checkComboboxGallery(page, mount)

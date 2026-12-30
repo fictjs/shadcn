@@ -19,7 +19,6 @@ export default function SheetSideExample() {
         <Sheet key={side}>
           <SheetTrigger asChild><Button variant="outline" class="capitalize">{side}</Button></SheetTrigger>
           <SheetContent side={side} class="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]">
-            <SheetClose class="absolute right-4 top-4" aria-label="Close">×</SheetClose>
             <SheetHeader>
               <SheetTitle>Edit profile {side}</SheetTitle>
               <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>

@@ -5,7 +5,7 @@ export default function SheetNoCloseButtonExample() {
   return (
     <Sheet>
       <SheetTrigger asChild><Button variant="outline">Open Sheet</Button></SheetTrigger>
-      <SheetContent>
+      <SheetContent showCloseButton={false}>
         <SheetHeader>
           <SheetTitle>No Close Button</SheetTitle>
           <SheetDescription>

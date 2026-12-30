@@ -32,8 +32,7 @@ export default function SheetRtlExample() {
       </select>
       <Sheet>
         <SheetTrigger asChild><Button variant="outline">{text().open}</Button></SheetTrigger>
-        <SheetContent dir={text().dir} side={text().dir === 'rtl' ? 'left' : 'right'}>
-          <SheetClose class="absolute right-4 top-4" aria-label={text().close}>×</SheetClose>
+        <SheetContent closeLabel={text().close} dir={text().dir} side={text().dir === 'rtl' ? 'left' : 'right'}>
           <SheetHeader><SheetTitle>{text().title}</SheetTitle><SheetDescription>{text().description}</SheetDescription></SheetHeader>
           <div class="grid gap-4 py-4">
             <Label for="sheet-rtl-name">{text().name}</Label><Input id="sheet-rtl-name" value="Pedro Duarte" />
