@@ -405,7 +405,8 @@
     "item-rtl",
     "muted-item-group",
     "outline-item-group",
-    "file-upload-list"
+    "file-upload-list",
+    "item-example"
   ],
   "kbd": [
     "kbd-demo",
@@ -583,7 +584,8 @@
     "spinner-rtl",
     "spinner-basic",
     "spinner-color",
-    "spinner-item"
+    "spinner-item",
+    "spinner-example"
   ],
   "switch": [
     "switch-demo",
@@ -600,7 +602,8 @@
     "table-demo",
     "table-footer",
     "table-actions",
-    "table-rtl"
+    "table-rtl",
+    "table-example"
   ],
   "tabs": [
     "tabs-demo",

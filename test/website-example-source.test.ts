@@ -467,6 +467,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Spinner source aligned with its rendered preview', () => {
     expectCuratedFamily('spinner')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'spinner', previewName: 'spinner-example' })).toContain("SpinnerInInputGroup")
     const loadSpinner = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'spinner', previewName })!
     expect(loadSpinner('spinner-demo')).toContain('Processing payment...')
     expect(loadSpinner('spinner-size').match(/<Spinner(?:\s|\/)/g)).toHaveLength(4)
@@ -603,6 +604,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Table source aligned with its rendered preview', () => {
     expectCuratedFamily('table')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'table', previewName: 'table-example' })).toContain("TableWithActions")
     const loadTable = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'table', previewName })!
     expect(loadTable('table-demo')).toContain("['INV007', 'Unpaid', 'Credit Card', '$300.00']")
     expect(loadTable('table-demo')).toContain('<TableFooter>')
@@ -1258,6 +1260,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
       'item-header': "['v0-1.5-sm', 'Everyday tasks and UI generation.'",
       'muted-item-group': 'variant="muted" size="sm"',
       'outline-item-group': 'variant="outline" size="sm"',
+      'item-example': 'ItemWithDrawer',
       'item-link': 'rel="noopener noreferrer"',
       'item-dropdown': '<DropdownMenuContent align="end">',
       'item-rtl': "let language = $state<keyof typeof translations>('ar')",

@@ -1,3 +1,4 @@
+import { checkGalleryItems } from './gallery-items-browser.mjs'
 import { checkGalleryOverlays } from './gallery-overlays-browser.mjs'
 import { checkGalleryPanels } from './gallery-panels-browser.mjs'
 import { checkComboboxGallery } from './combobox-gallery-browser.mjs'
@@ -147,6 +148,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGalleryItems(page, mount)
     await checkGalleryOverlays(page, mount)
     await checkGalleryPanels(page, mount)
     await checkComboboxGallery(page, mount)
