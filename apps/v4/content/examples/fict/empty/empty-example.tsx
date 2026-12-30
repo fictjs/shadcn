@@ -42,7 +42,7 @@ function EmptyBasic() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap justify-center gap-2">
             <Button asChild>
               <a href="#">Create project</a>
             </Button>
@@ -178,7 +178,7 @@ function EmptyInCard() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap justify-center gap-2">
             <Button asChild>
               <a href="#">Create project</a>
             </Button>
