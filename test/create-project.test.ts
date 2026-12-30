@@ -141,3 +141,30 @@ it.each([false, true])('resolves local JSON from the requested cwd when staging 
   expect(await read(prefix + 'fictcn.json')).not.toContain('.fictcn-new-')
   expect((await runDiff({ cwd: root() })).changed).toEqual([])
 })
+
+it.each(['kit', 'start', 'vite'] as const)('creates single and shared JavaScript projects for %s', async template => {
+  for (const shared of [false, true]) {
+    const name = shared ? 'workspace' : 'single'
+    await main(['node', 'fictcn', 'init', '-t', template, '-n', name, '--javascript', '-c', cwd, '-s', '--skip-install',
+      ...(shared ? ['--monorepo', 'button-group-example'] : ['sidebar-01'])])
+    const project = path.join(cwd, name)
+    const app = shared ? 'apps/web/' : ''
+    const library = shared ? 'packages/ui/' : ''
+    const file = (item: string) => readFile(path.join(project, item), 'utf8')
+    const vite = template === 'vite'
+    const entry = vite ? 'src/main.jsx' : 'src/entry-client.js'
+    const page = await file(app + (vite ? 'src/App.jsx' : 'src/routes/index.jsx'))
+    expect(page).toContain(shared ? '@workspace/ui/examples/button-group-example' : '/components/blocks/sidebar-01')
+    expect(await file(app + 'index.html')).toContain('/' + entry)
+    expect(await file(app + entry)).toContain(shared ? '@workspace/ui/styles.css' : './styles/globals.css')
+    expect(await file(library + 'src/components/ui/button.jsx')).toContain('/lib/cn')
+    if (template === 'kit') {
+      expect(await file(app + 'vitest.config.js')).toContain('test/**/*.test.js')
+      expect(await file(app + 'eslint.config.js')).toContain('globals: globals.browser')
+      expect(JSON.parse(await file(app + 'package.json')).devDependencies.globals).toBeTruthy()
+    }
+    expect((await loadConfig(path.join(project, library))).tsx).toBe(false)
+    expect((await runDiff({ cwd: path.join(project, app) })).changed).toEqual([])
+    expect((await readdir(project, { recursive: true })).filter(file => /\.tsx?$/.test(file))).toEqual([])
+  }
+})

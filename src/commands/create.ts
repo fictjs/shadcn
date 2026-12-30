@@ -2,6 +2,8 @@ import { lstat, mkdtemp, readdir, rename, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import cli from '../../package.json'
+import { javascriptStarter } from './javascript-starter'
+import { projectSourcePath } from '../core/language'
 import { loadConfig } from '../core/config'
 import { DEFAULT_CONFIG, DEV_DEPENDENCIES } from '../core/constants'
 import { configureDesign } from '../../packages/styles/src/design'
@@ -137,6 +139,7 @@ async function workspace(
   })
   await writeJsonFile(path.join(library, 'fictcn.json'), {
     ...DEFAULT_CONFIG, aliases: { base: workspaceAlias }, ...configureDesign(DEFAULT_CONFIG, options),
+    ...(options.tsx === false && { tsx: false, tailwindConfig: 'tailwind.config.js' }),
     ...(options.cssVariables !== undefined && { cssVariables: options.cssVariables }),
   })
 
@@ -190,7 +193,7 @@ function selectedPage(items: string[]) {
 
 async function preview(root: string, config: FictcnConfig, item: { name: string; example: boolean }) {
   const dir = item.example ? getExamplesDir(config) : getBlocksDir(config)
-  const file = dir + '/' + item.name + '.tsx'
+  const file = projectSourcePath(dir + '/' + item.name + '.tsx', config)
   const source = await readTextIfExists(resolvePathWithinRoot(root, file))
   const entry = item.example ? 'Example' : source?.match(/^export function (\w+)\(/m)?.[1]
   if (!source || !entry) throw new Error('Missing starter preview for ' + item.name)
@@ -235,9 +238,12 @@ export async function createProject(options: InitOptions, initialize: Initialize
     if (vite) await viteProject(app, name.toLowerCase())
     else await kitProject(app, template === 'start')
     if (options.monorepo) await workspace(root, app, library, name, pm, options)
+    if (options.tsx === false) {
+      await javascriptStarter(app)
+      if (options.monorepo) await javascriptStarter(library)
+    }
     const ignore = await readTextIfExists(path.join(root, '.gitignore')) ?? ''
     await upsertTextFile(root, '.gitignore', ignore.trimEnd() + '\n.env\n.env.*\n!.env.example\n')
-    const page = vite ? 'src/App.tsx' : 'src/routes/index.tsx'
     const selection = selectedPage(options.components ?? [])
     // Local manifests live next to the calling project, outside the
     // temporary staging directory that becomes the destination.
@@ -248,6 +254,7 @@ export async function createProject(options: InitOptions, initialize: Initialize
     })
     const config = await loadConfig(library)
     if (config.aliases.base !== alias) throw new Error('Unexpected project alias in starter template.')
+    const page = projectSourcePath(vite ? 'src/App.tsx' : 'src/routes/index.tsx', config)
     await upsertTextFile(app, page, selection ? await preview(library, config, selection) : welcome(alias, page))
     const theme = items.map(item => item.replace(/^@(?:fict|shadcn)\//, '')).reverse().find(item => getBuiltinTheme(item))
     const html = await readTextIfExists(path.join(app, 'index.html'))
