@@ -1554,3 +1554,8 @@ it('uses the use-table building blocks in the live examples', () => {
   expectCuratedFamily('use-table')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-table', previewName: 'use-table-demo' })).toContain("<FlexRender cell={cell}")
 })
+
+it('uses the use-toast building blocks in the live examples', () => {
+  expectCuratedFamily('use-toast')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-toast', previewName: 'use-toast-demo' })).toContain("notices.dismiss()")
+})

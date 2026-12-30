@@ -111,6 +111,7 @@
     "use-mobile",
     "use-sortable",
     "use-table",
+    "use-toast",
     "utils"
   ]
 }

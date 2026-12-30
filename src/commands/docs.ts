@@ -10,7 +10,6 @@ const associatedGuides: Record<string, keyof typeof previews> = {
   'use-form': 'form-tanstack',
   'use-form-action': 'form-next',
   'use-highlighted-code': 'code-block',
-  'use-toast': 'toast',
 }
 
 export function runDocs(names: string[]) {

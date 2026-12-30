@@ -6385,6 +6385,12 @@
     "description": "Reactive table state and cell rendering for TanStack Table 9 example for Fict"
   },
   {
+    "name": "use-toast-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Legacy toast handles backed by the shared Toaster example for Fict"
+  },
+  {
     "name": "utils-demo",
     "type": "registry:example",
     "version": "0.7.0",

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-toast-demo",
+  "type": "registry:example",
+  "description": "Legacy toast handles backed by the shared Toaster example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "toast",
+    "use-toast"
+  ],
+  "files": [
+    {
+      "path": "src/examples/use-toast-demo.tsx",
+      "content": "import { useToast } from '@/lib/hooks/use-toast'\nimport { Toaster } from '@/components/ui/toast'\nimport { Button } from '@/components/ui/button'\n\nexport default function UseToastDemoExample() {\n  const notices = useToast()\n  return (\n    <div class=\"flex flex-wrap items-center gap-3\">\n      <Toaster />\n      <Button onClick={() => notices.toast({ title: 'Changes saved', description: 'Your draft is up to date.' })}>Save draft</Button>\n      <Button variant=\"outline\" disabled={!notices.toasts.length} onClick={() => notices.dismiss()}>Dismiss all</Button>\n      <output class=\"text-sm text-muted-foreground\">{notices.toasts.length} active</output>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}
