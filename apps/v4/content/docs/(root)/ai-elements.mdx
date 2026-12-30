@@ -1,0 +1,30 @@
+---
+title: AI Elements
+description: Assemble a chat interface in Fict with streamed messages, citations, tool status, file previews and explicit approvals.
+---
+
+Start with the [chat workspace](/docs/ai-elements/fict/chat). It combines an editable prompt with a transcript, tool results and Markdown. Open an example in the guide to try it before copying any code.
+
+```bash
+fictcn add chat-demo prompt-input-demo
+```
+
+## Connect a transport
+
+- The [AI SDK helper](/docs/helpers/ai-sdk) and [TanStack AI helper](/docs/helpers/tanstack-ai) replay scripted conversations locally. Both let you inspect streaming behavior without a remote model.
+- Connect [useChat](/docs/components/fict/use-chat) or [useTanStackChat](/docs/components/fict/use-tanstack-chat) to an application endpoint when you need real responses.
+- Use [Message Scroller](/docs/fict/message-scroller) to keep a reader's position stable while text arrives. See [Typeset](/docs/typeset) for the Markdown reading surface.
+
+## Compose a conversation
+
+Use [Prompt Input](/docs/ai-elements/fict/prompt-input) and [Model Selector](/docs/ai-elements/fict/model-selector) to collect a request. Offer a [Suggestion](/docs/ai-elements/fict/suggestion) as a starting point and show how much [Context](/docs/ai-elements/fict/context) has been used.
+
+Render each [Message](/docs/ai-elements/fict/message) with [Sources](/docs/ai-elements/fict/sources) and [Inline Citation](/docs/ai-elements/fict/inline-citation). The [Reasoning](/docs/ai-elements/fict/reasoning) and [Chain of Thought](/docs/ai-elements/fict/chain-of-thought) examples group visible progress summaries and tool activity supplied by the application.
+
+## Make actions reviewable
+
+Use a [Plan](/docs/ai-elements/fict/plan), [Queue](/docs/ai-elements/fict/queue), [Task](/docs/ai-elements/fict/task) or [Subagent](/docs/ai-elements/fict/subagent) to show work in progress. A [Tool](/docs/ai-elements/fict/tool) card presents inputs and results. Connect [Confirmation](/docs/ai-elements/fict/confirmation) to the approval request before running an action, and use [Checkpoint](/docs/ai-elements/fict/checkpoint) to present a saved version.
+
+## Inspect developer output
+
+Group files in a [File Tree](/docs/ai-elements/fict/file-tree), show command output in [Terminal](/docs/ai-elements/fict/terminal), then link [Test Results](/docs/ai-elements/fict/test-results) to a [Stack Trace](/docs/ai-elements/fict/stack-trace). These views display the data your application supplies.

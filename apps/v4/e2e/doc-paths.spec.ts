@@ -32,3 +32,15 @@ test("utility documentation paths run the real Tailwind previews", async ({ page
   await region.press("End")
   await expect.poll(() => region.evaluate(node => node.scrollTop)).toBeGreaterThan(0)
 })
+
+test("the AI Elements guide links to every Fict recipe and both local transports", async ({ page }) => {
+  await page.goto("/docs/ai-elements")
+  await expect(page.getByRole("heading", { name: "AI Elements", level: 1 })).toBeVisible()
+  const targets = Array.from(docAliases.keys()).filter(path => path.startsWith("/docs/ai-elements/fict/") ||
+    path.startsWith("/docs/helpers/"))
+  expect(targets).toHaveLength(23)
+  for (const href of targets) await expect(page.locator('a[href="' + href + '"]').first()).toBeAttached()
+  await page.getByRole("link", { name: "chat workspace" }).click()
+  await expect(page).toHaveURL(/\/docs\/ai-elements\/fict\/chat$/)
+  await expect(page.locator("#example-chat-demo")).toBeVisible()
+})
