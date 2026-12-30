@@ -331,10 +331,10 @@ async function prepareConsumer() {
     ], { cwd, stdio: 'inherit' })
   } else {
     write('src/component-props.tsx', readFileSync(path.join(fixtures, 'component-props.tsx'), 'utf8'))
-    const { radixProps } = JSON.parse(readFileSync(path.join(root, 'test/fixtures/react-registry.json'), 'utf8'))
-    const checks = registryPropChecks(radixProps)
+    const { registryProps } = JSON.parse(readFileSync(path.join(root, 'test/fixtures/react-registry.json'), 'utf8'))
+    const checks = registryPropChecks(registryProps)
     write('src/registry-props.ts', checks.source)
-    stdout.write(`Checking ${checks.count} UI prop names used by Radix and New York v4.\n`)
+    stdout.write(`Checking ${checks.count} UI prop names used by Radix, Base, UI SDK and New York v4.\n`)
     const snippets = materializeGuideSnippets(cwd)
     stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
     execFileSync(execPath, [

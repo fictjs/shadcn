@@ -157,9 +157,9 @@ const snapshot = {
   packageExports,
   revision,
   bases,
-  radixProps: referenceProps([
-    path.join(root, 'apps/v4/examples/radix'),
-    ...['bases/radix', 'new-york-v4'].flatMap(base =>
+  registryProps: referenceProps([
+    ...['radix', 'base', 'ui-sdk'].map(base => path.join(root, 'apps/v4/examples', base)),
+    ...['bases/radix', 'bases/base', 'bases/ui-sdk', 'new-york-v4'].flatMap(base =>
       ['examples', 'blocks', 'charts'].map(folder => path.join(registry, base, folder))),
   ]),
   slots: Object.fromEntries([...slots.keys()].sort().map(id => [id, slots.get(id)])),
