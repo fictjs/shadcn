@@ -3336,6 +3336,7 @@ test.describe("Fict shadcn website", () => {
 
     const demo = page.locator('[data-doc-preview-name="native-select-demo"]')
     const demoSelect = demo.locator("select")
+    await expect(demoSelect).toHaveAccessibleName("Status")
     await expect(demoSelect.locator("option")).toHaveText(["Select status", "Todo", "In Progress", "Done", "Cancelled"])
     await expect(demoSelect).toHaveValue("")
     await demoSelect.selectOption("done")
@@ -3343,6 +3344,7 @@ test.describe("Fict shadcn website", () => {
     await expectFocusRing(demoSelect)
 
     const groups = page.locator('[data-doc-preview-name="native-select-groups"] select')
+    await expect(groups).toHaveAccessibleName("Department")
     await expect(groups.locator("optgroup")).toHaveCount(3)
     await expect(groups.locator("optgroup").nth(0)).toHaveAttribute("label", "Engineering")
     await expect(groups.locator("optgroup").nth(1)).toHaveAttribute("label", "Sales")
@@ -3352,10 +3354,12 @@ test.describe("Fict shadcn website", () => {
     await expect(groups).toHaveValue("ops-manager")
 
     const disabled = page.locator('[data-doc-preview-name="native-select-disabled"]')
+    await expect(disabled.locator("select")).toHaveAccessibleName("Fruit")
     await expect(disabled.locator("select")).toBeDisabled()
     await expect(disabled.locator('[data-slot="native-select-wrapper"]')).toHaveCSS("opacity", "0.5")
 
     const invalid = page.locator('[data-doc-preview-name="native-select-invalid"] select')
+    await expect(invalid).toHaveAccessibleName("Fruit")
     await expect(invalid).toHaveAttribute("aria-invalid", "true")
     await expect(invalid).toHaveCSS("box-shadow", /3px/)
 
@@ -3364,13 +3368,16 @@ test.describe("Fict shadcn website", () => {
     const rtlSelect = rtl.locator('[data-slot="native-select"]')
     await expect(rtlRoot).toHaveAttribute("dir", "rtl")
     await expect(rtlSelect).toHaveCSS("padding", "4px 10px 4px 32px")
+    await expect(rtlSelect).toHaveAccessibleName("اختر الحالة")
     await expect(rtlSelect.locator("option")).toHaveText(["اختر الحالة", "مهام", "قيد التنفيذ", "منجز", "ملغي"])
     await rtl.getByLabel("Preview language").selectOption("he")
+    await expect(rtlSelect).toHaveAccessibleName("בחר סטטוס")
     await expect(rtlSelect.locator("option")).toHaveText(["בחר סטטוס", "לעשות", "בתהליך", "הושלם", "בוטל"])
     await expect(rtlRoot).toHaveAttribute("dir", "rtl")
     await rtl.getByLabel("Preview language").selectOption("en")
     await expect(rtlRoot).toHaveAttribute("dir", "ltr")
     await expect(rtlSelect).toHaveCSS("width", "129px")
+    await expect(rtlSelect).toHaveAccessibleName("Select status")
     await expect(rtlSelect.locator("option")).toHaveText(["Select status", "Todo", "In Progress", "Done", "Cancelled"])
 
     await page.getByRole("button", { name: "Toggle theme" }).click()
@@ -3381,8 +3388,8 @@ test.describe("Fict shadcn website", () => {
     const expectedSources = [
       ["native-select-demo", "Select status", "In Progress", "Cancelled"],
       ["native-select-groups", '<NativeSelectOptGroup label="Operations">', "Operations Manager"],
-      ["native-select-disabled", "<NativeSelect disabled>"],
-      ["native-select-invalid", 'aria-invalid="true"'],
+      ["native-select-disabled", '<NativeSelect aria-label="Fruit" disabled>'],
+      ["native-select-invalid", '<NativeSelect aria-label="Fruit" aria-invalid="true">'],
       ["native-select-rtl", "$state<keyof typeof translations>", "בחר סטטוס"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
