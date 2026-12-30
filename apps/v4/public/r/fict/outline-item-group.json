@@ -5,12 +5,13 @@
   "description": "List item layout primitives for rich rows example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/outline-item-group.tsx",
-      "content": "import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription } from '@/components/ui/item'\n\nexport default function OutlineItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-sm gap-2\">\n      {['Personal', 'Work', 'Travel'].map((label, i) => (\n        <Item key={label} variant=\"outline\" size=\"sm\">\n          <ItemContent>\n            <ItemTitle>{label}</ItemTitle>\n            <ItemDescription>{[3, 12, 6][i]} notes</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
+      "content": "import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription, ItemMedia } from '@/components/ui/item'\nimport { InboxIcon } from '@/lib/example-icons'\n\nexport default function OutlineItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-sm gap-2\">\n      {['First', 'Second', 'Third'].map((label, index) => (\n        <Item key={label} variant=\"outline\">\n          <ItemMedia variant=\"icon\">\n            <InboxIcon />\n          </ItemMedia>\n          <ItemContent>\n            <ItemTitle>Item {index + 1}</ItemTitle>\n            <ItemDescription>{label} item with icon.</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/outline-item-group.tsx"
     }

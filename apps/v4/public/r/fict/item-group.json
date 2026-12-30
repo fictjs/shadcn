@@ -7,12 +7,13 @@
   "registryDependencies": [
     "avatar",
     "button",
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/item-group.tsx",
-      "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\n\nconst people = [['shadcn', 'shadcn@vercel.com'], ['maxleiter', 'maxleiter@vercel.com'], ['evilrabbit', 'evilrabbit@vercel.com']] as const\n\nexport default function ItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-96\">{people.map(([name, email]) => <Item key={email} variant=\"outline\"><ItemMedia><Avatar><AvatarImage src={`https://github.com/${name}.png`} alt={name} /><AvatarFallback>{name.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>{name}</ItemTitle><ItemDescription>{email}</ItemDescription></ItemContent><ItemActions><Button variant=\"ghost\" size=\"icon\" aria-label={`Add ${name}`}>+</Button></ItemActions></Item>)}</ItemGroup>\n  )\n}\n",
+      "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\nimport { PlusIcon } from '@/lib/example-icons'\n\nconst people = [\n  ['shadcn', 'shadcn@vercel.com'],\n  ['maxleiter', 'maxleiter@vercel.com'],\n  ['evilrabbit', 'evilrabbit@vercel.com'],\n] as const\n\nexport default function ItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-96\">\n      {people.map(([name, email]) => (\n        <Item key={email} variant=\"outline\">\n          <ItemMedia>\n            <Avatar>\n              <AvatarImage src={`https://github.com/${name}.png`} alt={name} class=\"grayscale\" />\n              <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>\n            </Avatar>\n          </ItemMedia>\n          <ItemContent>\n            <ItemTitle>{name}</ItemTitle>\n            <ItemDescription>{email}</ItemDescription>\n          </ItemContent>\n          <ItemActions>\n            <Button variant=\"ghost\" size=\"icon\" class=\"rounded-full\" aria-label={`Add ${name}`}>\n              <PlusIcon />\n            </Button>\n          </ItemActions>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/item-group.tsx"
     }

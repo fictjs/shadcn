@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/item-demo.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\n\nexport default function ItemDemoExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\"><Item variant=\"outline\"><ItemContent><ItemTitle>Basic Item</ItemTitle><ItemDescription>A simple item with title and description.</ItemDescription></ItemContent><ItemActions><Button variant=\"outline\" size=\"sm\">Action</Button></ItemActions></Item><Item variant=\"outline\" size=\"sm\" asChild><a href=\"#\"><ItemMedia>✓</ItemMedia><ItemContent><ItemTitle>Your profile has been verified.</ItemTitle></ItemContent><ItemActions>›</ItemActions></a></Item></ItemGroup>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\nimport { BadgeCheckIcon, ChevronRightIcon } from '@/lib/example-icons'\n\nexport default function ItemDemoExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\">\n      <Item variant=\"outline\">\n        <ItemContent>\n          <ItemTitle>Basic Item</ItemTitle>\n          <ItemDescription>A simple item with title and description.</ItemDescription>\n        </ItemContent>\n        <ItemActions>\n          <Button variant=\"outline\" size=\"sm\">\n            Action\n          </Button>\n        </ItemActions>\n      </Item>\n      <Item variant=\"outline\" size=\"sm\" asChild>\n        <a href=\"#\">\n          <ItemMedia>\n            <BadgeCheckIcon class=\"size-5\" />\n          </ItemMedia>\n          <ItemContent>\n            <ItemTitle>Your profile has been verified.</ItemTitle>\n          </ItemContent>\n          <ItemActions>\n            <ChevronRightIcon class=\"size-4\" />\n          </ItemActions>\n        </a>\n      </Item>\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/item-demo.tsx"
     }

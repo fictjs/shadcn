@@ -1,13 +1,17 @@
-import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription } from '@/components/ui/item'
+import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription, ItemMedia } from '@/components/ui/item'
+import { InboxIcon } from '@/lib/example-icons'
 
 export default function OutlineItemGroupExample() {
   return (
     <ItemGroup class="w-full max-w-sm gap-2">
-      {['Personal', 'Work', 'Travel'].map((label, i) => (
-        <Item key={label} variant="outline" size="sm">
+      {['First', 'Second', 'Third'].map((label, index) => (
+        <Item key={label} variant="outline">
+          <ItemMedia variant="icon">
+            <InboxIcon />
+          </ItemMedia>
           <ItemContent>
-            <ItemTitle>{label}</ItemTitle>
-            <ItemDescription>{[3, 12, 6][i]} notes</ItemDescription>
+            <ItemTitle>Item {index + 1}</ItemTitle>
+            <ItemDescription>{label} item with icon.</ItemDescription>
           </ItemContent>
         </Item>
       ))}

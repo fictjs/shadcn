@@ -5,12 +5,13 @@
   "description": "List item layout primitives for rich rows example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/item-link.tsx",
-      "content": "import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/ui/item'\n\nexport default function ItemLinkExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\"><Item asChild><a href=\"#\"><ItemContent><ItemTitle>Visit our documentation</ItemTitle><ItemDescription>Learn how to get started with our components.</ItemDescription></ItemContent><ItemActions>›</ItemActions></a></Item><Item variant=\"outline\" asChild><a href=\"#\" target=\"_blank\" rel=\"noopener noreferrer\"><ItemContent><ItemTitle>External resource</ItemTitle><ItemDescription>Opens in a new tab with security attributes.</ItemDescription></ItemContent><ItemActions>↗</ItemActions></a></Item></ItemGroup>\n  )\n}\n",
+      "content": "import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/ui/item'\nimport { ChevronRightIcon, ExternalLinkIcon } from '@/lib/example-icons'\n\nexport default function ItemLinkExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\">\n      <Item asChild>\n        <a href=\"#\">\n          <ItemContent>\n            <ItemTitle>Visit our documentation</ItemTitle>\n            <ItemDescription>Learn how to get started with our components.</ItemDescription>\n          </ItemContent>\n          <ItemActions>\n            <ChevronRightIcon class=\"size-4\" />\n          </ItemActions>\n        </a>\n      </Item>\n      <Item variant=\"outline\" asChild>\n        <a href=\"#\" target=\"_blank\" rel=\"noopener noreferrer\">\n          <ItemContent>\n            <ItemTitle>External resource</ItemTitle>\n            <ItemDescription>Opens in a new tab with security attributes.</ItemDescription>\n          </ItemContent>\n          <ItemActions>\n            <ExternalLinkIcon class=\"size-4\" />\n          </ItemActions>\n        </a>\n      </Item>\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/item-link.tsx"
     }

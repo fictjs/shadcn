@@ -5,12 +5,13 @@
   "description": "List item layout primitives for rich rows example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/item-variant.tsx",
-      "content": "import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\n\nconst variants = [['default', 'Default Variant', 'Transparent background with no border.'], ['outline', 'Outline Variant', 'Outlined style with a visible border.'], ['muted', 'Muted Variant', 'Muted background for secondary content.']] as const\n\nexport default function ItemVariantExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\">{variants.map(([variant, title, description]) => <Item key={variant} variant={variant}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>\n  )\n}\n",
+      "content": "import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\nimport { InboxIcon } from '@/lib/example-icons'\n\nconst variants = [\n  ['default', 'Default Variant', 'Transparent background with no border.'],\n  ['outline', 'Outline Variant', 'Outlined style with a visible border.'],\n  ['muted', 'Muted Variant', 'Muted background for secondary content.'],\n] as const\n\nexport default function ItemVariantExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-md\">\n      {variants.map(([variant, title, description]) => (\n        <Item key={variant} variant={variant}>\n          <ItemMedia variant=\"icon\">\n            <InboxIcon />\n          </ItemMedia>\n          <ItemContent>\n            <ItemTitle>{title}</ItemTitle>\n            <ItemDescription>{description}</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/item-variant.tsx"
     }

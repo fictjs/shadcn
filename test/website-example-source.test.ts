@@ -1287,11 +1287,11 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
       'item-image': "['Midnight City Lights', 'Electric Nights'",
       'item-group': "['shadcn', 'shadcn@vercel.com']",
       'item-header': "['v0-1.5-sm', 'Everyday tasks and UI generation.'",
-      'muted-item-group': 'variant="muted" size="sm"',
-      'outline-item-group': 'variant="outline" size="sm"',
+      'muted-item-group': 'item in muted group.',
+      'outline-item-group': '<InboxIcon />',
       'item-example': 'ItemWithDrawer',
       'item-link': 'rel="noopener noreferrer"',
-      'item-dropdown': '<DropdownMenuContent align="end">',
+      'item-dropdown': '<DropdownMenuContent align="end" class="w-48">',
       'item-rtl': "let language = $state<keyof typeof translations>('ar')",
     }
     for (const previewName of previewCatalog.item) {

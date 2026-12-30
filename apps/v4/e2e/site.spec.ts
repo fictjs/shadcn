@@ -3052,7 +3052,7 @@ test.describe("Fict shadcn website", () => {
       ["item-group", "shadcn@vercel.com"],
       ["item-header", "Everyday tasks and UI generation.", "<ItemHeader>"],
       ["item-link", 'rel="noopener noreferrer"'],
-      ["item-dropdown", '<DropdownMenuContent align="end">', "evilrabbit@vercel.com"],
+      ["item-dropdown", '<DropdownMenuContent align="end" class="w-48">', "evilrabbit@vercel.com"],
       ["item-rtl", "$state<keyof typeof translations>", "פריט בסיסי"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {

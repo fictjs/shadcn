@@ -1,0 +1,25 @@
+import { expect } from '@playwright/test'
+
+export async function checkItemExamples(page, mount) {
+  await mount('item-demo')
+  const verified = page.getByRole('link', { name: 'Your profile has been verified.' })
+  await expect(verified).toHaveAttribute('data-slot', 'item')
+  await expect(verified.locator('svg')).toHaveCount(2)
+  await mount('item-dropdown')
+  const trigger = page.getByRole('button', { name: 'Select', exact: true })
+  await trigger.click()
+  const people = page.getByRole('menuitem')
+  await expect(people).toHaveCount(3)
+  await expect(people.last()).toContainText('evilrabbit@vercel.com')
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await mount('outline-item-group')
+  await expect(page.locator('[data-slot=item-media][data-variant=icon] svg')).toHaveCount(3)
+  await mount('muted-item-group')
+  await expect(page.getByRole('button', { name: 'Action', exact: true })).toHaveCount(3)
+  await mount('item-rtl')
+  await page.getByLabel('Preview language').selectOption('he')
+  await expect(page.getByText('פריט בסיסי')).toBeVisible()
+  await page.getByLabel('Preview language').selectOption('en')
+  await expect(verified).toBeVisible()
+}

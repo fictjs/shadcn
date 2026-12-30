@@ -5,12 +5,13 @@
   "description": "List item layout primitives for rich rows example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "button",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/muted-item-group.tsx",
-      "content": "import { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription } from '@/components/ui/item'\n\nexport default function MutedItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-sm gap-2\">\n      {['Personal', 'Work', 'Travel'].map((label, i) => (\n        <Item key={label} variant=\"muted\" size=\"sm\">\n          <ItemContent>\n            <ItemTitle>{label}</ItemTitle>\n            <ItemDescription>{[3, 12, 6][i]} notes</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Item, ItemContent, ItemGroup, ItemTitle, ItemDescription, ItemActions } from '@/components/ui/item'\n\nexport default function MutedItemGroupExample() {\n  return (\n    <ItemGroup class=\"w-full max-w-sm gap-2\">\n      {['First', 'Second', 'Third'].map((label, index) => (\n        <Item key={label} variant=\"muted\">\n          <ItemContent>\n            <ItemTitle>Item {index + 1}</ItemTitle>\n            <ItemDescription>{label} item in muted group.</ItemDescription>\n          </ItemContent>\n          <ItemActions>\n            <Button variant=\"outline\" size=\"sm\">\n              Action\n            </Button>\n          </ItemActions>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/muted-item-group.tsx"
     }

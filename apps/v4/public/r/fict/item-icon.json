@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
+    "example-icons",
     "item"
   ],
   "files": [
     {
       "path": "src/examples/item-icon.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'\n\nexport default function ItemIconExample() {\n  return (\n    <Item variant=\"outline\" class=\"w-full max-w-lg\"><ItemMedia class=\"rounded-md bg-muted p-2\">♢</ItemMedia><ItemContent><ItemTitle>Security Alert</ItemTitle><ItemDescription>New login detected from unknown device.</ItemDescription></ItemContent><ItemActions><Button variant=\"outline\" size=\"sm\">Review</Button></ItemActions></Item>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'\nimport { ShieldAlertIcon } from '@/lib/example-icons'\n\nexport default function ItemIconExample() {\n  return (\n    <Item variant=\"outline\" class=\"w-full max-w-lg\">\n      <ItemMedia variant=\"icon\">\n        <ShieldAlertIcon />\n      </ItemMedia>\n      <ItemContent>\n        <ItemTitle>Security Alert</ItemTitle>\n        <ItemDescription>New login detected from unknown device.</ItemDescription>\n      </ItemContent>\n      <ItemActions>\n        <Button variant=\"outline\" size=\"sm\">\n          Review\n        </Button>\n      </ItemActions>\n    </Item>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/item-icon.tsx"
     }
