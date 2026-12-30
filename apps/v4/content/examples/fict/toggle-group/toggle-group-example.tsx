@@ -162,7 +162,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
-          class="aria-pressed:*:[svg]:stroke-foregfill-foreground aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground"
+          class="aria-pressed:*:[svg]:stroke-foreground aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground"
         >
           <Icon icon={StarIcon} data-icon="inline-start" />
           Star
