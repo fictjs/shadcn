@@ -69,6 +69,7 @@ export default function ComboboxExample() {
         <ComboboxInDialog />
         <ComboboxWithOtherInputs />
         <ComboboxDisabledItems />
+        <ComboboxSides />
       </ExampleWrapper>
     </Toaster>
   )
@@ -533,7 +534,7 @@ function ComboboxBasic() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -553,7 +554,7 @@ function ComboboxDisabled() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -575,7 +576,7 @@ function ComboboxDisabledItems() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item} disabled={disabledFrameworks.includes(item)}>
                 {item}
               </ComboboxItem>
@@ -596,7 +597,7 @@ function ComboboxInvalid() {
           <ComboboxContent>
             <ComboboxEmpty>No items found.</ComboboxEmpty>
             <ComboboxList>
-              {(item) => (
+              {item => (
                 <ComboboxItem key={item} value={item}>
                   {item}
                 </ComboboxItem>
@@ -611,7 +612,7 @@ function ComboboxInvalid() {
             <ComboboxContent>
               <ComboboxEmpty>No items found.</ComboboxEmpty>
               <ComboboxList>
-                {(item) => (
+                {item => (
                   <ComboboxItem key={item} value={item}>
                     {item}
                   </ComboboxItem>
@@ -635,7 +636,7 @@ function ComboboxWithClear() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -655,11 +656,11 @@ function ComboboxWithGroups() {
         <ComboboxContent>
           <ComboboxEmpty>No timezones found.</ComboboxEmpty>
           <ComboboxList<TimezoneGroup>>
-            {(group) => (
+            {group => (
               <ComboboxGroup key={group.value} items={group.items}>
                 <ComboboxLabel>{group.value}</ComboboxLabel>
                 <ComboboxCollection>
-                  {(item) => (
+                  {item => (
                     <ComboboxItem key={item} value={item}>
                       {item}
                     </ComboboxItem>
@@ -682,11 +683,11 @@ function ComboboxWithGroupsAndSeparator() {
         <ComboboxContent>
           <ComboboxEmpty>No timezones found.</ComboboxEmpty>
           <ComboboxList<TimezoneGroup>>
-            {(group) => (
+            {group => (
               <ComboboxGroup key={group.value} items={group.items}>
                 <ComboboxLabel>{group.value}</ComboboxLabel>
                 <ComboboxCollection>
-                  {(item) => (
+                  {item => (
                     <ComboboxItem key={item} value={item}>
                       {item}
                     </ComboboxItem>
@@ -723,7 +724,7 @@ function ComboboxWithForm() {
                   <ComboboxContent>
                     <ComboboxEmpty>No items found.</ComboboxEmpty>
                     <ComboboxList>
-                      {(item) => (
+                      {item => (
                         <ComboboxItem key={item} value={item}>
                           {item}
                         </ComboboxItem>
@@ -755,7 +756,7 @@ function ComboboxLargeList() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -775,7 +776,7 @@ function ComboboxAutoHighlight() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -799,11 +800,11 @@ function ComboxboxInputAddon() {
         <ComboboxContent alignOffset={-28} class="w-60">
           <ComboboxEmpty>No timezones found.</ComboboxEmpty>
           <ComboboxList<TimezoneGroup>>
-            {(group) => (
+            {group => (
               <ComboboxGroup key={group.value} items={group.items}>
                 <ComboboxLabel>{group.value}</ComboboxLabel>
                 <ComboboxCollection>
-                  {(item) => (
+                  {item => (
                     <ComboboxItem key={item} value={item}>
                       {item}
                     </ComboboxItem>
@@ -822,14 +823,17 @@ function ComboboxInPopup() {
   return (
     <Example title="Combobox in Popup">
       <Combobox items={countries} defaultValue={countries[0]}>
-        <ComboboxTrigger aria-label="Country" render={<Button variant="outline" class="w-64 justify-between font-normal" />}>
+        <ComboboxTrigger
+          aria-label="Country"
+          render={<Button variant="outline" class="w-64 justify-between font-normal" />}
+        >
           <ComboboxValue />
         </ComboboxTrigger>
         <ComboboxContent>
           <ComboboxInput showTrigger={false} placeholder="Search" />
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList<Country>>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item.code} value={item}>
                 {item.label}
               </ComboboxItem>
@@ -849,7 +853,7 @@ function ComboboxMultiple() {
       <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0]]}>
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
-            {(values) => (
+            {values => (
               <Fragment>
                 {values.map((value: string) => (
                   <ComboboxChip key={value}>{value}</ComboboxChip>
@@ -862,7 +866,7 @@ function ComboboxMultiple() {
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -888,7 +892,7 @@ function ComboboxMultipleDisabled() {
       >
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
-            {(values) => (
+            {values => (
               <Fragment>
                 {values.map((value: string) => (
                   <ComboboxChip key={value}>{value}</ComboboxChip>
@@ -901,7 +905,7 @@ function ComboboxMultipleDisabled() {
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -923,7 +927,7 @@ function ComboboxMultipleInvalid() {
         <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0], frameworks[1]]}>
           <ComboboxChips ref={anchor1}>
             <ComboboxValue>
-              {(values) => (
+              {values => (
                 <Fragment>
                   {values.map((value: string) => (
                     <ComboboxChip key={value}>{value}</ComboboxChip>
@@ -936,7 +940,7 @@ function ComboboxMultipleInvalid() {
           <ComboboxContent anchor={anchor1}>
             <ComboboxEmpty>No items found.</ComboboxEmpty>
             <ComboboxList>
-              {(item) => (
+              {item => (
                 <ComboboxItem key={item} value={item}>
                   {item}
                 </ComboboxItem>
@@ -954,7 +958,7 @@ function ComboboxMultipleInvalid() {
           >
             <ComboboxChips ref={anchor2}>
               <ComboboxValue>
-                {(values) => (
+                {values => (
                   <Fragment>
                     {values.map((value: string) => (
                       <ComboboxChip key={value}>{value}</ComboboxChip>
@@ -967,7 +971,7 @@ function ComboboxMultipleInvalid() {
             <ComboboxContent anchor={anchor2}>
               <ComboboxEmpty>No items found.</ComboboxEmpty>
               <ComboboxList>
-                {(item) => (
+                {item => (
                   <ComboboxItem key={item} value={item}>
                     {item}
                   </ComboboxItem>
@@ -991,7 +995,7 @@ function ComboboxMultipleNoRemove() {
       <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0], frameworks[1]]}>
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
-            {(values) => (
+            {values => (
               <Fragment>
                 {values.map((value: string) => (
                   <ComboboxChip key={value} showRemove={false}>
@@ -1006,7 +1010,7 @@ function ComboboxMultipleNoRemove() {
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -1025,15 +1029,12 @@ function countryValue(country: Country) {
 function ComboboxWithCustomItems() {
   return (
     <Example title="With Custom Item Rendering">
-      <Combobox
-        items={countries.filter((country) => country.code !== '')}
-        itemToStringValue={countryValue}
-      >
+      <Combobox items={countries.filter(country => country.code !== '')} itemToStringValue={countryValue}>
         <ComboboxInput placeholder="Search countries..." />
         <ComboboxContent>
           <ComboboxEmpty>No countries found.</ComboboxEmpty>
           <ComboboxList<Country>>
-            {(country) => (
+            {country => (
               <ComboboxItem key={country.code} value={country}>
                 <Item size="xs" class="p-0">
                   <ItemContent>
@@ -1078,7 +1079,7 @@ function ComboboxInDialog() {
               <ComboboxContent>
                 <ComboboxEmpty>No items found.</ComboboxEmpty>
                 <ComboboxList>
-                  {(item) => (
+                  {item => (
                     <ComboboxItem key={item} value={item}>
                       {item}
                     </ComboboxItem>
@@ -1115,7 +1116,7 @@ function ComboboxWithOtherInputs() {
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {item => (
               <ComboboxItem key={item} value={item}>
                 {item}
               </ComboboxItem>
@@ -1129,7 +1130,7 @@ function ComboboxWithOtherInputs() {
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {frameworks.map((framework) => (
+            {frameworks.map(framework => (
               <SelectItem key={framework} value={framework}>
                 {framework}
               </SelectItem>
@@ -1151,6 +1152,30 @@ function ComboboxWithOtherInputs() {
           <Icon icon={ChevronDownIcon} />
         </InputGroupAddon>
       </InputGroup>
+    </Example>
+  )
+}
+
+function ComboboxSides() {
+  return (
+    <Example title="Sides" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap justify-center gap-2">
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <Combobox key={side} items={frameworks}>
+            <ComboboxInput placeholder={side.replace('-', ' ')} class="w-32 capitalize" />
+            <ComboboxContent side={side}>
+              <ComboboxEmpty>No items found.</ComboboxEmpty>
+              <ComboboxList>
+                {item => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        ))}
+      </div>
     </Example>
   )
 }

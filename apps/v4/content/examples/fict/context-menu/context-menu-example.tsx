@@ -272,13 +272,22 @@ function ContextMenuWithCheckboxes() {
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
-            <ContextMenuCheckboxItem checked={showBookmarksBar} onCheckedChange={(checked) => setShowBookmarksBar(checked === true)}>
+            <ContextMenuCheckboxItem
+              checked={showBookmarksBar}
+              onCheckedChange={checked => setShowBookmarksBar(checked === true)}
+            >
               Show Bookmarks Bar
             </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem checked={showFullUrls} onCheckedChange={(checked) => setShowFullUrls(checked === true)}>
+            <ContextMenuCheckboxItem
+              checked={showFullUrls}
+              onCheckedChange={checked => setShowFullUrls(checked === true)}
+            >
               Show Full URLs
             </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem checked={showDeveloperTools} onCheckedChange={(checked) => setShowDeveloperTools(checked === true)}>
+            <ContextMenuCheckboxItem
+              checked={showDeveloperTools}
+              onCheckedChange={checked => setShowDeveloperTools(checked === true)}
+            >
               Show Developer Tools
             </ContextMenuCheckboxItem>
           </ContextMenuGroup>
@@ -366,54 +375,20 @@ function ContextMenuWithSides() {
   return (
     <Example title="With Sides">
       <div class="grid grid-cols-2 gap-6">
-        <ContextMenu>
-          <ContextMenuTrigger class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-            Right click (top)
-          </ContextMenuTrigger>
-          <ContextMenuContent side="top">
-            <ContextMenuGroup>
-              <ContextMenuItem>Back</ContextMenuItem>
-              <ContextMenuItem>Forward</ContextMenuItem>
-              <ContextMenuItem>Reload</ContextMenuItem>
-            </ContextMenuGroup>
-          </ContextMenuContent>
-        </ContextMenu>
-        <ContextMenu>
-          <ContextMenuTrigger class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-            Right click (right)
-          </ContextMenuTrigger>
-          <ContextMenuContent side="right">
-            <ContextMenuGroup>
-              <ContextMenuItem>Back</ContextMenuItem>
-              <ContextMenuItem>Forward</ContextMenuItem>
-              <ContextMenuItem>Reload</ContextMenuItem>
-            </ContextMenuGroup>
-          </ContextMenuContent>
-        </ContextMenu>
-        <ContextMenu>
-          <ContextMenuTrigger class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-            Right click (bottom)
-          </ContextMenuTrigger>
-          <ContextMenuContent side="bottom">
-            <ContextMenuGroup>
-              <ContextMenuItem>Back</ContextMenuItem>
-              <ContextMenuItem>Forward</ContextMenuItem>
-              <ContextMenuItem>Reload</ContextMenuItem>
-            </ContextMenuGroup>
-          </ContextMenuContent>
-        </ContextMenu>
-        <ContextMenu>
-          <ContextMenuTrigger class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-            Right click (left)
-          </ContextMenuTrigger>
-          <ContextMenuContent side="left">
-            <ContextMenuGroup>
-              <ContextMenuItem>Back</ContextMenuItem>
-              <ContextMenuItem>Forward</ContextMenuItem>
-              <ContextMenuItem>Reload</ContextMenuItem>
-            </ContextMenuGroup>
-          </ContextMenuContent>
-        </ContextMenu>
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <ContextMenu key={side}>
+            <ContextMenuTrigger class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+              Right click ({side.replace('-', ' ')})
+            </ContextMenuTrigger>
+            <ContextMenuContent side={side}>
+              <ContextMenuGroup>
+                <ContextMenuItem>Back</ContextMenuItem>
+                <ContextMenuItem>Forward</ContextMenuItem>
+                <ContextMenuItem>Reload</ContextMenuItem>
+              </ContextMenuGroup>
+            </ContextMenuContent>
+          </ContextMenu>
+        ))}
       </div>
     </Example>
   )
@@ -516,10 +491,18 @@ function ContextMenuWithInset() {
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuLabel inset>Appearance</ContextMenuLabel>
-            <ContextMenuCheckboxItem inset checked={showBookmarks} onCheckedChange={(checked) => setShowBookmarks(checked === true)}>
+            <ContextMenuCheckboxItem
+              inset
+              checked={showBookmarks}
+              onCheckedChange={checked => setShowBookmarks(checked === true)}
+            >
               Bookmarks
             </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem inset checked={showUrls} onCheckedChange={(checked) => setShowUrls(checked === true)}>
+            <ContextMenuCheckboxItem
+              inset
+              checked={showUrls}
+              onCheckedChange={checked => setShowUrls(checked === true)}
+            >
               Full URLs
             </ContextMenuCheckboxItem>
           </ContextMenuGroup>

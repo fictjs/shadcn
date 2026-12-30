@@ -74,6 +74,7 @@ export default function DropdownMenuExample() {
       <DropdownMenuWithAvatar />
       <DropdownMenuInDialog />
       <DropdownMenuWithInset />
+      <DropdownMenuSides />
     </ExampleWrapper>
   )
 }
@@ -248,15 +249,25 @@ function DropdownMenuWithCheckboxes() {
         <DropdownMenuContent class="min-w-40">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem checked={showStatusBar} onCheckedChange={(checked) => setShowStatusBar(checked === true)}>
+            <DropdownMenuCheckboxItem
+              checked={showStatusBar}
+              onCheckedChange={checked => setShowStatusBar(checked === true)}
+            >
               <Icon icon={LayoutIcon} />
               Status Bar
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={showActivityBar} onCheckedChange={(checked) => setShowActivityBar(checked === true)} disabled>
+            <DropdownMenuCheckboxItem
+              checked={showActivityBar}
+              onCheckedChange={checked => setShowActivityBar(checked === true)}
+              disabled
+            >
               <Icon icon={ActivityIcon} />
               Activity Bar
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={showPanel} onCheckedChange={(checked) => setShowPanel(checked === true)}>
+            <DropdownMenuCheckboxItem
+              checked={showPanel}
+              onCheckedChange={checked => setShowPanel(checked === true)}
+            >
               <Icon icon={PanelLeftIcon} />
               Panel
             </DropdownMenuCheckboxItem>
@@ -328,21 +339,21 @@ function DropdownMenuWithCheckboxesIcons() {
             <DropdownMenuLabel>Notification Preferences</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               checked={notifications.email}
-              onCheckedChange={(checked) => setNotifications({ ...notifications, email: checked === true })}
+              onCheckedChange={checked => setNotifications({ ...notifications, email: checked === true })}
             >
               <Icon icon={MailIcon} />
               Email notifications
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.sms}
-              onCheckedChange={(checked) => setNotifications({ ...notifications, sms: checked === true })}
+              onCheckedChange={checked => setNotifications({ ...notifications, sms: checked === true })}
             >
               <Icon icon={MessageSquareIcon} />
               SMS notifications
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.push}
-              onCheckedChange={(checked) => setNotifications({ ...notifications, push: checked === true })}
+              onCheckedChange={checked => setNotifications({ ...notifications, push: checked === true })}
             >
               <Icon icon={BellIcon} />
               Push notifications
@@ -601,10 +612,18 @@ function DropdownMenuWithInset() {
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuLabel inset>Appearance</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem inset checked={showBookmarks} onCheckedChange={(checked) => setShowBookmarks(checked === true)}>
+            <DropdownMenuCheckboxItem
+              inset
+              checked={showBookmarks}
+              onCheckedChange={checked => setShowBookmarks(checked === true)}
+            >
               Bookmarks
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem inset checked={showUrls} onCheckedChange={(checked) => setShowUrls(checked === true)}>
+            <DropdownMenuCheckboxItem
+              inset
+              checked={showUrls}
+              onCheckedChange={checked => setShowUrls(checked === true)}
+            >
               Full URLs
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
@@ -681,11 +700,17 @@ function DropdownMenuComplex() {
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuLabel>View</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem checked={showSidebar} onCheckedChange={(checked) => setShowSidebar(checked === true)}>
+            <DropdownMenuCheckboxItem
+              checked={showSidebar}
+              onCheckedChange={checked => setShowSidebar(checked === true)}
+            >
               <Icon icon={PanelLeftIcon} />
               Sidebar
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={showStatusBar} onCheckedChange={(checked) => setShowStatusBar(checked === true)}>
+            <DropdownMenuCheckboxItem
+              checked={showStatusBar}
+              onCheckedChange={checked => setShowStatusBar(checked === true)}
+            >
               <Icon icon={LayoutIcon} />
               Status Bar
             </DropdownMenuCheckboxItem>
@@ -734,6 +759,31 @@ function DropdownMenuComplex() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
+    </Example>
+  )
+}
+
+function DropdownMenuSides() {
+  return (
+    <Example title="Sides" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap justify-center gap-2">
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <DropdownMenu key={side}>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" class="capitalize">
+                {side.replace('-', ' ')}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side={side}>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>Profile</DropdownMenuItem>
+                <DropdownMenuItem>Billing</DropdownMenuItem>
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ))}
+      </div>
     </Example>
   )
 }

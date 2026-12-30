@@ -43,11 +43,11 @@ function TooltipSides() {
   return (
     <Example title="Sides">
       <div class="flex flex-wrap gap-2">
-        {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
           <Tooltip key={side}>
             <TooltipTrigger asChild>
               <Button variant="outline" class="w-fit capitalize style-sera:uppercase">
-                {side}
+                {side.replace('-', ' ')}
               </Button>
             </TooltipTrigger>
             <TooltipContent side={side}>
@@ -88,8 +88,8 @@ function TooltipLongContent() {
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          To learn more about how this works, check out the docs. If you have any questions, please reach out
-          to us.
+          To learn more about how this works, check out the docs. If you have any questions, please reach out to
+          us.
         </TooltipContent>
       </Tooltip>
     </Example>
@@ -140,7 +140,7 @@ function TooltipOnLink() {
           <a
             href="#"
             class="w-fit text-sm text-primary underline-offset-4 hover:underline"
-            onClick={(e) => e.preventDefault()}
+            onClick={e => e.preventDefault()}
           >
             Learn more
           </a>

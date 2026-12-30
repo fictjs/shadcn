@@ -19,17 +19,17 @@ export default function HoverCardExample() {
   )
 }
 
-const HOVER_CARD_SIDES = ['top', 'right', 'bottom', 'left'] as const
+const HOVER_CARD_SIDES = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
 
 function HoverCardSides() {
   return (
     <Example title="Sides">
       <div class="flex flex-wrap items-center justify-center gap-4">
-        {HOVER_CARD_SIDES.map((side) => (
+        {HOVER_CARD_SIDES.map(side => (
           <HoverCard key={side} openDelay={100} closeDelay={100}>
             <HoverCardTrigger asChild>
               <Button variant="outline" class="capitalize style-sera:uppercase">
-                {side}
+                {side.replace('-', ' ')}
               </Button>
             </HoverCardTrigger>
             <HoverCardContent side={side} class="w-64">

@@ -42,6 +42,7 @@ export default function SelectExample() {
       <SelectInline />
       <SelectDisabled />
       <SelectInDialog />
+      <SelectSides />
     </ExampleWrapper>
   )
 }
@@ -417,7 +418,7 @@ function SelectPlan() {
     plan = value
   }
 
-  const selectedPlan = plans.find((p) => p.name === plan)
+  const selectedPlan = plans.find(p => p.name === plan)
 
   return (
     <Example title="Subscription Plan">
@@ -427,7 +428,7 @@ function SelectPlan() {
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {plans.map((plan) => (
+            {plans.map(plan => (
               <SelectItem key={plan.name} value={plan.name}>
                 <SelectPlanItem plan={plan} />
               </SelectItem>
@@ -478,6 +479,29 @@ function SelectInDialog() {
           </Select>
         </DialogContent>
       </Dialog>
+    </Example>
+  )
+}
+
+function SelectSides() {
+  return (
+    <Example title="Sides" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap justify-center gap-2">
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <Select key={side}>
+            <SelectTrigger class="w-32 capitalize">
+              <SelectValue placeholder={side.replace('-', ' ')} />
+            </SelectTrigger>
+            <SelectContent side={side}>
+              <SelectGroup>
+                <SelectItem value="apple">Apple</SelectItem>
+                <SelectItem value="banana">Banana</SelectItem>
+                <SelectItem value="blueberry">Blueberry</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        ))}
+      </div>
     </Example>
   )
 }

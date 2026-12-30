@@ -63,6 +63,7 @@ export default function MenubarExample() {
       <MenubarDestructive />
       <MenubarInDialog />
       <MenubarWithInset />
+      <MenubarSides />
     </ExampleWrapper>
   )
 }
@@ -621,10 +622,18 @@ function MenubarWithInset() {
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarLabel inset>Appearance</MenubarLabel>
-              <MenubarCheckboxItem inset checked={showBookmarks} onCheckedChange={(checked) => setShowBookmarks(checked === true)}>
+              <MenubarCheckboxItem
+                inset
+                checked={showBookmarks}
+                onCheckedChange={checked => setShowBookmarks(checked === true)}
+              >
                 Bookmarks
               </MenubarCheckboxItem>
-              <MenubarCheckboxItem inset checked={showUrls} onCheckedChange={(checked) => setShowUrls(checked === true)}>
+              <MenubarCheckboxItem
+                inset
+                checked={showUrls}
+                onCheckedChange={checked => setShowUrls(checked === true)}
+              >
                 Full URLs
               </MenubarCheckboxItem>
             </MenubarGroup>
@@ -656,6 +665,29 @@ function MenubarWithInset() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
+    </Example>
+  )
+}
+
+function MenubarSides() {
+  return (
+    <Example title="Sides" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap justify-center gap-2">
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <Menubar key={side}>
+            <MenubarMenu>
+              <MenubarTrigger class="capitalize">{side.replace('-', ' ')}</MenubarTrigger>
+              <MenubarContent side={side}>
+                <MenubarGroup>
+                  <MenubarItem>New Tab</MenubarItem>
+                  <MenubarItem>New Window</MenubarItem>
+                  <MenubarItem>New Incognito Window</MenubarItem>
+                </MenubarGroup>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        ))}
+      </div>
     </Example>
   )
 }

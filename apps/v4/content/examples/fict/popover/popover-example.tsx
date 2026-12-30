@@ -26,6 +26,7 @@ export default function PopoverExample() {
       <PopoverWithForm />
       <PopoverAlignments />
       <PopoverInDialog />
+      <PopoverSides />
     </ExampleWrapper>
   )
 }
@@ -148,6 +149,27 @@ function PopoverInDialog() {
           </Popover>
         </DialogContent>
       </Dialog>
+    </Example>
+  )
+}
+
+function PopoverSides() {
+  return (
+    <Example title="Sides" containerClassName="md:col-span-2">
+      <div class="flex flex-wrap justify-center gap-2">
+        {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
+          <Popover key={side}>
+            <PopoverTrigger asChild>
+              <Button variant="outline" class="capitalize">
+                {side.replace('-', ' ')}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent side={side} class="w-40">
+              <p>Popover on {side.replace('-', ' ')}</p>
+            </PopoverContent>
+          </Popover>
+        ))}
+      </div>
     </Example>
   )
 }
