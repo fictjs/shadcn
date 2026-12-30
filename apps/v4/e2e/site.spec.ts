@@ -1,4 +1,5 @@
 import { THEMES } from "../registry/themes"
+import createItems from "../registry/create-items.json" with { type: "json" }
 import previewCatalog from "../content/docs/components/fict/preview-catalog.json" with { type: "json" }
 import { expect, test, type Locator, type Page, type Route } from "@playwright/test"
 
@@ -7216,19 +7217,25 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/create")
     await waitForClientReady(page)
     const items = page.locator(".create-item-button")
-    await expect(items).toHaveCount(93)
+    const expectItems = async (ids: string[]) => {
+      await expect(items).toHaveCount(ids.length)
+      const rendered = await items.evaluateAll(buttons => buttons.map(button => button.getAttribute("data-item-id")).sort())
+      expect(rendered).toEqual([...ids].sort())
+    }
+    await expectItems(createItems.component)
     await expect(page.locator('[data-item-id="aria-selection"]')).toHaveCount(1)
     await expect(page.locator('[data-item-id="overlay-branches"]')).toHaveCount(1)
     await expect(page.locator('[data-item-id="component-icons"]')).toHaveCount(1)
     expect(await page.locator(".create-preview-stage iframe").evaluate(frame => frame.clientHeight)).toBeGreaterThan(300)
-    await expect(page.locator('.create-option-card[data-value^="theme-"]')).toHaveCount(32)
-    for (const [kind, count, id] of [
-      ["chart", 70, "chart-area-interactive"],
-      ["block", 96, "dashboard-01"],
-      ["example", 795, null],
+    await expect(page.locator('.create-option-card[data-value^="theme-"]')).toHaveCount(createItems.theme.length)
+    const featured = ["authentication", "dashboard", "playground", "rtl", "tasks"]
+    for (const [kind, id] of [
+      ["chart", "chart-area-interactive"],
+      ["block", "dashboard-01"],
+      ["example", null],
     ] as const) {
       await page.locator(`.create-kind-pill[data-kind="${kind}"]`).click()
-      await expect(items).toHaveCount(count)
+      await expectItems(kind === "example" ? [...createItems.example, ...featured] : createItems[kind])
       if (id) await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", id)
     }
     await page.getByLabel("Search items").fill("use-table-demo")
