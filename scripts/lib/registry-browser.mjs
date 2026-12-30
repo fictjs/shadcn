@@ -22,6 +22,7 @@ import { checkOverlayPlacement } from './overlay-placement-browser.mjs'
 import { checkPopoverBranches } from './popover-branches-browser.mjs'
 import { checkDialogBranches } from './dialog-branches-browser.mjs'
 import { checkDialogOptions } from './dialog-options-browser.mjs'
+import { checkOverlayDirection } from './overlay-direction-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -240,6 +241,7 @@ export async function checkBrowserExamples(url, names) {
     await checkPopoverBranches(page, mount, 'registry-popover-branches')
     await checkDialogBranches(page, mount, 'registry-dialog-branches')
     await checkDialogOptions(page, mount, 'registry-dialog-options')
+    await checkOverlayDirection(page, mount, 'registry-overlay-direction')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')

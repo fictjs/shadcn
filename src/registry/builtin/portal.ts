@@ -11,7 +11,7 @@ export function portalComponents(name: string, slot: string, primitive = name, p
   const keys = [...inherited, 'class', 'className'].map(key => "'" + key + "'").join(' | ')
   const settings = floating ? ' & PlacementProps' : ` & Pick<${name}ContentProps, ${keys}>`
   const omitted = [...inherited, 'class: classProp', 'className'].join(', ')
-  return `type PortalRootProps = Parameters<typeof ${primitive}Primitive.Root>[0]${settings}
+  return `type PortalRootProps = Parameters<typeof ${primitive}Primitive.Root>[0]${settings} & { dir?: 'ltr' | 'rtl' }
 type PortalState = { open: () => boolean; portalled: boolean; root?: PortalRootProps }
 const PortalScope = createContext<PortalState>({ open: () => true, portalled: false })
 
@@ -31,11 +31,14 @@ function createScope(props: PortalRootProps) {
 
 ${privateRoot ? 'function ' + privateRoot : 'export function ' + name}(props: PortalRootProps) {
   const scope = untrack(() => createScope(props))
-  const { ${omitted}, ...root } = props
+  const inherited = useContext(Direction.DirectionContext)
+  const { ${omitted}, dir, ...root } = props
   return (
-    <PortalScope.Provider value={scope}>
-      <${primitive}Primitive.Root data-slot='${slot}' {...root} open={scope.open} onOpenChange={scope.change} />
-    </PortalScope.Provider>
+    <Direction.DirectionContext.Provider value={dir ?? inherited}>
+      <PortalScope.Provider value={scope}>
+        <${primitive}Primitive.Root data-slot='${slot}' {...root} open={scope.open} onOpenChange={scope.change} />
+      </PortalScope.Provider>
+    </Direction.DirectionContext.Provider>
   )
 }
 
