@@ -20,6 +20,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
 } from '@/components/ui/sidebar'
+import { Toaster, useSonner } from '@/components/ui/sonner'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useIsMobile } from '@/lib/hooks/use-mobile'
@@ -127,7 +128,34 @@ const features = tableFeatures({
   sortedRowModel: createSortedRowModel(), filterFns: { includesString: filterFn_includesString }, sortFns: { text: sortFn_text },
 })
 const column = createColumnHelper<typeof features, Report>()
-function reportColumns(edit: (report: Report) => void) {
+type UpdateReport = <Field extends 'target' | 'limit' | 'reviewer'>(id: string, field: Field, value: Report[Field]) => void
+const reviewers = ['Eddie Lake', 'Jamik Tashpulatov']
+
+function Amount(props: { report: Report; field: 'target' | 'limit'; update: UpdateReport }) {
+  const title = props.field === 'target' ? 'Target' : 'Limit'
+  function submit(event: SubmitEvent) {
+    event.preventDefault()
+    const input = (event.currentTarget as HTMLFormElement).elements.namedItem(props.field) as HTMLInputElement
+    if (input.validity.valid) props.update(props.report.id, props.field, input.valueAsNumber)
+  }
+  return (
+    <form onSubmit={submit}>
+      <Input type="number" name={props.field} required min={props.field === 'target' ? 1 : 0} max={Number.MAX_SAFE_INTEGER}
+        aria-label={title + ' for ' + props.report.header} defaultValue={props.report[props.field]}
+        class="h-8 w-20 border-transparent text-end shadow-none hover:bg-input/30 focus-visible:border-input"
+        onKeyDown={event => {
+          if (event.key === 'Escape') event.currentTarget.value = String(props.report[props.field])
+        }}
+        onBlur={event => {
+          const input = event.currentTarget
+          if (input.validity.valid) props.update(props.report.id, props.field, input.valueAsNumber)
+          else input.value = String(props.report[props.field])
+        }} />
+    </form>
+  )
+}
+
+function reportColumns(edit: (report: Report) => void, update: UpdateReport) {
   return column.columns([
     column.accessor('header', {
       header: 'Header', sortFn: 'text', filterFn: 'includesString', enableHiding: false,
@@ -149,9 +177,29 @@ function reportColumns(edit: (report: Report) => void) {
         </Badge>
       ),
     }),
-    column.accessor('target', { header: 'Target' }),
-    column.accessor('limit', { header: 'Limit' }),
-    column.accessor('reviewer', { header: 'Reviewer' }),
+    column.accessor('target', {
+      header: 'Target', cell: context => <Amount report={context.row.original} field="target" update={update} />,
+    }),
+    column.accessor('limit', {
+      header: 'Limit', cell: context => <Amount report={context.row.original} field="limit" update={update} />,
+    }),
+    column.accessor('reviewer', {
+      header: 'Reviewer',
+      cell: context => {
+        const report = context.row.original
+        if (report.reviewer !== 'Assign reviewer') return report.reviewer
+        return (
+          <Select onValueChange={reviewer => update(report.id, 'reviewer', reviewer)}>
+            <SelectTrigger aria-label={'Reviewer for ' + report.header} size="sm" class="w-40">
+              <SelectValue placeholder="Assign reviewer" />
+            </SelectTrigger>
+            <SelectContent>
+              {reviewers.map(name => <SelectItem key={name} value={name}>{name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        )
+      },
+    }),
   ])
 }
 
@@ -161,7 +209,14 @@ function Reports() {
   const data = createSignal(initial)
   const editing = createSignal<Report | null>(null)
   const open = () => editing() !== null
-  const columns = untrack(() => reportColumns(report => editing(report)))
+  const { toast } = useSonner()
+  const update: UpdateReport = (id, field, value) => {
+    const current = data().find(row => row.id === id)
+    if (!current || current[field] === value) return
+    data(data().map(row => row.id === id ? { ...row, [field]: value } : row))
+    toast.success('Saved ' + current.header)
+  }
+  const columns = untrack(() => reportColumns(report => editing(report), update))
   const table = useTable(() => ({
     features, columns, data: data(), getRowId: row => row.id,
     initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
@@ -339,7 +394,7 @@ export function Dashboard01Block() {
         <header class="flex h-14 items-center gap-3 border-b px-4"><SidebarTrigger /><h1>{section()}</h1></header>
         <div class="@container/main grid min-w-0 grid-cols-1 gap-6 p-4 lg:p-6">
           <div hidden={section() === 'Reports'} class="min-w-0"><Analytics /></div>
-          <div hidden={section() === 'Analytics'} class="min-w-0"><Reports /></div>
+          <div hidden={section() === 'Analytics'} class="min-w-0"><Toaster position="top-center" class="z-40" duration={2200} limit={1}><Reports /></Toaster></div>
         </div>
       </SidebarInset>
     </SidebarProvider>
