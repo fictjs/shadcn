@@ -142,7 +142,7 @@ function Reports() {
     editing(null)
   }
   return (
-    <section class="grid min-w-0 gap-4" aria-label="Report sections">
+    <section class="grid min-w-0 grid-cols-1 gap-4" aria-label="Report sections">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
           onInput={event => { table.getColumn('title')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
