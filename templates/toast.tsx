@@ -266,7 +266,8 @@ export function Toast(props: ToastProps) {
         data-toast-id={id()}
         data-variant={variant}
         class={cn(
-          'pointer-events-auto relative flex w-full touch-pan-y items-center gap-3 overflow-hidden border bg-popover text-popover-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-toast rounded-lg p-4 shadow-lg',
+          'pointer-events-auto relative flex w-full touch-pan-y items-center gap-3 overflow-hidden border bg-popover text-popover-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring p-4 shadow-lg',
+          'cn-toast rounded-lg',
           variant === 'success' && 'border-emerald-500/50',
           variant === 'info' && 'border-sky-500/50',
           variant === 'warning' && 'border-amber-500/50',

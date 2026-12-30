@@ -75,7 +75,7 @@ type GenericProps = {
 
 export function DialogOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay data-slot='dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-dialog-overlay', className)} {...rest} />
 }
 
 type DialogContentProps = GenericProps & { showCloseButton?: boolean; closeLabel?: string }
@@ -89,12 +89,13 @@ function DialogSurface(props: DialogContentProps) {
         data-slot='dialog-content'
         class={cn(
           'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
+          'cn-dialog-content',
           className,
         )}
         {...rest}
       >
         {children}
-        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class='absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-dialog-close')}>
           <span aria-hidden='true'>×</span>
         </DialogPrimitive.Close>}
       </DialogPrimitive.Content>
@@ -104,13 +105,13 @@ function DialogSurface(props: DialogContentProps) {
 
 export function DialogHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...rest} />
+  return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-left', 'cn-dialog-header', className)} {...rest} />
 }
 
 export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
   const { class: classProp, className = classProp, children, showCloseButton = false, closeLabel = 'Close', ...rest } = props
   return (
-    <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...rest}>
+    <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', 'cn-dialog-footer', className)} {...rest}>
       {children}
       {showCloseButton && <DialogPrimitive.Close class='rounded-md border px-3 py-2 text-sm'>{closeLabel}</DialogPrimitive.Close>}
     </div>
@@ -119,12 +120,12 @@ export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; 
 
 export function DialogTitle(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Title data-slot='dialog-title' class={cn('text-lg font-semibold leading-none tracking-tight', className)} {...rest} />
+  return <DialogPrimitive.Title data-slot='dialog-title' class={cn('text-lg font-semibold leading-none tracking-tight', 'cn-dialog-title', className)} {...rest} />
 }
 
 export function DialogDescription(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', 'cn-dialog-description', className)} {...rest} />
 }
 
 export function DialogClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
@@ -171,7 +172,7 @@ type AlertDialogActionProps = GenericProps & Pick<NonNullable<Parameters<typeof 
 
 export function AlertDialogOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
+  return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
 }
 
 function AlertDialogSurface(props: AlertDialogContentProps) {
@@ -185,6 +186,7 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
         class={cn(
           'group/alert-dialog-content fixed left-1/2 top-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
           size === 'sm' ? 'max-w-xs' : 'max-w-lg',
+          'cn-alert-dialog-content',
           className,
         )}
         {...rest}
@@ -197,27 +199,27 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
 
 export function AlertDialogHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-dialog-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
+  return <div data-slot='alert-dialog-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-alert-dialog-header', className)} {...rest} />
 }
 
 export function AlertDialogFooter(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-dialog-footer' class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)} {...rest} />
+  return <div data-slot='alert-dialog-footer' class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', 'cn-alert-dialog-footer', className)} {...rest} />
 }
 
 export function AlertDialogTitle(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Title data-slot='alert-dialog-title' class={cn('text-lg font-semibold', className)} {...rest} />
+  return <AlertDialogPrimitive.Title data-slot='alert-dialog-title' class={cn('text-lg font-semibold', 'cn-alert-dialog-title', className)} {...rest} />
 }
 
 export function AlertDialogDescription(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Description data-slot='alert-dialog-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <AlertDialogPrimitive.Description data-slot='alert-dialog-description' class={cn('text-sm text-muted-foreground', 'cn-alert-dialog-description', className)} {...rest} />
 }
 
 export function AlertDialogMedia(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-dialog-media' class={cn('mb-2 flex size-10 items-center justify-center rounded-full bg-muted [&_svg]:size-5', className)} {...rest} />
+  return <div data-slot='alert-dialog-media' class={cn('mb-2 flex size-10 items-center justify-center rounded-full bg-muted [&_svg]:size-5', 'cn-alert-dialog-media', className)} {...rest} />
 }
 
 export function AlertDialogAction(props: AlertDialogActionProps) {
@@ -271,7 +273,7 @@ function PopoverSurface(props: PopoverContentProps) {
       data-slot='popover-content'
       side={resolveSide(side, direction())}
       sideOffset={sideOffset}
-      class={cn('z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', className)}
+      class={cn('z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-popover-content', className)}
       {...rest}
     />
   )
@@ -279,17 +281,17 @@ function PopoverSurface(props: PopoverContentProps) {
 
 export function PopoverHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='popover-header' class={cn('flex flex-col gap-1', className)} {...rest} />
+  return <div data-slot='popover-header' class={cn('flex flex-col gap-1', 'cn-popover-header', className)} {...rest} />
 }
 
 export function PopoverTitle(props: JSX.IntrinsicElements['h4']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h4 data-slot='popover-title' class={cn('font-medium leading-none', className)} {...rest} />
+  return <h4 data-slot='popover-title' class={cn('font-medium leading-none', 'cn-popover-title', className)} {...rest} />
 }
 
 export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <p data-slot='popover-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <p data-slot='popover-description' class={cn('text-sm text-muted-foreground', 'cn-popover-description', className)} {...rest} />
 }
 `,
       },
@@ -333,7 +335,7 @@ function HoverCardSurface(props: HoverCardContentProps) {
       side={resolveSide(side, direction())}
       align={align}
       sideOffset={sideOffset}
-      class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', className)}
+      class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', className)}
       {...rest}
     />
   )
@@ -397,7 +399,7 @@ type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { o
 
 export function SheetOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', 'cn-sheet-overlay', className)} {...rest} />
 }
 
 function SheetSurface(props: SheetContentProps) {
@@ -405,10 +407,10 @@ function SheetSurface(props: SheetContentProps) {
   return (
     <>
       {overlay === undefined ? <SheetOverlay /> : overlay}
-      <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), className)} {...rest}>
+      <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), 'cn-sheet-content', className)} {...rest}>
         {children}
         {showCloseButton && (
-          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class='absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2'>
+          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2', 'cn-sheet-close')}>
             <span aria-hidden='true'>×</span>
           </DialogPrimitive.Close>
         )}
@@ -419,22 +421,22 @@ function SheetSurface(props: SheetContentProps) {
 
 export function SheetHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
+  return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-sheet-header', className)} {...rest} />
 }
 
 export function SheetFooter(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='sheet-footer' class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', className)} {...rest} />
+  return <div data-slot='sheet-footer' class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', 'cn-sheet-footer', className)} {...rest} />
 }
 
 export function SheetTitle(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Title data-slot='sheet-title' class={cn('text-lg font-semibold text-foreground', className)} {...rest} />
+  return <DialogPrimitive.Title data-slot='sheet-title' class={cn('text-lg font-semibold text-foreground', 'cn-sheet-title', className)} {...rest} />
 }
 
 export function SheetDescription(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Description data-slot='sheet-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <DialogPrimitive.Description data-slot='sheet-description' class={cn('text-sm text-muted-foreground', 'cn-sheet-description', className)} {...rest} />
 }
 `,
       },

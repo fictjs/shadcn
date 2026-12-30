@@ -50,7 +50,7 @@ export function Command(props: CommandProps) {
   return (
     <CommandContext.Provider value={scope}>
       <div data-slot="command" role="group" aria-label={label} data-vim={vimBindings}
-        class={cn('flex min-w-0 flex-col overflow-hidden bg-popover text-popover-foreground', className)} {...rest}>
+        class={cn('flex min-w-0 flex-col overflow-hidden bg-popover text-popover-foreground', 'cn-command', className)} {...rest}>
         {children}
       </div>
     </CommandContext.Provider>
@@ -96,11 +96,11 @@ export function CommandDialog(props: CommandDialogProps) {
         <Dialog open={open} onOpenChange={change} modal={modal}>
           <DialogPortal>
             <DialogContent data-slot="command-dialog" showCloseButton={showCloseButton}
-              class={cn('gap-0 overflow-hidden rounded-lg p-0', className)}
+              class={cn('gap-0 overflow-hidden rounded-lg p-0', 'cn-command-dialog', className)}
               onOpenAutoFocus={remember} onCloseAutoFocus={restore} {...rest}>
               <DialogTitle class="sr-only">{title ?? props['aria-label'] ?? 'Command Palette'}</DialogTitle>
               <DialogDescription class="sr-only">{description}</DialogDescription>
-              <div data-slot="command" class="flex min-w-0 flex-col bg-popover text-popover-foreground">{children}</div>
+              <div data-slot="command" class={cn("flex min-w-0 flex-col bg-popover text-popover-foreground", 'cn-command')}>{children}</div>
             </DialogContent>
           </DialogPortal>
         </Dialog>
@@ -166,13 +166,13 @@ export function CommandInput(props: InputProps) {
     if (id) input.ownerDocument.getElementById(id)?.scrollIntoView({ block: 'nearest' })
   }
   return (
-    <div data-slot="command-input-wrapper" class="shrink-0 border-b p-1.5">
+    <div data-slot="command-input-wrapper" class={cn("shrink-0 border-b p-1.5", 'cn-command-input-wrapper')}>
       <InputGroup class="cn-command-input-group border-none bg-transparent shadow-none">
         <input type="text" role="combobox" autoComplete="off" spellCheck={false}
           aria-label={props.placeholder ?? 'Search commands'} aria-autocomplete="list" aria-expanded="true"
           aria-controls={listId()} aria-activedescendant={model.activeId()}
           value={current()} data-slot="command-input"
-          class={cn('flex h-9 min-w-0 flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', className)}
+          class={cn('flex h-9 min-w-0 flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', 'cn-command-input', className)}
           onKeyDown={event => { onKeyDown?.(event); navigate(event, event.currentTarget) }}
           onInput={event => {
             onInput?.(event)
@@ -197,7 +197,7 @@ export function CommandList(props: Div) {
   const scope = useCommand()
   const { id, class: classProp, className = classProp, ...rest } = props
   untrack(() => { if (id) scope.setListId(id) })
-  return <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', className)} {...rest} />
+  return <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', 'cn-command-list', className)} {...rest} />
 }
 
 function textContent(node: unknown): string {
@@ -232,7 +232,7 @@ export function CommandItem(props: ItemProps) {
       data-slot="command-item" data-value={record.value()} data-state={active() ? 'selected' : 'idle'}
       aria-disabled={record.disabled()} data-disabled={record.disabled() || undefined}
       style={typeof style === 'string' ? style : { order: model.order(record.id), ...style }}
-      class={cn('flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50', className)}
+      class={cn('flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50', 'cn-command-item', className)}
       onPointerMove={event => {
         onPointerMove?.(event)
         if (!event.defaultPrevented && event.pointerType !== 'touch' && !record.disabled()) model.select(record.value())
@@ -259,7 +259,7 @@ export function CommandGroup(props: Div & { heading?: FictNode; forceMount?: boo
   return (
     <GroupContext.Provider value={id}>
       <div role="group" data-slot="command-group" aria-labelledby={heading ? id : undefined}
-        class={cn('overflow-hidden p-1 text-foreground', !forceMount && !model.hasGroup(id) && 'hidden', className)} {...rest}>
+        class={cn('overflow-hidden p-1 text-foreground', !forceMount && !model.hasGroup(id) && 'hidden', 'cn-command-group', className)} {...rest}>
         {heading && <div id={id} data-slot="command-group-heading" class="px-2 py-1.5 text-xs font-medium text-muted-foreground">{heading}</div>}
         <div class="flex flex-col">{children}</div>
       </div>
@@ -273,13 +273,13 @@ export function CommandEmpty(props: Div) {
   const ready = createSignal(false)
   onMount(() => ready(true))
   return ready() && !model.hasMatches()
-    ? <div role="status" data-slot="command-empty" class={cn('py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
+    ? <div role="status" data-slot="command-empty" class={cn('py-6 text-center text-sm text-muted-foreground', 'cn-command-empty', className)} {...rest} />
     : null
 }
 
 export function CommandSeparator(props: Div) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div role="separator" data-slot="command-separator" class={cn('my-1 h-px bg-border', className)} {...rest} />
+  return <div role="separator" data-slot="command-separator" class={cn('my-1 h-px bg-border', 'cn-command-separator', className)} {...rest} />
 }
 
 export function CommandContent(props: Div) {
@@ -289,5 +289,5 @@ export function CommandContent(props: Div) {
 
 export function CommandShortcut(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot="command-shortcut" class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot="command-shortcut" class={cn('ms-auto text-xs tracking-widest text-muted-foreground', 'cn-command-shortcut', className)} {...rest} />
 }

@@ -87,22 +87,27 @@ export function DrawerPortal(props: Parameters<typeof SheetPortal>[0]) {
   return state.open() ? <SheetPortal data-slot="drawer-portal" {...rest}><PortalContext.Provider value={true}>{children}</PortalContext.Provider></SheetPortal> : null
 }
 export function DrawerOverlay(props: Parameters<typeof SheetOverlay>[0]) {
-  return <SheetOverlay data-slot='drawer-overlay' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <SheetOverlay data-slot='drawer-overlay' class={cn('cn-drawer-overlay', className)} {...rest} />
 }
 export function DrawerClose(props: Parameters<typeof SheetClose>[0]) {
   return <SheetClose data-slot='drawer-close' {...props} />
 }
 export function DrawerDescription(props: Parameters<typeof SheetDescription>[0]) {
-  return <SheetDescription data-slot='drawer-description' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <SheetDescription data-slot='drawer-description' class={cn('cn-drawer-description', className)} {...rest} />
 }
 export function DrawerFooter(props: Parameters<typeof SheetFooter>[0]) {
-  return <SheetFooter data-slot='drawer-footer' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <SheetFooter data-slot='drawer-footer' class={cn('cn-drawer-footer-base', className)} {...rest} />
 }
 export function DrawerHeader(props: Parameters<typeof SheetHeader>[0]) {
-  return <SheetHeader data-slot='drawer-header' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <SheetHeader data-slot='drawer-header' class={cn('cn-drawer-header-base', className)} {...rest} />
 }
 export function DrawerTitle(props: Parameters<typeof SheetTitle>[0]) {
-  return <SheetTitle data-slot='drawer-title' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <SheetTitle data-slot='drawer-title' class={cn('cn-drawer-title', className)} {...rest} />
 }
 export function DrawerTrigger(props: Parameters<typeof SheetTrigger>[0]) {
   return <SheetTrigger data-slot='drawer-trigger' {...props} />
@@ -208,6 +213,7 @@ function DrawerSurface(props: DrawerContentProps) {
         direction === 'right' && 'flex-row rounded-l-xl',
         vertical && (withStops() ? 'h-[var(--drawer-drag-size,var(--drawer-size))] max-h-dvh' : 'h-auto max-h-[80dvh]'),
         !vertical && withStops() && 'w-[var(--drawer-drag-size,var(--drawer-size))] max-w-dvw sm:max-w-dvw',
+        'cn-drawer-popup',
         className,
       )}
       onInteractOutside={(event: Event) => { onInteractOutside?.(event); if (!enabled()) event.preventDefault() }}
@@ -256,7 +262,9 @@ export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { chi
       disabled={!state.options.snapPoints?.length && (state.options.dismissible === false || state.options.disablePointerDismissal)}
       data-slot="drawer-swipe-handle"
       class={cn('flex shrink-0 touch-none items-center justify-center self-center rounded-full focus-visible:ring-2',
-        vertical ? 'h-8 w-28' : 'h-28 w-8', className)}
+        vertical ? 'h-8 w-28' : 'h-28 w-8',
+        children == null && 'cn-drawer-swipe-handle after:pointer-events-none after:block after:rounded-full after:bg-muted-foreground/40 group-data-[swipe-axis=y]/drawer-popup:after:h-1 group-data-[swipe-axis=y]/drawer-popup:after:w-24 group-data-[swipe-axis=x]/drawer-popup:after:h-24 group-data-[swipe-axis=x]/drawer-popup:after:w-1',
+        className)}
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
@@ -271,7 +279,7 @@ export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { chi
         const shrink = { bottom: 'ArrowDown', top: 'ArrowUp', left: 'ArrowLeft', right: 'ArrowRight' }[direction]
         if (event.key === grow || event.key === shrink) { event.preventDefault(); state.step(event.key === grow ? 1 : -1) }
       }} {...rest}>
-      {children ?? <span class={cn('pointer-events-none rounded-full bg-muted-foreground/40', vertical ? 'h-1 w-24' : 'h-24 w-1')} />}
+      {children}
     </button>
   )
 }
