@@ -76,6 +76,17 @@ describe('CLI main command routing', () => {
     expect(process.cwd()).toBe(cwd)
   })
 
+  it('keeps create and init equivalent for new projects', async () => {
+    for (const command of ['init', 'create']) {
+      await main(['node', 'fictcn', command, 'button-demo', '-t', 'vite', '-n', 'studio', '-j', '--dry-run'])
+    }
+    expect(mocked.runInit).toHaveBeenCalledTimes(2)
+    expect(mocked.runInit.mock.calls[1]).toEqual(mocked.runInit.mock.calls[0])
+    expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({
+      components: ['button-demo'], name: 'studio', template: 'vite', tsx: false, dryRun: true,
+    }))
+  })
+
   it('routes init and update command flags', async () => {
     await main(['node', 'fictcn', 'init', '--force', '--skip-install', '--dry-run'])
     expect(mocked.runInit).toHaveBeenCalledWith({

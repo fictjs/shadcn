@@ -92,6 +92,7 @@ export async function main(argv: string[]): Promise<void> {
     })
 
   designOptions(program.command('init')
+    .alias('create')
     .description('Initialize an existing Fict project or create a new app')
     .argument('[components...]', 'Optional registry items to install'))
     .addOption(new Option('-t, --template <template>', 'New project starter').choices(['kit', 'vite', 'start']))
