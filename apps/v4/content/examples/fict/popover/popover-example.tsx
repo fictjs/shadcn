@@ -84,7 +84,7 @@ function PopoverWithForm() {
 function PopoverAlignments() {
   return (
     <Example title="Alignments">
-      <div class="flex gap-6">
+      <div class="flex flex-wrap gap-6">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm">
