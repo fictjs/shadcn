@@ -26,6 +26,8 @@ function recipe(name: string, description: string, body: string, setup = '') {
     const list = symbols.length > 5 ? '\n  ' + symbols.join(',\n  ') + ',\n' : ' ' + symbols.join(', ') + ' '
     imports.push(`import {${list}} from '@/components/ui/${module}'`)
   }
+  const glyphs = tags.filter(tag => tag.endsWith('Icon')).sort()
+  if (glyphs.length) imports.push(`import { ${glyphs.join(', ')} } from '@/lib/example-icons'`)
   const root = name.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join('') + 'Block'
   const mobile = body.includes('openMobile={mobile}')
   const source = `import { createSignal } from 'fict/advanced'
@@ -45,16 +47,10 @@ ${indent(body, 4)}
   return blockSource(name, description, source)
 }
 
-const icons = [
-  'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
-  'M3 5h18v14H3z M3 6l9 7 9-7',
-  'M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h3',
-  'M12 3a9 9 0 1 0 .1 0 M12 8v4l3 2',
-  'M5 5h14v14H5z M5 10h14 M10 10v9',
-]
+const icons = ['HomeIcon', 'InboxIcon', 'FileTextIcon', 'ClockIcon', 'LayoutDashboardIcon']
 
 function icon(index: number) {
-  return `<svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round"><path d="${icons[index % icons.length]}" /></svg>`
+  return `<${icons[index % icons.length]} class="size-4 shrink-0" />`
 }
 
 function item(label: string, index: number, extra = '') {
@@ -152,7 +148,7 @@ function section(label: string, links: string[]) {
   return `<SidebarGroup>
   <Collapsible defaultOpen>
     <CollapsibleTrigger class="w-full justify-between rounded-md p-2 hover:bg-sidebar-accent">
-      ${label}<span aria-hidden="true">⌄</span>
+      ${label}<ChevronDownIcon class="size-4" />
     </CollapsibleTrigger>
     <CollapsibleContent>
       <SidebarMenu>
@@ -164,7 +160,7 @@ ${indent(links.map((link, i) => item(link, i)).join('\n'), 8)}
 }
 
 function submenu(label: string, links: string[], kind: 'static' | 'collapsible' | 'dropdown') {
-  const trigger = `<SidebarMenuButton>${icon(2)} <span>${label}</span><span class="ms-auto" aria-hidden="true">⌄</span></SidebarMenuButton>`
+  const trigger = `<SidebarMenuButton>${icon(2)} <span>${label}</span><ChevronDownIcon class="ms-auto size-4" /></SidebarMenuButton>`
   const list = `<SidebarMenuSub>
 ${links.map(link => `  <SidebarMenuSubItem>
     <SidebarMenuSubButton asChild isActive={selected() === '${link}'}>
@@ -213,7 +209,7 @@ const addProject = `<SidebarGroupAction aria-label="Add project"
     const label = 'Project ' + (projects().length + 1)
     projects([...projects(), label])
     choose(label)
-  }}>+</SidebarGroupAction>`
+  }}><PlusIcon class="size-4" /></SidebarGroupAction>`
 const projects = `{projects().map(project => (
   <SidebarMenuItem key={project}>
     <SidebarMenuButton isActive={selected() === project} onClick={() => choose(project)}>{project}</SidebarMenuButton>
@@ -229,7 +225,7 @@ const account = `<SidebarFooter>
   </DropdownMenu>
 </SidebarFooter>`
 const pin = `<SidebarMenuAction aria-label="Pin project" aria-pressed={pinned()} onClick={() => pinned(!pinned())}>
-  <span aria-hidden="true">{pinned() ? '★' : '☆'}</span>
+  <StarIcon class={pinned() ? 'size-4 fill-current' : 'size-4'} />
 </SidebarMenuAction>`
 
 const switcher = `<SidebarHeader>
