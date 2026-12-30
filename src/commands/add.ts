@@ -2,6 +2,7 @@ import type { AddResult } from '../core/types'
 import { installEntries } from './install'
 
 export interface AddOptions {
+  silent?: boolean
   components: string[]
   all?: boolean
   cwd?: string

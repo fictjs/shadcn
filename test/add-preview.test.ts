@@ -16,6 +16,18 @@ afterEach(async () => {
   await rm(cwd, { recursive: true, force: true })
 })
 
+it('supports quiet non-interactive init, add and apply while keeping errors visible', async () => {
+  const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+  const cli = (args: string[]) => main(['node', 'fictcn', '-c', cwd, ...args, '-ys', '--skip-install'])
+  await cli(['init', '-f'])
+  await cli(['add', 'button', 'theme-default'])
+  await cli(['apply', 'mira'])
+  await cli(['init'])
+  await expect(cli(['add', 'missing-item'])).rejects.toThrow('missing-item')
+  expect(output).not.toHaveBeenCalled()
+  expect(await readFile(path.join(cwd, 'src/components/ui/button.tsx'), 'utf8')).toContain('h-7')
+})
+
 it('views transitive components and theme imports even before init without creating any files', async () => {
   const options = { cwd, components: ['button-group-example', 'theme-slate'] }
   const view = await runAddPreview({ ...options, view: true })

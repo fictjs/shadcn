@@ -145,7 +145,7 @@ export async function runApply(options: ApplyOptions) {
   const files = [...writes.keys(), ...(save ? [LOCK_FILE] : [])]
   if (!options.dryRun) {
     if (dependencies.length && !options.skipInstall) {
-      await runPackageManagerInstall(await detectPackageManager(root), root, dependencies)
+      await runPackageManagerInstall(await detectPackageManager(root), root, dependencies, false, options.silent)
     }
     for (const [file, content] of writes) await upsertTextFile(root, file, content)
     if (save) await saveLock(root, lock)

@@ -24,6 +24,7 @@ import {
 import type { FictcnConfig, InitOptions } from '../core/types'
 
 export async function runInit(options: InitOptions = {}): Promise<void> {
+  const log = (message: string) => { if (!options.silent) console.log(message) }
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
   const previous = await loadConfig(projectRoot)
@@ -48,36 +49,37 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
     if (config.design) {
       await upsertTextFile(projectRoot, config.css, styledCss)
     } else {
-      await writeScaffoldFile(projectRoot, config.css, css, force, current =>
+      await writeScaffoldFile(projectRoot, config.css, css, force, log, current =>
         upgradeLegacyStylesheet(projectRoot, current, css),
       )
     }
-    await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force)
+    await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force, log)
     await writeScaffoldFile(
       projectRoot,
       path.posix.join(config.libDir, 'variants.ts'),
       createVariantsUtility(),
       force,
+      log,
     )
   }
 
-  await ensureTsconfigAlias(projectRoot, config, dryRun)
+  await ensureTsconfigAlias(projectRoot, config, dryRun, log)
   await ensureTailwindConfig(projectRoot, config, dryRun)
   await ensurePostcssConfig(projectRoot, dryRun)
 
   if (!options.skipInstall && !dryRun) {
     const packageManager = await detectPackageManager(projectRoot)
 
-    console.log(colors.cyan(`Installing dependencies via ${packageManager}...`))
+    log(colors.cyan(`Installing dependencies via ${packageManager}...`))
     const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
-    await runPackageManagerInstall(packageManager, projectRoot, [...RUNTIME_DEPENDENCIES, ...fonts], false)
-    await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true)
+    await runPackageManagerInstall(packageManager, projectRoot, [...RUNTIME_DEPENDENCIES, ...fonts], false, options.silent)
+    await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true, options.silent)
   }
 
   if (dryRun) {
-    console.log(colors.green('fictcn init dry-run completed. No files were written.'))
+    log(colors.green('fictcn init dry-run completed. No files were written.'))
   } else {
-    console.log(colors.green('fictcn init completed.'))
+    log(colors.green('fictcn init completed.'))
   }
 }
 
@@ -120,6 +122,7 @@ async function writeScaffoldFile(
   relativePath: string,
   content: string,
   force: boolean,
+  log: (message: string) => void,
   upgrade?: (current: string) => Promise<string | null>,
 ): Promise<void> {
   const current = await readTextIfExists(resolvePathWithinRoot(projectRoot, relativePath))
@@ -127,9 +130,9 @@ async function writeScaffoldFile(
     const next = await upgrade?.(current)
     if (next) {
       await upsertTextFile(projectRoot, relativePath, next)
-      console.log(colors.green(`Upgraded ${relativePath} for Tailwind 4.`))
+      log(colors.green(`Upgraded ${relativePath} for Tailwind 4.`))
     } else {
-      console.log(colors.yellow(`Skipped existing file ${relativePath}; rerun with --force to overwrite.`))
+      log(colors.yellow(`Skipped existing file ${relativePath}; rerun with --force to overwrite.`))
     }
     return
   }
@@ -137,7 +140,7 @@ async function writeScaffoldFile(
   await upsertTextFile(projectRoot, relativePath, content)
 }
 
-async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dryRun: boolean): Promise<void> {
+async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dryRun: boolean, log: (message: string) => void): Promise<void> {
   const aliasPathKey = getAliasPathKey(config.aliases.base)
   const aliasPathTarget = getAliasPathTarget(config)
   const tsconfigPath = resolvePathWithinRoot(projectRoot, 'tsconfig.json')
@@ -166,7 +169,7 @@ async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dr
 
   const patched = createTsconfigPathPatch(existing, aliasPathKey, aliasPathTarget)
   if (patched === null) {
-    console.log(colors.yellow('Warning: could not patch tsconfig.json automatically.'))
+    log(colors.yellow('Warning: could not patch tsconfig.json automatically.'))
     return
   }
 

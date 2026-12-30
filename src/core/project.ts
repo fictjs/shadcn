@@ -50,6 +50,7 @@ export async function runPackageManagerInstall(
   projectRoot: string,
   dependencies: string[],
   dev = false,
+  silent = false,
 ): Promise<void> {
   if (dependencies.length === 0) return
 
@@ -59,7 +60,7 @@ export async function runPackageManagerInstall(
   await new Promise<void>((resolvePromise, rejectPromise) => {
     const child = spawn(pm, args, {
       cwd: projectRoot,
-      stdio: 'inherit',
+      stdio: silent ? ['ignore', 'ignore', 'inherit'] : 'inherit',
     })
 
     child.on('exit', code => {

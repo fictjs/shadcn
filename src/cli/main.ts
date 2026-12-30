@@ -36,12 +36,15 @@ export async function main(argv: string[]): Promise<void> {
 
   designOptions(program.command('init')
     .description('Initialize the current project for fictcn'))
-    .option('--force', 'Overwrite existing scaffold files')
+    .option('-y, --yes', 'Run non-interactively (the default)')
+    .option('-s, --silent', 'Suppress installation output')
+    .option('-f, --force', 'Overwrite existing scaffold files')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
     .action(async options => {
       await runInit({
         ...location(),
+        ...(options.silent ? { silent: true } : {}),
         ...selectedDesign(options),
         force: Boolean(options.force),
         skipInstall: Boolean(options.skipInstall),
@@ -76,6 +79,8 @@ export async function main(argv: string[]): Promise<void> {
     .command('add')
     .description('Add components, examples, blocks and themes to the current project')
     .argument('[components...]', 'Registry names, e.g. button dialog-example login-01')
+    .option('-y, --yes', 'Run non-interactively (the default)')
+    .option('-s, --silent', 'Suppress installation output')
     .option('-a, --all', 'Install all components and supporting hooks and libraries')
     .option('-o, --overwrite', 'Overwrite existing conflicting files')
     .option('--skip-install', 'Skip dependency installation')
@@ -92,6 +97,7 @@ export async function main(argv: string[]): Promise<void> {
       }
       await runAdd({
         ...location(),
+        ...(options.silent ? { silent: true } : {}),
         components,
         ...(options.all ? { all: true } : {}),
         overwrite: Boolean(options.overwrite),

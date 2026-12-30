@@ -36,6 +36,7 @@ export interface FictcnLock {
 }
 
 export interface InitOptions extends DesignOptions {
+  silent?: boolean
   cwd?: string
   force?: boolean
   skipInstall?: boolean

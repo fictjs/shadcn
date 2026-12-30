@@ -11,6 +11,7 @@ import { planInstallation, type InstallMode } from './plan'
 
 export async function installEntries(options: AddOptions, mode: InstallMode = 'all'): Promise<AddResult> {
   const { projectRoot, config, lock, registry, groups, stylesheet } = await planInstallation(options, mode)
+  const log = (message: string) => { if (!options.silent) console.log(message) }
   const dryRun = Boolean(options.dryRun)
   if (!dryRun) await ensureConfigFile(projectRoot, config)
   let lockChanged = false
@@ -25,9 +26,9 @@ export async function installEntries(options: AddOptions, mode: InstallMode = 'a
     const report = mode !== 'blocks' || kind === 'block'
     if (conflicts.length > 0) {
       if (report) skipped.push(entry.name)
-      console.log(colors.yellow(`Skipped ${entry.name}; conflicting files:`))
+      log(colors.yellow(`Skipped ${entry.name}; conflicting files:`))
       for (const conflictPath of conflicts) {
-        console.log(colors.yellow(`  - ${conflictPath}`))
+        log(colors.yellow(`  - ${conflictPath}`))
       }
       continue
     }
@@ -64,19 +65,19 @@ export async function installEntries(options: AddOptions, mode: InstallMode = 'a
 
     if (dependencies.length > 0) {
       const packageManager = await detectPackageManager(projectRoot)
-      console.log(colors.cyan(`Installing component dependencies via ${packageManager}...`))
-      await runPackageManagerInstall(packageManager, projectRoot, dependencies, false)
+      log(colors.cyan(`Installing component dependencies via ${packageManager}...`))
+      await runPackageManagerInstall(packageManager, projectRoot, dependencies, false, options.silent)
     }
   }
 
   if (added.length > 0) {
-    console.log(colors.green(`${dryRun ? 'Would add' : 'Added'}: ${added.join(', ')}`))
+    log(colors.green(`${dryRun ? 'Would add' : 'Added'}: ${added.join(', ')}`))
   }
   if (updated.length > 0) {
-    console.log(colors.green(`${dryRun ? 'Would update' : 'Updated'}: ${updated.join(', ')}`))
+    log(colors.green(`${dryRun ? 'Would update' : 'Updated'}: ${updated.join(', ')}`))
   }
   if (skipped.length > 0) {
-    console.log(colors.yellow(`${dryRun ? 'Would skip' : 'Skipped'}: ${skipped.join(', ')}`))
+    log(colors.yellow(`${dryRun ? 'Would skip' : 'Skipped'}: ${skipped.join(', ')}`))
   }
 
   return { added, updated, skipped }
