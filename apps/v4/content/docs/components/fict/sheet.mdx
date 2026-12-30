@@ -105,3 +105,4 @@ export default function SheetExample() {
 - Set `side`, `showCloseButton`, `closeLabel` or a class on `Sheet` to supply defaults. Override them on `SheetContent`, including inside `SheetPortal`.
 - Pass Button `variant` and `size` to `SheetClose` for a styled action. A custom `render` host keeps its styling when both are omitted.
 - `dir="rtl"` sets the reading direction of a portalled sheet. The `left` and `right` edges stay physical.
+- `SheetTrigger` also accepts a button followed by `Sheet` with the panel body. In this form use `isOpen`, `defaultOpen` and `onOpenChange` on the trigger. With separate `SheetContent`, control `open` on the root.

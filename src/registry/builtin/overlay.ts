@@ -47,6 +47,36 @@ function TooltipSurface(props: TooltipContentProps) {
 ${portalComponents('Tooltip', 'tooltip')}
 `
 
+const triggerControls = `type TriggerControls = {
+  isOpen?: PortalRootProps['open']
+  defaultOpen?: PortalRootProps['defaultOpen']
+  onOpenChange?: PortalRootProps['onOpenChange']
+}`
+
+// The two supported shapes are a normal trigger inside a root or a trigger
+// around one host and one matching panel. Never wrap a Button in a button.
+function compoundTrigger(name: 'Dialog' | 'Sheet' | 'AlertDialog', slot: string) {
+  return `${triggerControls}
+
+export function ${name}Trigger(props: Parameters<typeof DialogPrimitive.Trigger>[0] & RenderTarget & TriggerControls) {
+  const { render, asChild, children, isOpen, defaultOpen, onOpenChange, ...rest } = props
+  const pair = untrack(() => asChild || render != null ? undefined : splitOverlayTrigger(children, ${name}))
+  if (pair) {
+    return (
+      <${name} open={isOpen} defaultOpen={defaultOpen} onOpenChange={onOpenChange} {...pair.options}>
+        <DialogPrimitive.Trigger data-slot='${slot}-trigger' asChild {...rest}>{pair.host}</DialogPrimitive.Trigger>
+        <${name}Content>{pair.content}</${name}Content>
+      </${name}>
+    )
+  }
+  return (
+    <DialogPrimitive.Trigger data-slot='${slot}-trigger' asChild={asChild || render != null} {...rest}>
+      {renderChild(render, () => children)}
+    </DialogPrimitive.Trigger>
+  )
+}`
+}
+
 // Radix leaves the close control unstyled for custom hosts. Opt into the
 // same variants as Button when a caller supplies a size or variant.
 function closeControl(name: 'Dialog' | 'Sheet', slot: string) {
@@ -89,7 +119,7 @@ import { Direction, Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
+import { OverlayOwners, splitOverlayTrigger, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -97,7 +127,7 @@ ${renderTarget}
 ${portalComponents('Dialog', 'dialog')}
 export type DialogPrimitiveProps = Parameters<typeof Dialog>[0]
 export type DialogTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-${slottedControl('DialogTrigger', 'DialogPrimitive.Trigger', 'dialog-trigger')}
+${compoundTrigger('Dialog', 'dialog')}
 
 export function DialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
   const owners = useOverlayOwners()
@@ -199,7 +229,7 @@ import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { Direction, Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 
-import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
+import { OverlayOwners, splitOverlayTrigger, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
 
@@ -215,7 +245,7 @@ const AlertDialogPrimitive = {
 ${renderTarget}
 
 ${portalComponents('AlertDialog', 'alert-dialog')}
-${slottedControl('AlertDialogTrigger', 'DialogPrimitive.Trigger', 'alert-dialog-trigger')}
+${compoundTrigger('AlertDialog', 'alert-dialog')}
 
 type AlertDialogContentProps = Omit<Parameters<typeof DialogPrimitive.Content>[0],
   'onInteractOutside' | 'onPointerDownOutside'> & {
@@ -541,7 +571,7 @@ import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
+import { OverlayOwners, splitOverlayTrigger, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 const sheetVariants = cva(
@@ -566,7 +596,7 @@ ${renderTarget}
 ${portalComponents('Sheet', 'sheet', 'Dialog')}
 export type SheetPrimitiveProps = Parameters<typeof Sheet>[0]
 export type SheetTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-${slottedControl('SheetTrigger', 'DialogPrimitive.Trigger', 'sheet-trigger')}
+${compoundTrigger('Sheet', 'sheet')}
 ${closeControl('Sheet', 'sheet')}
 
 type SheetContentProps = Parameters<typeof DialogPrimitive.Content>[0] & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }

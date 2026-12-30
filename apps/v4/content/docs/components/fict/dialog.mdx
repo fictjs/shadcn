@@ -114,3 +114,4 @@ export default function DialogExample() {
 - Set `showCloseButton`, `closeLabel` or a class on `Dialog` to supply defaults to the panel. Explicit `DialogContent` props take precedence.
 - `DialogClose` accepts Button `variant` and `size`. Omitting both keeps a custom host’s own styling.
 - Set `dir="rtl"` on `Dialog` to pass the reading direction to the panel and nested overlays.
+- For the paired form, put one Button and one `Dialog` inside `DialogTrigger`. Its `isOpen`, `defaultOpen` and `onOpenChange` control that pair. The panel contains the dialog body directly. A form around both children travels with the fields. In the separate trigger and `DialogContent` form, control `open` on the root.
