@@ -4,6 +4,7 @@ import packageJson from '../../package.json'
 import { runAdd } from '../commands/add'
 import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
+import { runDocs } from '../commands/docs'
 import { runInfo } from '../commands/info'
 import { runDoctor } from '../commands/doctor'
 import { runInit } from '../commands/init'
@@ -77,6 +78,19 @@ export async function main(argv: string[]): Promise<void> {
         `CSS  ${info.config.css}`,
         ...Object.entries(info.installed).map(([kind, names]) => `${kind} (${names.length})  ${names.join(', ')}`),
       ].join('\n'))
+    })
+
+  program
+    .command('docs')
+    .description('Find Fict documentation, source and installable examples')
+    .argument('<names...>', 'Components, hooks or example names')
+    .option('--json', 'Output as JSON')
+    .action((names: string[], options) => {
+      const results = runDocs(names)
+      if (options.json) console.log(JSON.stringify({ base: 'fict', results }, null, 2))
+      else for (const item of results) console.log([
+        item.component, item.links.docs, item.links.source, item.examples.join(', '),
+      ].filter(Boolean).join('\n'))
     })
 
   program
