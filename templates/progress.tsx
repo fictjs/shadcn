@@ -51,7 +51,12 @@ export function Progress(props: ProgressProps) {
         value={value}
         max={max}
         aria-labelledby={props['aria-label'] ? undefined : state.label()}
-        class={cn('relative w-full', children == null ? 'h-2 overflow-hidden rounded-full bg-secondary' : 'flex flex-wrap items-center gap-2', className)}
+        class={cn(
+          'relative w-full',
+          children == null ? 'overflow-hidden' : 'flex flex-wrap items-center gap-2',
+          children == null && 'cn-progress h-2 rounded-full bg-secondary',
+          className,
+        )}
         {...rest}
       >
         {children ?? <ProgressIndicator class={indicatorClass} />}
@@ -65,7 +70,7 @@ export function Progress(props: ProgressProps) {
 
 export function ProgressTrack(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='progress-track' class={cn('relative flex h-2 w-full overflow-hidden rounded-full bg-secondary', className)} {...rest} />
+  return <div data-slot='progress-track' class={cn('relative flex h-2 w-full overflow-hidden rounded-full bg-secondary', 'cn-progress-track', className)} {...rest} />
 }
 
 export function ProgressIndicator(props: Parameters<typeof ProgressPrimitive.Indicator>[0]) {
@@ -74,7 +79,7 @@ export function ProgressIndicator(props: Parameters<typeof ProgressPrimitive.Ind
   return (
     <ProgressPrimitive.Indicator
       data-slot='progress-indicator'
-      class={cn('h-full w-full flex-1 bg-primary transition-transform', className)}
+      class={cn('h-full w-full flex-1 bg-primary transition-transform', 'cn-progress-indicator', className)}
       style={{ transform: 'translateX(-' + String(100 - state.percentage()) + '%)' }}
       {...rest}
     />
@@ -88,7 +93,7 @@ export function ProgressLabel(props: JSX.IntrinsicElements['span']) {
   const id = untrack(() => props.id ?? generated())
   state.label(id)
   onDestroy(() => state.label(undefined))
-  return <span data-slot='progress-label' id={id} class={cn('text-sm font-medium', className)} {...rest} />
+  return <span data-slot='progress-label' id={id} class={cn('text-sm font-medium', 'cn-progress-label', className)} {...rest} />
 }
 
 type ValueProps = Omit<JSX.IntrinsicElements['span'], 'children'> & {
@@ -99,7 +104,7 @@ export function ProgressValue(props: ValueProps) {
   const state = useProgress()
   const { children, class: classProp, className = classProp, ...rest } = props
   return (
-    <span data-slot='progress-value' class={cn('ms-auto text-sm text-muted-foreground tabular-nums', className)} {...rest}>
+    <span data-slot='progress-value' class={cn('ms-auto text-sm text-muted-foreground tabular-nums', 'cn-progress-value', className)} {...rest}>
       {typeof children === 'function' ? children(state.value(), state.format()) : children ?? state.format()}
     </span>
   )

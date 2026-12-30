@@ -120,7 +120,7 @@ export function ResizableHandle(props: HandleProps) {
       }} {...rest}>
       {children ?? (withHandle && (
         <div aria-hidden="true" data-slot="resizable-handle-icon"
-          class={cn('z-10 flex h-5 w-3 shrink-0 items-center justify-center rounded-xs border bg-border text-xs', group.vertical() && 'rotate-90')}>⠿</div>
+          class={cn('z-10 flex h-5 w-3 shrink-0 items-center justify-center rounded-xs border bg-border text-xs', group.vertical() && 'rotate-90', 'cn-resizable-handle-icon')}>⠿</div>
       ))}
     </div>
   )

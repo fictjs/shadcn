@@ -540,7 +540,7 @@ import { cn } from '${context.imports.cn}'
 
 export function Tabs(props: Parameters<typeof TabsPrimitive.Root>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <TabsPrimitive.Root data-slot='tabs' class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', className)} {...rest} />
+  return <TabsPrimitive.Root data-slot='tabs' class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} />
 }
 
 type GenericProps = {
@@ -553,6 +553,7 @@ type GenericProps = {
 export function tabsListVariants({ variant = 'default', class: className }: { variant?: 'default' | 'line'; class?: string } = {}) {
   return cn(
     'group/tabs-list inline-flex h-9 w-fit items-center justify-center text-muted-foreground aria-[orientation=vertical]:h-auto aria-[orientation=vertical]:flex-col aria-[orientation=vertical]:items-stretch',
+    'cn-tabs-list',
     variant === 'default' ? 'rounded-lg bg-muted p-1' : 'gap-4 border-b bg-transparent p-0 aria-[orientation=vertical]:border-b-0 aria-[orientation=vertical]:border-e',
     className,
   )
@@ -574,7 +575,7 @@ export function TabsTrigger(props: Parameters<typeof TabsPrimitive.Trigger>[0]) 
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <TabsPrimitive.Trigger data-slot='tabs-trigger'
-      class={cn('inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm [[data-variant=line]_&]:rounded-none [[data-variant=line]_&]:border-b-2 [[data-variant=line]_&]:border-transparent [[data-variant=line]_&]:px-0 [[data-variant=line]_&]:shadow-none [[data-variant=line]_&][data-state=active]:border-foreground group-aria-[orientation=vertical]/tabs-list:justify-start [[aria-orientation=vertical][data-variant=line]_&]:border-b-0 [[aria-orientation=vertical][data-variant=line]_&]:border-e-2', className)}
+      class={cn('inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm [[data-variant=line]_&]:rounded-none [[data-variant=line]_&]:border-b-2 [[data-variant=line]_&]:border-transparent [[data-variant=line]_&]:px-0 [[data-variant=line]_&]:shadow-none [[data-variant=line]_&][data-state=active]:border-foreground group-aria-[orientation=vertical]/tabs-list:justify-start [[aria-orientation=vertical][data-variant=line]_&]:border-b-0 [[aria-orientation=vertical][data-variant=line]_&]:border-e-2', 'cn-tabs-trigger', className)}
       {...rest}
     />
   )
@@ -582,7 +583,7 @@ export function TabsTrigger(props: Parameters<typeof TabsPrimitive.Trigger>[0]) 
 
 export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <TabsPrimitive.Content data-slot='tabs-content' class={cn('mt-2 min-w-0 flex-1 ring-offset-background data-[orientation=vertical]:mt-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', className)} {...rest} />
+  return <TabsPrimitive.Content data-slot='tabs-content' class={cn('mt-2 min-w-0 flex-1 ring-offset-background data-[orientation=vertical]:mt-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', 'cn-tabs-content', className)} {...rest} />
 }
 `,
       },
@@ -605,7 +606,7 @@ import { cn } from '${context.imports.cn}'
 
 export function Accordion(props: Parameters<typeof AccordionPrimitive.Root>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', className)} {...rest} />
+  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} />
 }
 
 type GenericProps = {
@@ -617,12 +618,12 @@ type GenericProps = {
 
 export function AccordionItem(props: Parameters<typeof AccordionPrimitive.Item>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Item data-slot='accordion-item' class={cn('border-b', className)} {...rest} />
+  return <AccordionPrimitive.Item data-slot='accordion-item' class={cn('border-b', 'cn-accordion-item', className)} {...rest} />
 }
 
 export function AccordionTrigger(props: GenericProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
-  const styles = cn('group/accordion-trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start font-medium transition-all hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', className)
+  const styles = cn('group/accordion-trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start font-medium transition-all hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-accordion-trigger', className)
   return (
     <AccordionPrimitive.Header class='flex'>
       {props.asChild ? (
@@ -642,11 +643,11 @@ export function AccordionTrigger(props: GenericProps) {
 export function AccordionContent(props: GenericProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   if (props.asChild) {
-    return <AccordionPrimitive.Content data-slot='accordion-content' class={cn('overflow-hidden text-sm', className)} {...rest}>{children}</AccordionPrimitive.Content>
+    return <AccordionPrimitive.Content data-slot='accordion-content' class={cn('overflow-hidden text-sm', 'cn-accordion-content', className)} {...rest}>{children}</AccordionPrimitive.Content>
   }
   return (
-    <AccordionPrimitive.Content data-slot='accordion-content' class='overflow-hidden text-sm' {...rest}>
-      <div data-slot='accordion-content-inner' class={cn('pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4', className)}>
+    <AccordionPrimitive.Content data-slot='accordion-content' class={cn('overflow-hidden text-sm', 'cn-accordion-content')} {...rest}>
+      <div data-slot='accordion-content-inner' class={cn('pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4', 'cn-accordion-content-inner', className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>

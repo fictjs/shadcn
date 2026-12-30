@@ -218,7 +218,7 @@ export function Separator(props: SeparatorProps) {
     <SeparatorPrimitive.Root data-slot='separator'
       decorative={decorative}
       orientation={orientation}
-      class={cn('shrink-0 bg-border', vertical() ? 'h-full w-px' : 'h-px w-full', className)}
+      class={cn('shrink-0 bg-border', 'cn-separator', vertical() ? 'cn-separator-vertical h-full w-px' : 'cn-separator-horizontal h-px w-full', className)}
       {...rest}
     />
   )
@@ -262,6 +262,7 @@ export function Avatar(props: AvatarProps) {
       class={cn(
         'group/avatar relative flex shrink-0 select-none rounded-full',
         size === 'sm' ? 'size-6' : size === 'lg' ? 'size-10' : 'size-8',
+        'cn-avatar',
         className,
       )}
       {...rest}
@@ -271,17 +272,17 @@ export function Avatar(props: AvatarProps) {
 
 export function AvatarImage(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AvatarPrimitive.Image data-slot='avatar-image' class={cn('aspect-square size-full rounded-full object-cover', className)} {...rest} />
+  return <AvatarPrimitive.Image data-slot='avatar-image' class={cn('aspect-square size-full rounded-full object-cover', 'cn-avatar-image', className)} {...rest} />
 }
 
 export function AvatarFallback(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AvatarPrimitive.Fallback data-slot='avatar-fallback' class={cn('flex size-full items-center justify-center rounded-full bg-muted text-sm group-data-[size=sm]/avatar:text-xs', className)} {...rest} />
+  return <AvatarPrimitive.Fallback data-slot='avatar-fallback' class={cn('flex size-full items-center justify-center rounded-full bg-muted text-sm group-data-[size=sm]/avatar:text-xs', 'cn-avatar-fallback', className)} {...rest} />
 }
 
 export function AvatarBadge(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='avatar-badge' class={cn('absolute bottom-0 right-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', className)} {...rest} />
+  return <span data-slot='avatar-badge' class={cn('absolute bottom-0 right-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', 'cn-avatar-badge', className)} {...rest} />
 }
 
 export function AvatarGroup(props: GenericProps) {
@@ -291,7 +292,7 @@ export function AvatarGroup(props: GenericProps) {
 
 export function AvatarGroupCount(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='avatar-group-count' class={cn('relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs ring-2 ring-background [&_svg]:size-4', className)} {...rest} />
+  return <div data-slot='avatar-group-count' class={cn('relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs ring-2 ring-background [&_svg]:size-4', 'cn-avatar-group-count', className)} {...rest} />
 }
 `,
       },
@@ -337,7 +338,7 @@ export function Skeleton(props: SkeletonProps) {
     <div
       aria-hidden='true'
       data-slot='skeleton'
-      class={cn('animate-pulse rounded-md bg-muted', className)}
+      class={cn('animate-pulse rounded-md bg-muted', 'cn-skeleton', className)}
       {...rest}
     />
   )

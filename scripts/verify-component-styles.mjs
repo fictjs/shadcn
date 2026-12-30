@@ -44,12 +44,17 @@ function generate() {
     for (const part of ['Button', 'Input', 'Card']) {
       imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
     }
+    imports.push(`import { Progress as ${title}Progress, ProgressLabel as ${title}Label, ProgressTrack as ${title}Track } from '@/components/${folder}/progress'`)
     demos.push(`<section id="${name}">
       <${title}Card>
         <${title}Button>Send</${title}Button>
         <${title}Button size="icon" aria-label="Plus">+</${title}Button>
         <${title}Button asChild class="h-12"><a href="#${name}">Help</a></${title}Button>
         <${title}Input aria-label="Message" />
+        <${title}Progress value={40}>
+          <${title}Label>Upload</${title}Label>
+          <${title}Track />
+        </${title}Progress>
       </${title}Card>
     </section>`)
   }
@@ -89,6 +94,10 @@ async function check(url) {
       await expect(section.getByRole('link')).toHaveCSS('height', '48px')
       const input = section.getByRole('textbox')
       await expect(input).toHaveCSS('height', height)
+      const progress = section.getByRole('progressbar')
+      const track = section.locator('[data-slot=progress-track]')
+      await expect(track).toBeVisible()
+      expect((await progress.boundingBox()).height).toBeGreaterThan((await track.boundingBox()).height)
       await input.fill(name)
       await expect(input).toHaveValue(name)
     }
