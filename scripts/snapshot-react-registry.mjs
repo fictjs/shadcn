@@ -27,6 +27,20 @@ for (const { name, type } of published) {
 }
 if (!published.length) throw new Error('Empty public registry index')
 
+// Documentation includes compositions (for example, Typography) that
+// cannot be discovered by enumerating installable UI entries.
+const guideTopics = {}
+for (const section of ['components', 'ai-elements', 'forms', 'helpers', 'react', 'utils']) {
+  const directory = path.join(root, 'apps/v4/content/docs', section)
+  const names = new Set()
+  for (const file of readdirSync(directory, { recursive: true })) {
+    const { name, ext } = path.parse(file)
+    if (ext === '.mdx' && name !== 'index' && !name.startsWith('_')) names.add(name)
+  }
+  if (!names.size) throw new Error('No documentation topics for ' + section)
+  guideTopics[section] = [...names].sort()
+}
+
 const modules = new Map()
 const slots = new Map()
 function addModule(file, code) {
@@ -179,6 +193,7 @@ const snapshot = {
   packageExports,
   revision,
   publicIndex,
+  guideTopics,
   bases,
   registryProps: referenceProps([
     routes,
