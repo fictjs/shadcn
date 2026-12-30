@@ -13,7 +13,7 @@ export default function ChartDemoExample() {
 
   return (
     <ChartContainer class="w-full max-w-2xl">
-      <header class="flex items-start justify-between gap-4"><div><h3>Bar Chart - Interactive</h3><p>Showing total visitors for the last 3 months</p></div><div class="flex"><button type="button" aria-pressed={series === 'desktop'} onClick={() => { series = 'desktop' }}>Desktop<strong>7,324</strong></button><button type="button" aria-pressed={series === 'mobile'} onClick={() => { series = 'mobile' }}>Mobile<strong>7,250</strong></button></div></header>
+      <header class="flex flex-wrap items-start justify-between gap-4"><div><h3>Bar Chart - Interactive</h3><p>Showing total visitors for the last 3 months</p></div><div class="flex"><button type="button" aria-pressed={series === 'desktop'} onClick={() => { series = 'desktop' }}>Desktop<strong>7,324</strong></button><button type="button" aria-pressed={series === 'mobile'} onClick={() => { series = 'mobile' }}>Mobile<strong>7,250</strong></button></div></header>
       <BarSparkline data={data} showGrid showAxis showTooltip primaryLabel={series === 'desktop' ? 'Desktop' : 'Mobile'} />
     </ChartContainer>
   )
