@@ -138,7 +138,7 @@ function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): 
 }
 
 function toRegistryMap(entries: RegistryEntry[]): Record<string, RegistryEntry> {
-  return Object.fromEntries(entries.map(entry => [entry.name, entry]))
+  return Object.assign(Object.create(null), Object.fromEntries(entries.map(entry => [entry.name, entry])))
 }
 
 async function resolveRegistrySource(options: RegistrySourceOptions): Promise<string> {

@@ -36,14 +36,16 @@ export async function main(argv: string[]): Promise<void> {
 
   program
     .command('add')
-    .description('Add registry components and examples to the current project')
-    .argument('<components...>', 'Component names, e.g. button dialog')
-    .option('--overwrite', 'Overwrite existing conflicting files')
+    .description('Add components, examples, blocks and themes to the current project')
+    .argument('[components...]', 'Registry names, e.g. button dialog-example login-01')
+    .option('-a, --all', 'Install all components and supporting hooks and libraries')
+    .option('-o, --overwrite', 'Overwrite existing conflicting files')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
     .action(async (components: string[], options) => {
       await runAdd({
         components,
+        ...(options.all ? { all: true } : {}),
         overwrite: Boolean(options.overwrite),
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),

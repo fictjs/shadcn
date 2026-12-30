@@ -58,6 +58,13 @@ describe('CLI main command routing', () => {
     })
   })
 
+  it('routes the all-components shortcut without positional arguments', async () => {
+    await main(['node', 'fictcn', 'add', '-a', '-o', '--dry-run'])
+    expect(mocked.runAdd).toHaveBeenCalledWith({
+      components: [], all: true, overwrite: true, skipInstall: false, dryRun: true,
+    })
+  })
+
   it('routes init and update command flags', async () => {
     await main(['node', 'fictcn', 'init', '--force', '--skip-install', '--dry-run'])
     expect(mocked.runInit).toHaveBeenCalledWith({
