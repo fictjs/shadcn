@@ -858,7 +858,7 @@ function ComboboxMultiple() {
                 {values.map((value: string) => (
                   <ComboboxChip key={value}>{value}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput />
+                <ComboboxChipsInput aria-label="Frameworks" />
               </Fragment>
             )}
           </ComboboxValue>
@@ -897,7 +897,7 @@ function ComboboxMultipleDisabled() {
                 {values.map((value: string) => (
                   <ComboboxChip key={value}>{value}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput disabled />
+                <ComboboxChipsInput aria-label="Frameworks" disabled />
               </Fragment>
             )}
           </ComboboxValue>
@@ -932,7 +932,7 @@ function ComboboxMultipleInvalid() {
                   {values.map((value: string) => (
                     <ComboboxChip key={value}>{value}</ComboboxChip>
                   ))}
-                  <ComboboxChipsInput aria-invalid="true" />
+                  <ComboboxChipsInput aria-label="Frameworks" aria-invalid="true" />
                 </Fragment>
               )}
             </ComboboxValue>
@@ -1002,7 +1002,7 @@ function ComboboxMultipleNoRemove() {
                     {value}
                   </ComboboxChip>
                 ))}
-                <ComboboxChipsInput />
+                <ComboboxChipsInput aria-label="Frameworks" />
               </Fragment>
             )}
           </ComboboxValue>
