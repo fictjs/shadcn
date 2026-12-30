@@ -2,6 +2,8 @@ import { lstat, mkdtemp, readdir, rename, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import cli from '../../package.json'
+import { loadConfig } from '../core/config'
+import { getBuiltinTheme } from '../registry'
 import { assertPackageSpec } from '../core/dependency'
 import { readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile, writeJsonFile } from '../core/io'
 import { detectPackageManager, installProject } from '../core/project'
@@ -133,6 +135,15 @@ export async function createProject(options: InitOptions, initialize: Initialize
     const deps = await initialize({
       ...options, cwd: root, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
     }, alias)
+    const config = await loadConfig(root)
+    const theme = items.map(item => item.replace(/^@(?:fict|shadcn)\//, '')).reverse().find(item => getBuiltinTheme(item))
+    const html = await readTextIfExists(path.join(root, 'index.html'))
+    if (!html) throw new Error('Missing starter HTML.')
+    const attributes = [theme && 'class="' + theme + '"', config.design?.rtl && 'dir="rtl"'].filter(Boolean)
+    const document = html.replace(/<title>[^<]*<\/title>/, '<title>' + name + '</title>')
+    await upsertTextFile(root, 'index.html', attributes.length
+      ? document.replace('<html ', '<html ' + attributes.join(' ') + ' ')
+      : document)
     const manifest = await readJsonFile<Manifest>(path.join(root, 'package.json'))
     include(manifest.dependencies, deps.dependencies)
     include(manifest.devDependencies, deps.devDependencies)

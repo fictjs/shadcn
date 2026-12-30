@@ -16,7 +16,7 @@ beforeEach(async () => {
 afterEach(async () => { await rm(cwd, { recursive: true, force: true }) })
 
 it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under the selected directory', async template => {
-  await main(['node', 'fictcn', 'init', 'accordion', '-t', template, '-n', 'demo', '--preset', 'nova', '--rtl', '-c', cwd, '-s', '--skip-install'])
+  await main(['node', 'fictcn', 'init', 'accordion', 'theme-stone', '-t', template, '-n', 'demo', '--preset', 'nova', '--rtl', '-c', cwd, '-s', '--skip-install'])
   const pkg = JSON.parse(await read('package.json'))
   const alias = template === 'vite' ? '@' : '~'
   const entry = template === 'vite' ? 'src/main.tsx' : 'src/entry-client.ts'
@@ -33,6 +33,10 @@ it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under 
   expect(await read(page)).toContain("from '" + alias + "/components/ui/button'")
   expect(await read('src/components/ui/accordion.tsx')).toContain("from '" + alias + "/lib/cn'")
   expect(JSON.parse(await read('tsconfig.json')).compilerOptions.paths[alias + '/*']).toEqual(['./src/*'])
+  const html = await read('index.html')
+  expect(html).toContain('<title>demo</title>')
+  expect(html).toContain('<html class="theme-stone" dir="rtl"')
+  expect(await read('src/styles/globals.css')).toContain('@import "./themes/theme-stone.css"')
   expect((await loadConfig(root())).design?.rtl).toBe(true)
   if (template === 'vite') expect(await read('vite.config.ts')).toContain('plugins: [fict()]')
   else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
