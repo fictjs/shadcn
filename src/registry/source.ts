@@ -791,13 +791,14 @@ async function normalizeRemoteFile(
   }
 }
 
-const typeDirectories: Record<string, string> = {
-  'registry:ui': '{{componentsDir}}',
-  'registry:component': '{{componentRoot}}',
-  'registry:hook': '{{libDir}}/hooks',
-  'registry:lib': '{{libDir}}',
-  'registry:style': '{{themesDir}}',
-  'registry:example': '{{examplesDir}}',
+const typeDirectories: Record<string, [string, string]> = {
+  'registry:ui': ['{{componentsDir}}', 'ui/'],
+  'registry:component': ['{{componentRoot}}', 'components/'],
+  'registry:block': ['{{componentRoot}}', 'components/'],
+  'registry:hook': ['{{libDir}}/hooks', 'hooks/'],
+  'registry:lib': ['{{libDir}}', 'lib/'],
+  'registry:style': ['{{themesDir}}', 'themes/'],
+  'registry:example': ['{{examplesDir}}', 'examples/'],
 }
 
 function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryType, fileType: unknown): string {
@@ -833,7 +834,9 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
     }
     if (mappedPath === normalized && typeof fileType === 'string' && Object.hasOwn(typeDirectories, fileType)) {
       sanitizeRemoteTemplatePath(normalized)
-      mappedPath = typeDirectories[fileType] + '/' + path.posix.basename(normalized)
+      const [destination, directory] = typeDirectories[fileType]
+      const nested = findPathSuffix(normalized, directory)
+      mappedPath = destination + '/' + (nested || path.posix.basename(normalized))
     }
   }
 

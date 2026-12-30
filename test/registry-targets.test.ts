@@ -26,6 +26,11 @@ it('resolves typed source files and explicit shadcn targets into the project lay
       ['registry:ui', 'control.tsx', '@ui/field.tsx'],
       ['registry:file', 'h.ts', '@hooks/use-test.ts'],
       ['registry:file', 'helpers.ts', '@lib/helpers.ts'],
+      ['registry:block', 'orders.tsx', undefined],
+      ['registry:block', 'registry/team/components/routes/checkout.tsx', undefined],
+      ['registry:ui', 'registry/team/ui/status/label.tsx', undefined],
+      ['registry:lib', 'registry/team/lib/data/format.ts', undefined],
+      ['registry:hook', 'registry/team/hooks/data/page.ts', undefined],
     ].map(([type, path, target]) => ({ path, type, target, content: "import { cn } from '@/lib/cn'" }))
     await writeFile(index, JSON.stringify([{ name: 'company/kit', type: 'registry:item', files }]))
     const items = ['company/kit']
@@ -35,6 +40,8 @@ it('resolves typed source files and explicit shadcn targets into the project lay
     expect(item.files.map(file => file.path)).toEqual([
       'kit/components/ui/label.tsx', 'kit/support/data.ts', 'kit/support/hooks/read.ts', 'config/example.ts',
       'kit/components/cards/app.tsx', 'kit/components/ui/field.tsx', 'kit/support/hooks/use-test.ts', 'kit/support/helpers.ts',
+      'kit/components/orders.tsx', 'kit/components/routes/checkout.tsx', 'kit/components/ui/status/label.tsx',
+      'kit/support/data/format.ts', 'kit/support/hooks/data/page.ts',
     ])
     await runAdd({ cwd, components: items, skipInstall: true })
     for (const file of item.files) {
