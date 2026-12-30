@@ -51,7 +51,7 @@ export function InputGroupInput(props: JSX.IntrinsicElements['input']) {
 }
 
 export function InputGroupButton(props: ButtonProps) {
-  const { class: classProp, className = classProp, variant = 'ghost', size = 'xs', ...rest } = props
+  const { size = 'xs', variant = 'ghost' } = props
   const classes = cn(
     'shadow-none',
     'cn-input-group-button',
@@ -59,10 +59,12 @@ export function InputGroupButton(props: ButtonProps) {
     size === 'sm' && 'cn-input-group-button-size-sm',
     size === 'icon-xs' && 'cn-input-group-button-size-icon-xs',
     size === 'icon-sm' && 'cn-input-group-button-size-icon-sm',
-    className,
+    props.className ?? props.class,
   )
-  if (rest.asChild) return <Button variant={variant} size={size} class={classes} {...rest} />
-  return <Button type="button" variant={variant} size={size} class={classes} {...rest} />
+  // Keep forwarded attributes lazy. Destructuring a rest object here would
+  // make Button's choice of host depend on changes to aria-describedby.
+  const defaults = props.asChild ? {} : { type: 'button' as const }
+  return <Button {...defaults} {...props} variant={variant} size={size} className={classes} />
 }
 
 export function InputGroupText(props: JSX.IntrinsicElements['span']) {
