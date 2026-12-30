@@ -32,6 +32,17 @@ type SourceOptions = Partial<Pick<RegistryEntry, 'dependencies' | 'registryDepen
   files?: RegistryTemplateFile[]
 }
 
+export function slottedControl(name: string, primitive: string, slot: string) {
+  return `export function ${name}(props: Parameters<typeof ${primitive}>[0] & RenderTarget) {
+  const { render, asChild, children, ...rest } = props
+  return (
+    <${primitive} data-slot='${slot}' asChild={asChild || render != null} {...rest}>
+      {renderChild(render, () => children)}
+    </${primitive}>
+  )
+}`
+}
+
 export function componentSource(name: string, description: string, source: string, options: SourceOptions = {}): RegistryEntry {
   return {
     name,

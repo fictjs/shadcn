@@ -1,17 +1,6 @@
 import { contentRef, portalComponents } from './portal'
-import { componentSource, renderTarget } from './source-template'
+import { componentSource, renderTarget, slottedControl } from './source-template'
 import type { RegistryEntry } from '../types'
-
-function slottedControl(name: string, primitive: string, slot: string) {
-  return `export function ${name}(props: Parameters<typeof ${primitive}>[0] & RenderTarget) {
-  const { render, asChild, children, ...rest } = props
-  return (
-    <${primitive} data-slot='${slot}' asChild={asChild || render != null} {...rest}>
-      {renderChild(render, () => children)}
-    </${primitive}>
-  )
-}`
-}
 
 const tooltipSource = `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'

@@ -1,5 +1,5 @@
 import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
-import { componentSource, renderTarget } from './source-template'
+import { componentSource, renderTarget, slottedControl } from './source-template'
 import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
@@ -244,6 +244,8 @@ import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(conte
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0]) {
   const { open, defaultOpen, onOpenChange, ...rest } = props
   const [current, change] = useControllableState<boolean>({
@@ -269,9 +271,7 @@ export function DropdownMenuGroup(props: Parameters<typeof DropdownMenuPrimitive
 }
 ${menuPortal('DropdownMenu', 'dropdown-menu')}
 
-export function DropdownMenuTrigger(props: Parameters<typeof DropdownMenuPrimitive.Trigger>[0]) {
-  return <DropdownMenuPrimitive.Trigger data-slot='dropdown-menu-trigger' {...props} />
-}
+${slottedControl('DropdownMenuTrigger', 'DropdownMenuPrimitive.Trigger', 'dropdown-menu-trigger')}
 
 function Surface(props: ContentProps) {
   const direction = useMenuDirection()
@@ -286,12 +286,13 @@ function Surface(props: ContentProps) {
   )
 }
 
-export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & Selection & RenderTarget & { inset?: boolean; variant?: 'default' | 'destructive' }) {
   const selection = useSelection(() => props)
-  const { class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
+  const { render, asChild, children, class: classProp, className = classProp, inset, variant = 'default', closeOnClick, ...rest } = props
   return (
     <DropdownMenuPrimitive.Item
       data-slot='dropdown-menu-item'
+      asChild={asChild || render != null}
       data-inset={inset}
       data-variant={variant}
       class={cn(
@@ -303,7 +304,9 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
       )}
       {...rest}
       {...selection}
-    />
+    >
+      {renderChild(render, () => children)}
+    </DropdownMenuPrimitive.Item>
   )
 }
 

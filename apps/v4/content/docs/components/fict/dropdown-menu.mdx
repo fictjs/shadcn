@@ -140,3 +140,4 @@ export default function DropdownMenuExample() {
 - A nested menu uses `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent`.
 - `DropdownMenuCheckboxItem` accepts `defaultChecked` for an initial check mark or `"indeterminate"` for a mixed state. Use `closeOnSelect={false}` to toggle several choices. Use `checked` and `onCheckedChange` to retain choices when the panel unmounts.
 - Menu items, checkboxes and radio items accept `closeOnClick` for pointer and keyboard selection. An explicit `closeOnSelect` takes precedence.
+- `DropdownMenuTrigger` and `DropdownMenuItem` accept `render`. Supply a button or a link and keep menu selection, focus handling and keyboard navigation on the same element.
