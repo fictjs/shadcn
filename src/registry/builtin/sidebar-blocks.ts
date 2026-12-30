@@ -395,7 +395,7 @@ const searchable = group('Pages', `{results().map(page => (
 {!results().length && <SidebarMenuItem class="p-2 text-sm">No matching pages</SidebarMenuItem>}`)
 const siteNavigation = `<header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4">
   <SidebarTrigger />
-  <NavigationMenu>
+  <NavigationMenu class="max-sm:**:data-[slot=navigation-menu-link]:px-1">
     <NavigationMenuList>
       {['Overview', 'Projects', 'Reports'].map(page => (
         <NavigationMenuItem key={page}>
