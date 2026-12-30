@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
-    "code-block"
+    "code-block",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/code-block-streaming.tsx",
-      "content": "import { $state, onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockStreamingExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  let position = $state(code.length)\n  const streamed = () => code.slice(0, position)\n  let timer: ReturnType<typeof setInterval> | undefined\n  function replay() {\n    position = 0\n    timer = setInterval(() => {\n      position = Math.min(code.length, position + 3)\n      if (position === code.length) clearInterval(timer)\n    }, 32)\n  }\n  onDestroy(() => clearInterval(timer))\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>sum.ts</CodeBlockTitle>\n        <CodeBlockActions>\n          <Button size=\"xs\" variant=\"outline\" disabled={position < code.length} onClick={replay}>Replay</Button>\n          <CodeBlockCopyButton value={code} disabled={position < code.length} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={streamed} language=\"ts\" lineNumbers />\n    </CodeBlock>\n  )\n}\n",
+      "content": "import { $state, onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport {\n  CodeBlock,\n  CodeBlockActions,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n  CodeBlockHeader,\n  CodeBlockTitle,\n} from '@/components/ui/code-block'\nimport { RotateCcwIcon } from '@/lib/example-icons'\n\nexport default function CodeBlockStreamingExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  let position = $state(code.length)\n  const streamed = () => code.slice(0, position)\n  let timer: ReturnType<typeof setInterval> | undefined\n  function replay() {\n    position = 0\n    timer = setInterval(() => {\n      position = Math.min(code.length, position + 3)\n      if (position === code.length) clearInterval(timer)\n    }, 32)\n  }\n  onDestroy(() => clearInterval(timer))\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>sum.ts</CodeBlockTitle>\n        <CodeBlockActions>\n          <Button size=\"xs\" variant=\"outline\" disabled={position < code.length} onClick={replay}>\n            <RotateCcwIcon />\n            Replay\n          </Button>\n          <CodeBlockCopyButton value={code} disabled={position < code.length} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={streamed} language=\"ts\" lineNumbers />\n    </CodeBlock>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/code-block-streaming.tsx"
     }

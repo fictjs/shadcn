@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
-    "code-block"
+    "code-block",
+    "component-icons"
   ],
   "files": [
     {
       "path": "src/examples/code-block-show-more.tsx",
-      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockFooter, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockShowMoreExample() {\n  const logs = Array.from({ length: 30 }, (_, i) => 'Compiled module ' + (i + 1)).join('\\n')\n  let expanded = $state(false)\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Build log</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={logs} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent\n        id=\"show-more-log\"\n        class={expanded ? undefined : 'max-h-48 overflow-y-hidden scroll-fade-y'}\n        lineNumbers\n        value={logs}\n      />\n      <CodeBlockFooter class=\"justify-center\">\n        <Button\n          variant=\"ghost\" size=\"sm\"\n          aria-controls=\"show-more-log\"\n          aria-expanded={expanded}\n          onClick={() => { expanded = !expanded }}\n        >\n          {expanded ? 'Show less' : 'Show more'}\n        </Button>\n      </CodeBlockFooter>\n    </CodeBlock>\n  )\n}\n",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport {\n  CodeBlock,\n  CodeBlockActions,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n  CodeBlockFooter,\n  CodeBlockHeader,\n  CodeBlockTitle,\n} from '@/components/ui/code-block'\nimport { ChevronDownIcon } from '@/lib/component-icons'\n\nexport default function CodeBlockShowMoreExample() {\n  const logs = Array.from({ length: 30 }, (_, i) => 'Compiled module ' + (i + 1)).join('\\n')\n  let expanded = $state(false)\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Build log</CodeBlockTitle>\n        <CodeBlockActions>\n          <CodeBlockCopyButton value={logs} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent\n        id=\"show-more-log\"\n        class={expanded ? undefined : 'max-h-48 overflow-y-hidden scroll-fade-y'}\n        lineNumbers\n        value={logs}\n      />\n      <CodeBlockFooter class=\"justify-center\">\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          aria-controls=\"show-more-log\"\n          aria-expanded={expanded}\n          onClick={() => {\n            expanded = !expanded\n          }}\n        >\n          <ChevronDownIcon class={expanded ? 'rotate-180' : ''} />\n          {expanded ? 'Show less' : 'Show more'}\n        </Button>\n      </CodeBlockFooter>\n    </CodeBlock>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/code-block-show-more.tsx"
     }

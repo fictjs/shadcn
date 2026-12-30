@@ -1,6 +1,14 @@
 import { $state, onDestroy } from 'fict'
 import { Button } from '@/components/ui/button'
-import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from '@/components/ui/code-block'
+import { RotateCcwIcon } from '@/lib/example-icons'
 
 export default function CodeBlockStreamingExample() {
   const code = 'function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0)\n}'
@@ -20,7 +28,10 @@ export default function CodeBlockStreamingExample() {
       <CodeBlockHeader>
         <CodeBlockTitle>sum.ts</CodeBlockTitle>
         <CodeBlockActions>
-          <Button size="xs" variant="outline" disabled={position < code.length} onClick={replay}>Replay</Button>
+          <Button size="xs" variant="outline" disabled={position < code.length} onClick={replay}>
+            <RotateCcwIcon />
+            Replay
+          </Button>
           <CodeBlockCopyButton value={code} disabled={position < code.length} />
         </CodeBlockActions>
       </CodeBlockHeader>
