@@ -46,4 +46,19 @@ Follow the manual steps for [calendar](/docs/components/fict/calendar).
 
 ```tsx
 import { RangeCalendar } from "@/components/ui/range-calendar"
+
+export default function RangeCalendarExample() {
+  return (
+    <RangeCalendar
+      numberOfMonths={2}
+      defaultMonth={new Date(2026, 7, 1)}
+      defaultSelected={{ from: new Date(2026, 7, 12), to: new Date(2026, 7, 18) }}
+    />
+  )
+}
 ```
+
+## API Reference
+
+- `RangeCalendar` renders `Calendar` in range mode with two visible months by default. Set `numberOfMonths={1}` for a compact view.
+- A `CalendarDateRange` has `from` and `to` dates. Check both bounds before submitting a partially selected range.

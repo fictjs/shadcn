@@ -51,7 +51,21 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
+
+export default function SelectExample() {
+  return (
+    <Select name="access" defaultValue="editor">
+      <SelectTrigger aria-label="Access level">
+        <SelectValue placeholder="Choose access" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="viewer">Viewer</SelectItem>
+        <SelectItem value="editor">Editor</SelectItem>
+      </SelectContent>
+    </Select>
+  )
+}
 ```
 
 ## Examples
@@ -95,3 +109,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 ### Example
 
 <ComponentPreview name="select-example" />
+
+## API Reference
+
+- Give each `SelectItem` a unique value. The trigger displays the current option through `SelectValue`.
+- Use `defaultValue` for an initial choice, or `value` with `onValueChange` to store it in your component.
+- Group related options with `SelectGroup` and `SelectLabel`. Pass `disabled` on individual items to keep them visible but unavailable.

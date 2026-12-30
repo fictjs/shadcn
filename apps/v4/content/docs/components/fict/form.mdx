@@ -47,7 +47,21 @@ npm install @fictjs/radix-ui @fictjs/id
 ## Usage
 
 ```tsx
-import { Form, FormControl, FormDescription, FormField, FormLabel, FormMessage } from "@/components/ui/form"
+import { Form, FormField, FormLabel, FormControl, FormDescription, FormMessage } from "@/components/ui/form"
+
+export default function FormExample() {
+  return (
+    <Form onSubmit={event => event.preventDefault()}>
+      <FormField name="username">
+        <FormLabel>Username</FormLabel>
+        <FormControl name="username" required />
+        <FormDescription>Shown on your public profile.</FormDescription>
+        <FormMessage match="valueMissing">Enter a username.</FormMessage>
+      </FormField>
+      <button type="submit">Save</button>
+    </Form>
+  )
+}
 ```
 
 ## Examples
@@ -59,3 +73,9 @@ import { Form, FormControl, FormDescription, FormField, FormLabel, FormMessage }
 ### Controlled
 
 <ComponentPreview name="form-controlled" />
+
+## API Reference
+
+- `FormField` connects the label, control, description and message. Its `name` identifies the field.
+- `FormControl` renders an input by default. Wrap a custom control to pass it the field id and accessibility attributes.
+- For schema validation, pass `control` and `render` on `FormField`. See the [form controller](/docs/components/fict/use-form) for typed values.

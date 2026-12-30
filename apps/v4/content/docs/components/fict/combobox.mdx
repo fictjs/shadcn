@@ -53,7 +53,29 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Combobox, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxList,
+  ComboboxItem,
+} from "@/components/ui/combobox"
+
+export default function ComboboxExample() {
+  return (
+    <Combobox>
+      <ComboboxInput aria-label="Destination" placeholder="Search cities" />
+      <ComboboxContent>
+        <ComboboxEmpty>No cities found.</ComboboxEmpty>
+        <ComboboxList>
+          <ComboboxItem value="Berlin">Berlin</ComboboxItem>
+          <ComboboxItem value="Oslo">Oslo</ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
 ```
 
 ## Examples
@@ -125,3 +147,9 @@ import { Combobox, ComboboxInput, ComboboxItem, ComboboxList } from "@/component
 ### Example
 
 <ComponentPreview name="combobox-example" />
+
+## API Reference
+
+- Use `value` and `onValueChange` to control the selection. `multiple` enables several selected values.
+- For multiple selections, render `ComboboxChip` entries in `ComboboxChips` and keep `ComboboxChipsInput` available for filtering.
+- `ComboboxContent` accepts `side`, `align` and `sideOffset` for popover placement.

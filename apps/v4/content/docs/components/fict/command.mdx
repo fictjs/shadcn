@@ -53,7 +53,22 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandTrigger } from "@/components/ui/command"
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command"
+
+export default function CommandExample() {
+  return (
+    <Command label="Project commands">
+      <CommandInput placeholder="Search actions" />
+      <CommandList>
+        <CommandEmpty>No matching actions.</CommandEmpty>
+        <CommandGroup heading="Project">
+          <CommandItem value="new">New file</CommandItem>
+          <CommandItem value="share">Share project</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  )
+}
 ```
 
 ## Examples
@@ -85,3 +100,9 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 ### Example
 
 <ComponentPreview name="command-example" />
+
+## API Reference
+
+- `CommandInput` controls the search query. Set `shouldFilter={false}` when the application filters results itself.
+- Use `value` and `keywords` for matching and `onSelect` to handle activation. `disabled` items are skipped during keyboard navigation.
+- For a modal palette use `CommandDialog` with a title and a description.

@@ -53,7 +53,21 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
+import { $state } from "fict"
 import { Calendar } from "@/components/ui/calendar"
+
+export default function CalendarExample() {
+  let date = $state<Date | undefined>(undefined)
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={next => { date = next }}
+      captionLayout="dropdown"
+      weekStartsOn={1}
+    />
+  )
+}
 ```
 
 ## Examples
@@ -109,3 +123,9 @@ import { Calendar } from "@/components/ui/calendar"
 ### Example
 
 <ComponentPreview name="calendar-example" />
+
+## API Reference
+
+- `mode` accepts `single`, `multiple` and `range`. Use `defaultSelected` for an initial selection or pass `selected` and `onSelect` for controlled state.
+- `month` and `onMonthChange` control navigation separately. Set `startMonth` and `endMonth` to limit the available months.
+- Use `disabled` for unselectable days and `hidden` for dates to omit from the grid.

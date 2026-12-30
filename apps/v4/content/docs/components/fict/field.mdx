@@ -45,7 +45,19 @@ Follow the manual steps for [label](/docs/components/fict/label).
 ## Usage
 
 ```tsx
-import { Field, FieldContent, FieldControl, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from "@/components/ui/field"
+import { Field, FieldLabel, FieldControl, FieldDescription } from "@/components/ui/field"
+
+export default function FieldExample() {
+  return (
+    <Field>
+      <FieldLabel for="handle">Public handle</FieldLabel>
+      <FieldControl>
+        <input id="handle" name="handle" aria-describedby="handle-help" />
+      </FieldControl>
+      <FieldDescription id="handle-help">Use letters and numbers.</FieldDescription>
+    </Field>
+  )
+}
 ```
 
 ## Examples
@@ -105,3 +117,9 @@ import { Field, FieldContent, FieldControl, FieldDescription, FieldError, FieldG
 ### Example
 
 <ComponentPreview name="field-example" />
+
+## API Reference
+
+- Choose `vertical`, `horizontal` or `responsive` for `orientation`. Use `FieldGroup` to space related fields.
+- Associate `FieldLabel` with a native control by id. Use `FieldSet` with `FieldLegend` for a group of inputs.
+- Set `data-invalid` on the field and `aria-invalid` on its control. Pass a message to `FieldError`.
