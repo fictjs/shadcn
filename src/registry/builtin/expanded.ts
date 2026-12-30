@@ -1,3 +1,4 @@
+import paginationSource from '../../../templates/pagination.tsx?raw'
 import breadcrumbSource from '../../../templates/breadcrumb.tsx?raw'
 import scrollAreaSource from '../../../templates/scroll-area.tsx?raw'
 import drawerPrimitive from '../../../packages/primitives/src/drawer.ts?raw'
@@ -458,61 +459,6 @@ export function NativeSelectOptGroup(props: OptGroupProps) {
 }
 `
 
-const paginationTemplate: TemplateFn = context => `import type { JSX } from 'fict'
-import { cn } from '${context.imports.cn}'
-import { buttonVariants } from '${context.uiImport('button')}'
-
-type NavProps = JSX.IntrinsicElements['nav']
-type UlProps = JSX.IntrinsicElements['ul']
-type LiProps = JSX.IntrinsicElements['li']
-type AnchorProps = JSX.IntrinsicElements['a']
-type SpanProps = JSX.IntrinsicElements['span']
-
-export function Pagination(props: NavProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <nav role='navigation' aria-label='pagination' class={cn('mx-auto flex w-full justify-center', className)} {...rest} />
-}
-
-export function PaginationContent(props: UlProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <ul class={cn('flex flex-row items-center gap-1', className)} {...rest} />
-}
-
-export function PaginationItem(props: LiProps) {
-  return <li {...props} />
-}
-
-export function PaginationLink(props: AnchorProps & { isActive?: boolean }) {
-  const { class: classProp, className = classProp, isActive, ...rest } = props
-  return (
-    <a
-      aria-current={isActive ? 'page' : undefined}
-      class={cn(
-        buttonVariants({ variant: isActive ? 'outline' : 'ghost', size: 'icon' }),
-        'h-9 w-9',
-        className,
-      )}
-      {...rest}
-    />
-  )
-}
-
-export function PaginationPrevious(props: AnchorProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <PaginationLink aria-label='Go to previous page' class={cn('w-auto px-3', className)} {...rest}>Previous</PaginationLink>
-}
-
-export function PaginationNext(props: AnchorProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <PaginationLink aria-label='Go to next page' class={cn('w-auto px-3', className)} {...rest}>Next</PaginationLink>
-}
-
-export function PaginationEllipsis(props: SpanProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <span aria-hidden='true' class={cn('flex h-9 w-9 items-center justify-center text-muted-foreground', className)} {...rest}>…</span>
-}
-`
-
 const spinnerTemplate: TemplateFn =
   context => `import type { JSX } from 'fict'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -675,12 +621,8 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     description: 'Styled native select control',
     content: nativeSelectTemplate,
   }),
-  createComponentEntry({
-    name: 'pagination',
-    version: '0.7.0',
-    description: 'Pagination primitives aligned with button variants',
+  componentSource('pagination', 'Pagination primitives aligned with button variants', paginationSource, {
     registryDependencies: ['button'],
-    content: paginationTemplate,
   }),
   componentSource('range-calendar', 'Two-month range calendar composition', rangeCalendarSource, {
     registryDependencies: ['calendar'],

@@ -1,3 +1,4 @@
+import { checkPaginationLabels } from './pagination-labels-browser.mjs'
 import { checkGalleryItems } from './gallery-items-browser.mjs'
 import { checkGalleryOverlays } from './gallery-overlays-browser.mjs'
 import { checkGalleryPanels } from './gallery-panels-browser.mjs'
@@ -148,6 +149,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkPaginationLabels(page, mount)
     await checkGalleryItems(page, mount)
     await checkGalleryOverlays(page, mount)
     await checkGalleryPanels(page, mount)

@@ -675,6 +675,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Pagination source aligned with its rendered preview', () => {
     expectCuratedFamily('pagination')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'pagination', previewName: 'pagination-example' })).toContain("PaginationIconsOnly")
     const loadPagination = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'pagination', previewName })!
     expect(loadPagination('pagination-demo')).toContain('<PaginationLink href="#" isActive>2</PaginationLink>')
     expect(loadPagination('pagination-demo')).toContain('<PaginationEllipsis />')

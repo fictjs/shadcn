@@ -449,7 +449,8 @@
     "pagination-demo",
     "pagination-simple",
     "pagination-icons-only",
-    "pagination-rtl"
+    "pagination-rtl",
+    "pagination-example"
   ],
   "popover": [
     "popover-demo",
