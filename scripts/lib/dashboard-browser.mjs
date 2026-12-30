@@ -12,6 +12,7 @@ export async function checkDashboard(page, mount, example) {
   await expect(page.getByLabel('Chart period')).toBeHidden()
   await page.getByRole('checkbox', { name: 'Select Introduction' }).click()
   await expect(page.locator('output')).toHaveText('1 of 8 selected')
+  await expect(button('Next page').locator('svg[data-icon-library]')).toBeVisible()
   await button('Next page').click()
   await expect(rows).toHaveCount(3)
   await button('Previous page').click()

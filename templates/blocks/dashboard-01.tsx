@@ -22,6 +22,14 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { moveItem, useSortable } from '@/lib/hooks/use-sortable'
 import { FlexRender, useTable } from '@/lib/hooks/use-table'
+import {
+  ArrowDownIcon,
+  ArrowUpDown,
+  ArrowUpIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  GripVerticalIcon,
+} from '@/lib/example-icons'
 
 const visits = [
   { label: 'Jan', desktop: 108, mobile: 89 }, { label: 'Feb', desktop: 252, mobile: 165 },
@@ -173,7 +181,7 @@ function Reports() {
                 <TableHead key={col.id} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
                   <Button variant="ghost" size="sm" onClick={() => col.toggleSorting()}>
                     {String(col.columnDef.header)}
-                    <span aria-hidden="true">{col.getIsSorted() === 'asc' ? '↑' : col.getIsSorted() ? '↓' : '↕'}</span>
+                    {col.getIsSorted() === 'asc' ? <ArrowUpIcon size={16} /> : col.getIsSorted() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
                   </Button>
                 </TableHead>
               ))}
@@ -186,9 +194,9 @@ function Reports() {
                 <TableRow key={row.id} data-sortable-id={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}
                   class={sortable.over() === row.id ? 'ring-2 ring-inset ring-ring' : undefined}>
                   <TableCell>
-                    <button type="button" class="size-8 touch-none rounded-md hover:bg-muted disabled:opacity-40"
+                    <button type="button" class="grid size-8 touch-none place-items-center rounded-md hover:bg-muted disabled:opacity-40"
                       aria-label={'Move ' + row.original.title} aria-pressed={sortable.active() === row.id}
-                      disabled={sorted() || rows().length < 2} {...handle}>⠿</button>
+                      disabled={sorted() || rows().length < 2} {...handle}><GripVerticalIcon class="pointer-events-none size-4" /></button>
                   </TableCell>
                   <TableCell>
                     <Checkbox aria-label={'Select ' + row.original.title} checked={row.getIsSelected()}
@@ -219,8 +227,8 @@ function Reports() {
             <NativeSelectOption value="10">10</NativeSelectOption>
           </NativeSelect>
           Page {table.state.pagination.pageIndex + 1} of {pageCount()}
-          <Button aria-label="Previous page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>‹</Button>
-          <Button aria-label="Next page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>›</Button>
+          <Button aria-label="Previous page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeftIcon class="size-4 rtl:rotate-180" /></Button>
+          <Button aria-label="Next page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRightIcon class="size-4 rtl:rotate-180" /></Button>
         </div>
       </div>
       <Drawer direction="right" open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
