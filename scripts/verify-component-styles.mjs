@@ -105,6 +105,8 @@ function generate() {
       </${title}Card>
     </section>`)
   }
+  write('DirectionControls.tsx', readFileSync(path.join(repo, 'scripts/fixtures/style-direction.tsx'), 'utf8'))
+  imports.push("import { DirectionControls } from './DirectionControls'")
   write('Demo.tsx', imports.join('\n') + `
     function DirectionProbe() {
       const dir = useDirection()
@@ -116,6 +118,7 @@ function generate() {
           <DirectionProbe />
           <DirectionProvider dir="ltr"><DirectionProbe /></DirectionProvider>
         </DirectionProvider>
+        <DirectionControls />
         ${demos.join('\n')}
       </main>
     }
@@ -137,6 +140,29 @@ function config() {
   }
 }
 
+async function checkDirection(page) {
+  for (const [id, dir, next] of [['project', 'rtl', 'ArrowLeft'], ['provider', 'ltr', 'ArrowRight']]) {
+    const root = page.locator('#' + id + '-direction')
+    for (const slot of ['radio-group', 'tabs', 'toggle-group', 'navigation-menu', 'input-otp', 'scroll-area', 'slider']) {
+      await expect(root.locator('[data-slot=' + slot + ']')).toHaveAttribute('dir', dir)
+    }
+    for (const slot of ['accordion-trigger', 'radio-group-item', 'tabs-trigger', 'toggle-group-item', 'navigation-menu-link']) {
+      const items = root.locator('[data-slot=' + slot + ']')
+      await items.first().press(next)
+      await expect(items.nth(1)).toBeFocused()
+    }
+    await expect(root.getByRole('radiogroup', { name: 'Delivery' }).getByRole('radio', { name: 'Two' })).toBeChecked()
+    const slider = root.getByRole('slider')
+    await slider.press(next)
+    await expect(slider).toHaveAttribute('aria-valuenow', '51')
+  }
+  await expect(page.locator('#explicit-direction')).toHaveAttribute('dir', 'rtl')
+  const dynamic = page.locator('#dynamic-direction')
+  await expect(dynamic).toHaveAttribute('dir', 'ltr')
+  await page.getByRole('button', { name: 'Inherit project direction' }).click()
+  await expect(dynamic).toHaveAttribute('dir', 'rtl')
+}
+
 async function check(url) {
   const browser = await chromium.launch()
   try {
@@ -146,6 +172,7 @@ async function check(url) {
     await page.goto(url)
     await expect(page.locator('html')).toHaveCSS('direction', 'rtl')
     await expect(page.locator('main > output')).toHaveText(['rtl', 'ltr'])
+    await checkDirection(page)
     for (const name of iconLibraries) {
       const svg = page.getByRole('img', { name, exact: true })
       await expect(svg).toHaveAttribute('data-icon-library', name)

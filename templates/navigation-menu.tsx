@@ -3,6 +3,7 @@ import { autoUpdate } from '@fictjs/floating-ui-dom'
 import { NavigationMenu as Primitive } from '@fictjs/radix-ui'
 import { ChevronDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
+import { useRootDirection } from '@/components/ui/direction'
 import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 
 type PrimitiveProps<T extends keyof typeof Primitive> = Parameters<(typeof Primitive)[T]>[0]
@@ -15,6 +16,7 @@ type MenuPosition = {
 }
 
 export function NavigationMenu(props: PrimitiveProps<'Root'> & MenuPosition & { viewport?: boolean }) {
+  const direction = useRootDirection(() => props.dir)
   const { class: classProp, className = classProp, viewport = true, children, align, alignOffset, side, sideOffset, ...rest } = props
   return (
     <Primitive.Root
@@ -22,6 +24,7 @@ export function NavigationMenu(props: PrimitiveProps<'Root'> & MenuPosition & { 
       data-viewport={viewport ? 'true' : 'false'}
       class={cn('group/navigation-menu relative flex max-w-max flex-1 items-center justify-center', 'cn-navigation-menu', className)}
       {...rest}
+      dir={direction()}
     >
       {children}
       {viewport && <NavigationMenuViewport align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} />}

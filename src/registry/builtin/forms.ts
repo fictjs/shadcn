@@ -83,7 +83,7 @@ export function Checkbox(props: CheckboxProps) {
     type: 'ui-component',
     description: 'Radio group primitives with style wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/radio-group.tsx',
@@ -91,6 +91,7 @@ export function Checkbox(props: CheckboxProps) {
 import { RadioGroup as RadioGroupPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
+import { useRootDirection } from '${context.uiImport('direction')}'
 
 type NativeProps = Parameters<typeof RadioGroupPrimitive.Root>[0]
 type SharedProps = Omit<NativeProps, 'onChange'> & {
@@ -124,10 +125,11 @@ export function RadioGroup(props: ValueProps): JSX.Element
 export function RadioGroup(props: EventProps): JSX.Element
 export function RadioGroup(props: GroupProps): JSX.Element
 export function RadioGroup(props: GroupProps) {
+  const direction = useRootDirection(() => props.dir)
   const events = radioEvents(props)
   const { class: classProp, className = classProp, disabled, isDisabled, isInvalid, onChange, onValueChange, ...rest } = props
   return <RadioGroupPrimitive.Root data-slot='radio-group' class={cn('grid gap-2', 'cn-radio-group', className)}
-    disabled={disabled ?? isDisabled} aria-invalid={isInvalid} {...events} {...rest} />
+    disabled={disabled ?? isDisabled} aria-invalid={isInvalid} {...events} {...rest} dir={direction()} />
 }
 
 export function RadioGroupItem(props: ItemProps) {
@@ -232,7 +234,7 @@ export function Switch(props: SwitchProps) {
     type: 'ui-component',
     description: 'Slider primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/slider.tsx',
@@ -240,6 +242,7 @@ export function Switch(props: SwitchProps) {
 import { Slider as SliderPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
+import { useRootDirection } from '${context.uiImport('direction')}'
 
 type NativeProps = Parameters<typeof SliderPrimitive.Root>[0]
 type SharedProps = Omit<NativeProps, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'onChange'> & {
@@ -279,6 +282,7 @@ export function Slider(props: ScalarProps): JSX.Element
 export function Slider(props: RangeProps): JSX.Element
 export function Slider(props: SliderProps): JSX.Element
 export function Slider(props: SliderProps) {
+  const direction = useRootDirection(() => props.dir)
   const {
     class: classProp, className = classProp, children,
     'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid,
@@ -311,6 +315,7 @@ export function Slider(props: SliderProps) {
       aria-labelledby={group() ? labelledBy : undefined}
       class={cn('relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', 'cn-slider', className)}
       {...rest}
+      dir={direction()}
     >
       {children ?? (
         <>
@@ -410,7 +415,7 @@ export { toggleVariants }
     type: 'ui-component',
     description: 'Toggle group wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['toggle'],
+    registryDependencies: ['toggle', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/toggle-group.tsx',
@@ -418,6 +423,7 @@ export { toggleVariants }
 import { createContext, useContext } from 'fict'
 
 import { cn } from '${context.imports.cn}'
+import { useRootDirection } from '${context.uiImport('direction')}'
 import { toggleVariants } from '${context.uiImport('toggle')}'
 
 type NativeProps =
@@ -448,6 +454,7 @@ type ToggleGroupContextValue = Pick<GroupProps, 'variant' | 'size' | 'spacing'>
 const ToggleGroupContext = createContext<ToggleGroupContextValue>({ spacing: 2 })
 
 export function ToggleGroup(props: GroupProps) {
+  const direction = useRootDirection(() => props.dir)
   const mode = selection(props)
   const {
     class: classProp, className = classProp,
@@ -478,6 +485,7 @@ export function ToggleGroup(props: GroupProps) {
       )}
       {...rest}
       {...mode}
+      dir={direction()}
     >
       <ToggleGroupContext.Provider value={{ variant, size, spacing }}>
         {children}

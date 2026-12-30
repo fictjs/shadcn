@@ -27,6 +27,22 @@ test("compiled previews load the requested style, glyphs, direction and fonts", 
   expect(errors).toEqual([])
 })
 
+test("radio forms follow the preview direction without widening small screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  for (const dir of ["ltr", "rtl"]) {
+    await page.goto(`/preview/index.html?item=radio-group-form&preset=sera&rtl=${dir === "rtl"}`)
+    const group = page.getByRole("radiogroup", { name: "Notify me about" })
+    await expect(group).toHaveAttribute("dir", dir)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    const options = group.getByRole("radio")
+    await options.first().press(dir === "rtl" ? "ArrowLeft" : "ArrowRight")
+    await expect(options.nth(1)).toBeChecked()
+    await page.getByRole("button", { name: "Submit" }).click()
+    await expect(page.locator("output")).toHaveText("mentions")
+  }
+})
+
 test("Create design links restore the same controls, command and stateful preview", async ({ page }) => {
   await page.goto("/create?preset=mira&kind=example&item=input-demo&ref=docs")
   const picker = page.getByRole("combobox", { name: "Preset", exact: true })

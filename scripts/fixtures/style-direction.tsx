@@ -1,0 +1,59 @@
+import { createSignal } from 'fict/advanced'
+import { Accordion, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { DirectionProvider } from '@/components/ui/direction'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/components/ui/navigation-menu'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { Slider } from '@/components/ui/slider'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+function Controls() {
+  const items = ['One', 'Two', 'Three']
+  return (
+    <>
+      <Accordion type="single" orientation="horizontal">
+        {items.map(item => (
+          <AccordionItem key={item} value={item}><AccordionTrigger>{item}</AccordionTrigger></AccordionItem>
+        ))}
+      </Accordion>
+      <RadioGroup orientation="horizontal" defaultValue="One" aria-label="Delivery">
+        {items.map(item => <RadioGroupItem key={item} value={item} aria-label={item} />)}
+      </RadioGroup>
+      <Tabs defaultValue="One">
+        <TabsList>{items.map(item => <TabsTrigger key={item} value={item}>{item}</TabsTrigger>)}</TabsList>
+      </Tabs>
+      <ToggleGroup type="single">
+        {items.map(item => <ToggleGroupItem key={item} value={item}>{item}</ToggleGroupItem>)}
+      </ToggleGroup>
+      <NavigationMenu viewport={false}>
+        <NavigationMenuList>
+          {items.map(item => (
+            <NavigationMenuItem key={item}><NavigationMenuLink href={'#' + item}>{item}</NavigationMenuLink></NavigationMenuItem>
+          ))}
+        </NavigationMenuList>
+      </NavigationMenu>
+      <Slider aria-label="Volume" defaultValue={[50]} />
+      <InputOTP maxLength={2}>
+        <InputOTPGroup><InputOTPSlot index={0} /><InputOTPSlot index={1} /></InputOTPGroup>
+      </InputOTP>
+      <ScrollArea class="size-12">Scroll</ScrollArea>
+    </>
+  )
+}
+
+export function DirectionControls() {
+  const override = createSignal<'ltr' | undefined>('ltr')
+  return (
+    <>
+      <div id="project-direction"><Controls /></div>
+      <DirectionProvider dir="ltr">
+        <div id="provider-direction"><Controls /></div>
+        <Tabs id="explicit-direction" dir="rtl" />
+      </DirectionProvider>
+      <RadioGroup id="dynamic-direction" dir={override} />
+      <button onClick={() => override(undefined)}>Inherit project direction</button>
+    </>
+  )
+}

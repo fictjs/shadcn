@@ -2,6 +2,7 @@ import { createMemo, onMount, type FictNode } from 'fict'
 import { createSignal, isReactive } from 'fict/advanced'
 import { ScrollArea as ScrollAreaPrimitive } from '@fictjs/radix-ui'
 import { cn } from '@/lib/cn'
+import { useRootDirection } from '@/components/ui/direction'
 
 type RootProps = Parameters<typeof ScrollAreaPrimitive.Root>[0]
 type ViewportProps = Parameters<typeof ScrollAreaPrimitive.Viewport>[0]
@@ -31,11 +32,12 @@ function inspect(children: FictNode) {
 }
 
 export function ScrollArea(props: RootProps) {
+  const direction = useRootDirection(() => props.dir)
   const { class: classProp, className = classProp, children, ...rest } = props
   // Preserve explicit viewport compositions, including horizontal-only areas.
   const parts = createMemo(() => inspect(props.children))
   return (
-    <ScrollAreaPrimitive.Root data-slot="scroll-area" class={cn('relative overflow-hidden rounded-md border', className)} {...rest}>
+    <ScrollAreaPrimitive.Root data-slot="scroll-area" class={cn('relative overflow-hidden rounded-md border', className)} {...rest} dir={direction()}>
       {parts().explicit ? children : <ScrollAreaViewport>{parts().content}</ScrollAreaViewport>}
       {!parts().explicit && parts().controls}
       {!parts().explicit && !parts().vertical && <ScrollBar />}

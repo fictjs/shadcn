@@ -635,7 +635,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('input-otp', 'OTP input slots with keyboard-aware focus behavior', inputOtpSource, {
     version: '0.8.0',
-    registryDependencies: ['component-icons'],
+    registryDependencies: ['component-icons', 'direction'],
     dependencies: ['@fictjs/radix-ui'],
   }),
   createComponentEntry({
@@ -670,6 +670,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('scroll-area', 'Scroll area wrappers with themed scrollbar', scrollAreaSource, {
     dependencies: ['@fictjs/radix-ui'],
+    registryDependencies: ['direction'],
   }),
   componentSource('sidebar', 'Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers', sidebarSource, {
     dependencies: ['@fictjs/radix-ui'],

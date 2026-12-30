@@ -712,13 +712,14 @@ export function MenubarLabel(props: Parameters<typeof MenubarPrimitive.Label>[0]
     type: 'ui-component',
     description: 'Tabs wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/tabs.tsx',
         content: context => `import { Tabs as TabsPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
+import { useRootDirection } from '${context.uiImport('direction')}'
 
 type RootProps = Parameters<typeof TabsPrimitive.Root>[0]
 type TabsProps = Omit<RootProps, 'onSelectionChange'> & {
@@ -729,6 +730,7 @@ type TabsProps = Omit<RootProps, 'onSelectionChange'> & {
 type KeyedTab = { value: string; id?: string } | { id: string; value?: string }
 
 export function Tabs(props: TabsProps) {
+  const direction = useRootDirection(() => props.dir)
   const {
     class: classProp, className = classProp, selectedKey, defaultSelectedKey, onSelectionChange,
     value, defaultValue, onValueChange, ...rest
@@ -736,7 +738,7 @@ export function Tabs(props: TabsProps) {
   return <TabsPrimitive.Root data-slot='tabs'
     value={value ?? selectedKey} defaultValue={defaultValue ?? defaultSelectedKey}
     onValueChange={onValueChange ?? onSelectionChange}
-    class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} />
+    class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} dir={direction()} />
 }
 
 type TabsListProps = Parameters<typeof TabsPrimitive.List>[0] & {
@@ -790,7 +792,7 @@ export function TabsContent(props: Omit<Parameters<typeof TabsPrimitive.Content>
     type: 'ui-component',
     description: 'Accordion wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['component-icons'],
+    registryDependencies: ['component-icons', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/accordion.tsx',
@@ -798,15 +800,17 @@ export function TabsContent(props: Omit<Parameters<typeof TabsPrimitive.Content>
 import { ChevronDownIcon, ChevronUpIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
+import { useRootDirection } from '${context.uiImport('direction')}'
 
 type NativeProps = Parameters<typeof AccordionPrimitive.Root>[0]
 ${groupSelection('Accordion')}
 
 export function Accordion(props: SelectionProps) {
+  const direction = useRootDirection(() => props.dir)
   const mode = selection(props)
   const { class: classProp, className = classProp, type, multiple, value, defaultValue, onValueChange,
     allowsMultipleExpanded, expandedKeys, defaultExpandedKeys, onExpandedChange, disabled, isDisabled, ...rest } = props
-  return <AccordionPrimitive.Root data-slot='accordion' disabled={disabled ?? isDisabled} class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} />
+  return <AccordionPrimitive.Root data-slot='accordion' disabled={disabled ?? isDisabled} class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} dir={direction()} />
 }
 
 type SlotProps = { asChild?: boolean }
@@ -945,7 +949,7 @@ export function CollapsibleContent(props: ContentProps) {
     ],
   },
   componentSource('navigation-menu', 'Navigation links with an optional shared content viewport', navigationMenuSource, {
-    registryDependencies: ['component-icons'],
+    registryDependencies: ['component-icons', 'direction'],
     dependencies: ['@fictjs/radix-ui', '@fictjs/floating-ui-dom'],
   }),
 ]

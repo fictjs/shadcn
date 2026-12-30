@@ -3,6 +3,7 @@ import { unstable_OneTimePasswordField as OTP } from '@fictjs/radix-ui'
 
 import { MinusIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
+import { useRootDirection } from '@/components/ui/direction'
 
 export const REGEXP_ONLY_DIGITS = /^\d+$/
 export const REGEXP_ONLY_CHARS = /^[a-zA-Z]+$/
@@ -62,6 +63,7 @@ function createRules(props: InputOTPProps) {
 const InputOTPContext = createContext<ReturnType<typeof createRules> | null>(null)
 
 export function InputOTP(props: InputOTPProps) {
+  const direction = useRootDirection(() => props.dir)
   const rules = createRules(props)
   const {
     children, class: classProp, className = classProp, containerClass, containerClassName, id, containerId, pattern, required, maxLength, onChange,
@@ -83,6 +85,7 @@ export function InputOTP(props: InputOTPProps) {
         }}
         class={cn('flex min-w-0 max-w-full items-center gap-2 max-sm:gap-1 has-[:disabled]:opacity-50', containerClassName, containerClass, 'cn-input-otp', className)}
         {...rest}
+        dir={direction()}
       >
         {children}
         <OTP.HiddenInput />
