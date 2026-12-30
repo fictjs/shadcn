@@ -5,6 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 export default function LogicalPlacement() {
   const shift = createSignal(-28)
+  const reading = createSignal<'ltr' | 'rtl' | undefined>('ltr')
+  const attached = createSignal(false)
   return (
     <DirectionProvider dir="rtl">
       <div style={{ width: '200px', margin: '160px auto' }}>
@@ -26,6 +28,16 @@ export default function LogicalPlacement() {
             <SelectItem value="b">Banana</SelectItem>
           </SelectContent>
         </Select>
+        <Select dir={reading} multiple defaultValue={['a']}>
+          <SelectTrigger aria-label="Direction"><SelectValue /></SelectTrigger>
+          <SelectContent side="inline-start" avoidCollisions={false}
+            ref={node => attached(!!node)}
+            onKeyDown={event => { if (event.key === 'F2') reading(undefined) }}
+          >
+            <SelectItem value="a">Almond</SelectItem>
+          </SelectContent>
+        </Select>
+        <span id="panel-ref">{attached() ? 'attached' : 'detached'}</span>
         <Combobox aria-label="Destination">
           <ComboboxInput />
           <ComboboxContent placement="end bottom" offset={9} avoidCollisions={false}>

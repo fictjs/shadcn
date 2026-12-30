@@ -25,4 +25,22 @@ export async function checkGallerySelect(page, mount) {
   await input.fill('turk')
   await input.press('Enter')
   await expect(country).toHaveText('Türkiye')
+
+  await mount('select-rtl')
+  const trigger = page.locator('[data-slot=select-trigger]')
+  const panel = page.locator('[data-slot=select-content]')
+  for (const [locale, dir, label] of [['ar', 'rtl', 'موز'], ['he', 'rtl', 'בננה'], ['en', 'ltr', 'Banana']]) {
+    await page.getByLabel('Preview language').selectOption(locale)
+    await expect(trigger).toHaveCSS('direction', dir)
+    await trigger.click()
+    await expect(panel).toHaveCSS('direction', dir)
+    await expect(panel.locator('..')).toHaveCSS('direction', dir)
+    const option = panel.getByRole('option', { name: label })
+    if (locale === 'ar') await option.click()
+    else {
+      await expect(option).toHaveAttribute('aria-selected', 'true')
+      await page.keyboard.press('Escape')
+    }
+    await expect(trigger).toHaveText(label)
+  }
 }

@@ -7,6 +7,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuL
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -37,6 +38,12 @@ function Controls() {
           ))}
         </NavigationMenuList>
       </NavigationMenu>
+      <Select defaultValue="a">
+        <SelectTrigger aria-label="Actions"><SelectValue /></SelectTrigger>
+        <SelectContent side="inline-start" avoidCollisions={false}>
+          <SelectItem value="a">Apply</SelectItem>
+        </SelectContent>
+      </Select>
       <Slider aria-label="Volume" defaultValue={[50]} />
       <InputOTP maxLength={2}>
         <InputOTPGroup><InputOTPSlot index={0} /><InputOTPSlot index={1} /></InputOTPGroup>

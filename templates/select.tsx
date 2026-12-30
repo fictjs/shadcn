@@ -1,9 +1,9 @@
-import { createContext, onDestroy, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, createEffect, onDestroy, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
 import { useOverlayOwners } from '@fictjs/shadcn-primitives/overlay-branches'
-import { overlayPosition, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
+import { overlayPosition, useRootDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
@@ -15,6 +15,7 @@ export type SelectValueState<T extends ItemData = ItemData> = string[] & {
   readonly defaultChildren: FictNode
 }
 type ControlProps = Pick<JSX.IntrinsicElements['button'], 'class' | 'className' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'> & {
+  dir?: 'ltr' | 'rtl' | (() => 'ltr' | 'rtl' | undefined)
   isDisabled?: RootProps['disabled']
   isInvalid?: boolean
 }
@@ -171,7 +172,7 @@ function ObjectSelect<T extends object>(props: ObjectProps<T>) {
 function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
   const {
     onValueChange, onChange, multiple, selectionMode, items, placeholder, objects, disabled, isDisabled,
-    value, defaultValue, class: classProp, className, isInvalid,
+    value, defaultValue, dir, class: classProp, className, isInvalid,
     'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...rest
   } = props
   const initial = untrack(() => read(defaultValue) ?? undefined)
@@ -269,7 +270,7 @@ function MultipleSelect(props: MultipleProps) {
   const model = untrack(() => createMultiple(props))
   const {
     multiple, selectionMode, value, defaultValue, onValueChange, onChange, name, required, form, items, placeholder, children,
-    disabled, isDisabled, class: classProp, className, isInvalid,
+    disabled, isDisabled, dir, class: classProp, className, isInvalid,
     'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...rest
   } = props
   onDestroy(() => model.bind(null))
@@ -294,10 +295,12 @@ type TriggerProps = Parameters<typeof SelectPrimitive.Trigger>[0] & { size?: 'sm
 
 export function SelectTrigger(props: TriggerProps) {
   const display = useContext(DisplayContext)
-  const { class: classProp, className = classProp, size = 'default', children, ref, ...rest } = props
+  const direction = useRootDirection(() => display?.control.dir)
+  const { dir, class: classProp, className = classProp, size = 'default', children, ref, ...rest } = props
   return (
     <SelectPrimitive.Trigger
       role='combobox'
+      dir={dir ?? direction()}
       ref={node => {
         if (display?.multiple) display.multiple.trigger.current = node
         if (typeof ref === 'function') ref(node)
@@ -431,6 +434,22 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
   dir?: 'ltr' | 'rtl'
 }
 
+// Radix Select delegates to Menu, which replaces the content's dir with
+// its own context value. Keep the list and Floating UI's alignment wrapper
+// in sync without re-mounting the select when the locale changes.
+function usePanelDirection(direction: () => 'ltr' | 'rtl') {
+  const panel = createSignal<HTMLDivElement | null>(null)
+  createEffect(() => {
+    const node = panel()
+    if (!node) return
+    const dir = direction()
+    node.dir = dir
+    const wrapper = node.parentElement
+    if (wrapper?.hasAttribute('data-radix-popper-content-wrapper')) wrapper.dir = dir
+  })
+  return panel
+}
+
 // The focus scope can finish after the content's reactive owner is disposed.
 // Capture the callback value rather than reading a disposed props memo.
 function closeFocusHandler(onCloseAutoFocus: ContentProps['onCloseAutoFocus']) {
@@ -461,9 +480,10 @@ export function SelectPopover(props: ContentProps) {
   })
   const viewport = createViewport()
   const display = useContext(DisplayContext)
-  const direction = useDirection()
-  const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, onCloseAutoFocus, ...rest } = props
-  const located = overlayPosition({ placement, offset, crossOffset }, side, props.dir ?? direction(), 4, props, { align: 'start' })
+  const direction = useRootDirection(() => props.dir ?? display?.control.dir)
+  const panel = usePanelDirection(direction)
+  const { dir, ref, side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, onCloseAutoFocus, ...rest } = props
+  const located = overlayPosition({ placement, offset, crossOffset }, side, direction(), 4, props, { align: 'start' })
   const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side && offset == null && crossOffset == null)) ? 'item-aligned' : 'popper')
   return ready() ? (
     <ViewportContext.Provider value={viewport}>
@@ -479,7 +499,11 @@ export function SelectPopover(props: ContentProps) {
           )}
           data-align-trigger={layout() === 'item-aligned'}
           position={layout()}
-          dir={located.dir}
+          ref={node => {
+            panel(node)
+            if (typeof ref === 'function') ref(node)
+            else if (ref) ref.current = node
+          }}
           side={located.side ?? 'bottom'}
           align={located.align ?? 'start'}
           sideOffset={located.sideOffset}
