@@ -127,6 +127,12 @@ pointer events in a child portal stay inside the parent. Other overlays
 keep their own dismissal behavior. Escape remains under the control of
 the layer that owns keyboard focus.
 
+For a trigger that wraps a button and its matching panel, call
+`splitOverlayTrigger(children, Panel)`. It returns the host, panel options
+and panel content for a direct pair, or `undefined` for ordinary trigger
+children. It reads marked JSX bindings and leaves user callbacks untouched.
+An enclosing form follows the panel so its fields keep a form owner.
+
 ## Carousel
 
 `createCarouselController()` from `@fictjs/shadcn-primitives/carousel` provides

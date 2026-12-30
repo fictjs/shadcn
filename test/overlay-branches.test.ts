@@ -1,7 +1,8 @@
-import { createRoot } from 'fict'
+import { createRoot, Fragment } from 'fict'
+import { reactive } from 'fict/advanced'
 import { expect, it, vi } from 'vitest'
 
-import { useOverlayBranch } from '../packages/primitives/src/overlay-branches'
+import { splitOverlayTrigger, useOverlayBranch } from '../packages/primitives/src/overlay-branches'
 
 class PortalTarget extends EventTarget {
   constructor(readonly owners: string) { super() }
@@ -54,4 +55,24 @@ it('recognizes a retargeted event in the composed path without an application li
   } finally {
     root.dispose()
   }
+})
+
+it('recognizes a direct host with the matching panel and preserves lazy fields and form ownership', () => {
+  const host = { type: 'button', props: { children: 'Edit' } }
+  const panelType = vi.fn()
+  const fields = vi.fn()
+  const panel = { type: panelType, props: { className: 'editor', children: fields } }
+  const pair = [host, null, ' ', reactive(() => panel)]
+  const fragment = { type: Fragment, props: { children: pair } }
+  expect(splitOverlayTrigger(fragment, panelType)).toEqual({ host, content: fields, options: { className: 'editor' } })
+  const form = { type: 'form', props: { id: 'profile', children: pair } }
+  const inside = splitOverlayTrigger(form, panelType)
+  expect(inside?.content).toEqual({ type: 'form', props: { id: 'profile', children: fields } })
+  expect(form.props.children).toBe(pair)
+  expect(splitOverlayTrigger([host, panel], vi.fn())).toBeUndefined()
+  expect(splitOverlayTrigger([host, panel, host], panelType)).toBeUndefined()
+  expect(splitOverlayTrigger([host, fields], panelType)).toBeUndefined()
+  expect(splitOverlayTrigger('Open editor', panelType)).toBeUndefined()
+  expect(fields).not.toHaveBeenCalled()
+  expect(panelType).not.toHaveBeenCalled()
 })

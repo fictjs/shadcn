@@ -1,5 +1,6 @@
 import { useId } from '@fictjs/id'
-import { createContext, useContext } from 'fict'
+import { createContext, Fragment, useContext, type FictNode, type FictVNode } from 'fict'
+import { isReactive } from 'fict/advanced'
 
 /** Space-separated owner IDs survive a portal without a shared DOM parent. */
 export const OverlayOwners = createContext('')
@@ -34,4 +35,37 @@ export function useOverlayBranch() {
   }
 
   return { owners, descendants, guard }
+}
+
+function element(node: unknown): node is FictVNode {
+  return !!node && typeof node === 'object' && 'type' in node && 'props' in node
+}
+
+function children(node: unknown, list: unknown[] = []): unknown[] {
+  if (isReactive(node)) return children(node(), list)
+  if (Array.isArray(node)) {
+    for (const child of node) children(child, list)
+  } else if (element(node) && node.type === Fragment) {
+    children(node.props?.children, list)
+  } else if (node != null && typeof node !== 'boolean' && !(typeof node === 'string' && !node.trim())) {
+    list.push(node)
+  }
+  return list
+}
+
+/** Recognize a trigger host followed by its matching panel. Never run an
+ * arbitrary component or callback to discover its structure. A form around
+ * both elements must travel with the fields when the panel is portalled. */
+export function splitOverlayTrigger(node: unknown, panelType: unknown) {
+  const parts = children(node)
+  const first = parts[0]
+  const form = parts.length === 1 && element(first) && first.type === 'form' ? first : undefined
+  const pair = form ? children(form.props?.children) : parts
+  const [host, panel] = pair
+  if (pair.length !== 2 || !element(host) || !element(panel) || panel.type !== panelType) return
+  const { children: body, ...options } = panel.props ?? {}
+  const content: FictNode = form
+    ? { ...form, props: { ...form.props, children: body } }
+    : body as FictNode
+  return { host, options, content }
 }

@@ -104,3 +104,4 @@ export default function OverlayBranchesDemo() {
 - Attach `data-overlay-owners={branch.owners}` to the outermost panel element, and wrap its children in `OverlayOwners.Provider` with `value={branch.descendants}`.
 - A custom portalled child without a dismissal handler can attach `data-overlay-owners={useOverlayOwners()}` to its surface. Only the ancestors that own the child will ignore its pointer and focus events.
 - Keep Escape handling on the active overlay. These helpers leave focus restoration, keyboard navigation and positioning to the underlying primitives.
+- `splitOverlayTrigger(children, Panel)` identifies a direct trigger host and matching panel. It preserves a form around the fields and returns `undefined` for ordinary trigger children.
