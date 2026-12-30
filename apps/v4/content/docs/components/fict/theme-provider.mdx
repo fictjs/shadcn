@@ -70,3 +70,9 @@ export default function ThemeProviderDemoExample() {
 ### Mode Toggle
 
 <ComponentPreview name="mode-toggle" />
+
+## API Reference
+
+- `ThemeProvider` defaults to `defaultTheme="system"` and `storageKey="fict-ui-theme"`. Pass `storageKey={null}` for an in-memory choice or `enableColorScheme={false}` to manage native controls separately. Nested providers reuse the outer controller.
+- Call `useTheme()` inside the provider. `theme()` returns the preference, `systemTheme()` reads the browser preference and `resolvedTheme()` returns the active color. The last two can be undefined before mounting.
+- `setTheme(next)` accepts `light`, `dark`, `system` or an updater. Use `getThemeScript(options)` with the same settings for [first paint](/docs/dark-mode#avoid-an-initial-flash).

@@ -60,3 +60,9 @@ export default function TimePickerDemo() {
   )
 }
 ```
+
+## API Reference
+
+- `value` takes a time string or an accessor. Pair it with `onValueChange(time)` to control the input, or set `defaultValue` for local updates and form resets.
+- `precision` defaults to `minute`, with a 60-second step. Choose `second` for a 1-second step. An explicit `step` takes precedence.
+- Pass native time input attributes such as `min`, `max`, `name` and `required`. Clearing the control reports an empty string. The value represents local clock time without a date or time zone.
