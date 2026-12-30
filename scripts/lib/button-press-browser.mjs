@@ -4,6 +4,17 @@ export async function checkButtonPress(page, mount, example) {
   await mount(example)
   const button = name => page.getByRole('button', { name, exact: true })
   const log = page.locator('output')
+  for (const name of ['Sticky', 'Wrapped', 'Render']) {
+    const target = button(name)
+    const previous = await target.elementHandle()
+    await target.press('Enter')
+    await expect(target).toHaveAttribute('aria-pressed', 'true')
+    await expect(target).toBeFocused()
+    await page.keyboard.press('Space')
+    await expect(target).toHaveAttribute('aria-pressed', 'false')
+    expect(await target.evaluate((element, before) => element === before, previous)).toBe(true)
+    await previous.dispose()
+  }
   await button('Press').press('Enter')
   await expect(button('Press')).toBeFocused()
   await button('Press').click()

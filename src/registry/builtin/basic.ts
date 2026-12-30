@@ -12,7 +12,7 @@ export const basicComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/button.tsx',
-        content: context => `import type { JSX } from 'fict'
+        content: context => `import { createMemo, type JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -120,16 +120,17 @@ function RenderButton(props: RenderButtonProps) {
   )
 }
 
-// Choose a host without reading the forwarded attributes. Branching on
-// a rest spread would remount the focused node on each aria-expanded change.
-function NativeButton(props: Extract<DefaultButtonProps, { asChild?: false }>) {
+type NativeButtonProps = Extract<DefaultButtonProps, { asChild?: false }>
+type SlottedButtonProps = Extract<DefaultButtonProps, { asChild: true }>
+
+function NativeButton(props: NativeButtonProps) {
   const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default',
     onPress, onClick, disabled, isDisabled, ...rest } = props
   return <button class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size}
     disabled={disabled ?? isDisabled} onClick={pressHandler(onClick, onPress)} {...rest} />
 }
 
-function SlottedButton(props: Extract<DefaultButtonProps, { asChild: true }>) {
+function SlottedButton(props: SlottedButtonProps) {
   const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default',
     onPress, onClick, onClickCapture, isDisabled, disabled = isDisabled, tabIndex, ...rest } = props
   return <Slot.Root class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size}
@@ -141,9 +142,12 @@ export function Button(props: DefaultButtonProps): JSX.Element
 export function Button(props: RenderButtonProps): JSX.Element
 export function Button(props: ButtonProps): JSX.Element
 export function Button(props: ButtonProps) {
-  if ('render' in props) return <RenderButton {...props} />
-  if (props.asChild) return <SlottedButton {...props} />
-  return <NativeButton {...props} />
+  // A wrapper may create a fresh props object on every aria or data change.
+  // Only switch elements when the actual rendering mode changes.
+  const host = createMemo(() => 'render' in props ? 'render' : props.asChild ? 'slot' : 'native')
+  if (host() === 'render') return <RenderButton {...props as RenderButtonProps} />
+  if (host() === 'slot') return <SlottedButton {...props as SlottedButtonProps} />
+  return <NativeButton {...props as NativeButtonProps} />
 }
 
 export { buttonVariants }
