@@ -1,3 +1,4 @@
+import { checkGalleryControls } from './gallery-controls-browser.mjs'
 import { checkGalleryMenus } from './gallery-menus-browser.mjs'
 import { checkGalleryLayout } from './gallery-layout-browser.mjs'
 import { checkNavigationViewport } from './navigation-viewport-browser.mjs'
@@ -139,6 +140,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGalleryControls(page, mount)
     await checkGalleryMenus(page, mount)
     await checkGalleryLayout(page, mount)
     await checkNavigationViewport(page, mount)

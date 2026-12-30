@@ -172,7 +172,8 @@
     "checkbox-rtl",
     "checkbox-with-text",
     "checkbox-form-single",
-    "checkbox-form-multiple"
+    "checkbox-form-multiple",
+    "checkbox-example"
   ],
   "collapsible": [
     "collapsible-demo",
@@ -308,7 +309,8 @@
     "field-group",
     "field-rtl",
     "field-responsive",
-    "field-errors"
+    "field-errors",
+    "field-example"
   ],
   "form": [
     "form-demo",
@@ -357,7 +359,8 @@
     "input-otp-four-digits",
     "input-otp-alphanumeric",
     "input-otp-form",
-    "input-otp-rtl"
+    "input-otp-rtl",
+    "input-otp-example"
   ],
   "input": [
     "input-demo",
@@ -447,7 +450,8 @@
     "progress-label",
     "progress-controlled",
     "progress-rtl",
-    "progress-parts"
+    "progress-parts",
+    "progress-example"
   ],
   "radio-group": [
     "radio-group-demo",
@@ -458,7 +462,8 @@
     "radio-group-invalid",
     "radio-group-rtl",
     "radio-fields",
-    "radio-group-form"
+    "radio-group-form",
+    "radio-group-example"
   ],
   "range-calendar": [
     "range-calendar-demo"
@@ -538,7 +543,8 @@
     "slider-vertical",
     "slider-controlled",
     "slider-disabled",
-    "slider-rtl"
+    "slider-rtl",
+    "slider-example"
   ],
   "sonner": [
     "sonner-demo",
@@ -568,7 +574,8 @@
     "switch-invalid",
     "switch-sizes",
     "switch-rtl",
-    "switch-form"
+    "switch-form",
+    "switch-example"
   ],
   "table": [
     "table-demo",

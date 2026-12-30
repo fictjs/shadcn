@@ -623,6 +623,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Checkbox source aligned with its rendered preview', () => {
     expectCuratedFamily('checkbox')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'checkbox', previewName: 'checkbox-example' })).toContain("Select all rows")
 
     const loadCheckbox = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -643,6 +644,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Progress source aligned with its rendered preview', () => {
     expectCuratedFamily('progress')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'progress', previewName: 'progress-example' })).toContain("FileUploadList")
     const loadProgress = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'progress', previewName })!
     expect(loadProgress('progress-demo')).toContain('<Progress value={66} max={100}')
     expect(loadProgress('progress-label')).toContain('<label for="upload-progress"')
@@ -696,6 +698,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Slider source aligned with its rendered preview', () => {
     expectCuratedFamily('slider')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'slider', previewName: 'slider-example' })).toContain("slider-demo-temperature")
     const loadSlider = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'slider', previewName })!
     expect(loadSlider('slider-demo')).toContain('defaultValue={[75]}')
     expect(loadSlider('slider-range')).toContain('defaultValue={[25, 50]}')
@@ -795,6 +798,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Input OTP source aligned with its rendered preview', () => {
     expectCuratedFamily('input-otp')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input-otp', previewName: 'input-otp-example' })).toContain("InputOTPInvalid")
     const loadInputOtp = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input-otp', previewName })!
     expect(loadInputOtp('input-otp-demo')).toContain('defaultValue="123456" maxLength={6}')
     expect(loadInputOtp('input-otp-pattern')).toContain('pattern={/^[0-9]$/}')
@@ -841,6 +845,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Switch source aligned with its rendered preview', () => {
     expectCuratedFamily('switch')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'switch', previewName: 'switch-example' })).toContain("Switch")
     const loadSwitch = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'switch', previewName })!
     expect(loadSwitch('switch-demo')).toContain('<Switch id="airplane-mode" /> Airplane Mode')
     expect(loadSwitch('switch-description')).toContain('Focus is shared across devices, and turns off when you leave the app.')
@@ -865,6 +870,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Radio Group source aligned with its rendered preview', () => {
     expectCuratedFamily('radio-group')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'radio-group', previewName: 'radio-group-example' })).toContain("RadioGroup")
     const loadRadioGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'radio-group', previewName })!
     expect(loadRadioGroup('radio-group-demo')).toContain('defaultValue="comfortable"')
     expect(loadRadioGroup('radio-group-description')).toContain('Minimal spacing for dense layouts.')
@@ -1192,6 +1198,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
       'field-radio': "['yearly', 'Yearly ($99.99/year)']",
       'field-switch': 'Multi-factor authentication',
       'field-choice-card': 'Run GPU workloads on a K8s cluster.',
+      'field-example': 'SliderFields',
       'field-group': 'Get notified when ChatGPT responds',
       'field-rtl': "let language = $state<keyof typeof translations>('ar')",
       'field-responsive': 'orientation="responsive"',

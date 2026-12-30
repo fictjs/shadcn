@@ -1,0 +1,30 @@
+import { expect } from '@playwright/test'
+
+export async function checkGalleryControls(page, mount) {
+  await mount('progress-example')
+  const slider = page.getByRole('slider')
+  await slider.press('ArrowRight')
+  await expect(slider).toHaveAttribute('aria-valuenow', '51')
+  await expect(page.locator('[role=progressbar][aria-valuenow="51"]')).toHaveCount(1)
+
+  await mount('slider-example')
+  const range = page.locator('#slider-demo-temperature')
+  await range.getByRole('slider').first().press('ArrowRight')
+  await expect(page.getByText('0.4, 0.7')).toBeVisible()
+
+  await mount('input-otp-example')
+  const otp = page.locator('#with-separator [data-otp-index]')
+  await otp.first().focus()
+  await page.keyboard.type('123456')
+  await expect(otp.nth(5)).toHaveValue('6')
+  await expect(otp.first()).toHaveValue('1')
+
+  await mount('checkbox-example')
+  const table = page.getByRole('table')
+  const all = table.getByRole('checkbox', { name: 'Select all rows' })
+  await all.press('Space')
+  await expect(table.locator('tbody [data-state=selected]')).toHaveCount(4)
+  await table.locator('#row-2').press('Space')
+  await expect(all).toHaveAttribute('aria-checked', 'false')
+  await expect(table.locator('tbody [data-state=selected]')).toHaveCount(3)
+}
