@@ -4,6 +4,7 @@ import { useId } from '@fictjs/id'
 import { createCommand, type CommandOptions, type CommandRecord } from '@fictjs/shadcn-primitives/command'
 import { Dialog, DialogContent, DialogDescription, DialogPortal, DialogTitle } from '@/components/ui/dialog'
 import { InputGroup, InputGroupAddon } from '@/components/ui/input-group'
+import { CheckIcon, SearchIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type Div = JSX.IntrinsicElements['div']
@@ -183,10 +184,7 @@ export function CommandInput(props: InputProps) {
           }}
           {...rest} />
         <InputGroupAddon>
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="cn-command-input-icon size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6" />
-          </svg>
+          <SearchIcon class="cn-command-input-icon size-4" />
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -232,7 +230,7 @@ export function CommandItem(props: ItemProps) {
       data-slot="command-item" data-value={record.value()} data-state={active() ? 'selected' : 'idle'}
       aria-disabled={record.disabled()} data-disabled={record.disabled() || undefined}
       style={typeof style === 'string' ? style : { order: model.order(record.id), ...style }}
-      class={cn('flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50', 'cn-command-item', className)}
+      class={cn('group/command-item flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50', 'cn-command-item', className)}
       onPointerMove={event => {
         onPointerMove?.(event)
         if (!event.defaultPrevented && event.pointerType !== 'touch' && !record.disabled()) model.select(record.value())
@@ -247,6 +245,7 @@ export function CommandItem(props: ItemProps) {
         if (!keepOpen) close?.(false)
       }} {...rest}>
       {children}
+      <CheckIcon class="cn-command-item-indicator ms-auto size-4 shrink-0 opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </button>
   ) : null
 }

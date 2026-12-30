@@ -19,7 +19,7 @@ export default function CommandFixture() {
             <CommandItem value="b" disabled>Beta</CommandItem>
           </CommandGroup>
           <CommandGroup heading="Other">
-            <CommandItem value="c" keywords={['Coffee']}>Café</CommandItem>
+            <CommandItem value="c" data-checked="true" keywords={['Coffee']}>Café</CommandItem>
             <CommandItem value="d">Delta</CommandItem>
           </CommandGroup>
         </CommandList>
@@ -37,7 +37,7 @@ export default function CommandFixture() {
       <CommandDialog open={open} onOpenChange={value => { open = value }} title="Jump to">
         <CommandInput placeholder="Destination" />
         <CommandList>
-          <CommandItem value="profile" onSelect={value => { selected = value }}>Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
+          <CommandItem value="profile" data-checked="true" onSelect={value => { selected = value }}>Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
         </CommandList>
       </CommandDialog>
     </div>
