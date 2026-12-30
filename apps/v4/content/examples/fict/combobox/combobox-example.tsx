@@ -1124,7 +1124,7 @@ function ComboboxWithOtherInputs() {
         </ComboboxContent>
       </Combobox>
       <Select>
-        <SelectTrigger class="w-52">
+        <SelectTrigger aria-label="Framework" class="w-52">
           <SelectValue placeholder="Select a framework" />
         </SelectTrigger>
         <SelectContent>

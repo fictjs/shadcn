@@ -199,7 +199,7 @@ function ButtonGroupWithSelect() {
         <Label for="amount">Amount</Label>
         <ButtonGroup>
           <Select value={currency} onValueChange={setCurrency}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Currency">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="start">

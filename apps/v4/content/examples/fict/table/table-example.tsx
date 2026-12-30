@@ -333,7 +333,7 @@ function TableWithSelect() {
             <TableCell class="font-medium">Design homepage</TableCell>
             <TableCell>
               <Select defaultValue="sarah">
-                <SelectTrigger class="w-40" size="sm">
+                <SelectTrigger aria-label="Assignee for Design homepage" class="w-40" size="sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -352,7 +352,7 @@ function TableWithSelect() {
             <TableCell class="font-medium">Implement API</TableCell>
             <TableCell>
               <Select defaultValue="marcus">
-                <SelectTrigger class="w-40" size="sm">
+                <SelectTrigger aria-label="Assignee for Implement API" class="w-40" size="sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -371,7 +371,7 @@ function TableWithSelect() {
             <TableCell class="font-medium">Write tests</TableCell>
             <TableCell>
               <Select defaultValue="emily">
-                <SelectTrigger class="w-40" size="sm">
+                <SelectTrigger aria-label="Assignee for Write tests" class="w-40" size="sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

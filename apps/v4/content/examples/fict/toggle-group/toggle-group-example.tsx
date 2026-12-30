@@ -256,7 +256,7 @@ function ToggleGroupWithInputAndSelect() {
       <div class="flex items-center gap-2">
         <Input type="search" placeholder="Search..." class="flex-1" />
         <Select defaultValue="all">
-          <SelectTrigger class="w-32">
+          <SelectTrigger aria-label="Filter by status" class="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

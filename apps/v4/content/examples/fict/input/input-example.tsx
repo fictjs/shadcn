@@ -126,7 +126,7 @@ function InputWithSelect() {
       <div class="flex w-full gap-2">
         <Input type="text" placeholder="Enter amount" class="flex-1" />
         <Select defaultValue="usd">
-          <SelectTrigger class="w-32">
+          <SelectTrigger aria-label="Currency" class="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
