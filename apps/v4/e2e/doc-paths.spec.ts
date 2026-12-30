@@ -79,3 +79,19 @@ test("RTL template guides connect the project, document and font settings", asyn
     expect(content).toContain("#choose-fonts")
   }
 })
+
+test("the first project guide uses the installed block path and export", async ({ page, request }) => {
+  await page.goto("/docs/installation")
+  await page.getByRole("link", { name: "build your first card", exact: true }).click()
+  await expect(page).toHaveURL(/\/docs\/new$/)
+  const article = page.locator("article")
+  await expect(article).toContainText("fictcn add button card")
+  const block = await (await request.get("/r/fict/login-03.json")).json()
+  const { path, content } = block.files[0]
+  const moduleName = path.replace(/^src\//, "@/").replace(/\.tsx$/, "")
+  const component = content.match(/export function (\w+)/)?.[1]
+  expect(component).toBeTruthy()
+  const statement = "import { " + component + " } from '" + moduleName + "'"
+  await expect(article).toContainText(statement)
+  expect(await (await request.get("/docs/new.md")).text()).toContain(statement)
+})

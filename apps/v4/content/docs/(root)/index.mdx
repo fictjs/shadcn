@@ -7,9 +7,12 @@ This project brings the shadcn source-distribution model to Fict. Components are
 
 ## Quick start
 
+Follow [Installation](/docs/installation) to set up the source CLI for the upcoming release or add components to an existing project with the published CLI. For a new app, run the following commands after setting up `fictcn`.
+
 ```bash
-npx @fictjs/shadcn@latest init
-npx @fictjs/shadcn@latest add button dialog
+fictcn init --template vite --name studio --preset nova button-demo
+cd studio
+pnpm dev
 ```
 
-Browse the [Fict component catalog](/docs/components/fict/button) or continue with [installation](/docs/installation).
+[Build your first card](/docs/new), browse the [Fict component catalog](/docs/components/fict/button) or try a [complete example](/examples/tasks).

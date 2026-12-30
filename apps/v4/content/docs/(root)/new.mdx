@@ -1,0 +1,67 @@
+---
+title: Your first project
+description: Add an interactive card, inspect the generated source and try a complete login block.
+---
+
+Start with the [Vite starter](/docs/installation/vite). Keep the terminal where you set up the [source CLI](/docs/installation#use-the-source-cli) open and change into the app directory. Run `pnpm dev` in a second terminal to see your edits.
+
+## Add a card
+
+```bash
+fictcn add button card
+fictcn docs button card
+```
+
+The first command writes editable files into `src/components/ui`. The second prints links to guides, registry sources and examples. Replace `src/App.tsx` with this component. For [Kit](/docs/installation/kit) and [Static Kit](/docs/installation/start), use `src/routes/index.tsx` and change the import prefix from `@/` to `~/`.
+
+```tsx
+import { $state } from 'fict'
+import { Button } from '@/components/ui/button'
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+
+export default function App() {
+  let pinned = $state(false)
+  return (
+    <Card class="mx-auto mt-10 max-w-sm">
+      <CardHeader>
+        <CardTitle>Reading list</CardTitle>
+        <CardDescription>Keep this list within reach while you work.</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button aria-pressed={pinned} onClick={() => { pinned = !pinned }}>
+          {pinned ? 'Unpin list' : 'Pin list'}
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+```
+
+Press Tab to reach the button. Space toggles its label and pressed state. To give one card a different appearance, change the classes here. To change every card, edit `src/components/ui/card.tsx`. Run `fictcn diff card` to see how it differs from the registry.
+
+## Try a block
+
+Browse [Blocks](/blocks) for complete compositions. Inspect the files before installing the login form.
+
+```bash
+fictcn add login-03 --dry-run
+fictcn add login-03
+```
+
+To try the block, replace the previous example with the following code.
+
+```tsx
+import { Login03Block } from '@/components/blocks/login-03'
+
+export default function App() {
+  return <Login03Block />
+}
+```
+
+This is a UI example. Connect the block's `onSubmit` and `onAction` callbacks to your authentication flow before using it in an application.
+
+## Choose a design
+
+Compare presets in [Create](/create). Review a proposed change with `fictcn apply mira --dry-run`, then run `fictcn apply mira --only theme` to apply just the palette and related theme settings. [Theming](/docs/theming) explains how to keep the same fonts and component styles.
+
+Run `fictcn doctor`, `pnpm typecheck` and `pnpm build` before sharing your work. See the [JavaScript guide](/docs/javascript) for JSX projects and [monorepos](/docs/monorepo) for shared components.

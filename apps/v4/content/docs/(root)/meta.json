@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "new",
     "javascript",
     "monorepo",
     "fictcn-json",
