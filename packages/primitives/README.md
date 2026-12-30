@@ -13,6 +13,28 @@ inside `Provider`. Give the viewport a bounded height and vertical overflow.
 Use stable, unique `messageId` values for visibility, jumps and prepend
 preservation. Mark the first message in each turn with `scrollAnchor`.
 
+```tsx
+import { MessageScroller as Chat } from '@fictjs/shadcn-primitives/message-scroller'
+
+export function Transcript(props: { rows: { id: string; text: string; fromUser: boolean }[] }) {
+  return (
+    <Chat.Provider autoScroll>
+      <Chat.Root>
+        <Chat.Viewport style={{ height: '20rem', overflowY: 'auto' }}>
+          <Chat.Content>
+            {props.rows.map(row => (
+              <Chat.Item key={row.id} messageId={row.id} scrollAnchor={row.fromUser}>
+                {row.text}
+              </Chat.Item>
+            ))}
+          </Chat.Content>
+        </Chat.Viewport>
+      </Chat.Root>
+    </Chat.Provider>
+  )
+}
+```
+
 `defaultScrollPosition` defaults to `end`. Set it to `start` or `last-anchor`
 to restore a different initial view. With `autoScroll` enabled, the viewport
 follows replies until the reader leaves the end. `scrollEdgeThreshold`,
@@ -51,6 +73,35 @@ form. An `Input` accepts freeform answers. Use `multiple` to combine them with
 fixed choices. Only selected, enabled answers appear in native `FormData`.
 Optional items can be explicitly skipped. Use `Previous`, `Skip`, `Next` and
 `Submit` to navigate, and a native reset button to restore defaults.
+
+```tsx
+import { Questionnaire as Survey } from '@fictjs/shadcn-primitives/questionnaire'
+
+export function Schedule(props: { save: (values: FormData) => void }) {
+  const choices = [{ value: 'Daily' }, { value: 'Weekly' }]
+  return (
+    <Survey.Root items={[{ name: 'frequency', choices, required: true }]} shortcuts="letters"
+      onSubmit={event => {
+        event.preventDefault()
+        props.save(new FormData(event.currentTarget))
+      }}>
+      <Survey.Item name="frequency" required>
+        <Survey.Title>How often should we send updates?</Survey.Title>
+        <Survey.Choices>
+          {choices.map(option => (
+            <Survey.Choice key={option.value} value={option.value}>
+              <Survey.ChoiceInput />
+              <Survey.ChoiceLabel>{option.value}</Survey.ChoiceLabel>
+              <Survey.ChoiceShortcut />
+            </Survey.Choice>
+          ))}
+        </Survey.Choices>
+      </Survey.Item>
+      <Survey.Submit>Save</Survey.Submit>
+    </Survey.Root>
+  )
+}
+```
 
 ## Combobox
 
@@ -93,3 +144,16 @@ Read a snapshot with `queue.toasts()`. The callback passed to `subscribe` runs
 on changes and the returned function unsubscribes. Use `pause` and `resume`
 with a reason to keep hover and focus pauses independent. Call `dispose` when
 the owner is destroyed. The styled provider handles disposal of its own queue.
+
+## Other entry points
+
+Each import below is relative to `@fictjs/shadcn-primitives`.
+
+| Entry | Usage |
+| --- | --- |
+| `/command` | Register options with `createCommand().register` and call the returned cleanup when an option unmounts. Use `setQuery` to filter and `activeId()` for the highlighted option. |
+| `/drawer` | Call `resolveDrawerDrag(options, distance, elapsed)` with pixels and milliseconds. Positive distance moves toward the closing edge. A `null` result requests dismissal. |
+| `/qr-code` | Render `QRCode` with `value` and a descriptive `title`. The SVG includes a four-module quiet zone. |
+| `/render-element` | Use `renderElement(tag, props, state)` to render a default element, slot a supplied node or let a callback use the host props and state. |
+| `/resizable` | Use `createPanelGroup` for panel registration and resizing. Save and restore percentages with `api.getLayout()` and `api.setLayout(layout)`. |
+| `/sortable` | Supply visible row IDs and `onMove` to `useSortable`. Pass the same IDs to `moveItem` to preserve the positions of filtered rows. |
