@@ -115,12 +115,12 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
     themes: catalog.themes,
   }
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname === "/examples/cards") {
     return {
       kind: "home",
       status: 200,
       pathname,
-      pageTitle: withSiteTitle("The Foundation for your Design System"),
+      pageTitle: withSiteTitle(pathname === "/" ? "The Foundation for your Design System" : "Cards"),
       ...basePayload,
     }
   }

@@ -54,6 +54,7 @@ export function getStaticRoutes(): string[] {
     ...docAliases.keys(),
     ...route.docs.map((doc) => (doc.slug ? `/docs/${doc.slug}` : "/docs")),
     "/examples",
+    "/examples/cards",
     ...route.examplePages.map((example) => `/examples/${example.slug}`),
     "/charts",
     ...route.chartTypes.map((chartType) => `/charts/${chartType}`),

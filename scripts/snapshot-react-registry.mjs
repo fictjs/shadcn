@@ -110,6 +110,12 @@ if (!palettes.length) throw new Error('Missing v4 palettes')
 // The featured /examples routes sit outside the registries and are installed
 // as complete applications. The RTL page is itself a gallery of components.
 const routes = path.join(root, 'apps/v4/app/(app)/examples')
+// The landing page imports both content and decorative skeletons. Only
+// mounted, non-skeleton cards participate in the interactive comparison.
+const home = path.join(routes, '../(root)/cards/index.tsx')
+const homeCards = previewCards(home, readFileSync(home, 'utf8'), specifier =>
+  /^\.\/[\w-]+$/.test(specifier) || specifier.startsWith('@/examples/'))
+if (!homeCards.length) throw new Error('Missing landing page cards')
 const showcases = readdirSync(routes).filter(name => existsSync(path.join(routes, name, 'page.tsx'))).sort()
 const rtlGallery = readdirSync(path.join(routes, 'rtl/components'))
   .filter(file => file !== 'index.tsx' && file.endsWith('.tsx'))
@@ -174,6 +180,7 @@ const snapshot = {
   themes: [...themes].sort(),
   palettes,
   previews,
+  homeCards,
   showcases,
   rtlGallery,
   galleryIcons,

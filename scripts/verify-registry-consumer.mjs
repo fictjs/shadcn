@@ -299,6 +299,7 @@ async function prepareConsumer() {
     write(`src/examples/${alias}${extension}`, `export { ${component} as default } from '@/components/blocks/${name}'\n`)
   }
   stdout.write(`Installed ${blocks.length} standalone Fict blocks.\n`)
+  writeFixture('registry-home-cards', readFileSync(path.join(root, 'apps/v4/preview/scaffold/src/home-cards.tsx'), 'utf8'))
   const fixtures = path.join(root, 'scripts/fixtures')
   for (const file of readdirSync(fixtures).filter(file => /^registry-.*\.tsx$/.test(file))) {
     writeFixture(path.basename(file, '.tsx'), readFileSync(path.join(fixtures, file), 'utf8'))

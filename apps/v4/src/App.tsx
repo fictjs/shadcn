@@ -1107,7 +1107,7 @@ function CreatePage() {
 }
 
 function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThemeChange: (themeName: string) => void }) {
-
+  const cards = untrack(() => props.route.pathname === "/examples/cards")
   return (
     <section class="stack-gap">
       <div class="home-hero-card route-page-header container">
@@ -1129,9 +1129,11 @@ function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThem
 
       <div class="route-nav-row container">
         <nav class="section-nav" aria-label="Home examples navigation">
-          <a class="section-nav-link-active" href={withSiteBasePath("/")}>
+          <a class={cards ? "" : "section-nav-link-active"} href={withSiteBasePath("/")}>
             Examples
           </a>
+          <a class={cards ? "section-nav-link-active" : ""} aria-current={cards ? "page" : undefined}
+            href={withSiteBasePath("/examples/cards")}>Cards</a>
           {props.route.examplePages.map((showcase) => (
             <a key={showcase.slug} href={withSiteBasePath(`/examples/${showcase.slug}`)}>
               {showcase.title}
@@ -1143,23 +1145,28 @@ function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThem
       </div>
 
       <div class="home-preview-shell section-soft route-theme-container" data-theme-name={props.activeThemeName}>
-        <div class="container home-preview-container">
-          <section class="home-mobile-preview">
-            <figure class="example-preview-card home-mobile-preview-card">
-              <ColorModeImage
-                lightSrc="/r/styles/new-york-v4/dashboard-01-light.png"
-                darkSrc="/r/styles/new-york-v4/dashboard-01-dark.png"
-                alt="Dashboard"
-              />
-            </figure>
-          </section>
+        {cards ? (
+          <iframe class="home-cards-frame" title="Interactive cards" data-registry-item="home-cards"
+            data-fit-content="true" src={registryPreviewUrl("home-cards", "block")} />
+        ) : (
+          <div class="container home-preview-container">
+            <section class="home-mobile-preview">
+              <figure class="example-preview-card home-mobile-preview-card">
+                <ColorModeImage
+                  lightSrc="/r/styles/new-york-v4/dashboard-01-light.png"
+                  darkSrc="/r/styles/new-york-v4/dashboard-01-dark.png"
+                  alt="Dashboard"
+                />
+              </figure>
+            </section>
 
-          <section class="home-examples-root">
-            <div class="home-theme-container">
-              <ExamplesRootPreview />
-            </div>
-          </section>
-        </div>
+            <section class="home-examples-root">
+              <div class="home-theme-container">
+                <ExamplesRootPreview />
+              </div>
+            </section>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -6637,6 +6644,7 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
           <a class={props.route.exampleSlug === null ? "section-nav-link-active" : ""} href={withSiteBasePath("/")}>
             Examples
           </a>
+          <a href={withSiteBasePath("/examples/cards")}>Cards</a>
           {routeSnapshot.examplePages.map((showcase) => (
             <a
               key={showcase.slug}

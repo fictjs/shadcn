@@ -2755,6 +2755,24 @@
       "SimpleChat"
     ]
   },
+  "homeCards": [
+    "AccountAccess",
+    "AnalyticsCard",
+    "ClaimableBalance",
+    "ContributionHistory",
+    "DividendIncome",
+    "EmptyDistributeTrack",
+    "MessageScrollerDemo",
+    "NewMilestone",
+    "NotificationSettings",
+    "Payments",
+    "PayoutThreshold",
+    "PowerUsage",
+    "QrConnect",
+    "SavingsTargets",
+    "SidebarNav",
+    "UIElements"
+  ],
   "showcases": [
     "authentication",
     "dashboard",

@@ -64,6 +64,13 @@ export function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] 
     keywords: "examples live dashboard tasks playground authentication rtl",
   })
   pushEntry({
+    href: "/examples/cards",
+    title: "Cards",
+    kind: "Example",
+    description: "Try the responsive card gallery, with payments, analytics and a message scroller.",
+    keywords: "cards home dashboard chat controls notifications savings",
+  })
+  pushEntry({
     href: "/charts/area",
     title: "Charts",
     kind: "Page",

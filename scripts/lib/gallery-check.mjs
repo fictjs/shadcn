@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { URL } from 'node:url'
 import { expect } from '@playwright/test'
 
-const { galleries, previews } = JSON.parse(readFileSync(new URL('../../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
+const { galleries, previews, homeCards } = JSON.parse(readFileSync(new URL('../../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 
 const catalog = JSON.parse(readFileSync(new URL('../../apps/v4/registry/create-items.json', import.meta.url), 'utf8'))
 const demos = new Set([
@@ -48,7 +48,11 @@ async function checkAccessibleControls(page, name) {
 }
 
 export async function checkMountedGallery(page, name) {
-  if (demos.has(name)) await checkAccessibleControls(page, name)
+  if (demos.has(name) || name === 'registry-home-cards') await checkAccessibleControls(page, name)
+  if (name === 'registry-home-cards') {
+    const cards = page.locator('[data-slot=home-cards] [data-preview]')
+    expect(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.preview).sort())).toEqual(homeCards)
+  }
   if (!galleries[name]) return
   const titles = await page.locator('#app [data-slot=example]').evaluateAll(nodes =>
     nodes.map(node => node.firstElementChild?.textContent.trim()))

@@ -13,6 +13,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 65 blocks and 70 charts | Current and legacy names, chart families and the cards in three preview layouts |
 | 752 distinct examples | Installable manifests for the union of the source and documentation example directories |
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
+| 16 landing page cards | The Cards link on the Fict home page opens `/examples/cards`. It shares the installed `preview-02` cards and message scroller demo. Narrow layouts keep all the cards available. |
 | 5 featured applications | Authentication, Dashboard, Playground, RTL and Tasks, including 16 RTL demonstrations |
 | 3 legacy themes and 24 v4 palettes | Registry names and color data, including light and dark modes |
 | 24 CLI command paths and aliases | The installed executable recognizes each command and its documented option names, with 49 distinct long and short flags |

@@ -3,7 +3,7 @@ import { argv, stdout } from 'node:process'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
 import { documentIconNames, renderedIconKeys } from './lib/gallery-icons.mjs'
-import { compoundMembers, galleryTitles, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
+import { compoundMembers, galleryTitles, jsxTags, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 const modules = new Map()
@@ -46,6 +46,11 @@ for (const [id, names] of Object.entries(reference.slots)) {
   for (const name of names) if (!slots.get(id)?.has(name)) missing.push(`Missing slot ${id}[data-slot=${name}]`)
 }
 for (const name of [...reference.blocks, ...reference.legacyBlocks, ...reference.charts]) if (!blocks.has(name)) missing.push(`Missing block ${name}`)
+const home = new URL('../apps/v4/preview/scaffold/src/home-cards.tsx', import.meta.url)
+const homeTags = jsxTags(home.pathname, readFileSync(home, 'utf8'))
+for (const name of reference.homeCards) {
+  if (!homeTags.has(name)) missing.push(`Missing home card ${name}`)
+}
 for (const slug of reference.showcases) {
   const name = slug + '-01'
   if (!blocks.has(name)) missing.push(`Missing showcase block ${name}`)
@@ -106,6 +111,6 @@ for (const [name, icons] of Object.entries(reference.docsIcons)) {
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps and ${reference.rtlGallery.length} RTL cases, ${Object.keys(reference.packageExports).length} public package entry points\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps, ${reference.homeCards.length} home cards and ${reference.rtlGallery.length} RTL cases, ${Object.keys(reference.packageExports).length} public package entry points\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)
