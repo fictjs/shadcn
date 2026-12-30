@@ -69,4 +69,6 @@ export default function Projects() {
 ## API Reference
 
 - Provide a stable string or number `id` for each row. `columns` defines the key, header and optional `cell` renderer.
+- Pass a string or a function returning a Fict node to `header`. Use `sortDirection` to expose `ascending`, `descending` or `none` on sortable column headers.
+- `isRowSelected(row)` marks selected rows with `data-state="selected"`. Keep selection in your application or table model so it survives sorting and filtering.
 - `emptyText` fills the table when no rows match. For sorting and pagination, see [useTable](/docs/components/fict/use-table).

@@ -166,7 +166,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '$
 
 export interface DataTableColumn<Row extends Record<string, unknown>> {
   key: keyof Row | string
-  header: string
+  header: string | (() => FictNode)
+  sortDirection?: 'ascending' | 'descending' | 'none'
   class?: string
   cell?: (row: Row) => FictNode
 }
@@ -174,6 +175,7 @@ export interface DataTableColumn<Row extends Record<string, unknown>> {
 export interface DataTableProps<Row extends Record<string, unknown>> {
   data: Row[]
   columns: DataTableColumn<Row>[]
+  isRowSelected?: (row: Row) => boolean
   emptyText?: string
   class?: string
   className?: string
@@ -185,7 +187,7 @@ function readCellValue<Row extends Record<string, unknown>>(row: Row, key: keyof
 }
 
 export function DataTable<Row extends Record<string, unknown>>(props: DataTableProps<Row>) {
-  const { data, columns, emptyText = 'No rows found.', class: classProp, className = classProp } = props
+  const { data, columns, isRowSelected, emptyText = 'No rows found.', class: classProp, className = classProp } = props
 
   return (
     <div class={cn('w-full overflow-x-auto rounded-lg border', className)}>
@@ -193,14 +195,17 @@ export function DataTable<Row extends Record<string, unknown>>(props: DataTableP
         <TableHeader>
           <TableRow>
             {columns.map(column => (
-              <TableHead key={String(column.key)} class={column.class}>{column.header}</TableHead>
+              <TableHead key={String(column.key)} class={column.class} aria-sort={column.sortDirection}>
+                {typeof column.header === 'function' ? column.header() : column.header}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
         <TableBody>
           {data.length > 0 ? (
             data.map((row, index) => (
-              <TableRow key={typeof row.id === 'string' || typeof row.id === 'number' ? row.id : index}>
+              <TableRow key={typeof row.id === 'string' || typeof row.id === 'number' ? row.id : index}
+                data-state={isRowSelected?.(row) ? 'selected' : undefined}>
                 {columns.map(column => (
                   <TableCell key={String(column.key)} class={column.class}>{column.cell ? column.cell(row) : readCellValue(row, column.key)}</TableCell>
                 ))}
