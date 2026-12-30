@@ -3,7 +3,7 @@ import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
 import { useOverlayOwners } from '@fictjs/shadcn-primitives/overlay-branches'
-import { resolvePlacement, resolveSide, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
+import { overlayPosition, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
@@ -446,8 +446,8 @@ export function SelectPopover(props: ContentProps) {
   const display = useContext(DisplayContext)
   const direction = useDirection()
   const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
-  const located = () => resolvePlacement(placement, props.dir ?? direction())
-  const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side)) ? 'item-aligned' : 'popper')
+  const located = overlayPosition({ placement, offset, crossOffset }, side, props.dir ?? direction(), 4, props, { align: 'start' })
+  const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side && offset == null && crossOffset == null)) ? 'item-aligned' : 'popper')
   return ready() ? (
     <ViewportContext.Provider value={viewport}>
       <SelectPrimitive.Portal container={container}>
@@ -462,11 +462,11 @@ export function SelectPopover(props: ContentProps) {
           )}
           data-align-trigger={layout() === 'item-aligned'}
           position={layout()}
-          dir={placement ? props.dir ?? direction() : undefined}
-          side={resolveSide(side, props.dir ?? direction()) ?? located().side ?? 'bottom'}
-          align={located().align ?? 'start'}
-          sideOffset={offset ?? 4}
-          alignOffset={crossOffset ?? 0}
+          dir={located.dir}
+          side={located.side ?? 'bottom'}
+          align={located.align ?? 'start'}
+          sideOffset={located.sideOffset}
+          alignOffset={located.alignOffset ?? 0}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
             if (event.defaultPrevented) return
@@ -480,7 +480,7 @@ export function SelectPopover(props: ContentProps) {
               target.focus({ preventScroll: target === viewport.searchInput.current })
             }
           }}
-          {...rest}
+          {...rest} {...located.adjustment}
         >
           {children}
         </SelectPrimitive.Content>
@@ -518,9 +518,12 @@ export function SelectList(props: Parameters<typeof SelectPrimitive.Viewport>[0]
 }
 
 export function SelectContent(props: ContentProps) {
-  const { children, ...rest } = props
+  const { children, placement, ...rest } = props
+  // Aria's shorthand content centers the list. The lower-level SelectPopover
+  // aligns at the start edge. Leave the item-aligned default alone otherwise.
+  const defaultPlacement = !props.side && (props.offset != null || props.crossOffset != null) ? 'bottom' : undefined
   return (
-    <SelectPopover {...rest}>
+    <SelectPopover placement={placement ?? defaultPlacement} {...rest}>
       <SelectScrollUpButton />
       <SelectList>{children}</SelectList>
       <SelectScrollDownButton />

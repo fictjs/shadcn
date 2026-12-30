@@ -12,6 +12,18 @@ export default function LogicalPlacement() {
             <SelectItem value="a">Apple</SelectItem>
           </SelectContent>
         </Select>
+        <Select>
+          <SelectTrigger aria-label="Edge" style={{ width: '160px' }}><SelectValue placeholder="Edge" /></SelectTrigger>
+          <SelectContent placement="bottom end" crossOffset={-14} avoidCollisions={false}>
+            <SelectItem value="a">Apricot</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select>
+          <SelectTrigger aria-label="Centered" style={{ width: '160px' }}><SelectValue placeholder="Centered" /></SelectTrigger>
+          <SelectContent offset={8} crossOffset={12} avoidCollisions={false}>
+            <SelectItem value="b">Banana</SelectItem>
+          </SelectContent>
+        </Select>
         <Combobox aria-label="Destination">
           <ComboboxInput />
           <ComboboxContent placement="end bottom" offset={9} avoidCollisions={false}>
