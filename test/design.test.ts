@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { THEMES } from '../apps/v4/registry/themes'
 import {
-  configureDesign, designCss, designFonts, designVariables, validateDesign,
+  configureDesign, designCss, designFonts, designSheet, designVariables, validateDesign,
 } from '../packages/styles/src/design'
 import { defaultPresets, presetValues } from '../packages/styles/src/preset'
 
@@ -39,6 +39,21 @@ describe('component design settings', () => {
     }
     expect(designVariables({ radius: 'none' }, THEMES, 'light')).toEqual({ '--radius': '0' })
     expect(designVariables({ radius: 'default' }, THEMES, 'light')).toEqual({})
+  })
+
+  it('exposes the same ordered declarations for registry exports and local preset CSS', () => {
+    const design = { font: 'inter', menuColor: 'inverted-translucent', baseColor: 'stone', pointer: true } as const
+    const { light, dark, rules } = designSheet(design, THEMES)
+    expect(light['--font-heading']).toBe(light['--font-sans'])
+    expect(dark['--fictcn-background']).toBe(theme('stone').cssVars.dark.background)
+    const css = designCss(design, THEMES)
+    let index = -1
+    for (const [selector, declarations] of rules) {
+      index = css.indexOf(selector + ' {', index + 1)
+      expect(index).toBeGreaterThan(-1)
+      const body = css.slice(index, css.indexOf('}', index))
+      for (const [name, value] of Object.entries(declarations)) expect(body).toContain(name + ': ' + value + ';')
+    }
   })
 
   it('keeps heading fallback, menus, direction and pointer options opt-in', () => {

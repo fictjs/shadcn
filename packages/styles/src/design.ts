@@ -104,7 +104,7 @@ export const radiusScale = {
   sm: 0.6, md: 0.8, lg: 1, xl: 1.4, '2xl': 1.8, '3xl': 2.2, '4xl': 2.6,
 } as const
 
-export function designCss(design: Design, themes: readonly Palette[]): string {
+export function designSheet(design: Design, themes: readonly Palette[]) {
   validateDesign(design)
   const light = designVariables(design, themes, 'light')
   const dark = designVariables(design, themes, 'dark')
@@ -115,26 +115,41 @@ export function designCss(design: Design, themes: readonly Palette[]): string {
     light['--font-' + body.type] = body.family
   }
   if (heading || body) light['--font-heading'] = heading?.family ?? body!.family
-  const sections = [
-    declarations(':root', light),
-    declarations('.dark', dark),
-    body && `body { font-family: ${body.family}; }`,
-    (heading || body) && ':where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$="-title"]) { font-family: var(--font-heading); }',
-    design.pointer && 'button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }',
-    design.rtl && ':root:not([dir]) { direction: rtl; }',
-  ]
+  const rules: [string, Record<string, string>][] = []
+  if (body) rules.push(['body', { 'font-family': body.family }])
+  if (heading || body) {
+    rules.push([':where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$="-title"])', { 'font-family': 'var(--font-heading)' }])
+  }
+  if (design.pointer) rules.push(['button:not(:disabled), [role="button"]:not(:disabled)', { cursor: 'pointer' }])
+  if (design.rtl) rules.push([':root:not([dir])', { direction: 'rtl' }])
   if (design.menuColor?.startsWith('inverted')) {
     // Upstream applies the dark palette to inverted surfaces, including in a dark document.
     const colors = designVariables({ ...design, baseColor: design.baseColor ?? 'neutral' }, themes, 'dark')
-    sections.push(declarations(menuSelector, Object.fromEntries(
+    rules.push([menuSelector, Object.fromEntries(
       Object.entries(colors).filter(([key]) => /^--(?:fictcn-)?(?:popover|background|foreground|border|accent|muted|primary|ring|input|destructive|secondary)/.test(key)),
-    )))
+    )])
   }
   if (design.menuColor?.endsWith('translucent')) {
-    sections.push(`${menuSelector} {
-  background-color: color-mix(in oklab, var(--fictcn-popover, hsl(var(--popover))) 70%, transparent);
-  backdrop-filter: blur(40px) saturate(1.5);
-}`)
+    rules.push([menuSelector, {
+      'background-color': 'color-mix(in oklab, var(--fictcn-popover, hsl(var(--popover))) 70%, transparent)',
+      'backdrop-filter': 'blur(40px) saturate(1.5)',
+    }])
+  }
+  return { light, dark, rules }
+}
+
+// Preserve the original byte layout: the CLI checks these sections before
+// replacing them so a formatting change can look like an edit by the user.
+export function designCss(design: Design, themes: readonly Palette[]): string {
+  const { light, dark, rules } = designSheet(design, themes)
+  const sections = [declarations(':root', light), declarations('.dark', dark)]
+  for (const [selector, values] of rules) {
+    if (selector === menuSelector) {
+      sections.push(declarations(selector, values))
+    } else {
+      const body = Object.entries(values).map(([key, value]) => `${key}: ${value};`).join(' ')
+      sections.push(`${selector} { ${body} }`)
+    }
   }
   return sections.filter(Boolean).join('\n\n')
 }
