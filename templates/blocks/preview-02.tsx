@@ -123,7 +123,7 @@ function TransferFunds() {
   )
 }
 
-function Notifications() {
+function NotificationSettings() {
   const topics = ['New releases', 'Upcoming payments', 'Quarterly reports']
   const selected = createSignal([topics[0]])
   function topicChecked(topic: string) { return () => selected().includes(topic) }
@@ -185,18 +185,9 @@ function Portfolio() {
     { ticker: 'SEA', name: 'All markets', group: 'ETFs' },
     { ticker: 'VUE', name: 'City views', group: 'REITs' },
   ]
-  const section = createSignal('Overview')
   return (
     <>
-      <Tile name="SidebarNav" title="Workspace">
-        <nav class="grid gap-1" aria-label="Portfolio">
-          {['Overview', 'Planning', 'Account', 'Support'].map(item => (
-            <Button key={item} variant={section() === item ? 'secondary' : 'ghost'}
-              aria-current={section() === item ? 'page' : undefined}
-              class="justify-start" onClick={() => section(item)}>{item}</Button>
-          ))}
-        </nav>
-      </Tile>
+      <SidebarNav />
       <Tile name="ReleaseCatalog" title="Explore investments">
         <div class="flex flex-wrap gap-1">
           {['All', 'Stocks', 'ETFs', 'REITs'].map(group => (
@@ -212,21 +203,130 @@ function Portfolio() {
   )
 }
 
-export function Preview02Block() {
-  const syncing = createSignal(true)
+function AccountAccess() {
+  return (
+    <Tile name="AccountAccess" title="Account access">
+      <ResponseForm submit="Update email" confirmation="Demo email updated.">
+        <Input type="email" aria-label="Email address" placeholder="you@example.com" required />
+      </ResponseForm>
+    </Tile>
+  )
+}
+
+function ClaimableBalance() {
   const claimed = createSignal(false)
-  const reveal = createSignal(false)
+  return (
+    <Tile name="ClaimableBalance" title="Claimable balance">
+      <strong class="text-3xl tracking-tight">{claimed() ? '$0.00' : '$384.29'}</strong>
+      <Button disabled={claimed()} onClick={() => claimed(true)}>{claimed() ? 'Claim queued (demo)' : 'Claim balance'}</Button>
+    </Tile>
+  )
+}
+
+function ContributionHistory() {
+  return (
+    <Metric name="ContributionHistory" title="Contribution history" summary="$8,425" kind="bar" samples={[460, 845, 630, 1230, 1010, 1640]} />
+  )
+}
+
+function DividendIncome() {
+  return (
+    <Metric name="DividendIncome" title="Q2 dividend income" summary="$1,248.00" kind="area" samples={[20, 60, 40, 80, 50, 120, 110, 140]} />
+  )
+}
+
+function EmptyDistributeTrack() {
+  return (
+    <Starter name="EmptyDistributeTrack" title="Distribute track" description="Publish your first track to streaming services."
+      action="Create release" hint="Add your master audio and cover art to prepare a release." />
+  )
+}
+
+function NewMilestone() {
+  return (
+    <Tile name="NewMilestone" title="Set a new milestone">
+      <ResponseForm submit="Create milestone" confirmation="Milestone added to preview.">
+        <Input aria-label="Goal name" placeholder="Goal name" required />
+        <Input aria-label="Target amount" placeholder="Target amount" type="number" min="1" required />
+        <DatePicker />
+      </ResponseForm>
+    </Tile>
+  )
+}
+
+function Payments() {
+  return (
+    <Tile name="Payments" title="Payments">
+      <Choices label="Account options" options={['Everyday debit', 'Travel card', 'Savings']} />
+      <Label class="flex justify-between">Automatic payments <Switch defaultChecked /></Label>
+    </Tile>
+  )
+}
+
+function PayoutThreshold() {
   const threshold = createSignal(250)
   return (
+    <Tile name="PayoutThreshold" title="Payout threshold">
+      <ResponseForm submit="Save threshold" confirmation="Preview threshold updated.">
+        <output>${threshold()}</output>
+        <Slider aria-label="Minimum payout" defaultValue={[250]} max={1000} step={25} onValueChange={values => threshold(values[0])} />
+        <Textarea aria-label="Payout notes" placeholder="Notes" />
+      </ResponseForm>
+    </Tile>
+  )
+}
+
+function PowerUsage() {
+  return (
+    <Metric name="PowerUsage" title="Power usage" summary="3.6 kW" kind="line" samples={[3, 2, 1, 3, 2, 4, 5, 2, 3.6]} />
+  )
+}
+
+function QrConnect() {
+  return (
+    <Tile name="QrConnect" title="Connect another device">
+      <QRCode value="https://fictjs.github.io/shadcn/" class="mx-auto" title="Open the Fict component library" size={168} />
+      <p class="text-center text-muted-foreground">Scan to open the component library.</p>
+    </Tile>
+  )
+}
+
+function SavingsTargets() {
+  return (
+    <Tile name="SavingsTargets" title="Savings targets">
+      {['First home', 'Travel fund', 'Solar panels'].map((name, index) => (
+        <div key={name} class="grid gap-2">
+          <span>{name} · {[42, 65, 88][index]}%</span><Progress aria-label={name} value={[42, 65, 88][index]} />
+        </div>
+      ))}
+    </Tile>
+  )
+}
+
+function SidebarNav() {
+  const section = createSignal('Overview')
+  return (
+    <Tile name="SidebarNav" title="Workspace">
+      <nav class="grid gap-1" aria-label="Portfolio">
+        {['Overview', 'Planning', 'Account', 'Support'].map(item => (
+          <Button key={item} variant={section() === item ? 'secondary' : 'ghost'}
+            aria-current={section() === item ? 'page' : undefined}
+            class="justify-start" onClick={() => section(item)}>{item}</Button>
+        ))}
+      </nav>
+    </Tile>
+  )
+}
+
+export function Preview02Block() {
+  const syncing = createSignal(true)
+  const reveal = createSignal(false)
+  return (
     <div data-slot="capture-target" class="columns-1 gap-4 bg-muted p-4 sm:columns-2 lg:columns-3 2xl:columns-4 dark:bg-background">
-      <Metric name="ContributionHistory" title="Contribution history" summary="$8,425" kind="bar" samples={[460, 845, 630, 1230, 1010, 1640]} />
-      <Starter name="EmptyDistributeTrack" title="Distribute track" description="Publish your first track to streaming services."
-        action="Create release" hint="Add your master audio and cover art to prepare a release." />
-      <Tile name="QrConnect" title="Connect another device">
-        <QRCode value="https://fictjs.github.io/shadcn/" class="mx-auto" title="Open the Fict component library" size={168} />
-        <p class="text-center text-muted-foreground">Scan to open the component library.</p>
-      </Tile>
-      <Metric name="DividendIncome" title="Q2 dividend income" summary="$1,248.00" kind="area" samples={[20, 60, 40, 80, 50, 120, 110, 140]} />
+      <ContributionHistory />
+      <EmptyDistributeTrack />
+      <QrConnect />
+      <DividendIncome />
       <Tile name="IndexInvesting" title="Dollar-cost averaging">
         <ResponseForm submit="Set schedule" confirmation="Schedule saved in this preview.">
           <Input type="number" min="1" aria-label="Investment in dollars" required placeholder="Amount" />
@@ -238,17 +338,8 @@ export function Preview02Block() {
         <output>{syncing() ? 'Syncing your accounts…' : 'Sync paused'}</output>
         <Button variant="outline" onClick={() => syncing(!syncing())}>{syncing() ? 'Cancel sync' : 'Resume sync'}</Button>
       </Tile>
-      <Tile name="PayoutThreshold" title="Payout threshold">
-        <ResponseForm submit="Save threshold" confirmation="Preview threshold updated.">
-          <output>${threshold()}</output>
-          <Slider aria-label="Minimum payout" defaultValue={[250]} max={1000} step={25} onValueChange={values => threshold(values[0])} />
-          <Textarea aria-label="Payout notes" placeholder="Notes" />
-        </ResponseForm>
-      </Tile>
-      <Tile name="ClaimableBalance" title="Claimable balance">
-        <strong class="text-3xl tracking-tight">{claimed() ? '$0.00' : '$384.29'}</strong>
-        <Button disabled={claimed()} onClick={() => claimed(true)}>{claimed() ? 'Claim queued (demo)' : 'Claim balance'}</Button>
-      </Tile>
+      <PayoutThreshold />
+      <ClaimableBalance />
       <Tile name="Preferences" title="Preferences">
         <ResponseForm submit="Save defaults" confirmation="Demo preferences saved.">
           <Choices label="Default currency" options={['USD', 'GBP', 'EUR', 'JPY']} />
@@ -257,13 +348,7 @@ export function Preview02Block() {
       </Tile>
       <Metric name="SavingsProgress" title="Savings progress" summary="68% of target" kind="radial" samples={[68]} />
       <HomeControls />
-      <Tile name="SavingsTargets" title="Savings targets">
-        {['First home', 'Travel fund', 'Solar panels'].map((name, index) => (
-          <div key={name} class="grid gap-2">
-            <span>{name} · {[42, 65, 88][index]}%</span><Progress aria-label={name} value={[42, 65, 88][index]} />
-          </div>
-        ))}
-      </Tile>
+      <SavingsTargets />
       <Ledger name="RecentTransactions" title="Recent transactions" entries={[
         ['Blue Bottle Coffee', '−$5.00', 'Oct 4 · Debit card'], ['Direct deposit', '+$450.00', 'Oct 3 · Transfer'],
         ['Train tickets', '−$62.00', 'Oct 1 · Travel'],
@@ -273,15 +358,8 @@ export function Preview02Block() {
         ['Where are my statements?', '+', 'Go to Account, then choose Statements.'],
         ['Can I pause transfers?', '+', 'Open your schedule and select Pause.'],
       ]} />
-      <Tile name="Payments" title="Payments">
-        <Choices label="Account options" options={['Everyday debit', 'Travel card', 'Savings']} />
-        <Label class="flex justify-between">Automatic payments <Switch defaultChecked /></Label>
-      </Tile>
-      <Tile name="AccountAccess" title="Account access">
-        <ResponseForm submit="Update email" confirmation="Demo email updated.">
-          <Input type="email" aria-label="Email address" placeholder="you@example.com" required />
-        </ResponseForm>
-      </Tile>
+      <Payments />
+      <AccountAccess />
       <Tile name="CardOverview" title="Card balance">
         <div class="grid gap-6 rounded-xl bg-primary p-5 text-primary-foreground">
           <strong class="text-2xl">$2,350.04</strong>
@@ -303,7 +381,7 @@ export function Preview02Block() {
           <Choices label="Receiving method" options={['Bank transfer', 'Check', 'Digital wallet']} />
         </ResponseForm>
       </Tile>
-      <Metric name="PowerUsage" title="Power usage" summary="3.6 kW" kind="line" samples={[3, 2, 1, 3, 2, 4, 5, 2, 3.6]} />
+      <PowerUsage />
       <Starter name="EmptyConnectBank" title="Connect bank" description="Start receiving payouts."
         action="Set up payouts" hint="Choose a receiving method in Payout preferences." />
       <Ledger name="UpcomingPayments" title="Upcoming payments" entries={[
@@ -313,13 +391,7 @@ export function Preview02Block() {
       <Metric name="StockPerformance" title="Stock performance" summary="+4.5%" kind="line" samples={[20, 32, 30, 54, 45, 62, 67, 60]} />
       <Starter name="EmptyExploreCatalog" title="Explore catalog" description="Discover assets for your portfolio."
         action="View catalog" hint="Use Explore investments to compare Stocks, ETFs and REITs." />
-      <Tile name="NewMilestone" title="Set a new milestone">
-        <ResponseForm submit="Create milestone" confirmation="Milestone added to preview.">
-          <Input aria-label="Goal name" placeholder="Goal name" required />
-          <Input aria-label="Target amount" placeholder="Target amount" type="number" min="1" required />
-          <DatePicker />
-        </ResponseForm>
-      </Tile>
+      <NewMilestone />
       <Tile name="SocialLinks" title="Social links">
         <ResponseForm submit="Save links" confirmation="Demo links saved.">
           <Input type="url" aria-label="Spotify artist URL" placeholder="Spotify artist URL" />
@@ -327,7 +399,24 @@ export function Preview02Block() {
           <Input type="url" aria-label="SoundCloud URL" placeholder="SoundCloud URL" />
         </ResponseForm>
       </Tile>
-      <Notifications />
+      <NotificationSettings />
     </div>
   )
+}
+
+// The website also composes these cards into its responsive showcase.
+export {
+  AccountAccess,
+  ClaimableBalance,
+  ContributionHistory,
+  DividendIncome,
+  EmptyDistributeTrack,
+  NewMilestone,
+  NotificationSettings,
+  Payments,
+  PayoutThreshold,
+  PowerUsage,
+  QrConnect,
+  SavingsTargets,
+  SidebarNav,
 }
