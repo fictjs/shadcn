@@ -66,6 +66,9 @@ importers:
       '@fictjs/floating-ui-dom':
         specifier: ^0.5.0
         version: 0.5.0(@fictjs/runtime@0.40.0)
+      '@fictjs/hooks':
+        specifier: 0.32.0
+        version: 0.32.0(@fictjs/runtime@0.40.0)
       '@fictjs/id':
         specifier: ^0.5.0
         version: 0.5.0(@fictjs/runtime@0.40.0)
@@ -1052,6 +1055,12 @@ packages:
     engines: {node: '>=22.13.0'}
     peerDependencies:
       '@fictjs/runtime': '>=0.40.0'
+
+  '@fictjs/hooks@0.32.0':
+    resolution: {integrity: sha512-VtGXBHohGFee9HizjF2dKkujOpHKSqhLIFBHdDhazYz/soAuWYbGjTrnvhDroZ+q2aQfzRBa78fobXW4XP2VQQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@fictjs/runtime': ^0.40.0
 
   '@fictjs/hover-card@0.5.0':
     resolution: {integrity: sha512-DtRDGn7b2xuh3J2II5fZMA0VHII7RfbKsnUk2zCpgzpodkmoCivE05vM/XFgZEeByCnNMuUBXDtvQ1IN04IYQg==}
@@ -4046,6 +4055,10 @@ snapshots:
       '@fictjs/primitive': 0.5.0(@fictjs/runtime@0.40.0)
       '@fictjs/runtime': 0.40.0
       '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
+
+  '@fictjs/hooks@0.32.0(@fictjs/runtime@0.40.0)':
+    dependencies:
+      '@fictjs/runtime': 0.40.0
 
   '@fictjs/hover-card@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:

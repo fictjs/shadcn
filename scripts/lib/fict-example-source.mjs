@@ -28,6 +28,7 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 // Only these exact external entry points are distributed in example source.
 const packages = new Map([
   ['@tanstack/table-core', '@tanstack/table-core@9.0.0'],
+  ['@fictjs/hooks', '@fictjs/hooks@0.32.0'],
   ['@fictjs/id', '@fictjs/id@^0.5.0'],
   ['@shadcn/helpers/ai-sdk', '@shadcn/helpers@0.3.0'],
   ['ai/ui', 'ai@7.1.22'],

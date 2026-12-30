@@ -17,4 +17,27 @@ export async function checkGalleryInputs(page, mount) {
   await page.getByRole('button', { name: 'Send', exact: true }).first().click()
   await expect(text).toHaveValue('')
   await expect(page.getByText('0/280 characters')).toBeVisible()
+
+  await mount('input-group-button')
+  const copy = page.getByRole('button', { name: 'Copy', exact: true })
+  await copy.click()
+  await expect(page.getByRole('status')).toHaveText('Copied')
+  expect(await page.evaluate(() => globalThis.navigator.clipboard.readText())).toBe(
+    await page.getByLabel('Profile URL').inputValue(),
+  )
+  try {
+    await page.evaluate(() => {
+      globalThis.navigator.clipboard.writeText = async () => { throw new Error('Clipboard unavailable') }
+    })
+    await copy.click()
+    await expect(page.getByRole('status')).toHaveText('Copy failed')
+  } finally {
+    await page.evaluate(() => { delete globalThis.navigator.clipboard.writeText })
+  }
+  const favorite = page.getByRole('button', { name: 'Favorite' })
+  await favorite.press('Space')
+  await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Connection info' }).press('Enter')
+  await expect(page.getByText('Your connection is not secure.')).toBeVisible()
+  await page.keyboard.press('Escape')
 }
