@@ -1,5 +1,5 @@
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -1021,6 +1021,47 @@ describe('remote registry support', () => {
     const result = await runAdd({ cwd, components: ['retry-file-button'], skipInstall: true })
     expect(result.added).toContain('retry-file-button')
     expect(fileRequests).toBe(2)
+  })
+
+  it('checks the destination of each redirect before reading registry files', async () => {
+    const calls: string[] = []
+    const other = await startCustomRegistryServer(servers, (request, response) => {
+      calls.push(request.url!)
+      response.end('export const bad = true')
+    })
+    const { registryUrl } = await startCustomRegistryServer(servers, (request, response) => {
+      if (request.url === '/registry/index.json') {
+        response.end(JSON.stringify(['local', 'remote'].map(name => ({
+          name, type: 'registry:ui', files: [{ path: name + '.tsx', type: 'registry:ui' }],
+        }))))
+        return
+      }
+      if (request.url === '/content') return response.end('export const ok = true')
+      response.writeHead(302, { Location: request.url?.includes('local') ? '/content' : other.registryUrl })
+      response.end()
+    })
+    const options = { registry: registryUrl, requireFiles: true }
+    await expect(loadRegistryDataset({ ...options, names: ['local'] })).resolves.toBeDefined()
+    await expect(loadRegistryDataset({ ...options, names: ['remote'] })).rejects.toThrow('Cross-origin')
+    expect(calls).toEqual([])
+  })
+
+  it.skipIf(process.platform === 'win32')('resolves symlinks before accepting referenced source files', async () => {
+    const root = await mkdtemp(path.join(tmpdir(), 'fictcn-file-references-'))
+    try {
+      const directory = path.join(root, 'registry')
+      const file = path.join(directory, 'index.json')
+      await mkdir(directory)
+      await writeFile(path.join(root, 'outside.tsx'), 'export const outside = true')
+      await symlink('../outside.tsx', path.join(directory, 'inside.tsx'))
+      await writeFile(file, JSON.stringify([{
+        name: 'row', type: 'registry:ui', files: [{ path: 'inside.tsx', target: '@ui/row.tsx' }],
+      }]))
+      const registry = pathToFileURL(file).href
+      await expect(loadRegistryDataset({ registry, requireFiles: true })).rejects.toThrow('escapes project root')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 
   it('fails fast when remote file references are unavailable', async () => {

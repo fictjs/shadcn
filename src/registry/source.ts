@@ -8,6 +8,7 @@ import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/
 import type { FictcnConfig } from '../core/types'
 import { fetchNamespace, loadNamespacedEntries } from './namespaces'
 import { assertPackageSpec } from '../core/dependency'
+import { resolvePathWithinRoot } from '../core/io'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
 import { DEFAULT_CONFIG } from '../core/constants'
@@ -244,7 +245,7 @@ async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryD
 
 async function fetchAndCacheRemoteRegistryEntries(url: string): Promise<RemoteRegistryEntry[]> {
   const entries = await fetchRemoteRegistryEntriesWithRetry(url)
-  remoteRegistryCache.set(url, {
+  if (!url.startsWith('file:')) remoteRegistryCache.set(url, {
     entries,
     expiresAt: Date.now() + REMOTE_REGISTRY_CACHE_TTL_MS,
   })
@@ -596,7 +597,7 @@ async function readRemoteRegistryFile(sourcePath: string, registryUrl: string): 
   }
 
   const content = await fetchRemoteFileContentWithRetry(fileUrl)
-  remoteRegistryFileCache.set(fileUrl, {
+  if (!fileUrl.startsWith('file:')) remoteRegistryFileCache.set(fileUrl, {
     content,
     expiresAt: Date.now() + REMOTE_REGISTRY_CACHE_TTL_MS,
   })
@@ -656,12 +657,18 @@ async function fetchRemoteTextOnce(url: string, accept: string): Promise<string>
   const timeoutId = setTimeout(() => controller.abort(), REMOTE_REGISTRY_TIMEOUT_MS)
 
   try {
-    const response = await fetch(url, {
-      headers: {
-        accept,
-      },
-      signal: controller.signal,
-    })
+    let location = parsed
+    let response: Response
+    for (let hop = 0; ; hop++) {
+      response = await fetch(location, { headers: { accept }, signal: controller.signal, redirect: 'manual' })
+      if (![301, 302, 303, 307, 308].includes(response.status)) break
+      await response.body?.cancel()
+      const destination = response.headers.get('location')
+      if (!destination || hop >= 5) throw new RegistryFetchError('Invalid or excessive registry redirects.')
+      location = new URL(destination, location)
+      assertSupportedRemoteFileProtocol(location)
+      assertRemoteFileAccessAllowed(location, parsed, 'redirect')
+    }
 
     if (!response.ok) {
       throw new RegistryFetchError(`Failed to fetch registry from ${url}: ${response.status} ${response.statusText}`, {
@@ -943,6 +950,7 @@ function assertRemoteFileAccessAllowed(url: URL, registryUrl: URL, sourcePath: s
   const candidatePath = fileURLToPath(url)
   const relative = path.relative(registryRootDir, candidatePath)
   if (relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative))) {
+    resolvePathWithinRoot(registryRootDir, candidatePath)
     return
   }
 
