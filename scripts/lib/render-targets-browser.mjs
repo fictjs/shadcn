@@ -23,5 +23,11 @@ export async function checkRenderTargets(page, mount, example) {
   await button('Enable').click()
   await counter.click()
   await expect(counter).toHaveText('Count 3')
+  const link = name => page.getByRole('link', { name, exact: true })
+  await expect(link('Release 3')).toHaveAttribute('href', '#releases')
+  await expect(link('Home')).toHaveAttribute('data-slot', 'breadcrumb-link')
+  await expect(link('Guide')).toHaveAttribute('data-variant', 'outline')
+  await page.getByText('Search', { exact: true }).click()
+  await expect(page.getByLabel('Search')).toBeFocused()
   await expect(page.locator('[nativebutton], [render], [aschild]')).toHaveCount(0)
 }

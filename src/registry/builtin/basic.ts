@@ -166,16 +166,23 @@ const badgeVariants = cva(
   },
 )
 
-export type BadgeProps = VariantProps<typeof badgeVariants> & (
-  | (JSX.IntrinsicElements['span'] & { asChild?: false })
-  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
-)
+${renderTarget}
 
+type DefaultBadgeProps = VariantProps<typeof badgeVariants> & (
+  | (JSX.IntrinsicElements['span'] & { asChild?: false })
+  | (Parameters<typeof Slot.Root>[0] & { asChild: true; render?: never })
+)
+type RenderBadgeProps = VariantProps<typeof badgeVariants> & Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & { asChild?: false }
+export type BadgeProps = DefaultBadgeProps | RenderBadgeProps
+
+export function Badge(props: DefaultBadgeProps): JSX.Element
+export function Badge(props: RenderBadgeProps): JSX.Element
+export function Badge(props: BadgeProps): JSX.Element
 export function Badge(props: BadgeProps) {
-  if (props.asChild) {
-    const { asChild, class: classProp, className = classProp, variant = 'default', ...rest } = props
+  if (props.asChild || 'render' in props) {
+    const { asChild, render, class: classProp, className = classProp, variant = 'default', ...rest } = props
     const classValue = cn(badgeVariants({ variant }), className)
-    return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest} />
+    return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
   }
 
   const { asChild, class: classProp, className = classProp, variant = 'default', ...rest } = props

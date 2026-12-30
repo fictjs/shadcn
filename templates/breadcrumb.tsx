@@ -2,6 +2,7 @@ import type { JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
 import { ChevronRightIcon, MoreHorizontalIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
+import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 
 type NavProps = JSX.IntrinsicElements['nav']
 type OlProps = JSX.IntrinsicElements['ol']
@@ -24,12 +25,12 @@ export function BreadcrumbItem(props: LiProps) {
   return <li data-slot='breadcrumb-item' class={cn('inline-flex items-center gap-1.5', 'cn-breadcrumb-item', className)} {...rest} />
 }
 
-export function BreadcrumbLink(props: AnchorProps & { asChild?: boolean }) {
-  const { asChild, class: classProp, className = classProp, ...rest } = props
+export function BreadcrumbLink(props: AnchorProps & RenderTarget & { asChild?: boolean }) {
+  const { asChild, render, class: classProp, className = classProp, ...rest } = props
   const styles = cn('transition-colors hover:text-foreground', 'cn-breadcrumb-link', className)
-  if (asChild) {
+  if (asChild || render != null) {
     const slotted = rest as Parameters<typeof Slot.Root>[0]
-    return <Slot.Root data-slot="breadcrumb-link" class={styles} {...slotted} />
+    return <Slot.Root data-slot="breadcrumb-link" class={styles} {...slotted}>{renderChild(render, () => props.children)}</Slot.Root>
   }
   return <a data-slot="breadcrumb-link" class={styles} {...rest} />
 }

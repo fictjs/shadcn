@@ -21,7 +21,7 @@ import chartSource from '../../../templates/chart.tsx?raw'
 import carouselPrimitive from '../../../packages/primitives/src/carousel.ts?raw'
 import carouselSource from '../../../templates/carousel.tsx?raw'
 import inputOtpSource from '../../../templates/input-otp.tsx?raw'
-import { componentSource, sourceFile } from './source-template'
+import { componentSource, renderTarget, sourceFile } from './source-template'
 import type { RegistryEntry, TemplateContext } from '../types'
 
 const EXPANDED_THEME_VERSION = '0.3.0'
@@ -112,6 +112,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 export const buttonGroupVariants = cva(
   'group/button-group inline-flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>input]:flex-1 [&>[data-slot=select-trigger]:not([class*="w-"])]:w-fit', {
   variants: {
@@ -147,10 +149,10 @@ export function ButtonGroup(props: ButtonGroupProps) {
   return <div role='group' data-slot='button-group' data-orientation={orientation} class={cn(buttonGroupVariants({ orientation, attached }), 'cn-button-group', className)} {...rest} />
 }
 
-export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & { asChild?: boolean }) {
-  const { class: classProp, className = classProp, asChild, ...rest } = props
+export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & RenderTarget & { asChild?: boolean }) {
+  const { class: classProp, className = classProp, asChild, render, ...rest } = props
   const styles = cn('flex items-center [&_svg]:pointer-events-none', 'cn-button-group-text gap-2 rounded-md border bg-muted px-3 text-sm font-medium', className)
-  if (asChild) return <Slot.Root data-slot='button-group-text' class={styles} {...rest} />
+  if (asChild || render != null) return <Slot.Root data-slot='button-group-text' class={styles} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
   return <div data-slot='button-group-text' class={styles} {...rest} />
 }
 
@@ -357,16 +359,18 @@ type DivProps = JSX.IntrinsicElements['div']
 type HeadingProps = JSX.IntrinsicElements['h4']
 type ParagraphProps = JSX.IntrinsicElements['p']
 
+${renderTarget}
+
 type ItemProps = {
   variant?: 'default' | 'outline' | 'muted'
   size?: 'default' | 'sm' | 'xs'
 } & (
-  | (DivProps & { asChild?: boolean; href?: never })
-  | (JSX.IntrinsicElements['a'] & { asChild?: false; href: string })
+  | (DivProps & RenderTarget & { asChild?: boolean; href?: never })
+  | (JSX.IntrinsicElements['a'] & { asChild?: false; href: string; render?: never })
 )
 
 export function Item(props: ItemProps) {
-  const { class: classProp, className = classProp, variant = 'default', size = 'default', asChild, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', asChild, render, ...rest } = props
   const classValue = cn(
     'group/item flex flex-wrap items-start gap-3',
     'cn-item rounded-lg',
@@ -382,7 +386,7 @@ export function Item(props: ItemProps) {
     return <a data-slot='item' data-variant={variant} data-size={size}
       class={cn('transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', classValue)} {...rest} />
   }
-  if (asChild) return <Slot.Root data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest} />
+  if (asChild || render != null) return <Slot.Root data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
   return <div data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest} />
 }
 

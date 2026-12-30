@@ -1,5 +1,10 @@
 import { createSignal } from 'fict/advanced'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { BreadcrumbLink } from '@/components/ui/breadcrumb'
+import { ButtonGroupText } from '@/components/ui/button-group'
+import { Label } from '@/components/ui/label'
+import { Item, ItemTitle } from '@/components/ui/item'
 
 export default function RenderTargets() {
   const count = createSignal(0)
@@ -16,6 +21,11 @@ export default function RenderTargets() {
         {locked() ? 'Enable' : 'Disable'}
       </Button>
       <Button render={<a href={'#item-' + count()} />} nativeButton={false}>Open {count()}</Button>
+      <Badge render={<a href="#releases" />}>Release {count()}</Badge>
+      <BreadcrumbLink render={<a href="#start">Home</a>} />
+      <ButtonGroupText render={<Label htmlFor="query" />}>Search</ButtonGroupText>
+      <input id="query" />
+      <Item variant="outline" render={<a href="#guide" />}><ItemTitle>Guide</ItemTitle></Item>
       <output>{log()}</output>
     </div>
   )
