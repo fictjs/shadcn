@@ -17,7 +17,7 @@ export async function checkChartBlocks(page, mount, example) {
     await expect(area.first()).toHaveAccessibleName(first)
     await expect(area.last()).toHaveAccessibleName('Jun 30, Mobile 400, Desktop 446')
     await area.last().focus()
-    await expect(page.getByRole('tooltip')).toContainText('Desktop446')
+    await expect(plot('area').locator('..').getByRole('tooltip')).toContainText('Desktop446')
     await area.last().press('Escape')
   }
   const firstBar = plot('bar').first().locator('[data-chart-point]').first()
@@ -46,8 +46,8 @@ export async function checkChartBlocks(page, mount, example) {
     if (kind === 'bar') await expect(bar).toHaveCSS('fill', 'rgb(37, 99, 235)')
     await expect(points.first()).toHaveAccessibleName('Apr 1, 2024, Mobile 150')
     await points.last().focus()
-    await expect(page.getByRole('tooltip')).toContainText('Jun 30, 2024')
-    await expect(page.getByRole('tooltip')).toContainText('Mobile400')
+    await expect(graph.locator('..').getByRole('tooltip')).toContainText('Jun 30, 2024')
+    await expect(graph.locator('..').getByRole('tooltip')).toContainText('Mobile400')
     await desktop.click()
     await expect(points.last()).toHaveAccessibleName('Jun 30, 2024, Desktop 446')
   }
@@ -79,7 +79,13 @@ export async function checkChartBlocks(page, mount, example) {
     await expect(single.locator('..').getByRole('tooltip')).toHaveCount(0)
   }
   await expect(plot('line').locator('rect[rx="1"]')).toHaveCount(6)
-  await plot('bar').last().locator('[data-chart-point]').first().focus()
-  await expect(page.getByRole('tooltip')).toContainText('2024-07-15 · 750 visits')
-  await expect(page.getByRole('tooltip')).toContainText('Swimming 300 visits')
+  const activity = plot('bar').last()
+  const tip = page.locator('[data-slot=chart-tooltip]').getByRole('tooltip')
+  await expect(tip).toContainText('Total 800 kcal')
+  const monday = activity.locator('[data-chart-point]').first()
+  await monday.focus()
+  await expect(tip).toContainText('Total 750 kcal')
+  await expect(tip).toContainText('Swimming 300 kcal')
+  await monday.press('Escape')
+  await expect(tip).toBeHidden()
 }

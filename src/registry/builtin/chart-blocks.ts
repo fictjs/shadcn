@@ -49,13 +49,14 @@ const plots: Record<string, Record<string, string>> = {
 }
 
 const tooltips: Record<string, string> = {
-  advanced: 'indicator="dashed" labelFormatter={formatTotal} formatter={formatValue}',
-  formatter: 'formatter={formatValue}',
+  advanced: 'hideLabel formatter={formatCalories}',
+  formatter: 'hideLabel formatter={formatCalories}',
+  icons: 'hideLabel',
   'indicator-line': 'indicator="line"',
   'indicator-none': 'hideIndicator',
-  'label-custom': 'label="Sessions" labelClass="text-primary"',
-  'label-formatter': 'labelFormatter={formatTotal}',
-  'label-none': 'hideLabel',
+  'label-custom': 'labelKey="activities" indicator="line"',
+  'label-formatter': 'labelFormatter={formatDate}',
+  'label-none': 'hideIndicator hideLabel',
 }
 
 function controls(kind: string) {
@@ -134,17 +135,32 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const tooltipProps = tooltips[variant] ?? ''
   if (hint) {
     imports.push('ChartTooltip', 'ChartTooltipContent')
-    if (tooltipProps.includes('formatTotal')) helpers.push(`function formatTotal(label: unknown, rows: readonly { value?: string | number }[]) {
-  return String(label) + ' · ' + rows.reduce((sum, row) => sum + Number(row.value), 0) + ' visits'
+    helpers.push(`const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' })
+const formatWeekday = (date: string) => weekday.format(new Date(date))`)
+    if (variant === 'label-formatter') helpers.push(`const fullDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const formatDate = (date: unknown) => fullDate.format(new Date(String(date)))`)
+    if (variant === 'formatter') helpers.push(`function formatCalories(value: string | number, name: string | number) {
+  return <span key={name} class="flex justify-between gap-4">{name} <strong>{value} kcal</strong></span>
 }`)
-    if (tooltipProps.includes('formatValue')) helpers.push(`function formatValue(value: string | number, name: string | number) {
-  return <span key={name} class="flex justify-between gap-4">{name} <strong>{value} visits</strong></span>
+    if (variant === 'advanced') helpers.push(`function formatCalories(value: string | number, name: string | number, item: { color?: string; payload?: Record<string, unknown> }, index: number) {
+  const total = Number(item.payload?.running) + Number(item.payload?.swimming)
+  return (
+    <div key={name} class="grid gap-2">
+      <span class="flex items-center gap-2">
+        <i aria-hidden="true" class="size-2.5 rounded-xs" style={{ backgroundColor: item.color }} />
+        {name} <strong class="ms-auto">{value} kcal</strong>
+      </span>
+      {index === 1 ? <span class="flex justify-between border-t pt-2">Total <strong>{total} kcal</strong></span> : null}
+    </div>
+  )
 }`)
   }
   const details = hint ? `
-          <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} />` : ''
+          <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} cursor={false} defaultIndex={1} />` : ''
   const legendItems = donuts ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
-  const series = byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
+  const activities = hint && variant === 'label-custom'
+  const series = hint ? ' axes="x" grid={false} tickFormatter={formatWeekday}' + (activities ? ' series={[{ key: "running" }, { key: "swimming" }]}' : '')
+    : byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
     : monthlyAxis ? ' tickFormatter={formatMonth}' : ''
   return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
 import { ${imports.join(', ')} } from '${context.uiImport('chart')}'${icons.length ? `
@@ -152,7 +168,7 @@ import { ${icons.join(', ')} } from '${context.aliasFor(context.config.libDir + 
 
 const data = ${data}
 const config = {
-${chartConfig(recipe)}
+${chartConfig(recipe)}${activities ? "\n  activities: { label: 'Activities' }," : ''}
 } satisfies ChartConfig
 ${helpers.length ? '\n' + helpers.join('\n\n') + '\n' : ''}
 export function ${functionName}() {

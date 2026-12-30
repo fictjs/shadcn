@@ -23,6 +23,21 @@ async function checkChartCard(page, name) {
     await expect(legend.locator('svg[data-icon-name]'), name).toHaveCount(iconCount)
   }
   const points = plot.locator('[data-chart-point]')
+  if (name.startsWith('chart-tooltip-')) {
+    const tip = page.locator('#app [role=tooltip]')
+    await expect(tip, name).toContainText('380')
+    await expect(tip, name).toContainText('420')
+    await expect(plot.locator('[data-slot=chart-cursor]'), name).toHaveCount(0)
+    await expect(points.first().locator('text'), name).toHaveText('Mon')
+    const variant = name.slice('chart-tooltip-'.length)
+    if (variant === 'icons') await expect(tip.locator('svg[data-icon-name]')).toHaveCount(2)
+    if (variant === 'indicator-line') await expect(tip.locator('[data-indicator=line]')).toHaveCount(2)
+    if (['label-none', 'indicator-none'].includes(variant)) await expect(tip.locator('[data-indicator]')).toHaveCount(0)
+    if (['label-none', 'icons'].includes(variant)) await expect(tip.locator('strong')).toHaveCount(0)
+    if (variant === 'label-formatter') await expect(tip).toContainText('July 16, 2024')
+    if (variant === 'label-custom') await expect(tip).toContainText('Activities')
+    if (variant === 'formatter') await expect(tip).toContainText('Running 380 kcal')
+  }
   if (card.data === 'daily') {
     await expect(points, name).toHaveCount(91)
     return
