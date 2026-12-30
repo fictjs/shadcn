@@ -1,4 +1,5 @@
 import { createSignal } from 'fict/advanced'
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 export default function SelectKeys() {
@@ -31,6 +32,21 @@ export default function SelectKeys() {
         <SelectContent><SelectItem id="a">A</SelectItem></SelectContent>
       </Select>
       <button type="button" onClick={() => current(null)}>Clear</button>
+      <Dialog>
+        <DialogTrigger>Open editor</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Editor</DialogTitle>
+          <DialogDescription>Choose a format</DialogDescription>
+          <Select aria-label="Format" defaultValue="text">
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="text">Text</SelectItem>
+              <SelectItem value="html">HTML</SelectItem>
+            </SelectContent>
+          </Select>
+          <input aria-label="Message" />
+        </DialogContent>
+      </Dialog>
       <output>{current()}|{selected().join(',')}</output>
     </form>
   )

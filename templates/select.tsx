@@ -89,6 +89,7 @@ type ObjectSelection = {
 }
 
 type SelectDisplay = {
+  trigger: { current: HTMLButtonElement | null }
   control: ControlProps
   keys: () => string[]
   item: (value: string) => ItemData | undefined
@@ -96,7 +97,6 @@ type SelectDisplay = {
   multiple?: {
     values: () => string[]
     toggle: (value: string) => void
-    trigger: { current: HTMLButtonElement | null }
   }
   label: (placeholder?: FictNode) => FictNode
   empty: () => boolean
@@ -184,7 +184,7 @@ function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
   const current = () => key() ?? local()
   const item = (value: string) => items?.find(entry => entry.value === value) ?? findItem(props.children, value, objects)
   const display: SelectDisplay = {
-    control: props, objects, item,
+    control: props, trigger: { current: null }, objects, item,
     keys() {
       const selected = current()
       return selected ? [selected] : []
@@ -244,8 +244,8 @@ function createMultiple(props: MultipleProps) {
   }
   const item = (value: string) => props.items?.find(entry => entry.value === value) ?? findItem(props.children, value)
   const display: SelectDisplay = {
-    control: props, item, keys: values,
-    multiple: { values, toggle, trigger },
+    control: props, trigger, item, keys: values,
+    multiple: { values, toggle },
     empty: () => values().length === 0,
     required: () => !!read(props.required),
     label(placeholder) {
@@ -302,7 +302,7 @@ export function SelectTrigger(props: TriggerProps) {
       role='combobox'
       dir={dir ?? direction()}
       ref={node => {
-        if (display?.multiple) display.multiple.trigger.current = node
+        if (display) display.trigger.current = node
         if (typeof ref === 'function') ref(node)
         else if (ref) ref.current = node
       }}
@@ -452,7 +452,7 @@ function usePanelDirection(direction: () => 'ltr' | 'rtl') {
 
 // The focus scope can finish after the content's reactive owner is disposed.
 // Capture the callback value rather than reading a disposed props memo.
-function closeFocusHandler(onCloseAutoFocus: ContentProps['onCloseAutoFocus']) {
+function closeFocusHandler(onCloseAutoFocus: ContentProps['onCloseAutoFocus'], display: SelectDisplay | null) {
   return (event: Event) => {
     onCloseAutoFocus?.(event)
     if (event.defaultPrevented) return
@@ -461,6 +461,9 @@ function closeFocusHandler(onCloseAutoFocus: ContentProps['onCloseAutoFocus']) {
     const content = event.currentTarget as HTMLElement
     const doc = content.ownerDocument
     const active = doc.activeElement
+    // When a portalled listbox disappears, its parent focus trap can
+    // temporarily focus the dialog itself. Let the trigger take focus then.
+    if (active && active === display?.trigger.current?.closest('[role="dialog"], [role="alertdialog"]')) return
     if (active && active !== doc.body && active !== doc.documentElement && !content.contains(active)) {
       event.preventDefault()
     }
@@ -508,7 +511,7 @@ export function SelectPopover(props: ContentProps) {
           align={located.align ?? 'start'}
           sideOffset={located.sideOffset}
           alignOffset={located.alignOffset ?? 0}
-          onCloseAutoFocus={closeFocusHandler(onCloseAutoFocus)}
+          onCloseAutoFocus={closeFocusHandler(onCloseAutoFocus, display)}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
             if (event.defaultPrevented) return
