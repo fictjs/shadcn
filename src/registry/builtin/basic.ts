@@ -309,7 +309,9 @@ export function AvatarGroupCount(props: GenericProps) {
         path: '{{componentsDir}}/aspect-ratio.tsx',
         content: () => `import { AspectRatio as AspectRatioPrimitive } from '@fictjs/radix-ui'
 
-export const AspectRatio = AspectRatioPrimitive.Root
+export function AspectRatio(props: Parameters<typeof AspectRatioPrimitive.Root>[0]) {
+  return <AspectRatioPrimitive.Root data-slot='aspect-ratio' {...props} />
+}
 `,
       },
     ],

@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/ui/aspect-ratio.tsx",
-      "content": "import { AspectRatio as AspectRatioPrimitive } from '@fictjs/radix-ui'\n\nexport const AspectRatio = AspectRatioPrimitive.Root\n",
+      "content": "import { AspectRatio as AspectRatioPrimitive } from '@fictjs/radix-ui'\n\nexport function AspectRatio(props: Parameters<typeof AspectRatioPrimitive.Root>[0]) {\n  return <AspectRatioPrimitive.Root data-slot='aspect-ratio' {...props} />\n}\n",
       "type": "registry:ui"
     }
   ]

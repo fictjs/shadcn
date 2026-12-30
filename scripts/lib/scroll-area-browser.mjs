@@ -9,6 +9,7 @@ export async function checkScrollArea(page, mount, example) {
   await expect(viewport('explicit')).toHaveCSS('overflow-y', 'hidden')
   await expect(viewport('combined')).toHaveCSS('overflow-x', 'scroll')
   await expect(viewport('combined')).toHaveCSS('overflow-y', 'scroll')
+  await expect(page.locator('#simple [data-slot="scroll-area-thumb"]')).toBeVisible()
   await viewport('simple').press('End')
   await expect.poll(() => viewport('simple').evaluate(node => node.scrollTop)).toBeGreaterThan(0)
   await page.getByRole('button').click()
