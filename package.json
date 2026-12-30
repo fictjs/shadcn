@@ -94,6 +94,7 @@
     "website:docs": "node apps/v4/scripts/generate-fict-docs.mjs",
     "verify:styles": "pnpm build && node scripts/verify-component-styles.mjs",
     "verify:packed": "pnpm build:packages && pnpm build && node scripts/verify-packed.mjs",
+    "verify:javascript": "pnpm build:packages && pnpm build && node scripts/verify-registry-consumer.mjs --javascript",
     "verify:registry": "pnpm build:packages && pnpm build && node scripts/verify-registry-consumer.mjs",
     "verify:parity": "node scripts/compare-react-registry.mjs --check",
     "verify:website": "pnpm website:registry && pnpm website:docs && node scripts/verify-website-fict.mjs",

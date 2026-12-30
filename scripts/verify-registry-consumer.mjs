@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { chdir, cwd as workingDirectory, execPath, stdout } from 'node:process'
+import { argv, chdir, cwd as workingDirectory, execPath, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 
+import { transformJsx } from '@fictjs/shadcn-registry/transform'
 import { renderToString } from '@fictjs/ssr'
 import fict from '@fictjs/vite-plugin'
 import { build, preview } from 'vite'
@@ -28,7 +29,16 @@ const require = createRequire(import.meta.url)
 // A consumer below the repo resolves the locked npm packages without linking Fict sources.
 const cwd = mkdtempSync(path.join(root, 'fictcn-consumer-'))
 const write = (file, source) => writeFileSync(path.join(cwd, file), source)
+const javascript = argv.includes('--javascript')
+const extension = javascript ? '.jsx' : '.tsx'
 const options = { cwd, skipInstall: true }
+
+function writeFixture(name, source) {
+  // Only the hand-written probes and documentation need a conversion here.
+  // Installed components, examples and blocks must come from the CLI as-is.
+  const content = javascript ? transformJsx(source, { file: name + '.tsx' }) : source
+  write('src/examples/' + name + extension, content)
+}
 
 function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
@@ -244,12 +254,12 @@ async function prepareConsumer() {
     assert.ok(tree.files.some(file => file.path.endsWith('/tooltip.tsx')))
     await assert.rejects(api.getRegistryItems(['not-in-the-registry'], { cwd }), api.RegistryItemNotFoundError)
   }
-  await runInit(options)
+  await runInit(javascript ? { ...options, tsx: false } : options)
   await checkMcp(cwd)
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })
   // A strict consumer must not pick up the AI peer's unrelated media declarations.
-  execFileSync(execPath, [
+  if (!javascript) execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
     '--module', 'ESNext', '--moduleResolution', 'Bundler', '--target', 'ES2022',
     'src/lib/hooks/use-tanstack-chat.ts', 'src/lib/hooks/create-tanstack-chat.d.ts',
@@ -258,7 +268,7 @@ async function prepareConsumer() {
   const examples = path.join(cwd, 'src/examples')
   const installed = await runAdd({ ...options, components: listBuiltinExampleNames() })
   assert.deepEqual(installed.skipped, [])
-  assert.deepEqual(readdirSync(examples).sort(), listBuiltinExampleNames().map(name => name + '.tsx').sort())
+  assert.deepEqual(readdirSync(examples).sort(), listBuiltinExampleNames().map(name => name + extension).sort())
   assert.deepEqual(require('../dist/index.cjs').listBuiltinExampleNames(), listBuiltinExampleNames())
   assert.ok(require('../dist/index.cjs').getBuiltinExample('button-group-example').files.length)
   stdout.write(`Installed ${listBuiltinExampleNames().length} offline Fict examples.\n`)
@@ -266,22 +276,22 @@ async function prepareConsumer() {
   // Type-only checks miss invalid reactive spreads and controls that fail during setup.
   const blocks = listBuiltinBlockNames()
   for (const name of blocks) {
-    const file = 'src/components/blocks/' + name + '.tsx'
+    const file = 'src/components/blocks/' + name + extension
     const source = readFileSync(path.join(cwd, file), 'utf8')
     const component = source.match(/^export function (\w+)\(/m)?.[1]
     assert.ok(component, 'Block has no named root component: ' + name)
     const alias = 'block-' + name.replaceAll('/', '-')
-    write(`src/examples/${alias}.tsx`, `export { ${component} as default } from '@/components/blocks/${name}'\n`)
+    write(`src/examples/${alias}${extension}`, `export { ${component} as default } from '@/components/blocks/${name}'\n`)
   }
   stdout.write(`Installed ${blocks.length} standalone Fict blocks.\n`)
   const fixtures = path.join(root, 'scripts/fixtures')
   for (const file of readdirSync(fixtures).filter(file => /^registry-.*\.tsx$/.test(file))) {
-    cpSync(path.join(fixtures, file), path.join(examples, file))
+    writeFixture(path.basename(file, '.tsx'), readFileSync(path.join(fixtures, file), 'utf8'))
   }
   for (const fixture of ['scroller', 'questionnaire']) {
     const source = readFileSync(path.join(root, `scripts/fixtures/primitive-${fixture}.tsx`), 'utf8')
-    writeFileSync(path.join(examples, `primitive-${fixture}.tsx`), source)
-    writeFileSync(path.join(examples, `installed-${fixture}.tsx`), source.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
+    writeFixture('primitive-' + fixture, source)
+    writeFixture('installed-' + fixture, source.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
   }
   const docs = path.join(root, 'apps/v4/content/docs/components/fict')
   const installedExamples = new Set(readdirSync(examples))
@@ -293,25 +303,34 @@ async function prepareConsumer() {
     // Exercise the public copy-and-paste snippet in the same SSR and client
     // passes as installed examples. tsc alone misses provider and portal errors.
     assert.match(usage, /^export default /m, `Missing default Usage component for ${name}`)
-    const filename = `usage-${name}.tsx`
-    assert.ok(!installedExamples.has(filename), `Duplicate usage fixture: ${name}`)
-    write(`src/examples/${filename}`, usage)
+    assert.ok(!installedExamples.has('usage-' + name + extension), `Duplicate usage fixture: ${name}`)
+    writeFixture('usage-' + name, usage)
   }
-  const snippets = materializeGuideSnippets(cwd)
-  stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
-  execFileSync(execPath, [
-    require.resolve('typescript/bin/tsc'), '--noEmit', '--verbatimModuleSyntax', '--types', 'node',
-  ], { cwd, stdio: 'inherit' })
+  if (javascript) {
+    const files = readdirSync(path.join(cwd, 'src'), { recursive: true })
+    assert.deepEqual(files.filter(file => /\.[cm]?tsx?$/i.test(file) && !/\.d\.[cm]?ts$/i.test(file)), [],
+      'A JavaScript consumer must not require TypeScript source files')
+    stdout.write(`Checking JavaScript output and ${pages.length} component guides.\n`)
+    execFileSync(execPath, [
+      require.resolve('typescript/bin/tsc'), '--noEmit', '--project', 'jsconfig.json',
+    ], { cwd, stdio: 'inherit' })
+  } else {
+    const snippets = materializeGuideSnippets(cwd)
+    stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
+    execFileSync(execPath, [
+      require.resolve('typescript/bin/tsc'), '--noEmit', '--verbatimModuleSyntax', '--types', 'node',
+    ], { cwd, stdio: 'inherit' })
+  }
 
   // Use explicit imports so the compiler can follow every example's local module graph.
-  const files = readdirSync(examples, { recursive: true }).filter(file => file.endsWith('.tsx')).sort()
-  const names = files.map(file => path.basename(file, '.tsx'))
+  const files = readdirSync(examples, { recursive: true }).filter(file => file.endsWith(extension)).sort()
+  const names = files.map(file => path.basename(file, extension))
   assert.ok(names.length > 0, 'No Fict examples found')
   assert.equal(new Set(names).size, names.length, 'Duplicate example names')
   const imports = files.map((file, i) =>
     `import Example${i} from ${JSON.stringify('./src/examples/' + file.split(path.sep).join('/'))}`)
   const entries = names.map((name, i) => `  ${JSON.stringify(name)}: Example${i}`)
-  write('examples.ts', [...imports, 'export default {', entries.join(',\n'), '}'].join('\n'))
+  write(javascript ? 'examples.js' : 'examples.ts', [...imports, 'export default {', entries.join(',\n'), '}'].join('\n'))
   return names
 }
 
@@ -326,7 +345,7 @@ function viteConfig() {
 }
 
 async function checkSSR(names) {
-  write('server.tsx', `
+  write('server' + extension, `
     import { renderToString, renderToStringAsync } from '@fictjs/ssr'
     import examples from './examples'
     import { toast } from '@/components/ui/toast'
@@ -350,7 +369,7 @@ async function checkSSR(names) {
   const config = viteConfig()
   await build({
     ...config,
-    build: { ...config.build, ssr: path.join(cwd, 'server.tsx'), outDir: 'dist-ssr' },
+    build: { ...config.build, ssr: path.join(cwd, 'server' + extension), outDir: 'dist-ssr' },
   })
   const { renderExample, renderReadyExample, checkToastIsolation } = await import(pathToFileURL(path.join(cwd, 'dist-ssr/server.js')).href)
   assert.equal(checkToastIsolation(), 0, 'A request must never publish to the shared browser queue')
@@ -399,8 +418,8 @@ async function checkSSR(names) {
 }
 
 async function checkClient(names) {
-  write('index.html', '<!doctype html><div id="app"></div><script type="module" src="/client.tsx"></script>')
-  write('client.tsx', `
+  write('index.html', `<!doctype html><div id="app"></div><script type="module" src="/client${extension}"></script>`)
+  write('client' + extension, `
     import { render } from 'fict'
     import './src/styles/globals.css'
     import examples from './examples'
@@ -430,7 +449,7 @@ const previousDirectory = workingDirectory()
 try {
   // Match a real project's working directory for Tailwind 4 source discovery.
   chdir(cwd)
-  checkPackageTypes()
+  if (!javascript) checkPackageTypes()
   const names = await prepareConsumer()
   await checkSSR(names)
   await checkClient(names)

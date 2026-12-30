@@ -73,6 +73,8 @@ jobs:
         run: pnpm test:e2e:install
       - name: Check generated TypeScript, SSR and browser interactions
         run: pnpm verify:registry
+      - name: Check generated JavaScript, SSR and browser interactions
+        run: node scripts/verify-registry-consumer.mjs --javascript
       - name: Check the npm tarballs outside the workspace
         run: node scripts/verify-packed.mjs
       - name: Check component styles with Tailwind and Chromium
