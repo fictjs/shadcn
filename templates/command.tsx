@@ -191,11 +191,21 @@ export function CommandInput(props: InputProps) {
   )
 }
 
-export function CommandList(props: Div) {
+function EmptyState(props: { render: () => FictNode }) {
+  const scope = useCommand().model
+  return !scope.hasMatches() ? props.render() : null
+}
+
+export function CommandList(props: Div & { renderEmptyState?: () => FictNode }) {
   const scope = useCommand()
-  const { id, class: classProp, className = classProp, ...rest } = props
+  const { id, class: classProp, className = classProp, children, renderEmptyState, ...rest } = props
   untrack(() => { if (id) scope.setListId(id) })
-  return <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', 'cn-command-list', className)} {...rest} />
+  return (
+    <div id={scope.listId()} role="listbox" data-slot="command-list" class={cn('flex max-h-80 flex-col overflow-y-auto p-1 [&>*]:shrink-0', 'cn-command-list', className)} {...rest}>
+      {children}
+      {renderEmptyState ? <EmptyState render={renderEmptyState} /> : null}
+    </div>
+  )
 }
 
 function textContent(node: unknown): string {

@@ -273,9 +273,14 @@ export function ComboboxCollection<T = string>(props: CollectionProps<T>) {
   return <div data-slot='combobox-collection' class='contents'>{render()}</div>
 }
 
-export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean }) {
+function EmptyState(props: { render: () => FictNode }) {
+  const scope = useCombobox().model
+  return !scope.hasMatches() ? props.render() : null
+}
+
+export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean; renderEmptyState?: () => FictNode }) {
   const { model, listId } = useCombobox()
-  const { class: classProp, className = classProp, children, items, forceMount, ...rest } = props
+  const { class: classProp, className = classProp, children, items, forceMount, renderEmptyState, ...rest } = props
   return model.open() || forceMount ? (
     <div
       id={listId}
@@ -286,6 +291,7 @@ export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & Col
       {...rest}
     >
       {typeof children === 'function' ? <ComboboxCollection items={items}>{children}</ComboboxCollection> : children}
+      {renderEmptyState ? <EmptyState render={renderEmptyState} /> : null}
     </div>
   ) : null
 }

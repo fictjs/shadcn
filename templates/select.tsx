@@ -406,9 +406,14 @@ export function SelectPopover(props: ContentProps) {
   )
 }
 
-export function SelectList(props: Parameters<typeof SelectPrimitive.Viewport>[0]) {
+function EmptyState(props: { render: () => FictNode }) {
+  const scope = useContext(ViewportContext)
+  return scope?.empty() ? props.render() : null
+}
+
+export function SelectList(props: Parameters<typeof SelectPrimitive.Viewport>[0] & { renderEmptyState?: () => FictNode }) {
   const viewport = useContext(ViewportContext)
-  const { class: classProp, className = classProp, ref, ...rest } = props
+  const { class: classProp, className = classProp, ref, children, renderEmptyState, ...rest } = props
   let dispose: (() => void) | undefined
   onDestroy(() => dispose?.())
   return (
@@ -422,7 +427,10 @@ export function SelectList(props: Parameters<typeof SelectPrimitive.Viewport>[0]
         else if (ref) ref.current = node
       }}
       {...rest}
-    />
+    >
+      {children}
+      {renderEmptyState ? <EmptyState render={renderEmptyState} /> : null}
+    </SelectPrimitive.Viewport>
   )
 }
 

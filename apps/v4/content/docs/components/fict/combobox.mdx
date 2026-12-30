@@ -155,3 +155,4 @@ export default function ComboboxExample() {
 - Use `value` and `onValueChange` to control the selection. `multiple` enables several selected values.
 - For multiple selections, render `ComboboxChip` entries in `ComboboxChips` and keep `ComboboxChipsInput` available for filtering.
 - `ComboboxContent` accepts `side`, `align` and `sideOffset` for popover placement.
+- `ComboboxList` accepts `renderEmptyState={empty}` to show a message only while no options match. Define `const empty = () => <ComboboxEmpty>No matches</ComboboxEmpty>` outside the list.
