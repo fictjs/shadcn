@@ -26,7 +26,9 @@ export function Visits() {
 
 Choose `area`, `bar`, `line`, `pie`, `radar` or `radial`. Data may be an array
 or an accessor. Cartesian charts accept a `curve`, `dots`, `axes` and optional
-`stacked` or `stacked="expand"` series. A positive `innerRadius` cuts a donut
+`stacked` or `stacked="expand"` series. Use `axes="x"` or `axes="y"` to show
+one axis without reserving space for the other. Set `axes={false}` to hide
+both. A positive `innerRadius` cuts a donut
 hole in a pie. Polar angles are measured clockwise in degrees from twelve
 o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 

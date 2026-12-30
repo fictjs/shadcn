@@ -37,6 +37,25 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it.each([true, false])('spaces only the requested Cartesian axis (horizontal %s)', horizontal => {
+    const data = [{ label: 'April', value: 3 }, { label: 'May', value: 6 }]
+    const options = { type: 'bar' as const, horizontal, data, width: 240, height: 120, padding: 0, grid: false }
+    const x = buildPlot({ ...options, axes: 'x' })
+    const y = buildPlot({ ...options, axes: 'y' })
+    const labels = (plot: typeof x) => [...plot.background, ...plot.groups.flatMap(group => group.marks)]
+      .filter(mark => mark.type === 'text').map(mark => mark.text)
+    expect(labels(horizontal ? y : x)).toEqual(['April', 'May'])
+    expect(labels(horizontal ? x : y)).toEqual(['0', '1.5', '3', '4.5', '6'])
+    expect(x.groups[0].marks[0].attrs.x).toBe(0)
+    expect(y.groups[0].marks[0].attrs.x).toBeGreaterThan(0)
+    const bottom = (plot: typeof x) => {
+      const { y, height } = plot.groups[1].marks[0].attrs
+      return Number(y) + Number(height)
+    }
+    expect(bottom(x)).toBeLessThan(120)
+    expect(bottom(y)).toBe(120)
+  })
+
   it('stacks positive and negative series on opposite sides of zero', () => {
     const plot = buildPlot({
       type: 'bar', stacked: true, axes: false, padding: 0, height: 100,

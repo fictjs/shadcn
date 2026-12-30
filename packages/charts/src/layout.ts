@@ -19,7 +19,7 @@ export interface LayoutOptions {
   gridFill?: boolean
   gridLevels?: number
   spokes?: boolean
-  axes?: boolean
+  axes?: boolean | 'x' | 'y'
   horizontal?: boolean
   stacked?: boolean | 'expand'
   curve?: 'linear' | 'step' | 'smooth'
@@ -128,11 +128,13 @@ function labelFor(options: LayoutOptions, datum: ChartDatum, value: number) {
 function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
   const { type, stacked, axes = true, grid = true } = options
   const sideways = type === 'bar' && !!options.horizontal
+  const xAxis = axes === true || axes === 'x'
+  const yAxis = axes === true || axes === 'y'
   const padding = Math.max(0, finite(options.padding, 12))
-  const left = padding + (axes ? sideways ? 65 : 34 : 0)
+  const left = padding + (yAxis ? sideways ? 65 : 34 : 0)
   const top = padding + (options.labels ? 12 : 0)
   const width = Math.max(1, plot.width - left - padding - (sideways && options.labels ? 35 : 0))
-  const height = Math.max(1, plot.height - top - padding - (axes ? 22 : 0))
+  const height = Math.max(1, plot.height - top - padding - (xAxis ? 22 : 0))
   const stride = (sideways ? height : width) / data.length
   const count = data[0].values.length
   let low = 0
@@ -162,7 +164,7 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
     const at = scale(value)
     if (grid) plot.background.push(path(sideways ? `M${at} ${top}v${height}` : `M${left} ${at}h${width}`, { stroke: border, 'stroke-dasharray': '3 3' }))
     const label = stacked === 'expand' ? Math.round(value * 100) + '%' : String(round(value))
-    if (axes) plot.background.push(sideways
+    if (sideways ? xAxis : yAxis) plot.background.push(sideways
       ? text(at, top + height + 18, label) : text(left - 7, at + 4, label, { 'text-anchor': 'end' }))
   }
   if (low < 0) plot.background.push(path(sideways ? `M${scale(0)} ${top}v${height}` : `M${left} ${scale(0)}h${width}`, { stroke: muted }))
@@ -215,7 +217,7 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
           { 'text-anchor': sideways ? 'start' : 'middle' }))
       }
     })
-    if (axes && i % Math.max(1, Math.ceil((sideways ? 18 : 44) / stride)) === 0) {
+    if ((sideways ? yAxis : xAxis) && i % Math.max(1, Math.ceil((sideways ? 18 : 44) / stride)) === 0) {
       marks.push(sideways
         ? text(left - 7, mid + 4, datum.label, { 'text-anchor': 'end' })
         : text(mid, top + height + 18, datum.label))
