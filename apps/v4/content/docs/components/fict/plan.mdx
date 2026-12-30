@@ -109,3 +109,8 @@ export default function PlanDemoExample() {
 ### Description
 
 <ComponentPreview name="plan-description" />
+
+## API Reference
+
+- Send a `data-plan` part with a stable `id` and a `data.done` count from zero through `steps.length`. Reuse the ID to update progress in place.
+- The plan shows every step. Completed rows use the default `TraceLine` style. While the chat is busy, the row at index `done()` is `running` and later rows are `pending`.

@@ -105,3 +105,8 @@ export default function TaskDemoExample() {
 ### Basic
 
 <ComponentPreview name="task-basic" />
+
+## API Reference
+
+- Set `data.done` on the `data-task` part to the number of steps already finished. A stable part ID lets the next update replace this count.
+- The disclosure renders `steps.slice(0, done() + 1)` so readers see completed work and the current step. The final count reveals the entire list.

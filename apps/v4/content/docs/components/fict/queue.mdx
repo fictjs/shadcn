@@ -125,3 +125,8 @@ export default function QueueDemoExample() {
 ### Descriptions
 
 <ComponentPreview name="queue-descriptions" />
+
+## API Reference
+
+- Update the same `data-queue` part as work finishes. Set `data.done` to the number of completed items in the ordered `steps` list.
+- Two independent disclosures show `steps.slice(done())` and `steps.slice(0, done())`. The first remaining item is `running` while the chat is busy.

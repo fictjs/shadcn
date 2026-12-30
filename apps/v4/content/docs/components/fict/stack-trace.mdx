@@ -96,3 +96,8 @@ export default function StackTraceDemoExample() {
 ### Frames
 
 <ComponentPreview name="stack-trace-frames" />
+
+## API Reference
+
+- Read `errorText` from a `dynamic-tool` part in the `output-error` state. The first line becomes the error summary.
+- The disclosure lists lines whose trimmed text starts with `at `. Adapt `frames()` for other stack formats and remove private paths or values before sending errors to the client.

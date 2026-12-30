@@ -139,3 +139,8 @@ export default function TestResultsDemoExample() {
 ### Suites
 
 <ComponentPreview name="test-results-suites" />
+
+## API Reference
+
+- The `tool-test` part returns an array of suites in `output-available`. Each suite contains a `file` and a `tests` list. Each test has a `name`, a `status` and optional `error` text.
+- Use `passed`, `failed` or `skipped` for the status. Expanding a suite shows each result, with the `error` style for failures, `pending` for skipped tests and a wrapping code block for any error details.

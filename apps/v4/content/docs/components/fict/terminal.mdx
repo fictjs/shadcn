@@ -127,3 +127,8 @@ export default function TerminalDemoExample() {
 ### Error
 
 <ComponentPreview name="terminal-error" />
+
+## API Reference
+
+- Match each `tool-run` part’s `toolCallId` to the `id` of a `data-logs` part. Send the cumulative text as `data.output` so updating one command preserves the other command’s logs.
+- Read the exit code from `part.output.code` once the tool reaches `output-available`. Replay displays scripted output and does not execute commands.
