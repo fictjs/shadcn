@@ -2088,6 +2088,18 @@ test.describe("Fict shadcn website", () => {
     await rtlTrigger.click()
     drawer = page.getByRole("dialog", { name: "نقل الهدف" })
     await expect(drawer.locator("[data-doc-drawer-goal]")).toHaveText("٣٥٠")
+    const activity = drawer.getByRole("img", { name: "النشاط الأخير" })
+    await expect(activity.locator("small").first()).toHaveText("٤٠٠")
+    const leftToRight = (chart: Locator) => chart.locator("span").evaluateAll(nodes =>
+      nodes[0].getBoundingClientRect().left < nodes[nodes.length - 1].getBoundingClientRect().left)
+    expect(await leftToRight(activity)).toBe(false)
+    await page.keyboard.press("Escape")
+    await rtl.getByLabel("Preview language").selectOption("en")
+    await rtlTrigger.click()
+    drawer = page.getByRole("dialog", { name: "Move Goal" })
+    const english = drawer.getByRole("img", { name: "Recent activity" })
+    await expect(english.locator("small").first()).toHaveText("400")
+    expect(await leftToRight(english)).toBe(true)
     await page.keyboard.press("Escape")
 
     await page.setViewportSize({ width: 390, height: 844 })

@@ -4570,8 +4570,17 @@ function DocDrawerGoalContent(props: { name: string; rtl?: boolean }) {
           </div>
           <button type="button" class="doc-drawer-round-button" data-doc-drawer-adjust="10" data-doc-drawer-label={rtl ? "true" : undefined} data-label-ar={rtl ? "زيادة" : undefined} data-label-he={rtl ? "הגדל" : undefined} data-label-en={rtl ? "Increase" : undefined} aria-label={rtl ? "زيادة" : "Increase"}><PlusIcon /></button>
         </div>
-        <div class="doc-drawer-chart" aria-hidden="true">
-          {docDrawerBars.map((value, index) => <span key={index} style={`height:${Math.round(value / 4)}%`}></span>)}
+        <div class="doc-drawer-chart" role="img" aria-label={rtl ? "النشاط الأخير" : "Recent activity"}
+          data-doc-rtl-label={rtl ? "true" : undefined} data-label-ar="النشاط الأخير" data-label-he="פעילות אחרונה" data-label-en="Recent activity">
+          {docDrawerBars.map((value, index) => (
+            <span key={index} style={`height:${value / 4}%`}>
+              {rtl && index % 2 === 0 ? (
+                <small data-doc-rtl-text data-text-ar={value.toLocaleString("ar-EG")} data-text-he={value} data-text-en={value}>
+                  {value.toLocaleString("ar-EG")}
+                </small>
+              ) : null}
+            </span>
+          ))}
         </div>
       </div>
       <footer class="doc-drawer-footer">

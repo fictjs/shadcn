@@ -3763,7 +3763,9 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-drawer-goal-value span { display: block; color: var(--muted-foreground); font-size: 0.7rem; line-height: 1rem; text-transform: uppercase; }
 .doc-drawer-chart { display: flex; box-sizing: border-box; height: 120px; align-items: flex-end; gap: 5.31px; margin-top: 0.75rem; padding: 5px 7.63px; }
 .doc-drawer-chart span { min-height: 2px; flex: 1; border-radius: 2px 2px 0 0; background: var(--chart-1); }
-.doc-drawer-content[dir="rtl"] .doc-drawer-chart span { background: var(--chart-2); }
+.doc-drawer-chart[data-doc-rtl-label] { padding-bottom: 22px; }
+.doc-drawer-chart[data-doc-rtl-label] span { position: relative; background: var(--chart-2); }
+.doc-drawer-chart small { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); color: var(--muted-foreground); font-size: 11px; }
 .doc-drawer-footer { display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; padding: 1rem; }
 .doc-drawer-footer .doc-button { width: 100%; }
 .doc-drawer-scroll { min-height: 0; flex: 1; overflow-y: auto; padding: 0 1rem; scrollbar-width: none; }
