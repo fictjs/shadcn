@@ -65,3 +65,9 @@ export default function RenderElementDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `renderElement(tag, props, state)` uses the intrinsic `tag` when `props.render` is omitted. `RenderProps<Tag, State>` types the optional override.
+- Pass an element to compose the host through `Slot`. The element can supply its own children. Otherwise the primitive’s children are retained.
+- A render callback receives host props and the state object. Forward the props, including the ref and handlers, to the returned host. Read live state through its getters so the host keeps focus across updates.
