@@ -138,6 +138,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('questionnaire')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'questionnaire', previewName: 'questionnaire-example' })).toContain("QuestionnaireCardQuestions")
     expectCuratedFamily('trace')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'trace', previewName: 'trace-example' })).toContain("lastAssistantMessageIsCompleteWithApprovalResponses")
     const demos = {
       'qr-code': ['<QRCode value={value}', 'title="Share a link"', '<Input aria-label="QR code text"'],
       example: ['<ExampleWrapper', '<Example title="Status"', '<Example title="Actions"'],

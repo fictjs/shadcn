@@ -751,7 +751,8 @@
     "trace-steps",
     "trace-turn",
     "trace-thinking",
-    "trace-tool-calls"
+    "trace-tool-calls",
+    "trace-example"
   ],
   "message-scroller": [
     "message-scroller-demo",
