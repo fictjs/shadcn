@@ -1,4 +1,5 @@
 import tooltipSource from '../../../templates/tooltip.tsx?raw'
+import { portalComponents } from './portal'
 import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
@@ -13,16 +14,18 @@ export const overlayComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/dialog.tsx',
-        content: context => `import type { FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-export const Dialog = DialogPrimitive.Root
+${portalComponents('Dialog', 'dialog')}
 export type DialogPrimitiveProps = Parameters<typeof Dialog>[0]
 export type DialogTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-export const DialogPortal = DialogPrimitive.Portal
-export const DialogTrigger = DialogPrimitive.Trigger
+export function DialogTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
+  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -33,10 +36,12 @@ type GenericProps = {
 
 export function DialogOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
 }
 
-export function DialogContent(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
+type DialogContentProps = GenericProps & { showCloseButton?: boolean; closeLabel?: string }
+
+function DialogSurface(props: DialogContentProps) {
   const { class: classProp, className = classProp, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
@@ -60,7 +65,7 @@ export function DialogContent(props: GenericProps & { showCloseButton?: boolean;
 
 export function DialogHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div class={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...rest} />
+  return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...rest} />
 }
 
 export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
@@ -75,15 +80,17 @@ export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; 
 
 export function DialogTitle(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Title class={cn('text-lg font-semibold leading-none tracking-tight', className)} {...rest} />
+  return <DialogPrimitive.Title data-slot='dialog-title' class={cn('text-lg font-semibold leading-none tracking-tight', className)} {...rest} />
 }
 
 export function DialogDescription(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Description class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 
-export const DialogClose = DialogPrimitive.Close
+export function DialogClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
+  return <DialogPrimitive.Close data-slot='dialog-close' {...props} />
+}
 `,
       },
     ],
@@ -98,14 +105,14 @@ export const DialogClose = DialogPrimitive.Close
     files: [
       {
         path: '{{componentsDir}}/alert-dialog.tsx',
-        content: context => `import type { FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { AlertDialog as AlertDialogPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
 
-export const AlertDialog = AlertDialogPrimitive.Root
-export const AlertDialogPortal = AlertDialogPrimitive.Portal
+${portalComponents('AlertDialog', 'alert-dialog')}
 export function AlertDialogTrigger(props: Parameters<typeof AlertDialogPrimitive.Trigger>[0]) {
   return <AlertDialogPrimitive.Trigger data-slot='alert-dialog-trigger' {...props} />
 }
@@ -128,7 +135,7 @@ export function AlertDialogOverlay(props: GenericProps) {
   return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', className)} {...rest} />
 }
 
-export function AlertDialogContent(props: AlertDialogContentProps) {
+function AlertDialogSurface(props: AlertDialogContentProps) {
   const { class: classProp, className = classProp, children, size = 'default', ...rest } = props
   return (
     <>
@@ -296,14 +303,15 @@ export function HoverCardContent(props: HoverCardContentProps) {
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
-        content: context => `import type { FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
 const sheetVariants = cva(
-  'fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500',
+  'fixed z-50 flex flex-col gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500',
   {
     variants: {
       side: {
@@ -319,12 +327,15 @@ const sheetVariants = cva(
   },
 )
 
-export const Sheet = DialogPrimitive.Root
-export const SheetPortal = DialogPrimitive.Portal
+${portalComponents('Sheet', 'sheet', 'Dialog')}
 export type SheetPrimitiveProps = Parameters<typeof Sheet>[0]
 export type SheetTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-export const SheetTrigger = DialogPrimitive.Trigger
-export const SheetClose = DialogPrimitive.Close
+export function SheetTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
+  return <DialogPrimitive.Trigger data-slot='sheet-trigger' {...props} />
+}
+export function SheetClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
+  return <DialogPrimitive.Close data-slot='sheet-close' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -337,10 +348,10 @@ type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { s
 
 export function SheetOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay class={cn('fixed inset-0 z-50 bg-black/80', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', className)} {...rest} />
 }
 
-export function SheetContent(props: SheetContentProps) {
+function SheetSurface(props: SheetContentProps) {
   const { class: classProp, className = classProp, children, side = 'right', showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
@@ -359,22 +370,22 @@ export function SheetContent(props: SheetContentProps) {
 
 export function SheetHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
+  return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', className)} {...rest} />
 }
 
 export function SheetFooter(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', className)} {...rest} />
+  return <div data-slot='sheet-footer' class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', className)} {...rest} />
 }
 
 export function SheetTitle(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Title class={cn('text-lg font-semibold text-foreground', className)} {...rest} />
+  return <DialogPrimitive.Title data-slot='sheet-title' class={cn('text-lg font-semibold text-foreground', className)} {...rest} />
 }
 
 export function SheetDescription(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Description class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <DialogPrimitive.Description data-slot='sheet-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 `,
       },

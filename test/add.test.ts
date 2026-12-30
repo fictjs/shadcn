@@ -61,7 +61,9 @@ describe('runAdd', () => {
     const button = await readFile(path.join(cwd, 'src/components/ui/button.tsx'), 'utf8')
     const lockRaw = await readFile(path.join(cwd, LOCK_FILE), 'utf8')
 
-    expect(dialog).toContain('export const Dialog = DialogPrimitive.Root')
+    expect(dialog).toContain('export function Dialog(')
+    expect(dialog).toContain("<DialogPrimitive.Root data-slot='dialog'")
+    expect(dialog).toContain('<DialogPortal container={container} forceMount={props.forceMount}>')
     expect(dialog).toContain("from '@fictjs/radix-ui'")
     expect(button).toContain('buttonVariants')
     expect(result.added).toContain('dialog')

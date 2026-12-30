@@ -6,6 +6,7 @@ export async function checkModalSlots(page, mount, example) {
   await trigger.click()
   const dialog = page.getByRole('alertdialog', { name: 'Apply changes?' })
   await expect(dialog).toHaveAttribute('data-size', 'sm')
+  await expect(page.locator('#clipped [data-slot="alert-dialog-content"]')).toHaveCount(0)
   for (const name of ['trigger', 'overlay', 'content', 'header', 'media', 'title', 'description', 'footer', 'action', 'cancel']) {
     await expect(page.locator('[data-slot="alert-dialog-' + name + '"]'), name).toBeVisible()
   }
@@ -19,4 +20,21 @@ export async function checkModalSlots(page, mount, example) {
   await action.press('Enter')
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
+
+  const open = page.getByRole('button', { name: 'Open in owner' })
+  await open.click()
+  await expect(page.locator('#dialog-owner [data-slot="dialog-content"]')).toHaveCount(1)
+  const nested = page.getByRole('button', { name: 'Open child' })
+  await nested.click()
+  await expect(page.getByRole('dialog', { name: 'Child' })).toBeVisible()
+  await expect(page.locator('[data-slot="dialog-content"]')).toHaveCount(2)
+  await expect(page.locator('#dialog-owner [data-slot="dialog-content"]')).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(nested).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(open).toBeFocused()
+  await page.getByRole('button', { name: 'Show panel' }).click()
+  await expect(page.locator('#clipped [data-slot="sheet-content"]')).toBeVisible()
+  await page.locator('[data-slot="sheet-close"]').click()
+  await expect(page.locator('[data-slot="sheet-overlay"]')).toHaveCount(0)
 }
