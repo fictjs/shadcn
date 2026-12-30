@@ -108,7 +108,17 @@ jobs:
       - name: Check the pinned upstream registry and gallery contract
         run: pnpm verify:parity
       - name: Check generated docs and registry files
-        run: git diff --exit-code -- apps/v4/content/docs apps/v4/public/r/fict apps/v4/preview/scaffold apps/v4/registry/create-items.json
+        run: |
+          generated=(
+            apps/v4/content/docs apps/v4/preview/scaffold apps/v4/registry/create-items.json
+            apps/v4/public/r apps/v4/public/schema.json apps/v4/public/schema
+          )
+          git diff --exit-code -- "${generated[@]}"
+          new_files="$(git ls-files --others --exclude-standard -- "${generated[@]}")"
+          if [[ -n "$new_files" ]]; then
+            printf 'Untracked generated files\n%s\n' "$new_files"
+            exit 1
+          fi
 
   test:
     runs-on: ubuntu-latest
