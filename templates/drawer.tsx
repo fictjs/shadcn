@@ -52,11 +52,16 @@ function createDrawer(props: DrawerProps) {
     const next = stops[stops.indexOf(snap() ?? '') + delta]
     if (next != null) setSnap(next)
   }
-  return { open, setOpen, snap, setSnap, step, options: props }
+  // Keep the context stable while responsive drawers move between edges.
+  // Changing the Provider value would remount the form and discard unsaved input.
+  function direction(): DrawerDirection {
+    const swipe = props.swipeDirection
+    return props.direction ?? (swipe === 'up' ? 'top' : swipe === 'down' ? 'bottom' : swipe ?? 'bottom')
+  }
+  return { open, setOpen, snap, setSnap, step, direction, options: props }
 }
 
 const DrawerContext = createContext<ReturnType<typeof createDrawer> | null>(null)
-const DrawerDirectionContext = createContext<DrawerDirection>('bottom')
 const PortalContext = createContext(false)
 
 function useDrawer() {
@@ -67,15 +72,12 @@ function useDrawer() {
 
 export function Drawer(props: DrawerProps) {
   const state = untrack(() => createDrawer(props))
-  const { swipeDirection, direction = swipeDirection === 'up' ? 'top' : swipeDirection === 'down' ? 'bottom' : swipeDirection ?? 'bottom' } = props
   return (
-    <DrawerDirectionContext.Provider value={direction}>
-      <DrawerContext.Provider value={state}>
-        <PortalContext.Provider value={false}>
-          <Sheet data-slot="drawer" open={state.open} onOpenChange={state.setOpen} modal={props.modal}>{props.children}</Sheet>
-        </PortalContext.Provider>
-      </DrawerContext.Provider>
-    </DrawerDirectionContext.Provider>
+    <DrawerContext.Provider value={state}>
+      <PortalContext.Provider value={false}>
+        <Sheet data-slot="drawer" open={state.open} onOpenChange={state.setOpen} modal={props.modal}>{props.children}</Sheet>
+      </PortalContext.Provider>
+    </DrawerContext.Provider>
   )
 }
 
@@ -121,27 +123,27 @@ type DrawerContentProps = JSX.IntrinsicElements['div'] & Pick<
 }
 type SurfacePointer = Parameters<NonNullable<DrawerContentProps['onPointerDown']>>[0]
 type SurfaceClick = Parameters<NonNullable<DrawerContentProps['onClickCapture']>>[0]
-type Drag = { id: number; start: number; cross: number; time: number; size: number; moved: boolean }
+type Drag = { id: number; side: DrawerDirection; start: number; cross: number; time: number; size: number; moved: boolean }
 
 function DrawerSurface(props: DrawerContentProps) {
-  const direction = useContext(DrawerDirectionContext)
   const state = useDrawer()
+  const direction = state.direction
   const options = state.options
-  const vertical = direction === 'top' || direction === 'bottom'
-  const sign = direction === 'left' || direction === 'top' ? -1 : 1
+  const vertical = () => direction() === 'top' || direction() === 'bottom'
+  const sign = () => direction() === 'left' || direction() === 'top' ? -1 : 1
   const enabled = () => options.dismissible !== false && !options.disablePointerDismissal
   const withStops = () => !!options.snapPoints?.length
-  const handle = () => options.showSwipeHandle ?? vertical
+  const handle = () => options.showSwipeHandle ?? vertical()
   const { class: classProp, className = classProp, style, children, onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
     onLostPointerCapture, onClickCapture, onEscapeKeyDown, onInteractOutside, ...rest } = props
   let drag: Drag | undefined
   let ignoreClick = false
-  const offset = (event: PointerEvent) => vertical ? event.clientY : event.clientX
-  const cross = (event: PointerEvent) => vertical ? event.clientX : event.clientY
+  const offset = (event: PointerEvent) => vertical() ? event.clientY : event.clientX
+  const cross = (event: PointerEvent) => vertical() ? event.clientX : event.clientY
   function dimension() {
     const point = state.snap()
     if (!withStops() || point == null) return undefined
-    if (typeof point === 'number') return point <= 1 ? point * 100 + (vertical ? 'dvh' : 'dvw') : point + 'px'
+    if (typeof point === 'number') return point <= 1 ? point * 100 + (vertical() ? 'dvh' : 'dvw') : point + 'px'
     return point
   }
   function start(event: PointerEvent, node: HTMLElement) {
@@ -153,16 +155,17 @@ function DrawerSurface(props: DrawerContentProps) {
     if (!grip && (options.handleOnly || target.closest('button, a, input, textarea, select, [contenteditable], [data-vaul-no-drag], [data-drawer-no-drag]'))) return
     if (!grip) {
       for (let item = target; item && item !== node; item = item.parentElement!) {
-        if (vertical ? item.scrollHeight > item.clientHeight : item.scrollWidth > item.clientWidth) return
+        if (vertical() ? item.scrollHeight > item.clientHeight : item.scrollWidth > item.clientWidth) return
       }
     }
-    drag = { id: event.pointerId, start: offset(event), cross: cross(event), size: vertical ? node.offsetHeight : node.offsetWidth,
+    drag = { id: event.pointerId, side: direction(), start: offset(event), cross: cross(event), size: vertical() ? node.offsetHeight : node.offsetWidth,
       time: event.timeStamp, moved: false }
     if (grip) grip.setPointerCapture(event.pointerId)
   }
   function move(event: PointerEvent, node: HTMLElement) {
     if (!drag || event.pointerId !== drag.id || event.defaultPrevented) return
-    const distance = sign * (offset(event) - drag.start)
+    if (drag.side !== direction()) return finish(event, node, true)
+    const distance = sign() * (offset(event) - drag.start)
     if (!drag.moved) {
       if (Math.abs(distance) < 5) return
       if (Math.abs(distance) < Math.abs(cross(event) - drag.cross)) { drag = undefined; return }
@@ -172,8 +175,8 @@ function DrawerSurface(props: DrawerContentProps) {
     }
     if (withStops()) node.style.setProperty('--drawer-drag-size', Math.max(0, drag.size - distance) + 'px')
     else {
-      const amount = sign * Math.max(0, distance)
-      node.style.translate = vertical ? '0 ' + amount + 'px' : amount + 'px 0'
+      const amount = sign() * Math.max(0, distance)
+      node.style.translate = vertical() ? '0 ' + amount + 'px' : amount + 'px 0'
     }
   }
   function finish(event: PointerEvent, node: HTMLElement, cancel: boolean) {
@@ -184,37 +187,38 @@ function DrawerSurface(props: DrawerContentProps) {
     node.removeAttribute('data-dragging')
     node.style.removeProperty('--drawer-drag-size')
     node.style.removeProperty('translate')
-    ignoreClick = !cancel
-    if (cancel) return
+    // Pointer capture can still synthesize a handle click after a cancelled drag.
+    ignoreClick = true
+    if (cancel || start.side !== direction()) return
     const next = resolveDrawerDrag({
-      points: options.snapPoints ?? [], current: state.snap(), side: direction, size: start.size,
+      points: options.snapPoints ?? [], current: state.snap(), side: direction(), size: start.size,
       viewport: { width: window.innerWidth, height: window.innerHeight, rem: parseFloat(getComputedStyle(document.documentElement).fontSize) },
       dismissible: enabled(), sequential: options.snapToSequentialPoint, threshold: options.closeThreshold,
-    }, sign * (offset(event) - start.start), event.timeStamp - start.time)
+    }, sign() * (offset(event) - start.start), event.timeStamp - start.time)
     if (next === null) state.setOpen(false)
     else if (next !== undefined) state.setSnap(next)
     options.onRelease?.(event, next !== null)
   }
   return (
     <SheetContent
-      side={direction}
+      side={direction()}
       showCloseButton={false}
       overlay={<DrawerOverlay />}
       data-slot="drawer-popup"
-      data-swipe-axis={vertical ? 'y' : 'x'}
-      data-swipe-direction={direction === 'top' ? 'up' : direction === 'bottom' ? 'down' : direction}
+      data-swipe-axis={vertical() ? 'y' : 'x'}
+      data-swipe-direction={direction() === 'top' ? 'up' : direction() === 'bottom' ? 'down' : direction()}
       data-snap-points={withStops() ? '' : undefined}
-      data-drawer-direction={direction}
+      data-drawer-direction={direction()}
       data-snap-point={state.snap()}
       style={typeof style === 'string' ? style + ';--drawer-size:' + (dimension() ?? 'auto') : { ...style, '--drawer-size': dimension() }}
       class={cn(
         'group/drawer-popup pointer-events-auto flex flex-col overflow-hidden text-sm transition-[height,width,translate] data-[dragging]:transition-none motion-reduce:transition-none',
-        direction === 'bottom' && 'rounded-t-xl',
-        direction === 'top' && 'flex-col-reverse rounded-b-xl',
-        direction === 'left' && 'flex-row-reverse rounded-r-xl',
-        direction === 'right' && 'flex-row rounded-l-xl',
-        vertical && (withStops() ? 'h-[var(--drawer-drag-size,var(--drawer-size))] max-h-dvh' : 'h-auto max-h-[80dvh]'),
-        !vertical && withStops() && 'w-[var(--drawer-drag-size,var(--drawer-size))] max-w-dvw sm:max-w-dvw',
+        direction() === 'bottom' && 'rounded-t-xl',
+        direction() === 'top' && 'flex-col-reverse rounded-b-xl',
+        direction() === 'left' && 'flex-row-reverse rounded-r-xl',
+        direction() === 'right' && 'flex-row rounded-l-xl',
+        vertical() && (withStops() ? 'h-[var(--drawer-drag-size,var(--drawer-size))] max-h-dvh' : 'h-auto max-h-[80dvh]'),
+        !vertical() && withStops() && 'w-[var(--drawer-drag-size,var(--drawer-size))] max-w-dvw sm:max-w-dvw',
         'cn-drawer-popup',
         className,
       )}
@@ -255,16 +259,16 @@ export function DrawerContent(props: DrawerContentProps) {
 }
 
 export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { children?: FictNode }) {
-  const direction = useContext(DrawerDirectionContext)
   const state = useDrawer()
-  const vertical = direction === 'top' || direction === 'bottom'
+  const direction = state.direction
+  const vertical = () => direction() === 'top' || direction() === 'bottom'
   const { class: classProp, className = classProp, children, onKeyDown, onClick, ...rest } = props
   return (
     <button type="button" aria-label={state.options.snapPoints?.length ? 'Change drawer size' : 'Close drawer'}
       disabled={!state.options.snapPoints?.length && (state.options.dismissible === false || state.options.disablePointerDismissal)}
       data-slot="drawer-swipe-handle"
       class={cn('flex shrink-0 touch-none items-center justify-center self-center rounded-full focus-visible:ring-2',
-        vertical ? 'h-8 w-28' : 'h-28 w-8',
+        vertical() ? 'h-8 w-28' : 'h-28 w-8',
         children == null && 'cn-drawer-swipe-handle after:pointer-events-none after:block after:rounded-full after:bg-muted-foreground/40 group-data-[swipe-axis=y]/drawer-popup:after:h-1 group-data-[swipe-axis=y]/drawer-popup:after:w-24 group-data-[swipe-axis=x]/drawer-popup:after:h-24 group-data-[swipe-axis=x]/drawer-popup:after:w-1',
         className)}
       onClick={event => {
@@ -277,8 +281,8 @@ export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { chi
       onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented || !state.options.snapPoints?.length) return
-        const grow = { bottom: 'ArrowUp', top: 'ArrowDown', left: 'ArrowRight', right: 'ArrowLeft' }[direction]
-        const shrink = { bottom: 'ArrowDown', top: 'ArrowUp', left: 'ArrowLeft', right: 'ArrowRight' }[direction]
+        const grow = { bottom: 'ArrowUp', top: 'ArrowDown', left: 'ArrowRight', right: 'ArrowLeft' }[direction()]
+        const shrink = { bottom: 'ArrowDown', top: 'ArrowUp', left: 'ArrowLeft', right: 'ArrowRight' }[direction()]
         if (event.key === grow || event.key === shrink) { event.preventDefault(); state.step(event.key === grow ? 1 : -1) }
       }} {...rest}>
       {children}
