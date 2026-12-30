@@ -528,28 +528,6 @@ function CopyIcon(props: { class?: string }) {
   )
 }
 
-function setBlockViewport(event: MouseEvent, width: string) {
-  const target = event.currentTarget
-  if (!(target instanceof HTMLButtonElement)) {
-    return
-  }
-
-  const group = target.parentElement
-  const card = target.closest(".block-display-card")
-  if (!group || !card) {
-    return
-  }
-
-  for (const button of Array.from(group.children)) {
-    button.classList.toggle("is-active", button === target)
-  }
-
-  const stage = card.querySelector(".block-preview-stage")
-  if (stage instanceof HTMLElement) {
-    stage.style.width = `${width}%`
-  }
-}
-
 function MonitorIcon() {
   return (
     <svg class="button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -7802,47 +7780,17 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
 }
 
 function BlockPreviewSurface(props: { block: BlockEntry }) {
-  const blockName = props.block.name
-  const hasImagePreview =
-    blockName.startsWith("dashboard-") || blockName.startsWith("login-") || blockName.startsWith("sidebar-")
-
-  return hasImagePreview ? (
-    <div class="block-preview-stage">
-      <ColorModeImage
-        className="block-preview-image"
-        lightSrc={`/r/styles/new-york-v4/${blockName}-light.png`}
-        darkSrc={`/r/styles/new-york-v4/${blockName}-dark.png`}
-        alt={formatDisplayLabel(blockName)}
-      />
-    </div>
-  ) : blockName.startsWith("signup-") ? (
-    <div class="block-preview-stage block-preview-fallback block-preview-auth">
-      <div class="block-auth-shell">
-        <div class="block-auth-card">
-          <p class="block-auth-eyebrow">Create account</p>
-          <div class="block-auth-input"></div>
-          <div class="block-auth-input"></div>
-          <div class="block-auth-input"></div>
-          <div class="block-auth-button"></div>
-        </div>
-      </div>
-    </div>
-  ) : (
-    <div class="block-preview-stage block-preview-fallback">
-      <div class="block-generic-shell">
-        <div class="block-generic-rail"></div>
-        <div class="block-generic-body">
-          <div class="block-generic-row"></div>
-          <div class="block-generic-row is-wide"></div>
-          <div class="block-generic-grid">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </div>
+  const name = props.block.name
+  const layout = blockPreviewLayout(name)
+  return (
+    <div class="block-preview-stage" data-layout={layout}>
+      <RegistryPreview name={name} layout={layout} />
     </div>
   )
+}
+
+function blockPreviewLayout(name: string): "demo" | "block" {
+  return /^(calendar-|button-|auth\/|dialogs\/|forms\/|settings\/|tables\/)/.test(name) ? "demo" : "block"
 }
 
 function BlocksPage(props: { route: ResolvedRoute }) {
@@ -7885,14 +7833,14 @@ function BlocksPage(props: { route: ResolvedRoute }) {
             </a>
           ))}
         </nav>
-        <a class="button button-secondary section-nav-action" href={withSiteBasePath("/blocks/sidebar")}>
+        <a class="button button-secondary section-nav-action" href={withSiteBasePath("/blocks/all")}>
           Browse all blocks
         </a>
       </div>
 
       <div class="blocks-stack" id="blocks">
         {filteredBlocks.map((block) => (
-          <article class="block-display-card" key={block.name}>
+          <article class="block-display-card" id={block.name} key={block.name}>
             <div class="block-display-toolbar">
               <div class="block-display-tabs" role="tablist" aria-label="Block view">
                 <button
@@ -7925,9 +7873,9 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                     class="block-viewport-button is-active"
                     title="Desktop"
                     aria-label="Desktop"
+                    aria-pressed="true"
                     data-block-viewport={block.name}
                     data-viewport-width="100"
-                    onClick$={(event: MouseEvent) => setBlockViewport(event, "100")}
                   >
                     <MonitorIcon />
                   </button>
@@ -7936,9 +7884,9 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                     class="block-viewport-button"
                     title="Tablet"
                     aria-label="Tablet"
+                    aria-pressed="false"
                     data-block-viewport={block.name}
                     data-viewport-width="60"
-                    onClick$={(event: MouseEvent) => setBlockViewport(event, "60")}
                   >
                     <TabletIcon />
                   </button>
@@ -7947,9 +7895,9 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                     class="block-viewport-button"
                     title="Mobile"
                     aria-label="Mobile"
+                    aria-pressed="false"
                     data-block-viewport={block.name}
                     data-viewport-width="30"
-                    onClick$={(event: MouseEvent) => setBlockViewport(event, "30")}
                   >
                     <SmartphoneIcon />
                   </button>
@@ -7968,8 +7916,14 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                   <span>Copy command</span>
                 </button>
                 <span class="block-display-divider" aria-hidden="true"></span>
-                <a class="button block-display-open" href={withSiteBasePath("/docs/blocks")}>
-                  Open in Docs
+                <a
+                  class="button block-display-open"
+                  href={registryPreviewUrl(block.name, blockPreviewLayout(block.name))}
+                  aria-label={`Open ${block.name} in a new tab`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open preview
                 </a>
               </div>
             </div>
@@ -7986,7 +7940,7 @@ function BlocksPage(props: { route: ResolvedRoute }) {
 
       {isFeaturedRoute ? (
         <div class="blocks-browse-more">
-          <a class="button button-ghost" href={withSiteBasePath("/blocks/sidebar")}>
+          <a class="button button-ghost" href={withSiteBasePath("/blocks/all")}>
             Browse more blocks
           </a>
         </div>

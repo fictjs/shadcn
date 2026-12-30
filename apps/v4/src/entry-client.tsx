@@ -5747,6 +5747,20 @@ function wireBlockViewer(): void {
       return
     }
 
+    const viewport = target.closest<HTMLButtonElement>("[data-block-viewport]")
+    if (viewport) {
+      const card = viewport.closest<HTMLElement>(".block-display-card")
+      const stage = card?.querySelector<HTMLElement>(".block-preview-stage")
+      const width = viewport.dataset.viewportWidth
+      if (!card || !stage || !width || !["100", "60", "30"].includes(width)) return
+      for (const option of card.querySelectorAll("[data-block-viewport]")) {
+        option.classList.toggle("is-active", option === viewport)
+        option.setAttribute("aria-pressed", String(option === viewport))
+      }
+      stage.style.width = `clamp(min(22rem, 100%), ${width}%, 100%)`
+      return
+    }
+
     const fileButton = target.closest<HTMLElement>("[data-block-code-file]")
     if (fileButton) {
       const card = fileButton.closest<HTMLElement>(".block-display-card")

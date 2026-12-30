@@ -760,11 +760,11 @@ function getBlockCategories(blocks: BlockEntry[]): string[] {
     }
   }
 
-  return Array.from(categories).sort((a, b) => a.localeCompare(b))
+  return ["all", ...Array.from(categories).sort((a, b) => a.localeCompare(b))]
 }
 
 function filterBlocksByCategory(blocks: BlockEntry[], category: string): BlockEntry[] {
-  return blocks.filter((block) => block.categories.includes(category))
+  return category === "all" ? blocks : blocks.filter((block) => block.categories.includes(category))
 }
 
 function getFeaturedBlocks(blocks: BlockEntry[]): BlockEntry[] {
@@ -876,7 +876,7 @@ function loadCharts(): string[] {
     .sort((a, b) => a.localeCompare(b))
 }
 
-function loadFictRegistryIndex(): Array<{ name: string; type: "ui-component" | "block" | "theme" | "registry:example" }> {
+function loadFictRegistryIndex(): Array<{ name: string; description: string; type: "ui-component" | "block" | "theme" | "registry:example" }> {
   if (!fs.existsSync(fictRegistryIndexFile)) {
     return []
   }
@@ -893,31 +893,24 @@ function loadThemes(): ThemeEntry[] {
 }
 
 function loadBlocks(): BlockEntry[] {
-  if (!fs.existsSync(blocksFile)) {
-    return []
+  const catalog = loadFictRegistryIndex()
+    .filter((entry) => entry.type === "block" && !entry.name.startsWith("chart-"))
+  const remaining = new Map(catalog.map(entry => [entry.name, entry]))
+
+  // Preserve the curated order and cross-listings. Every installable block
+  // remains reachable even before it receives an editorial category.
+  const featured: BlockEntry[] = JSON.parse(fs.readFileSync(blocksFile, "utf8"))
+  const blocks = featured.filter(entry => remaining.delete(entry.name))
+  for (const { name, description } of remaining.values()) {
+    const category = name.includes("sidebar") ? "sidebar"
+      : name.startsWith("calendar-") ? "calendar"
+        : name.startsWith("auth/") || name.startsWith("otp-") ? "authentication"
+          : name.startsWith("preview") || name.startsWith("new-components") ? "preview"
+            : name.startsWith("dashboard/") || name.startsWith("app-") ? "dashboard"
+              : "examples"
+    blocks.push({ name, description, categories: name.startsWith("otp-") ? [category, "otp"] : [category] })
   }
-
-  const raw = fs.readFileSync(blocksFile, "utf8")
-  const parsed = JSON.parse(raw) as Array<{
-    name?: string
-    description?: string
-    categories?: string[]
-  }>
-
-  const supported = new Set(
-    loadFictRegistryIndex()
-      .filter((entry) => entry.type === "block")
-      .map((entry) => entry.name),
-  )
-
-  return parsed
-    .filter((entry) => typeof entry.name === "string")
-    .map((entry) => ({
-      name: entry.name || "",
-      description: entry.description || "",
-      categories: Array.isArray(entry.categories) ? entry.categories : [],
-    }))
-    .filter((entry) => supported.has(entry.name))
+  return blocks
 }
 
 function walkDirectory(currentPath: string, files: string[]): void {
