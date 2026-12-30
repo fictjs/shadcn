@@ -449,6 +449,9 @@
     "navigation-menu-rtl",
     "navigation-menu-example"
   ],
+  "overlay-branches": [
+    "overlay-branches-demo"
+  ],
   "pagination": [
     "pagination-demo",
     "pagination-simple",

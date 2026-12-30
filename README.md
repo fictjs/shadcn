@@ -9,7 +9,7 @@
 
 ## What's in this checkout
 
-- Browse [1,134 registry entries](#built-in-registry), including 791 examples and 166 blocks.
+- Browse [1,136 registry entries](#built-in-registry), including 792 examples and 166 blocks.
 - Create a Vite, Node Kit or static Kit app in TypeScript or JavaScript. Share the UI package across a monorepo.
 - Choose a style, font, palette, icon family and writing direction. Try a preset in Create and apply it from the CLI.
 - Install from the built-in catalog, a local file, a registry namespace, a URL or a GitHub repository. Registry dependencies resolve recursively.
@@ -359,15 +359,15 @@ Commit this file to version control so your team stays in sync.
 
 ## Built-in Registry
 
-The [generated index](apps/v4/public/r/index.json) contains 1,134 installable entries. Counts include the following categories once each.
+The [generated index](apps/v4/public/r/index.json) contains 1,136 installable entries. Counts include the following categories once each.
 
 | Category | Count | Contents |
 | --- | ---: | --- |
-| Component sources | 92 | 76 UI components, 11 hooks and 5 shared libraries |
+| Component sources | 93 | 76 UI components, 11 hooks and 6 shared libraries |
 | Blocks | 166 | 96 application and layout blocks plus 70 chart blocks |
 | Themes | 33 | 32 selectable palettes and the initialization stylesheet |
 | Fonts | 52 | Body and heading configurations for 26 fonts |
-| Examples | 791 | Individual examples and grouped galleries |
+| Examples | 792 | Individual examples and grouped galleries |
 
 Use `fictcn list --json` to inspect the current catalog. For a complete example, run `fictcn add button-group-example`. This includes the provider around the tooltip in both SSR and client rendering. Install standalone `date-picker` and `time-picker` controls with `fictcn add date-picker time-picker`.
 

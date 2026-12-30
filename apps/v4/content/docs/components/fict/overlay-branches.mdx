@@ -1,0 +1,106 @@
+---
+title: Overlay Branches
+description: Keep focus and clicks inside nested panels across portals.
+component: true
+---
+
+<ComponentPreview name="overlay-branches-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+Use the [source CLI](/docs/installation#use-the-source-cli) for this version.
+
+```bash
+fictcn add overlay-branches
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
+
+```bash
+npm install @fictjs/id
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="overlay-branches" path="src/lib/primitives/overlay-branches.ts" title="lib/primitives/overlay-branches.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+To run the Usage example, also install its supporting files.
+
+```bash
+fictcn add button dropdown-menu popover
+```
+
+## Usage
+
+```tsx
+import { $state } from 'fict'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '@/lib/primitives/overlay-branches'
+
+function AccessMenu(props: { onChoose: (role: string) => void }) {
+  const owners = useOverlayOwners()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>Change role</DropdownMenuTrigger>
+      <DropdownMenuContent data-overlay-owners={owners} align="end">
+        <DropdownMenuItem onSelect={() => props.onChoose('Viewer')}>Viewer</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => props.onChoose('Editor')}>Editor</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export default function OverlayBranchesDemo() {
+  let role = $state('Viewer')
+  const branch = useOverlayBranch()
+  const inside = branch.guard()
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="outline" />}>Manage access</PopoverTrigger>
+      <PopoverContent data-overlay-owners={branch.owners} onInteractOutside={inside}
+        onPointerDownOutside={inside} onFocusOutside={inside} class="w-64">
+        <p class="text-sm font-medium">Link access</p>
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <output class="text-sm text-muted-foreground">{role}</output>
+          <OverlayOwners.Provider value={branch.descendants}>
+            <AccessMenu onChoose={value => { role = value }} />
+          </OverlayOwners.Provider>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+## API Reference
+
+- Call `useOverlayBranch()` once for each panel that dismisses on outside interaction. Wrap the panel's outside handlers with `branch.guard(handler)`. The guard forwards unrelated interactions to the handler unchanged.
+- Attach `data-overlay-owners={branch.owners}` to the outermost panel element, and wrap its children in `OverlayOwners.Provider` with `value={branch.descendants}`.
+- A custom portalled child without a dismissal handler can attach `data-overlay-owners={useOverlayOwners()}` to its surface. Only the ancestors that own the child will ignore its pointer and focus events.
+- Keep Escape handling on the active overlay. These helpers leave focus restoration, keyboard navigation and positioning to the underlying primitives.

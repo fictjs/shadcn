@@ -55,6 +55,7 @@ export const ComponentMessageParts = createRegistryStory('component', 'message-p
 export const ComponentMessageScroller = createRegistryStory('component', 'message-scroller')
 export const ComponentNativeSelect = createRegistryStory('component', 'native-select')
 export const ComponentNavigationMenu = createRegistryStory('component', 'navigation-menu')
+export const ComponentOverlayBranches = createRegistryStory('component', 'overlay-branches')
 export const ComponentPagination = createRegistryStory('component', 'pagination')
 export const ComponentPopover = createRegistryStory('component', 'popover')
 export const ComponentProgress = createRegistryStory('component', 'progress')

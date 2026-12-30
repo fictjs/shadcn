@@ -1,0 +1,17 @@
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
+  "name": "overlay-branches",
+  "type": "registry:lib",
+  "description": "Keep focus and clicks inside nested panels across portals",
+  "dependencies": [
+    "@fictjs/id"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/lib/primitives/overlay-branches.ts",
+      "content": "import { useId } from '@fictjs/id'\nimport { createContext, useContext } from 'fict'\n\n/** Space-separated owner IDs survive a portal without a shared DOM parent. */\nexport const OverlayOwners = createContext('')\n\nexport function useOverlayOwners(): string | undefined {\n  return useContext(OverlayOwners) || undefined\n}\n\ntype OutsideEvent = { detail: { originalEvent: Event }; preventDefault(): void }\n\nfunction isOwned(target: EventTarget | null, id: string) {\n  if (!target || !('closest' in target) || typeof target.closest !== 'function') return false\n  const element = target.closest('[data-overlay-owners]') as Element | null\n  return element?.getAttribute('data-overlay-owners')?.split(' ').includes(id) === true\n}\n\n/** Call once per dismissible surface. Only its own descendants are inside. */\nexport function useOverlayBranch() {\n  const owners = useOverlayOwners()\n  const id = useId()()\n  const descendants = owners ? owners + ' ' + id : id\n\n  function guard<E extends OutsideEvent>(onOutside?: (event: E) => void) {\n    return (event: E) => {\n      const original = event.detail.originalEvent\n      if (isOwned(original.target, id) || original.composedPath?.().some(target => isOwned(target, id))) {\n        event.preventDefault()\n        return\n      }\n      onOutside?.(event)\n    }\n  }\n\n  return { owners, descendants, guard }\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

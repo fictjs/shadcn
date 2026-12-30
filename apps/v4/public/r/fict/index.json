@@ -323,6 +323,13 @@
     "description": "Navigation links with an optional shared content viewport"
   },
   {
+    "name": "overlay-branches",
+    "type": "ui-component",
+    "version": "0.7.0",
+    "subtype": "lib",
+    "description": "Keep focus and clicks inside nested panels across portals"
+  },
+  {
     "name": "pagination",
     "type": "ui-component",
     "version": "0.7.0",
@@ -5060,6 +5067,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "overlay-branches-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keep focus and clicks inside nested panels across portals example for Fict"
   },
   {
     "name": "pagination-demo",

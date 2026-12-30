@@ -47,7 +47,7 @@ try {
   install(pack(root), ...['fict', '@fictjs/runtime', 'typescript', '@types/node'].map(pin))
   assert.ok(existsSync(path.join(cwd, 'node_modules/.bin/fictcn')))
   cli('init')
-  cli('add', 'card', 'aria-selection-demo', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
+  cli('add', 'card', 'aria-selection-demo', 'overlay-branches-demo', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
   cli('doctor')
   cli('diff')
   const quickStart = readmeExamples('@fictjs/shadcn', 'src/')

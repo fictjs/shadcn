@@ -7,6 +7,7 @@ import createTanstackChatTypes from '../../../templates/create-tanstack-chat.d.t
 import tanstackChatSource from '../../../packages/tanstack-ai/src/index.ts?raw'
 import tanstackClientSource from '../../../packages/tanstack-ai/src/tanstack-client.js?raw'
 import tanstackClientTypes from '../../../packages/tanstack-ai/src/tanstack-client.d.ts?raw'
+import overlayBranchesSource from '../../../packages/primitives/src/overlay-branches.ts?raw'
 import ariaSelectionSource from '../../../packages/aria/src/index.ts?raw'
 import renderElementSource from '../../../packages/primitives/src/render-element.ts?raw'
 import markdownSource from '../../../templates/markdown.tsx?raw'
@@ -101,6 +102,10 @@ export const compositions = [
   }),
   componentSource('aria-selection', 'Manage single, multiple and range selection by stable key.', ariaSelectionSource, {
     path: '{{libDir}}/primitives/aria-selection.ts',
+  }),
+  componentSource('overlay-branches', 'Keep focus and clicks inside nested panels across portals', overlayBranchesSource, {
+    path: '{{libDir}}/primitives/overlay-branches.ts',
+    dependencies: ['@fictjs/id'],
   }),
   componentSource('render-element', 'Compose native Fict elements and callbacks with live primitive state', renderElementSource, {
     path: '{{libDir}}/primitives/render-element.ts',

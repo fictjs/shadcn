@@ -1,6 +1,16 @@
 import { expect } from '@playwright/test'
 
 export async function checkHelperDemos(page, mount) {
+  await mount('overlay-branches-demo')
+  const trigger = page.getByRole('button', { name: 'Manage access' })
+  await trigger.press('Enter')
+  const role = page.getByRole('button', { name: 'Change role' })
+  await role.press('Enter')
+  await page.getByRole('menuitem', { name: 'Editor' }).click()
+  await expect(page.locator('output')).toHaveText('Editor')
+  await expect(role).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
   await mount('aria-selection-demo')
   const day = name => page.getByRole('button', { name, exact: true })
   const days = page.locator('output')

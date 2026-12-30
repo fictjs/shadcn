@@ -1,0 +1,21 @@
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
+  "name": "overlay-branches-demo",
+  "type": "registry:example",
+  "description": "Keep focus and clicks inside nested panels across portals example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "overlay-branches",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/examples/overlay-branches-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport {\n  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\nimport { OverlayOwners, useOverlayBranch, useOverlayOwners } from '@/lib/primitives/overlay-branches'\n\nfunction AccessMenu(props: { onChoose: (role: string) => void }) {\n  const owners = useOverlayOwners()\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\" size=\"sm\" />}>Change role</DropdownMenuTrigger>\n      <DropdownMenuContent data-overlay-owners={owners} align=\"end\">\n        <DropdownMenuItem onSelect={() => props.onChoose('Viewer')}>Viewer</DropdownMenuItem>\n        <DropdownMenuItem onSelect={() => props.onChoose('Editor')}>Editor</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n\nexport default function OverlayBranchesDemo() {\n  let role = $state('Viewer')\n  const branch = useOverlayBranch()\n  const inside = branch.guard()\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\" />}>Manage access</PopoverTrigger>\n      <PopoverContent data-overlay-owners={branch.owners} onInteractOutside={inside}\n        onPointerDownOutside={inside} onFocusOutside={inside} class=\"w-64\">\n        <p class=\"text-sm font-medium\">Link access</p>\n        <div class=\"mt-3 flex items-center justify-between gap-3\">\n          <output class=\"text-sm text-muted-foreground\">{role}</output>\n          <OverlayOwners.Provider value={branch.descendants}>\n            <AccessMenu onChoose={value => { role = value }} />\n          </OverlayOwners.Provider>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "src/examples/overlay-branches-demo.tsx"
+    }
+  ]
+}

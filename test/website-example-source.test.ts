@@ -1579,6 +1579,14 @@ it('uses stable keys for ranges in the live selection example', () => {
   expect(source).toContain('aria-pressed={selected.has(day)}')
 })
 
+it('installs the portal owner helper with the panels used by its example', () => {
+  expectCuratedFamily('overlay-branches')
+  const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'overlay-branches', previewName: 'overlay-branches-demo' })
+  if (!source) throw new Error('The overlay branches demo source is missing')
+  expect(extractFictRegistryDependencies(source)).toEqual(['button', 'dropdown-menu', 'overlay-branches', 'popover'])
+  expect(source).toContain('data-overlay-owners={owners}')
+})
+
 it('uses the render-element building blocks in the live examples', () => {
   expectCuratedFamily('render-element')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'render-element', previewName: 'render-element-demo' })).toContain("renderElement('button'")

@@ -49,6 +49,7 @@ function publicEntry(id) {
   if (id === '@/lib/component-icons') return 'component-icons'
   if (id === '@/lib/example-icons') return 'example-icons'
   if (id === '@/lib/utils') return 'utils'
+  if (id === '@/lib/primitives/overlay-branches') return 'overlay-branches'
   if (id === '@/lib/primitives/aria-selection') return 'aria-selection'
   if (id === '@/lib/primitives/render-element') return 'render-element'
   return /^@\/(?:components\/ui|lib\/hooks)\/([a-z0-9-]+)$/.exec(id)?.[1]
