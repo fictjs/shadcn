@@ -1,4 +1,4 @@
-import { untrack, type FictNode, type JSX } from 'fict'
+import { createEffect, createMemo, untrack, type FictNode, type JSX } from 'fict'
 import { createSignal, reactive } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { useId } from '@fictjs/id'
@@ -33,6 +33,7 @@ function description(datum: ChartDatum) {
 }
 
 function makeChart(props: ChartPlotProps, id: string) {
+  const rows = createMemo(() => typeof props.data === 'function' ? props.data() : props.data)
   const active = createSignal<Group | null>(null)
 
   function highlight(group: Group | null) {
@@ -41,8 +42,16 @@ function makeChart(props: ChartPlotProps, id: string) {
     props.onActiveChange?.(group?.datum ?? null)
   }
 
+  // Replacing SVG marks does not reliably fire blur or pointerleave. Clear
+  // the shared selection too, so a sibling tooltip cannot show an old row.
+  createEffect(() => {
+    const data = rows()
+    const group = untrack(active)
+    if (group && data[group.datum.index] !== group.datum.row) untrack(() => highlight(null))
+  })
+
   function graphic() {
-    const data = typeof props.data === 'function' ? props.data() : props.data
+    const data = rows()
     const plot = buildPlot({ ...props, data })
     const marks = (values: Mark[]) => values.map((mark, index) => draw(mark, index, id))
     const label = props.label ?? props.type + ' chart'
@@ -94,8 +103,7 @@ function makeChart(props: ChartPlotProps, id: string) {
   function tooltip() {
     const group = active()
     if (!props.tooltip || !group) return null
-    const rows = typeof props.data === 'function' ? props.data() : props.data
-    if (rows[group.datum.index] !== group.datum.row) return null
+    if (rows()[group.datum.index] !== group.datum.row) return null
     const x = group.x * 100 / (props.width || 440)
     const y = group.y * 100 / (props.height || 248)
     const custom = typeof props.tooltip === 'function'

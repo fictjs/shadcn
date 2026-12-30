@@ -20,8 +20,12 @@ export async function checkChart(page, mount, example) {
   await expect(tooltip.locator('[data-indicator=line]')).toHaveCount(2)
   await points.nth(1).press('Escape')
   await expect(tooltip).toHaveCount(0)
-  await page.getByRole('button', { name: 'Refresh' }).click()
+  // Simulate an asynchronous data refresh without moving keyboard focus.
+  await points.first().focus()
+  await expect(tooltip).toContainText('April')
+  await page.getByRole('button', { name: 'Refresh' }).evaluate(button => button.click())
   await expect(bars).toHaveCount(1)
+  await expect(tooltip).toHaveCount(0)
   await bars.first().hover()
   await expect(tooltip).toContainText('June')
   await expect(tooltip).toContainText('Desktop30')
