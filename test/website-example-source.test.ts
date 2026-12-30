@@ -1351,7 +1351,7 @@ it('uses the shimmer building blocks in the live examples', () => {
 it('uses the scroll-fade building blocks in the live examples', () => {
   expectCuratedFamily('scroll-fade')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-edge' })).toContain("scroll-fade-e")
-  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-rtl' })).toContain("dir=\"rtl\"")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-rtl' })).toContain('dir={dir()}')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-fade', previewName: 'scroll-fade-size' })).toContain("scroll-fade-24")
 })
 
