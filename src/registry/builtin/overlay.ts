@@ -147,35 +147,56 @@ export function DialogClose(props: Parameters<typeof DialogPrimitive.Close>[0]) 
         path: '{{componentsDir}}/alert-dialog.tsx',
         content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { AlertDialog as AlertDialogPrimitive } from '@fictjs/radix-ui'
+import { jsx } from 'fict/jsx-runtime'
+import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
 
-${portalComponents('AlertDialog', 'alert-dialog')}
-export function AlertDialogTrigger(props: Parameters<typeof AlertDialogPrimitive.Trigger>[0]) {
-  return <AlertDialogPrimitive.Trigger data-slot='alert-dialog-trigger' {...props} />
+// Keep the slotted host directly under Dialog.Content so its role, focus
+// scope and outside-interaction guards all reach the same element.
+const AlertDialogPrimitive = {
+  Root(props: Omit<Parameters<typeof DialogPrimitive.Root>[0], 'modal'>) {
+    return <DialogPrimitive.Root {...props} modal />
+  },
+  Portal: DialogPrimitive.Portal,
 }
 
-type AlertDialogContentProps = Parameters<typeof AlertDialogPrimitive.Content>[0] & {
+${portalComponents('AlertDialog', 'alert-dialog')}
+export function AlertDialogTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
+  return <DialogPrimitive.Trigger data-slot='alert-dialog-trigger' {...props} />
+}
+
+type AlertDialogContentProps = Omit<Parameters<typeof DialogPrimitive.Content>[0],
+  'onInteractOutside' | 'onPointerDownOutside'> & {
   size?: 'default' | 'sm'
 }
 
-type AlertDialogActionProps = Parameters<typeof AlertDialogPrimitive.Action>[0] & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
+type AlertDialogActionProps = Parameters<typeof DialogPrimitive.Close>[0] & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
 
-export function AlertDialogOverlay(props: Parameters<typeof AlertDialogPrimitive.Overlay>[0]) {
+export function AlertDialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
 }
 
 ${contentRef}
 
 function AlertDialogSurface(props: AlertDialogContentProps) {
-  const { class: classProp, className = classProp, ref, children, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, ref, asChild, children, size = 'default', onOpenAutoFocus, ...rest } = props
+  function focusCancel(event: Event) {
+    onOpenAutoFocus?.(event)
+    if (event.defaultPrevented) return
+    const host = event.currentTarget as HTMLElement
+    const cancel = host.querySelector<HTMLElement>('[data-slot="alert-dialog-cancel"]:not(:disabled)')
+    if (!cancel) return
+    event.preventDefault()
+    cancel.focus({ preventScroll: true })
+  }
   return (
     <>
-      <AlertDialogOverlay />
-      <AlertDialogPrimitive.Content
+      {/* The layer registers its document listener after the opening press. */}
+      <AlertDialogOverlay onPointerDown={event => event.preventDefault()} />
+      <DialogPrimitive.Content
         data-slot='alert-dialog-content'
         data-size={size}
         class={cn(
@@ -185,10 +206,15 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
           className,
         )}
         {...rest}
+        role='alertdialog'
+        asChild={asChild}
+        onOpenAutoFocus={focusCancel}
+        onPointerDownOutside={event => event.preventDefault()}
+        onInteractOutside={event => event.preventDefault()}
       >
         {ref && <ContentRef target={ref} />}
-        {children}
-      </AlertDialogPrimitive.Content>
+        {asChild ? jsx(Slot.Slottable, { children }) : children}
+      </DialogPrimitive.Content>
     </>
   )
 }
@@ -203,14 +229,14 @@ export function AlertDialogFooter(props: JSX.IntrinsicElements['div']) {
   return <div data-slot='alert-dialog-footer' class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', 'cn-alert-dialog-footer', className)} {...rest} />
 }
 
-export function AlertDialogTitle(props: Parameters<typeof AlertDialogPrimitive.Title>[0]) {
+export function AlertDialogTitle(props: Parameters<typeof DialogPrimitive.Title>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Title data-slot='alert-dialog-title' class={cn('text-lg font-semibold', 'cn-alert-dialog-title', className)} {...rest} />
+  return <DialogPrimitive.Title data-slot='alert-dialog-title' class={cn('text-lg font-semibold', 'cn-alert-dialog-title', className)} {...rest} />
 }
 
-export function AlertDialogDescription(props: Parameters<typeof AlertDialogPrimitive.Description>[0]) {
+export function AlertDialogDescription(props: Parameters<typeof DialogPrimitive.Description>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AlertDialogPrimitive.Description data-slot='alert-dialog-description' class={cn('text-sm text-muted-foreground', 'cn-alert-dialog-description', className)} {...rest} />
+  return <DialogPrimitive.Description data-slot='alert-dialog-description' class={cn('text-sm text-muted-foreground', 'cn-alert-dialog-description', className)} {...rest} />
 }
 
 export function AlertDialogMedia(props: JSX.IntrinsicElements['div']) {
@@ -220,12 +246,12 @@ export function AlertDialogMedia(props: JSX.IntrinsicElements['div']) {
 
 export function AlertDialogAction(props: AlertDialogActionProps) {
   const { class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-  return <AlertDialogPrimitive.Action data-slot='alert-dialog-action' data-size={size} data-variant={variant} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
+  return <DialogPrimitive.Close data-slot='alert-dialog-action' data-size={size} data-variant={variant} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
 }
 
 export function AlertDialogCancel(props: AlertDialogActionProps) {
   const { class: classProp, className = classProp, variant = 'outline', size = 'default', ...rest } = props
-  return <AlertDialogPrimitive.Cancel data-slot='alert-dialog-cancel' data-size={size} data-variant={variant} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
+  return <DialogPrimitive.Close data-slot='alert-dialog-cancel' data-size={size} data-variant={variant} class={cn(buttonVariants({ variant, size }), className)} {...rest} />
 }
 `,
       },

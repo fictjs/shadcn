@@ -81,6 +81,30 @@ export default function ModalSlots() {
           </aside>
         </SheetContent>
       </Sheet>
+      <AlertDialog>
+        <AlertDialogTrigger>Custom alert</AlertDialogTrigger>
+        <AlertDialogContent asChild ref={host}>
+          <section data-owner="confirm">
+            <AlertDialogTitle>Confirm discard</AlertDialogTitle>
+            <AlertDialogDescription>Changes are permanent</AlertDialogDescription>
+            <AlertDialogAction>Discard</AlertDialogAction>
+            <AlertDialogCancel>Stay</AlertDialogCancel>
+          </section>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog>
+        <AlertDialogTrigger>Choose focus</AlertDialogTrigger>
+        <AlertDialogContent onOpenAutoFocus={event => {
+          event.preventDefault()
+          const content = event.currentTarget as HTMLElement
+          content.querySelector('input')?.focus()
+        }}>
+          <AlertDialogTitle>Verify</AlertDialogTitle>
+          <AlertDialogDescription>Enter the project name</AlertDialogDescription>
+          <input aria-label="Project name" />
+          <AlertDialogCancel>Keep project</AlertDialogCancel>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

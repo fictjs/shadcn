@@ -4,12 +4,13 @@ export async function checkModalSlots(page, mount, example) {
   await mount(example)
   const host = page.locator('#host')
   const trigger = page.getByRole('button', { name: 'Review changes' })
+  await expect(trigger).toHaveAttribute('data-slot', 'alert-dialog-trigger')
   await trigger.click()
   const dialog = page.getByRole('alertdialog', { name: 'Apply changes?' })
   await expect(dialog).toHaveAttribute('data-size', 'sm')
   await expect(host).toHaveText('alert-dialog-content')
   await expect(page.locator('#clipped [data-slot="alert-dialog-content"]')).toHaveCount(0)
-  for (const name of ['trigger', 'overlay', 'content', 'header', 'media', 'title', 'description', 'footer', 'action', 'cancel']) {
+  for (const name of ['overlay', 'content', 'header', 'media', 'title', 'description', 'footer', 'action', 'cancel']) {
     await expect(page.locator('[data-slot="alert-dialog-' + name + '"]'), name).toBeVisible()
   }
   const cancel = dialog.getByRole('button', { name: 'Keep editing' })
@@ -50,20 +51,33 @@ export async function checkModalSlots(page, mount, example) {
   await page.getByRole('button', { name: 'Read panel ref' }).click()
   await expect(host).toHaveText('closed')
 
-  for (const [kind, element] of [
-    ['dialog', 'section[data-owner=editor]'],
-    ['sheet', 'aside[data-owner=panel]'],
+  for (const [kind, element, slot] of [
+    ['dialog', 'section[data-owner=editor]', 'dialog'],
+    ['sheet', 'aside[data-owner=panel]', 'sheet'],
+    ['alert', 'section[data-owner=confirm]', 'alert-dialog'],
   ]) {
     const opener = page.getByRole('button', { name: 'Custom ' + kind })
     await opener.press('Enter')
     const content = page.locator(element)
-    await expect(content).toHaveAttribute('role', 'dialog')
-    await expect(content).toHaveAttribute('data-slot', kind + '-content')
-    await expect(host).toHaveText(kind + '-content')
-    const close = content.getByRole('button', { name: 'Close' })
+    await expect(content).toHaveAttribute('role', kind === 'alert' ? 'alertdialog' : 'dialog')
+    await expect(content).toHaveAttribute('data-slot', slot + '-content')
+    await expect(host).toHaveText(slot + '-content')
+    const close = content.getByRole('button', { name: kind === 'alert' ? 'Stay' : 'Close' })
+    if (kind === 'alert') {
+      await expect(close).toBeFocused()
+      await page.mouse.click(1, 1)
+      await expect(content).toBeVisible()
+      await expect(close).toBeFocused()
+    }
     await close.press('Space')
     await expect(content).toHaveCount(0)
     await expect(opener).toBeFocused()
     await expect(host).toHaveText('closed')
   }
+
+  const choose = page.getByRole('button', { name: 'Choose focus' })
+  await choose.click()
+  await expect(page.getByRole('textbox', { name: 'Project name' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(choose).toBeFocused()
 }
