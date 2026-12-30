@@ -149,7 +149,9 @@ type SparklineProps = {
   className?: string
   dir?: 'ltr' | 'rtl'
   showGrid?: boolean
-  showAxis?: boolean
+  showAxis?: ChartPlotProps['axes']
+  label?: ChartPlotProps['label']
+  tickFormatter?: ChartPlotProps['tickFormatter']
   showTooltip?: boolean
   primaryLabel?: string
   secondaryLabel?: string
@@ -164,7 +166,8 @@ export function BarSparkline(props: SparklineProps) {
   }
   return (
     <div data-slot='bar-sparkline' class={cn('relative w-full', props.className ?? props.class)} dir={props.dir}>
-      <ChartPlot type='bar' series={series()} data={props.data} grid={!!props.showGrid} axes={!!props.showAxis} tooltip={props.showTooltip} />
+      <ChartPlot type='bar' label={props.label} series={series()} data={props.data}
+        grid={!!props.showGrid} axes={props.showAxis ?? false} tickFormatter={props.tickFormatter} tooltip={props.showTooltip} />
     </div>
   )
 }

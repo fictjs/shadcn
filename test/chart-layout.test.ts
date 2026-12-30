@@ -51,6 +51,16 @@ describe('responsive chart geometry', () => {
     if (type !== 'bar') expect(reversed.series[0].attrs.d).not.toBe(normal.series[0].attrs.d)
   })
 
+  it.each([true, false])('formats category ticks without truncating the datum (horizontal %s)', horizontal => {
+    const data = [{ label: 'January', value: 5 }, { label: 'February', value: 7 }]
+    const plot = buildPlot({
+      type: 'bar', data, horizontal, reversed: true, axes: horizontal ? 'y' : 'x',
+      tickFormatter: (label, index) => (index + 1) + ' ' + label.slice(0, 3),
+    })
+    expect(plot.groups.map(group => group.marks.find(mark => mark.type === 'text')?.text)).toEqual(['1 Jan', '2 Feb'])
+    expect(plot.groups.map(group => group.datum.label)).toEqual(['January', 'February'])
+  })
+
   it.each([true, false])('spaces only the requested Cartesian axis (horizontal %s)', horizontal => {
     const data = [{ label: 'April', value: 3 }, { label: 'May', value: 6 }]
     const options = { type: 'bar' as const, horizontal, data, width: 240, height: 120, padding: 0, grid: false }

@@ -20,6 +20,7 @@ export interface LayoutOptions {
   gridLevels?: number
   spokes?: boolean
   axes?: boolean | 'x' | 'y'
+  tickFormatter?: (label: string, index: number) => string
   horizontal?: boolean
   /** Reverse the Cartesian category axis while keeping row indices stable. */
   reversed?: boolean
@@ -223,9 +224,10 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       }
     })
     if ((sideways ? yAxis : xAxis) && i % Math.max(1, Math.ceil((sideways ? 18 : 44) / stride)) === 0) {
+      const tick = options.tickFormatter?.(datum.label, datum.index) ?? datum.label
       marks.push(sideways
-        ? text(left - 7, mid + 4, datum.label, { 'text-anchor': 'end' })
-        : text(mid, top + height + 18, datum.label))
+        ? text(left - 7, mid + 4, tick, { 'text-anchor': 'end' })
+        : text(mid, top + height + 18, tick))
     }
     plot.groups.push({ ...focus, datum, marks })
   }

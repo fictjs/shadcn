@@ -29,7 +29,9 @@ or an accessor. Cartesian charts accept a `curve`, `dots`, `axes` and optional
 `stacked` or `stacked="expand"` series. Use `axes="x"` or `axes="y"` to show
 one axis without reserving space for the other. Set `axes={false}` to hide
 both. Set `reversed` to flip the category axis without reordering your data.
-The first row stays at index 0 for tooltips and callbacks. Horizontal bars
+The first row stays at index 0 for tooltips and callbacks. Pass
+`tickFormatter={(label, index) => label.slice(0, 3)}` to shorten category
+ticks while keeping full labels for tooltips and screen readers. Horizontal bars
 also support Up and Down for moving between rows.
 
 A positive `innerRadius` cuts a donut hole in a pie. Polar angles are measured clockwise in degrees from twelve
