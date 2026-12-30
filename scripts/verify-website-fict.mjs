@@ -54,6 +54,7 @@ const { pages } = JSON.parse(fs.readFileSync(path.join(familyRoot, 'meta.json'),
 for (const page of pages) {
   const source = fs.readFileSync(path.join(familyRoot, page + '.mdx'), 'utf8')
   const usage = source.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
+  assert.doesNotMatch(source, /\n## Examples\n\s*(?:## |$)/, `Empty examples section in ${page}`)
   assert.ok(usage, `Missing usage example in ${page}`)
   assert.match(usage, /^export default /m, `Usage must export a runnable component in ${page}`)
 }
