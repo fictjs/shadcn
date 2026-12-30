@@ -15,6 +15,8 @@ pnpm dev
 
 Kit uses `src/routes/index.tsx` as the home route and `~` as the source alias. The generated route imports the local example. Follow it to the component files when customizing a control.
 
+In a new starter, `pnpm dev` uses the Kit Vite plugin. Keep `@fictjs/hooks` in `optimizeDeps.exclude` in `vite.config.ts` so derived values update after a dev server restart. Use `pnpm dev:kit` for the original Kit CLI flags. The Kit CLI bypasses this Vite config. Build and preview still use Kit.
+
 ## Add to an existing Kit project
 
 Run `fictcn init` at the project root. For an unmodified Kit scaffold, the initializer detects the alias, handles the default Tailwind setup and connects the stylesheet. For a custom entry, keep your existing setup and make sure `src/entry-client.ts` imports the stylesheet identified by [fictcn.json](/docs/fictcn-json).

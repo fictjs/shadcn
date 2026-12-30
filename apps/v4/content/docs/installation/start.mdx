@@ -17,6 +17,8 @@ pnpm preview
 
 Open the local URL, reload the page and use the calendar. Initial content should be present in the HTML, and the calendar controls should work after the client takes over.
 
+In a new starter, `pnpm dev` uses the Kit Vite plugin. Keep `@fictjs/hooks` in `optimizeDeps.exclude` in `vite.config.ts` so derived values update after a dev server restart. Use `pnpm dev:kit` for the original Kit CLI flags. The Kit CLI bypasses this Vite config. Build and preview still use Kit.
+
 ## Prepare the site
 
 Edit `src/routes/index.tsx` to change the home page. The template selects the adapter in `fict.config.ts`. Keep browser-dependent work out of server rendering. A static host cannot answer per-request server actions or keep secrets on the client.

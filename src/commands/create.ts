@@ -89,6 +89,30 @@ async function kitProject(root: string, minimal: boolean) {
   await scaffoldProject(root, {
     yes: true, adapter: minimal ? 'static' : 'node', vitest: !minimal, eslint: !minimal, tailwind: false,
   })
+  // Kit 0.2 disables Vite config files in its dev CLI. Use the public plugin
+  // so both Kit starters keep hook metadata visible on warm starts, too.
+  const manifest = path.join(root, 'package.json')
+  const pkg = await readJsonFile<{ scripts: Record<string, string> }>(manifest)
+  pkg.scripts['dev:kit'] = pkg.scripts.dev
+  pkg.scripts.dev = 'vite'
+  await writeJsonFile(manifest, pkg)
+  const tsconfig = path.join(root, 'tsconfig.json')
+  const config = await readJsonFile<{ include: string[] }>(tsconfig)
+  config.include.push('vite.config.ts')
+  await writeJsonFile(tsconfig, config)
+  await upsertTextFile(root, 'vite.config.ts', `import { loadConfig } from '@fictjs/kit/config'
+import { fictKit } from '@fictjs/kit/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig(async () => {
+  const kit = await loadConfig()
+  return {
+    appType: 'custom' as const,
+    plugins: fictKit({ compiler: kit.compiler, resumable: kit.ssr.resumable }),
+    optimizeDeps: { exclude: ['@fictjs/hooks'] },
+  }
+})
+`)
   if (minimal) return
   // This is the untouched create-fict template in the staging directory.
   // Never modify an existing project's lint configuration during init.

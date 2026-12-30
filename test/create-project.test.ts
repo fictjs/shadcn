@@ -46,11 +46,16 @@ it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under 
     expect(rules).toContain("files: ['src/lib/tanstack-client.d.ts']")
     expect(rules).toContain('...tseslint.configs.recommended')
   }
+  const vite = await read('vite.config.ts')
+  expect(vite).toContain("optimizeDeps: { exclude: ['@fictjs/hooks'] }")
+  expect(JSON.parse(await read('tsconfig.json')).include).toContain('vite.config.ts')
   if (template === 'vite') {
-    const vite = await read('vite.config.ts')
     expect(vite).toContain('plugins: [fict()]')
-    expect(vite).toContain("optimizeDeps: { exclude: ['@fictjs/hooks'] }")
-  } else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
+  } else {
+    expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
+    expect(pkg.scripts).toMatchObject({ dev: 'vite', 'dev:kit': 'fict-kit dev', build: 'fict-kit build', preview: 'fict-kit preview' })
+    expect(vite).toContain('plugins: fictKit({ compiler: kit.compiler, resumable: kit.ssr.resumable })')
+  }
   expect((await runDiff({ cwd: root() })).changed).toEqual([])
   expect(await readdir(cwd)).toEqual(['demo', 'package.json'])
 })
@@ -108,7 +113,7 @@ it.each(['kit', 'start', 'vite'] as const)('builds a %s workspace around a share
   expect(web.dependencies['@workspace/ui']).toMatch(/^(workspace:)?\*$/)
   expect(web.dependencies['@fictjs/radix-ui']).toBeUndefined()
   expect(web.devDependencies['@tailwindcss/postcss']).toBeTruthy()
-  if (template === 'vite') expect(await read('apps/web/vite.config.ts')).toContain("exclude: ['@fictjs/hooks']")
+  expect(await read('apps/web/vite.config.ts')).toContain("exclude: ['@fictjs/hooks']")
   expect(await read('apps/web/index.html')).toContain('dir="rtl"')
   expect(await read('apps/web/src/' + (template === 'vite' ? 'main.tsx' : 'entry-client.ts'))).toContain("import '@workspace/ui/styles.css'")
   expect(await read('apps/web/src/' + (template === 'vite' ? 'App.tsx' : 'routes/index.tsx'))).toContain("from '@workspace/ui/examples/button-group-example'")
@@ -155,6 +160,8 @@ it.each(['kit', 'start', 'vite'] as const)('creates single and shared JavaScript
     const app = shared ? 'apps/web/' : ''
     const library = shared ? 'packages/ui/' : ''
     const file = (item: string) => readFile(path.join(project, item), 'utf8')
+    expect(await file(app + 'vite.config.js')).toContain('@fictjs/hooks')
+    expect(JSON.parse(await file(app + 'jsconfig.json')).include).toContain('vite.config.js')
     const vite = template === 'vite'
     const entry = vite ? 'src/main.jsx' : 'src/entry-client.js'
     const page = await file(app + (vite ? 'src/App.jsx' : 'src/routes/index.jsx'))
