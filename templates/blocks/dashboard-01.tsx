@@ -1,7 +1,7 @@
 import {
   columnFilteringFeature, columnVisibilityFeature, createColumnHelper, createFilteredRowModel,
   createPaginatedRowModel, createSortedRowModel, filterFn_includesString, rowPaginationFeature,
-  rowSelectionFeature, rowSortingFeature, tableFeatures,
+  rowSelectionFeature, rowSortingFeature, sortFn_text, tableFeatures,
 } from '@tanstack/table-core'
 import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
@@ -29,13 +29,15 @@ import {
   ArrowDownIcon,
   ArrowUpDown,
   ArrowUpIcon,
+  CheckCircle2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
   GripVerticalIcon,
+  LoaderIcon,
   TrendingDownIcon,
   TrendingUpIcon,
 } from '@/lib/example-icons'
-import { dashboardStats, visitorChartData } from './dashboard-01-data'
+import { dashboardStats, dashboardTableRows, visitorChartData } from './dashboard-01-data'
 
 const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 const visits = visitorChartData.map(row => ({ ...row, label: day.format(new Date(row.date)) }))
@@ -111,35 +113,43 @@ function Analytics() {
   )
 }
 
-type Report = { id: string; title: string; status: string; reviewer: string; target: number }
-const initial: Report[] = [
-  { id: 'intro', title: 'Introduction', status: 'Done', reviewer: 'Taylor', target: 12 },
-  { id: 'scope', title: 'Project scope', status: 'Review', reviewer: 'Dana', target: 8 },
-  { id: 'plan', title: 'Delivery plan', status: 'Draft', reviewer: 'Jordan', target: 15 },
-  { id: 'launch', title: 'Launch checklist', status: 'Review', reviewer: 'Alex', target: 11 },
-  { id: 'budget', title: 'Budget', status: 'Done', reviewer: 'Taylor', target: 5 },
-  { id: 'risks', title: 'Risk register', status: 'Draft', reviewer: 'Alex', target: 9 },
-  { id: 'terms', title: 'Payment terms', status: 'Review', reviewer: 'Sam', target: 4 },
-  { id: 'research', title: 'Market research', status: 'Done', reviewer: 'Dana', target: 22 },
-]
+const initial = dashboardTableRows.map(row => ({
+  ...row, id: String(row.id), target: Number(row.target), limit: Number(row.limit),
+}))
+type Report = (typeof initial)[number]
+const sectionTypes = [...new Set(initial.map(row => row.type))]
+
 const features = tableFeatures({
   columnFilteringFeature, columnVisibilityFeature, rowPaginationFeature, rowSelectionFeature, rowSortingFeature,
   filteredRowModel: createFilteredRowModel(), paginatedRowModel: createPaginatedRowModel(),
-  sortedRowModel: createSortedRowModel(), filterFns: { includesString: filterFn_includesString },
+  sortedRowModel: createSortedRowModel(), filterFns: { includesString: filterFn_includesString }, sortFns: { text: sortFn_text },
 })
 const column = createColumnHelper<typeof features, Report>()
 function reportColumns(edit: (report: Report) => void) {
   return column.columns([
-    column.accessor('title', {
-      header: 'Section', filterFn: 'includesString', enableHiding: false,
+    column.accessor('header', {
+      header: 'Header', sortFn: 'text', filterFn: 'includesString', enableHiding: false,
       cell: context => {
-        const title = context.getValue()
-        return <Button variant="link" class="h-auto p-0" onClick={() => edit(context.row.original)}>{title}</Button>
+        const header = context.getValue()
+        return <Button variant="link" class="h-auto p-0" onClick={() => edit(context.row.original)}>{header}</Button>
       },
     }),
-    column.accessor('status', { header: 'Status', cell: context => <Badge variant="outline">{context.getValue()}</Badge> }),
-    column.accessor('reviewer', { header: 'Reviewer' }),
+    column.accessor('type', {
+      header: 'Section Type',
+      cell: context => <Badge variant="outline" class="text-muted-foreground">{context.getValue()}</Badge>,
+    }),
+    column.accessor('status', {
+      header: 'Status',
+      cell: context => (
+        <Badge variant="outline" class="text-muted-foreground">
+          {context.getValue() === 'Done' ? <CheckCircle2Icon class="size-3 text-green-600" /> : <LoaderIcon class="size-3" />}
+          {context.getValue()}
+        </Badge>
+      ),
+    }),
     column.accessor('target', { header: 'Target' }),
+    column.accessor('limit', { header: 'Limit' }),
+    column.accessor('reviewer', { header: 'Reviewer' }),
   ])
 }
 
@@ -161,7 +171,7 @@ function Reports() {
   const sortable = useSortable({
     ids: visibleIds,
     disabled: sorted,
-    label: id => data().find(item => item.id === id)?.title ?? id,
+    label: id => data().find(item => item.id === id)?.header ?? id,
     onMove(from, to) {
       data(moveItem(data(), item => item.id, from, to, visibleIds()))
     },
@@ -172,9 +182,12 @@ function Reports() {
     event.preventDefault()
     const form = new FormData(event.currentTarget as HTMLFormElement)
     const report = editing()
-    const title = String(form.get('title') ?? '').trim()
-    if (!report || !title) return
-    const next = { ...report, title, status: String(form.get('status')), reviewer: String(form.get('reviewer')), target: Number(form.get('target')) }
+    const header = String(form.get('header') ?? '').trim()
+    if (!report || !header) return
+    const next = {
+      ...report, header, type: String(form.get('type')), status: String(form.get('status')),
+      reviewer: String(form.get('reviewer')), target: Number(form.get('target')), limit: Number(form.get('limit')),
+    }
     data(data().map(row => row.id === next.id ? next : row))
     table.firstPage()
     editing(null)
@@ -183,7 +196,7 @@ function Reports() {
     <section class="grid min-w-0 grid-cols-1 gap-4" aria-label="Report sections">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
-          onInput={event => { table.getColumn('title')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
+          onInput={event => { table.getColumn('header')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild><Button variant="outline" size="sm">Columns</Button></DropdownMenuTrigger>
           <DropdownMenuPortal>
@@ -204,11 +217,11 @@ function Reports() {
             <TableRow>
               <TableHead class="w-10"><span class="sr-only">Reorder</span></TableHead>
               <TableHead class="w-10">
-                <Checkbox aria-label="Select page" checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? 'indeterminate' : false)}
+                <Checkbox aria-label="Select page" disabled={!rows().length} checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? 'indeterminate' : false)}
                   onCheckedChange={value => table.toggleAllPageRowsSelected(value === true)} />
               </TableHead>
               {table.getVisibleLeafColumns().map(col => (
-                <TableHead key={col.id} isRowHeader={col.id === 'title'} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
+                <TableHead key={col.id} isRowHeader={col.id === 'header'} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
                   <Button variant="ghost" size="sm" onClick={() => col.toggleSorting()}>
                     {String(col.columnDef.header)}
                     {col.getIsSorted() === 'asc' ? <ArrowUpIcon size={16} /> : col.getIsSorted() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
@@ -225,11 +238,11 @@ function Reports() {
                   class="data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-inset data-[drop-target=true]:ring-ring">
                   <TableCell>
                     <button type="button" class="grid size-8 touch-none place-items-center rounded-md hover:bg-muted disabled:opacity-40"
-                      aria-label={'Move ' + row.original.title} aria-pressed={sortable.active() === row.id}
+                      aria-label={'Move ' + row.original.header} aria-pressed={sortable.active() === row.id}
                       disabled={sorted() || rows().length < 2} {...handle}><GripVerticalIcon class="pointer-events-none size-4" /></button>
                   </TableCell>
                   <TableCell>
-                    <Checkbox aria-label={'Select ' + row.original.title} checked={row.getIsSelected()}
+                    <Checkbox aria-label={'Select ' + row.original.header} checked={row.getIsSelected()}
                       onCheckedChange={value => row.toggleSelected(value === true)} />
                   </TableCell>
                   {row.getVisibleCells().map(cell => (
@@ -265,12 +278,18 @@ function Reports() {
               <DrawerDescription>Update the report outline.</DrawerDescription>
             </DrawerHeader>
             <form class="grid gap-5" onSubmit={save}>
-              <Label class="grid gap-2">Section name <Input name="title" required pattern={'.*\\S.*'} defaultValue={editing()?.title} /></Label>
+              <Label class="grid gap-2">Header <Input name="header" required pattern={'.*\\S.*'} defaultValue={editing()?.header} /></Label>
+              <Label class="grid gap-2">Type
+                <NativeSelect name="type" value={editing()?.type}>
+                  {sectionTypes.map(type => <NativeSelectOption key={type} value={type}>{type}</NativeSelectOption>)}
+                </NativeSelect>
+              </Label>
               <Label class="grid gap-2">Reviewer <Input name="reviewer" required defaultValue={editing()?.reviewer} /></Label>
               <Label class="grid gap-2">Target <Input name="target" type="number" min="1" required defaultValue={editing()?.target} /></Label>
+              <Label class="grid gap-2">Limit <Input name="limit" type="number" min="0" required defaultValue={editing()?.limit} /></Label>
               <Label class="grid gap-2">Status
                 <NativeSelect name="status" value={editing()?.status}>
-                  {['Draft', 'Review', 'Done'].map(status => <NativeSelectOption key={status} value={status}>{status}</NativeSelectOption>)}
+                  {['Done', 'In Process', 'In Progress', 'Not Started'].map(status => <NativeSelectOption key={status} value={status}>{status}</NativeSelectOption>)}
                 </NativeSelect>
               </Label>
               <Button type="submit">Save changes</Button>

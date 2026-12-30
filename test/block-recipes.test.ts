@@ -104,11 +104,12 @@ describe('Button showcase', () => {
 })
 
 describe('Dashboard', () => {
-  it('includes the daily visitor series beside the dashboard in a custom blocks directory', () => {
+  it('includes the visitor series and all report rows beside the dashboard in a custom blocks directory', () => {
     const files = renderRegistryEntryFiles(getBuiltinBlock('dashboard-01')!, { ...DEFAULT_CONFIG, componentsDir: 'src/screens/ui' })
     expect(files.map(file => file.relativePath)).toEqual(['src/screens/blocks/dashboard-01.tsx', 'src/screens/blocks/dashboard-01-data.ts'])
     expect(files[0].content).toContain("from './dashboard-01-data'")
     expect(files[1].content.match(/date: "2024-/g)).toHaveLength(91)
+    expect(files[1].content.match(/id: \d+, header:/g)).toHaveLength(68)
   })
 
   it('installs the table and sorting adapters alongside dashboard controls', () => {
