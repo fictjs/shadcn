@@ -1,0 +1,44 @@
+---
+title: Package Imports
+description: Use private module IDs from package.json in installed Fict sources.
+---
+
+## Map your source directories
+
+Add an `imports` object to the package that owns the installed code. With a [shared UI workspace](/docs/monorepo), that package is `packages/ui`. The CLI uses the file destinations in your [project configuration](/docs/fictcn-json) when choosing a matching import.
+
+```json
+{
+  "type": "module",
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#examples/*": "./src/examples/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#charts": "./src/lib/charts/index.tsx",
+    "#cx": "./src/lib/cn.ts"
+  }
+}
+```
+
+Use TypeScript with `moduleResolution` set to `Bundler`, `Node16` or `NodeNext`. Keep `resolvePackageJsonImports` enabled. A template such as `./src/components/*.tsx` hides the extension from callers. Broader mappings that expose a TypeScript extension require `allowImportingTsExtensions`.
+
+## Preview the result
+
+```bash
+fictcn add button-group-example --view button.tsx
+fictcn add button-group-example
+fictcn view chart --dependencies
+fictcn doctor
+```
+
+The button imports `cn` from `#cx`. The example imports the button using `#components/ui/button`. Exact file mappings win over wildcards. For a partial mapping, keep your bundler alias and TypeScript paths for the remaining files. Conditional, blocked or external destinations are never selected as local sources.
+
+```tsx
+import { Button } from '#components/ui/button'
+
+export function Publish() {
+  return <Button type="submit">Publish</Button>
+}
+```
+
+If you add these mappings after installation, run `fictcn diff` to inspect the proposed changes. Apply them with `fictcn update`. Local edits stay in place unless you explicitly force replacement. Private imports only work within the declaring package. Other packages should use the UI package's exports.

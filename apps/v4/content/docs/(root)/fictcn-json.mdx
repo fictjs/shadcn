@@ -22,3 +22,17 @@ description: Configure component paths, styling, aliases, and registry sources.
 ```
 
 Use the builtin registry for the maintained Fict components. A custom HTTP or file registry can be configured when your project owns additional Fict templates.
+
+## Source paths
+
+The default `@` alias maps to `src`. The Kit template uses `~` and the [monorepo template](/docs/monorepo) uses the shared package name. Match the alias in TypeScript and your bundler. The CLI can also generate [private package imports](/docs/package-imports) for files covered by your package's `imports` map.
+
+The CLI derives the blocks and examples directories from `componentsDir`. A one-off `fictcn add button --path src/controls/action.tsx` records the destination in `fictcn.lock.json` so later examples and updates can find it. Commit the lock file along with the generated sources.
+
+## Design settings
+
+Use `fictcn init --preset nova` in a new project. The CLI records the component style separately from `design`, which holds the selected palettes, font families, icon library, radius, menu controls, direction and pointer settings. Change an existing design with `fictcn apply` to update both the configuration and the generated files. [Theming](/docs/theming) explains the individual controls.
+
+## Registry sources
+
+The `registry` field selects the default catalog. A `registries` map adds named catalogs. The same map can be inherited from `package.json`. `registryItems` tracks directly installed items so the CLI can resolve future diffs and updates. Keep credentials in environment variables. See [Registry](/docs/registry) for configuration and build examples.
