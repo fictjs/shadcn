@@ -102,7 +102,7 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Input Group composition API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('input-group')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('export function InputGroupButton')
+    expect(source).toContain('export const InputGroupButton: typeof Button')
     expect(source).toContain('export function InputGroupText')
     expect(source).toContain('export function InputGroupTextarea')
     expect(source).toContain("align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'")

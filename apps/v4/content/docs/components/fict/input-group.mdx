@@ -163,4 +163,4 @@ export default function InputGroupExample() {
 
 - Use `InputGroupInput` or `InputGroupTextarea` as the editable control. Label it independently of the surrounding adornments.
 - `InputGroupAddon` places content at `inline-start`, `inline-end`, `block-start` or `block-end`. Put a clickable action in `InputGroupButton`.
-- `InputGroupButton` forwards `onPress` and `isDisabled` to `Button`, including keyboard activation.
+- `InputGroupButton` shares the overloads of `Button`. For a native button, `onClick` and `onPress` infer `event.currentTarget` as an `HTMLButtonElement`. `isDisabled` also covers keyboard activation.

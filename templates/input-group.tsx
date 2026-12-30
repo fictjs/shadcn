@@ -50,7 +50,9 @@ export function InputGroupInput(props: JSX.IntrinsicElements['input']) {
   return <Input data-slot="input-group-control" class={cn('min-w-0 flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0', 'cn-input-group-input', className)} {...rest} />
 }
 
-export function InputGroupButton(props: ButtonProps) {
+// Use the same overloads as Button so TypeScript infers the event target
+// for native, slotted and render-host controls separately.
+export const InputGroupButton: typeof Button = (props: ButtonProps) => {
   const { size = 'xs', variant = 'ghost' } = props
   const classes = cn(
     'shadow-none',

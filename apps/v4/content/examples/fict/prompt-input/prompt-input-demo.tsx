@@ -118,8 +118,7 @@ export default function PromptInputDemoExample() {
             variant="outline"
             aria-label="Attach files"
             onClick={event => {
-              const button = event.currentTarget as HTMLButtonElement
-              button.form?.querySelector<HTMLInputElement>('input[type=file]')?.click()
+              event.currentTarget.form?.querySelector<HTMLInputElement>('input[type=file]')?.click()
             }}
           >
             <PlusIcon />

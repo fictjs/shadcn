@@ -1,4 +1,5 @@
 // Compiled against the installed source with the consumer's strict Fict JSX settings.
+import { InputGroupButton } from '@/components/ui/input-group'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
@@ -162,3 +163,14 @@ export const rangeDays = <RangeCalendar onChange={range => range.from?.getDate()
 export const mixedCalendar = <Calendar mode="single" selectionMode="multiple" />
 // @ts-expect-error multiple selection requires an array
 export const scalarCalendar = <Calendar selectionMode="multiple" value={new Date()} />
+
+export const groupActions = (
+  <>
+    <InputGroupButton onClick={event => event.currentTarget.form?.requestSubmit()}
+      onPress={event => event.currentTarget.focus()} />
+    <InputGroupButton asChild onClick={event => event.currentTarget.focus()}><a href="/file">File</a></InputGroupButton>
+    <InputGroupButton render={<a href="/settings" />} onPress={event => event.currentTarget.focus()}>Settings</InputGroupButton>
+  </>
+)
+// @ts-expect-error A plain group action still has a native button target.
+export const invalidGroupButton = <InputGroupButton onClick={event => event.currentTarget.href} />
