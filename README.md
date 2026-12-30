@@ -5,20 +5,40 @@
 [![Website](https://img.shields.io/badge/Website-live-111827?logo=githubpages&logoColor=white)](https://fictjs.github.io/shadcn/)
 ![license](https://img.shields.io/npm/l/@fictjs/shadcn)
 
-The official [shadcn/ui](https://ui.shadcn.com)-style code distribution system for [Fict](https://github.com/fictjs/fict) — a reactive UI library with compiler-driven fine-grained reactivity.
+[Fict](https://github.com/fictjs/fict) components and tools inspired by [shadcn/ui](https://ui.shadcn.com). Use `fictcn` to copy source files into an application, customize them and review upstream changes before updating.
 
-Instead of installing a component library as a dependency, `@fictjs/shadcn` copies beautifully-designed, accessible component source code directly into your project. You own the code, you customize it, and the CLI helps you keep it up to date.
+## What's in this checkout
 
-## Features
+- Browse [1,132 registry entries](#built-in-registry), including 790 examples and 166 blocks.
+- Create a Vite, Node Kit or static Kit app in TypeScript or JavaScript. Share the UI package across a monorepo.
+- Choose a style, font, palette, icon family and writing direction. Try a preset in Create and apply it from the CLI.
+- Install from the built-in catalog, a local file, a registry namespace, a URL or a GitHub repository. Registry dependencies resolve recursively.
+- Use `fictcn.lock.json` to review local changes. The CLI records per-file SHA-256 hashes and protects edited files during updates.
+- Use [the website](apps/v4/README.md) for guides and interactive previews, or [Storybook](#storybook) for component development.
 
-- **`fictcn` CLI** — scaffold, add, remove, diff, update, and validate UI components from the terminal
-- **206 built-in registry entries** — core Fict-native set plus expanded compatibility catalog
-- **Core Fict-native set** — 35 UI components + 8 blocks + 5 themes
-- **Flexible registry source** — use the bundled offline registry or a remote JSON registry
-- **Deterministic lock file** — `fictcn.lock.json` tracks installed versions and SHA-256 file hashes for drift detection
-- **Automatic dependency resolution** — registry dependencies are resolved with circular dependency detection
-- **Tailwind CSS + CSS variables** — baseline configuration generated for you, including PostCSS and `tailwindcss-animate`
-- **Package manager agnostic** — auto-detects pnpm, npm, yarn, or bun
+### Try the source CLI
+
+The new commands, templates and registry entries described here target the next release. The published 0.6.0 package supports the [existing application quick start](#quick-start). To try this checkout, run these commands in Bash or Zsh at the repository root.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build:packages
+pnpm build
+FICTCN_CLI="$PWD/dist/bin/fictcn.js"
+fictcn() {
+  node "$FICTCN_CLI" "$@"
+}
+```
+
+Change to your projects directory in the same terminal, then create an app.
+
+```bash
+fictcn create -t vite -n studio --preset nova button-group-example
+cd studio
+pnpm dev
+```
+
+The first built-in block or example becomes the home page. To start with a counter, omit the item. See the [installation guide](apps/v4/content/docs/(root)/installation.mdx) for other options.
 
 ## Install
 
@@ -32,21 +52,17 @@ yarn add -D @fictjs/shadcn
 bun add -D @fictjs/shadcn
 ```
 
-> Use Node.js 22.18.0 or later to install and run the Fict 0.40 native compiler. The CLI alone runs on Node.js 22.13.0 or later. The generated components use Radix UI 0.5. The CLI sets up Tailwind CSS 4. Import `src/styles/globals.css` from your application entry point if you use the default layout.
+> Use Node.js 22.18.0 or later to install and run the Fict 0.40 native compiler. The CLI alone runs on Node.js 22.13.0 or later. The generated components use Radix UI 0.5. The CLI sets up Tailwind CSS 4.
 
-> If `@fictjs/shadcn` is installed locally, run the CLI via your package manager:
-> `pnpm exec fictcn`, `npm exec fictcn`, `yarn fictcn`, or `bunx fictcn`.
+Run a locally installed CLI with `pnpm exec fictcn`, `npm exec -- fictcn`, `yarn fictcn` or `bunx fictcn`.
 
 ## Quick Start
 
+In an existing Fict application, initialize the project and install the components for a counter. Import `src/styles/globals.css` from your application entry point when using the default layout.
+
 ```bash
-# 1. Initialize your project (generates config, globals.css, tailwind config, utilities)
-pnpm fictcn init
-
-# 2. Add components — dependencies are resolved automatically
-pnpm fictcn add button card
-
-# 3. Import and use in your Fict components
+pnpm exec fictcn init
+pnpm exec fictcn add button card
 ```
 
 ```tsx
@@ -122,30 +138,65 @@ In a Tailwind 4 project, `init` upgrades an untouched 0.4.2 stylesheet and prese
 
 ## CLI Reference
 
-### `fictcn init`
+Use `fictcn --cwd <directory> <command>` to work in another project. Run `fictcn <command> --help` for the options available in your build.
 
-Generates `fictcn.json`, `globals.css`, Tailwind and PostCSS configuration, and the `cn.ts` and `variants.ts` utilities. Local changes are preserved by default. Use `--force` to overwrite existing scaffold files. The CLI installs required dependencies unless you pass `--skip-install`.
+### `fictcn init` and `fictcn create`
+
+Use `init` in an existing application. It creates `fictcn.json`, the global stylesheet, Tailwind and PostCSS configuration and shared utilities. It preserves local edits by default. Use `--dry-run` to preview changes, `--skip-install` to handle dependencies yourself or `--reinstall` to recover tracked files.
 
 ```bash
-fictcn init [--force] [--skip-install] [--dry-run]
+fictcn init
+fictcn init --preset vega --rtl button card
+fictcn init --reinstall --dry-run
 ```
+
+For a new project use `--template` and `--name`. `create` is an alias for `init`. Choose `--javascript` for JSX or `--monorepo` to put the app in `apps/web` and the reusable source in `packages/ui`.
+
+```bash
+fictcn create -t vite -n client --javascript button-demo
+fictcn create -t kit -n dashboard --monorepo dashboard-01
+fictcn create -t start -n handbook calendar-01
+```
+
+Use `pnpm dev` in the generated app. Both Kit templates run the Kit Vite plugin with Hooks excluded from pre-bundling. `pnpm dev:kit` runs the Kit CLI directly and bypasses `vite.config.ts`. Production builds and previews use the selected Kit adapter.
+
+### Explore and configure a project
+
+```bash
+fictcn info --json
+fictcn docs calendar date-picker --base fict
+fictcn view button-group-example --dependencies
+fictcn preset list
+fictcn preset decode nova
+fictcn preset resolve --json
+fictcn apply nova --dry-run
+fictcn migrate --list
+fictcn eject --dry-run
+```
+
+`preset info` also resolves the current project. `apply` can change individual design settings. `migrate` updates supported imports or design options. `eject` inlines the CLI's Tailwind stylesheet. Pass `--keep-dependency` if other imports still use the package.
+
+### Registry tools
+
+Use `fictcn registry validate` and `fictcn registry build` to check and distribute a local registry. `fictcn build` is a shortcut for the builder. `fictcn registry add` configures project namespaces. Run `fictcn mcp init` to configure an editor or `fictcn mcp` to start the read-only stdio server. See the [CLI guide](apps/v4/content/docs/(root)/cli.mdx).
 
 ### `fictcn add`
 
-Adds one or more components to your project from the configured registry (`builtin` or remote URL). Registry dependencies (e.g., `dialog` depends on `button`) are resolved and installed automatically.
+Add components, examples, blocks and themes from the configured registry. Dependencies are installed automatically. For example, `dialog` includes `button`.
 
 ```bash
 fictcn add <components...> [--overwrite] [--skip-install] [--dry-run]
 
 # Examples
 fictcn add button
+fictcn add button-group-example --diff
 fictcn add dialog tabs accordion tooltip
 fictcn add select --overwrite  # replace existing files
 ```
 
 ### `fictcn blocks`
 
-Install pre-built UI blocks — higher-level compositions of multiple components.
+Install blocks that combine multiple components.
 
 ```bash
 fictcn blocks add <blocks...> [--overwrite] [--skip-install] [--dry-run]
@@ -195,7 +246,7 @@ fictcn update --force      # overwrite local changes
 
 ### `fictcn remove` / `fictcn uninstall`
 
-Remove installed entries and tracked files from your project and lock file. By default, edited files are protected; pass `--force` to remove anyway.
+Remove installed entries and tracked files from your project and lock file. Edited files are protected by default. Pass `--force` to remove them.
 
 ```bash
 fictcn remove <entries...> [--force] [--dry-run]
@@ -219,7 +270,7 @@ fictcn doctor
 List all available registry entries.
 
 ```bash
-fictcn list [--type components|blocks|themes|all] [--json] [--registry builtin|<url>]
+fictcn list [--type components|blocks|themes|fonts|examples|all] [--json] [--registry builtin|<url>]
 ```
 
 When `--registry` is omitted, the CLI uses `fictcn.json` (`registry` field) if available.
@@ -234,13 +285,14 @@ fictcn search <query> [--registry builtin|<url>]
 # Examples
 fictcn search dialog
 fictcn search form
+fictcn search @fict -q calendar --type ui,example --limit 5 --json
 ```
 
 ## Configuration
 
-Running `fictcn init` creates a `fictcn.json` at your project root:
+A default TypeScript project uses this `fictcn.json` at its root.
 
-```jsonc
+```json
 {
   "$schema": "https://fictjs.github.io/shadcn/schema.json",
   "version": 1,
@@ -251,8 +303,8 @@ Running `fictcn init` creates a `fictcn.json` at your project root:
   "tailwindConfig": "tailwind.config.ts",
   "registry": "builtin",
   "aliases": {
-    "base": "@",
-  },
+    "base": "@"
+  }
 }
 ```
 
@@ -263,32 +315,30 @@ Running `fictcn init` creates a `fictcn.json` at your project root:
 | `css`            | Project-relative path to the global CSS file with design tokens | `src/styles/globals.css` |
 | `tailwindConfig` | Project-relative path to the Tailwind CSS configuration file | `tailwind.config.ts`     |
 | `registry`       | Registry source (`builtin`, `http(s)://...`, or `file://...`) | `builtin`                |
-| `aliases.base`   | TypeScript path alias prefix for imports                 | `@`                      |
+| `aliases.base` | Source import prefix | `@` |
+| `tsx` | Set to `false` to install JavaScript and JSX | `true` |
+| `cssVariables` | Set to `false` to inline supported color utilities | `true` |
+| `design` | Preset and project design options | Optional |
+| `registries` | Registry namespaces with URL templates and optional headers or parameters | Optional |
+| `registryItems` | Recorded sources for individual installs | Optional |
 
-For remote registries, each entry in `index.json` (or `registry.json`) should include:
-`name`, `type`, `version`, `dependencies`, `registryDependencies`, and `files`.
+The CLI reads Fict catalogs and shadcn registry manifests. It supports file content inline, by reference or via item manifests. See the [registry package](packages/registry/README.md) for the schema and builder. Registry contents must be compatible with the Fict runtime.
 
-`files` supports two formats:
-- Inline content: `[{ path, content }]`
-- File reference: `[{ path }]` (the CLI fetches file contents relative to the registry JSON URL)
-
-Remote registry safety rules:
+Remote registries have these restrictions.
 - `http(s)` registries can only reference `http(s)` template file URLs.
 - `http(s)` registries only allow same-origin template file URLs by default.
 - `file://` registries can only reference `file://` template files within the same registry root directory.
 - Generated template output paths must stay project-relative and cannot traverse parent directories.
 
-`@fictjs/shadcn` is compatible with shadcn-style registry type tags:
-- `registry:ui`, `registry:block`, `registry:style`
-- `registry:hook`, `registry:lib` (treated as installable component entries)
+The CLI can install shared sources such as `registry:hook` and `registry:lib` alongside UI components.
 
-Remote registry requests include:
+The CLI applies these defaults to registry requests.
 - retry on transient failures (default `2` retries)
 - request timeout (default `10000ms`)
 - short-lived in-process cache (default `10000ms`)
 - concurrent file fetches for file-reference registries (default `16`)
 
-Optional environment variables:
+Customize these defaults with the following environment variables.
 - `FICTCN_REGISTRY_RETRIES`
 - `FICTCN_REGISTRY_TIMEOUT_MS`
 - `FICTCN_REGISTRY_RETRY_DELAY_MS`
@@ -298,7 +348,7 @@ Optional environment variables:
 
 ## Lock File
 
-`fictcn.lock.json` is generated automatically and tracks every installed entry with:
+`fictcn.lock.json` is generated automatically and records these details for each installed entry.
 
 - **Version** — the registry version at install time
 - **Timestamp** — when the entry was installed
@@ -308,47 +358,17 @@ Commit this file to version control so your team stays in sync.
 
 ## Built-in Registry
 
-The bundled registry now includes **206** entries in total:
-- Core Fict-native entries: 35 components + 8 blocks + 5 themes
-- Expanded Fict-native entries: 25 compatibility components + 132 blocks + 1 theme bootstrap template
+The [generated index](apps/v4/public/r/index.json) contains 1,132 installable entries. Counts include the following categories once each.
 
-Expanded entries are now generated as usable Fict templates (with meaningful imports, dependencies, and starter UI), rather than empty placeholder shells.
+| Category | Count | Contents |
+| --- | ---: | --- |
+| Component sources | 91 | 76 UI components, 11 hooks and 4 shared libraries |
+| Blocks | 166 | 96 application and layout blocks plus 70 chart blocks |
+| Themes | 33 | 32 selectable palettes and the initialization stylesheet |
+| Fonts | 52 | Body and heading configurations for 26 fonts |
+| Examples | 790 | Individual examples and grouped galleries |
 
-### Core Components (35)
-
-| Category   | Components                                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------------------------- |
-| Base       | `button`, `badge`, `card`, `separator`, `avatar`, `aspect-ratio`, `skeleton`, `label`, `input`, `textarea` |
-| Forms      | `checkbox`, `radio-group`, `switch`, `select`, `combobox`, `slider`, `toggle`, `toggle-group`, `form`      |
-| Overlay    | `dialog`, `alert-dialog`, `popover`, `tooltip`, `hover-card`, `sheet`                                      |
-| Navigation | `dropdown-menu`, `context-menu`, `menubar`, `tabs`, `accordion`, `collapsible`, `navigation-menu`          |
-| Feedback   | `toast`, `progress`                                                                                        |
-| Data       | `table`                                                                                                    |
-
-### Core Blocks (8)
-
-| Block                    | Description                           |
-| ------------------------ | ------------------------------------- |
-| `auth/login-form`        | Email/password login card             |
-| `auth/signup-form`       | Account creation form                 |
-| `settings/profile`       | User profile settings page            |
-| `dashboard/layout`       | Dashboard shell with header           |
-| `dashboard/sidebar`      | Collapsible sidebar navigation        |
-| `tables/users-table`     | Data table with user records          |
-| `dialogs/confirm-delete` | Destructive action confirmation modal |
-| `forms/validated-form`   | Form with field-level validation      |
-
-### Core Themes (5)
-
-| Theme               | Description              |
-| ------------------- | ------------------------ |
-| `theme-default`     | Neutral gray palette     |
-| `theme-slate`       | Cool slate tones         |
-| `theme-zinc`        | Zinc/charcoal palette    |
-| `theme-stone`       | Warm stone tones         |
-| `theme-brand-ocean` | Blue ocean brand palette |
-
-All themes provide light and dark mode variants via CSS custom properties and can be applied with a class name (e.g., `class="theme-slate dark"`).
+Use `fictcn list --json` to inspect the current catalog. For a complete example, run `fictcn add button-group-example`. This includes the provider around the tooltip in both SSR and client rendering. Install standalone `date-picker` and `time-picker` controls with `fictcn add date-picker time-picker`.
 
 ## Project Structure After Init
 
@@ -379,11 +399,11 @@ your-project/
 
 3. **You own the code.** Modify the generated components however you like. When the registry updates, use `fictcn diff` to see what changed, and `fictcn update` to pull in upstream improvements — your local changes are preserved unless you pass `--force`.
 
-4. **`fictcn doctor`** validates the full setup: config file, TypeScript aliases, CSS tokens, Tailwind config, and npm dependencies — catching misconfigurations early.
+4. **`fictcn doctor`** checks the config file, TypeScript aliases, CSS tokens, Tailwind config and npm dependencies.
 
 ## Programmatic API
 
-All CLI commands are also available as TypeScript functions:
+Use these TypeScript functions to maintain a project from a script.
 
 ```ts
 import { runInit, runAdd, runRemove, runDiff, runDoctor, runList } from '@fictjs/shadcn'
@@ -409,7 +429,7 @@ const output = runList({ type: 'components', json: true })
 
 ## Storybook
 
-This repo includes a Fict-native Storybook setup for developing and previewing components:
+Use Storybook for component development. The [documentation application](apps/v4/README.md) builds and tests separately.
 
 ```bash
 pnpm storybook          # start dev server on port 6006
@@ -419,31 +439,34 @@ pnpm storybook:smoke    # CI smoke test
 
 ## Development
 
+Install from the workspace root so the CLI can resolve the local packages.
+
 ```bash
-# Install dependencies
-pnpm install --ignore-workspace
-
-# Development
-pnpm dev           # watch mode
-pnpm build         # production build
-
-# Quality
-pnpm lint          # ESLint
-pnpm typecheck     # TypeScript validation
-pnpm test          # run all tests
-pnpm test:watch    # watch mode
-pnpm verify:website  # refresh and check the documentation and public registry
+pnpm install --frozen-lockfile
+pnpm build:packages
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm verify:parity
+pnpm verify:website
 pnpm exec playwright install chromium
-pnpm verify:registry # generate a consumer, typecheck, server render and test in Chromium
-pnpm test:e2e        # exercise the built Storybook site
+pnpm verify:registry
+pnpm verify:javascript
+pnpm verify:starters
+pnpm verify:styles
+pnpm verify:packed
+pnpm test:e2e
 ```
+
+Use `pnpm dev` for CLI watch mode and `pnpm test:watch` for unit tests. The registry checks create real TypeScript and JavaScript consumers. The starter checks reuse the Vite cache across restarts. The packed checks install npm tarballs outside the workspace. These checks may download dependencies.
 
 ## JSON Schemas
 
-Schemas for editor autocompletion and validation:
+Use the published schemas for editor completion and validation.
 
-- **Config**: `https://fictjs.github.io/shadcn/schema.json`
-- **Lock file**: `https://fictjs.github.io/shadcn/schema/fictcn-lock.json`
+- **Config** `https://fictjs.github.io/shadcn/schema.json`
+- **Lock file** `https://fictjs.github.io/shadcn/schema/fictcn-lock.json`
 
 Local copies are in the `schemas/` directory.
 
