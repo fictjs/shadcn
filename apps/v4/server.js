@@ -38,8 +38,10 @@ async function createServer() {
     res.json(source.searchPages(query))
   })
 
-  app.get("/rss.xml", async (_req, res) => {
+  app.get(["/rss.xml", "/sitemap.xml", "/robots.txt"], async (req, res) => {
     const source = serverAssets ?? await vite.ssrLoadModule("/src/feeds.ts")
+    if (req.path === "/robots.txt") return res.type("text/plain").send(source.robots())
+    if (req.path === "/sitemap.xml") return res.type("application/xml").send(source.sitemap())
     res.type("application/rss+xml").send(source.changelogRss())
   })
 

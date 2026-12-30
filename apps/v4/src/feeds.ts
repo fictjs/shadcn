@@ -1,5 +1,5 @@
 import { docsOrigin } from "./doc-markdown"
-import { escapeMarkup } from "./document-head"
+import { canonicalPath, escapeMarkup } from "./document-head"
 import { resolveRoute } from "./server-data"
 
 const changelog = docsOrigin + "/docs/changelog"
@@ -39,4 +39,41 @@ ${items.join("\n")}
   </channel>
 </rss>
 `
+}
+
+export function getStaticRoutes(): string[] {
+  const route = resolveRoute("/")
+  const routes = [
+    "/",
+    "/create",
+    "/typeset",
+    "/sera",
+    "/docs",
+    "/components",
+    ...route.docs.map((doc) => (doc.slug ? `/docs/${doc.slug}` : "/docs")),
+    "/examples",
+    ...route.examplePages.map((example) => `/examples/${example.slug}`),
+    "/charts",
+    ...route.chartTypes.map((chartType) => `/charts/${chartType}`),
+    "/blocks",
+    ...route.blockCategories.map((category) => `/blocks/${category}`),
+    "/themes",
+    "/colors",
+  ]
+
+  return Array.from(new Set(routes))
+}
+
+export function sitemap() {
+  const urls = new Set(getStaticRoutes().map(canonicalPath))
+  const entries = Array.from(urls, url => "  <url><loc>" + escapeMarkup(docsOrigin + url) + "</loc></url>")
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join("\n")}
+</urlset>
+`
+}
+
+export function robots() {
+  return "User-agent: *\nAllow: /\nSitemap: " + docsOrigin + "/sitemap.xml\n"
 }

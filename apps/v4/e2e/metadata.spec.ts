@@ -48,3 +48,16 @@ test("the release feed links to dated changelog entries only", async ({ page }) 
     title: "Fict shadcn " + version, date, heading: version + " (" + date + ")", path: origin + "/docs/changelog",
   })))
 })
+
+test("the sitemap lists canonical routes and excludes duplicate page aliases", async ({ request }) => {
+  const map = await request.get("/sitemap.xml")
+  expect(map.headers()["content-type"]).toContain("application/xml")
+  const urls = Array.from((await map.text()).matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
+  expect(urls).toEqual([...new Set(urls)])
+  for (const route of ["/", "/sera", "/docs/changelog", "/docs/components", "/charts/area", "/examples/rtl"]) {
+    expect(urls).toContain(origin + route)
+  }
+  expect(urls).not.toContain(origin + "/components")
+  expect(urls).not.toContain(origin + "/charts")
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: " + origin + "/sitemap.xml")
+})

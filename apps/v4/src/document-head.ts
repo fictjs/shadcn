@@ -20,6 +20,7 @@ export function escapeMarkup(value: string) {
 }
 
 export function canonicalPath(pathname: string) {
+  if (pathname === "/charts") return "/charts/area"
   return pathname === "/components" ? "/docs/components" : pathname
 }
 

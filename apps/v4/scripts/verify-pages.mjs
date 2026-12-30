@@ -38,6 +38,24 @@ for (const file of files) {
   documents.set(file, ids)
 }
 
+const canonical = new Set()
+for (const file of files) {
+  if (!file.endsWith('/index.html') && file !== 'index.html' || file.startsWith('preview/')) continue
+  const page = readFileSync(path.join(root, file), 'utf8')
+  const url = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  assert.ok(url, 'Missing canonical link in ' + file)
+  assert.equal(new URL(url).origin, 'https://fictjs.github.io')
+  checkTarget(new URL(url).pathname, file)
+  canonical.add(url)
+}
+const sitemap = readFileSync(path.join(root, 'sitemap.xml'), 'utf8')
+const listed = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
+assert.deepEqual(listed.sort(), [...canonical].sort(), 'Sitemap does not match exported documents')
+assert.ok(readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('https://fictjs.github.io/shadcn/sitemap.xml'))
+const feed = readFileSync(path.join(root, 'rss.xml'), 'utf8')
+assert.ok(feed.includes('Fict shadcn 0.6.0') && !feed.includes('Unreleased'))
+console.log(`Verified ${canonical.size} canonical pages and the RSS feed`)
+
 const guideIndex = readFileSync(path.join(root, 'llms.txt'), 'utf8')
 for (const [, target] of guideIndex.matchAll(/\]\(https:\/\/fictjs\.github\.io(\/shadcn\/[^)]+)\)/g)) {
   checkTarget(target, 'llms.txt')

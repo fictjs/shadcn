@@ -7,7 +7,7 @@ import { resolveRoute } from "./server-data"
 import "./styles.css"
 
 export { getSearchIndex, searchPages } from "./search-assets"
-export { changelogRss } from "./feeds"
+export { changelogRss, getStaticRoutes, sitemap, robots } from "./feeds"
 export { getMarkdownFiles } from "./markdown-assets"
 
 // SSR and static export both load the build manifest before importing this module.
@@ -61,27 +61,4 @@ export function render(url: string): RenderResult {
     title: route.pageTitle,
     head: documentHead(route),
   }
-}
-
-export function getStaticRoutes(): string[] {
-  const route = resolveRoute("/")
-  const routes = [
-    "/",
-    "/create",
-    "/typeset",
-    "/sera",
-    "/docs",
-    "/components",
-    ...route.docs.map((doc) => (doc.slug ? `/docs/${doc.slug}` : "/docs")),
-    "/examples",
-    ...route.examplePages.map((example) => `/examples/${example.slug}`),
-    "/charts",
-    ...route.chartTypes.map((chartType) => `/charts/${chartType}`),
-    "/blocks",
-    ...route.blockCategories.map((category) => `/blocks/${category}`),
-    "/themes",
-    "/colors",
-  ]
-
-  return Array.from(new Set(routes))
 }
