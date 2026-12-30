@@ -575,7 +575,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('command', 'Filterable command palette with controlled selection', commandSource, {
     dependencies: ['@fictjs/id'],
-    registryDependencies: ['dialog'],
+    registryDependencies: ['dialog', 'input-group'],
     files: [sourceFile('{{libDir}}/primitives/command.ts', commandPrimitive)],
   }),
   createComponentEntry({

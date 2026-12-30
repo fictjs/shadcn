@@ -3,6 +3,7 @@ import { createSignal, isReactive } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { createCommand, type CommandOptions, type CommandRecord } from '@fictjs/shadcn-primitives/command'
 import { Dialog, DialogContent, DialogDescription, DialogPortal, DialogTitle } from '@/components/ui/dialog'
+import { InputGroup, InputGroupAddon } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
 
 type Div = JSX.IntrinsicElements['div']
@@ -165,20 +166,30 @@ export function CommandInput(props: InputProps) {
     if (id) input.ownerDocument.getElementById(id)?.scrollIntoView({ block: 'nearest' })
   }
   return (
-    <input type="text" role="combobox" autoComplete="off" spellCheck={false}
-      aria-label={props.placeholder ?? 'Search commands'} aria-autocomplete="list" aria-expanded="true"
-      aria-controls={listId()} aria-activedescendant={model.activeId()}
-      value={current()} data-slot="command-input"
-      class={cn('flex h-11 w-full border-b bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground', className)}
-      onKeyDown={event => { onKeyDown?.(event); navigate(event, event.currentTarget) }}
-      onInput={event => {
-        onInput?.(event)
-        if (event.defaultPrevented) return
-        const text = event.currentTarget.value
-        onValueChange?.(text)
-        model.setQuery(text)
-      }}
-      {...rest} />
+    <div data-slot="command-input-wrapper" class="shrink-0 border-b p-1.5">
+      <InputGroup class="cn-command-input-group border-none bg-transparent shadow-none">
+        <input type="text" role="combobox" autoComplete="off" spellCheck={false}
+          aria-label={props.placeholder ?? 'Search commands'} aria-autocomplete="list" aria-expanded="true"
+          aria-controls={listId()} aria-activedescendant={model.activeId()}
+          value={current()} data-slot="command-input"
+          class={cn('flex h-9 min-w-0 flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', className)}
+          onKeyDown={event => { onKeyDown?.(event); navigate(event, event.currentTarget) }}
+          onInput={event => {
+            onInput?.(event)
+            if (event.defaultPrevented) return
+            const text = event.currentTarget.value
+            onValueChange?.(text)
+            model.setQuery(text)
+          }}
+          {...rest} />
+        <InputGroupAddon>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="cn-command-input-icon size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
   )
 }
 

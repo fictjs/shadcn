@@ -36,7 +36,9 @@ export function InputGroupAddon(props: AddonProps) {
         onClick?.(event)
         if (event.defaultPrevented || (event.target as Element).closest('button, a, input, label, select, textarea, [role=button], [contenteditable]')) return
         const group = event.currentTarget.closest('[data-slot=input-group]')
-        group?.querySelector<HTMLElement>('[data-slot=input-group-control]')?.focus()
+        const control = group?.querySelector<HTMLElement>('[data-slot=input-group-control]')
+          ?? group?.querySelector<HTMLElement>('input:not([type=hidden]), textarea')
+        control?.focus()
       }} {...rest} />
   )
 }
