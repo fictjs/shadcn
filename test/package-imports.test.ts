@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
 import { runAdd, runAddPreview, runApply, runDiff, runInit, runUpdate, runView } from '../src'
+import { runDoctor } from '../src/commands/doctor'
 import { packageImports } from '../src/registry/package-imports'
 
 let cwd: string
@@ -86,4 +87,20 @@ it('only exposes TS extensions when the project enables them', async () => {
   expect(await packageImports(cwd)).toBeUndefined()
   await set({ resolvePackageJsonImports: false })
   expect(await packageImports(cwd)).toBeUndefined()
+})
+
+it('accepts a private-only project and diagnoses unresolved aliases in actual installed imports', async () => {
+  await runInit({ cwd, components: ['button-demo'], skipInstall: true, silent: true })
+  await writeFile(path.join(cwd, 'tsconfig.json'), '{"compilerOptions":{"moduleResolution":"Bundler"}}')
+  const aliasError = async () => (await runDoctor(cwd)).issues.some(issue => issue.code === 'alias-paths')
+  expect(await aliasError()).toBe(false)
+  const file = 'src/examples/button-demo.tsx'
+  const original = await read(file)
+  await writeFile(path.join(cwd, file), original + '\n// import "@/lib/legacy"\n')
+  expect(await aliasError()).toBe(false)
+  await writeFile(path.join(cwd, file), original.replace('#components/', '@/components/'))
+  expect(await aliasError()).toBe(true)
+  await writeFile(path.join(cwd, file), original)
+  await declare({ '#cx': './src/lib/cn.ts' })
+  expect(await aliasError()).toBe(true)
 })

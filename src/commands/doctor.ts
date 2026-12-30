@@ -6,8 +6,10 @@ import semver from 'semver'
 
 import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { loadConfig, loadLock } from '../core/config'
-import { exists, readJsonFile, readTextIfExists } from '../core/io'
+import { exists, readJsonFile, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
+import { packageImports } from '../registry/package-imports'
+import { rewriteModuleSpecifiers } from '../registry/module-specifiers'
 import { publicRegistry } from '../registry/addresses'
 import { findProjectRoot } from '../core/project'
 
@@ -34,6 +36,36 @@ export interface DoctorIssue {
 export interface DoctorResult {
   ok: boolean
   issues: DoctorIssue[]
+}
+
+// When a project deliberately omits the TypeScript fallback alias, verify
+// the actual imports in the installed graph before accepting that setup.
+async function usesPrivateImports(root: string, alias: string, libDir: string) {
+  const resolve = await packageImports(root)
+  if (!resolve) return false
+  const lock = await loadLock(root)
+  const files = new Set([libDir + '/cn.ts', libDir + '/variants.ts'])
+  for (const group of [lock.components, lock.blocks]) {
+    for (const entry of Object.values(group)) {
+      for (const file of Object.keys(entry.files)) {
+        if (/\.[cm]?[jt]sx?$/.test(file)) files.add(file)
+      }
+    }
+  }
+  const privateIds = new Set([...files].map(resolve))
+  let used = false
+  for (const file of files) {
+    const content = await readTextIfExists(resolvePathWithinRoot(root, file))
+    if (!content || !content.includes(alias) && !content.includes('#')) continue
+    let unresolved = false
+    rewriteModuleSpecifiers(content, file, id => {
+      if (privateIds.has(id)) used = true
+      else if (id.startsWith(alias) || id.startsWith('#')) unresolved = true
+      return undefined
+    })
+    if (unresolved) return false
+  }
+  return used
 }
 
 export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
@@ -129,7 +161,10 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
       const matches = alias?.some(value =>
         value === aliasPathTarget || (baseUrl !== undefined && path.posix.normalize(value) === path.posix.normalize(aliasPathTarget)),
       )
-      if (!matches) {
+      const privateImports = !matches && await usesPrivateImports(
+        projectRoot, aliasPathKey.slice(0, -1), config.libDir,
+      ).catch(() => false)
+      if (!matches && !privateImports) {
         issues.push({
           level: 'error',
           code: 'alias-paths',
