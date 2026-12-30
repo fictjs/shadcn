@@ -112,3 +112,18 @@ test("dashboard tables scroll inside the report panel at 320px", async ({ page }
     return element.scrollLeft > 0 && document.documentElement.scrollWidth <= window.innerWidth
   })).toBe(true)
 })
+
+test("the Tasks block keeps its filters and pagination accessible on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto("/view/fict-nova/tasks-01")
+  await expect(page.locator("#preview")).toHaveAttribute("data-ready", "tasks-01")
+  const filter = page.getByRole("searchbox", { name: "Filter tasks" })
+  await filter.fill("quantifying the open-source")
+  await expect(page.locator("tbody tr")).toHaveCount(1)
+  await expect(page.locator("tbody")).toContainText("TASK-8782")
+  await page.getByRole("button", { name: "Reset", exact: true }).click()
+  await page.getByRole("button", { name: "Last page" }).click()
+  await expect(page.getByText("Page 4 of 4")).toBeVisible()
+  await expect(page.locator("tbody tr")).toHaveCount(25)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})

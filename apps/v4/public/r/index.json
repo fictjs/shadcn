@@ -250,6 +250,7 @@
   {"name":"signup-04","type":"registry:block","version":"0.7.0","description":"Signup with illustrated card","manifest":"fict/signup-04.json"},
   {"name":"signup-05","type":"registry:block","version":"0.7.0","description":"Signup with email and social providers","manifest":"fict/signup-05.json"},
   {"name":"tables/users-table","type":"registry:block","version":"0.5.0","description":"Users table with filter and row actions","manifest":"fict/tables/users-table.json"},
+  {"name":"tasks-01","type":"registry:block","version":"0.7.0","description":"Task tracker with faceted filters, row editing, selection and pagination","manifest":"fict/tasks-01.json"},
   {"name":"v0-sidebar-16","type":"registry:block","version":"0.7.0","description":"Inset sidebar with a site navigation menu","manifest":"fict/v0-sidebar-16.json"},
   {"name":"font-geist","type":"registry:font","version":"0.7.0","title":"Geist","description":"Geist body font for Fict","manifest":"fict/font-geist.json"},
   {"name":"font-inter","type":"registry:font","version":"0.7.0","title":"Inter","description":"Inter body font for Fict","manifest":"fict/font-inter.json"},

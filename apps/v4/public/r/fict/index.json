@@ -1520,6 +1520,12 @@
     "description": "Users table with filter and row actions"
   },
   {
+    "name": "tasks-01",
+    "type": "block",
+    "version": "0.7.0",
+    "description": "Task tracker with faceted filters, row editing, selection and pagination"
+  },
+  {
     "name": "v0-sidebar-16",
     "type": "block",
     "version": "0.7.0",

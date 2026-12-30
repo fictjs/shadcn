@@ -108,6 +108,7 @@ import { checkInputGroup } from './input-group-browser.mjs'
 import { checkDashboard } from './dashboard-browser.mjs'
 import { checkSortable } from './sortable-browser.mjs'
 import { checkTableHook } from './table-hook-browser.mjs'
+import { checkTaskTable } from './task-table-browser.mjs'
 import { checkTaskApp } from './task-app-browser.mjs'
 import { checkSidebarLayouts } from './sidebar-layouts-browser.mjs'
 import { checkSidebarPanels } from './sidebar-panels-browser.mjs'
@@ -284,6 +285,7 @@ export async function checkBrowserExamples(url, names) {
     await checkDashboard(page, mount, 'registry-dashboard')
     await checkSortable(page, mount, 'registry-sortable')
     await checkTableHook(page, mount, 'registry-table-hook')
+    await checkTaskTable(page, mount, 'block-tasks-01')
     await checkTaskApp(page, mount, 'registry-task-app')
     await checkSidebarLayouts(page, mount, 'registry-sidebar-layouts')
     await checkSidebarPanels(page, mount, 'registry-sidebar-panels')
