@@ -11,7 +11,8 @@
     {
       "path": "src/examples/questionnaire-freeform.tsx",
       "content": "import { $state } from 'fict'\nimport { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@/components/ui/questionnaire'\n\nexport default function QuestionnaireFreeformExample() {\n  let submitted = $state('')\n  function finish(event: SubmitEvent) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget as HTMLFormElement)\n    submitted = Array.from(data.values()).join(' · ') || 'Skipped'\n  }\n  return (\n    <Questionnaire\n      class=\"max-w-md rounded-xl border p-5\"\n      items={[{ name: 'approach', required: true }]}\n      shortcuts=\"letters\"\n      onSubmit={finish}\n      onReset={() => { submitted = '' }}\n    >\n      <QuestionnaireProgress />\n      <QuestionnaireItem name=\"approach\" required>\n        <QuestionnaireTitle>How should we roll this out?</QuestionnaireTitle>\n        <QuestionnaireDescription>Choose an approach or enter your own.</QuestionnaireDescription>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"Incrementally\">Incrementally</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"All at once\">All at once</QuestionnaireChoice>\n        </QuestionnaireChoices>\n        <QuestionnaireInput aria-label=\"Other approach\" placeholder=\"Other approach\" />\n        <QuestionnaireError />\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnaireSubmit />\n      </QuestionnaireActions>\n      <output aria-live=\"polite\">{submitted}</output>\n    </Questionnaire>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/questionnaire-freeform.tsx"
     }
   ]
 }

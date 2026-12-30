@@ -12,7 +12,8 @@
     {
       "path": "src/examples/spinner-item.tsx",
       "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription } from '@/components/ui/item'\n\nexport default function SpinnerItemExample() {\n  return (\n    <Item variant=\"outline\" class=\"w-full max-w-sm\">\n      <ItemMedia><Spinner aria-label=\"Uploading\" /></ItemMedia>\n      <ItemContent>\n        <ItemTitle>Uploading report.pdf</ItemTitle>\n        <ItemDescription>Keep this window open until the upload finishes.</ItemDescription>\n      </ItemContent>\n    </Item>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/spinner-item.tsx"
     }
   ]
 }

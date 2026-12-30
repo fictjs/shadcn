@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-otp-invalid.tsx",
       "content": "import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'\n\nexport default function InputOTPInvalidExample() {\n  return (\n    <InputOTP defaultValue=\"000000\" maxLength={6} aria-invalid=\"true\"><InputOTPGroup>{[0, 1].map(index => <InputOTPSlot key={index} index={index} aria-invalid=\"true\" />)}</InputOTPGroup><InputOTPSeparator /><InputOTPGroup>{[2, 3].map(index => <InputOTPSlot key={index} index={index} aria-invalid=\"true\" />)}</InputOTPGroup><InputOTPSeparator /><InputOTPGroup>{[4, 5].map(index => <InputOTPSlot key={index} index={index} aria-invalid=\"true\" />)}</InputOTPGroup></InputOTP>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-otp-invalid.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/code-block-highlighted-lines.tsx",
       "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '@/components/ui/code-block'\nimport { useHighlightedCode } from '@/lib/hooks/use-highlighted-code'\n\nexport default function CodeBlockHighlightedLinesExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  const lines = useHighlightedCode(code, 'ts')\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>sum.ts</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent lineNumbers>\n        {lines().map((line, index) => (\n          <CodeBlockLine key={index} variant={index === 1 ? 'highlighted' : 'default'}>{line}</CodeBlockLine>\n        ))}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/code-block-highlighted-lines.tsx"
     }
   ]
 }

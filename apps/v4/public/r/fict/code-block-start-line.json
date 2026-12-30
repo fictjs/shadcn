@@ -11,7 +11,8 @@
     {
       "path": "src/examples/code-block-start-line.tsx",
       "content": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockStartLineExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>src/math.ts · 42–44</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={code} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={code} language=\"ts\" lineNumbers startLine={42} />\n    </CodeBlock>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/code-block-start-line.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/drawer-swipe-handle.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'\n\nexport default function DrawerSwipeHandleExample() {\n  return (\n    <Drawer showSwipeHandle handleOnly>\n      <DrawerTrigger asChild><Button variant=\"outline\">Open drawer</Button></DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Drag to dismiss</DrawerTitle>\n          <DrawerDescription>Swipe down on the handle. You can also press Enter while it has focus.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter><DrawerClose asChild><Button>Close</Button></DrawerClose></DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/drawer-swipe-handle.tsx"
     }
   ]
 }

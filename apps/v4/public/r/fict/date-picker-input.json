@@ -12,7 +12,8 @@
     {
       "path": "src/examples/date-picker-input.tsx",
       "content": "import { $state } from 'fict'\nimport { DateInput } from '@/components/ui/date-input'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerInputExample() {\n  let value = $state('June 01, 2025')\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"subscription-date\">Subscription Date</Label>\n      <DateInput id=\"subscription-date\" value={value} onValueChange={next => { value = next }} placeholder=\"June 01, 2025\" />\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/date-picker-input.tsx"
     }
   ]
 }

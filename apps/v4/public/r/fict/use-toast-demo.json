@@ -13,7 +13,8 @@
     {
       "path": "src/examples/use-toast-demo.tsx",
       "content": "import { useToast } from '@/lib/hooks/use-toast'\nimport { Toaster } from '@/components/ui/toast'\nimport { Button } from '@/components/ui/button'\n\nexport default function UseToastDemoExample() {\n  const notices = useToast()\n  return (\n    <div class=\"flex flex-wrap items-center gap-3\">\n      <Toaster />\n      <Button onClick={() => notices.toast({ title: 'Changes saved', description: 'Your draft is up to date.' })}>Save draft</Button>\n      <Button variant=\"outline\" disabled={!notices.toasts.length} onClick={() => notices.dismiss()}>Dismiss all</Button>\n      <output class=\"text-sm text-muted-foreground\">{notices.toasts.length} active</output>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/use-toast-demo.tsx"
     }
   ]
 }

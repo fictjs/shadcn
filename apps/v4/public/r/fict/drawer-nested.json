@@ -12,7 +12,8 @@
     {
       "path": "src/examples/drawer-nested.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'\n\nexport default function DrawerNestedExample() {\n  return (\n    <Drawer showSwipeHandle>\n      <DrawerTrigger asChild><Button variant=\"outline\">Open drawer</Button></DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Publish report</DrawerTitle>\n          <DrawerDescription>Review the summary before choosing where to publish.</DrawerDescription>\n        </DrawerHeader>\n        <Drawer direction=\"right\">\n          <DrawerTrigger asChild><Button variant=\"secondary\">Choose a channel</Button></DrawerTrigger>\n          <DrawerContent>\n            <DrawerHeader>\n              <DrawerTitle>Destination</DrawerTitle>\n              <DrawerDescription>Return to the report when ready.</DrawerDescription>\n            </DrawerHeader>\n            <DrawerFooter><DrawerClose asChild><Button>Back to report</Button></DrawerClose></DrawerFooter>\n          </DrawerContent>\n        </Drawer>\n        <DrawerFooter><DrawerClose asChild><Button>Close</Button></DrawerClose></DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/drawer-nested.tsx"
     }
   ]
 }

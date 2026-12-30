@@ -11,7 +11,8 @@
     {
       "path": "src/examples/code-block-wrap.tsx",
       "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockWrapExample() {\n  const source = JSON.stringify({ name: 'demo', private: true, description: 'A long line that stays readable even in a narrow message.' })\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>package.json</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent wrap value={source} language=\"json\" />\n    </CodeBlock>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/code-block-wrap.tsx"
     }
   ]
 }

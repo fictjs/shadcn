@@ -9,7 +9,8 @@
     {
       "path": "src/examples/typography-h4.tsx",
       "content": "export default function TypographyH4Example() {\n  return (\n    <h4 class=\"scroll-m-20 text-xl font-semibold tracking-tight\">People stopped telling jokes</h4>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/typography-h4.tsx"
     }
   ]
 }

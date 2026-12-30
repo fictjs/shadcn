@@ -12,7 +12,8 @@
     {
       "path": "src/examples/hover-card-demo.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { HoverCard, HoverCardContent, HoverCardTriggerEl } from '@/components/ui/hover-card'\n\nexport default function HoverCardDemoExample() {\n  return <HoverCard openDelay={10} closeDelay={100}><HoverCardTriggerEl asChild><Button variant=\"link\">Hover Here</Button></HoverCardTriggerEl><HoverCardContent class=\"w-64\"><strong>@fictjs</strong><p class=\"text-sm\">Fine-grained reactivity with a compiler-first runtime.</p><small class=\"text-muted-foreground\">Fict ecosystem</small></HoverCardContent></HoverCard>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/hover-card-demo.tsx"
     }
   ]
 }

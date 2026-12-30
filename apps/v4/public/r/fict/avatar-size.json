@@ -11,7 +11,8 @@
     {
       "path": "src/examples/avatar-size.tsx",
       "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\n\nexport default function AvatarSizeExample() {\n  return (\n    <div class=\"flex items-center gap-2 grayscale\">\n      <Avatar size=\"sm\"><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn small\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn default\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n      <Avatar size=\"lg\"><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn large\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/avatar-size.tsx"
     }
   ]
 }

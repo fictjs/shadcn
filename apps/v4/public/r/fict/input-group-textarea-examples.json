@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-group-textarea-examples.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from '@/components/ui/input-group'\nimport { $state } from 'fict'\n\nexport default function InputGroupTextareaExamplesExample() {\n  let note = $state('')\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <InputGroup>\n        <InputGroupAddon align=\"block-start\"><InputGroupText>Release notes</InputGroupText></InputGroupAddon>\n        <InputGroupTextarea aria-label=\"Release notes\" placeholder=\"What changed?\" maxLength={200}\n          value={note} onInput={event => { note = event.currentTarget.value }} />\n        <InputGroupAddon align=\"block-end\">\n          <InputGroupText aria-live=\"polite\">{200 - note.length} remaining</InputGroupText>\n          <InputGroupButton class=\"ms-auto\" onClick={() => { note = '' }}>Clear</InputGroupButton>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupTextarea aria-label=\"Code\" placeholder=\"Paste a snippet\" class=\"font-mono\" />\n        <InputGroupAddon align=\"block-end\"><InputGroupText>Plain text</InputGroupText></InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-textarea-examples.tsx"
     }
   ]
 }

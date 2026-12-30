@@ -12,7 +12,8 @@
     {
       "path": "src/examples/checkbox-with-text.tsx",
       "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Label } from '@/components/ui/label'\n\nexport default function CheckboxWithTextExample() {\n  return (\n    <div class=\"flex items-start gap-3\">\n      <Checkbox id=\"accept-policy\" aria-describedby=\"policy-help\" />\n      <div class=\"grid gap-2\">\n        <Label for=\"accept-policy\">Accept terms and conditions</Label>\n        <p id=\"policy-help\" class=\"text-sm text-muted-foreground\">You agree to our terms of service and privacy policy.</p>\n      </div>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/checkbox-with-text.tsx"
     }
   ]
 }

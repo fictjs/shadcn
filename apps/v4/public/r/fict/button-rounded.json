@@ -14,7 +14,8 @@
     {
       "path": "src/examples/button-rounded.tsx",
       "content": "import { ArrowUp } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction ArrowUpIcon() {\n  return <Icon icon={ArrowUp} size={16} />\n}\n\nexport default function ButtonRoundedExample() {\n  return <Button variant=\"outline\" size=\"icon\" class=\"rounded-full\" aria-label=\"Submit\"><ArrowUpIcon /></Button>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-rounded.tsx"
     }
   ]
 }

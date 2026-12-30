@@ -11,7 +11,8 @@
     {
       "path": "src/examples/avatar-basic.tsx",
       "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\n\nexport default function AvatarBasicExample() {\n  return <Avatar><AvatarImage class=\"grayscale\" src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/avatar-basic.tsx"
     }
   ]
 }

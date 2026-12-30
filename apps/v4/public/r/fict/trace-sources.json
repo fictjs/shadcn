@@ -11,7 +11,8 @@
     {
       "path": "src/examples/trace-sources.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceSourcesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Read 2 sources</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <a class=\"block underline\" href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\">Fict documentation ↗</a>\n          <a class=\"block underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\">Fict shadcn source ↗</a>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/trace-sources.tsx"
     }
   ]
 }

@@ -14,7 +14,8 @@
     {
       "path": "src/examples/button-demo.tsx",
       "content": "import { ArrowUp } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction ArrowUpIcon() {\n  return <Icon icon={ArrowUp} size={16} />\n}\n\nexport default function ButtonDemoExample() {\n  return (\n    <div class=\"flex flex-wrap items-center gap-2\">\n      <Button variant=\"outline\">Button</Button>\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Submit\">\n        <ArrowUpIcon />\n      </Button>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-demo.tsx"
     }
   ]
 }

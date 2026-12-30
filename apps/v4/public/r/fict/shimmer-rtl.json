@@ -9,7 +9,8 @@
     {
       "path": "src/examples/shimmer-rtl.tsx",
       "content": "export default function ShimmerRtl() {\n  return (\n    <div dir=\"rtl\" class=\"grid gap-4 text-start\">\n      <span class=\"shimmer\" lang=\"ar\">جارٍ تحميل المستندات…</span>\n      <span class=\"shimmer\" lang=\"he\">טוען מסמכים…</span>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/shimmer-rtl.tsx"
     }
   ]
 }

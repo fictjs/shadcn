@@ -12,7 +12,8 @@
     {
       "path": "src/examples/inline-citation-demo.tsx",
       "content": "import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'\nimport { Message, MessageContent } from '@/components/ui/message'\n\nconst docs = {\n  url: 'https://fictjs.com',\n  title: 'Fict documentation',\n  description: 'Learn how components update with reactive state.',\n}\nconst registry = {\n  url: 'https://github.com/fictjs/shadcn',\n  title: 'Fict shadcn',\n  description: 'Browse the component registry and CLI source.',\n}\n\nfunction Citation(props: { source: typeof docs }) {\n  const host = new URL(props.source.url).hostname\n  return (\n    <HoverCard openDelay={40} closeDelay={160}>\n      <HoverCardTrigger asChild>\n        <a href={props.source.url} target=\"_blank\" rel=\"noreferrer\" class=\"inline-flex rounded-full bg-muted px-2 text-xs leading-5 hover:underline\">\n          {host}<span class=\"sr-only\"> (opens in a new tab)</span>\n        </a>\n      </HoverCardTrigger>\n      <HoverCardContent class=\"grid w-64 gap-1 text-sm\">\n        <strong>{props.source.title}</strong>\n        <p class=\"text-muted-foreground\">{props.source.description}</p>\n        <a href={props.source.url} target=\"_blank\" rel=\"noreferrer\" class=\"underline\">Open source ↗</a>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}\n\nexport default function InlineCitationDemoExample() {\n  return (\n    <Message class=\"max-w-md text-sm\">\n      <MessageContent>\n        <p class=\"leading-8\">\n          Fict tracks dependencies at compile time <Citation source={docs} />.\n          Copy individual components from the registry <Citation source={registry} /> and adapt them in your project.\n        </p>\n      </MessageContent>\n    </Message>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/inline-citation-demo.tsx"
     }
   ]
 }

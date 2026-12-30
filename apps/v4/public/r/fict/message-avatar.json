@@ -13,7 +13,8 @@
     {
       "path": "src/examples/message-avatar.tsx",
       "content": "import { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Message, MessageAvatar, MessageContent, MessageGroup } from '@/components/ui/message'\n\nexport default function MessageAvatarExample() {\n  return (\n    <MessageGroup class=\"w-full max-w-md\">\n      <Message>\n        <MessageAvatar><Avatar><AvatarFallback>KM</AvatarFallback></Avatar></MessageAvatar>\n        <MessageContent>\n          <Bubble variant=\"muted\"><BubbleContent>I'm reviewing the release now.</BubbleContent></Bubble>\n        </MessageContent>\n      </Message>\n      <Message align=\"end\">\n        <MessageAvatar><Avatar><AvatarFallback>JC</AvatarFallback></Avatar></MessageAvatar>\n        <MessageContent>\n          <Bubble align=\"end\"><BubbleContent>Thanks for taking a look.</BubbleContent></Bubble>\n        </MessageContent>\n      </Message>\n    </MessageGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/message-avatar.tsx"
     }
   ]
 }

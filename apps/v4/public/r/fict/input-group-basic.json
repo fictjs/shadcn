@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-group-basic.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group'\n\nexport default function InputGroupBasicExample() {\n  return (\n    <InputGroup class=\"max-w-xs\">\n      <InputGroupAddon><InputGroupText aria-hidden=\"true\">@</InputGroupText></InputGroupAddon>\n      <InputGroupInput aria-label=\"Username\" placeholder=\"username\" />\n    </InputGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-basic.tsx"
     }
   ]
 }

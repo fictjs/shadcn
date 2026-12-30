@@ -11,7 +11,8 @@
     {
       "path": "src/examples/calendar-hijri.tsx",
       "content": "import { $state } from 'fict'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default function CalendarHijriExample() {\n  let date = $state(new Date(2025, 5, 12))\n\n  return (\n    <Calendar\n      mode=\"single\"\n      defaultMonth={date}\n      selected={date}\n      onSelect={next => { if (next instanceof Date) date = next }}\n      locale=\"fa-IR-u-ca-persian\"\n      dir=\"rtl\"\n    />\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/calendar-hijri.tsx"
     }
   ]
 }

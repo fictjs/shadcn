@@ -12,7 +12,8 @@
     {
       "path": "src/examples/resizable-demo-with-handle.tsx",
       "content": "import { $state } from 'fict'\nimport { ResizableHandle, ResizablePanel, ResizablePanelGroup, type PanelHandle } from '@/components/ui/resizable'\nimport { Button } from '@/components/ui/button'\n\nexport default function ResizableDemoWithHandleExample() {\n  let percent = $state(35)\n  const sidebar = { current: null as PanelHandle | null }\n  function toggle() {\n    if (sidebar.current?.isCollapsed()) sidebar.current.expand()\n    else sidebar.current?.collapse()\n  }\n  return (\n    <div class=\"grid w-full max-w-lg gap-3\">\n      <ResizablePanelGroup orientation=\"horizontal\" class=\"h-48\" onLayoutChange={layout => { percent = Math.round(layout.sidebar) }}>\n        <ResizablePanel id=\"sidebar\" defaultSize=\"35%\" minSize=\"18%\" maxSize=\"70%\" collapsible panelRef={sidebar}>\n          <div class=\"grid h-full place-items-center\">Sidebar</div>\n        </ResizablePanel>\n        <ResizableHandle withHandle aria-label=\"Resize sidebar\" />\n        <ResizablePanel><div class=\"grid h-full place-items-center\">Workspace</div></ResizablePanel>\n      </ResizablePanelGroup>\n      <div class=\"flex items-center justify-between\">\n        <output>Sidebar {percent}%</output>\n        <Button variant=\"outline\" onClick={toggle}>{percent ? 'Collapse' : 'Expand'}</Button>\n      </div>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/resizable-demo-with-handle.tsx"
     }
   ]
 }

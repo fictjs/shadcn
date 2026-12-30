@@ -11,7 +11,8 @@
     {
       "path": "src/examples/progress-demo.tsx",
       "content": "import { Progress } from '@/components/ui/progress'\n\nexport default function ProgressDemoExample() {\n  return <Progress value={66} max={100} aria-label=\"Loading progress\" />\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/progress-demo.tsx"
     }
   ]
 }

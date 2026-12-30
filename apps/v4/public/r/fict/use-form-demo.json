@@ -14,7 +14,8 @@
     {
       "path": "src/examples/use-form-demo.tsx",
       "content": "import { $state } from 'fict'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Input } from '@/components/ui/input'\nimport { Button } from '@/components/ui/button'\nimport { Label } from '@/components/ui/label'\n\nexport default function UseFormDemoExample() {\n  let name = $state('Alex')\n  const form = useForm({\n    defaultValues: { name: 'Alex' },\n    onSubmit: ({ value }) => { name = value.name },\n  })\n  return (\n    <form class=\"grid w-full max-w-xs gap-3\" onSubmit={event => { void form.submit(event) }}>\n      <Label for=\"display-name\">Display name</Label>\n      <Input id=\"display-name\" autoComplete=\"name\" required\n        value={form.value('name')} onInput={event => form.setValue('name', event.currentTarget.value)} />\n      <Button type=\"submit\" disabled={form.submitting()}>Save changes</Button>\n      <output class=\"text-sm text-muted-foreground\">Profile: {name}</output>\n    </form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/use-form-demo.tsx"
     }
   ]
 }

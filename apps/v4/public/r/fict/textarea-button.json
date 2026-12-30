@@ -12,7 +12,8 @@
     {
       "path": "src/examples/textarea-button.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport default function TextareaButtonExample() {\n  return (\n    <div class=\"grid gap-2\"><Textarea placeholder=\"Type your message here.\" rows={4} /><Button>Send message</Button></div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/textarea-button.tsx"
     }
   ]
 }

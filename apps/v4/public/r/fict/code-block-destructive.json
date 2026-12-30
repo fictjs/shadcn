@@ -11,7 +11,8 @@
     {
       "path": "src/examples/code-block-destructive.tsx",
       "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockDestructiveExample() {\n  return (\n    <CodeBlock class=\"max-w-lg\" variant=\"destructive\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Build failed</CodeBlockTitle>\n      </CodeBlockHeader>\n      <CodeBlockContent wrap>Cannot find module './config' in src/app.tsx</CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/code-block-destructive.tsx"
     }
   ]
 }

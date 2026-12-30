@@ -12,7 +12,8 @@
     {
       "path": "src/examples/input-group-in-card.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { $state } from 'fict'\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport default function InputGroupInCardExample() {\n  let email = $state('')\n  return (\n    <Card class=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Invite your team</CardTitle>\n        <CardDescription>Prepare an email invitation for a new member.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <InputGroup>\n          <InputGroupInput type=\"email\" placeholder=\"me@example.org\" aria-label=\"Recipient\" value={email}\n            onInput={event => { email = event.currentTarget.value }} />\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton asChild variant=\"secondary\">\n              <a href={'mailto:' + encodeURIComponent(email) + '?subject=Workspace%20invitation'}>Compose</a>\n            </InputGroupButton>\n          </InputGroupAddon>\n        </InputGroup>\n      </CardContent>\n    </Card>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-in-card.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-basic.tsx",
       "content": "import { Input } from '@/components/ui/input'\n\nexport default function InputBasicExample() {\n  return <Input placeholder=\"Enter text\" />\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-basic.tsx"
     }
   ]
 }

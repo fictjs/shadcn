@@ -11,7 +11,8 @@
     {
       "path": "src/examples/checkbox-invalid.tsx",
       "content": "import { Checkbox } from '@/components/ui/checkbox'\n\nexport default function CheckboxInvalidExample() {\n  return <label class=\"flex items-center gap-2 text-destructive\"><Checkbox id=\"terms-invalid\" aria-invalid=\"true\" />Accept terms and conditions</label>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/checkbox-invalid.tsx"
     }
   ]
 }

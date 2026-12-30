@@ -11,7 +11,8 @@
     {
       "path": "src/examples/chart-example-basic.tsx",
       "content": "import { BarSparkline, ChartContainer } from '@/components/ui/chart'\n\nconst data = [\n  { label: 'Jan', value: 186, secondaryValue: 80 }, { label: 'Feb', value: 305, secondaryValue: 200 },\n  { label: 'Mar', value: 237, secondaryValue: 120 }, { label: 'Apr', value: 73, secondaryValue: 190 },\n  { label: 'May', value: 209, secondaryValue: 130 }, { label: 'Jun', value: 214, secondaryValue: 140 },\n]\n\nexport default function ChartExampleBasic() {\n  return <ChartContainer><BarSparkline data={data} primaryLabel=\"Desktop\" secondaryLabel=\"Mobile\" /></ChartContainer>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/chart-example-basic.tsx"
     }
   ]
 }

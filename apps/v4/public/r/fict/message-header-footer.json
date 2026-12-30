@@ -13,7 +13,8 @@
     {
       "path": "src/examples/message-header-footer.tsx",
       "content": "import { Badge } from '@/components/ui/badge'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Message, MessageContent, MessageFooter, MessageHeader } from '@/components/ui/message'\n\nexport default function MessageHeaderFooterExample() {\n  return (\n    <Message class=\"max-w-md\">\n      <MessageContent>\n        <MessageHeader>Avery <Badge variant=\"outline\">Staff</Badge></MessageHeader>\n        <Bubble variant=\"muted\"><BubbleContent>The new menu is live.</BubbleContent></Bubble>\n        <MessageFooter><time dateTime=\"10:32\">10:32 AM</time> · Edited</MessageFooter>\n      </MessageContent>\n    </Message>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/message-header-footer.tsx"
     }
   ]
 }

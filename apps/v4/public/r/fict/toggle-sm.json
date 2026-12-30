@@ -11,7 +11,8 @@
     {
       "path": "src/examples/toggle-sm.tsx",
       "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleSmExample() {\n  return (\n    <Toggle size=\"sm\" variant=\"outline\" aria-label=\"Bold\"><strong>B</strong></Toggle>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toggle-sm.tsx"
     }
   ]
 }

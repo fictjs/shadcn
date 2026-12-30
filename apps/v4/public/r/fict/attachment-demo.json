@@ -11,7 +11,8 @@
     {
       "path": "src/examples/attachment-demo.tsx",
       "content": "import { $state } from 'fict'\nimport { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from '@/components/ui/attachment'\n\nexport default function AttachmentDemo() {\n  let removed = $state(false)\n  let details = $state(false)\n  return (\n    <AttachmentGroup>\n      {removed ? (\n        <button type=\"button\" onClick={() => { removed = false }}>Restore file</button>\n      ) : (\n        <Attachment>\n          <AttachmentMedia>PDF</AttachmentMedia>\n          <AttachmentContent>\n            <AttachmentTitle>Launch notes.pdf</AttachmentTitle>\n            <AttachmentDescription>{details ? \"Updated today · 4 pages\" : \"1.2 MB\"}</AttachmentDescription>\n          </AttachmentContent>\n          <AttachmentTrigger aria-label=\"File details\" aria-pressed={details} onClick={() => { details = !details }} />\n          <AttachmentActions>\n            <AttachmentAction aria-label=\"Remove file\" onClick={() => { removed = true }}>×</AttachmentAction>\n          </AttachmentActions>\n        </Attachment>\n      )}\n    </AttachmentGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/attachment-demo.tsx"
     }
   ]
 }

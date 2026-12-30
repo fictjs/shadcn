@@ -11,7 +11,8 @@
     {
       "path": "src/examples/trace-static.tsx",
       "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceStaticExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>⑂</TraceIcon><TraceTitle>Created branch feature/sidebar</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/trace-static.tsx"
     }
   ]
 }

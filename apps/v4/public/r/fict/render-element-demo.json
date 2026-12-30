@@ -11,7 +11,8 @@
     {
       "path": "src/examples/render-element-demo.tsx",
       "content": "import { renderElement } from '@/lib/primitives/render-element'\nimport { $state } from 'fict'\n\nexport default function RenderElementDemoExample() {\n  let saved = $state(false)\n  return (\n    <div class=\"flex items-center gap-3\">\n      {renderElement('button', {\n        type: 'button',\n        class: 'rounded-md border px-3 py-2 text-sm shadow-xs',\n        onClick: () => { saved = !saved },\n        render: (attrs, state) => <button {...attrs} aria-pressed={state.active()}>{state.active() ? 'Remove bookmark' : 'Bookmark'}</button>,\n      }, { active: () => saved })}\n      <output class=\"text-sm text-muted-foreground\">{saved ? 'Saved' : 'Unsaved'}</output>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/render-element-demo.tsx"
     }
   ]
 }

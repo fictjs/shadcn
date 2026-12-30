@@ -11,7 +11,8 @@
     {
       "path": "src/examples/test-results-basic.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TestResultsBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Menu tests</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Opens with Enter</TraceTitle><TraceDescription>passed</TraceDescription></TraceLine>\n            <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>Returns focus</TraceTitle><TraceDescription>failed</TraceDescription></TraceLine>\n            <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Renders on touch</TraceTitle><TraceDescription>skipped</TraceDescription></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/test-results-basic.tsx"
     }
   ]
 }

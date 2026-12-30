@@ -11,7 +11,8 @@
     {
       "path": "src/examples/reasoning-duration.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function ReasoningDurationExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Timing summary</TraceTitle><TraceDescription>1.7s</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <p>The build finished in 18 seconds. Uploading the preview assets took 92 seconds.</p>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/reasoning-duration.tsx"
     }
   ]
 }

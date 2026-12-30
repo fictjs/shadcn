@@ -12,7 +12,8 @@
     {
       "path": "src/examples/tooltip-demo.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function TooltipDemoExample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild><Button variant=\"outline\">Hover</Button></TooltipTrigger>\n        <TooltipContent><p>Add to library</p></TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/tooltip-demo.tsx"
     }
   ]
 }

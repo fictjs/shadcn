@@ -9,7 +9,8 @@
     {
       "path": "src/examples/typography-p.tsx",
       "content": "export default function TypographyPExample() {\n  return (\n    <p class=\"leading-7 [&:not(:first-child)]:mt-6\">The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax.</p>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/typography-p.tsx"
     }
   ]
 }

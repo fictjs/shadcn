@@ -12,7 +12,8 @@
     {
       "path": "src/examples/button-group-separator.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group'\n\nexport default function ButtonGroupSeparatorDemoExample() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\" size=\"sm\">\n        Copy\n      </Button>\n      <ButtonGroupSeparator />\n      <Button variant=\"secondary\" size=\"sm\">\n        Paste\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-group-separator.tsx"
     }
   ]
 }

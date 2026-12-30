@@ -11,7 +11,8 @@
     {
       "path": "src/examples/slider-disabled.tsx",
       "content": "import { Slider } from '@/components/ui/slider'\n\nexport default function SliderDisabledExample() {\n  return (\n    <Slider disabled defaultValue={[50]} min={0} max={100} step={1} />\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/slider-disabled.tsx"
     }
   ]
 }

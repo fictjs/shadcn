@@ -11,7 +11,8 @@
     {
       "path": "src/examples/native-select-demo.tsx",
       "content": "import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'\n\nexport default function NativeSelectDemoExample() {\n  return (\n    <NativeSelect>\n      <NativeSelectOption value=\"\">Select status</NativeSelectOption>\n      <NativeSelectOption value=\"todo\">Todo</NativeSelectOption>\n      <NativeSelectOption value=\"in-progress\">In Progress</NativeSelectOption>\n      <NativeSelectOption value=\"done\">Done</NativeSelectOption>\n      <NativeSelectOption value=\"cancelled\">Cancelled</NativeSelectOption>\n    </NativeSelect>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/native-select-demo.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/textarea-field.tsx",
       "content": "import { Textarea } from '@/components/ui/textarea'\nimport { Label } from '@/components/ui/label'\n\nexport default function TextareaFieldExample() {\n  return (\n    <div class=\"grid gap-2\"><Label for=\"message\">Message</Label><p class=\"text-sm text-muted-foreground\">Enter your message below.</p><Textarea id=\"message\" placeholder=\"Type your message here.\" rows={4} /></div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/textarea-field.tsx"
     }
   ]
 }

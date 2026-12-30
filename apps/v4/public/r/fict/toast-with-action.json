@@ -12,7 +12,8 @@
     {
       "path": "src/examples/toast-with-action.tsx",
       "content": "import { onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Toaster, createToastManager } from '@/components/ui/toast'\n\nexport default function ToastWithActionExample() {\n  const queue = createToastManager()\n  onDestroy(() => queue.dispose())\n  function archive() {\n    queue.add({\n      title: 'Project archived',\n      action: { label: 'Undo', onAction: () => queue.success('Project restored') },\n    })\n  }\n  return (\n    <Toaster toastManager={queue} closeButton richColors>\n      <Button variant=\"outline\" onClick={archive}>Archive project</Button>\n    </Toaster>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toast-with-action.tsx"
     }
   ]
 }

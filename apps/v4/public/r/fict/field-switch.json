@@ -12,7 +12,8 @@
     {
       "path": "src/examples/field-switch.tsx",
       "content": "import { Field, FieldLabel } from '@/components/ui/field'\nimport { Switch } from '@/components/ui/switch'\n\nexport default function FieldSwitchExample() {\n  return (\n    <Field orientation=\"horizontal\" class=\"w-fit\"><FieldLabel for=\"multi-factor\">Multi-factor authentication</FieldLabel><Switch id=\"multi-factor\" /></Field>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/field-switch.tsx"
     }
   ]
 }

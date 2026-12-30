@@ -12,7 +12,8 @@
     {
       "path": "src/examples/kbd-button.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default function KbdButtonExample() {\n  return <Button variant=\"outline\">Accept <Kbd>⏎</Kbd></Button>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/kbd-button.tsx"
     }
   ]
 }

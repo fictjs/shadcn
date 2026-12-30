@@ -11,7 +11,8 @@
     {
       "path": "src/examples/spinner-size.tsx",
       "content": "import { Spinner } from '@/components/ui/spinner'\n\nexport default function SpinnerSizeExample() { return <div class=\"flex items-center gap-4\"><Spinner size=\"sm\" /><Spinner /><Spinner size=\"lg\" /><Spinner class=\"size-8\" /></div> }\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/spinner-size.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/button-aschild.tsx",
       "content": "import { Button } from '@/components/ui/button'\n\nexport default function ButtonAsChildExample() {\n  return <Button asChild><a href=\"/examples/authentication\">Login</a></Button>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-aschild.tsx"
     }
   ]
 }

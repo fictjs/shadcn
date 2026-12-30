@@ -13,7 +13,8 @@
     {
       "path": "src/examples/example-demo.tsx",
       "content": "import { Badge } from '@/components/ui/badge'\nimport { Button } from '@/components/ui/button'\nimport { Example, ExampleWrapper } from '@/components/ui/example'\n\nexport default function ExampleDemo() {\n  return (\n    <ExampleWrapper class=\"min-h-0 gap-4\">\n      <Example title=\"Status\" class=\"p-6\"><Badge variant=\"secondary\">Draft</Badge></Example>\n      <Example title=\"Actions\" class=\"p-6\"><Button size=\"sm\">Publish</Button></Example>\n    </ExampleWrapper>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/example-demo.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/calendar-demo.tsx",
       "content": "import { $state } from 'fict'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default function CalendarDemoExample() {\n  let date = $state(new Date())\n\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={next => { if (next instanceof Date) date = next }}\n      captionLayout=\"dropdown\"\n      class=\"rounded-lg border\"\n    />\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/calendar-demo.tsx"
     }
   ]
 }

@@ -16,7 +16,8 @@
     {
       "path": "src/examples/form-controlled.tsx",
       "content": "import { z } from 'zod'\nimport { useForm } from '@/lib/hooks/use-form'\nimport { Button } from '@/components/ui/button'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'\nimport { Input } from '@/components/ui/input'\n\nexport default function FormControlledExample() {\n  const form = useForm({\n    defaultValues: { handle: '' },\n    schema: z.object({ handle: z.string().min(3, 'Use at least three characters') }),\n  })\n  function renderHandle({ field }: FormRenderProps<string>) {\n    return (\n      <FormItem>\n        <FormLabel>Handle</FormLabel>\n        <FormControl>\n          <Input value={field.value} onInput={event => field.onChange(event.currentTarget.value)} />\n        </FormControl>\n        <FormDescription>Public profile name</FormDescription>\n        <FormMessage role=\"alert\" />\n      </FormItem>\n    )\n  }\n  return (\n    <Form class=\"grid max-w-sm gap-4\" noValidate onSubmit={event => { void form.submit(event) }}>\n      <FormField control={form.control('handle')} render={renderHandle} />\n      <Button type=\"submit\">Save</Button>\n      <output>{form.submitted() ? form.value('handle') : ''}</output>\n    </Form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/form-controlled.tsx"
     }
   ]
 }

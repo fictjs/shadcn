@@ -11,7 +11,8 @@
     {
       "path": "src/examples/queue-descriptions.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function QueueDescriptionsExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>○</TraceIcon><TraceTitle>2 to do</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Update the registry</TraceTitle><TraceDescription>CLI</TraceDescription></TraceLine>\n            <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Publish a preview</TraceTitle><TraceDescription>Website</TraceDescription></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>2 completed</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Correct the focus ring</TraceTitle><TraceDescription>Controls</TraceDescription></TraceLine>\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Add keyboard tests</TraceTitle><TraceDescription>Tests</TraceDescription></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/queue-descriptions.tsx"
     }
   ]
 }

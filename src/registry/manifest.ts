@@ -13,11 +13,15 @@ function fileType(file: string, config: FictcnConfig) {
 }
 
 export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfig) {
-  const files = renderRegistryEntryFiles(entry, config).map(file => ({
-    path: file.relativePath,
-    content: file.content,
-    type: fileType(file.relativePath.replaceAll('\\', '/'), config),
-  }))
+  const files = renderRegistryEntryFiles(entry, config).map(file => {
+    const type = fileType(file.relativePath.replaceAll('\\', '/'), config)
+    return {
+      path: file.relativePath,
+      content: file.content,
+      type,
+      ...(type === 'registry:page' ? { target: file.relativePath } : {}),
+    }
+  })
   if (!files.length) throw new Error(`No files for ${entry.name}`)
   return {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',

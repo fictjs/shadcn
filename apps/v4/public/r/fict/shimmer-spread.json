@@ -9,7 +9,8 @@
     {
       "path": "src/examples/shimmer-spread.tsx",
       "content": "export default function ShimmerSpread() {\n  return (\n    <div class=\"grid gap-4 text-sm font-medium\">\n      <span class=\"shimmer shimmer-spread-4\">Loading workspace details</span>\n      <span class=\"shimmer shimmer-spread-24\">Checking project permissions</span>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/shimmer-spread.tsx"
     }
   ]
 }

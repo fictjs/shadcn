@@ -11,7 +11,8 @@
     {
       "path": "src/examples/badge-outline.tsx",
       "content": "import { Badge } from '@/components/ui/badge'\n\nexport default function BadgeOutlineExample() {\n  return (\n    <Badge variant=\"outline\">Archived</Badge>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/badge-outline.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-otp-rtl.tsx",
       "content": "import { $state } from 'fict'\nimport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'\n\nconst translations = {\n  ar: { dir: 'rtl', label: 'رمز التحقق' },\n  he: { dir: 'rtl', label: 'קוד אימות' },\n  en: { dir: 'ltr', label: 'Verification code' },\n} as const\n\nexport default function InputOTPRtlExample() {\n  let language = $state<keyof typeof translations>('ar')\n  const text = () => translations[language]\n\n  return (\n    <label class=\"grid gap-2\" dir={text().dir}><select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value=\"ar\">Arabic (العربية)</option><option value=\"he\">Hebrew (עברית)</option><option value=\"en\">English</option></select>{text().label}<InputOTP dir={text().dir} defaultValue=\"123456\" maxLength={6}><InputOTPGroup>{Array.from({ length: 6 }, (_, index) => <InputOTPSlot index={index} />)}</InputOTPGroup></InputOTP></label>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-otp-rtl.tsx"
     }
   ]
 }

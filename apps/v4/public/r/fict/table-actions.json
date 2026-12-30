@@ -16,7 +16,8 @@
     {
       "path": "src/examples/table-actions.tsx",
       "content": "import { Ellipsis } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'\n\nconst products = [['Wireless Mouse', '$29.99'], ['Mechanical Keyboard', '$129.99'], ['USB-C Hub', '$49.99']] as const\n\nfunction MoreIcon() {\n  return <Icon icon={Ellipsis} size={16} />\n}\n\nexport default function TableActionsExample() {\n  return (\n    <Table>\n      <TableHeader><TableRow><TableHead>Product</TableHead><TableHead>Price</TableHead><TableHead class=\"text-right\">Actions</TableHead></TableRow></TableHeader>\n      <TableBody>{products.map(([product, price]) => (\n        <TableRow key={product}>\n          <TableCell class=\"font-medium\">{product}</TableCell><TableCell>{price}</TableCell>\n          <TableCell class=\"text-right\">\n            <DropdownMenu>\n              <DropdownMenuTrigger asChild><Button variant=\"ghost\" size=\"icon\" class=\"size-8\" aria-label={`Open menu for ${product}`}><MoreIcon /></Button></DropdownMenuTrigger>\n              <DropdownMenuContent align=\"end\"><DropdownMenuItem>Edit</DropdownMenuItem><DropdownMenuItem>Duplicate</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem class=\"text-destructive\">Delete</DropdownMenuItem></DropdownMenuContent>\n            </DropdownMenu>\n          </TableCell>\n        </TableRow>\n      ))}</TableBody>\n    </Table>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/table-actions.tsx"
     }
   ]
 }

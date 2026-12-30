@@ -12,7 +12,8 @@
     {
       "path": "src/examples/data-picker-with-dropdowns.tsx",
       "content": "import { DatePicker } from '@/components/ui/date-picker'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerWithDropdowns() {\n  return (\n    <div class=\"grid max-w-xs gap-2\">\n      <Label for=\"anniversary\">Anniversary</Label>\n      <DatePicker id=\"anniversary\" name=\"date\" placeholder=\"Choose a date\"\n        calendarProps={{ captionLayout: 'dropdown', fromYear: 1900, toYear: new Date().getFullYear() }} />\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/data-picker-with-dropdowns.tsx"
     }
   ]
 }

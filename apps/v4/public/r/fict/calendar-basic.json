@@ -11,7 +11,8 @@
     {
       "path": "src/examples/calendar-basic.tsx",
       "content": "import { Calendar } from '@/components/ui/calendar'\n\nexport default function CalendarBasicExample() {\n  return <Calendar mode=\"single\" class=\"rounded-lg border\" />\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/calendar-basic.tsx"
     }
   ]
 }

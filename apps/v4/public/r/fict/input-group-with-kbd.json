@@ -12,7 +12,8 @@
     {
       "path": "src/examples/input-group-with-kbd.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default function InputGroupWithKbdExample() {\n  return (\n    <InputGroup class=\"max-w-xs\">\n      <InputGroupInput aria-label=\"Search files\" placeholder=\"Search files\" aria-keyshortcuts=\"Escape\"\n        onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.value = '' }} />\n      <InputGroupAddon align=\"inline-end\"><Kbd>Esc</Kbd> Clear</InputGroupAddon>\n    </InputGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-with-kbd.tsx"
     }
   ]
 }

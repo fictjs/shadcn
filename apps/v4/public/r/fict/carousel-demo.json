@@ -12,7 +12,8 @@
     {
       "path": "src/examples/carousel-demo.tsx",
       "content": "import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'\nimport { Card, CardContent } from '@/components/ui/card'\n\nexport default function CarouselDemoExample() {\n  return (\n    <Carousel class=\"w-full max-w-[12rem] sm:max-w-xs\">\n      <CarouselContent>\n        {Array.from({ length: 5 }, (_, index) => <CarouselItem><div class=\"p-1\"><Card><CardContent class=\"flex aspect-square items-center justify-center p-6\"><span class=\"text-4xl font-semibold\">{index + 1}</span></CardContent></Card></div></CarouselItem>)}\n      </CarouselContent>\n      <CarouselPrevious />\n      <CarouselNext />\n    </Carousel>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/carousel-demo.tsx"
     }
   ]
 }

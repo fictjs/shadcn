@@ -11,7 +11,8 @@
     {
       "path": "src/examples/stack-trace-frames.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function StackTraceFramesExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>RangeError: Invalid time value</TraceTitle><TraceDescription>3 frames</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>↳</TraceIcon><TraceTitle>Date.toISOString (native)</TraceTitle></TraceLine>\n            <TraceLine><TraceIcon>↳</TraceIcon><TraceTitle>formatDate (src/dates.ts:8:17)</TraceTitle></TraceLine>\n            <TraceLine><TraceIcon>↳</TraceIcon><TraceTitle>renderRow (src/table.tsx:21:9)</TraceTitle></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/stack-trace-frames.tsx"
     }
   ]
 }

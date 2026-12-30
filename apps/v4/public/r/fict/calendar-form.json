@@ -14,7 +14,8 @@
     {
       "path": "src/examples/calendar-form.tsx",
       "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { FieldSet, FieldLegend } from '@/components/ui/field'\nimport { Form, FormDescription, FormField, FormItem, FormMessage } from '@/components/ui/form'\n\nexport default function CalendarFormExample() {\n  let summary = $state('')\n  let error = $state('')\n  const today = new Date()\n  let date = $state<Date | undefined>(undefined)\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = String(data.get('dob') ?? '')\n      error = value ? '' : 'A date of birth is required.'\n      summary = value\n    }}>\n      <FormField name=\"dob\" error={error || undefined}>\n        <FormItem>\n          <FieldSet>\n            <FieldLegend>Date of birth</FieldLegend>\n            <Calendar mode=\"single\" captionLayout=\"dropdown\" fromYear={1900} toYear={today.getFullYear()}\n              disabled={{ after: today }} selected={date} onSelect={next => { date = next }} class=\"rounded-md border\" />\n            <input type=\"hidden\" name=\"dob\" value={date ? date.toLocaleDateString('en-CA') : ''} />\n          </FieldSet>\n          <FormDescription>Choose a date up to today.</FormDescription>\n          <FormMessage role=\"alert\" />\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/calendar-form.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/slider-range.tsx",
       "content": "import { Slider } from '@/components/ui/slider'\n\nexport default function SliderRangeExample() {\n  return (\n    <Slider defaultValue={[25, 50]} min={0} max={100} step={5} />\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/slider-range.tsx"
     }
   ]
 }

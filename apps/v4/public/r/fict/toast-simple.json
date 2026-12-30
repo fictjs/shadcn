@@ -12,7 +12,8 @@
     {
       "path": "src/examples/toast-simple.tsx",
       "content": "import { onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Toaster, createToastManager } from '@/components/ui/toast'\n\nexport default function ToastSimpleExample() {\n  const queue = createToastManager()\n  onDestroy(() => queue.dispose())\n  return (\n    <Toaster toastManager={queue} closeButton richColors>\n      <Button variant=\"outline\" onClick={() => queue('Your changes have been saved.')}>Show notification</Button>\n    </Toaster>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toast-simple.tsx"
     }
   ]
 }

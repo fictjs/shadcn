@@ -11,7 +11,8 @@
     {
       "path": "src/examples/field-errors.tsx",
       "content": "import { Field, FieldDescription, FieldError, FieldTitle } from '@/components/ui/field'\n\nexport default function FieldErrorsDemo() {\n  const errors = [{ message: 'Use at least eight characters.' }, { message: 'Include a number.' }]\n  return (\n    <Field data-invalid=\"true\">\n      <FieldTitle>Password requirements</FieldTitle>\n      <FieldDescription>Choose a password you have not used before.</FieldDescription>\n      <FieldError errors={[...errors, errors[0]]} />\n    </Field>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/field-errors.tsx"
     }
   ]
 }

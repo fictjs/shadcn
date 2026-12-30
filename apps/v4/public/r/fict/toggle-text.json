@@ -11,7 +11,8 @@
     {
       "path": "src/examples/toggle-text.tsx",
       "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleTextExample() {\n  return <Toggle aria-label=\"Toggle italic\">Italic</Toggle>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toggle-text.tsx"
     }
   ]
 }

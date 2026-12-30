@@ -92,6 +92,7 @@ for (const [previewName, componentName] of previews) {
     }
     validateFictRegistryImports(content, registryExports, `${componentName}/${previewName}`)
     const entry = entriesByName.get(componentName)
+    const target = `src/examples/${previewName}.tsx`
     const payload = {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       name: previewName,
@@ -99,7 +100,7 @@ for (const [previewName, componentName] of previews) {
       description: `${entry?.description ?? componentName} example for Fict`,
       dependencies: extractFictPackageDependencies(content),
       registryDependencies: extractFictRegistryDependencies(content),
-      files: [{ path: `src/examples/${previewName}.tsx`, content, type: 'registry:page' }],
+      files: [{ path: target, content, type: 'registry:page', target }],
     }
     if (entriesByName.has(previewName)) throw new Error(`Duplicate registry name: ${previewName}`)
     exampleIndex.push({ name: previewName, type: payload.type, version: '0.7.0', description: payload.description })

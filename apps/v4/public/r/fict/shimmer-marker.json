@@ -12,7 +12,8 @@
     {
       "path": "src/examples/shimmer-marker.tsx",
       "content": "import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function ShimmerMarker() {\n  return (\n    <Marker role=\"status\">\n      <MarkerIcon><Spinner size=\"sm\" /></MarkerIcon>\n      <MarkerContent class=\"shimmer\">Reading three documents</MarkerContent>\n    </Marker>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/shimmer-marker.tsx"
     }
   ]
 }

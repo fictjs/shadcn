@@ -502,7 +502,10 @@ async function normalizeRemoteFile(
     return null
   }
 
-  const targetPath = file.target === undefined
+  // Published examples include the default destination for schema consumers.
+  // Retain layout remapping when it mirrors the canonical Fict example path.
+  const example = file.type === 'registry:page' && file.target === sourcePath && sourcePath.startsWith('src/examples/')
+  const targetPath = file.target === undefined || example
     ? normalizeRemoteFilePath(sourcePath, entryType, file.type)
     : registryFileTarget(file.target)
   const content =

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/code-block-size.tsx",
       "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\n\nexport default function CodeBlockSizeExample() {\n  return (\n    <div class=\"w-full max-w-md space-y-4\">\n      <CodeBlock><CodeBlockContent>pnpm start</CodeBlockContent></CodeBlock>\n      <CodeBlock size=\"sm\"><CodeBlockContent>pnpm start</CodeBlockContent></CodeBlock>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/code-block-size.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/subagent-running.tsx",
       "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function SubagentRunningExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Dependency reviewer</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Read the manifest</TraceTitle></TraceLine>\n            <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Check peer ranges</TraceTitle></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/subagent-running.tsx"
     }
   ]
 }

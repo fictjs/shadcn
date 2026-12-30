@@ -11,7 +11,8 @@
     {
       "path": "src/examples/combobox-basic.tsx",
       "content": "import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default function ComboboxBasicExample() {\n  return (\n    <Combobox><ComboboxInput placeholder=\"Select a framework\" /><ComboboxContent><ComboboxEmpty>No items found.</ComboboxEmpty><ComboboxList>{frameworks.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/combobox-basic.tsx"
     }
   ]
 }

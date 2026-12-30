@@ -12,7 +12,8 @@
     {
       "path": "src/examples/input-field.tsx",
       "content": "import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'\nimport { Input } from '@/components/ui/input'\n\nexport default function InputFieldExample() {\n  return (\n    <Field>\n      <FieldLabel for=\"input-field-username\">Username</FieldLabel>\n      <Input id=\"input-field-username\" type=\"text\" placeholder=\"Enter your username\" />\n      <FieldDescription>Choose a unique username for your account.</FieldDescription>\n    </Field>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-field.tsx"
     }
   ]
 }

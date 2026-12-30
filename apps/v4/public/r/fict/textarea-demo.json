@@ -11,7 +11,8 @@
     {
       "path": "src/examples/textarea-demo.tsx",
       "content": "import { Textarea } from '@/components/ui/textarea'\n\nexport default function TextareaDemoExample() {\n  return <Textarea placeholder=\"Type your message here.\" rows={4} />\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/textarea-demo.tsx"
     }
   ]
 }

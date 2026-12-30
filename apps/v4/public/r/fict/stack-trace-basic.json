@@ -12,7 +12,8 @@
     {
       "path": "src/examples/stack-trace-basic.tsx",
       "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function StackTraceBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>RangeError: Invalid time value</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\">\n            <CodeBlockContent wrap>{\"RangeError: Invalid time value\\n    at Date.toISOString (native)\\n    at formatDate (src/dates.ts:8:17)\\n    at renderRow (src/table.tsx:21:9)\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/stack-trace-basic.tsx"
     }
   ]
 }

@@ -14,7 +14,8 @@
     {
       "path": "src/examples/button-icon.tsx",
       "content": "import { CircleArrowUp } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction CircleArrowIcon() {\n  return <Icon icon={CircleArrowUp} size={16} />\n}\n\nexport default function ButtonIconExample() {\n  return <Button variant=\"outline\" size=\"icon\" aria-label=\"Submit\"><CircleArrowIcon /></Button>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-icon.tsx"
     }
   ]
 }

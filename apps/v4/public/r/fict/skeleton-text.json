@@ -11,7 +11,8 @@
     {
       "path": "src/examples/skeleton-text.tsx",
       "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nexport default function SkeletonTextExample() {\n  return <div class=\"grid gap-2\"><Skeleton class=\"h-4 w-80\" /><Skeleton class=\"h-4 w-80\" /><Skeleton class=\"h-4 w-60\" /></div>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/skeleton-text.tsx"
     }
   ]
 }

@@ -13,7 +13,8 @@
     {
       "path": "src/examples/attachment-trigger.tsx",
       "content": "import { $state } from 'fict'\nimport { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from '@/components/ui/attachment'\nimport { Button } from '@/components/ui/button'\nimport { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'\n\nexport default function AttachmentTriggerExample() {\n  let removed = $state(false)\n  return (\n    <div class=\"w-full max-w-sm\">\n      {removed ? <Button variant=\"outline\" onClick={() => { removed = false }}>Restore report</Button> : (\n        <Dialog>\n          <Attachment>\n            <AttachmentMedia>PDF</AttachmentMedia>\n            <AttachmentContent>\n              <AttachmentTitle>Research.pdf</AttachmentTitle>\n              <AttachmentDescription>Open preview</AttachmentDescription>\n            </AttachmentContent>\n            <DialogTrigger asChild>\n              <AttachmentTrigger aria-label=\"Preview research report\" />\n            </DialogTrigger>\n            <AttachmentActions>\n              <AttachmentAction aria-label=\"Remove report\" onClick={() => { removed = true }}>×</AttachmentAction>\n            </AttachmentActions>\n          </Attachment>\n          <DialogContent>\n            <DialogHeader>\n              <DialogTitle>Research.pdf</DialogTitle>\n              <DialogDescription>Summary of six usability sessions</DialogDescription>\n            </DialogHeader>\n            <p>Five participants completed the checkout without help.</p>\n          </DialogContent>\n        </Dialog>\n      )}\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/attachment-trigger.tsx"
     }
   ]
 }

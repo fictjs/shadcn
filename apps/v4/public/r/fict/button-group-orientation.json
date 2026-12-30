@@ -12,7 +12,8 @@
     {
       "path": "src/examples/button-group-orientation.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\n\nexport default function ButtonGroupOrientationExample() {\n  return (\n    <ButtonGroup orientation=\"vertical\" aria-label=\"Media controls\" class=\"h-fit\">\n      <Button variant=\"outline\" size=\"icon\">\n        <span aria-hidden=\"true\">•</span>\n      </Button>\n      <Button variant=\"outline\" size=\"icon\">\n        <span aria-hidden=\"true\">•</span>\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-group-orientation.tsx"
     }
   ]
 }

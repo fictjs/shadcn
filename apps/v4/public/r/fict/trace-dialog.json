@@ -12,7 +12,8 @@
     {
       "path": "src/examples/trace-dialog.tsx",
       "content": "import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'\nimport { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceDialogExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <Dialog>\n        <DialogTrigger asChild>\n          <button type=\"button\" class=\"w-fit text-start hover:underline\">\n            <TraceLine><TraceIcon>↗</TraceIcon><TraceTitle>Looked up project documentation</TraceTitle></TraceLine>\n          </button>\n        </DialogTrigger>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>Sources</DialogTitle>\n            <DialogDescription>Two pages were referenced.</DialogDescription>\n          </DialogHeader>\n          <div class=\"grid gap-2 px-4 text-sm\">\n            <a class=\"block underline\" href=\"https://fictjs.com\" target=\"_blank\" rel=\"noreferrer\">Fict documentation ↗</a>\n            <a class=\"block underline\" href=\"https://github.com/fictjs/shadcn\" target=\"_blank\" rel=\"noreferrer\">Fict shadcn source ↗</a>\n          </div>\n        </DialogContent>\n      </Dialog>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/trace-dialog.tsx"
     }
   ]
 }

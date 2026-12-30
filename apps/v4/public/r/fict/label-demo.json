@@ -12,7 +12,8 @@
     {
       "path": "src/examples/label-demo.tsx",
       "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Label } from '@/components/ui/label'\n\nexport default function LabelDemoExample() {\n  return <div class=\"flex items-center gap-2\"><Checkbox id=\"label-terms\" /><Label for=\"label-terms\">Accept terms and conditions</Label></div>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/label-demo.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/bubble-alignment.tsx",
       "content": "import { Bubble, BubbleContent, BubbleGroup } from '@/components/ui/bubble'\n\nexport default function BubbleAlignmentExample() {\n  return (\n    <BubbleGroup class=\"w-full max-w-sm\">\n      <Bubble align=\"start\" variant=\"muted\"><BubbleContent>Have you seen the proposal?</BubbleContent></Bubble>\n      <Bubble align=\"end\"><BubbleContent>Yes, I'll send a few notes.</BubbleContent></Bubble>\n    </BubbleGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/bubble-alignment.tsx"
     }
   ]
 }

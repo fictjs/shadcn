@@ -12,7 +12,8 @@
     {
       "path": "src/examples/plan-basic.tsx",
       "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function PlanBasicExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Update theme · 2 of 4</TraceTitle></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace class=\"max-w-md\">\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Read the current theme</TraceTitle></TraceLine>\n            <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Update the palette</TraceTitle></TraceLine>\n            <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Verify contrast</TraceTitle></TraceLine>\n            <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Build the docs</TraceTitle></TraceLine>\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/plan-basic.tsx"
     }
   ]
 }

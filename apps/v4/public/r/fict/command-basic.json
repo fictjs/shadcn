@@ -11,7 +11,8 @@
     {
       "path": "src/examples/command-basic.tsx",
       "content": "import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandTrigger } from '@/components/ui/command'\n\nexport default function CommandBasicExample() {\n  return (\n    <Command>\n      <CommandTrigger class=\"rounded-md border px-4 py-2\">Open Menu</CommandTrigger>\n      <CommandDialog aria-label=\"Command Palette\">\n        <CommandInput placeholder=\"Type a command or search...\" />\n        <CommandList><CommandEmpty>No results found.</CommandEmpty><CommandGroup heading=\"Suggestions\"><CommandItem value=\"calendar\">Calendar</CommandItem><CommandItem value=\"emoji\">Search Emoji</CommandItem><CommandItem value=\"calculator\">Calculator</CommandItem></CommandGroup></CommandList>\n      </CommandDialog>\n    </Command>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/command-basic.tsx"
     }
   ]
 }

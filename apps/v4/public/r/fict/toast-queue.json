@@ -12,7 +12,8 @@
     {
       "path": "src/examples/toast-queue.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { Toaster, toast } from '@/components/ui/toast'\n\nexport default function ToastQueueExample() {\n  function save() {\n    toast.promise(Promise.resolve({ count: 3 }), {\n      loading: 'Saving files…',\n      success: result => ({\n        title: result.count + ' files saved',\n        action: { label: 'Undo', onClick: () => toast.info('Changes reverted') },\n      }),\n      error: 'Save failed',\n    })\n  }\n\n  return (\n    <Toaster position=\"bottom-right\">\n      <Button variant=\"outline\" onClick={save}>Save files</Button>\n    </Toaster>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toast-queue.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/drawer-non-modal.tsx",
       "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'\n\nexport default function DrawerNonModalExample() {\n  let count = $state(0)\n  return (\n    <div class=\"flex flex-wrap gap-3\">\n      <Button onClick={() => { count++ }}>Background clicks {count}</Button>\n      <Drawer modal={false} disablePointerDismissal swipeDirection=\"right\">\n        <DrawerTrigger asChild><Button variant=\"outline\">Open drawer</Button></DrawerTrigger>\n        <DrawerContent>\n          <DrawerHeader>\n            <DrawerTitle>Inspector</DrawerTitle>\n            <DrawerDescription>The page stays interactive. Use Close or Escape to dismiss this inspector.</DrawerDescription>\n          </DrawerHeader>\n            <DrawerFooter><DrawerClose asChild><Button>Close</Button></DrawerClose></DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/drawer-non-modal.tsx"
     }
   ]
 }

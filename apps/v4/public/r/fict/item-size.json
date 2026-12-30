@@ -11,7 +11,8 @@
     {
       "path": "src/examples/item-size.tsx",
       "content": "import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'\n\nconst sizes = [['default', 'Default Size', 'The standard size for most use cases.'], ['sm', 'Small Size', 'A compact size for dense layouts.'], ['xs', 'Extra Small Size', 'The most compact size available.']] as const\n\nexport default function ItemSizeExample() {\n  return (\n    <ItemGroup class=\"w-md\">{sizes.map(([size, title, description]) => <Item key={size} variant=\"outline\" size={size}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/item-size.tsx"
     }
   ]
 }

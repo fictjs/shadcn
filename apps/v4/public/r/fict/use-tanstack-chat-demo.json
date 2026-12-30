@@ -13,7 +13,8 @@
     {
       "path": "src/examples/use-tanstack-chat-demo.tsx",
       "content": "import { createChat } from '@/lib/hooks/create-tanstack-chat'\nimport { useTanStackChat, getMessageText } from '@/lib/hooks/use-tanstack-chat'\nimport { Button } from '@/components/ui/button'\n\nexport default function UseTanstackChatDemoExample() {\n  const text = 'What changed this week?'\n  const script = createChat().user(text).assistant('We added keyboard shortcuts and improved contrast.')\n  const chat = useTanStackChat({ connection: script.transport({ delayMs: 8 }) })\n  const busy = () => chat.status() === 'submitted' || chat.status() === 'streaming'\n  function sendOrReset() {\n    if (chat.messages().length) {\n      chat.clear()\n    } else {\n      void chat.sendMessage(text)\n    }\n  }\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <div role=\"log\" class=\"grid gap-2 text-sm\" aria-label=\"Chat history\">\n        {chat.messages().map(message => (\n          <p key={message.id} class=\"rounded-lg bg-muted p-3\">{getMessageText(message)}</p>\n        ))}\n      </div>\n      <Button disabled={busy()} onClick={sendOrReset}>{chat.messages().length ? 'Clear chat' : 'Ask for a summary'}</Button>\n      <output class=\"text-sm text-muted-foreground\">{chat.status()}</output>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/use-tanstack-chat-demo.tsx"
     }
   ]
 }

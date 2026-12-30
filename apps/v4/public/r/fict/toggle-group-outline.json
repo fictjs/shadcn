@@ -11,7 +11,8 @@
     {
       "path": "src/examples/toggle-group-outline.tsx",
       "content": "import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport default function ToggleGroupOutlineExample() {\n  return (\n    <ToggleGroup variant=\"outline\" type=\"single\" defaultValue=\"all\">\n      <ToggleGroupItem value=\"all\" aria-label=\"Toggle all\">All</ToggleGroupItem>\n      <ToggleGroupItem value=\"missed\" aria-label=\"Toggle missed\">Missed</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toggle-group-outline.tsx"
     }
   ]
 }

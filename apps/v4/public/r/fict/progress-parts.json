@@ -11,7 +11,8 @@
     {
       "path": "src/examples/progress-parts.tsx",
       "content": "import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'\n\nexport default function ProgressPartsDemo() {\n  return (\n    <Progress value={3} max={5}>\n      <ProgressLabel>Files uploaded</ProgressLabel>\n      <ProgressValue />\n    </Progress>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/progress-parts.tsx"
     }
   ]
 }

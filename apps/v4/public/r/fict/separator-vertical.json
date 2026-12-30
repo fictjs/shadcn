@@ -11,7 +11,8 @@
     {
       "path": "src/examples/separator-vertical.tsx",
       "content": "import { Separator } from '@/components/ui/separator'\n\nexport default function SeparatorVerticalExample() { return <div class=\"flex h-5 items-center gap-4\"><span>Blog</span><Separator orientation=\"vertical\" /><span>Docs</span><Separator orientation=\"vertical\" /><span>Source</span></div> }\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/separator-vertical.tsx"
     }
   ]
 }

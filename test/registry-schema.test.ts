@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import {
   registryChunkSchema, registryItemSchema, registrySchema, type Registry,
@@ -25,4 +26,13 @@ it.each(['registry:page', 'registry:file'])('requires a destination for %s files
   const item = { name: 'orders', type: 'registry:block', files: [file] }
   expect(registryItemSchema.safeParse(item).success).toBe(false)
   expect(registryItemSchema.safeParse({ ...item, files: [{ ...file, target: 'src/orders.tsx' }] }).success).toBe(true)
+})
+
+it('validates every published website item including the destination of each example page', () => {
+  const load = (name: string) => JSON.parse(readFileSync('apps/v4/public/r/fict/' + name + '.json', 'utf8'))
+  for (const { name } of load('index')) {
+    const item = registryItemSchema.parse(load(name))
+    expect(item.name).toBe(name)
+    if (item.type === 'registry:example') expect(item.files?.[0].target).toBe('src/examples/' + name + '.tsx')
+  }
 })

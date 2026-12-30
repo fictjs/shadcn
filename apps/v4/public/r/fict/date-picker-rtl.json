@@ -11,7 +11,8 @@
     {
       "path": "src/examples/date-picker-rtl.tsx",
       "content": "import { $state } from 'fict'\nimport { DatePicker } from '@/components/ui/date-picker'\n\nconst translations = {\n  ar: { dir: 'rtl', pick: 'اختر تاريخًا' },\n  he: { dir: 'rtl', pick: 'בחר תאריך' },\n  en: { dir: 'ltr', pick: 'Pick a date' },\n} as const\n\nexport default function DatePickerRtlExample() {\n  let language = $state<keyof typeof translations>('ar')\n  const text = () => translations[language]\n  return (\n    <div class=\"grid gap-4\">\n      <select\n        value={language}\n        onChange={event => {\n          language = event.currentTarget.value as keyof typeof translations\n        }}\n      >\n        <option value=\"ar\">Arabic (العربية)</option>\n        <option value=\"he\">Hebrew (עברית)</option>\n        <option value=\"en\">English</option>\n      </select>\n      <DatePicker dir={text().dir} locale={language} placeholder={text().pick} />\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/date-picker-rtl.tsx"
     }
   ]
 }

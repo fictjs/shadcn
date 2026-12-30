@@ -12,7 +12,8 @@
     {
       "path": "src/examples/sonner-demo.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { SonnerProvider, SonnerViewport, useSonner } from '@/components/ui/sonner'\n\nfunction ToastButton() {\n  const { show } = useSonner()\n\n  const showToast = () => {\n    show({\n      title: 'Event has been created',\n      description: 'Sunday, December 03, 2023 at 9:00 AM',\n      action: { label: 'Undo' },\n    })\n  }\n\n  return <Button variant=\"outline\" onClick={showToast}>Show Toast</Button>\n}\n\nexport default function SonnerDemoExample() {\n  return (\n    <SonnerProvider>\n      <ToastButton />\n      <SonnerViewport />\n    </SonnerProvider>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/sonner-demo.tsx"
     }
   ]
 }

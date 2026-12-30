@@ -14,7 +14,8 @@
     {
       "path": "src/examples/use-form-action-demo.tsx",
       "content": "import { useFormAction } from '@/lib/hooks/use-form-action'\nimport { Input } from '@/components/ui/input'\nimport { Button } from '@/components/ui/button'\nimport { Label } from '@/components/ui/label'\n\nexport default function UseFormActionDemoExample() {\n  const vote = useFormAction<number>((total, data) => total + Number(data.get('points')), 0)\n  return (\n    <form class=\"grid w-full max-w-xs gap-3\" onSubmit={event => { void vote.submit(event) }} onReset={vote.reset}>\n      <Label for=\"points\">Story points</Label>\n      <Input type=\"number\" id=\"points\" name=\"points\" min=\"1\" max=\"10\" required defaultValue=\"3\" />\n      <div class=\"flex gap-2\">\n        <Button type=\"submit\" disabled={vote.pending()}>Add points</Button>\n        <Button type=\"reset\" variant=\"outline\">Reset</Button>\n      </div>\n      <output>Total: {vote.state()}</output>\n    </form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/use-form-action-demo.tsx"
     }
   ]
 }

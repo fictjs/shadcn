@@ -11,7 +11,8 @@
     {
       "path": "src/examples/avatar-group.tsx",
       "content": "import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar'\n\nexport default function AvatarGroupExample() {\n  return (\n    <AvatarGroup class=\"grayscale\">\n      <Avatar><AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" /><AvatarFallback>CN</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/maxleiter.png\" alt=\"@maxleiter\" /><AvatarFallback>LR</AvatarFallback></Avatar>\n      <Avatar><AvatarImage src=\"https://github.com/evilrabbit.png\" alt=\"@evilrabbit\" /><AvatarFallback>ER</AvatarFallback></Avatar>\n    </AvatarGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/avatar-group.tsx"
     }
   ]
 }

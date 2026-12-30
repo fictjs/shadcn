@@ -12,7 +12,8 @@
     {
       "path": "src/examples/time-picker-demo.tsx",
       "content": "import { $state } from 'fict'\nimport { Label } from '@/components/ui/label'\nimport { TimePicker } from '@/components/ui/time-picker'\n\nexport default function TimePickerDemo() {\n  let time = $state('10:30:00')\n  return (\n    <div class=\"grid max-w-xs gap-2\">\n      <Label for=\"meeting-time\">Meeting time</Label>\n      <TimePicker id=\"meeting-time\" name=\"time\" precision=\"second\" value={time} onValueChange={next => { time = next }} />\n      <output class=\"text-xs text-muted-foreground\">{time || 'No time selected'}</output>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/time-picker-demo.tsx"
     }
   ]
 }

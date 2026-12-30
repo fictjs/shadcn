@@ -11,7 +11,8 @@
     {
       "path": "src/examples/slider-demo.tsx",
       "content": "import { Slider } from '@/components/ui/slider'\n\nexport default function SliderDemoExample() {\n  return (\n    <Slider defaultValue={[75]} min={0} max={100} step={1} />\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/slider-demo.tsx"
     }
   ]
 }

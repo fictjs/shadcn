@@ -11,7 +11,8 @@
     {
       "path": "src/examples/card-edge-to-edge.tsx",
       "content": "import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'\n\nexport default function CardEdgeToEdgeExample() {\n  return (\n    <Card class=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Release history</CardTitle>\n        <CardDescription>Most recent versions</CardDescription>\n      </CardHeader>\n      <CardContent class=\"-mb-(--card-spacing)\">\n        <div class=\"-mx-(--card-spacing) max-h-48 overflow-y-auto border-t bg-muted/50 px-(--card-spacing)\" tabIndex={0}>\n          {Array.from({ length: 10 }, (_, i) => (\n            <p key={i} class=\"border-b py-3 last:border-0\">Build {100 - i}</p>\n          ))}\n        </div>\n      </CardContent>\n      <CardFooter>10 builds</CardFooter>\n    </Card>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/card-edge-to-edge.tsx"
     }
   ]
 }

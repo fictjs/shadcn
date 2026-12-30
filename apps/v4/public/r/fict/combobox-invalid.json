@@ -11,7 +11,8 @@
     {
       "path": "src/examples/combobox-invalid.tsx",
       "content": "import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default function ComboboxInvalidExample() {\n  return (\n    <Combobox><ComboboxInput placeholder=\"Select a framework\" aria-invalid=\"true\" /><ComboboxContent><ComboboxList>{frameworks.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/combobox-invalid.tsx"
     }
   ]
 }

@@ -13,7 +13,8 @@
     {
       "path": "src/examples/textarea-with-button.tsx",
       "content": "import { Textarea } from '@/components/ui/textarea'\nimport { Label } from '@/components/ui/label'\nimport { Button } from '@/components/ui/button'\nimport { $state } from 'fict'\n\nexport default function TextareaWithButtonExample() {\n  let submitted = $state(false)\n  return (\n    <form class=\"grid w-full max-w-sm gap-2\" onSubmit={event => {\n      event.preventDefault()\n      submitted = true\n    }}>\n      <Label for=\"textarea-with-button\">Message</Label>\n      <div class=\"grid gap-2\">\n        <Textarea id=\"textarea-with-button\" placeholder=\"Type your message here.\" rows={4} required onInput={() => { submitted = false }} />\n        <Button type=\"submit\">Send message</Button>\n      </div>\n      <span role=\"status\" class=\"text-sm\">{submitted ? 'Form validated' : ''}</span>\n    </form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/textarea-with-button.tsx"
     }
   ]
 }

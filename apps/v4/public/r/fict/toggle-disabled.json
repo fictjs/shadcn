@@ -11,7 +11,8 @@
     {
       "path": "src/examples/toggle-disabled.tsx",
       "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleDisabledExample() {\n  return (\n    <div class=\"flex gap-2\"><Toggle disabled aria-label=\"Toggle disabled\">Disabled</Toggle><Toggle disabled variant=\"outline\" aria-label=\"Toggle disabled outline\">Disabled</Toggle></div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toggle-disabled.tsx"
     }
   ]
 }

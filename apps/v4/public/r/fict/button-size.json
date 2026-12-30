@@ -14,7 +14,8 @@
     {
       "path": "src/examples/button-size.tsx",
       "content": "import { ArrowUpRight } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction ArrowUpRightIcon() {\n  return <Icon icon={ArrowUpRight} size={16} />\n}\n\nexport default function ButtonSizeExample() {\n  return (\n    <div class=\"flex flex-col items-start gap-8 sm:flex-row\">\n      <div class=\"flex items-start gap-2\">\n        <Button variant=\"outline\" size=\"xs\">Extra Small</Button>\n        <Button variant=\"outline\" size=\"icon-xs\" aria-label=\"Extra small submit\"><ArrowUpRightIcon /></Button>\n      </div>\n      <div class=\"flex items-start gap-2\">\n        <Button variant=\"outline\" size=\"sm\">Small</Button>\n        <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Small submit\"><ArrowUpRightIcon /></Button>\n      </div>\n      <div class=\"flex items-start gap-2\">\n        <Button variant=\"outline\">Default</Button>\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Default submit\"><ArrowUpRightIcon /></Button>\n      </div>\n      <div class=\"flex items-start gap-2\">\n        <Button variant=\"outline\" size=\"lg\">Large</Button>\n        <Button variant=\"outline\" size=\"icon-lg\" aria-label=\"Large submit\"><ArrowUpRightIcon /></Button>\n      </div>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-size.tsx"
     }
   ]
 }

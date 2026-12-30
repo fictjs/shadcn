@@ -12,7 +12,8 @@
     {
       "path": "src/examples/toast-with-title.tsx",
       "content": "import { onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Toaster, createToastManager } from '@/components/ui/toast'\n\nexport default function ToastWithTitleExample() {\n  const queue = createToastManager()\n  onDestroy(() => queue.dispose())\n  return (\n    <Toaster toastManager={queue} closeButton richColors>\n      <Button variant=\"outline\" onClick={() => queue.add({ title: 'Event scheduled', description: 'Friday at 10 AM' })}>Show event</Button>\n    </Toaster>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toast-with-title.tsx"
     }
   ]
 }

@@ -12,7 +12,8 @@
     {
       "path": "src/examples/date-picker-natural-language.tsx",
       "content": "import { $state } from 'fict'\nimport { DateInput, parseDateInput } from '@/components/ui/date-input'\nimport { Label } from '@/components/ui/label'\n\nexport default function DatePickerNaturalLanguageExample() {\n  let value = $state('In 2 days')\n  const date = () => parseDateInput(value)\n  const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })\n  return (\n    <div class=\"grid gap-2\">\n      <Label for=\"schedule-date\">Schedule Date</Label>\n      <DateInput id=\"schedule-date\" value={value} onValueChange={next => { value = next }} placeholder=\"Tomorrow or next week\" />\n      <output class=\"text-sm text-muted-foreground\">\n        {date() ? 'Your post will be published on ' + format.format(date()) : 'Enter a date or a phrase such as tomorrow.'}\n      </output>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/date-picker-natural-language.tsx"
     }
   ]
 }

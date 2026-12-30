@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-otp-alphanumeric.tsx",
       "content": "import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'\n\nexport default function InputOTPAlphanumericExample() {\n  return (\n    <InputOTP maxLength={6} pattern={/^[a-zA-Z0-9]$/}><InputOTPGroup>{[0, 1, 2].map(index => <InputOTPSlot key={index} index={index} />)}</InputOTPGroup><InputOTPSeparator /><InputOTPGroup>{[3, 4, 5].map(index => <InputOTPSlot key={index} index={index} />)}</InputOTPGroup></InputOTP>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-otp-alphanumeric.tsx"
     }
   ]
 }

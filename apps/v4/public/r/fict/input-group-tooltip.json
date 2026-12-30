@@ -12,7 +12,8 @@
     {
       "path": "src/examples/input-group-tooltip.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function InputGroupTooltipExample() {\n  return (\n    <TooltipProvider>\n      <InputGroup class=\"max-w-sm\">\n        <InputGroupInput aria-label=\"API token\" type=\"password\" placeholder=\"API token\" autoComplete=\"off\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Tooltip>\n            <TooltipTrigger asChild><InputGroupButton aria-label=\"Token help\">?</InputGroupButton></TooltipTrigger>\n            <TooltipContent>Generate a token in Developer settings.</TooltipContent>\n          </Tooltip>\n        </InputGroupAddon>\n      </InputGroup>\n    </TooltipProvider>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-tooltip.tsx"
     }
   ]
 }

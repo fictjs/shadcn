@@ -11,7 +11,8 @@
     {
       "path": "src/examples/marker-border.tsx",
       "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerBorderExample() {\n  return (\n    <Marker variant=\"border\" class=\"max-w-sm border-primary text-primary\">\n      <MarkerContent>2 new messages</MarkerContent>\n    </Marker>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/marker-border.tsx"
     }
   ]
 }

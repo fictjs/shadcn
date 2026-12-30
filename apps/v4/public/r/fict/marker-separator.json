@@ -11,7 +11,8 @@
     {
       "path": "src/examples/marker-separator.tsx",
       "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerSeparatorExample() {\n  return (\n    <Marker variant=\"separator\" class=\"max-w-sm\">\n      <MarkerContent><time dateTime=\"2026-05-15\">Friday, May 15</time></MarkerContent>\n    </Marker>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/marker-separator.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/empty-icon.tsx",
       "content": "import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from '@/components/ui/empty'\n\nexport default function EmptyIconExample() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n            <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\" />\n            <path d=\"m4 6 8 6 8-6\" />\n          </svg>\n        </EmptyMedia>\n        <EmptyTitle>Your inbox is empty</EmptyTitle>\n        <EmptyDescription>New conversations will appear here.</EmptyDescription>\n      </EmptyHeader>\n    </Empty>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/empty-icon.tsx"
     }
   ]
 }

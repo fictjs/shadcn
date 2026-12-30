@@ -14,7 +14,8 @@
     {
       "path": "src/examples/button-with-icon.tsx",
       "content": "import { GitBranch } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction BranchIcon() {\n  return <Icon icon={GitBranch} size={16} />\n}\n\nexport default function ButtonWithIconExample() {\n  return <Button variant=\"outline\" size=\"sm\" class=\"gap-2\"><BranchIcon />New Branch</Button>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-with-icon.tsx"
     }
   ]
 }

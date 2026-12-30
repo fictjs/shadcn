@@ -11,7 +11,8 @@
     {
       "path": "src/examples/combobox-auto-highlight.tsx",
       "content": "import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default function ComboboxAutoHighlightExample() {\n  return (\n    <Combobox autoHighlight><ComboboxInput placeholder=\"Select a framework\" /><ComboboxContent><ComboboxList>{frameworks.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList></ComboboxContent></Combobox>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/combobox-auto-highlight.tsx"
     }
   ]
 }

@@ -13,7 +13,8 @@
     {
       "path": "src/examples/checkbox-form-single.tsx",
       "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form'\n\nexport default function CheckboxFormSingleExample() {\n  let summary = $state('')\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = data.has('mobile') ? 'Separate settings' : 'Shared settings'\n      summary = value\n    }}>\n      <FormField name=\"mobile\">\n        <FormItem>\n          <div class=\"flex items-start gap-3\">\n            <FormControl><Checkbox /></FormControl>\n            <FormLabel>Use separate mobile settings</FormLabel>\n          </div>\n          <FormDescription>Keep mobile preferences independent from this device.</FormDescription>\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/checkbox-form-single.tsx"
     }
   ]
 }

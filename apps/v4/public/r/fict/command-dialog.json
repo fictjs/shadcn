@@ -12,7 +12,8 @@
     {
       "path": "src/examples/command-dialog.tsx",
       "content": "import { $state, onMount, onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'\n\nexport default function CommandDialogExample() {\n  let open = $state(false)\n  let selected = $state('')\n  function choose(value: string) { selected = value }\n  function toggle(event: KeyboardEvent) {\n    if (event.defaultPrevented || event.isComposing || event.repeat) return\n    if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {\n      event.preventDefault()\n      open = !open\n    }\n  }\n  onMount(() => { if (typeof document !== 'undefined') document.addEventListener('keydown', toggle) })\n  onDestroy(() => { if (typeof document !== 'undefined') document.removeEventListener('keydown', toggle) })\n  return (\n    <div class=\"grid gap-2\">\n      <Button variant=\"outline\" onClick={() => { open = true }}>Search commands <span class=\"ms-3\">⌘ K</span></Button>\n      <output class=\"text-center text-sm\">{selected}</output>\n      <CommandDialog open={open} onOpenChange={next => { open = next }} title=\"Quick actions\">\n        <CommandInput placeholder=\"Search actions\" />\n        <CommandList>\n          <CommandEmpty>No actions found.</CommandEmpty>\n          <CommandGroup heading=\"Workspace\">\n            <CommandItem value=\"Files\" keywords={['documents']} onSelect={choose}>Files<CommandShortcut>F</CommandShortcut></CommandItem>\n            <CommandItem value=\"Settings\" onSelect={choose}>Settings</CommandItem>\n          </CommandGroup>\n        </CommandList>\n      </CommandDialog>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/command-dialog.tsx"
     }
   ]
 }

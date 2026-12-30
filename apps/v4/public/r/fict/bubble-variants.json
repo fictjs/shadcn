@@ -11,7 +11,8 @@
     {
       "path": "src/examples/bubble-variants.tsx",
       "content": "import { Bubble, BubbleContent, BubbleGroup } from '@/components/ui/bubble'\n\nexport default function BubbleVariantsExample() {\n  const variants = ['default', 'secondary', 'muted', 'tinted', 'outline', 'ghost', 'destructive'] as const\n  return (\n    <BubbleGroup class=\"w-full max-w-sm gap-2\">\n      {variants.map(variant => (\n        <Bubble key={variant} variant={variant}>\n          <BubbleContent class=\"capitalize\">{variant}</BubbleContent>\n        </Bubble>\n      ))}\n    </BubbleGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/bubble-variants.tsx"
     }
   ]
 }

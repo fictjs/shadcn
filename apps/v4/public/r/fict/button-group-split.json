@@ -12,7 +12,8 @@
     {
       "path": "src/examples/button-group-split.tsx",
       "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group'\n\nexport default function ButtonGroupSplitExample() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\">Button</Button>\n      <ButtonGroupSeparator />\n      <Button size=\"icon\" variant=\"secondary\">\n        <span aria-hidden=\"true\">•</span>\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/button-group-split.tsx"
     }
   ]
 }

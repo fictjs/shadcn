@@ -11,7 +11,8 @@
     {
       "path": "src/examples/marker-variants.tsx",
       "content": "import { Marker, MarkerContent } from '@/components/ui/marker'\n\nexport default function MarkerVariantsExample() {\n  return (\n    <div class=\"w-full max-w-sm\">\n      <Marker><MarkerContent>Today</MarkerContent></Marker>\n      <Marker variant=\"separator\"><MarkerContent>Unread</MarkerContent></Marker>\n      <Marker variant=\"border\"><MarkerContent>Last seen here</MarkerContent></Marker>\n    </div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/marker-variants.tsx"
     }
   ]
 }

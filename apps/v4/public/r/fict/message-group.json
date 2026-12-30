@@ -13,7 +13,8 @@
     {
       "path": "src/examples/message-group.tsx",
       "content": "import { Bubble, BubbleContent, BubbleGroup } from '@/components/ui/bubble'\nimport { Marker, MarkerContent } from '@/components/ui/marker'\nimport { Message, MessageAvatar, MessageContent, MessageGroup, MessageHeader } from '@/components/ui/message'\n\nexport default function MessageGroupExample() {\n  return (\n    <MessageGroup class=\"w-full max-w-md\">\n      <Message>\n        <MessageAvatar>JW</MessageAvatar>\n        <MessageContent>\n          <MessageHeader>Jules</MessageHeader>\n          <BubbleGroup>\n            <Bubble variant=\"muted\"><BubbleContent>I moved the meeting to Friday.</BubbleContent></Bubble>\n            <Bubble variant=\"muted\"><BubbleContent>Same time as last week.</BubbleContent></Bubble>\n          </BubbleGroup>\n        </MessageContent>\n      </Message>\n      <Marker variant=\"separator\"><MarkerContent>Today</MarkerContent></Marker>\n      <Message align=\"end\">\n        <MessageContent><Bubble><BubbleContent>Friday works for me.</BubbleContent></Bubble></MessageContent>\n      </Message>\n    </MessageGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/message-group.tsx"
     }
   ]
 }

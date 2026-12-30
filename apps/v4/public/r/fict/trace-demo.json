@@ -11,7 +11,8 @@
     {
       "path": "src/examples/trace-demo.tsx",
       "content": "import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceDemo() {\n  return (\n    <Trace class=\"max-w-sm\">\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Read three files</TraceTitle><TraceDescription>1.4s</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>README.md, index.ts and package.json</TraceCollapsibleContent>\n      </TraceCollapsible>\n      <TraceLine status=\"running\"><TraceIcon>◌</TraceIcon><TraceTitle>Checking exports</TraceTitle></TraceLine>\n      <TraceLine status=\"pending\"><TraceTitle>Write report</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/trace-demo.tsx"
     }
   ]
 }

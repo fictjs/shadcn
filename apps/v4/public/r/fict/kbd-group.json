@@ -11,7 +11,8 @@
     {
       "path": "src/examples/kbd-group.tsx",
       "content": "import { Kbd, KbdGroup } from '@/components/ui/kbd'\n\nexport default function KbdGroupExample() {\n  return <p>Use <KbdGroup><Kbd>Ctrl + B</Kbd><Kbd>Ctrl + K</Kbd></KbdGroup> to open the command palette</p>\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/kbd-group.tsx"
     }
   ]
 }

@@ -11,7 +11,8 @@
     {
       "path": "src/examples/input-group-with-buttons.tsx",
       "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { $state } from 'fict'\n\nexport default function InputGroupWithButtonsExample() {\n  let visible = $state(false)\n  return (\n    <InputGroup class=\"max-w-sm\">\n      <InputGroupInput type={visible ? 'text' : 'password'} aria-label=\"Password\" placeholder=\"Your password\" autoComplete=\"current-password\" />\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupButton aria-pressed={visible} onClick={() => { visible = !visible }}>{visible ? 'Hide' : 'Show'}</InputGroupButton>\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/input-group-with-buttons.tsx"
     }
   ]
 }

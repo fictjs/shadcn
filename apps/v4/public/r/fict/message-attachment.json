@@ -13,7 +13,8 @@
     {
       "path": "src/examples/message-attachment.tsx",
       "content": "import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from '@/components/ui/attachment'\nimport { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Message, MessageAvatar, MessageContent, MessageHeader } from '@/components/ui/message'\n\nexport default function MessageAttachmentExample() {\n  const file = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Release notes\\nUpdated the mobile menu.')\n  return (\n    <Message class=\"max-w-sm\">\n      <MessageAvatar>TK</MessageAvatar>\n      <MessageContent>\n        <MessageHeader>Taylor</MessageHeader>\n        <Bubble variant=\"outline\"><BubbleContent>Here are the release notes.</BubbleContent></Bubble>\n        <Attachment size=\"sm\">\n          <AttachmentMedia>TXT</AttachmentMedia>\n          <AttachmentContent>\n            <AttachmentTitle>Release notes.txt</AttachmentTitle>\n            <AttachmentDescription>Download text file</AttachmentDescription>\n          </AttachmentContent>\n          <AttachmentTrigger asChild>\n            <a href={file} download=\"release-notes.txt\" aria-label=\"Download release notes\" />\n          </AttachmentTrigger>\n        </Attachment>\n      </MessageContent>\n    </Message>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/message-attachment.tsx"
     }
   ]
 }

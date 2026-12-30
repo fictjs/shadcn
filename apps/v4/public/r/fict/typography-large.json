@@ -9,7 +9,8 @@
     {
       "path": "src/examples/typography-large.tsx",
       "content": "export default function TypographyLargeExample() {\n  return (\n    <div class=\"text-lg font-semibold\">Are you absolutely sure?</div>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/typography-large.tsx"
     }
   ]
 }

@@ -13,7 +13,8 @@
     {
       "path": "src/examples/select-form.tsx",
       "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'\nimport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'\n\nexport default function SelectFormExample() {\n  let summary = $state('')\n  let error = $state('')\n  return (\n    <Form class=\"grid w-full max-w-sm gap-4\" noValidate onSubmit={event => {\n      event.preventDefault()\n      const data = new FormData(event.currentTarget)\n      const value = String(data.get('email') ?? '')\n      error = value ? '' : 'Choose an email address.'\n      summary = value\n    }}>\n      <FormField name=\"email\" error={error || undefined}>\n        <FormItem>\n          <FormLabel>Email</FormLabel>\n          <Select name=\"email\">\n            <FormControl><SelectTrigger><SelectValue placeholder=\"Choose an address\" /></SelectTrigger></FormControl>\n            <SelectContent>\n              <SelectItem value=\"hello@example.com\">hello@example.com</SelectItem>\n              <SelectItem value=\"support@example.com\">support@example.com</SelectItem>\n            </SelectContent>\n          </Select>\n          <FormDescription>Select the public email on your profile.</FormDescription>\n          <FormMessage role=\"alert\" />\n        </FormItem>\n      </FormField>\n      <Button type=\"submit\">Submit</Button>\n      <output class=\"text-sm text-muted-foreground\">{summary}</output>\n    </Form>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/select-form.tsx"
     }
   ]
 }

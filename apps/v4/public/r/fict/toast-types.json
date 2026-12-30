@@ -12,7 +12,8 @@
     {
       "path": "src/examples/toast-types.tsx",
       "content": "import { onDestroy } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Toaster, createToastManager } from '@/components/ui/toast'\n\nexport default function ToastTypesExample() {\n  const queue = createToastManager()\n  onDestroy(() => queue.dispose())\n  return (\n    <Toaster toastManager={queue} closeButton richColors>\n      <div class=\"flex flex-wrap gap-2\">\n        <Button variant=\"outline\" onClick={() => queue('Draft saved')}>Default</Button>\n        <Button variant=\"outline\" onClick={() => queue.success('Email sent')}>Success</Button>\n        <Button variant=\"outline\" onClick={() => queue.info('An update is available')}>Info</Button>\n        <Button variant=\"outline\" onClick={() => queue.warning('Low disk space')}>Warning</Button>\n        <Button variant=\"outline\" onClick={() => queue.error('Payment failed')}>Error</Button>\n      </div>\n    </Toaster>\n  )\n}\n",
-      "type": "registry:page"
+      "type": "registry:page",
+      "target": "src/examples/toast-types.tsx"
     }
   ]
 }
