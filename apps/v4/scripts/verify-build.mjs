@@ -49,6 +49,12 @@ assert.doesNotMatch(reference, /^:::(?:component|tab|step)/m)
 for (const [family, examples] of Object.entries(catalog)) {
   const file = 'docs/components/fict/' + family + '.md'
   const guide = markdown(file)
+  const authored = readFileSync(path.join(appRoot, 'content', file + 'x'), 'utf8')
+  const usage = authored.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
+  // The serializer lengthens the fence if the sample contains Markdown.
+  const published = guide.match(/^## Usage\n\n(`{3,})tsx\n([\s\S]*?)\n\1$/m)?.[2]
+  assert.ok(usage, 'Missing Usage in ' + file)
+  assert.equal(published, usage, 'The published Usage snippet must match the source in ' + file)
   assert.ok(index.includes('/' + file + ')') && reference.includes(guide), 'Missing Markdown guide for ' + family)
   const component = 'r/fict/' + family + '.json'
   const sources = existsSync(path.join(clientRoot, component)) ? [family, ...examples] : examples

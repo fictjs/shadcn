@@ -997,15 +997,24 @@ function normalizeYamlValue(raw: string): string {
 }
 
 function normalizeMdxBody(body: string): string {
-  const withoutImports = body
+  // The documentation UI uses <Tabs>, <Steps> and <ComponentPreview> too.
+  // Hide complete code literals before *any* MDX transformations, including
+  // import removal. A surrounding CodeTabs or Steps can span several fences.
+  const literals: string[] = []
+  let marker = "\u0000"
+  while (body.includes(marker)) marker += "\u0000"
+  const protectedBody = body.replace(
+    /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$|`[^`\n]+`/gm,
+    literal => marker + (literals.push(literal) - 1) + marker,
+  )
+  const withoutImports = protectedBody
     .replace(/^import\s+.*$/gm, "")
     .replace(/^export\s+const\s+.*$/gm, "")
 
-  const normalizedStructures = normalizeMdxStructures(withoutImports)
-
-  return transformOutsideCodeFences(normalizedStructures, normalizeMdxMarkup)
+  const normalized = normalizeMdxMarkup(normalizeMdxStructures(withoutImports))
     .replace(/\n{3,}/g, "\n\n")
     .trim()
+  return normalized.replace(new RegExp(marker + "(\\d+)" + marker, "g"), (_, index) => literals[Number(index)]!)
 }
 
 function normalizeMdxStructures(value: string): string {
@@ -1035,16 +1044,6 @@ function normalizeMdxStructures(value: string): string {
   normalized = normalizeCalloutMarkup(normalized)
 
   return normalized
-}
-
-function transformOutsideCodeFences(
-  value: string,
-  transform: (segment: string) => string,
-): string {
-  const parts = value.split(/(```[\s\S]*?```)/g)
-  return parts
-    .map((part) => (part.startsWith("```") ? part : transform(part)))
-    .join("")
 }
 
 function normalizeMdxMarkup(segment: string): string {
@@ -1469,13 +1468,14 @@ function parseDocBody(body: string): {
       continue
     }
 
-    if (trimmed.startsWith("```")) {
-      const language = normalizeCodeLanguage(trimmed.slice(3).trim().split(/\s+/, 1)[0] || "text")
+    const fence = trimmed.match(/^(`{3,}|~{3,})/)?.[1]
+    if (fence) {
+      const language = normalizeCodeLanguage(trimmed.slice(fence.length).trim().split(/\s+/, 1)[0] || "text")
       const codeLines: string[] = []
       index += 1
       while (index < lines.length) {
         const nextLine = lines[index] || ""
-        if (nextLine.trim().startsWith("```")) {
+        if (nextLine.trim() === fence) {
           index += 1
           break
         }
@@ -1616,7 +1616,7 @@ function parseDocBody(body: string): {
       }
       if (
         nextTrimmed.startsWith(":::") ||
-        nextTrimmed.startsWith("```") ||
+        /^(`{3,}|~{3,})/.test(nextTrimmed) ||
         /^(#{1,3})\s+/.test(nextTrimmed) ||
         /^(?:[-*+])\s+/.test(nextTrimmed) ||
         /^\d+\.\s+/.test(nextTrimmed) ||
