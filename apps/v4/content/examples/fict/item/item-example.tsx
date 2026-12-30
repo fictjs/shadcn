@@ -51,6 +51,7 @@ export default function ItemExample() {
       <OutlineVariantItemsWithImageSmall />
       <OutlineVariantItemsWithImageExtraSmall />
       <MutedVariantItemsWithImage />
+      <OutlineLinks />
     </ExampleWrapper>
   )
 }
@@ -1276,8 +1277,7 @@ function ItemHeaderAndFooterExamples() {
         <ItemContent>
           <ItemTitle>Website Redesign</ItemTitle>
           <ItemDescription>
-            Complete overhaul of the company website with modern design principles and improved user
-            experience.
+            Complete overhaul of the company website with modern design principles and improved user experience.
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
@@ -1337,18 +1337,16 @@ function ItemWithDrawer() {
             <DrawerDescription>Files opened while generating the response.</DrawerDescription>
           </DrawerHeader>
           <div class="grid gap-3 p-4">
-            {['app/chat/page.tsx', 'components/message.tsx', 'lib/ai.ts', 'app/api/chat/route.ts'].map(
-              (file) => (
-                <Item key={file} variant="muted" size="sm">
-                  <ItemMedia variant="icon">
-                    <Icon icon={FileIcon} />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{file}</ItemTitle>
-                  </ItemContent>
-                </Item>
-              ),
-            )}
+            {['app/chat/page.tsx', 'components/message.tsx', 'lib/ai.ts', 'app/api/chat/route.ts'].map(file => (
+              <Item key={file} variant="muted" size="sm">
+                <ItemMedia variant="icon">
+                  <Icon icon={FileIcon} />
+                </ItemMedia>
+                <ItemContent>
+                  <ItemTitle>{file}</ItemTitle>
+                </ItemContent>
+              </Item>
+            ))}
           </div>
         </DrawerContent>
       </Drawer>
@@ -1649,6 +1647,51 @@ function MutedVariantItemsWithImage() {
           <Button size="sm">Download</Button>
         </ItemActions>
       </Item>
+    </Example>
+  )
+}
+
+function OutlineLinks() {
+  return (
+    <Example title="Outline - links">
+      <ItemGroup>
+        <Item href="#inbox" variant="outline">
+          <ItemContent>
+            <ItemTitle>Inbox</ItemTitle>
+          </ItemContent>
+        </Item>
+        <Item href="#drafts" variant="outline">
+          <ItemContent>
+            <ItemTitle>Drafts</ItemTitle>
+            <ItemDescription>Continue writing a message.</ItemDescription>
+          </ItemContent>
+        </Item>
+        <Item href="#archive" variant="outline">
+          <ItemMedia variant="icon">
+            <Icon icon={InboxIcon} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Archive</ItemTitle>
+          </ItemContent>
+        </Item>
+        <Item href="#files" variant="outline">
+          <ItemMedia variant="icon">
+            <Icon icon={FileIcon} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Files</ItemTitle>
+            <ItemDescription>Attachments from your conversations.</ItemDescription>
+          </ItemContent>
+        </Item>
+        <Item href="#search" variant="outline">
+          <ItemContent>
+            <ItemTitle>Search messages</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <Icon icon={FileSearchIcon} />
+          </ItemActions>
+        </Item>
+      </ItemGroup>
     </Example>
   )
 }

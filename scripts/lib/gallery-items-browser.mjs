@@ -17,4 +17,9 @@ export async function checkGalleryItems(page, mount) {
   await page.keyboard.press('Escape')
   await expect(drawer).toHaveCount(0)
   await expect(detail).toBeFocused()
+  const archive = page.getByRole('link', { name: 'Archive', exact: true })
+  await expect(archive).toHaveAttribute('data-variant', 'outline')
+  await archive.press('Enter')
+  await expect(page).toHaveURL(/#archive$/)
+  await page.evaluate(() => globalThis.history.replaceState(null, '', globalThis.location.pathname))
 }

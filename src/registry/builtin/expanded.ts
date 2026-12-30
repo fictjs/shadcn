@@ -339,11 +339,13 @@ type DivProps = JSX.IntrinsicElements['div']
 type HeadingProps = JSX.IntrinsicElements['h4']
 type ParagraphProps = JSX.IntrinsicElements['p']
 
-type ItemProps = DivProps & {
+type ItemProps = {
   variant?: 'default' | 'outline' | 'muted'
   size?: 'default' | 'sm' | 'xs'
-  asChild?: boolean
-}
+} & (
+  | (DivProps & { asChild?: boolean; href?: never })
+  | (JSX.IntrinsicElements['a'] & { asChild?: false; href: string })
+)
 
 export function Item(props: ItemProps) {
   const { class: classProp, className = classProp, variant = 'default', size = 'default', asChild, ...rest } = props
@@ -356,6 +358,10 @@ export function Item(props: ItemProps) {
     size === 'xs' && 'gap-2 p-2',
     className,
   )
+  if (rest.href !== undefined) {
+    return <a data-slot='item' data-variant={variant} data-size={size}
+      class={cn('transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', classValue)} {...rest} />
+  }
   if (asChild) return <Slot.Root data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest} />
   return <div data-slot='item' data-variant={variant} data-size={size} class={classValue} {...rest} />
 }
