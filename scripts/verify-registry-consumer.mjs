@@ -168,10 +168,18 @@ function checkPackageTypes() {
     import { Questionnaire } from '@fictjs/shadcn-primitives/questionnaire'
     const parts = [QRCode, FlexRender, useTable, ChartPlot, createCombobox, MessageScroller, Questionnaire]
   `)
+  const apiGuide = readFileSync(path.join(root, 'apps/v4/content/docs/registry/api-reference.mdx'), 'utf8')
+  const guideFiles = [...apiGuide.matchAll(/^```ts\n([\s\S]*?)\n```$/gm)].map((match, index) => {
+    const file = 'registry-client-' + index + '.mts'
+    write(file, match[1])
+    return file
+  })
+  assert.equal(guideFiles.length, 3)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
-    '--module', 'Node16', '--target', 'ES2022', 'require.cts', 'import.mts',
+    '--module', 'Node16', '--target', 'ES2022', 'require.cts', 'import.mts', ...guideFiles,
   ], { cwd, stdio: 'inherit' })
+  for (const file of guideFiles) rmSync(path.join(cwd, file))
   rmSync(path.join(cwd, 'require.cts'))
   rmSync(path.join(cwd, 'import.mts'))
 }
@@ -241,6 +249,13 @@ async function prepareConsumer() {
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })
   // A strict consumer must not pick up the AI peer's unrelated media declarations.
+  const apiGuide = readFileSync(path.join(root, 'apps/v4/content/docs/registry/api-reference.mdx'), 'utf8')
+  const guideFiles = [...apiGuide.matchAll(/^```ts\n([\s\S]*?)\n```$/gm)].map((match, index) => {
+    const file = 'registry-client-' + index + '.mts'
+    write(file, match[1])
+    return file
+  })
+  assert.equal(guideFiles.length, 3)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
     '--module', 'ESNext', '--moduleResolution', 'Bundler', '--target', 'ES2022',
