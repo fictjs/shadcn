@@ -88,6 +88,23 @@ for (const filePath of [...walkFiles(docsRoot), ...walkFiles(siteSourceRoot)]) {
 }
 
 const registryIndex = JSON.parse(fs.readFileSync(path.join(registryRoot, 'index.json'), 'utf8'))
+const entryTypes = new Map(registryIndex.map(({ name, type }) => [name, type]))
+for (const file of walkFiles(docsRoot).filter(file => file.endsWith('.mdx'))) {
+  const text = fs.readFileSync(file, 'utf8')
+  // Verify literal built-in arguments in CLI snippets. External namespaces,
+  // local files, URLs and option values are tested by their own consumers.
+  for (const [, command, args] of text.matchAll(/(?:^|`)(?:fictcn|(?:npx|pnpm dlx) @fictjs\/shadcn(?:@latest)?) (add|blocks add|theme apply) ([^\n`]+)/gm)) {
+    for (const token of args.trim().split(/\s+/)) {
+      if (token.startsWith('-')) break
+      const name = token.replace(/^@(?:fict|shadcn)\//, '')
+      if (!/^[\w/-]+$/.test(name)) continue
+      const message = `${path.relative(rootDir, file)}: unknown ${command} target ${name}`
+      assert.ok(entryTypes.has(name), message)
+      if (command === 'blocks add') assert.equal(entryTypes.get(name), 'block', message)
+      if (command === 'theme apply') assert.equal(entryTypes.get(name), 'theme', message)
+    }
+  }
+}
 const expectedRegistryFiles = new Set(['index.json', 'registry.json'])
 const data = file => JSON.parse(fs.readFileSync(path.join(registryRoot, file + '.json'), 'utf8'))
 const portable = data('registry')
