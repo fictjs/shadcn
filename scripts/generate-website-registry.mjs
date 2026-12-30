@@ -138,11 +138,8 @@ const compact = items => '[\n' + items.map(item => '  ' + JSON.stringify(item)).
 const { items, ...metadata } = catalog
 fs.writeFileSync(path.join(outputRoot, 'registry.json'),
   JSON.stringify(metadata, null, 2).slice(0, -2) + ',\n  "items": ' + compact(items) + '\n}\n')
-const directoryIndex = items.map(item => ({
-  name: item.name, type: item.type, version: item.version, title: item.title, description: item.description,
-  ...(item.type === 'registry:font' && { font: item.font }),
-  ...(item.registryDependencies?.length && { registryDependencies: item.registryDependencies }),
-  manifest: 'fict/' + item.name + '.json',
+const directoryIndex = api.createRegistryIndex(catalog).map(item => ({
+  ...item, manifest: 'fict/' + item.manifest,
 }))
 registryIndexSchema.parse(directoryIndex)
 fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(directoryIndex) + '\n')

@@ -4,7 +4,7 @@ import path from 'node:path'
 import { resolvePathWithinRoot } from './paths'
 import { inspectRegistry, formatRegistryDiagnostics, type RegistrySourceOptions } from './source'
 import { registrySchemaUrl, registryItemSchemaUrl } from './urls'
-import type { Registry, RegistryItem } from './schema'
+import type { Registry } from './schema'
 
 export interface RegistryBuildOptions extends RegistrySourceOptions {
   outputDir?: string
@@ -29,8 +29,13 @@ export function createRegistryCatalog(registry: Registry): Registry {
   }
 }
 
-function createIndexEntry(item: RegistryItem) {
-  return { name: item.name, type: item.type, version: item.version, title: item.title, description: item.description }
+export function createRegistryIndex(registry: Registry) {
+  return registry.items.map(item => ({
+    name: item.name, type: item.type, version: item.version, title: item.title, description: item.description,
+    ...(item.type === 'registry:font' && { font: item.font }),
+    ...(item.registryDependencies?.length && { registryDependencies: item.registryDependencies }),
+    manifest: item.name + '.json',
+  }))
 }
 
 async function inspectTarget(file: string, sources: Set<string>) {
@@ -74,7 +79,7 @@ export async function buildRegistry(options: RegistryBuildOptions = {}) {
   }
   plan('registry', createRegistryCatalog(registry))
   // Some legacy registries have a real theme named "index".
-  if (!registry.items.some(item => item.name === 'index')) plan('index', registry.items.map(createIndexEntry))
+  if (!registry.items.some(item => item.name === 'index')) plan('index', createRegistryIndex(registry))
   for (const file of outputs.keys()) {
     for (let parent = path.dirname(file); parent !== outputDir; parent = path.dirname(parent)) {
       if (paths.has(parent.toLowerCase())) throw new Error('A registry target is also an output directory: ' + parent)

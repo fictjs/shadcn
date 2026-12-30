@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
-import { buildRegistry, registryItemSchema, registrySchema } from '../packages/registry/src'
+import { buildRegistry, registryIndexSchema, registryItemSchema, registrySchema } from '../packages/registry/src'
 import { runAdd, runDiff, runUpdate, runView, searchRegistry } from '../src'
 import { main } from '../src/cli/main'
 
@@ -74,6 +74,30 @@ it('follows explicit manifests even when an index contains enough metadata to lo
   expect(view.dependencies).toContain('clsx')
   expect(view.registryDependencies).toEqual(['card'])
   expect(view.files[0].content).toContain('export const Gallery')
+})
+
+it('emits portable font and dependency metadata without replacing the install manifests', async () => {
+  await put('package.json', {})
+  const { font } = (await runView({ cwd, items: ['font-inter'] }))[0]
+  const items = [
+    { name: 'edition-font', type: 'registry:font', font, docs: 'Local typography.' },
+    {
+      name: 'editorial', type: 'registry:item', registryDependencies: ['edition-font'],
+      files: [{ type: 'registry:lib', path: 'edition.ts', content: 'export const edition = 1' }],
+    },
+  ]
+  await put('registry.json', { ...root, items })
+  await buildRegistry({ cwd })
+  const index = registryIndexSchema.parse(JSON.parse(await read('public/r/index.json')))
+  expect(index).toMatchObject([
+    { font, manifest: 'edition-font.json' },
+    { registryDependencies: ['edition-font'], manifest: 'editorial.json' },
+  ])
+  expect(index.every(entry => !entry.files)).toBe(true)
+  const registry = pathToFileURL(path.join(cwd, 'public/r/index.json')).href
+  const [face, edition] = await runView({ cwd, registry, items: ['editorial'], dependencies: true })
+  expect(face).toMatchObject({ font, docs: 'Local typography.' })
+  expect(edition.files[0].content).toContain('export const edition = 1')
 })
 
 it('checks every output path and source before the first write', async () => {

@@ -15,6 +15,8 @@ The [directory](/r/registries.json) maps registry names to URL templates. Its [c
 
 `fictcn build` writes `registry.json`, `index.json` and one `<name>.json` file per item. Nested names produce nested directories. If your URL template is `https://studio.example/r/{name}.json`, a request for `registry` must return the catalog. An item named `orders/summary` must resolve at `/r/orders/summary.json`.
 
+The generated `index.json` includes each item's registry dependencies, font configuration where applicable and a relative `manifest` path. Clients can inspect the dependency graph from the index and fetch the complete files from each manifest when installing.
+
 Publish a complete build. When staging files separately, upload item files before the catalog that advertises them. Return an HTTP error for missing JSON paths instead of the application's HTML shell.
 
 ## Inspect the data
