@@ -406,181 +406,340 @@ export const fonts = [
     "title": "Geist",
     "type": "sans",
     "family": "'Geist Variable', sans-serif",
-    "dependency": "@fontsource-variable/geist"
+    "dependency": "@fontsource-variable/geist",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Geist",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "inter",
     "title": "Inter",
     "type": "sans",
     "family": "'Inter Variable', sans-serif",
-    "dependency": "@fontsource-variable/inter"
+    "dependency": "@fontsource-variable/inter",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Inter",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "noto-sans",
     "title": "Noto Sans",
     "type": "sans",
     "family": "'Noto Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/noto-sans"
+    "dependency": "@fontsource-variable/noto-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Noto_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "nunito-sans",
     "title": "Nunito Sans",
     "type": "sans",
     "family": "'Nunito Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/nunito-sans"
+    "dependency": "@fontsource-variable/nunito-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Nunito_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "figtree",
     "title": "Figtree",
     "type": "sans",
     "family": "'Figtree Variable', sans-serif",
-    "dependency": "@fontsource-variable/figtree"
+    "dependency": "@fontsource-variable/figtree",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Figtree",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "roboto",
     "title": "Roboto",
     "type": "sans",
     "family": "'Roboto Variable', sans-serif",
-    "dependency": "@fontsource-variable/roboto"
+    "dependency": "@fontsource-variable/roboto",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Roboto",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "raleway",
     "title": "Raleway",
     "type": "sans",
     "family": "'Raleway Variable', sans-serif",
-    "dependency": "@fontsource-variable/raleway"
+    "dependency": "@fontsource-variable/raleway",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Raleway",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "dm-sans",
     "title": "DM Sans",
     "type": "sans",
     "family": "'DM Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/dm-sans"
+    "dependency": "@fontsource-variable/dm-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "DM_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "public-sans",
     "title": "Public Sans",
     "type": "sans",
     "family": "'Public Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/public-sans"
+    "dependency": "@fontsource-variable/public-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Public_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "outfit",
     "title": "Outfit",
     "type": "sans",
     "family": "'Outfit Variable', sans-serif",
-    "dependency": "@fontsource-variable/outfit"
+    "dependency": "@fontsource-variable/outfit",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Outfit",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "oxanium",
     "title": "Oxanium",
     "type": "sans",
     "family": "'Oxanium Variable', sans-serif",
-    "dependency": "@fontsource-variable/oxanium"
+    "dependency": "@fontsource-variable/oxanium",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Oxanium",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "manrope",
     "title": "Manrope",
     "type": "sans",
     "family": "'Manrope Variable', sans-serif",
-    "dependency": "@fontsource-variable/manrope"
+    "dependency": "@fontsource-variable/manrope",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Manrope",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "space-grotesk",
     "title": "Space Grotesk",
     "type": "sans",
     "family": "'Space Grotesk Variable', sans-serif",
-    "dependency": "@fontsource-variable/space-grotesk"
+    "dependency": "@fontsource-variable/space-grotesk",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Space_Grotesk",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "montserrat",
     "title": "Montserrat",
     "type": "sans",
     "family": "'Montserrat Variable', sans-serif",
-    "dependency": "@fontsource-variable/montserrat"
+    "dependency": "@fontsource-variable/montserrat",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Montserrat",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "ibm-plex-sans",
     "title": "IBM Plex Sans",
     "type": "sans",
     "family": "'IBM Plex Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/ibm-plex-sans"
+    "dependency": "@fontsource-variable/ibm-plex-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "IBM_Plex_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "source-sans-3",
     "title": "Source Sans 3",
     "type": "sans",
     "family": "'Source Sans 3 Variable', sans-serif",
-    "dependency": "@fontsource-variable/source-sans-3"
+    "dependency": "@fontsource-variable/source-sans-3",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Source_Sans_3",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "instrument-sans",
     "title": "Instrument Sans",
     "type": "sans",
     "family": "'Instrument Sans Variable', sans-serif",
-    "dependency": "@fontsource-variable/instrument-sans"
+    "dependency": "@fontsource-variable/instrument-sans",
+    "registryVariable": "--font-sans",
+    "provider": "google",
+    "import": "Instrument_Sans",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "jetbrains-mono",
     "title": "JetBrains Mono",
     "type": "mono",
     "family": "'JetBrains Mono Variable', monospace",
-    "dependency": "@fontsource-variable/jetbrains-mono"
+    "dependency": "@fontsource-variable/jetbrains-mono",
+    "registryVariable": "--font-mono",
+    "provider": "google",
+    "import": "JetBrains_Mono",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "geist-mono",
     "title": "Geist Mono",
     "type": "mono",
     "family": "'Geist Mono Variable', monospace",
-    "dependency": "@fontsource-variable/geist-mono"
+    "dependency": "@fontsource-variable/geist-mono",
+    "registryVariable": "--font-mono",
+    "provider": "google",
+    "import": "Geist_Mono",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "noto-serif",
     "title": "Noto Serif",
     "type": "serif",
     "family": "'Noto Serif Variable', serif",
-    "dependency": "@fontsource-variable/noto-serif"
+    "dependency": "@fontsource-variable/noto-serif",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Noto_Serif",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "roboto-slab",
     "title": "Roboto Slab",
     "type": "serif",
     "family": "'Roboto Slab Variable', serif",
-    "dependency": "@fontsource-variable/roboto-slab"
+    "dependency": "@fontsource-variable/roboto-slab",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Roboto_Slab",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "merriweather",
     "title": "Merriweather",
     "type": "serif",
     "family": "'Merriweather Variable', serif",
-    "dependency": "@fontsource-variable/merriweather"
+    "dependency": "@fontsource-variable/merriweather",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Merriweather",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "lora",
     "title": "Lora",
     "type": "serif",
     "family": "'Lora Variable', serif",
-    "dependency": "@fontsource-variable/lora"
+    "dependency": "@fontsource-variable/lora",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Lora",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "playfair-display",
     "title": "Playfair Display",
     "type": "serif",
     "family": "'Playfair Display Variable', serif",
-    "dependency": "@fontsource-variable/playfair-display"
+    "dependency": "@fontsource-variable/playfair-display",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Playfair_Display",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "eb-garamond",
     "title": "EB Garamond",
     "type": "serif",
     "family": "'EB Garamond Variable', serif",
-    "dependency": "@fontsource-variable/eb-garamond"
+    "dependency": "@fontsource-variable/eb-garamond",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "EB_Garamond",
+    "subsets": [
+      "latin"
+    ]
   },
   {
     "name": "instrument-serif",
     "title": "Instrument Serif",
     "type": "serif",
     "family": "'Instrument Serif', serif",
-    "dependency": "@fontsource/instrument-serif"
+    "dependency": "@fontsource/instrument-serif",
+    "registryVariable": "--font-serif",
+    "provider": "google",
+    "import": "Instrument_Serif",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin"
+    ]
   }
 ] as const

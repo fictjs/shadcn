@@ -32,6 +32,7 @@ const config = {
 const entries = [
   ...registry.listBuiltinComponentNames().map(name => registry.getBuiltinComponent(name)),
   ...registry.listBuiltinBlockNames().map(name => registry.getBuiltinBlock(name)),
+  ...registry.builtinRegistryFonts,
   ...registry.listBuiltinThemeNames().map(name => registry.getBuiltinTheme(name)),
 ].filter(Boolean)
 const previewCatalog = fs.existsSync(previewCatalogPath)
@@ -109,7 +110,7 @@ for (const [previewName, componentName] of previews) {
 
 const index = entries.map(entry => ({
   name: entry.name,
-  type: entry.type,
+  type: entry.registryType ?? entry.type,
   version: entry.version,
   subtype: entry.files[0]?.path.startsWith('{{libDir}}/hooks/') ? 'hook'
     : entry.files[0]?.path.startsWith('{{libDir}}/') ? 'lib' : undefined,

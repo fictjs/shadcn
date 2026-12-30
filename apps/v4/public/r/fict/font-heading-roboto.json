@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-roboto",
+  "type": "registry:font",
+  "font": {
+    "family": "'Roboto Variable', sans-serif",
+    "provider": "google",
+    "import": "Roboto",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/roboto"
+  },
+  "title": "Roboto (Heading)",
+  "description": "Roboto heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/roboto"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-roboto.css",
+      "content": "@import \"@fontsource-variable/roboto\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Roboto Variable', sans-serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

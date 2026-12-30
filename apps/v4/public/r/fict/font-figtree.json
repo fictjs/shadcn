@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-figtree",
+  "type": "registry:font",
+  "font": {
+    "family": "'Figtree Variable', sans-serif",
+    "provider": "google",
+    "import": "Figtree",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/figtree"
+  },
+  "title": "Figtree",
+  "description": "Figtree body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/figtree"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-figtree.css",
+      "content": "@import \"@fontsource-variable/figtree\";\n\n@theme inline {\n  --font-sans: var(--font-sans);\n}\n\n:root {\n  --font-sans: 'Figtree Variable', sans-serif;\n}\n\nhtml {\n  font-family: var(--font-sans);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-space-grotesk",
+  "type": "registry:font",
+  "font": {
+    "family": "'Space Grotesk Variable', sans-serif",
+    "provider": "google",
+    "import": "Space_Grotesk",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/space-grotesk"
+  },
+  "title": "Space Grotesk",
+  "description": "Space Grotesk body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/space-grotesk"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-space-grotesk.css",
+      "content": "@import \"@fontsource-variable/space-grotesk\";\n\n@theme inline {\n  --font-sans: var(--font-sans);\n}\n\n:root {\n  --font-sans: 'Space Grotesk Variable', sans-serif;\n}\n\nhtml {\n  font-family: var(--font-sans);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

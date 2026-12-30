@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-inter",
+  "type": "registry:font",
+  "font": {
+    "family": "'Inter Variable', sans-serif",
+    "provider": "google",
+    "import": "Inter",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/inter"
+  },
+  "title": "Inter",
+  "description": "Inter body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/inter"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-inter.css",
+      "content": "@import \"@fontsource-variable/inter\";\n\n@theme inline {\n  --font-sans: var(--font-sans);\n}\n\n:root {\n  --font-sans: 'Inter Variable', sans-serif;\n}\n\nhtml {\n  font-family: var(--font-sans);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

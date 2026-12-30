@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-playfair-display",
+  "type": "registry:font",
+  "font": {
+    "family": "'Playfair Display Variable', serif",
+    "provider": "google",
+    "import": "Playfair_Display",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/playfair-display"
+  },
+  "title": "Playfair Display (Heading)",
+  "description": "Playfair Display heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/playfair-display"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-playfair-display.css",
+      "content": "@import \"@fontsource-variable/playfair-display\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Playfair Display Variable', serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ const query = z.string().trim().min(1).max(256)
 const items = z.object({ items: z.array(z.string().min(1).max(256)).min(1).max(50) })
 const list = z.object({
   registries,
-  types: z.array(z.string().regex(/^(?:registry:)?(?:ui|block|hook|lib|theme|style|component|example|file|page|item)$/i)).optional(),
+  types: z.array(z.string().regex(/^(?:registry:)?(?:ui|block|hook|lib|theme|style|component|example|file|page|item|font)$/i)).optional(),
   limit: z.number().int().min(0).optional().describe('Page size. The default is 100, and 0 requests the entire catalog.'),
   offset: z.number().int().min(0).optional(),
 })

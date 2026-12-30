@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-geist-mono",
+  "type": "registry:font",
+  "font": {
+    "family": "'Geist Mono Variable', monospace",
+    "provider": "google",
+    "import": "Geist_Mono",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/geist-mono"
+  },
+  "title": "Geist Mono (Heading)",
+  "description": "Geist Mono heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/geist-mono"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-geist-mono.css",
+      "content": "@import \"@fontsource-variable/geist-mono\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Geist Mono Variable', monospace;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

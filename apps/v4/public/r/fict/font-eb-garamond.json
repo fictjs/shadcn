@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-eb-garamond",
+  "type": "registry:font",
+  "font": {
+    "family": "'EB Garamond Variable', serif",
+    "provider": "google",
+    "import": "EB_Garamond",
+    "variable": "--font-serif",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/eb-garamond"
+  },
+  "title": "EB Garamond",
+  "description": "EB Garamond body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/eb-garamond"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-eb-garamond.css",
+      "content": "@import \"@fontsource-variable/eb-garamond\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'EB Garamond Variable', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

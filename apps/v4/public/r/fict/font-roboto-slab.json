@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-roboto-slab",
+  "type": "registry:font",
+  "font": {
+    "family": "'Roboto Slab Variable', serif",
+    "provider": "google",
+    "import": "Roboto_Slab",
+    "variable": "--font-serif",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/roboto-slab"
+  },
+  "title": "Roboto Slab",
+  "description": "Roboto Slab body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/roboto-slab"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-roboto-slab.css",
+      "content": "@import \"@fontsource-variable/roboto-slab\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'Roboto Slab Variable', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

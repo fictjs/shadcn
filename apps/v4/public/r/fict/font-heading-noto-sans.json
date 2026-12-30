@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-noto-sans",
+  "type": "registry:font",
+  "font": {
+    "family": "'Noto Sans Variable', sans-serif",
+    "provider": "google",
+    "import": "Noto_Sans",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/noto-sans"
+  },
+  "title": "Noto Sans (Heading)",
+  "description": "Noto Sans heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/noto-sans"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-noto-sans.css",
+      "content": "@import \"@fontsource-variable/noto-sans\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Noto Sans Variable', sans-serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

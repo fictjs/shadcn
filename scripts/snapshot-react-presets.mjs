@@ -29,7 +29,8 @@ const catalog = {
   // Upstream's curated dialectcn.xyz selections.
   shufflePresets: definitions('apps/v4/app/(app)/(create)/lib/shuffle-presets.ts')('SHUFFLE_PRESETS'),
   radii: controls('RADII'),
-  fonts: fonts.map(({ name, title, type, family, dependency }) => ({ name, title, type, family, dependency })),
+  fonts: fonts.map(({ name, title, type, family, dependency, registryVariable, provider, import: importName, weight, subsets }) =>
+    ({ name, title, type, family, dependency, registryVariable, provider, import: importName, weight, subsets })),
 }
 const preamble = readFileSync(new URL('../templates/theme-license.txt', import.meta.url), 'utf8').trim()
 const data = Object.entries(catalog).map(([key, values]) =>

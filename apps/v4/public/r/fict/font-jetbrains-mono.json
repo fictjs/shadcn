@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-jetbrains-mono",
+  "type": "registry:font",
+  "font": {
+    "family": "'JetBrains Mono Variable', monospace",
+    "provider": "google",
+    "import": "JetBrains_Mono",
+    "variable": "--font-mono",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/jetbrains-mono"
+  },
+  "title": "JetBrains Mono",
+  "description": "JetBrains Mono body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/jetbrains-mono"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-jetbrains-mono.css",
+      "content": "@import \"@fontsource-variable/jetbrains-mono\";\n\n@theme inline {\n  --font-mono: var(--font-mono);\n}\n\n:root {\n  --font-mono: 'JetBrains Mono Variable', monospace;\n}\n\nhtml {\n  font-family: var(--font-mono);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

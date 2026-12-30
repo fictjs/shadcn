@@ -5,12 +5,12 @@ import {
   isBuiltinNamespace, isRegistryNamespace, parseRegistryName, resolveRegistryRequest,
 } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
-import { builtinBlockRegistry, builtinRegistry, builtinThemeRegistry } from './builtin'
+import { builtinLibrary } from './builtin'
 import { getBuiltinExample } from './examples'
 import type { RegistryEntry } from './types'
 
 function builtin(name: string) {
-  return builtinRegistry[name] ?? builtinBlockRegistry[name] ?? builtinThemeRegistry[name] ?? getBuiltinExample(name)
+  return builtinLibrary[name] ?? getBuiltinExample(name)
 }
 
 export async function fetchNamespace(

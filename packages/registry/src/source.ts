@@ -2,6 +2,7 @@ import { isRegistryItemName } from './namespace'
 import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
 
+import { renderRegistryFont } from './font'
 import { renderRegistryCss } from './css'
 import { assertPackageSpec } from './dependency'
 import { resolvePathWithinRoot } from './paths'
@@ -109,6 +110,13 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
       for (const spec of [...item.dependencies ?? [], ...item.devDependencies ?? []]) {
         try {
           assertPackageSpec(spec)
+        } catch (error) {
+          problem(message(error), item.name)
+        }
+      }
+      if (item.type === 'registry:font') {
+        try {
+          renderRegistryFont(item.name, item.font)
         } catch (error) {
           problem(message(error), item.name)
         }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-noto-serif",
+  "type": "registry:font",
+  "font": {
+    "family": "'Noto Serif Variable', serif",
+    "provider": "google",
+    "import": "Noto_Serif",
+    "variable": "--font-serif",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/noto-serif"
+  },
+  "title": "Noto Serif",
+  "description": "Noto Serif body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/noto-serif"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-noto-serif.css",
+      "content": "@import \"@fontsource-variable/noto-serif\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'Noto Serif Variable', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

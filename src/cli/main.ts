@@ -277,14 +277,14 @@ export async function main(argv: string[]): Promise<void> {
     .command('list')
     .description('List registry entries')
     .argument('[registries...]', 'Project namespaces or registry URLs')
-    .option('-t, --type <type>', 'components | blocks | themes | examples | all or a search type', 'all')
+    .option('-t, --type <type>', 'components | blocks | themes | examples | fonts | all or a search type', 'all')
     .option('-q, --query <query>', 'Filter by name or description')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
     .option('--registry <registry>', 'Registry source (builtin, @namespace or URL)')
     .option('--json', 'Output as JSON')
     .action(async (registries: string[], options) => {
-      const types: Record<string, string> = { components: 'ui,component,hook,lib,item,file,page', blocks: 'block', themes: 'theme', examples: 'example', all: '' }
+      const types: Record<string, string> = { components: 'ui,component,hook,lib,item,file,page', blocks: 'block', themes: 'theme', examples: 'example', fonts: 'font', all: '' }
       if (options.query !== undefined || options.limit !== undefined || options.offset !== undefined || !Object.hasOwn(types, options.type)) {
         const type = Object.hasOwn(types, options.type) ? types[options.type] : options.type
         const output = await runSearchFromRegistry(options.query ?? '', {
@@ -308,7 +308,7 @@ export async function main(argv: string[]): Promise<void> {
     .description('Search registry entries')
     .argument('[sources...]', 'Search terms, project namespaces or registry URLs')
     .option('-q, --query <query>', 'Search by item name or description')
-    .option('-t, --type <types>', 'Filter by comma-separated ui, component, hook, lib, item, file, page, example, block, style or theme types')
+    .option('-t, --type <types>', 'Filter by comma-separated ui, component, hook, lib, item, file, page, example, block, style, font or theme types')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
     .option('--json', 'Output search results and pagination as JSON')

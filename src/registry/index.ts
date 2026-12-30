@@ -1,6 +1,8 @@
 import { builtinBlockRegistry, builtinBlocks, builtinRegistry, builtinThemeRegistry, builtinThemes } from './builtin'
 import type { RegistryEntry } from './types'
 
+export { builtinFonts as builtinRegistryFonts } from './builtin/fonts'
+
 export function listBuiltinComponentNames(): string[] {
   return Object.keys(builtinRegistry).sort((left, right) => left.localeCompare(right))
 }

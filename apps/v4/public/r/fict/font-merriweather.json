@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-merriweather",
+  "type": "registry:font",
+  "font": {
+    "family": "'Merriweather Variable', serif",
+    "provider": "google",
+    "import": "Merriweather",
+    "variable": "--font-serif",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/merriweather"
+  },
+  "title": "Merriweather",
+  "description": "Merriweather body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/merriweather"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-merriweather.css",
+      "content": "@import \"@fontsource-variable/merriweather\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'Merriweather Variable', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

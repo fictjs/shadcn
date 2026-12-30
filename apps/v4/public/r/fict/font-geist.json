@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-geist",
+  "type": "registry:font",
+  "font": {
+    "family": "'Geist Variable', sans-serif",
+    "provider": "google",
+    "import": "Geist",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/geist"
+  },
+  "title": "Geist",
+  "description": "Geist body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/geist"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-geist.css",
+      "content": "@import \"@fontsource-variable/geist\";\n\n@theme inline {\n  --font-sans: var(--font-sans);\n}\n\n:root {\n  --font-sans: 'Geist Variable', sans-serif;\n}\n\nhtml {\n  font-family: var(--font-sans);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

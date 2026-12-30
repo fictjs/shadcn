@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { registryItemTypeSchema } from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
+import { renderRegistryFont } from '../../packages/registry/src/font'
 import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
@@ -17,14 +18,15 @@ import { DEFAULT_CONFIG } from '../core/constants'
 import { componentIcons } from './builtin/component-icons'
 import { createTemplateContext, remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
-import { builtinBlocks, builtinComponents, builtinThemes, builtinRegistry, toRegistryMap } from './builtin'
+import { builtinFonts } from './builtin/fonts'
+import { builtinBlocks, builtinComponents, builtinThemes, builtinLibrary, toRegistryMap } from './builtin'
 import type { RegistryEntry, RegistryEntryType, RegistryItemType, RegistryTemplateFile } from './types'
 
 export { registryFileTarget }
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
-  kind: RegistryCatalogKind | 'example'
+  kind: RegistryCatalogKind | 'example' | 'font'
   type?: RegistryItemType
   subtype?: 'hook' | 'lib'
   name: string
@@ -83,6 +85,7 @@ interface RemoteRegistryEntry {
   devDependencies?: unknown
   registryDependencies?: unknown
   files?: unknown
+  font?: unknown
   cssVars?: unknown
   css?: unknown
 }
@@ -198,7 +201,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     const items = await normalizeRemoteEntries(unwrapRemoteEntries(payload), { requireFiles: false, registryUrl: url })
     entries = items.map(item => ({ ...item, name: source + '/' + item.name }))
   } else if (source === 'builtin' || isBuiltinNamespace(source)) {
-    entries = [...builtinComponents, ...builtinExamples(options.requireFiles, options.names ? plain : undefined), ...builtinBlocks, ...builtinThemes]
+    entries = [...builtinComponents, ...builtinExamples(options.requireFiles, options.names ? plain : undefined), ...builtinBlocks, ...builtinThemes, ...builtinFonts]
     if (isBuiltinNamespace(source) && !options.requireFiles) {
       entries = entries.map(item => ({ ...item, name: source + '/' + item.name }))
     }
@@ -241,7 +244,7 @@ export function resolveEntryKinds(dataset: RegistryDataset, name: string): Regis
 
 function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): RegistryCatalogRecord[] {
   return entries.map(entry => ({
-    kind: entry.example ? 'example' : kind,
+    kind: entry.example ? 'example' : entry.registryType === 'registry:font' ? 'font' : kind,
     ...(entry.registryType && { type: entry.registryType }),
     subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
@@ -448,8 +451,8 @@ async function loadRemoteItems(
       seen.add(name)
       // A custom catalog can override individual controls and use the Fict
       // library for the rest. Never fetch an arbitrary URL from a dependency.
-      if (!byName.has(name) && builtinRegistry[name]) {
-        const entry = { ...builtinRegistry[name], source: 'builtin' }
+      if (!byName.has(name) && builtinLibrary[name]) {
+        const entry = { ...builtinLibrary[name], source: 'builtin' }
         defaults.push(entry)
         inherited.set(name, entry)
       }
@@ -458,7 +461,7 @@ async function loadRemoteItems(
     const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
       const name = normalizeString(entry.name)!
       let item = entry
-      if (entry.files === undefined && (entry[catalogOnly] || !(isBundle(entry) || entry.css || entry.cssVars))) {
+      if (entry.files === undefined && (entry[catalogOnly] || !(isBundle(entry) || entry.css || entry.cssVars || entry.font))) {
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
@@ -478,7 +481,7 @@ async function loadRemoteItems(
       loaded.set(`${item.type}:${item.name}`, item)
       for (const dependency of item.registryDependencies) {
         if (dependency.startsWith('@')) continue
-        if (!byName.has(dependency) && !builtinRegistry[dependency]) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
+        if (!byName.has(dependency) && !builtinLibrary[dependency]) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
         if (!seen.has(dependency)) requested.add(dependency)
       }
     }
@@ -514,10 +517,14 @@ async function normalizeRemoteEntry(
   }
 
   const files = await normalizeRemoteFiles(entry.files, type, options)
-  if (options.requireFiles && (entry.css || entry.cssVars)) {
+  const font = options.requireFiles && entry.type === 'registry:font' ? renderRegistryFont(name, entry.font) : undefined
+  if (options.requireFiles && (font || entry.css || entry.cssVars)) {
     if (!isRegistryItemName(name)) throw new Error('Invalid registry style name.')
-    const content = renderRegistryCss(entry)
-    if (content) files.push({
+    const content = [font?.css, renderRegistryCss(entry)].filter(Boolean).join('\n\n')
+    // A previously rendered manifest already carries the generated sheet.
+    const rendered = font && files.some(file => file.path.endsWith('.css') &&
+      file.content(createTemplateContext(DEFAULT_CONFIG)).trim() === content)
+    if (content && !rendered) files.push({
       path: '{{themesDir}}/registry/' + (options.reference ?? name) + '.css',
       content: () => content,
     })
@@ -527,6 +534,7 @@ async function normalizeRemoteEntry(
   }
 
   const dependencies = mergeStringArrays(entry.dependencies, entry.devDependencies)
+  if (font && !dependencies.includes(font.dependency)) dependencies.push(font.dependency)
   if (options.requireFiles) dependencies.forEach(assertPackageSpec)
 
   let designDependencies: RegistryEntry['designDependencies']
@@ -545,6 +553,7 @@ async function normalizeRemoteEntry(
     name,
     type,
     registryType: portableType(entry.type),
+    font: font?.font,
     ...(entry.type === 'registry:item' ? { bundle: true as const } : {}),
     ...(entry.type === 'registry:example' ? { example: true as const } : {}),
     subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
@@ -788,7 +797,7 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
   if (normalized === 'block' || normalized === 'registry:block') {
     return 'block'
   }
-  if (normalized === 'theme' || normalized === 'registry:theme' || normalized === 'style' || normalized === 'registry:style') {
+  if (normalized === 'registry:font' || normalized === 'theme' || normalized === 'registry:theme' || normalized === 'style' || normalized === 'registry:style') {
     return 'theme'
   }
 

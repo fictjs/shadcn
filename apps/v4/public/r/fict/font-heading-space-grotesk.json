@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-space-grotesk",
+  "type": "registry:font",
+  "font": {
+    "family": "'Space Grotesk Variable', sans-serif",
+    "provider": "google",
+    "import": "Space_Grotesk",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/space-grotesk"
+  },
+  "title": "Space Grotesk (Heading)",
+  "description": "Space Grotesk heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/space-grotesk"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-space-grotesk.css",
+      "content": "@import \"@fontsource-variable/space-grotesk\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Space Grotesk Variable', sans-serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

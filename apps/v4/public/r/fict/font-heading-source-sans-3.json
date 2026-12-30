@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-source-sans-3",
+  "type": "registry:font",
+  "font": {
+    "family": "'Source Sans 3 Variable', sans-serif",
+    "provider": "google",
+    "import": "Source_Sans_3",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/source-sans-3"
+  },
+  "title": "Source Sans 3 (Heading)",
+  "description": "Source Sans 3 heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/source-sans-3"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-source-sans-3.css",
+      "content": "@import \"@fontsource-variable/source-sans-3\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Source Sans 3 Variable', sans-serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-public-sans",
+  "type": "registry:font",
+  "font": {
+    "family": "'Public Sans Variable', sans-serif",
+    "provider": "google",
+    "import": "Public_Sans",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/public-sans"
+  },
+  "title": "Public Sans",
+  "description": "Public Sans body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/public-sans"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-public-sans.css",
+      "content": "@import \"@fontsource-variable/public-sans\";\n\n@theme inline {\n  --font-sans: var(--font-sans);\n}\n\n:root {\n  --font-sans: 'Public Sans Variable', sans-serif;\n}\n\nhtml {\n  font-family: var(--font-sans);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -1520,6 +1520,318 @@
     "description": "Inset sidebar with a site navigation menu"
   },
   {
+    "name": "font-geist",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Geist body font for Fict"
+  },
+  {
+    "name": "font-inter",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Inter body font for Fict"
+  },
+  {
+    "name": "font-noto-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Noto Sans body font for Fict"
+  },
+  {
+    "name": "font-nunito-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Nunito Sans body font for Fict"
+  },
+  {
+    "name": "font-figtree",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Figtree body font for Fict"
+  },
+  {
+    "name": "font-roboto",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Roboto body font for Fict"
+  },
+  {
+    "name": "font-raleway",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Raleway body font for Fict"
+  },
+  {
+    "name": "font-dm-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "DM Sans body font for Fict"
+  },
+  {
+    "name": "font-public-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Public Sans body font for Fict"
+  },
+  {
+    "name": "font-outfit",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Outfit body font for Fict"
+  },
+  {
+    "name": "font-oxanium",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Oxanium body font for Fict"
+  },
+  {
+    "name": "font-manrope",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Manrope body font for Fict"
+  },
+  {
+    "name": "font-space-grotesk",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Space Grotesk body font for Fict"
+  },
+  {
+    "name": "font-montserrat",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Montserrat body font for Fict"
+  },
+  {
+    "name": "font-ibm-plex-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "IBM Plex Sans body font for Fict"
+  },
+  {
+    "name": "font-source-sans-3",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Source Sans 3 body font for Fict"
+  },
+  {
+    "name": "font-instrument-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Instrument Sans body font for Fict"
+  },
+  {
+    "name": "font-jetbrains-mono",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "JetBrains Mono body font for Fict"
+  },
+  {
+    "name": "font-geist-mono",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Geist Mono body font for Fict"
+  },
+  {
+    "name": "font-noto-serif",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Noto Serif body font for Fict"
+  },
+  {
+    "name": "font-roboto-slab",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Roboto Slab body font for Fict"
+  },
+  {
+    "name": "font-merriweather",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Merriweather body font for Fict"
+  },
+  {
+    "name": "font-lora",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Lora body font for Fict"
+  },
+  {
+    "name": "font-playfair-display",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Playfair Display body font for Fict"
+  },
+  {
+    "name": "font-eb-garamond",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "EB Garamond body font for Fict"
+  },
+  {
+    "name": "font-instrument-serif",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Instrument Serif body font for Fict"
+  },
+  {
+    "name": "font-heading-geist",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Geist heading font for Fict"
+  },
+  {
+    "name": "font-heading-inter",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Inter heading font for Fict"
+  },
+  {
+    "name": "font-heading-noto-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Noto Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-nunito-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Nunito Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-figtree",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Figtree heading font for Fict"
+  },
+  {
+    "name": "font-heading-roboto",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Roboto heading font for Fict"
+  },
+  {
+    "name": "font-heading-raleway",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Raleway heading font for Fict"
+  },
+  {
+    "name": "font-heading-dm-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "DM Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-public-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Public Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-outfit",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Outfit heading font for Fict"
+  },
+  {
+    "name": "font-heading-oxanium",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Oxanium heading font for Fict"
+  },
+  {
+    "name": "font-heading-manrope",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Manrope heading font for Fict"
+  },
+  {
+    "name": "font-heading-space-grotesk",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Space Grotesk heading font for Fict"
+  },
+  {
+    "name": "font-heading-montserrat",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Montserrat heading font for Fict"
+  },
+  {
+    "name": "font-heading-ibm-plex-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "IBM Plex Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-source-sans-3",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Source Sans 3 heading font for Fict"
+  },
+  {
+    "name": "font-heading-instrument-sans",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Instrument Sans heading font for Fict"
+  },
+  {
+    "name": "font-heading-jetbrains-mono",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "JetBrains Mono heading font for Fict"
+  },
+  {
+    "name": "font-heading-geist-mono",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Geist Mono heading font for Fict"
+  },
+  {
+    "name": "font-heading-noto-serif",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Noto Serif heading font for Fict"
+  },
+  {
+    "name": "font-heading-roboto-slab",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Roboto Slab heading font for Fict"
+  },
+  {
+    "name": "font-heading-merriweather",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Merriweather heading font for Fict"
+  },
+  {
+    "name": "font-heading-lora",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Lora heading font for Fict"
+  },
+  {
+    "name": "font-heading-playfair-display",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Playfair Display heading font for Fict"
+  },
+  {
+    "name": "font-heading-eb-garamond",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "EB Garamond heading font for Fict"
+  },
+  {
+    "name": "font-heading-instrument-serif",
+    "type": "registry:font",
+    "version": "0.7.0",
+    "description": "Instrument Serif heading font for Fict"
+  },
+  {
     "name": "init",
     "type": "theme",
     "version": "0.3.0",

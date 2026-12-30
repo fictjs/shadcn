@@ -1,4 +1,5 @@
 import {
+  builtinRegistryFonts,
   getBuiltinBlock,
   getBuiltinComponent,
   getBuiltinTheme,
@@ -9,7 +10,7 @@ import {
 import { builtinExamples } from '../registry/examples'
 import { loadRegistryCatalog, type RegistryCatalogRecord } from '../registry/source'
 
-export type ListType = 'components' | 'blocks' | 'themes' | 'examples' | 'all'
+export type ListType = 'components' | 'blocks' | 'themes' | 'examples' | 'fonts' | 'all'
 
 export interface ListOptions {
   json?: boolean
@@ -78,6 +79,9 @@ function collectRecords(type: ListType) {
     }
   }
 
+  if (type === 'fonts' || type === 'all') {
+    for (const { name, description } of builtinRegistryFonts) records.push({ kind: 'font', name, description })
+  }
   if (type === 'examples' || type === 'all') {
     for (const { name, description } of builtinExamples(false)) {
       records.push({ kind: 'example', name, description })
@@ -87,6 +91,7 @@ function collectRecords(type: ListType) {
 }
 
 function filterRecordsByType(records: RegistryCatalogRecord[], type: ListType): RegistryCatalogRecord[] {
+  if (type === 'fonts') return records.filter(record => record.kind === 'font')
   if (type === 'all') {
     return [...records]
   }
@@ -105,10 +110,11 @@ function normalizeListType(type: ListOptions['type']): ListType {
     case 'components':
     case 'blocks':
     case 'themes':
+    case 'fonts':
     case 'examples':
     case 'all':
       return value
     default:
-      throw new Error(`Invalid list type "${value}". Expected one of: components, blocks, themes, examples, all.`)
+      throw new Error(`Invalid list type "${value}". Expected one of: components, blocks, themes, examples, fonts, all.`)
   }
 }

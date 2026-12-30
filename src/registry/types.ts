@@ -28,6 +28,7 @@ export interface RegistryEntry {
   type: RegistryEntryType
   // Keep the portable type distinct from the three historical install/lock buckets.
   registryType?: RegistryItemType
+  font?: Extract<RegistryItem, { type: 'registry:font' }>['font']
   bundle?: true
   example?: true
   subtype?: 'hook' | 'lib'

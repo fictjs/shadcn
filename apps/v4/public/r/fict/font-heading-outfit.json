@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-outfit",
+  "type": "registry:font",
+  "font": {
+    "family": "'Outfit Variable', sans-serif",
+    "provider": "google",
+    "import": "Outfit",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/outfit"
+  },
+  "title": "Outfit (Heading)",
+  "description": "Outfit heading font for Fict",
+  "dependencies": [
+    "@fontsource-variable/outfit"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-heading-outfit.css",
+      "content": "@import \"@fontsource-variable/outfit\";\n\n@theme inline {\n  --font-heading: var(--font-heading);\n}\n\n:root {\n  --font-heading: 'Outfit Variable', sans-serif;\n}\n\n:where(h1, h2, h3, h4, h5, h6, .cn-font-heading, [data-slot$=\"-title\"]) {\n  font-family: var(--font-heading);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

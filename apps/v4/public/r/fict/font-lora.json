@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-lora",
+  "type": "registry:font",
+  "font": {
+    "family": "'Lora Variable', serif",
+    "provider": "google",
+    "import": "Lora",
+    "variable": "--font-serif",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/lora"
+  },
+  "title": "Lora",
+  "description": "Lora body font for Fict",
+  "dependencies": [
+    "@fontsource-variable/lora"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-lora.css",
+      "content": "@import \"@fontsource-variable/lora\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'Lora Variable', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

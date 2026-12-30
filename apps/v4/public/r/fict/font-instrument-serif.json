@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-instrument-serif",
+  "type": "registry:font",
+  "font": {
+    "family": "'Instrument Serif', serif",
+    "provider": "google",
+    "import": "Instrument_Serif",
+    "variable": "--font-serif",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/instrument-serif"
+  },
+  "title": "Instrument Serif",
+  "description": "Instrument Serif body font for Fict",
+  "dependencies": [
+    "@fontsource/instrument-serif"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/styles/themes/registry/font-instrument-serif.css",
+      "content": "@import \"@fontsource/instrument-serif\";\n\n@theme inline {\n  --font-serif: var(--font-serif);\n}\n\n:root {\n  --font-serif: 'Instrument Serif', serif;\n}\n\nhtml {\n  font-family: var(--font-serif);\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

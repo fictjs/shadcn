@@ -1,3 +1,4 @@
+import { builtinFonts } from './fonts'
 import { componentIcons } from './component-icons'
 import { v4Themes } from './v4-themes'
 import { showcaseBlocks } from './showcase-blocks'
@@ -41,3 +42,4 @@ export function toRegistryMap(entries: RegistryEntry[]): Record<string, Registry
 export const builtinRegistry = toRegistryMap(builtinComponents)
 export const builtinBlockRegistry = toRegistryMap(builtinBlocks)
 export const builtinThemeRegistry = toRegistryMap(builtinThemes)
+export const builtinLibrary = toRegistryMap([...builtinComponents, ...builtinBlocks, ...builtinThemes, ...builtinFonts])

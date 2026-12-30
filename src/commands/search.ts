@@ -1,5 +1,6 @@
 import { searchRegistryItems } from '../../packages/registry/src/search'
 import {
+  builtinRegistryFonts,
   getBuiltinBlock,
   getBuiltinComponent,
   getBuiltinTheme,
@@ -27,6 +28,7 @@ export function runSearch(query: string): string {
       name,
       description: getBuiltinBlock(name)?.description ?? '',
     })),
+    ...builtinRegistryFonts.map(({ name, description }) => ({ kind: 'font', name, description })),
     ...builtinExamples(false).map(({ name, description }) => ({ kind: 'example', name, description })),
     ...listBuiltinThemeNames().map(name => ({
       kind: 'theme',
@@ -47,7 +49,7 @@ export interface RegistrySearchOptions extends RegistryCatalogOptions {
   offset?: number
 }
 
-const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example', 'file', 'page', 'item'])
+const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example', 'file', 'page', 'item', 'font'])
 
 export async function searchRegistry(query: string, options: RegistrySearchOptions = {}) {
   const limit = options.limit ?? 100
