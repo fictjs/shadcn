@@ -5,6 +5,7 @@ import { defineConfig } from "vite"
 import fict from "@fictjs/vite-plugin"
 import tailwind from "@tailwindcss/postcss"
 import autoprefixer from "autoprefixer"
+import { prepareDesign } from "./prepare-design.mjs"
 import { materializePreviews } from "../scripts/preview-files.mjs"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -21,6 +22,7 @@ export function preparePreviews() {
   rmSync(generated, { recursive: true, force: true })
   cpSync(path.join(root, "scaffold"), generated, { recursive: true })
   const targets = materializePreviews(generated, entries, catalog)
+  prepareDesign(generated, entries)
   for (const [name, target] of targets) {
     const file = path.join(generated, "src/entries", name + ".ts")
     mkdirSync(path.dirname(file), { recursive: true })
@@ -43,7 +45,7 @@ export default defineConfig(() => {
     // re-index the entire generated catalog on each single-file transform.
     plugins: [fict({ resumable: false, useTypeScriptProject: false })],
     css: { postcss: { plugins: [tailwind(), autoprefixer()] } },
-    resolve: { alias: { "@": path.join(generated, "src") } },
+    resolve: { alias: { "@": path.join(generated, "src"), "@preview": root } },
     build: {
       outDir: path.resolve(root, "../dist/client/preview"),
       emptyOutDir: true,

@@ -1,6 +1,17 @@
 @import "./generated/src/styles/globals.css";
 @source "./generated/src";
 
+@theme inline {
+  --font-heading: var(--font-heading);
+  --radius-sm: var(--preview-radius-sm, calc(var(--radius) - 4px));
+  --radius-md: var(--preview-radius-md, calc(var(--radius) - 2px));
+  --radius-lg: var(--preview-radius-lg, var(--radius));
+  --radius-xl: var(--preview-radius-xl, 0.75rem);
+  --radius-2xl: var(--preview-radius-2xl, 1rem);
+  --radius-3xl: var(--preview-radius-3xl, 1.5rem);
+  --radius-4xl: var(--preview-radius-4xl, 2rem);
+}
+
 html {
   color-scheme: light;
 }

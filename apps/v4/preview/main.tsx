@@ -1,4 +1,5 @@
 import { render, type FictNode } from "fict"
+import { hasPreset, prepareDesign, syncDesign } from "./design"
 import "./preview.css"
 
 const items = import.meta.glob<{ default: () => FictNode }>("./generated/src/entries/**/*.ts")
@@ -18,6 +19,12 @@ function syncAppearance() {
   document.documentElement.classList.toggle("dark", dark)
   const override = frame?.getAttribute("data-theme")
   if (activePalette) document.documentElement.classList.remove(activePalette)
+  void syncDesign()
+  if (hasPreset()) {
+    delete document.documentElement.dataset.theme
+    activePalette = ""
+    return
+  }
   if (override && palettes["./generated/src/styles/themes/" + override + ".css"]) {
     delete document.documentElement.dataset.theme
     activePalette = override
@@ -39,11 +46,12 @@ async function start() {
   document.title = name + " · Fict shadcn"
   const layout = search.get("layout")
   root.dataset.layout = layout === "chart" || layout === "block" ? layout : "demo"
+  await prepareDesign()
   const { default: Demo } = await load()
   syncAppearance()
   const observer = new MutationObserver(syncAppearance)
   if (host && frame) {
-    observer.observe(frame, { attributes: true, attributeFilter: ["data-theme"] })
+    observer.observe(frame, { attributes: true, attributeFilter: ["data-theme", "data-preset", "data-font", "data-pointer"] })
     observer.observe(host.documentElement, { attributes: true, attributeFilter: ["class"] })
     observer.observe(host.body, { attributes: true, attributeFilter: ["data-active-theme"] })
   }
