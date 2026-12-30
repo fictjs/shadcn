@@ -7,7 +7,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from '@/components/ui/input-group'
-import { CodeIcon, CopyIcon, CornerDownLeftIcon, RefreshCwIcon } from '@/lib/example-icons'
+import { CopyIcon, CornerDownLeftIcon, ExampleCodeIcon, RefreshCwIcon } from '@/lib/example-icons'
 
 export default function InputGroupTextareaExample() {
   const clipboard = useClipboard({ copiedDuring: 2000 })
@@ -50,7 +50,7 @@ export default function InputGroupTextareaExample() {
         </InputGroupAddon>
         <InputGroupAddon align="block-start" class="border-b">
           <InputGroupText class="font-mono font-medium">
-            <CodeIcon />
+            <ExampleCodeIcon />
             script.js
           </InputGroupText>
           <InputGroupButton class="ml-auto" size="icon-xs" aria-label="Reset editor" onClick={reset}>
