@@ -142,7 +142,8 @@
     "carousel-plugin",
     "carousel-rtl",
     "carousel-controller",
-    "carousel-multiple"
+    "carousel-multiple",
+    "carousel-example"
   ],
   "chart": [
     "chart-demo",
@@ -180,7 +181,8 @@
     "collapsible-basic",
     "collapsible-settings",
     "collapsible-file-tree",
-    "collapsible-rtl"
+    "collapsible-rtl",
+    "collapsible-example"
   ],
   "combobox": [
     "combobox-demo",
@@ -479,12 +481,14 @@
     "resizable-vertical",
     "resizable-handle",
     "resizable-rtl",
-    "resizable-demo-with-handle"
+    "resizable-demo-with-handle",
+    "resizable-example"
   ],
   "scroll-area": [
     "scroll-area-demo",
     "scroll-area-horizontal-demo",
-    "scroll-area-rtl"
+    "scroll-area-rtl",
+    "scroll-area-example"
   ],
   "select": [
     "select-demo",
@@ -504,7 +508,8 @@
     "separator-vertical",
     "separator-menu",
     "separator-list",
-    "separator-rtl"
+    "separator-rtl",
+    "separator-example"
   ],
   "sheet": [
     "sheet-demo",
@@ -597,7 +602,8 @@
     "tabs-vertical",
     "tabs-disabled",
     "tabs-icons",
-    "tabs-rtl"
+    "tabs-rtl",
+    "tabs-example"
   ],
   "textarea": [
     "textarea-demo",

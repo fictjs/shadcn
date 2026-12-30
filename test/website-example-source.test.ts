@@ -423,6 +423,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Collapsible source aligned with its rendered preview', () => {
     expectCuratedFamily('collapsible')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'collapsible', previewName: 'collapsible-example' })).toContain("CollapsibleFileTree")
 
     const loadCollapsible = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -477,6 +478,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Separator source aligned with its rendered preview', () => {
     expectCuratedFamily('separator')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'separator', previewName: 'separator-example' })).toContain("Separator")
     const loadSeparator = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'separator', previewName })!
     expect(loadSeparator('separator-demo')).toContain('The Foundation for your Design System')
     expect(loadSeparator('separator-vertical').match(/orientation="vertical"/g)).toHaveLength(2)
@@ -568,6 +570,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Tabs source aligned with its rendered preview', () => {
     expectCuratedFamily('tabs')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tabs', previewName: 'tabs-example' })).toContain("TabsVertical")
     const loadTabs = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tabs', previewName })!
     expect(loadTabs('tabs-demo')).toContain('You have 12 active projects and 3 pending tasks.')
     expect(loadTabs('tabs-demo')).toContain('<CardContent class="text-sm text-muted-foreground">')
@@ -764,6 +767,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Carousel source aligned with its rendered preview', () => {
     expectCuratedFamily('carousel')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'carousel', previewName: 'carousel-example' })).toContain("CarouselWithGap")
     const loadCarousel = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'carousel', previewName })!
     expect(loadCarousel('carousel-demo')).toContain('Array.from({ length: 5 }')
     expect(loadCarousel('carousel-demo')).toContain('<CardContent class="flex aspect-square')
@@ -1087,6 +1091,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Resizable source aligned with its rendered preview', () => {
     expectCuratedFamily('resizable')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'resizable', previewName: 'resizable-example' })).toContain("ResizableControlled")
     const loadResizable = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'resizable', previewName })!
     expect(loadResizable('resizable-demo')).toContain('<strong>Three</strong>')
     expect(loadResizable('resizable-demo')).toContain('<ResizablePanelGroup direction="vertical">')
@@ -1100,6 +1105,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Scroll Area source aligned with its rendered preview', () => {
     expectCuratedFamily('scroll-area')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-area', previewName: 'scroll-area-example' })).toContain("ScrollAreaHorizontal")
     const loadScrollArea = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'scroll-area', previewName })!
     expect(loadScrollArea('scroll-area-demo')).toContain('v1.2.0-beta.${50 - index}')
     expect(loadScrollArea('scroll-area-demo')).toContain('>Tags</h4>')
