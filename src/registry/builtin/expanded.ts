@@ -112,17 +112,28 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
-export const buttonGroupVariants = cva('inline-flex', {
+export const buttonGroupVariants = cva(
+  'group/button-group inline-flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>input]:flex-1 [&>[data-slot=select-trigger]:not([class*="w-"])]:w-fit', {
   variants: {
     orientation: {
       horizontal: ['flex-row', 'cn-button-group-orientation-horizontal'],
       vertical: ['flex-col', 'cn-button-group-orientation-vertical'],
     },
     attached: {
-      true: '[&>*]:rounded-none [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:-ml-px',
+      true: '',
       false: 'gap-2',
     },
   },
+  compoundVariants: [
+    {
+      orientation: 'horizontal', attached: true,
+      class: '[&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none',
+    },
+    {
+      orientation: 'vertical', attached: true,
+      class: '[&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none',
+    },
+  ],
   defaultVariants: {
     orientation: 'horizontal',
     attached: true,
@@ -138,14 +149,14 @@ export function ButtonGroup(props: ButtonGroupProps) {
 
 export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & { asChild?: boolean }) {
   const { class: classProp, className = classProp, asChild, ...rest } = props
-  const styles = cn('flex items-center gap-2 rounded-md border bg-muted px-3 text-sm font-medium', 'cn-button-group-text', className)
+  const styles = cn('flex items-center [&_svg]:pointer-events-none', 'cn-button-group-text gap-2 rounded-md border bg-muted px-3 text-sm font-medium', className)
   if (asChild) return <Slot.Root data-slot='button-group-text' class={styles} {...rest} />
   return <div data-slot='button-group-text' class={styles} {...rest} />
 }
 
 export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div'] & { orientation?: 'vertical' | 'horizontal' }) {
   const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
-  return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', 'cn-button-group-separator', className)} {...rest} />
+  return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('relative self-stretch data-horizontal:mx-px data-horizontal:h-px data-horizontal:w-auto data-vertical:my-px data-vertical:w-px data-vertical:h-auto', 'cn-button-group-separator bg-border', className)} {...rest} />
 }
 `
 
