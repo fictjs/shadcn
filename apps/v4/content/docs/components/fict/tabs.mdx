@@ -95,3 +95,4 @@ export default function TabsExample() {
 
 - Match the `value` of each trigger to its panel. Set `defaultValue` on the root or control the selection with `value` and `onValueChange`.
 - Set `orientation="vertical"` on the root for a vertical tab list. `TabsList` supports `default` and `line` variants.
+- Use matching `id` keys on `TabsTrigger` and `TabsContent`, with `defaultSelectedKey` or `selectedKey` and `onSelectionChange` on `Tabs`. The primitive generates distinct linked DOM IDs. Set `isDisabled` on triggers to skip them in keyboard navigation.

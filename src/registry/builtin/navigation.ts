@@ -717,9 +717,23 @@ export function MenubarLabel(props: Parameters<typeof MenubarPrimitive.Label>[0]
 
 import { cn } from '${context.imports.cn}'
 
-export function Tabs(props: Parameters<typeof TabsPrimitive.Root>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <TabsPrimitive.Root data-slot='tabs' class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} />
+type RootProps = Parameters<typeof TabsPrimitive.Root>[0]
+type TabsProps = Omit<RootProps, 'onSelectionChange'> & {
+  selectedKey?: RootProps['value']
+  defaultSelectedKey?: RootProps['defaultValue']
+  onSelectionChange?: RootProps['onValueChange']
+}
+type KeyedTab = { value: string; id?: string } | { id: string; value?: string }
+
+export function Tabs(props: TabsProps) {
+  const {
+    class: classProp, className = classProp, selectedKey, defaultSelectedKey, onSelectionChange,
+    value, defaultValue, onValueChange, ...rest
+  } = props
+  return <TabsPrimitive.Root data-slot='tabs'
+    value={value ?? selectedKey} defaultValue={defaultValue ?? defaultSelectedKey}
+    onValueChange={onValueChange ?? onSelectionChange}
+    class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} />
 }
 
 type TabsListProps = Parameters<typeof TabsPrimitive.List>[0] & {
@@ -748,19 +762,20 @@ export function TabsList(props: TabsListProps) {
   )
 }
 
-export function TabsTrigger(props: Parameters<typeof TabsPrimitive.Trigger>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
+type TriggerProps = Parameters<typeof TabsPrimitive.Trigger>[0]
+export function TabsTrigger(props: Omit<TriggerProps, 'id' | 'value'> & KeyedTab & { isDisabled?: TriggerProps['disabled'] }) {
+  const { class: classProp, className = classProp, id, value, disabled, isDisabled, ...rest } = props
   return (
-    <TabsPrimitive.Trigger data-slot='tabs-trigger'
+    <TabsPrimitive.Trigger data-slot='tabs-trigger' value={value ?? id!} disabled={disabled ?? isDisabled}
       class={cn('inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm [[data-variant=line]_&]:rounded-none [[data-variant=line]_&]:border-b-2 [[data-variant=line]_&]:border-transparent [[data-variant=line]_&]:px-0 [[data-variant=line]_&]:shadow-none [[data-variant=line]_&][data-state=active]:border-foreground group-aria-[orientation=vertical]/tabs-list:justify-start [[aria-orientation=vertical][data-variant=line]_&]:border-b-0 [[aria-orientation=vertical][data-variant=line]_&]:border-e-2', 'cn-tabs-trigger', className)}
       {...rest}
     />
   )
 }
 
-export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <TabsPrimitive.Content data-slot='tabs-content' class={cn('mt-2 min-w-0 flex-1 ring-offset-background data-[orientation=vertical]:mt-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', 'cn-tabs-content', className)} {...rest} />
+export function TabsContent(props: Omit<Parameters<typeof TabsPrimitive.Content>[0], 'id' | 'value'> & KeyedTab) {
+  const { class: classProp, className = classProp, id, value, ...rest } = props
+  return <TabsPrimitive.Content data-slot='tabs-content' value={value ?? id!} class={cn('mt-2 min-w-0 flex-1 ring-offset-background data-[orientation=vertical]:mt-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2', 'cn-tabs-content', className)} {...rest} />
 }
 `,
       },
