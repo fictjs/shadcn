@@ -1,3 +1,4 @@
+import type { RegistryConfig } from '../../packages/registry/src/namespace'
 import type { Design, DesignOptions } from '../../packages/styles/src/design'
 import type { StyleName } from '../../packages/styles/src'
 
@@ -13,6 +14,7 @@ export interface FictcnConfig {
   css: string
   tailwindConfig: string
   registry: 'builtin' | string
+  registries?: RegistryConfig
   aliases: {
     base: string
   }

@@ -1,3 +1,4 @@
+import { isBuiltinNamespace, registryConfigSchema } from '../../packages/registry/src/namespace'
 import { validateDesign } from '../../packages/styles/src/design'
 import { componentStyles, isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
@@ -103,6 +104,7 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
     'css',
     'tailwindConfig',
     'registry',
+    'registries',
     'aliases',
   ])
 
@@ -138,6 +140,14 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
   validateProjectRelativePathField(value, 'tailwindConfig', errors)
   validateStringField(value, 'registry', errors, { required: mode === 'full', allowEmpty: false })
   validateRegistryField(value, errors)
+  if (value.registries !== undefined) {
+    const result = registryConfigSchema.safeParse(value.registries)
+    if (!result.success) {
+      errors.push('Field "registries" must map @namespaces to {name} URL templates or { url, params?, headers? }.')
+    } else if (Object.keys(result.data).some(isBuiltinNamespace)) {
+      errors.push('Field "registries" cannot override the built-in @fict or @shadcn namespaces.')
+    }
+  }
 
   const aliasesValue = value.aliases
   if (aliasesValue === undefined) {

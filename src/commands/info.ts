@@ -36,6 +36,10 @@ export async function runInfo(cwd = process.cwd()) {
     config: {
       ...config,
       registry: publicRegistry(config.registry),
+      ...(config.registries && {
+        registries: Object.fromEntries(Object.entries(config.registries).map(([name, entry]) =>
+          [name, publicRegistry(typeof entry === 'string' ? entry : entry.url)])),
+      }),
       blocksDir: getBlocksDir(config), themesDir: getThemesDir(config), examplesDir: getExamplesDir(config),
     },
     installed: { components: names(lock.components), blocks: names(lock.blocks), themes: names(lock.themes) },

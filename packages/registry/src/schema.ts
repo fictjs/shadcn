@@ -68,3 +68,4 @@ export const registrySchema = catalog.extend({ name: text, homepage: text }).tra
 export type RegistryItemFile = z.infer<typeof registryItemFileSchema>
 export type RegistryItem = z.infer<typeof registryItemSchema>
 export type Registry = z.infer<typeof registrySchema>
+export { registryConfigItemSchema, registryConfigSchema, type RegistryConfig, type RegistryConfigItem } from './namespace'

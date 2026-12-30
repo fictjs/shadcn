@@ -66,6 +66,25 @@
         }
       ]
     },
+    "registries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^@(?!shadcn$|fict$)[a-zA-Z0-9][a-zA-Z0-9_-]*$" },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "pattern": "^(https?|file)://.*\\{name\\}" },
+          {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "pattern": "^(https?|file)://.*\\{name\\}" },
+              "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+              "params": { "type": "object", "additionalProperties": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
     "aliases": {
       "type": "object",
       "required": ["base"],

@@ -1,3 +1,4 @@
+import { isRegistryItemName } from './namespace'
 import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -24,10 +25,6 @@ export interface RegistryValidationReport {
   registryFilePaths: string[]
   items: number
   diagnostics: RegistryDiagnostic[]
-}
-
-export function isRegistryItemName(name: string): boolean {
-  return /^[\w-]+(?:\.[\w-]+)*(?:\/[\w-]+(?:\.[\w-]+)*)*$/.test(name)
 }
 
 const message = (error: unknown) => error instanceof Error ? error.message : String(error)
