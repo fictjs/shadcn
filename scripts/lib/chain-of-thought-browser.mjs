@@ -8,6 +8,8 @@ export async function checkChainOfThought(page, mount) {
   await expect(replay).toBeEnabled({ timeout: 8000 })
   await expect(page.getByText("Review the shared imports in src/main.tsx.", { exact: true })).toBeVisible()
   await expect(page.getByText('3 tools')).toBeVisible()
+  await expect(page.getByRole('link')).toHaveCount(2)
+  await expect(page.getByRole('link', { name: /Vite performance/ })).toHaveAttribute('href', 'https://vite.dev/guide/performance')
   await page.getByRole('button', { name: /Inspect bundle/ }).click()
   await expect(page.getByText(/Largest asset/)).toBeVisible()
 }
