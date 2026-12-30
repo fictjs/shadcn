@@ -30,7 +30,7 @@ import {
   CheckIcon, ChevronDownIcon, ChevronRightIcon, CircleAlertIcon,
   CopyIcon, ExampleArrowLeftIcon, ExampleArrowRightIcon2, ExamplePlusIcon,
   ExampleSearchIcon, ExampleShareIcon, ExampleTrashIcon, Loader2Icon,
-  MinusIcon, MoreHorizontalIcon, SettingsIcon, ShoppingBagIcon,
+  MinusIcon, MoreHorizontalIcon, SettingsIcon, ShoppingBagIcon, StarIcon,
 } from '@/lib/example-icons'
 
 function Tile(props: { name: string; title: string; children?: FictNode }) {
@@ -253,7 +253,9 @@ export function PreviewBlock() {
         <ButtonGroup>
           {[1, 2, 3, 4, 5].map(n => (
             <Button key={n} size="icon-sm" variant={n <= rating() ? 'default' : 'outline'}
-              aria-pressed={rating() === n} aria-label={n + ' stars'} onClick={() => rating(n)}>★</Button>
+              aria-pressed={rating() === n} aria-label={n + ' stars'} onClick={() => rating(n)}>
+              <StarIcon class={n <= rating() ? 'size-4 fill-current' : 'size-4'} />
+            </Button>
           ))}
         </ButtonGroup>
         <output>{rating() ? rating() + ' out of 5' : 'Choose a rating'}</output>

@@ -18,6 +18,7 @@ export async function checkShowcase(page, mount, example) {
   await page.getByRole('alertdialog').getByText('Confirm', { exact: true }).click()
   await expect(button('Deactivate assistant')).toBeVisible()
   await button('4 stars').click()
+  await expect(page.getByRole('button', { name: /^\d stars$/ }).locator('svg.fill-current')).toHaveCount(4)
   await expect(page.getByText('4 out of 5')).toBeVisible()
   await button('Appointment day').click()
   await page.locator('[data-slot=calendar-day-button]').nth(11).click()
