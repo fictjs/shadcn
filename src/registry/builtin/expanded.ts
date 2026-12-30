@@ -570,7 +570,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('carousel', 'Draggable carousel with responsive slides, external controls and autoplay', carouselSource, {
     dependencies: ['embla-carousel@8.5.2'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['component-icons', 'direction'],
     files: [sourceFile('{{libDir}}/primitives/carousel.ts', carouselPrimitive)],
   }),
   componentSource('chart', 'Themed SVG charts with accessible legends, series and tooltips', chartSource, {

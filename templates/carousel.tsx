@@ -4,6 +4,7 @@ import EmblaCarousel, { type EmblaCarouselType, type EmblaEventType, type EmblaO
 import { createCarouselController, type CarouselController } from '@fictjs/shadcn-primitives/carousel'
 
 import { useDirection } from '@/components/ui/direction'
+import { ChevronLeftIcon, ChevronRightIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export { createCarouselController }
@@ -340,7 +341,9 @@ function CarouselButton(props: ButtonProps & { previous?: boolean }) {
       }}
       {...rest}
     >
-      {children ?? (state.orientation === 'vertical' ? previous ? '↑' : '↓' : !!previous !== (state.direction() === 'rtl') ? '←' : '→')}
+      {children ?? (previous
+        ? <ChevronLeftIcon class={cn('size-4', state.orientation === 'vertical' ? 'rotate-90' : 'rtl:rotate-180')} />
+        : <ChevronRightIcon class={cn('size-4', state.orientation === 'vertical' ? 'rotate-90' : 'rtl:rotate-180')} />)}
     </button>
   )
 }
