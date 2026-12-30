@@ -1,0 +1,26 @@
+---
+title: Fict Kit
+description: Keep a server-rendered Fict Kit page in the saved color mode through client startup.
+---
+
+## Create a server-rendered toggle
+
+Use the [source CLI](/docs/installation) to start a [Fict Kit project](/docs/installation/kit) with the Node adapter.
+
+```bash
+fictcn init --template kit --name dark-kit --preset nova mode-toggle
+cd dark-kit
+pnpm dev
+```
+
+The home route in `src/routes/index.tsx` renders `~/examples/mode-toggle`. The provider wraps the toggle and remembers the preference under `shadcn-mode-preview`. For a shared layout, move that provider to the common shell and import `useTheme` from `~/components/ui/theme-provider` inside its descendants.
+
+## Keep the server markup stable
+
+Use the [initialization script](/docs/dark-mode#avoid-an-initial-flash) before the styles in the project’s `index.html`. Preserve the Kit placeholder inside `#app`. Leave `src/entry-client.ts` responsible for loading the generated stylesheet and the Kit client.
+
+The server cannot read the visitor’s local storage. Keep both icons in the markup and switch their visibility with `dark:` classes. A preference of `system` can produce an undefined `resolvedTheme()` until the provider mounts.
+
+## Check the response
+
+Run `pnpm typecheck`, `pnpm test`, `pnpm lint` and `pnpm build`. Start `pnpm preview` and inspect the initial response for the toggle. Choose **Dark**, reload and switch back to **System**. Changing the operating system preference should update the document without a second request.

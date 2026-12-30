@@ -3,6 +3,10 @@ title: Dark Mode
 description: Match system appearance, remember a choice and select a mode before first paint.
 ---
 
+## Choose a project
+
+Start with a working toggle in [Vite](/docs/dark-mode/vite), [Fict Kit](/docs/dark-mode/kit) or [Static Kit](/docs/dark-mode/start). The following steps also work in an existing app.
+
 ## Add the provider
 
 Install `fictcn add theme-provider button` or try the [full mode toggle](/docs/components/fict/theme-provider) with `fictcn add mode-toggle`. Place one provider around your application shell. A child reads the preference with `useTheme` and can select `light`, `dark` or `system`.
@@ -36,7 +40,7 @@ export function App() {
 
 ## Avoid an initial flash
 
-For server rendering, generate the initialization script in your document template. Run it in the head before the stylesheets load. Use the same default and storage key as the provider. The helper returns JavaScript source for the script element.
+Generate the initialization script in your document template. Run it in the head before the stylesheets load. Use the same default and storage key as the provider. The helper returns JavaScript source for the script element.
 
 ```ts
 import { getThemeScript } from '@/lib/theme-bootstrap'
@@ -46,5 +50,13 @@ export const modeScript = getThemeScript({
   storageKey: 'studio-mode',
 })
 ```
+
+For the `mode-toggle` starter, run this command from the generated TypeScript project using Node.js 22.18 or newer.
+
+```bash
+node --input-type=module -e 'import { getThemeScript } from "./src/lib/theme-bootstrap.ts"; console.log(getThemeScript({ storageKey: "shadcn-mode-preview" }))'
+```
+
+Copy the output between `<script>` and `</script>` in `index.html`, after the character encoding and before any styles or modules. If you use the `App` example above, change the key to `studio-mode` in both places. Regenerate the script whenever the provider settings change.
 
 The provider updates the classes on the document element. Set `storageKey={null}` to keep the preference in memory only. Use `enableColorScheme={false}` if your shell owns the browser's native control colors. [Theming](/docs/theming) explains how to customize both palettes.

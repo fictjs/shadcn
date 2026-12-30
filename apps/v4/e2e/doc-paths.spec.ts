@@ -44,3 +44,21 @@ test("the AI Elements guide links to every Fict recipe and both local transports
   await expect(page).toHaveURL(/\/docs\/ai-elements\/fict\/chat$/)
   await expect(page.locator("#example-chat-demo")).toBeVisible()
 })
+
+test("dark mode guides keep the starter and first-paint script in sync", async ({ page, request }) => {
+  const root = "/docs/dark-mode"
+  await page.goto(root)
+  await expect(page.locator("#avoid-an-initial-flash")).toBeVisible()
+  const example = await (await request.get("/r/fict/mode-toggle.json")).json()
+  const key = example.files[0].content.match(/storageKey="([^"]+)"/)?.[1]
+  expect(key).toBeTruthy()
+  await expect(page.locator("article")).toContainText(key)
+  for (const template of ["vite", "kit", "start"]) {
+    const route = root + "/" + template
+    await expect(page.locator('article a[href="' + route + '"]').first()).toBeAttached()
+    const content = await (await request.get(route + ".md")).text()
+    expect(content).toContain("fictcn init --template " + template + " --name dark-" + template + " --preset nova mode-toggle")
+    expect(content).toContain(key)
+    expect(content).toContain("#avoid-an-initial-flash")
+  }
+})

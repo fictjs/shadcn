@@ -1,0 +1,24 @@
+---
+title: Vite
+description: Apply the saved color mode before a client-rendered Fict app starts.
+---
+
+## Create a working toggle
+
+Use the [source CLI](/docs/installation) to create a [Vite project](/docs/installation/vite) with a working light, dark and system menu.
+
+```bash
+fictcn init --template vite --name dark-vite --preset nova mode-toggle
+cd dark-vite
+pnpm dev
+```
+
+The starter mounts `src/App.tsx` from `src/main.tsx`. The example in `src/examples/mode-toggle.tsx` includes the provider and uses `shadcn-mode-preview` as its storage key. Open **Toggle theme**, select **Dark** and reload. Select **System** to track the browser preference again.
+
+## Apply the preference before mounting
+
+Use the [initialization script](/docs/dark-mode#avoid-an-initial-flash) in the head of `index.html`. The script reads the same key as the provider before Vite loads the client entry. In a custom app, import the provider from `@/components/ui/theme-provider` and place it around the content that calls `useTheme`.
+
+## Check the production build
+
+Run `pnpm typecheck`, `pnpm build` and `pnpm preview`. Choose a mode and reload the preview URL. Temporarily block the application module in the browser. The document should keep the saved color mode even though the client-rendered body is empty.

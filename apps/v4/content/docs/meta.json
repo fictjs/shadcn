@@ -4,6 +4,7 @@
     "components",
     "(root)",
     "registry",
-    "installation"
+    "installation",
+    "dark-mode"
   ]
 }

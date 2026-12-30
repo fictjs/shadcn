@@ -1,0 +1,24 @@
+---
+title: Static Kit
+description: Prerender one static Fict Kit page that follows each visitor’s color preference.
+---
+
+## Create a static toggle
+
+Use the [source CLI](/docs/installation) for this [static Kit project](/docs/installation/start).
+
+```bash
+fictcn init --template start --name dark-start --preset nova mode-toggle
+cd dark-start
+pnpm dev
+```
+
+The `@fictjs/adapter-static` adapter prerenders the route at `src/routes/index.tsx`. The route imports `~/examples/mode-toggle`, which wraps its controls in a [Theme Provider](/docs/components/fict/theme-provider) with storage key `shadcn-mode-preview`.
+
+## Select the mode in the browser
+
+Add the [initialization script](/docs/dark-mode#avoid-an-initial-flash) to the head of the source `index.html`. Keep the route output independent of `window`, `localStorage` and the machine running the build. Rebuild when you change the script or its storage key.
+
+## Verify the static output
+
+Run `pnpm typecheck`, `pnpm build` and `pnpm preview`. Check that `dist/static/index.html` contains the script and the toggle. Load the same URL in two browser profiles with different preferences. Each profile should retain its own choice on reload. Deploy the contents of `dist/static` together with the generated assets.
