@@ -14,7 +14,7 @@ it('resolves a legacy index in discovery order with first match and cycle guards
 
 it('renders the requested Fict style and examples entirely from the offline index', async () => {
   const tree = await resolveTree(await getShadcnRegistryIndex(), ['dialog', 'button-demo', 'font-inter'])
-  expect(tree.map(item => item.name)).toEqual(['dialog', 'component-icons', 'button', 'button-demo', 'font-inter'])
+  expect(tree.map(item => item.name)).toEqual(['dialog', 'component-icons', 'button', 'overlay-branches', 'button-demo', 'font-inter'])
   const rendered = await fetchTree('radix-mira', tree)
   const items = tree.map(item => item.name)
   expect(rendered).toEqual(await runView({ items, config: { ...DEFAULT_CONFIG, style: 'mira' } }))

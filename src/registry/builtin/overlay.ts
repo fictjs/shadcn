@@ -53,7 +53,7 @@ export const overlayComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dialog primitives with styled wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['component-icons', 'button'],
+    registryDependencies: ['component-icons', 'button', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/dialog.tsx',
@@ -64,6 +64,7 @@ import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
+import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -74,8 +75,9 @@ export type DialogTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trig
 ${slottedControl('DialogTrigger', 'DialogPrimitive.Trigger', 'dialog-trigger')}
 
 export function DialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
+  const owners = useOverlayOwners()
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay data-slot='dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-dialog-overlay', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='dialog-overlay' data-overlay-owners={owners} class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-dialog-overlay', className)} {...rest} />
 }
 
 type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { showCloseButton?: boolean; closeLabel?: string }
@@ -83,29 +85,36 @@ type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { show
 ${contentRef}
 
 function DialogSurface(props: DialogContentProps) {
-  const { class: classProp, className = classProp, ref, asChild, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const branch = useOverlayBranch()
+  const { onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ref, asChild, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <DialogOverlay />
-      <DialogPrimitive.Content
-        asChild={asChild}
-        data-slot='dialog-content'
-        class={cn(
-          'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
-          'cn-dialog-content',
-          className,
-        )}
-        {...rest}
-      >
-        {ref && <ContentRef target={ref} />}
-        {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
-        {asChild ? jsx(Slot.Slottable, { children }) : children}
-        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close'
-          data-variant='ghost' data-size='icon-sm'
-          class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-dialog-close')}>
-          <XIcon class='size-4' />
-        </DialogPrimitive.Close>}
-      </DialogPrimitive.Content>
+      <OverlayOwners.Provider value={branch.descendants}>
+        <DialogPrimitive.Content
+          data-overlay-owners={branch.owners}
+          onFocusOutside={branch.guard(onFocusOutside)}
+          onInteractOutside={branch.guard(onInteractOutside)}
+          onPointerDownOutside={branch.guard(onPointerDownOutside)}
+          asChild={asChild}
+          data-slot='dialog-content'
+          class={cn(
+            'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
+            'cn-dialog-content',
+            className,
+          )}
+          {...rest}
+        >
+          {ref && <ContentRef target={ref} />}
+          {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
+          {asChild ? jsx(Slot.Slottable, { children }) : children}
+          {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close'
+            data-variant='ghost' data-size='icon-sm'
+            class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-dialog-close')}>
+            <XIcon class='size-4' />
+          </DialogPrimitive.Close>}
+        </DialogPrimitive.Content>
+      </OverlayOwners.Provider>
     </>
   )
 }
@@ -149,7 +158,7 @@ ${slottedControl('DialogClose', 'DialogPrimitive.Close', 'dialog-close')}
     type: 'ui-component',
     description: 'Alert dialog wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['button'],
+    registryDependencies: ['button', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/alert-dialog.tsx',
@@ -158,6 +167,7 @@ import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 
+import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { buttonVariants } from '${context.uiImport('button')}'
 
@@ -183,14 +193,16 @@ type AlertDialogContentProps = Omit<Parameters<typeof DialogPrimitive.Content>[0
 type AlertDialogActionProps = Parameters<typeof DialogPrimitive.Close>[0] & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
 
 export function AlertDialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
+  const owners = useOverlayOwners()
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='alert-dialog-overlay' data-overlay-owners={owners} class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
 }
 
 ${contentRef}
 
 function AlertDialogSurface(props: AlertDialogContentProps) {
-  const { class: classProp, className = classProp, ref, asChild, children, size = 'default', onOpenAutoFocus, ...rest } = props
+  const branch = useOverlayBranch()
+  const { onFocusOutside, class: classProp, className = classProp, ref, asChild, children, size = 'default', onOpenAutoFocus, ...rest } = props
   function focusCancel(event: Event) {
     onOpenAutoFocus?.(event)
     if (event.defaultPrevented) return
@@ -204,25 +216,29 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
     <>
       {/* The layer registers its document listener after the opening press. */}
       <AlertDialogOverlay onPointerDown={event => event.preventDefault()} />
-      <DialogPrimitive.Content
-        data-slot='alert-dialog-content'
-        data-size={size}
-        class={cn(
-          'group/alert-dialog-content fixed left-1/2 top-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
-          size === 'sm' ? 'max-w-xs' : 'max-w-lg',
-          'cn-alert-dialog-content',
-          className,
-        )}
-        {...rest}
-        role='alertdialog'
-        asChild={asChild}
-        onOpenAutoFocus={focusCancel}
-        onPointerDownOutside={event => event.preventDefault()}
-        onInteractOutside={event => event.preventDefault()}
-      >
-        {ref && <ContentRef target={ref} />}
-        {asChild ? jsx(Slot.Slottable, { children }) : children}
-      </DialogPrimitive.Content>
+      <OverlayOwners.Provider value={branch.descendants}>
+        <DialogPrimitive.Content
+          data-overlay-owners={branch.owners}
+          onFocusOutside={branch.guard(onFocusOutside)}
+          data-slot='alert-dialog-content'
+          data-size={size}
+          class={cn(
+            'group/alert-dialog-content fixed left-1/2 top-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
+            size === 'sm' ? 'max-w-xs' : 'max-w-lg',
+            'cn-alert-dialog-content',
+            className,
+          )}
+          {...rest}
+          role='alertdialog'
+          asChild={asChild}
+          onOpenAutoFocus={focusCancel}
+          onPointerDownOutside={event => event.preventDefault()}
+          onInteractOutside={event => event.preventDefault()}
+        >
+          {ref && <ContentRef target={ref} />}
+          {asChild ? jsx(Slot.Slottable, { children }) : children}
+        </DialogPrimitive.Content>
+      </OverlayOwners.Provider>
     </>
   )
 }
@@ -382,7 +398,7 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
     type: 'ui-component',
     description: 'Hover card primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['direction', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
@@ -391,6 +407,7 @@ import { createSignal } from 'fict/advanced'
 import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -447,13 +464,14 @@ export const HoverCardTriggerEl = HoverCardTrigger
 type HoverCardContentProps = Omit<Parameters<typeof HoverCardPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
 function HoverCardSurface(props: HoverCardContentProps) {
+  const owners = useOverlayOwners()
   const direction = useDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
   const position = overlayPosition(options, side, direction(), 4)
   return (
     <HoverCardPrimitive.Content
-      data-slot='hover-card-content'
+      data-slot='hover-card-content' data-overlay-owners={owners}
       side={position.side} align={position.align ?? 'center'} dir={position.dir}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', options?.className ?? options?.class, className)}
@@ -471,7 +489,7 @@ function HoverCardSurface(props: HoverCardContentProps) {
     type: 'ui-component',
     description: 'Drawer-style sheet based on dialog primitives',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
-    registryDependencies: ['component-icons', 'button'],
+    registryDependencies: ['component-icons', 'button', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
@@ -483,6 +501,7 @@ import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { OverlayOwners, useOverlayBranch, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 const sheetVariants = cva(
@@ -513,29 +532,41 @@ ${slottedControl('SheetClose', 'DialogPrimitive.Close', 'sheet-close')}
 type SheetContentProps = Parameters<typeof DialogPrimitive.Content>[0] & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
 
 export function SheetOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
+  const owners = useOverlayOwners()
   const { class: classProp, className = classProp, ...rest } = props
-  return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', 'cn-sheet-overlay', className)} {...rest} />
+  return <DialogPrimitive.Overlay data-slot='sheet-overlay' data-overlay-owners={owners} class={cn('fixed inset-0 z-50 bg-black/80', 'cn-sheet-overlay', className)} {...rest} />
 }
 
 ${contentRef}
 
 function SheetSurface(props: SheetContentProps) {
-  const { class: classProp, className = classProp, ref, asChild, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const branch = useOverlayBranch()
+  const { onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ref, asChild, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       {overlay === undefined ? <SheetOverlay /> : overlay}
-      <DialogPrimitive.Content asChild={asChild} data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), 'cn-sheet-content', className)} {...rest}>
-        {ref && <ContentRef target={ref} />}
-        {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
-        {asChild ? jsx(Slot.Slottable, { children }) : children}
-        {showCloseButton && (
-          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close'
-            data-variant='ghost' data-size='icon-sm'
-            class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-sheet-close')}>
-            <XIcon class='size-4' />
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
+      <OverlayOwners.Provider value={branch.descendants}>
+        <DialogPrimitive.Content
+          data-overlay-owners={branch.owners}
+          onFocusOutside={branch.guard(onFocusOutside)}
+          onInteractOutside={branch.guard(onInteractOutside)}
+          onPointerDownOutside={branch.guard(onPointerDownOutside)}
+          asChild={asChild} data-slot='sheet-content' data-side={side}
+          class={cn(sheetVariants({ side }), 'cn-sheet-content', className)}
+          {...rest}
+        >
+          {ref && <ContentRef target={ref} />}
+          {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
+          {asChild ? jsx(Slot.Slottable, { children }) : children}
+          {showCloseButton && (
+            <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close'
+              data-variant='ghost' data-size='icon-sm'
+              class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-sheet-close')}>
+              <XIcon class='size-4' />
+            </DialogPrimitive.Close>
+          )}
+        </DialogPrimitive.Content>
+      </OverlayOwners.Provider>
     </>
   )
 }
