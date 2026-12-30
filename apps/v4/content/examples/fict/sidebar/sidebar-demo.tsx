@@ -14,13 +14,13 @@ import {
 } from '@/components/ui/sidebar'
 import {
   BadgeCheckIcon, BellIcon, BookOpen, BotIcon, ChevronRightIcon, ChevronsUpDownIcon, CommandIcon,
-  CreditCardIcon, ExampleAudioLinesIcon, FolderIcon, FrameIcon, GalleryVerticalEndIcon, LogOutIcon,
-  MapIcon, MoreHorizontalIcon, PieChartIcon, PlusIcon, Settings2Icon, ShareIcon, SparklesIcon,
-  TerminalSquareIcon, Trash2Icon,
+  CreditCardIcon, AudioWaveformIcon, FolderIcon, FrameIcon, GalleryVerticalEndIcon, LogOutIcon,
+  MapIcon, MoreHorizontalIcon, PieChartIcon, PlusIcon, Settings2Icon, ForwardIcon, SparklesIcon,
+  SquareTerminalIcon, Trash2Icon,
 } from '@/lib/example-icons'
 
 const groups = [
-  { title: 'Playground', icon: () => <TerminalSquareIcon />, items: ['History', 'Starred', 'Settings'] },
+  { title: 'Playground', icon: () => <SquareTerminalIcon />, items: ['History', 'Starred', 'Settings'] },
   { title: 'Models', icon: () => <BotIcon />, items: ['Genesis', 'Explorer', 'Quantum'] },
   { title: 'Documentation', icon: () => <BookOpen />, items: ['Introduction', 'Get Started', 'Tutorials', 'Changelog'] },
   { title: 'Settings', icon: () => <Settings2Icon />, items: ['General', 'Team', 'Billing', 'Limits'] },
@@ -32,7 +32,7 @@ const projects = [
 ]
 
 function TeamIcon(props: { index: number }) {
-  return props.index === 0 ? <GalleryVerticalEndIcon /> : props.index === 1 ? <ExampleAudioLinesIcon /> : <CommandIcon />
+  return props.index === 0 ? <GalleryVerticalEndIcon /> : props.index === 1 ? <AudioWaveformIcon /> : <CommandIcon />
 }
 
 export default function SidebarDemoExample() {
@@ -163,7 +163,7 @@ export default function SidebarDemoExample() {
                         choose('Share Project')
                         shared = project.name
                       }}>
-                        <ShareIcon />Share Project
+                        <ForwardIcon />Share Project
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem variant="destructive" onSelect={() => {
