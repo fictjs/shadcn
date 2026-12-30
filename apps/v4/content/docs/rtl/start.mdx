@@ -1,0 +1,24 @@
+---
+title: Static Kit
+description: Prerender RTL pages with a stable locale and local fonts for static hosting.
+---
+
+## Create a static gallery
+
+Use the [source CLI](/docs/installation) to create a [static Kit app](/docs/installation/start).
+
+```bash
+fictcn init --template start --name rtl-start --preset nova --rtl rtl-01
+cd rtl-start
+pnpm dev
+```
+
+The `start` template uses `@fictjs/adapter-static`. The `--rtl` option selects right-to-left defaults. In `index.html` change the default `lang="en"` to `lang="ar"` and retain `dir="rtl"`. Set the primary language before building, since the deployed page has no request-time renderer.
+
+## Localize a route
+
+The root route imports `RTL01Block` from `~/components/blocks/rtl-01`. Its [Direction Provider](/docs/components/fict/direction) covers the controls, and the main element supplies the matching DOM language and direction. Use [local font assets](/docs/rtl#choose-fonts) for the scripts you support.
+
+## Inspect the exported page
+
+Run `pnpm typecheck`, `pnpm build` and `pnpm preview`. Inspect `dist/static/index.html` for the language, direction and Arabic labels. On the live page, switch to Hebrew and try the popover and dropdown. Reload to verify the prerendered Arabic default, then publish the entire `dist/static` directory to your own host.

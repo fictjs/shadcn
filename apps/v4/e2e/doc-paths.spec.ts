@@ -62,3 +62,20 @@ test("dark mode guides keep the starter and first-paint script in sync", async (
     expect(content).toContain("#avoid-an-initial-flash")
   }
 })
+
+test("RTL template guides connect the project, document and font settings", async ({ page, request }) => {
+  await page.goto("/docs/rtl")
+  await expect(page.locator("#choose-fonts")).toBeVisible()
+  for (const language of ["arabic", "hebrew"]) {
+    await expect(page.locator("article")).toContainText("@fontsource-variable/noto-sans-" + language)
+  }
+  for (const template of ["vite", "kit", "start"]) {
+    const route = "/docs/rtl/" + template
+    await expect(page.locator('article a[href="' + route + '"]').first()).toBeAttached()
+    const content = await (await request.get(route + ".md")).text()
+    expect(content).toContain("fictcn init --template " + template + " --name rtl-" + template + " --preset nova --rtl rtl-01")
+    expect(content).toContain('dir="rtl"')
+    expect(content).toContain('lang="ar"')
+    expect(content).toContain("#choose-fonts")
+  }
+})

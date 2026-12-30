@@ -5,6 +5,7 @@
     "(root)",
     "registry",
     "installation",
-    "dark-mode"
+    "dark-mode",
+    "rtl"
   ]
 }

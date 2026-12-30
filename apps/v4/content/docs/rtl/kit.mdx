@@ -1,0 +1,26 @@
+---
+title: Fict Kit
+description: Send the right language and direction in the initial HTML from the Kit Node adapter.
+---
+
+## Create the Node project
+
+Use the [source CLI](/docs/installation) with the [Kit template](/docs/installation/kit).
+
+```bash
+fictcn init --template kit --name rtl-kit --preset nova --rtl rtl-01
+cd rtl-kit
+pnpm dev
+```
+
+Edit the opening tag of `index.html` to read `<html dir="rtl" lang="ar">`. Keep the Kit application placeholder and script entry intact. Kit serves this document around the output of `src/routes/index.tsx`.
+
+## Preserve the server locale
+
+The route renders `~/components/blocks/rtl-01`. It starts in Arabic and supplies a locale to `DirectionProvider` from `~/components/ui/direction`. Keep the same initial language on the server and client. For a multilingual application, use the locale chosen for the request when rendering each side of the boundary.
+
+Add [script-specific fonts](/docs/rtl#choose-fonts) to `src/styles/globals.css`. A menu rendered in a portal can inherit from the document instead of its trigger. Pass the correct `dir` and `lang` to the content when a subtree uses a different language.
+
+## Verify the server and client
+
+Run `pnpm typecheck`, `pnpm test`, `pnpm lint` and `pnpm build`. Start `pnpm preview`. Check the HTML response for the document direction and Arabic content. Switch to Hebrew, open a menu and use Escape to close it. Return to Arabic and confirm the selected actions are preserved.

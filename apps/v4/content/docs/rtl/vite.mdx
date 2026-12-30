@@ -1,0 +1,26 @@
+---
+title: Vite
+description: Configure the document and client-rendered controls for Arabic and Hebrew in Vite.
+---
+
+## Create the right-to-left gallery
+
+Run the [source CLI](/docs/installation) with the [Vite template](/docs/installation/vite).
+
+```bash
+fictcn init --template vite --name rtl-vite --preset nova --rtl rtl-01
+cd rtl-vite
+pnpm dev
+```
+
+The starter sets `design.rtl` in `fictcn.json` and `dir="rtl"` on the document. Set `lang="ar"` on the existing `html` tag in `index.html` for this Arabic example. Choose the language that matches the primary content of your own app.
+
+## Set the direction of controls
+
+The starter mounts `src/App.tsx` from `src/main.tsx`. The imported `@/components/blocks/rtl-01` already wraps the gallery in a [Direction Provider](/docs/components/fict/direction). When you replace the gallery, use that provider around your navigation, menus and forms. In an existing app, run `fictcn add direction` to install it.
+
+[Load fonts for each language](/docs/rtl#choose-fonts) and keep the scope’s `lang` attribute in sync with the language selector. Use `dir="ltr"` on an isolated value such as a URL that should always read left to right.
+
+## Check your build
+
+Run `pnpm typecheck`, `pnpm build` and `pnpm preview`. Use **Preview language** to switch to Hebrew. Open the information popover, check its text direction and dismiss it with Escape. Test the narrow layout with a 320-pixel viewport.
