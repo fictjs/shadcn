@@ -29,6 +29,7 @@ import { checkCalendarSelection } from './calendar-selection-browser.mjs'
 import { checkCalendarUnavailable } from './calendar-unavailable-browser.mjs'
 import { checkCalendarLayout } from './calendar-layout-browser.mjs'
 import { checkCalendarCells } from './calendar-cells-browser.mjs'
+import { checkCalendarFocus } from './calendar-focus-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -254,6 +255,7 @@ export async function checkBrowserExamples(url, names) {
     await checkCalendarUnavailable(page, mount, 'registry-calendar-unavailable')
     await checkCalendarLayout(page, mount, 'registry-calendar-layout')
     await checkCalendarCells(page, mount, 'registry-calendar-cells')
+    await checkCalendarFocus(page, mount, 'registry-calendar-focus')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')

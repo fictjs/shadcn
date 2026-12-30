@@ -1,4 +1,4 @@
-import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, createEffect, createMemo, mergeProps, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import {
   addDays, asSelection, calendarSystem, dateKey, dayState, firstSelected, matchesDate, sameDay,
@@ -60,6 +60,9 @@ type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' |
     weekdayFormat?: 'narrow' | 'short' | 'long'
     month?: MaybeAccessor<DateLike>
     defaultMonth?: DateLike
+    focusedValue?: MaybeAccessor<DateLike>
+    defaultFocusedValue?: DateLike
+    onFocusChange?: (date: Date) => void
     onMonthChange?: (month: Date) => void
     locale?: MaybeAccessor<string>
     weekStartsOn?: MaybeAccessor<number>
@@ -138,21 +141,18 @@ function createCalendarScope(props: CalendarProps) {
     if ('value' in props) return asSelection(read(props.value))
     return internalSelection()
   }
-  const internalMonth = createSignal(
-    toLocalDate(props.defaultMonth) ?? firstSelected(selection()) ?? today(),
-  )
-  const initialDay = firstSelected(selection()) ?? today()
-  const focus = { day: initialDay }
-  let cachedKey = ''
-  let cached: ReturnType<typeof calendarSystem>
-  function system() {
-    const key = [locale(), read(props.weekStartsOn), props.ISOWeek].join(':')
-    if (cachedKey !== key) {
-      cachedKey = key
-      cached = calendarSystem(locale(), read(props.weekStartsOn), props.ISOWeek)
-    }
-    return cached
+  const controlledDay = () => toLocalDate(read(props.focusedValue))
+  const initialDay = controlledDay() ?? toLocalDate(props.defaultFocusedValue) ?? firstSelected(selection()) ?? today()
+  const internalMonth = createSignal(toLocalDate(props.defaultMonth) ?? initialDay)
+  let localDay = initialDay
+  const focused = () => controlledDay() ?? localDay
+  function requestFocus(day: Date) {
+    if (sameDay(focused(), day)) return true
+    if (!controlledDay()) localDay = day
+    props.onFocusChange?.(day)
+    return sameDay(focused(), day)
   }
+  const system = createMemo(() => calendarSystem(locale(), read(props.weekStartsOn), props.ISOWeek))
   const firstMonth = () => toLocalDate(props.startMonth) ?? (props.fromYear ? new Date(props.fromYear, 0, 1) : undefined)
   const lastMonth = () => toLocalDate(props.endMonth) ?? (props.toYear ? new Date(props.toYear, 11, 1) : undefined)
   function clamp(date: Date) {
@@ -164,13 +164,41 @@ function createCalendarScope(props: CalendarProps) {
     if (first && result < month(first)) result = month(first)
     return result
   }
-  const month = () => clamp(toLocalDate(read(props.month)) ?? internalMonth())
+  function windowFor(date: Date, start: Date) {
+    if (date < start) return clamp(date)
+    if (date >= system().month(start, count())) return clamp(system().month(date, 1 - count()))
+    return start
+  }
+  // Moving a controlled cursor inside the current window must not rebuild
+  // the grid between pointerdown and click.
+  const month = createMemo(() => {
+    const explicit = toLocalDate(read(props.month))
+    if (explicit) return clamp(explicit)
+    const current = clamp(internalMonth())
+    const day = controlledDay()
+    return day ? windowFor(day, current) : current
+  }, { equals: sameDay })
+  function changeMonth(next: Date, accepted: boolean) {
+    if (accepted && props.month === undefined) internalMonth(next)
+    props.onMonthChange?.(next)
+  }
   function setMonth(date: Date) {
     if (props.disableNavigation) return
     const next = clamp(date)
     if (sameDay(month(), next)) return
-    if (props.month === undefined) internalMonth(next)
-    props.onMonthChange?.(next)
+    let accepted = true
+    if (props.onFocusChange || controlledDay()) {
+      const calendar = system()
+      const last = addDays(calendar.month(next, 1), -1)
+      const offset = calendar.calendarDate(tabStop() ?? focused()).day - 1
+      let target = addDays(next, Math.min(offset, calendar.calendarDate(last).day - 1))
+      if (!available(target)) {
+        target = next
+        while (target <= last && !available(target)) target = addDays(target, 1)
+      }
+      if (target <= last) accepted = requestFocus(target)
+    }
+    changeMonth(next, accepted)
   }
   const step = (direction: number) => clamp(system().month(month(), direction * (props.pagedNavigation ? count() : 1)))
   function disabled(day: Date) {
@@ -188,7 +216,7 @@ function createCalendarScope(props: CalendarProps) {
   }
   function tabStop() {
     const selected = firstSelected(selection())
-    for (const day of [focus.day, selected, today()]) {
+    for (const day of [focused(), selected, today()]) {
       if (day && contains(day) && available(day)) return day
     }
     const end = system().month(month(), count())
@@ -196,8 +224,11 @@ function createCalendarScope(props: CalendarProps) {
     return undefined
   }
   function reveal(date: Date) {
-    focus.day = date
-    if (!contains(date)) setMonth(date < month() ? date : system().month(date, 1 - count()))
+    const before = month()
+    const next = windowFor(date, before)
+    const accepted = requestFocus(date)
+    if (!props.disableNavigation && !sameDay(before, next)) changeMonth(next, accepted)
+    return accepted
   }
   function choose(day: Date, modifiers: CalendarDayModifiers, event: MouseEvent) {
     if (event.defaultPrevented || modifiers.disabled || modifiers.unavailable || props.readOnly) return
@@ -239,19 +270,34 @@ function createCalendarScope(props: CalendarProps) {
       dest = addDays(dest, direction)
     }
     if (props.disableNavigation && !contains(dest)) return
-    reveal(dest)
-    focusDay(root, dest)
+    if (reveal(dest)) focusDay(root, dest)
   }
 
-  return { props, focus, contains, system, locale, firstMonth, lastMonth, selection, count, month, setMonth, step, disabled, today, tabStop, choose, navigate }
+  return {
+    props, requestFocus, contains, locale, firstMonth, lastMonth, selection, count,
+    system: () => system(), month: () => month(), setMonth, step, disabled, today, tabStop, choose, navigate,
+  }
+}
+
+function daySelector(day: Date) {
+  return '[data-date="' + dateKey(day) + '"]:not([data-outside-month])'
+}
+
+function syncFocus(root: HTMLElement | null, day?: Date) {
+  if (!root || !day) return
+  const previous = root.querySelector<HTMLElement>('[data-date][tabindex="0"]')
+  const current = root.querySelector<HTMLElement>(daySelector(day))
+  if (!current || current === previous) return
+  if (previous) previous.tabIndex = -1
+  current.tabIndex = 0
+  if (previous && root.ownerDocument.activeElement === previous) current.focus()
 }
 
 function focusDay(root: HTMLElement | null, day: Date) {
   queueMicrotask(() => {
-    const selector = '[data-date="' + dateKey(day) + '"]:not([data-outside-month])'
     // Let the browser reveal the day when keyboard navigation moves
     // into a different month in a scrollable popover.
-    root?.querySelector<HTMLElement>(selector)?.focus()
+    root?.querySelector<HTMLElement>(daySelector(day))?.focus()
   })
 }
 
@@ -269,19 +315,25 @@ export function RangeCalendar(props: RangeCalendarProps) {
 
 export function Calendar(props: CalendarProps) {
   const context = untrack(() => createCalendarScope(props))
+  // Keep the DOM spread independent of cursor changes. Reading focusedValue
+  // while collecting rest would recreate every grid row on pointer focus.
+  const dom = mergeProps(props, { focusedValue: null })
   const {
     class: classProp, className = classProp, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
-    onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
+    onMonthChange, focusedValue, defaultFocusedValue, onFocusChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, isDateUnavailable, allowsNonContiguousRanges, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, renderCell, formatters,
     components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, weeksInMonth, headerFormat, ref, ...rest
-  } = props
+  } = dom
   let root: HTMLDivElement | null = null
   function attach(node: HTMLDivElement | null) {
     root = node
     if (typeof ref === 'function') ref(node)
     else if (ref) ref.current = node
   }
+  createEffect(() => {
+    if (read(props.focusedValue) != null) syncFocus(root, context.tabStop())
+  })
   onMount(() => {
     const day = context.tabStop()
     if ((autoFocus || initialFocus) && day) focusDay(root, day)
@@ -450,7 +502,7 @@ export function CalendarGrid(props: CalendarGridProps) {
     const end = system.month(month, 1)
     const selection = context.selection()
     const today = context.today()
-    const tabStop = context.tabStop()
+    const tabStop = untrack(context.tabStop)
     const days = system.days(month, fixedWeeks ?? context.props.weeksInMonth)
     const weekday = new Intl.DateTimeFormat(locale, { weekday: context.props.weekdayFormat ?? 'short' })
     const numeral = new Intl.DateTimeFormat(locale, { day: 'numeric' })
@@ -494,10 +546,16 @@ export function CalendarGrid(props: CalendarGridProps) {
       const dayStyles = stylesByModifier?.filter(([name]) => active(name)).map(([, style]) => style)
       const handleFocus = (event: FocusEvent) => {
         const target = event.currentTarget as HTMLButtonElement
-        const owner = target.closest('[data-slot="calendar"]')
+        const owner = target.closest<HTMLElement>('[data-slot="calendar"]')
+        // Moving the visible month on pointer focus would remove an outside
+        // day before its click. Reveal it when the selection is committed.
+        if (!outside && !context.requestFocus(day)) {
+          const retained = context.tabStop()
+          if (retained && !sameDay(retained, day)) focusDay(owner, retained)
+          return
+        }
         const previous = owner?.querySelector<HTMLElement>('[data-date][tabindex="0"]')
         if (previous && previous !== target) previous.tabIndex = -1
-        context.focus.day = day
         target.tabIndex = 0
       }
       const click = (event: MouseEvent) => {
@@ -505,7 +563,7 @@ export function CalendarGrid(props: CalendarGridProps) {
         const root = (event.currentTarget as HTMLElement).closest<HTMLElement>('[data-slot="calendar"]')
         onDaySelect?.(day, event)
         context.choose(day, modifiers, event)
-        if (!event.defaultPrevented) focusDay(root, day)
+        if (!event.defaultPrevented) focusDay(root, context.tabStop() ?? day)
       }
       return (
         <CalendarDay

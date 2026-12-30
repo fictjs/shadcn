@@ -135,3 +135,4 @@ export default function CalendarExample() {
 - `isDateUnavailable(day)` marks booked dates. They stay in the keyboard sequence and reject pointer and keyboard selection. Disabled dates are skipped.
 - Use `weeksInMonth={6}` for a stable grid or request a smaller minimum. The grid always shows the entire month. `fixedWeeks` takes precedence. `headerFormat` accepts `Intl.DateTimeFormat` options and applies month and year styles to dropdowns.
 - `renderCell` receives the local `date`, `formattedDate`, `defaultChildren`, selection and availability flags. Use `isOutsideMonth` to omit prices on adjacent days. Increase `[--cell-size:3rem]` for a second line.
+- Set `focusedValue` and `onFocusChange` to move the keyboard cursor independently of selection. `defaultFocusedValue` sets its initial day. A controlled `month` still determines which months are visible.
