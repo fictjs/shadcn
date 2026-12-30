@@ -24,6 +24,9 @@ if (!fs.existsSync(distEntryPath)) {
 }
 
 const registry = await import(distEntryPath)
+const api = await import('../dist/registry.js')
+const { defaultPresets } = await import('../dist/preset.js')
+const { configJsonSchema, registriesSchema, iconsSchema, registrySchema } = await import('../dist/schema.js')
 const config = {
   ...registry.DEFAULT_CONFIG,
   aliases: { base: '@' },
@@ -52,8 +55,10 @@ const registryExports = new Map(
 
 fs.rmSync(outputRoot, { recursive: true, force: true })
 
+const manifests = new Map()
 for (const entry of entries) {
   const payload = registry.renderRegistryManifest(entry, config)
+  manifests.set(entry.name, payload)
   const outputPath = path.join(outputRoot, `${entry.name}.json`)
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
   fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
@@ -104,6 +109,7 @@ for (const [previewName, componentName] of previews) {
       files: [{ path: target, content, type: 'registry:page', target }],
     }
     if (entriesByName.has(previewName)) throw new Error(`Duplicate registry name: ${previewName}`)
+    manifests.set(previewName, payload)
     exampleIndex.push({ name: previewName, type: payload.type, version: '0.7.0', description: payload.description })
     fs.writeFileSync(path.join(outputRoot, `${previewName}.json`), `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
 }
@@ -118,6 +124,33 @@ const index = entries.map(entry => ({
 }))
 index.push(...exampleIndex.sort((a, b) => a.name.localeCompare(b.name, 'en')))
 fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
+
+// The generic directory and the CLI-specific index address identical files.
+// Keep one copy of each source and use the standard, source-free catalog for
+// consumers that resolve the {name} placeholder with "registry".
+const homepage = 'https://fictjs.github.io/shadcn'
+const catalog = api.createRegistryCatalog(registrySchema.parse({
+  name: '@fict', homepage,
+  items: index.map(({ name, version }) => ({ ...manifests.get(name), version })),
+}))
+const compact = items => '[\n' + items.map(item => '  ' + JSON.stringify(item)).join(',\n') + '\n]'
+const { items, ...metadata } = catalog
+fs.writeFileSync(path.join(outputRoot, 'registry.json'),
+  JSON.stringify(metadata, null, 2).slice(0, -2) + ',\n  "items": ' + compact(items) + '\n}\n')
+fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(items.map(({ name, version, type, title, description }) =>
+  ({ name, type, version, title, description, manifest: 'fict/' + name + '.json' }))) + '\n')
+const directory = registriesSchema.parse([{
+  name: '@fict', homepage, url: homepage + '/r/fict/{name}.json',
+  description: 'Fict components, blocks, examples, themes and fonts.',
+}])
+const writeJson = (name, data) =>
+  fs.writeFileSync(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
+writeJson('registries', directory)
+writeJson('registries-legacy', Object.fromEntries(directory.map(({ name, url }) => [name, url])))
+writeJson('config', configJsonSchema.parse({
+  presets: Object.entries(defaultPresets).map(([name, preset]) => ({ name, base: 'fict', ...preset })),
+}))
+writeJson('icons/index', iconsSchema.parse(JSON.parse(fs.readFileSync(path.join(rootDir, 'packages/icons/src/glyph-names.json'), 'utf8'))))
 
 // The browser only needs identifiers to render the Create picker. Keep source
 // files and package metadata in the separately loaded registry.

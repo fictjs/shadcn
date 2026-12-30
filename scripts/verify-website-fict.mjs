@@ -84,7 +84,18 @@ for (const filePath of [...walkFiles(docsRoot), ...walkFiles(siteSourceRoot)]) {
 }
 
 const registryIndex = JSON.parse(fs.readFileSync(path.join(registryRoot, 'index.json'), 'utf8'))
-const expectedRegistryFiles = new Set(['index.json'])
+const expectedRegistryFiles = new Set(['index.json', 'registry.json'])
+const data = file => JSON.parse(fs.readFileSync(path.join(registryRoot, file + '.json'), 'utf8'))
+const portable = data('registry')
+assert.equal(portable.name, '@fict')
+assert.deepEqual(portable.items.map(item => item.name), registryIndex.map(item => item.name))
+assert.ok(portable.items.every(item => item.files?.every(file => file.content === undefined)), 'Catalog contains source bytes')
+assert.deepEqual(data('../index').map(entry => [entry.name, entry.type, entry.manifest]),
+  portable.items.map(item => [item.name, item.type, 'fict/' + item.name + '.json']))
+assert.deepEqual(data('../registries').map(registry => registry.name), ['@fict'])
+assert.equal(data('../registries-legacy')['@fict'], portable.homepage + '/r/fict/{name}.json')
+assert.ok(data('../config').presets.every(preset => preset.base === 'fict'))
+assert.ok(Object.values(data('../icons/index')).every(icons => Object.keys(icons).length === 5))
 assert.deepEqual(
   registryIndex.filter(entry => entry.type === 'registry:example').map(entry => entry.name).sort(),
   [...previewNames].sort(),

@@ -1,150 +1,149 @@
 {
-  "AlertCircle": {
-    "lucide": "AlertCircle",
-    "radix": "ExclamationTriangleIcon"
+  "ChevronDownIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconChevronDown",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "ArrowDown01Icon"
   },
-  "ArrowLeft": {
-    "lucide": "ArrowLeft",
-    "radix": "ArrowLeftIcon"
+  "ChevronUpIcon": {
+    "lucide": "ChevronUpIcon",
+    "tabler": "IconChevronUp",
+    "phosphor": "CaretUpIcon",
+    "remixicon": "RiArrowUpSLine",
+    "hugeicons": "ArrowUp01Icon"
   },
-  "ArrowRight": {
-    "lucide": "ArrowRight",
-    "radix": "ArrowRightIcon"
+  "ChevronRightIcon": {
+    "lucide": "ChevronRightIcon",
+    "tabler": "IconChevronRight",
+    "phosphor": "CaretRightIcon",
+    "remixicon": "RiArrowRightSLine",
+    "hugeicons": "ArrowRight01Icon"
   },
-  "ArrowUpDown": {
-    "lucide": "ArrowUpDown",
-    "radix": "CaretSortIcon"
+  "MoreHorizontalIcon": {
+    "lucide": "MoreHorizontalIcon",
+    "tabler": "IconDots",
+    "phosphor": "DotsThreeIcon",
+    "remixicon": "RiMoreLine",
+    "hugeicons": "MoreHorizontalCircle01Icon"
   },
-  "BellRing": {
-    "lucide": "BellRing",
-    "radix": "BellIcon"
+  "CalendarChevronLeftIcon": {
+    "lucide": "ChevronLeftIcon",
+    "tabler": "IconChevronLeft",
+    "phosphor": "CaretLeftIcon",
+    "remixicon": "RiArrowLeftSLine",
+    "hugeicons": "ArrowLeftIcon"
   },
-  "Bold": {
-    "lucide": "Bold",
-    "radix": "FontBoldIcon"
+  "CalendarChevronRightIcon": {
+    "lucide": "ChevronRightIcon",
+    "tabler": "IconChevronRight",
+    "phosphor": "CaretRightIcon",
+    "remixicon": "RiArrowRightSLine",
+    "hugeicons": "ArrowRightIcon"
   },
-  "Calculator": {
-    "lucide": "Calculator",
-    "radix": "ComponentPlaceholderIcon"
+  "CalendarChevronDownIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconChevronDown",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "ArrowDownIcon"
   },
-  "Calendar": {
-    "lucide": "Calendar",
-    "radix": "CalendarIcon"
+  "ChevronLeftIcon": {
+    "lucide": "ChevronLeftIcon",
+    "tabler": "IconChevronLeft",
+    "phosphor": "CaretLeftIcon",
+    "remixicon": "RiArrowLeftSLine",
+    "hugeicons": "ArrowLeft01Icon"
   },
-  "Check": {
-    "lucide": "Check",
-    "radix": "CheckIcon"
+  "CheckIcon": {
+    "lucide": "CheckIcon",
+    "tabler": "IconCheck",
+    "phosphor": "CheckIcon",
+    "remixicon": "RiCheckLine",
+    "hugeicons": "Tick02Icon"
   },
-  "ChevronDown": {
-    "lucide": "ChevronDown",
-    "radix": "ChevronDownIcon"
+  "CopyIcon": {
+    "lucide": "CopyIcon",
+    "tabler": "IconCopy",
+    "phosphor": "CopyIcon",
+    "remixicon": "RiFileCopyLine",
+    "hugeicons": "Copy01Icon"
   },
-  "ChevronLeft": {
-    "lucide": "ChevronLeft",
-    "radix": "ChevronLeftIcon"
+  "XIcon": {
+    "lucide": "XIcon",
+    "tabler": "IconX",
+    "phosphor": "XIcon",
+    "remixicon": "RiCloseLine",
+    "hugeicons": "Cancel01Icon"
   },
-  "ChevronRight": {
-    "lucide": "ChevronRight",
-    "radix": "ChevronRightIcon"
+  "SearchIcon": {
+    "lucide": "SearchIcon",
+    "tabler": "IconSearch",
+    "phosphor": "MagnifyingGlassIcon",
+    "remixicon": "RiSearchLine",
+    "hugeicons": "SearchIcon"
   },
-  "ChevronUp": {
-    "lucide": "ChevronUp",
-    "radix": "ChevronUpIcon"
+  "MinusIcon": {
+    "lucide": "MinusIcon",
+    "tabler": "IconMinus",
+    "phosphor": "MinusIcon",
+    "remixicon": "RiSubtractLine",
+    "hugeicons": "MinusSignIcon"
   },
-  "ChevronsUpDown": {
-    "lucide": "ChevronsUpDown",
-    "radix": "CaretSortIcon"
+  "ArrowDownIcon": {
+    "lucide": "ArrowDownIcon",
+    "tabler": "IconArrowDown",
+    "phosphor": "ArrowDownIcon",
+    "remixicon": "RiArrowDownLine",
+    "hugeicons": "ArrowDown02Icon"
   },
-  "Circle": {
-    "lucide": "Circle",
-    "radix": "DotFilledIcon"
+  "SelectorIcon": {
+    "lucide": "ChevronDownIcon",
+    "tabler": "IconSelector",
+    "phosphor": "CaretDownIcon",
+    "remixicon": "RiArrowDownSLine",
+    "hugeicons": "UnfoldMoreIcon"
   },
-  "Copy": {
-    "lucide": "Copy",
-    "radix": "CopyIcon"
+  "PanelLeftIcon": {
+    "lucide": "PanelLeftIcon",
+    "tabler": "IconLayoutSidebar",
+    "phosphor": "SidebarIcon",
+    "remixicon": "RiSideBarLine",
+    "hugeicons": "SidebarLeftIcon"
   },
-  "CreditCard": {
-    "lucide": "CreditCard",
-    "radix": "ComponentPlaceholderIcon"
+  "CircleCheckIcon": {
+    "lucide": "CircleCheckIcon",
+    "tabler": "IconCircleCheck",
+    "phosphor": "CheckCircleIcon",
+    "remixicon": "RiCheckboxCircleLine",
+    "hugeicons": "CheckmarkCircle02Icon"
   },
-  "GripVertical": {
-    "lucide": "GripVertical",
-    "radix": "DragHandleDots2Icon"
+  "InfoIcon": {
+    "lucide": "InfoIcon",
+    "tabler": "IconInfoCircle",
+    "phosphor": "InfoIcon",
+    "remixicon": "RiInformationLine",
+    "hugeicons": "InformationCircleIcon"
   },
-  "Italic": {
-    "lucide": "Italic",
-    "radix": "FontItalicIcon"
+  "TriangleAlertIcon": {
+    "lucide": "TriangleAlertIcon",
+    "tabler": "IconAlertTriangle",
+    "phosphor": "WarningIcon",
+    "remixicon": "RiErrorWarningLine",
+    "hugeicons": "Alert02Icon"
   },
-  "Loader2": {
-    "lucide": "Loader2",
-    "radix": "ReloadIcon"
+  "OctagonXIcon": {
+    "lucide": "OctagonXIcon",
+    "tabler": "IconAlertOctagon",
+    "phosphor": "XCircleIcon",
+    "remixicon": "RiCloseCircleLine",
+    "hugeicons": "MultiplicationSignCircleIcon"
   },
-  "Mail": {
-    "lucide": "Mail",
-    "radix": "EnvelopeClosedIcon"
-  },
-  "MailOpen": {
-    "lucide": "MailOpen",
-    "radix": "EnvelopeOpenIcon"
-  },
-  "Minus": {
-    "lucide": "Minus",
-    "radix": "MinusIcon"
-  },
-  "Moon": {
-    "lucide": "Moon",
-    "radix": "MoonIcon"
-  },
-  "MoreHorizontal": {
-    "lucide": "MoreHorizontal",
-    "radix": "DotsHorizontalIcon"
-  },
-  "PanelLeft": {
-    "lucide": "PanelLeft",
-    "radix": "ViewVerticalIcon"
-  },
-  "Plus": {
-    "lucide": "Plus",
-    "radix": "PlusIcon"
-  },
-  "Search": {
-    "lucide": "Search",
-    "radix": "MagnifyingGlassIcon"
-  },
-  "Send": {
-    "lucide": "Send",
-    "radix": "PaperPlaneIcon"
-  },
-  "Settings": {
-    "lucide": "Settings",
-    "radix": "GearIcon"
-  },
-  "Slash": {
-    "lucide": "Slash",
-    "radix": "SlashIcon"
-  },
-  "Smile": {
-    "lucide": "Smile",
-    "radix": "FaceIcon"
-  },
-  "Sun": {
-    "lucide": "Sun",
-    "radix": "SunIcon"
-  },
-  "Terminal": {
-    "lucide": "Terminal",
-    "radix": "RocketIcon"
-  },
-  "Underline": {
-    "lucide": "Underline",
-    "radix": "UnderlineIcon"
-  },
-  "User": {
-    "lucide": "User",
-    "radix": "PersonIcon"
-  },
-  "X": {
-    "lucide": "X",
-    "radix": "Cross2Icon"
+  "Loader2Icon": {
+    "lucide": "Loader2Icon",
+    "tabler": "IconLoader",
+    "phosphor": "SpinnerIcon",
+    "remixicon": "RiLoaderLine",
+    "hugeicons": "Loading03Icon"
   }
 }

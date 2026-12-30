@@ -164,3 +164,24 @@ it('resolves private dependencies and base fonts while only listing public entri
   expect(JSON.parse(await read('fictcn.json'))).toEqual({ registry, style: 'vega' })
   expect((await runDiff({ cwd })).changed).toEqual([])
 })
+
+it.each(['index.json', 'fict/registry.json', 'fict/index.json'])(
+  'uses the Fict website %s for components, fonts, nested blocks and examples', async file => {
+    const registry = pathToFileURL(path.resolve('apps/v4/public/r', file)).href
+    const items = ['button-group-example', 'auth/login-form', 'font-inter', 'theme-slate', 'chart-area-default']
+    const manifests = await runView({ cwd, registry, items, dependencies: true })
+    expect(manifests).toEqual(await runView({ cwd, items, dependencies: true }))
+    await put('package.json', {})
+    await put('fictcn.json', { registry })
+    await runAdd({ cwd, components: items, skipInstall: true })
+    expect((await runDiff({ cwd })).changed).toEqual([])
+  },
+)
+
+it.each(['../item.json', 'file:///tmp/item.json', 'https://elsewhere.example/item.json', 'lib/wrong.json'])(
+  'refuses a mismatched or non-local manifest pointer %s', async manifest => {
+    const registry = pathToFileURL(path.join(cwd, 'index.json')).href
+    await put('index.json', [{ name: 'item', type: 'registry:ui', manifest }])
+    await expect(runView({ cwd, registry, items: ['item'] })).rejects.toThrow('Invalid registry manifest path')
+  },
+)

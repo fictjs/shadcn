@@ -79,6 +79,7 @@ interface RemoteRegistryEntry {
   [catalogOnly]?: true
   name?: unknown
   title?: unknown
+  manifest?: unknown
   description?: unknown
   type?: unknown
   version?: unknown
@@ -532,7 +533,14 @@ async function loadRemoteItems(
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
-        const raw = await readRemoteRegistryFile(`${name}.json`, registryUrl)
+        // Public directories may host their item files in a child folder. Never
+        // follow a different origin, parent path, or a different item's name.
+        const manifest = entry.manifest ?? `${name}.json`
+        if (typeof manifest !== 'string' || !isRegistryItemName(manifest) ||
+            (manifest !== name + '.json' && !manifest.endsWith('/' + name + '.json'))) {
+          throw new Error('Invalid registry manifest path for ' + name + '.')
+        }
+        const raw = await readRemoteRegistryFile(manifest, registryUrl)
         const detail = JSON.parse(raw) as RemoteRegistryEntry
         if (detail?.name !== name || normalizeRemoteEntryType(detail.type) !== normalizeRemoteEntryType(entry.type) ||
             (portableType(entry.type) && portableType(detail.type) !== portableType(entry.type))) {
