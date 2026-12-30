@@ -1,6 +1,14 @@
 import { expect } from '@playwright/test'
 
 export async function checkGalleryLayout(page, mount) {
+  await mount('card-small')
+  await expect(page.locator('[data-slot=card][data-size=sm]')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Set up scheduled reports' }).press('Enter')
+  await page.getByRole('combobox', { name: 'Schedule' }).selectOption('Daily')
+  await page.getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByText('Daily snapshots.', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: "See what's new" }).click()
+  await expect(page.getByText('Daily reports now include', { exact: false })).toBeVisible()
   await mount('aspect-ratio-demo')
   await expect(page.locator('[data-slot="aspect-ratio"] img')).toHaveCount(1)
   await mount('empty-icon')
