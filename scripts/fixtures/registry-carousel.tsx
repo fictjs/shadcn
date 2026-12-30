@@ -1,4 +1,5 @@
 import { createSignal } from 'fict/advanced'
+import { DirectionProvider } from '@/components/ui/direction'
 import {
   Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
   createCarouselController, useCarousel, type CarouselApi,
@@ -26,6 +27,18 @@ export default function CarouselFixture() {
         <CarouselNext />
         <Details />
       </Carousel>
+      <DirectionProvider dir="rtl">
+        <Carousel aria-label="Inherited" style={{ width: '300px' }} opts={{ duration: 0 }}>
+          <CarouselContent style={{ display: 'flex', width: '300px', margin: 0 }}>
+            {[1, 2].map(n => <CarouselItem key={n} style={{ flex: '0 0 300px', padding: 0 }}>{n}</CarouselItem>)}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+        <Carousel aria-label="Override" dir="ltr">
+          <CarouselContent><CarouselItem>One</CarouselItem></CarouselContent>
+        </Carousel>
+      </DirectionProvider>
       <button onClick={() => controller.setPage(3, { jump: true })}>Last</button>
       <button onClick={() => controller.play()}>Play</button>
       <button onClick={() => controller.pause()}>Pause</button>

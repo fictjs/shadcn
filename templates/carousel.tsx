@@ -3,6 +3,7 @@ import { createSignal } from 'fict/advanced'
 import EmblaCarousel, { type EmblaCarouselType, type EmblaEventType, type EmblaOptionsType, type EmblaPluginType } from 'embla-carousel'
 import { createCarouselController, type CarouselController } from '@fictjs/shadcn-primitives/carousel'
 
+import { useDirection } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
 export { createCarouselController }
@@ -67,7 +68,7 @@ function publicApi(embla: EmblaCarouselType): CarouselApi {
   return api
 }
 
-function createCarousel(props: CarouselProps) {
+function createCarousel(props: CarouselProps, inheritedDirection: () => 'ltr' | 'rtl') {
   const controller = props.controller ?? createCarouselController()
   const api = createSignal<CarouselApi | undefined>(undefined)
   const requested = createSignal(props.defaultPlaying ?? !!props.autoplayMs)
@@ -78,7 +79,8 @@ function createCarousel(props: CarouselProps) {
   let disposed = false
   let programmatic = false
   const orientation = () => props.orientation ?? (props.opts?.axis === 'y' ? 'vertical' : 'horizontal')
-  const direction = () => props.opts?.direction ?? (props.dir === 'rtl' ? 'rtl' : 'ltr')
+  const direction = () => props.opts?.direction ??
+    (props.dir === 'rtl' || props.dir === 'ltr' ? props.dir : inheritedDirection())
   const playing = () => !props.disabled && (props.playing ?? requested())
   const options = (): EmblaOptionsType => ({
     ...props.opts,
@@ -231,12 +233,13 @@ export function useCarousel() {
 }
 
 export function Carousel(props: CarouselProps) {
-  const state = untrack(() => createCarousel(props))
+  const inheritedDirection = useDirection()
+  const state = untrack(() => createCarousel(props, () => inheritedDirection()))
   state.watch()
   onMount(() => { queueMicrotask(state.connect) })
   onDestroy(state.dispose)
   const {
-    class: classProp, className = classProp, opts, plugins, orientation, align, loop, setApi, onSlideChange, autoplayMs,
+    class: classProp, className = classProp, dir, opts, plugins, orientation, align, loop, setApi, onSlideChange, autoplayMs,
     stopOnInteraction, onKeyDown, onMouseEnter, onMouseLeave, onFocus, onBlur, controller, ref,
     defaultPage, page, playing, defaultPlaying, interval, disabled, drag, slidesPerPage, onPageChange,
     onPageChangeComplete, onPlayingChange, ...rest
@@ -337,7 +340,7 @@ function CarouselButton(props: ButtonProps & { previous?: boolean }) {
       }}
       {...rest}
     >
-      {children ?? (state.orientation === 'vertical' ? previous ? '↑' : '↓' : previous ? '←' : '→')}
+      {children ?? (state.orientation === 'vertical' ? previous ? '↑' : '↓' : !!previous !== (state.direction() === 'rtl') ? '←' : '→')}
     </button>
   )
 }
