@@ -5,8 +5,21 @@ import {
   registryBaseColorSchema, registryBaseConfigSchema, configJsonSchema, registryResolvedItemsTreeSchema, searchResultsSchema, rawConfigSchema,
 } from '../packages/registry/src/schema'
 import {
-  registryChunkSchema, registryItemSchema, registrySchema, type Registry,
+  registryChunkSchema, registryIndexSchema, registryItemSchema, registrySchema, type Registry,
 } from '../packages/registry/src/schema'
+
+it('exposes valid item metadata without source code in the public index', () => {
+  const index = registryIndexSchema.parse(JSON.parse(readFileSync('apps/v4/public/r/index.json', 'utf8')))
+  const { items } = registrySchema.parse(JSON.parse(readFileSync('apps/v4/public/r/fict/registry.json', 'utf8')))
+  expect(index).toHaveLength(items.length)
+  for (const [i, entry] of index.entries()) {
+    const item = items[i]
+    expect(entry).toMatchObject({ name: item.name, type: item.type, manifest: 'fict/' + item.name + '.json' })
+    expect(entry.registryDependencies ?? []).toEqual(item.registryDependencies ?? [])
+    if (item.type === 'registry:font') expect(entry.font).toEqual(item.font)
+    expect(entry.files).toBeUndefined()
+  }
+})
 
 it('distinguishes roots, include fragments and portable item settings', () => {
   const registry: Registry = registrySchema.parse({

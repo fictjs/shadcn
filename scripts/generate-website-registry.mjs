@@ -27,7 +27,7 @@ if (!fs.existsSync(distEntryPath)) {
 const registry = await import(distEntryPath)
 const api = await import('../dist/registry.js')
 const { defaultPresets } = await import('../dist/preset.js')
-const { configJsonSchema, registriesSchema, iconsSchema, registrySchema, registryItemSchema } = await import('../dist/schema.js')
+const { configJsonSchema, registriesSchema, iconsSchema, registrySchema, registryIndexSchema, registryItemSchema } = await import('../dist/schema.js')
 const config = {
   ...registry.DEFAULT_CONFIG,
   aliases: { base: '@' },
@@ -138,8 +138,14 @@ const compact = items => '[\n' + items.map(item => '  ' + JSON.stringify(item)).
 const { items, ...metadata } = catalog
 fs.writeFileSync(path.join(outputRoot, 'registry.json'),
   JSON.stringify(metadata, null, 2).slice(0, -2) + ',\n  "items": ' + compact(items) + '\n}\n')
-fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(items.map(({ name, version, type, title, description }) =>
-  ({ name, type, version, title, description, manifest: 'fict/' + name + '.json' }))) + '\n')
+const directoryIndex = items.map(item => ({
+  name: item.name, type: item.type, version: item.version, title: item.title, description: item.description,
+  ...(item.type === 'registry:font' && { font: item.font }),
+  ...(item.registryDependencies?.length && { registryDependencies: item.registryDependencies }),
+  manifest: 'fict/' + item.name + '.json',
+}))
+registryIndexSchema.parse(directoryIndex)
+fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(directoryIndex) + '\n')
 const directory = registriesSchema.parse(api.registryDirectory)
 const writeJson = (name, data) =>
   fs.writeFileSync(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
