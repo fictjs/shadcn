@@ -679,7 +679,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadChart('chart-example-legend')).toContain('<ChartLegend items=')
     expect(loadChart('chart-tooltip').match(/<ChartTooltipContent/g)).toHaveLength(4)
     expect(loadChart('chart-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
-    expect(loadChart('chart-rtl')).toContain('dir={text().dir} showGrid showAxis showTooltip')
+    expect(loadChart('chart-rtl')).toContain('dir={text().dir} showGrid showAxis="x" showTooltip')
   })
 
   it('keeps every Checkbox source aligned with its rendered preview', () => {

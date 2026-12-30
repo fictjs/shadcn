@@ -134,7 +134,7 @@ export default function ChartExample() {
 ## API Reference
 
 - `ChartPlot` accepts `axes="x"` or `axes="y"` to show one axis. Set `reversed` to flip category positions while preserving row indices and keyboard navigation.
-- `BarSparkline` accepts an array or an accessor returning points with `label` and `value`. Set `showAxis`, `showGrid` and `showTooltip` independently. Use `showAxis="x"` for horizontal labels only.
-- Both plots accept `label` for the chart name and `tickFormatter={(label) => label.slice(0, 3)}` for category ticks. Tooltips and screen readers still get the full label.
+- `BarSparkline` accepts an array or an accessor returning points with `label` and `value`. Set `showAxis`, `showGrid` and `showTooltip` independently. Use `showAxis="x"` for horizontal labels only. Set `dir="rtl"` to place the first category on the right.
+- Both plots accept `label` for the chart name and `tickFormatter={monthTick}` for category ticks. For example, define `const monthTick = (label: string) => label.slice(0, 3)` before rendering. Tooltips and screen readers still get the full label.
 - Use `ChartContainer` to share series configuration between a plot, legend and tooltip. See [charts](/charts) for complete datasets and layouts.
 - Place `ChartTooltip` next to a `ChartPlot` inside the container to customize the tooltip. Use `defaultIndex={2}` for the third data row and `cursor={false}` to hide the bar or line guide. Hover or focus another point to change the selection. Escape dismisses it.

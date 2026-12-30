@@ -167,7 +167,7 @@ export function BarSparkline(props: SparklineProps) {
   return (
     <div data-slot='bar-sparkline' class={cn('relative w-full', props.className ?? props.class)} dir={props.dir}>
       <ChartPlot type='bar' label={props.label} series={series()} data={props.data}
-        grid={!!props.showGrid} axes={props.showAxis ?? false} tickFormatter={props.tickFormatter} tooltip={props.showTooltip} />
+        reversed={props.dir === 'rtl'} grid={!!props.showGrid} axes={props.showAxis ?? false} tickFormatter={props.tickFormatter} tooltip={props.showTooltip} />
     </div>
   )
 }
