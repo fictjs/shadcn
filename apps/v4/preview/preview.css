@@ -35,6 +35,11 @@ body {
   padding: clamp(1rem, 4vw, 2.5rem);
 }
 
+/* Keep the dropdown inside the frame when the menu opens. */
+#preview[data-layout="demo"]:is([data-ready="navigation-menu"], [data-ready="navigation-menu-demo"], [data-ready="navigation-menu-rtl"]) {
+  justify-content: flex-start;
+}
+
 #preview:not([data-ready]) {
   padding: 1rem;
 }

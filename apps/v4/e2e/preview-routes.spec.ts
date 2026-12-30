@@ -189,3 +189,29 @@ test("the RTL gallery switches languages without losing state or overflowing nar
     }
   }
 })
+
+test("navigation menus stay visible in short frames from mobile to desktop", async ({ page }) => {
+  for (const [name, height] of [["navigation-menu-demo", 384], ["navigation-menu-rtl", 448]] as const) {
+    await page.goto("/examples/fict/" + name)
+    await expect(page.locator("#preview")).toHaveAttribute("data-ready", name)
+    const triggers = page.locator("[data-slot=navigation-menu-trigger]")
+    const panel = page.locator("[data-slot=navigation-menu-viewport]")
+    for (const width of [320, 638, 720, 1280]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(() => document.fonts.ready)
+      for (const index of [0, 1, 2]) {
+        await triggers.nth(index).press("Enter")
+        await expect(panel).toBeInViewport({ ratio: 0.99 })
+        expect(await panel.evaluate(element => element.clientWidth)).toBeGreaterThan(180)
+        const last = panel.getByRole("link").last()
+        if (width >= 638) await expect(last).toBeInViewport({ ratio: 0.98 })
+        await last.focus()
+        await expect(last).toBeInViewport({ ratio: 0.98 })
+        await page.keyboard.press("Escape")
+        await expect(triggers.nth(index)).toBeFocused()
+        await expect(panel).toBeHidden()
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  }
+})
