@@ -136,34 +136,34 @@ function CollapsibleSettings() {
           <Collapsible open={isOpen} onOpenChange={setIsOpen} class="flex items-start gap-2">
             <FieldGroup class="grid w-full grid-cols-2 gap-2">
               <Field>
-                <FieldLabel for="radius-x" class="sr-only">
-                  Radius X
+                <FieldLabel for="radius-top-left" class="sr-only">
+                  Top left radius
                 </FieldLabel>
-                <Input id="radius" placeholder="0" defaultValue={0} />
+                <Input id="radius-top-left" placeholder="0" defaultValue={0} />
               </Field>
               <Field>
-                <FieldLabel for="radius-y" class="sr-only">
-                  Radius Y
+                <FieldLabel for="radius-top-right" class="sr-only">
+                  Top right radius
                 </FieldLabel>
-                <Input id="radius" placeholder="0" defaultValue={0} />
+                <Input id="radius-top-right" placeholder="0" defaultValue={0} />
               </Field>
               <CollapsibleContent class="col-span-full grid grid-cols-subgrid gap-2">
                 <Field>
-                  <FieldLabel for="radius-x" class="sr-only">
-                    Radius X
+                  <FieldLabel for="radius-bottom-left" class="sr-only">
+                    Bottom left radius
                   </FieldLabel>
-                  <Input id="radius" placeholder="0" defaultValue={0} />
+                  <Input id="radius-bottom-left" placeholder="0" defaultValue={0} />
                 </Field>
                 <Field>
-                  <FieldLabel for="radius-y" class="sr-only">
-                    Radius Y
+                  <FieldLabel for="radius-bottom-right" class="sr-only">
+                    Bottom right radius
                   </FieldLabel>
-                  <Input id="radius" placeholder="0" defaultValue={0} />
+                  <Input id="radius-bottom-right" placeholder="0" defaultValue={0} />
                 </Field>
               </CollapsibleContent>
             </FieldGroup>
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="icon">
+              <Button variant="outline" size="icon" aria-label={isOpen ? "Collapse settings" : "Expand settings"}>
                 {isOpen ? <Icon icon={MinimizeIcon} /> : <Icon icon={MaximizeIcon} />}
               </Button>
             </CollapsibleTrigger>
