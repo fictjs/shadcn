@@ -3,11 +3,14 @@ import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
 function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
+  const slot = menu === 'Menubar' ? 'menubar' : menu === 'DropdownMenu' ? 'dropdown-menu' : 'context-menu'
   return `export function ${menu}SubTrigger(props: GenericProps & { onSelect?: (event: Event) => void }) {
-  const { class: classProp, className = classProp, inset, onSelect, ...rest } = props
+  const { class: classProp, className = classProp, inset, onSelect, children, ...rest } = props
   return (
     <${menu}Primitive.SubTrigger
-      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'pl-8', className)}
+      data-slot='${slot}-sub-trigger'
+      data-inset={inset}
+      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'ps-8', className)}
       onSelect={event => {
         onSelect?.(event)
         // Pointer movement can already have opened this branch before the click.
@@ -15,7 +18,14 @@ function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
         if (trigger?.getAttribute('aria-expanded') === 'true') event.preventDefault()
       }}
       {...rest}
-    />
+    >
+      {children}
+      {!props.asChild && (
+        <svg aria-hidden='true' viewBox='0 0 24 24' class='ms-auto size-4 shrink-0 rtl:rotate-180' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+          <path d='m9 18 6-6-6-6' />
+        </svg>
+      )}
+    </${menu}Primitive.SubTrigger>
   )
 }`
 }
@@ -38,12 +48,22 @@ import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-export const DropdownMenu = DropdownMenuPrimitive.Root
-export const DropdownMenuRadio = DropdownMenuPrimitive.RadioGroup
-export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
-export const DropdownMenuGroup = DropdownMenuPrimitive.Group
-export const DropdownMenuPortal = DropdownMenuPrimitive.Portal
-export const DropdownMenuSub = DropdownMenuPrimitive.Sub
+export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0]) {
+  return <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...props} />
+}
+export const DropdownMenuRadio = DropdownMenuRadioGroup
+export function DropdownMenuRadioGroup(props: Parameters<typeof DropdownMenuPrimitive.RadioGroup>[0]) {
+  return <DropdownMenuPrimitive.RadioGroup data-slot='dropdown-menu-radio-group' {...props} />
+}
+export function DropdownMenuGroup(props: Parameters<typeof DropdownMenuPrimitive.Group>[0]) {
+  return <DropdownMenuPrimitive.Group data-slot='dropdown-menu-group' {...props} />
+}
+export function DropdownMenuPortal(props: Parameters<typeof DropdownMenuPrimitive.Portal>[0]) {
+  return <DropdownMenuPrimitive.Portal data-slot='dropdown-menu-portal' {...props} />
+}
+export function DropdownMenuSub(props: Parameters<typeof DropdownMenuPrimitive.Sub>[0]) {
+  return <DropdownMenuPrimitive.Sub data-slot='dropdown-menu-sub' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -54,7 +74,7 @@ type GenericProps = {
 }
 
 export function DropdownMenuTrigger(props: GenericProps) {
-  return <DropdownMenuPrimitive.Trigger {...props} />
+  return <DropdownMenuPrimitive.Trigger data-slot='dropdown-menu-trigger' {...props} />
 }
 
 export function DropdownMenuContent(props: GenericProps & { side?: SideProp }) {
@@ -97,7 +117,7 @@ export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPr
       class={cn('cn-dropdown-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
         <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
       </DropdownMenuPrimitive.ItemIndicator>
@@ -114,7 +134,7 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
       class={cn('cn-dropdown-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
       {...rest}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
         ●
       </DropdownMenuPrimitive.ItemIndicator>
       {children}
@@ -124,17 +144,17 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
 
 export function DropdownMenuLabel(props: GenericProps) {
   const { class: classProp, className = classProp, inset, ...rest } = props
-  return <DropdownMenuPrimitive.Label class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'pl-8', className)} {...rest} />
+  return <DropdownMenuPrimitive.Label data-slot='dropdown-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', className)} {...rest} />
 }
 
 export function DropdownMenuSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DropdownMenuPrimitive.Separator class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <DropdownMenuPrimitive.Separator data-slot='dropdown-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
 }
 
 export function DropdownMenuShortcut(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='dropdown-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
 ${submenuTrigger('DropdownMenu')}
@@ -142,7 +162,7 @@ ${submenuTrigger('DropdownMenu')}
 export function DropdownMenuSubContent(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <DropdownMenuPrimitive.SubContent
+    <DropdownMenuPrimitive.SubContent data-slot='dropdown-menu-sub-content'
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)}
       {...rest}
     />
@@ -168,12 +188,24 @@ import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-export const ContextMenu = ContextMenuPrimitive.Root
-export const ContextMenuPortal = ContextMenuPrimitive.Portal
-export const ContextMenuTrigger = ContextMenuPrimitive.Trigger
-export const ContextMenuSub = ContextMenuPrimitive.Sub
-export const ContextMenuGroup = ContextMenuPrimitive.Group
-export const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
+export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0]) {
+  return <ContextMenuPrimitive.Root data-slot='context-menu' {...props} />
+}
+export function ContextMenuPortal(props: Parameters<typeof ContextMenuPrimitive.Portal>[0]) {
+  return <ContextMenuPrimitive.Portal data-slot='context-menu-portal' {...props} />
+}
+export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
+  return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' {...props} />
+}
+export function ContextMenuSub(props: Parameters<typeof ContextMenuPrimitive.Sub>[0]) {
+  return <ContextMenuPrimitive.Sub data-slot='context-menu-sub' {...props} />
+}
+export function ContextMenuGroup(props: Parameters<typeof ContextMenuPrimitive.Group>[0]) {
+  return <ContextMenuPrimitive.Group data-slot='context-menu-group' {...props} />
+}
+export function ContextMenuRadioGroup(props: Parameters<typeof ContextMenuPrimitive.RadioGroup>[0]) {
+  return <ContextMenuPrimitive.RadioGroup data-slot='context-menu-radio-group' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -250,17 +282,17 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
 
 export function ContextMenuLabel(props: GenericProps) {
   const { class: classProp, className = classProp, inset, ...rest } = props
-  return <ContextMenuPrimitive.Label class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'pl-8', className)} {...rest} />
+  return <ContextMenuPrimitive.Label data-slot='context-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', className)} {...rest} />
 }
 
 export function ContextMenuSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <ContextMenuPrimitive.Separator class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <ContextMenuPrimitive.Separator data-slot='context-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
 }
 
 export function ContextMenuShortcut(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='context-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
 ${submenuTrigger('ContextMenu')}
@@ -268,7 +300,7 @@ ${submenuTrigger('ContextMenu')}
 export function ContextMenuSubContent(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <ContextMenuPrimitive.SubContent
+    <ContextMenuPrimitive.SubContent data-slot='context-menu-sub-content'
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)}
       {...rest}
     />
@@ -294,12 +326,25 @@ import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-export const Menubar = MenubarPrimitive.Root
-export const MenubarPortal = MenubarPrimitive.Portal
-export const MenubarMenu = MenubarPrimitive.Menu
-export const MenubarGroup = MenubarPrimitive.Group
-export const MenubarRadioGroup = MenubarPrimitive.RadioGroup
-export const MenubarSub = MenubarPrimitive.Sub
+export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
+  const { class: classProp, className = classProp, ...rest } = props
+  return <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', className)} {...rest} />
+}
+export function MenubarPortal(props: Parameters<typeof MenubarPrimitive.Portal>[0]) {
+  return <MenubarPrimitive.Portal data-slot='menubar-portal' {...props} />
+}
+export function MenubarMenu(props: Parameters<typeof MenubarPrimitive.Menu>[0]) {
+  return <MenubarPrimitive.Menu data-slot='menubar-menu' {...props} />
+}
+export function MenubarGroup(props: Parameters<typeof MenubarPrimitive.Group>[0]) {
+  return <MenubarPrimitive.Group data-slot='menubar-group' {...props} />
+}
+export function MenubarRadioGroup(props: Parameters<typeof MenubarPrimitive.RadioGroup>[0]) {
+  return <MenubarPrimitive.RadioGroup data-slot='menubar-radio-group' {...props} />
+}
+export function MenubarSub(props: Parameters<typeof MenubarPrimitive.Sub>[0]) {
+  return <MenubarPrimitive.Sub data-slot='menubar-sub' {...props} />
+}
 
 type GenericProps = {
   class?: string
@@ -313,7 +358,7 @@ type GenericProps = {
 export function MenubarTrigger(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <MenubarPrimitive.Trigger
+    <MenubarPrimitive.Trigger data-slot='menubar-trigger'
       class={cn('flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none hover:bg-accent hover:text-accent-foreground', className)}
       {...rest}
     />
@@ -387,19 +432,19 @@ export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.Radio
 
 export function MenubarSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.Separator class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <MenubarPrimitive.Separator data-slot='menubar-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
 }
 
 export function MenubarShortcut(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span class={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='menubar-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
 }
 
 ${submenuTrigger('Menubar')}
 
 export function MenubarSubContent(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.SubContent class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
+  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
 }
 
 export function MenubarLabel(props: GenericProps) {

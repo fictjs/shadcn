@@ -10,6 +10,8 @@ export async function checkSubmenus(page, mount) {
     await page.getByText(parent, { exact: true }).click({ button: id === 'context-menu-demo' ? 'right' : 'left' })
     const trigger = page.getByRole('menuitem', { name: branch })
     const option = page.getByRole('menuitem', { name: child, exact: true })
+    await expect(trigger).toHaveAttribute('data-slot', id.slice(0, -5) + '-sub-trigger')
+    await expect(trigger.locator('svg[aria-hidden="true"]').last()).toBeVisible()
     await trigger.hover()
     await expect(option).toBeVisible()
     await trigger.click()

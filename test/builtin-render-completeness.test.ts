@@ -115,7 +115,7 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Context Menu APIs used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('context-menu')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('export const ContextMenuRadioGroup')
+    expect(source).toContain('export function ContextMenuRadioGroup')
     expect(source).toContain('export function ContextMenuCheckboxItem')
     expect(source).toContain('export function ContextMenuRadioItem')
     expect(source).toContain('export function ContextMenuShortcut')
@@ -123,8 +123,8 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Dropdown Menu APIs used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('dropdown-menu')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('export const DropdownMenuRadioGroup')
-    expect(source).toContain('export const DropdownMenuGroup')
+    expect(source).toContain('export function DropdownMenuRadioGroup')
+    expect(source).toContain('export function DropdownMenuGroup')
     expect(source).toContain('export function DropdownMenuShortcut')
   })
 
@@ -274,9 +274,9 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Menubar API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('menubar')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('export const MenubarGroup = MenubarPrimitive.Group')
-    expect(source).toContain('export const MenubarRadioGroup = MenubarPrimitive.RadioGroup')
-    expect(source).toContain('export const MenubarSub = MenubarPrimitive.Sub')
+    expect(source).toContain('export function MenubarGroup')
+    expect(source).toContain('export function MenubarRadioGroup')
+    expect(source).toContain('export function MenubarSub')
     expect(source).toContain('export function MenubarCheckboxItem')
     expect(source).toContain('export function MenubarRadioItem')
     expect(source).toContain('export function MenubarSeparator')
