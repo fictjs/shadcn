@@ -56,7 +56,7 @@ describe('remote registry support', () => {
     const { registryUrl } = await startCustomRegistryServer(servers, (request, response) => {
       const filename = request.url!.slice('/registry/'.length)
       calls.push(filename)
-      if (!['index.json', 'select.json', 'direction.json'].includes(filename)) {
+      if (!['index.json', 'select.json', 'component-icons.json', 'direction.json'].includes(filename)) {
         response.writeHead(404)
         response.end()
         return
@@ -72,7 +72,9 @@ describe('remote registry support', () => {
     expect(await runListFromRegistry({ cwd })).toContain('select')
     expect(calls).toEqual(['index.json'])
     const result = await runAdd({ cwd, components: ['select'], skipInstall: true })
-    expect(result.added).toEqual(['direction', 'select'])
+    expect(result.added).toEqual(['component-icons', 'direction', 'select'])
+    const icons = await readFile(path.join(cwd, 'src/lib/component-icons.ts'), 'utf8')
+    expect(icons).toContain('export const SelectorIcon')
     const lock = JSON.parse(await readFile(path.join(cwd, LOCK_FILE), 'utf8'))
     expect(lock.components.select.version).toBe('0.7.0')
     const target = path.join(cwd, 'src/components/ui/select.tsx')
@@ -83,7 +85,7 @@ describe('remote registry support', () => {
     expect((await runDiff({ cwd })).changed).toEqual(['select'])
     await runUpdate({ cwd, force: true, skipInstall: true })
     expect(await readFile(target, 'utf8')).toBe(contents)
-    expect(calls).toEqual(['index.json', 'select.json', 'direction.json'])
+    expect(calls).toEqual(['index.json', 'select.json', 'component-icons.json', 'direction.json'])
   })
 
   it('rejects a mismatched item before writing any of its files', async () => {
