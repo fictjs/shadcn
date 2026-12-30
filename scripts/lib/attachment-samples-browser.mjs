@@ -2,6 +2,13 @@ import { expect } from '@playwright/test'
 
 export async function checkAttachmentSamples(page, mount) {
   const button = name => page.getByRole('button', { name })
+  await mount('attachment-demo')
+  await button('File details').click()
+  await expect(page.getByText('Updated today · 86 lines')).toBeVisible()
+  await button('Cancel upload').click()
+  await expect(page.locator('[aria-busy=true]')).toHaveCount(0)
+  await button('Resume upload').click()
+  await expect(page.locator('[aria-busy=true]')).toHaveCount(1)
   await mount('attachment-group')
   const items = page.locator('[data-slot=attachment]')
   await button('Remove Report.pdf').click()
