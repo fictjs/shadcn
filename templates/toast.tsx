@@ -5,6 +5,7 @@ import {
   createToastManager, createToaster, type ToastActionRecord, type ToastDismissReason, type ToastItem,
   type ToastManager, type ToastOptions, type ToastPosition, type ToastRecord, type ToastVariant,
 } from '@fictjs/shadcn-primitives/toast'
+import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon, XIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export { createToastManager, createToaster }
@@ -191,28 +192,14 @@ export interface ToastProps extends Omit<DivProps, 'title' | 'onOpenChange'> {
   onOpenChange?: (open: boolean) => void
 }
 
-const toastIconPaths = {
-  success: 'm8 12 3 3 5-6',
-  error: 'm9 9 6 6m0-6-6 6',
-  info: 'M12 11v5m0-9v.01',
-  warning: 'M12 8v5m0 3v.01',
-}
-
 function ToastIcon(props: { variant: ToastVariant }) {
-  const loading = () => props.variant === 'promise' || props.variant === 'loading'
   return props.variant === 'default' ? null : (
     <span data-slot='toast-icon' aria-hidden='true' class='cn-toast-icon flex size-4 shrink-0 items-center justify-center'>
-      <svg
-        viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'
-        class={cn('size-full', loading() && 'animate-spin')}
-      >
-        {loading() ? <path d='M22 12A10 10 0 1 1 12 2' /> : (
-          <>
-            <circle cx='12' cy='12' r='10' />
-            <path d={toastIconPaths[props.variant as keyof typeof toastIconPaths]} />
-          </>
-        )}
-      </svg>
+      {props.variant === 'success' ? <CircleCheckIcon class='size-full' />
+        : props.variant === 'error' ? <OctagonXIcon class='size-full' />
+        : props.variant === 'warning' ? <TriangleAlertIcon class='size-full' />
+        : props.variant === 'info' ? <InfoIcon class='size-full' />
+        : <Loader2Icon class='size-full animate-spin' />}
     </span>
   )
 }
@@ -379,7 +366,7 @@ export function ToastClose(props: ButtonProps) {
     <button type="button" aria-label="Dismiss" data-slot="toast-close"
       class={cn('inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-md text-foreground/70 hover:text-foreground focus-visible:ring-2', className)}
       onClick={event => { onClick?.(event); if (!event.defaultPrevented) context?.close('close-press', event) }} {...rest}>
-      {children ?? <span aria-hidden="true">×</span>}
+      {children ?? <XIcon class='size-3.5' />}
     </button>
   )
 }

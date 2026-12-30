@@ -6,6 +6,7 @@ import type { RegistryEntry } from '../types'
 
 export const feedbackComponentRegistry: RegistryEntry[] = [
   componentSource('toast', 'Accessible notification regions with actions, async updates and independent queues', toastSource, {
+    registryDependencies: ['component-icons'],
     dependencies: ['@fictjs/radix-ui'],
     files: [
       sourceFile('{{libDir}}/primitives/toast.ts', toastPrimitive),
