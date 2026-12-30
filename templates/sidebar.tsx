@@ -368,6 +368,12 @@ type MenuButtonProps = SlottedButton & {
   tooltip?: Tip
 }
 
+// The tooltip slot needs a component VNode. A native JSX spread compiles
+// to a reactive accessor that the slot cannot attach its focus handlers to.
+function MenuButtonHost(props: ButtonProps) {
+  return <button type="button" {...props} />
+}
+
 export function SidebarMenuButton(props: MenuButtonProps) {
   const context = useContext(SidebarContext)
   const { asChild, class: classProp, className = classProp, variant, size = 'default', isActive = false, tooltip, ...rest } = props
@@ -383,7 +389,7 @@ export function SidebarMenuButton(props: MenuButtonProps) {
   const control = asChild ? (
     <Slot.Root data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...slotted} />
   ) : (
-    <button type="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...button} />
+    <MenuButtonHost data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...button} />
   )
   const shown = createSignal(false)
   const enabled = () => context?.state === 'collapsed' && !context.isMobile

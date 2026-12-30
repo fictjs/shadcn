@@ -28,6 +28,7 @@ function Dashboard() {
                     <SidebarMenuSubItem><SidebarMenuSubButton href="#unread">Unread</SidebarMenuSubButton></SidebarMenuSubItem>
                   </SidebarMenuSub>
                 </SidebarMenuItem>
+                <SidebarMenuItem><SidebarMenuButton tooltip="New message">Compose</SidebarMenuButton></SidebarMenuItem>
                 <SidebarMenuItem><SidebarMenuSkeleton showIcon /></SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>
