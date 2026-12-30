@@ -4,7 +4,7 @@
   {"name":"alert-dialog","type":"registry:ui","version":"0.7.0","description":"Alert dialog wrappers","manifest":"fict/alert-dialog.json"},
   {"name":"aspect-ratio","type":"registry:ui","version":"0.2.0","description":"Aspect ratio primitive wrapper","manifest":"fict/aspect-ratio.json"},
   {"name":"attachment","type":"registry:ui","version":"0.7.0","description":"Attachment cards with file states, media, triggers and independent actions","manifest":"fict/attachment.json"},
-  {"name":"avatar","type":"registry:ui","version":"0.7.0","description":"Avatar primitives with badges, sizes, and groups","manifest":"fict/avatar.json"},
+  {"name":"avatar","type":"registry:ui","version":"0.8.0","description":"Avatar primitives with badges, sizes, and groups","manifest":"fict/avatar.json"},
   {"name":"badge","type":"registry:ui","version":"0.7.0","description":"Small status badge with variants","manifest":"fict/badge.json"},
   {"name":"breadcrumb","type":"registry:ui","version":"0.7.0","description":"Composable breadcrumb navigation primitives","manifest":"fict/breadcrumb.json"},
   {"name":"bubble","type":"registry:ui","version":"0.7.0","description":"Message bubbles with alignment, reactions and slotted interactive content","manifest":"fict/bubble.json"},

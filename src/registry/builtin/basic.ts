@@ -236,7 +236,7 @@ export function Separator(props: SeparatorProps) {
   },
   {
     name: 'avatar',
-    version: '0.7.0',
+    version: '0.8.0',
     type: 'ui-component',
     description: 'Avatar primitives with badges, sizes, and groups',
     dependencies: ['@fictjs/radix-ui'],
@@ -244,8 +244,9 @@ export function Separator(props: SeparatorProps) {
     files: [
       {
         path: '{{componentsDir}}/avatar.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Avatar as AvatarPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { createContext, onDestroy, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
+import { Avatar as AvatarPrimitive, Slot } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -257,34 +258,77 @@ type GenericProps = {
 }
 
 type AvatarProps = GenericProps & {
+  asChild?: boolean
   size?: 'default' | 'sm' | 'lg'
 }
 
+// The primitive recognizes its direct image and fallback children by identity.
+// Carry the same state through the styled wrappers and conditional children.
+const AvatarContext = createContext<{
+  loaded: () => boolean
+  update(image: object, loaded: boolean): void
+} | null>(null)
+
 export function Avatar(props: AvatarProps) {
-  const { class: classProp, className = classProp, size = 'default', ...rest } = props
+  const { asChild, class: classProp, className = classProp, size = 'default', ...rest } = props
+  const loaded = createSignal(false)
+  const images = new Set<object>()
+  function update(image: object, ready: boolean) {
+    if (ready) images.add(image)
+    else images.delete(image)
+    loaded(images.size > 0)
+  }
+  const classValue = cn(
+    'group/avatar relative flex shrink-0 select-none rounded-full',
+    size === 'sm' ? 'size-6' : size === 'lg' ? 'size-10' : 'size-8',
+    'cn-avatar',
+    className,
+  )
   return (
-    <AvatarPrimitive.Root
-      data-slot='avatar'
-      data-size={size}
-      class={cn(
-        'group/avatar relative flex shrink-0 select-none rounded-full',
-        size === 'sm' ? 'size-6' : size === 'lg' ? 'size-10' : 'size-8',
-        'cn-avatar',
-        className,
+    <AvatarContext.Provider value={{ loaded, update }}>
+      {asChild ? (
+        <Slot.Root data-slot='avatar' data-size={size} class={classValue} {...rest} />
+      ) : (
+        <span data-slot='avatar' data-size={size} class={classValue} {...rest} />
       )}
+    </AvatarContext.Provider>
+  )
+}
+
+type AvatarImageProps = Parameters<typeof AvatarPrimitive.Image>[0]
+
+export function AvatarImage(props: AvatarImageProps) {
+  const { class: classProp, className = classProp, onLoadingStatusChange, ...rest } = props
+  const context = useContext(AvatarContext)
+  const image = {}
+  onDestroy(() => context?.update(image, false))
+  return (
+    <AvatarPrimitive.Image
+      data-slot='avatar-image'
+      class={cn('aspect-square size-full rounded-full object-cover', 'cn-avatar-image', className)}
       {...rest}
+      onLoadingStatusChange={status => {
+        context?.update(image, status === 'loaded')
+        onLoadingStatusChange?.(status)
+      }}
     />
   )
 }
 
-export function AvatarImage(props: GenericProps) {
+export function AvatarFallback(props: Parameters<typeof AvatarPrimitive.Fallback>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <AvatarPrimitive.Image data-slot='avatar-image' class={cn('aspect-square size-full rounded-full object-cover', 'cn-avatar-image', className)} {...rest} />
-}
-
-export function AvatarFallback(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <AvatarPrimitive.Fallback data-slot='avatar-fallback' class={cn('flex size-full items-center justify-center rounded-full bg-muted text-sm group-data-[size=sm]/avatar:text-xs', 'cn-avatar-fallback', className)} {...rest} />
+  const context = useContext(AvatarContext)
+  return (
+    <>
+      {context?.loaded() ? null : (
+        <AvatarPrimitive.Fallback
+          data-slot='avatar-fallback'
+          class={cn('flex size-full items-center justify-center rounded-full bg-muted text-sm group-data-[size=sm]/avatar:text-xs', 'cn-avatar-fallback', className)}
+          {...rest}
+        />
+      )}
+    </>
+  )
 }
 
 export function AvatarBadge(props: GenericProps) {

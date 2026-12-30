@@ -174,7 +174,7 @@ describe('builtin registry render completeness', () => {
       .map(file => file.content)
       .join('\n')
 
-    expect(source).toContain("import { Avatar as AvatarPrimitive } from '@fictjs/radix-ui'")
+    expect(source).toContain("import { Avatar as AvatarPrimitive, Slot } from '@fictjs/radix-ui'")
     expect(source).toContain("size?: 'default' | 'sm' | 'lg'")
     expect(source).toContain("data-slot='avatar-badge'")
     expect(source).toContain('export function AvatarGroup')

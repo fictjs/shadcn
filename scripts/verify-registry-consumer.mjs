@@ -378,6 +378,11 @@ async function checkSSR(names) {
         assert.match(html, /data-status="unanswered"/)
         assert.doesNotMatch(html, /\[native code\]/)
       }
+      if (name === 'registry-avatar') {
+        assert.match(html, /data-slot="avatar-fallback"/)
+        assert.match(html, />JD</)
+        assert.doesNotMatch(html, /data-slot="avatar-image"/)
+      }
       if (name === 'registry-select') {
         assert.match(html, /data-slot="select-value"[^>]*>(?:<!--[^>]*-->)*London/)
       }

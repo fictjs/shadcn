@@ -123,6 +123,7 @@ import { checkDatePicker } from './date-picker-browser.mjs'
 import { checkTimePicker } from './time-picker-browser.mjs'
 import { checkCalendar } from './calendar-browser.mjs'
 import { checkChartBlocks } from './chart-blocks-browser.mjs'
+import { checkAvatar } from './avatar-browser.mjs'
 import { checkChart } from './chart-browser.mjs'
 import { checkCharts } from './charts-browser.mjs'
 import { checkCarousel } from './carousel-browser.mjs'
@@ -175,6 +176,7 @@ export async function checkBrowserExamples(url, names) {
     await checkInteractions(page, mount)
     await checkMenuBranches(page, mount, 'registry-menu-branches')
     await checkModalSlots(page, mount, 'registry-modal-slots')
+    await checkAvatar(page, mount)
     await checkControlSlots(page, mount, 'registry-control-slots')
     await checkHighlightHook(page, mount)
     await checkChatHooks(page, mount)
