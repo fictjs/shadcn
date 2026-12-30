@@ -48,7 +48,7 @@ export default function TraceStepsExample() {
             <TraceTitle>Edited configuration</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <CodeBlock size="sm">
             <CodeBlockHeader>
               <CodeBlockTitle>config.ts</CodeBlockTitle>

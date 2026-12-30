@@ -90,7 +90,7 @@ export default function ChainOfThoughtDemoExample() {
                   <TraceDescription>{tools().length} tools</TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
+              <TraceCollapsibleContent keepMounted>
                 <Trace class="max-w-md">
                   {tools().map(part => (
                     <TraceCollapsible key={part.toolCallId}>

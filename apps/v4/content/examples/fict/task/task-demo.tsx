@@ -84,7 +84,7 @@ export default function TaskDemoExample() {
                   <TraceDescription>{done()} steps</TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
+              <TraceCollapsibleContent keepMounted>
                 <Trace>
                   {steps.slice(0, done() + 1).map((step, index) => (
                     <TraceLine

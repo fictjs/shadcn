@@ -101,7 +101,7 @@ export default function SubagentDemoExample() {
                   </TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
+              <TraceCollapsibleContent keepMounted>
                 <Trace>
                   {steps.slice(0, done() + 1).map((step, index) => (
                     <TraceLine

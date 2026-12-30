@@ -1029,7 +1029,7 @@ function TraceChainOfThought() {
             <TraceTitle>Looking into the slow deploy</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
@@ -1093,7 +1093,7 @@ function TraceTask() {
             <TraceTitle>Found the project files</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace>
             <TraceLine>
               <TraceIcon>
@@ -1194,7 +1194,7 @@ function TraceTurn() {
             <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent class="flex flex-col gap-2">
+        <TraceCollapsibleContent keepMounted class="flex flex-col gap-2">
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
@@ -1216,7 +1216,7 @@ function TraceTurn() {
                   <TraceTitle>Ran 3 commands, 1 failed</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
+              <TraceCollapsibleContent keepMounted>
                 <Trace>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>

@@ -26,7 +26,7 @@ export default function SubagentDetailsExample() {
             </TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceLine>
               <TraceIcon>

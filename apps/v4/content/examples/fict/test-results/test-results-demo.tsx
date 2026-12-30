@@ -104,7 +104,7 @@ function TestSuite(props: { suite: Suite }) {
           </TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>
+      <TraceCollapsibleContent keepMounted>
         <Trace>
           {suite.tests.map(test =>
             test.status === 'failed' ? (
@@ -118,7 +118,7 @@ function TestSuite(props: { suite: Suite }) {
                     <TraceDescription>failed</TraceDescription>
                   </TraceLine>
                 </TraceCollapsibleTrigger>
-                <TraceCollapsibleContent>
+                <TraceCollapsibleContent keepMounted>
                   <CodeBlock size="sm" variant="destructive">
                     <CodeBlockContent wrap>{test.error ?? 'No further details'}</CodeBlockContent>
                   </CodeBlock>

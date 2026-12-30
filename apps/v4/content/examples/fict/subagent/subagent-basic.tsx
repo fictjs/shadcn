@@ -21,7 +21,7 @@ export default function SubagentBasicExample() {
             <TraceTitle>Dependency reviewer</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceLine>
               <TraceIcon>

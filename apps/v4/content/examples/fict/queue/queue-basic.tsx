@@ -21,7 +21,7 @@ export default function QueueBasicExample() {
             <TraceTitle>2 to do</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceLine status="pending">
               <TraceIcon>
@@ -47,7 +47,7 @@ export default function QueueBasicExample() {
             <TraceTitle>2 completed</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceLine>
               <TraceIcon>

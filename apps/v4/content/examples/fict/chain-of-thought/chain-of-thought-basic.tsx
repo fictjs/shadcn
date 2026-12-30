@@ -24,7 +24,7 @@ export default function ChainOfThoughtBasicExample() {
             <TraceDescription>3 tools</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceCollapsible>
               <TraceCollapsibleTrigger>

@@ -23,7 +23,7 @@ export default function StackTraceFramesExample() {
             <TraceDescription>3 frames</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
+        <TraceCollapsibleContent keepMounted>
           <Trace class="max-w-md">
             <TraceLine>
               <TraceIcon>
