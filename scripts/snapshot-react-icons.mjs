@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { docsIconEquivalents } from './lib/docs-icon-equivalents.mjs'
 import { iconKey, referenceIconRows } from './lib/gallery-icons.mjs'
 
 if (!argv[2]) throw new Error('Pass the local shadcn-ui/ui checkout.')
@@ -99,6 +100,44 @@ for (const key of [...variants.keys()].sort()) {
   additional.set(name, row)
 }
 
+// Cover direct imports too. These sources predate the IconPlaceholder
+// contract, or deliberately demonstrate a provider-specific icon.
+for (const [lucide, [tabler, phosphor, remixicon, hugeicons]] of Object.entries(docsIconEquivalents)) {
+  assert.ok(!names.has(lucide) && !additional.has(lucide), 'Review redundant mapping ' + lucide)
+  additional.set(lucide, { lucide, tabler, phosphor, remixicon, hugeicons })
+}
+const normalize = name => name.replace(/Icon$/, '')
+const covered = new Set([...additional.values(), ...names.values()].map(row => normalize(row.lucide)))
+function checkLucideImports(file, code) {
+  for (const [, imports] of code.matchAll(/import\s*\{([^{}]+)\}\s*from\s*['"]lucide-react['"]/g)) {
+    for (const entry of imports.split(',')) {
+      const [name] = entry.trim().split(/\s+/)
+      if (!name || ['type', 'LucideIcon', 'Icon', 'icons'].includes(name)) continue
+      assert.ok(covered.has(normalize(name)), `Missing equivalent for ${name} from ${file}`)
+    }
+  }
+}
+for (const directory of [
+  'examples/radix', 'examples/base', 'examples/aria', 'examples/ui-sdk',
+  'registry/new-york-v4/examples', 'registry/new-york-v4/blocks', 'registry/new-york-v4/charts',
+  'registry/new-york-v4/ui', 'app/(app)/examples',
+]) {
+  const root = path.join(app, directory)
+  for (const file of readdirSync(root, { recursive: true })) {
+    if (file.endsWith('.tsx') && !path.basename(file).startsWith('_')) {
+      checkLucideImports(file, readFileSync(path.join(root, file), 'utf8'))
+    }
+  }
+}
+for (const style of ['default', 'new-york']) {
+  const root = path.join(app, 'public/r/styles', style)
+  for (const file of readdirSync(root).filter(name => name.endsWith('.json'))) {
+    for (const source of JSON.parse(readFileSync(path.join(root, file), 'utf8')).files ?? []) {
+      if (source.content) checkLucideImports(file, source.content)
+    }
+  }
+}
+
 // Parse only the simple path geometry used by these controls. Never embed raw SVG.
 function attributes(input) {
   const values = {}
@@ -172,4 +211,4 @@ for (const [library, [pkg, version]] of Object.entries(libraries)) {
 }
 writeFileSync(path.join(target, 'src/glyph-names.json'), JSON.stringify(Object.fromEntries(names), null, 2) + '\n')
 writeFileSync(path.join(target, 'src/catalog-names.json'), JSON.stringify(Object.fromEntries(additional), null, 2) + '\n')
-stdout.write(`Mapped ${Object.keys(reference).length} registry icons, ${uses} component uses and ${variants.size} gallery variants to ${names.size + additional.size} names in ${Object.keys(libraries).length} libraries.\n`)
+stdout.write(`Mapped ${Object.keys(reference).length} registry icons, ${uses} component uses, ${variants.size} gallery variants and ${Object.keys(docsIconEquivalents).length} direct-import equivalents to ${names.size + additional.size} names in ${Object.keys(libraries).length} libraries.\n`)

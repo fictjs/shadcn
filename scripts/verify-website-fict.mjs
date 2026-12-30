@@ -129,7 +129,7 @@ assert.deepEqual(data('../index').map(entry => [entry.name, entry.type, entry.ma
 assert.deepEqual(data('../registries').map(registry => registry.name), ['@fict'])
 assert.equal(data('../registries-legacy')['@fict'], portable.homepage + '/r/fict/{name}.json')
 assert.ok(data('../config').presets.every(preset => preset.base === 'fict'))
-assert.equal(Object.keys(data('../icons/index')).length, 297)
+assert.equal(Object.keys(data('../icons/index')).length, 353)
 assert.ok(Object.values(data('../icons/index')).every(icons => Object.keys(icons).length === 5))
 assert.deepEqual(
   registryIndex.filter(entry => entry.type === 'registry:example').map(entry => entry.name).sort(),
