@@ -1,6 +1,7 @@
 import { renderToString } from "@fictjs/ssr"
 
 import { App } from "./App"
+import { documentHead } from "./document-head"
 import { localizeRtlMarkup } from "./rtl-localization"
 import { resolveRoute } from "./server-data"
 import "./styles.css"
@@ -19,6 +20,7 @@ export interface RenderResult {
   html: string
   status: number
   title: string
+  head: string
 }
 
 // Fict serializes the props captured by resumable handlers. Keep the full catalog
@@ -56,6 +58,7 @@ export function render(url: string): RenderResult {
     html: manifestMarkup + html,
     status: route.status,
     title: route.pageTitle,
+    head: documentHead(route),
   }
 }
 

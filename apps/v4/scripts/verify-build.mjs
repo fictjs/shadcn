@@ -19,6 +19,17 @@ for (const outputPath of [clientEntry, serverEntry, manifestPath, previewEntry])
   )
 }
 
+const template = readFileSync(clientEntry, 'utf8')
+for (const asset of ['favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', 'site.webmanifest']) {
+  assert.ok(template.includes(`href="${siteBasePath}/${asset}"`), 'Incorrect site base path for ' + asset)
+  assert.ok(existsSync(path.join(clientRoot, asset)), 'Missing ' + asset)
+}
+const siteManifest = JSON.parse(readFileSync(path.join(clientRoot, 'site.webmanifest'), 'utf8'))
+for (const { src } of siteManifest.icons) {
+  assert.match(src, /^\.\/[\w-]+\.png$/)
+  assert.ok(existsSync(path.join(clientRoot, src)), 'Missing manifest icon ' + src)
+}
+
 const previewHtml = readFileSync(previewEntry, 'utf8')
 assert.ok(previewHtml.includes(`src="${siteBasePath}/preview/assets/`), 'Live examples must use the configured site base path')
 

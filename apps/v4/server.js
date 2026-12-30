@@ -85,7 +85,7 @@ async function createServer() {
       const result = render(url)
 
       html = html
-        .replace("__APP_HEAD__", `<title>${escapeHtml(result.title)}</title>`)
+        .replace("__APP_HEAD__", () => result.head)
         .replace("__APP_HTML__", () => result.html)
 
       res.status(result.status).set({ "Content-Type": "text/html" }).end(html)
@@ -103,15 +103,6 @@ async function createServer() {
     console.log(`[v4] SSR server listening on http://localhost:${port}`)
     console.log(`[v4] mode=${isProduction ? "production" : "development"}`)
   })
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;")
 }
 
 createServer()

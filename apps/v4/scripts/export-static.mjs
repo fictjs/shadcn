@@ -51,7 +51,7 @@ console.log(`Exported ${routes.length} static routes to ${path.relative(appRoot,
 
 function renderDocument(result) {
   return template
-    .replace('__APP_HEAD__', `<title>${escapeHtml(result.title)}</title>`)
+    .replace('__APP_HEAD__', () => result.head)
     .replace('__APP_HTML__', () => result.html)
 }
 
@@ -68,13 +68,4 @@ function routeOutputPath(route) {
 
   const segments = route.split('/').filter(Boolean)
   return path.join(staticRoot, ...segments, 'index.html')
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
 }
