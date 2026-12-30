@@ -1,0 +1,28 @@
+---
+title: Registry Directory
+description: Browse the official Fict catalog and inspect the manifests and JSON schemas behind it.
+---
+
+## Official registry
+
+`@fict` is the built-in namespace for Fict components, hooks, libraries, examples, blocks, fonts and themes. The CLI also accepts `@shadcn` as a local alias for the Fict sources. The public directory lists Fict-compatible catalogs.
+
+```bash
+fictcn list @fict --type components
+fictcn search @fict --type example --query dialog --limit 10
+fictcn view @fict/button
+```
+
+- Browse the [component catalog](/components), [blocks](/blocks), [charts](/charts) and [themes](/themes).
+- Inspect the [registry directory](/r/registries.json), [catalog](/r/fict/registry.json) or [item index](/r/fict/index.json).
+- Read the [Button manifest](/r/fict/button.json) or [Button Group example](/r/fict/button-group-example.json) to see paths, dependencies and source code.
+- Inspect the [presets](/r/config.json) and [icon mappings](/r/icons/index.json).
+
+## Configuration and interchange
+
+- [Project configuration schema](/schema.json)
+- [Installed item lock schema](/schema/fictcn-lock.json)
+- [Registry catalog schema](/schema/registry.json)
+- [Registry item schema](/schema/registry-item.json)
+
+Use the [Registry authoring guide](/docs/registry) to add a team namespace or build a catalog. The project configuration determines which registries a client can use.

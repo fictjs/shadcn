@@ -1,13 +1,82 @@
 ---
 title: Registry
-description: Understand the Fict shadcn builtin and custom registries.
+description: Install Fict items from a registry or distribute your own components and blocks.
 ---
 
-The default `builtin` registry is bundled with `@fictjs/shadcn`. It contains Fict JSX templates, dependency metadata, blocks, and themes.
+## Inspect an item
+
+The `builtin` registry ships with the CLI. Components and examples are Fict source files. Registry dependencies describe other items to install. Runtime and development dependencies are added separately to the owning package.
 
 ```bash
-npx @fictjs/shadcn@latest list
-npx @fictjs/shadcn@latest blocks list
+fictcn search @fict --query calendar --limit 10
+fictcn view @fict/button-group-example --dependencies
+fictcn add @fict/button-group-example --dry-run
 ```
 
-Set `registry` in `fictcn.json` to an HTTP, HTTPS, or file URL to consume a compatible custom Fict registry. Remote entries use the same source ownership and lock-file checks as builtin entries.
+See the [registry directory](/docs/directory) for the public index, schemas and names. An item from another framework needs a Fict implementation before it can run in a Fict app.
+
+## Configure a namespace
+
+```bash
+fictcn registry add '@studio=https://example.org/r/{name}.json'
+fictcn view @studio/team-action
+fictcn add @studio/team-action
+```
+
+Define private endpoints in `fictcn.json` or the owning `package.json`. A project definition wins over the inherited entry with the same name. Use the literal environment reference in the config. Supply the token to the CLI process.
+
+```json
+{
+  "registries": {
+    "@studio": {
+      "url": "https://example.org/r/{style}/{name}.json",
+      "headers": { "Authorization": "Bearer ${STUDIO_TOKEN}" }
+    }
+  }
+}
+```
+
+You can also select an index URL with `registry`, or inspect a direct manifest with `fictcn view https://example.org/r/team-action.json`. Review third-party dependencies and file targets before installing. For local development use an absolute `file:` URL.
+
+## Read a GitHub registry
+
+Use `owner/repository#ref` for discovery and `owner/repository/item#ref` for an individual item. Replace the placeholders below with a repository containing a root `registry.json`. Private repositories can use `GH_TOKEN`, `GITHUB_TOKEN` or the authenticated GitHub CLI.
+
+```bash
+fictcn registry validate 'owner/repository#main'
+fictcn search 'owner/repository#main' --query action
+fictcn view 'owner/repository/team-action#main'
+```
+
+## Build a registry
+
+Save this file as `registry.json` in a directory with `team-action.tsx`. Add a Fict component to the source file. The CLI resolves file paths relative to the declaring registry file. You can split the catalog with an `include` array of relative registry file paths.
+
+```json
+{
+  "name": "studio",
+  "homepage": "https://example.org",
+  "items": [{
+    "name": "team-action",
+    "type": "registry:ui",
+    "registryDependencies": ["@fict/button"],
+    "files": [{ "type": "registry:ui", "path": "team-action.tsx" }]
+  }]
+}
+```
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function TeamAction() {
+  return <Button type="button">Join team</Button>
+}
+```
+
+```bash
+fictcn registry validate registry.json
+fictcn build registry.json --output public/r --dry-run
+fictcn build registry.json --output public/r
+```
+
+The output contains `registry.json`, `index.json` and a JSON manifest per item. Serve these files from your chosen endpoint. Check an item with `view` and a clean installation before sharing the URL. See the [CLI guide](/docs/cli) for updates and conflict handling.
