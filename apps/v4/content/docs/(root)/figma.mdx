@@ -1,0 +1,33 @@
+---
+title: Figma
+description: Match community shadcn/ui designs to a Fict preset, typography and semantic color tokens.
+---
+
+## Choose a community file
+
+The [upstream Figma directory](https://ui.shadcn.com/docs/figma) lists free and commercial resources. Examples from that directory include [shadcn/ui components by Sitsiilia Bergmann](https://www.figma.com/community/file/1342715840824755935) and the [Obra Community Edition](https://www.figma.com/community/file/1514746685758799870/). The designers maintain their own files. Check their terms and the style version before using a kit.
+
+## Share a design with developers
+
+Open [Create](/create) and choose a style, base color, palette, corner radius and icon family. Match the body and heading fonts. Save the resulting URL next to the Figma frame. A teammate can open the same preview, inspect the settings and copy the preset code.
+
+To compare an existing app with Sera, run these commands from its root with the [source CLI](/docs/installation).
+
+```bash
+fictcn preset resolve
+fictcn apply sera --dry-run
+```
+
+After reviewing the changes, apply the [theme](/docs/theming) or select individual parts. For example, `fictcn apply sera --only font` keeps the current palette and component style.
+
+## Map variables
+
+For a project using CSS variables, start with the semantic role of each swatch. Keep light and dark values paired.
+
+- Map the page surface and text to `bg-background` and `text-foreground`.
+- Map card fills and text to `bg-card` and `text-card-foreground`.
+- Use `bg-primary` and `text-primary-foreground` for primary actions. Check the hover, disabled and keyboard focus states in the [Button examples](/docs/components/fict/button).
+- Map the keyboard focus indicator to `ring-ring`. Compare its contrast against both the page and card backgrounds.
+- Compare corner treatments with the preset's `--radius` and the radius classes on each component.
+
+Inspect the values in the global stylesheet selected by [fictcn.json](/docs/fictcn-json). The [Typeset designer](/typeset) helps match paragraph spacing and line length in long text. Check narrow screens, [dark mode](/docs/dark-mode) and [right-to-left text](/docs/rtl) before handing off the design.

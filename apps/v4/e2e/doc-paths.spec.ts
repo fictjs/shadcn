@@ -95,3 +95,19 @@ test("the first project guide uses the installed block path and export", async (
   await expect(article).toContainText(statement)
   expect(await (await request.get("/docs/new.md")).text()).toContain(statement)
 })
+
+test("Fict resources and community designs link to the matching projects", async ({ page }) => {
+  await page.goto("/docs")
+  const article = page.locator("article")
+  await article.getByRole("link", { name: "project resources" }).click()
+  await expect(page).toHaveURL(/\/docs\/official$/)
+  await expect(article.getByRole("link", { name: "npm for @fictjs/shadcn" })).toHaveAttribute(
+    "href", "https://www.npmjs.com/package/@fictjs/shadcn",
+  )
+  await expect(article.getByRole("link", { name: "shadcn-ui/ui" })).toHaveAttribute("href", "https://github.com/shadcn-ui/ui")
+  await page.goto("/docs/theming")
+  await article.getByRole("link", { name: "Figma guide" }).click()
+  await expect(page).toHaveURL(/\/docs\/figma$/)
+  await expect(article.getByRole("link", { name: "Create", exact: true })).toHaveAttribute("href", "/create")
+  await expect(article.getByRole("link", { name: "upstream Figma directory" })).toHaveAttribute("href", "https://ui.shadcn.com/docs/figma")
+})
