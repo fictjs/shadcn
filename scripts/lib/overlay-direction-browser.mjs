@@ -11,6 +11,7 @@ export async function checkOverlayDirection(page, mount, example) {
   for (const [name, slot] of [['Write', 'dialog'], ['Files', 'sheet'], ['Check', 'alert-dialog']]) {
     await button(name).click()
     await expect(panel(slot)).toHaveCSS('direction', 'rtl')
+    await expect(panel(slot).locator('[data-slot=' + slot + '-header]')).toHaveCSS('text-align', 'start')
     if (name === 'Write') {
       await button('Tools').click()
       await expect(panel('popover')).toHaveAttribute('data-side', 'right')

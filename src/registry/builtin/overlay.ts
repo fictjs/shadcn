@@ -211,7 +211,7 @@ function DialogSurface(props: DialogContentProps) {
 
 export function DialogHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-left', 'cn-dialog-header', className)} {...rest} />
+  return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-start', 'cn-dialog-header', className)} {...rest} />
 }
 
 export function DialogFooter(props: JSX.IntrinsicElements['div'] & { showCloseButton?: boolean; closeLabel?: string }) {
@@ -341,7 +341,7 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
 
 export function AlertDialogHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-dialog-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-alert-dialog-header', className)} {...rest} />
+  return <div data-slot='alert-dialog-header' class={cn('flex flex-col space-y-2 text-center sm:text-start', 'cn-alert-dialog-header', className)} {...rest} />
 }
 
 export function AlertDialogFooter(props: JSX.IntrinsicElements['div']) {
@@ -683,7 +683,7 @@ function SheetSurface(props: SheetContentProps) {
 
 export function SheetHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-sheet-header', className)} {...rest} />
+  return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-start', 'cn-sheet-header', className)} {...rest} />
 }
 
 export function SheetFooter(props: JSX.IntrinsicElements['div']) {
