@@ -45,6 +45,7 @@ function checkPackageTypes() {
   write('require.cts', `import cli = require('@fictjs/shadcn')
     import mcp = require('@fictjs/shadcn/mcp')
     mcp.createServer({ cwd: '.' })
+    const connected: boolean = mcp.server.isConnected()
     const components: string[] = cli.listBuiltinComponentNames()
     const previews: string[] = cli.listBuiltinExampleNames()
     const view = cli.getBuiltinExample(previews[0])
@@ -261,6 +262,13 @@ async function prepareConsumer() {
     await assert.rejects(api.getRegistryItems(['not-in-the-registry'], { cwd }), api.RegistryItemNotFoundError)
   }
   await runInit(javascript ? { ...options, tsx: false } : options)
+  for (const mcp of [require('@fictjs/shadcn/mcp'), await import('@fictjs/shadcn/mcp')]) {
+    assert.equal(mcp.server.isConnected(), false)
+    const isolated = mcp.createServer({ cwd })
+    assert.notEqual(isolated, mcp.server)
+    await isolated.close()
+    assert.equal(mcp.server.isConnected(), false)
+  }
   await checkMcp(cwd)
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })

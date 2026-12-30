@@ -73,3 +73,6 @@ export function createServer(options: { cwd?: string } = {}): McpServer {
   }, () => response(checklist.join('\n')))
   return server
 }
+
+/** Single-transport entry. Importing it does not connect or read a project. */
+export const server = createServer()
