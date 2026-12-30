@@ -2,6 +2,7 @@ import { onDestroy, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 
 import { Button, buttonVariants } from '@/components/ui/button'
+import { CheckIcon, CopyIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 import { useHighlightedCode } from '@/lib/hooks/use-highlighted-code'
 
@@ -81,11 +82,7 @@ export function CodeBlockCopyButton(props: CopyProps) {
         onClick={copy}
         {...rest}
       >
-        {children ?? (
-          <svg aria-hidden='true' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
-            {copied() ? <path d='m5 12 4 4L19 6' /> : <><rect x='8' y='8' width='13' height='13' rx='2' /><path d='M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1' /></>}
-          </svg>
-        )}
+        {children ?? (copied() ? <CheckIcon size={14} /> : <CopyIcon size={14} />)}
       </Button>
       <span aria-live='polite' class='sr-only'>{copied() ? 'Copied' : ''}</span>
     </>

@@ -116,7 +116,7 @@ export const compositions = [
     files: [sourceFile('{{libDir}}/highlighter.ts', highlighterSource)],
   }),
   componentSource('code-block', 'Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback', codeBlockSource, {
-    registryDependencies: ['button', 'use-highlighted-code'],
+    registryDependencies: ['component-icons', 'button', 'use-highlighted-code'],
   }),
   componentSource('time-picker', 'Time input with native validation, minute and second precision', timePickerSource, {
     registryDependencies: ['input'],
