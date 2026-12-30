@@ -132,6 +132,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('marker')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'marker', previewName: 'marker-example' })).toContain("MarkerDrawer")
     expectCuratedFamily('message')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'message', previewName: 'message-example' })).toContain("<StructuredMessage />")
     expectCuratedFamily('message-scroller')
     expectCuratedFamily('questionnaire')
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'questionnaire', previewName: 'questionnaire-example' })).toContain("QuestionnaireCardQuestions")
@@ -1509,4 +1510,9 @@ it('uses the theme-provider building blocks in the live examples', () => {
 it('uses the icon building blocks in the live examples', () => {
   expectCuratedFamily('icon')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'icon', previewName: 'icon-demo' })).toContain("createIcon(Camera)")
+})
+
+it('uses the message-parts building blocks in the live examples', () => {
+  expectCuratedFamily('message-parts')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'message-parts', previewName: 'message-parts-demo' })).toContain("createMessageParts(message")
 })

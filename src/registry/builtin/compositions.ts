@@ -1,3 +1,4 @@
+import messagePartsSource from '../../../packages/message-parts/src/index.ts?raw'
 import iconSource from '../../../packages/icons/src/index.ts?raw'
 import themeProviderSource from '../../../packages/themes/src/index.tsx?raw'
 import themeBootstrapSource from '../../../packages/themes/src/bootstrap.ts?raw'
@@ -81,6 +82,9 @@ export const compositions = [
   }),
   componentSource('bubble', 'Message bubbles with alignment, reactions and slotted interactive content', bubbleSource, {
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
+  }),
+  componentSource('message-parts', 'Group typed message parts and render text, tools, files and custom data', messagePartsSource, {
+    path: '{{componentsDir}}/message-parts.ts',
   }),
   componentSource('message', 'Headings, authors, bodies and footers for both sides of a conversation', messageSource),
   componentSource('attachment', 'Attachment cards with file states, media, triggers and independent actions', attachmentSource, {

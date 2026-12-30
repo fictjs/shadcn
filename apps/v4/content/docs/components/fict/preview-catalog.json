@@ -712,7 +712,8 @@
     "message-header-footer",
     "message-attachment",
     "message-actions",
-    "message-pattern"
+    "message-pattern",
+    "message-example"
   ],
   "attachment": [
     "attachment-demo",
@@ -979,5 +980,8 @@
   ],
   "icon": [
     "icon-demo"
+  ],
+  "message-parts": [
+    "message-parts-demo"
   ]
 }

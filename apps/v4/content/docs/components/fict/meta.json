@@ -57,6 +57,7 @@
     "marker",
     "menubar",
     "message",
+    "message-parts",
     "message-scroller",
     "model-selector",
     "native-select",

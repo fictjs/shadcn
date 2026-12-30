@@ -230,6 +230,11 @@
     "description": "Headings, authors, bodies and footers for both sides of a conversation"
   },
   {
+    "name": "message-parts",
+    "type": "ui-component",
+    "description": "Group typed message parts and render text, tools, files and custom data"
+  },
+  {
     "name": "message-scroller",
     "type": "ui-component",
     "description": "Anchored transcript with history preservation and optional automatic following"

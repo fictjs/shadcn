@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-parts-demo",
+  "type": "registry:example",
+  "description": "Group typed message parts and render text, tools, files and custom data example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "message-parts"
+  ],
+  "files": [
+    {
+      "path": "src/examples/message-parts-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { createMessageParts, MessageParts, type MessagePartComponents } from '@/components/ui/message-parts'\nimport { Button } from '@/components/ui/button'\n\nconst message = {\n  role: 'assistant',\n  parts: [\n    { type: 'text', text: 'Your shipment will arrive on Friday.' },\n    { type: 'tool-shipping', text: 'Checked the delivery estimate.' },\n    { type: 'data-tracking', text: 'Tracking ID 0472' },\n  ],\n}\n\nconst components: MessagePartComponents<(typeof message.parts)[number], typeof message> = {\n  text: ({ part }) => <p>{part.text}</p>,\n  tools: { shipping: ({ part }) => <span class=\"text-xs text-muted-foreground\">{part.text}</span> },\n  dataTypes: { tracking: ({ part }) => <code class=\"font-mono text-xs\">{part.text}</code> },\n}\n\nexport default function MessagePartsDemoExample() {\n  let protocol = $state(false)\n  const parts = () => createMessageParts(message, { order: protocol ? 'protocol' : 'role' })\n  return (\n    <section class=\"grid w-full max-w-md gap-3 rounded-lg border p-4\">\n      <div aria-live=\"polite\" class=\"grid gap-2 text-sm\">\n        <MessageParts parts={parts()} components={components} />\n      </div>\n      <Button variant=\"outline\" aria-pressed={protocol} onClick={() => { protocol = !protocol }}>\n        {protocol ? 'Use display order' : 'Use original order'}\n      </Button>\n    </section>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

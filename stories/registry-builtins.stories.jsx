@@ -209,6 +209,7 @@ import * as ComponentModuleMarkdown from './generated/runtime/src/components/ui/
 import * as ComponentModuleMarker from './generated/runtime/src/components/ui/marker.tsx'
 import * as ComponentModuleMenubar from './generated/runtime/src/components/ui/menubar.tsx'
 import * as ComponentModuleMessage from './generated/runtime/src/components/ui/message.tsx'
+import * as ComponentModuleMessageParts from './generated/runtime/src/components/ui/message-parts.ts'
 import * as ComponentModuleMessageScroller from './generated/runtime/src/components/ui/message-scroller.tsx'
 import * as ComponentModuleNativeSelect from './generated/runtime/src/components/ui/native-select.tsx'
 import * as ComponentModuleNavigationMenu from './generated/runtime/src/components/ui/navigation-menu.tsx'
@@ -333,6 +334,7 @@ const liveModules = {
     'markdown': ComponentModuleMarkdown,
     'marker': ComponentModuleMarker,
     'menubar': ComponentModuleMenubar,
+    'message-parts': ComponentModuleMessageParts,
     'message-scroller': ComponentModuleMessageScroller,
     'message': ComponentModuleMessage,
     'native-select': ComponentModuleNativeSelect,
@@ -604,6 +606,7 @@ export const ComponentMarkdown = createRegistryStory('component', 'markdown')
 export const ComponentMarker = createRegistryStory('component', 'marker')
 export const ComponentMenubar = createRegistryStory('component', 'menubar')
 export const ComponentMessage = createRegistryStory('component', 'message')
+export const ComponentMessageParts = createRegistryStory('component', 'message-parts')
 export const ComponentMessageScroller = createRegistryStory('component', 'message-scroller')
 export const ComponentNativeSelect = createRegistryStory('component', 'native-select')
 export const ComponentNavigationMenu = createRegistryStory('component', 'navigation-menu')
@@ -888,6 +891,7 @@ export const __namedExportsOrder = [
   'ComponentMarker',
   'ComponentMenubar',
   'ComponentMessage',
+  'ComponentMessageParts',
   'ComponentMessageScroller',
   'ComponentNativeSelect',
   'ComponentNavigationMenu',
