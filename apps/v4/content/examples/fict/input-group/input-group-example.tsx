@@ -597,7 +597,7 @@ function InputGroupTextareaExamples() {
               placeholder="Share your thoughts..."
               class="min-h-[120px]"
             />
-            <InputGroupAddon align="block-end">
+            <InputGroupAddon align="block-end" class="flex-wrap">
               <InputGroupButton variant="ghost" class="ml-auto" size="sm">
                 Cancel
               </InputGroupButton>
