@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
-    "empty"
+    "empty",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/empty-outline.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'\n\nfunction CloudIcon() { return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17.5 19H6a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 9.5a4.8 4.8 0 0 1-.5 9.5Z\" /></svg> }\nexport default function EmptyOutlineExample() { return <Empty><EmptyHeader><EmptyMedia><CloudIcon /></EmptyMedia><EmptyTitle>Cloud Storage Empty</EmptyTitle><EmptyDescription>Upload files to your cloud storage to access them anywhere.</EmptyDescription></EmptyHeader><EmptyAction><Button size=\"sm\" variant=\"outline\">Upload Files</Button></EmptyAction></Empty> }\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'\nimport { CloudIcon } from '@/lib/example-icons'\n\nexport default function EmptyOutlineExample() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <CloudIcon />\n        </EmptyMedia>\n        <EmptyTitle>Cloud Storage Empty</EmptyTitle>\n        <EmptyDescription>Upload files to your cloud storage to access them anywhere.</EmptyDescription>\n      </EmptyHeader>\n      <EmptyAction>\n        <Button size=\"sm\" variant=\"outline\">\n          Upload Files\n        </Button>\n      </EmptyAction>\n    </Empty>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/empty-outline.tsx"
     }

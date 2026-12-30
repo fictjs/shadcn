@@ -5,6 +5,7 @@
   "description": "Empty-state layout primitives example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "component-icons",
     "empty",
     "input-group",
     "kbd"
@@ -12,7 +13,7 @@
   "files": [
     {
       "path": "src/examples/empty-input-group.tsx",
-      "content": "import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default function EmptyInputGroupExample() { return <Empty><EmptyHeader><EmptyTitle>404 - Not Found</EmptyTitle><EmptyDescription>The page you're looking for doesn't exist. Try searching for what you need below.</EmptyDescription></EmptyHeader><EmptyContent><InputGroup><InputGroupInput type=\"search\" aria-label=\"Search pages\" placeholder=\"Try searching for pages...\" /><InputGroupAddon><Kbd>/</Kbd></InputGroupAddon></InputGroup><p>Need help? <a href=\"#support\">Contact support</a></p></EmptyContent></Empty> }\n",
+      "content": "import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Kbd } from '@/components/ui/kbd'\nimport { SearchIcon } from '@/lib/component-icons'\n\nexport default function EmptyInputGroupExample() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <EmptyTitle>404 - Not Found</EmptyTitle>\n        <EmptyDescription>\n          The page you're looking for doesn't exist. Try searching for what you need below.\n        </EmptyDescription>\n      </EmptyHeader>\n      <EmptyContent>\n        <InputGroup class=\"sm:w-3/4\">\n          <InputGroupInput type=\"search\" aria-label=\"Search pages\" placeholder=\"Try searching for pages...\" />\n          <InputGroupAddon>\n            <SearchIcon />\n          </InputGroupAddon>\n          <InputGroupAddon align=\"inline-end\">\n            <Kbd>/</Kbd>\n          </InputGroupAddon>\n        </InputGroup>\n        <EmptyDescription>\n          Need help? <a href=\"#support\">Contact support</a>\n        </EmptyDescription>\n      </EmptyContent>\n    </Empty>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/empty-input-group.tsx"
     }

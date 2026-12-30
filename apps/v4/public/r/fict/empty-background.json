@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "button",
-    "empty"
+    "empty",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/empty-background.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'\n\nfunction BellIcon() { return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\" /></svg> }\nexport default function EmptyBackgroundExample() { return <Empty class=\"bg-muted/50\"><EmptyHeader><EmptyMedia><BellIcon /></EmptyMedia><EmptyTitle>No Notifications</EmptyTitle><EmptyDescription>You're all caught up. New notifications will appear here.</EmptyDescription></EmptyHeader><EmptyAction><Button variant=\"outline\">Refresh</Button></EmptyAction></Empty> }\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'\nimport { ExampleBellIcon, RefreshCcwIcon } from '@/lib/example-icons'\n\nexport default function EmptyBackgroundExample() {\n  return (\n    <Empty class=\"h-full bg-muted/30\">\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <ExampleBellIcon />\n        </EmptyMedia>\n        <EmptyTitle>No Notifications</EmptyTitle>\n        <EmptyDescription class=\"max-w-xs text-pretty\">\n          You're all caught up. New notifications will appear here.\n        </EmptyDescription>\n      </EmptyHeader>\n      <EmptyAction>\n        <Button variant=\"outline\">\n          <RefreshCcwIcon />\n          Refresh\n        </Button>\n      </EmptyAction>\n    </Empty>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/empty-background.tsx"
     }

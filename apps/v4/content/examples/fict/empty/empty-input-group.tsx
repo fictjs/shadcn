@@ -1,5 +1,31 @@
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Kbd } from '@/components/ui/kbd'
+import { SearchIcon } from '@/lib/component-icons'
 
-export default function EmptyInputGroupExample() { return <Empty><EmptyHeader><EmptyTitle>404 - Not Found</EmptyTitle><EmptyDescription>The page you're looking for doesn't exist. Try searching for what you need below.</EmptyDescription></EmptyHeader><EmptyContent><InputGroup><InputGroupInput type="search" aria-label="Search pages" placeholder="Try searching for pages..." /><InputGroupAddon><Kbd>/</Kbd></InputGroupAddon></InputGroup><p>Need help? <a href="#support">Contact support</a></p></EmptyContent></Empty> }
+export default function EmptyInputGroupExample() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>404 - Not Found</EmptyTitle>
+        <EmptyDescription>
+          The page you're looking for doesn't exist. Try searching for what you need below.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <InputGroup class="sm:w-3/4">
+          <InputGroupInput type="search" aria-label="Search pages" placeholder="Try searching for pages..." />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <Kbd>/</Kbd>
+          </InputGroupAddon>
+        </InputGroup>
+        <EmptyDescription>
+          Need help? <a href="#support">Contact support</a>
+        </EmptyDescription>
+      </EmptyContent>
+    </Empty>
+  )
+}
