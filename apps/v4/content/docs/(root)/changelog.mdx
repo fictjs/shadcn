@@ -11,6 +11,8 @@ The next version adds a [design editor](/create) with portable presets, a [Types
 
 Try the local CLI from a built checkout when following the [CLI](/docs/cli), [monorepo](/docs/monorepo) or [MCP](/docs/mcp) guides. The [registry guide](/docs/registry) covers creating, inspecting and distributing your own sources.
 
+The [Input OTP](/docs/components/fict/input-otp) `id` now points to the first character input so a label can focus the control. If a selector or test needs the wrapper, pass `containerId` on `InputOTP`. Keep the two IDs distinct.
+
 The [mobile helpers](/docs/components/fict/is-mobile) and [useIsMobile](/docs/components/fict/use-mobile) now both treat 768px as desktop. Pass `(max-width: 768px)` explicitly to retain the previous inclusive boundary of `isMobile` and `subscribeIsMobile`.
 
 ## 0.6.0 (2026-12-29)
