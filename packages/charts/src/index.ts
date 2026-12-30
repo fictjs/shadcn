@@ -156,8 +156,16 @@ function makeChart(props: ChartPlotProps, id: string) {
           'aria-label': description(group.datum),
           role: props.onSelect ? 'button' : 'img',
           tabIndex: interaction || props.tooltip || props.onSelect || props.onActiveChange ? 0 : undefined,
-          onPointerEnter: () => highlight(group),
-          onPointerLeave: () => highlight(null),
+          // Scrolling to a focused point can fire pointerenter on a different
+          // point under a stationary mouse. Only take over on actual input.
+          onPointerMove: () => highlight(group),
+          onPointerDown: () => highlight(group),
+          onPointerLeave(event: PointerEvent) {
+            const node = event.currentTarget as SVGGElement
+            if (node.ownerDocument.activeElement !== node && untrack(active)?.datum.index === group.datum.index) {
+              highlight(null)
+            }
+          },
           onFocus: () => highlight(group),
           onBlur: () => highlight(null),
           onClick: () => props.onSelect?.(group.datum),
