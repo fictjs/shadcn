@@ -3,17 +3,15 @@
   "name": "menubar-icons",
   "type": "registry:example",
   "description": "Menubar wrappers example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "icon",
+    "example-icons",
     "menubar"
   ],
   "files": [
     {
       "path": "src/examples/menubar-icons.tsx",
-      "content": "import { CircleHelp, File, Folder, Save, Settings, Trash2 } from 'lucide'\nimport { Icon as LucideIcon } from '@/components/ui/icon'\nimport { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'\n\nconst icons = { File, Folder, Save, Settings, Help: CircleHelp, Trash: Trash2 }\n\nfunction Icon(props: { name: keyof typeof icons }) {\n  return <LucideIcon icon={icons[props.name]} size={16} />\n}\n\nexport default function MenubarIconsExample() {\n  return (\n    <Menubar class=\"w-72\"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem><Icon name=\"File\" />New File <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem><MenubarItem><Icon name=\"Folder\" />Open Folder</MenubarItem><MenubarSeparator /><MenubarItem><Icon name=\"Save\" />Save <MenubarShortcut>⌘S</MenubarShortcut></MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>More</MenubarTrigger><MenubarContent><MenubarItem><Icon name=\"Settings\" />Settings</MenubarItem><MenubarItem><Icon name=\"Help\" />Help</MenubarItem><MenubarSeparator /><MenubarItem variant=\"destructive\"><Icon name=\"Trash\" />Delete</MenubarItem></MenubarContent></MenubarMenu></Menubar>\n  )\n}\n",
+      "content": "import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'\nimport {\n  HelpCircleIcon,\n  FileIcon,\n  FolderIcon,\n  SaveIcon,\n  SettingsIcon,\n  TrashIcon,\n} from '@/lib/example-icons'\n\nexport default function MenubarIconsExample() {\n  return (\n    <Menubar class=\"w-72\">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem><FileIcon size={16} />New File <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>\n          <MenubarItem><FolderIcon size={16} />Open Folder</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem><SaveIcon size={16} />Save <MenubarShortcut>⌘S</MenubarShortcut></MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>More</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem><SettingsIcon size={16} />Settings</MenubarItem>\n          <MenubarItem><HelpCircleIcon size={16} />Help</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem variant=\"destructive\"><TrashIcon size={16} />Delete</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/menubar-icons.tsx"
     }

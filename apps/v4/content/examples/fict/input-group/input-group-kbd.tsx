@@ -1,14 +1,13 @@
-import { Search as SearchIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Kbd } from '@/components/ui/kbd'
+import { SearchIcon } from '@/lib/component-icons'
 
 export default function InputGroupKbdExample() {
   return (
     <InputGroup class="max-w-sm">
       <InputGroupInput placeholder="Search..." />
       <InputGroupAddon>
-        <Icon icon={SearchIcon} />
+        <SearchIcon />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
         <Kbd>⌘K</Kbd>

@@ -35,7 +35,9 @@ export async function checkGalleryInputs(page, mount) {
 
   await mount('input-group-button')
   const copy = page.getByRole('button', { name: 'Copy', exact: true })
+  await expect(copy.locator('svg')).toHaveAttribute('data-icon-name', 'CopyIcon')
   await copy.click()
+  await expect(copy.locator('svg')).toHaveAttribute('data-icon-name', 'CheckIcon')
   await expect(page.getByRole('status')).toHaveText('Copied')
   expect(await page.evaluate(() => globalThis.navigator.clipboard.readText())).toBe(
     await page.getByLabel('Profile URL').inputValue(),

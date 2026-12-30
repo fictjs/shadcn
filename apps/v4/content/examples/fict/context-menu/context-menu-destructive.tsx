@@ -1,5 +1,3 @@
-import { Pencil as PencilIcon, Share as ShareIcon, Trash as TrashIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -8,6 +6,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
+import { PencilIcon, ShareIcon, TrashIcon } from '@/lib/example-icons'
 
 export default function ContextMenuDestructiveExample() {
   return (
@@ -19,18 +18,18 @@ export default function ContextMenuDestructiveExample() {
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            <Icon icon={PencilIcon} />
+            <PencilIcon />
             Edit
           </ContextMenuItem>
           <ContextMenuItem>
-            <Icon icon={ShareIcon} />
+            <ShareIcon />
             Share
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
-            <Icon icon={TrashIcon} />
+            <TrashIcon />
             Delete
           </ContextMenuItem>
         </ContextMenuGroup>

@@ -1,15 +1,34 @@
-import { CircleHelp, File, Folder, Save, Settings, Trash2 } from 'lucide'
-import { Icon as LucideIcon } from '@/components/ui/icon'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'
-
-const icons = { File, Folder, Save, Settings, Help: CircleHelp, Trash: Trash2 }
-
-function Icon(props: { name: keyof typeof icons }) {
-  return <LucideIcon icon={icons[props.name]} size={16} />
-}
+import {
+  HelpCircleIcon,
+  FileIcon,
+  FolderIcon,
+  SaveIcon,
+  SettingsIcon,
+  TrashIcon,
+} from '@/lib/example-icons'
 
 export default function MenubarIconsExample() {
   return (
-    <Menubar class="w-72"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem><Icon name="File" />New File <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem><MenubarItem><Icon name="Folder" />Open Folder</MenubarItem><MenubarSeparator /><MenubarItem><Icon name="Save" />Save <MenubarShortcut>⌘S</MenubarShortcut></MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>More</MenubarTrigger><MenubarContent><MenubarItem><Icon name="Settings" />Settings</MenubarItem><MenubarItem><Icon name="Help" />Help</MenubarItem><MenubarSeparator /><MenubarItem variant="destructive"><Icon name="Trash" />Delete</MenubarItem></MenubarContent></MenubarMenu></Menubar>
+    <Menubar class="w-72">
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem><FileIcon size={16} />New File <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+          <MenubarItem><FolderIcon size={16} />Open Folder</MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem><SaveIcon size={16} />Save <MenubarShortcut>⌘S</MenubarShortcut></MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>More</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem><SettingsIcon size={16} />Settings</MenubarItem>
+          <MenubarItem><HelpCircleIcon size={16} />Help</MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem variant="destructive"><TrashIcon size={16} />Delete</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
   )
 }

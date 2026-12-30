@@ -1,19 +1,13 @@
 import { useClipboard } from '@fictjs/hooks'
 import { $state } from 'fict'
 import {
-  Code as CodeIcon,
-  Copy as CopyIcon,
-  CornerDownLeft as CornerDownLeftIcon,
-  RefreshCw as RefreshCwIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
-import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupText,
   InputGroupTextarea,
 } from '@/components/ui/input-group'
+import { CodeIcon, CopyIcon, CornerDownLeftIcon, RefreshCwIcon } from '@/lib/example-icons'
 
 export default function InputGroupTextareaExample() {
   const clipboard = useClipboard({ copiedDuring: 2000 })
@@ -51,19 +45,19 @@ export default function InputGroupTextareaExample() {
         <InputGroupAddon align="block-end" class="border-t">
           <InputGroupText>{position}</InputGroupText>
           <InputGroupButton size="sm" class="ml-auto" variant="default">
-            Run <Icon icon={CornerDownLeftIcon} />
+            Run <CornerDownLeftIcon />
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="block-start" class="border-b">
           <InputGroupText class="font-mono font-medium">
-            <Icon icon={CodeIcon} />
+            <CodeIcon />
             script.js
           </InputGroupText>
           <InputGroupButton class="ml-auto" size="icon-xs" aria-label="Reset editor" onClick={reset}>
-            <Icon icon={RefreshCwIcon} />
+            <RefreshCwIcon />
           </InputGroupButton>
           <InputGroupButton variant="ghost" size="icon-xs" aria-label="Copy code" onClick={copy} disabled={!code}>
-            <Icon icon={CopyIcon} />
+            <CopyIcon />
           </InputGroupButton>
           <span role="status" class="sr-only">{failed ? 'Copy failed' : clipboard.copied() && code === clipboard.text() ? 'Copied' : ''}</span>
         </InputGroupAddon>

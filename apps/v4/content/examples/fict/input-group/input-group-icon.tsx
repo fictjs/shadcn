@@ -1,13 +1,12 @@
-import {
-  Check as CheckIcon,
-  CreditCard as CreditCardIcon,
-  Info as InfoIcon,
-  Mail as MailIcon,
-  Search as SearchIcon,
-  Star as StarIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import {
+  CheckIcon,
+  CreditCardIcon,
+  InfoIcon,
+  MailIcon,
+  SearchIcon,
+  StarIcon,
+} from '@/lib/example-icons'
 
 export default function InputGroupIconExample() {
   return (
@@ -15,29 +14,29 @@ export default function InputGroupIconExample() {
       <InputGroup>
         <InputGroupInput placeholder="Search..." />
         <InputGroupAddon>
-          <Icon icon={SearchIcon} />
+          <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
         <InputGroupInput type="email" placeholder="Enter your email" />
         <InputGroupAddon>
-          <Icon icon={MailIcon} />
+          <MailIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
         <InputGroupInput placeholder="Card number" />
         <InputGroupAddon>
-          <Icon icon={CreditCardIcon} />
+          <CreditCardIcon />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <Icon icon={CheckIcon} />
+          <CheckIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
         <InputGroupInput placeholder="Card number" />
         <InputGroupAddon align="inline-end">
-          <Icon icon={StarIcon} />
-          <Icon icon={InfoIcon} />
+          <StarIcon />
+          <InfoIcon />
         </InputGroupAddon>
       </InputGroup>
     </div>

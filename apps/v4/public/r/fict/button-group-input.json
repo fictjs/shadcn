@@ -3,19 +3,17 @@
   "name": "button-group-input",
   "type": "registry:example",
   "description": "Button grouping container with orientation support example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
     "button-group",
-    "icon",
+    "component-icons",
     "input"
   ],
   "files": [
     {
       "path": "src/examples/button-group-input.tsx",
-      "content": "import { Search as SearchIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Input } from '@/components/ui/input'\n\nexport default function ButtonGroupInputExample() {\n  return (\n    <ButtonGroup>\n      <Input placeholder=\"Search...\" />\n      <Button variant=\"outline\" aria-label=\"Search\">\n        <Icon icon={SearchIcon} />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Input } from '@/components/ui/input'\nimport { SearchIcon } from '@/lib/component-icons'\n\nexport default function ButtonGroupInputExample() {\n  return (\n    <ButtonGroup>\n      <Input placeholder=\"Search...\" />\n      <Button variant=\"outline\" aria-label=\"Search\">\n        <SearchIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-group-input.tsx"
     }

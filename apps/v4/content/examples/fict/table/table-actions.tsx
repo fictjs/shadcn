@@ -1,14 +1,9 @@
-import { Ellipsis } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { MoreHorizontalIcon } from '@/lib/component-icons'
 
 const products = [['Wireless Mouse', '$29.99'], ['Mechanical Keyboard', '$129.99'], ['USB-C Hub', '$49.99']] as const
-
-function MoreIcon() {
-  return <Icon icon={Ellipsis} size={16} />
-}
 
 export default function TableActionsExample() {
   return (
@@ -19,7 +14,7 @@ export default function TableActionsExample() {
           <TableCell class="font-medium">{product}</TableCell><TableCell>{price}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" class="size-8" aria-label={`Open menu for ${product}`}><MoreIcon /></Button></DropdownMenuTrigger>
+              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" class="size-8" aria-label={`Open menu for ${product}`}><MoreHorizontalIcon size={16} /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end"><DropdownMenuItem>Edit</DropdownMenuItem><DropdownMenuItem>Duplicate</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem class="text-destructive">Delete</DropdownMenuItem></DropdownMenuContent>
             </DropdownMenu>
           </TableCell>

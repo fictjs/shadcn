@@ -3,18 +3,16 @@
   "name": "input-group-spinner",
   "type": "registry:example",
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "icon",
+    "example-icons",
     "input-group",
     "spinner"
   ],
   "files": [
     {
       "path": "src/examples/input-group-spinner.tsx",
-      "content": "import { Loader as LoaderIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from '@/components/ui/input-group'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function InputGroupSpinnerExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <InputGroup>\n        <InputGroupInput placeholder=\"Searching...\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Processing...\" />\n        <InputGroupAddon>\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Saving changes...\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText>Saving...</InputGroupText>\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Refreshing data...\" />\n        <InputGroupAddon>\n          <Icon icon={LoaderIcon} class=\"animate-spin\" />\n        </InputGroupAddon>\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText class=\"text-muted-foreground\">Please wait...</InputGroupText>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
+      "content": "import {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from '@/components/ui/input-group'\nimport { Spinner } from '@/components/ui/spinner'\nimport { LoaderIcon } from '@/lib/example-icons'\n\nexport default function InputGroupSpinnerExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <InputGroup>\n        <InputGroupInput placeholder=\"Searching...\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Processing...\" />\n        <InputGroupAddon>\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Saving changes...\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText>Saving...</InputGroupText>\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Refreshing data...\" />\n        <InputGroupAddon>\n          <LoaderIcon class=\"animate-spin\" />\n        </InputGroupAddon>\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText class=\"text-muted-foreground\">Please wait...</InputGroupText>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/input-group-spinner.tsx"
     }

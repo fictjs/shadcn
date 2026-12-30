@@ -1,5 +1,3 @@
-import { ChevronDown as ChevronDownIcon, Ellipsis as EllipsisIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +10,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group'
+import { ChevronDownIcon, MoreHorizontalIcon } from '@/lib/component-icons'
 
 export default function InputGroupDropdownExample() {
   return (
@@ -22,7 +21,7 @@ export default function InputGroupDropdownExample() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <InputGroupButton variant="ghost" aria-label="More" size="icon-xs">
-                <Icon icon={EllipsisIcon} />
+                <MoreHorizontalIcon />
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -39,7 +38,7 @@ export default function InputGroupDropdownExample() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <InputGroupButton variant="ghost" class="pr-1.5! text-xs">
-                Search In... <Icon icon={ChevronDownIcon} data-icon="inline-end" />
+                Search In... <ChevronDownIcon data-icon="inline-end" />
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="[--radius:0.95rem]">

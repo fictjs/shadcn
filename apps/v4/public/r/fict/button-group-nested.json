@@ -3,20 +3,18 @@
   "name": "button-group-nested",
   "type": "registry:example",
   "description": "Button grouping container with orientation support example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
     "button-group",
-    "icon",
+    "example-icons",
     "input-group",
     "tooltip"
   ],
   "files": [
     {
       "path": "src/examples/button-group-nested.tsx",
-      "content": "import { AudioLines as AudioLinesIcon, Plus as PlusIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function ButtonGroupNestedExample() {\n  return (\n    <TooltipProvider>\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon\" aria-label=\"Add attachment\">\n            <Icon icon={PlusIcon} />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <InputGroup>\n            <InputGroupInput placeholder=\"Send a message...\" />\n            <InputGroupAddon align=\"inline-end\">\n              <Tooltip>\n                <TooltipTrigger asChild>\n                  <InputGroupButton aria-label=\"Voice Mode\">\n                    <Icon icon={AudioLinesIcon} />\n                  </InputGroupButton>\n                </TooltipTrigger>\n                <TooltipContent>Voice Mode</TooltipContent>\n              </Tooltip>\n            </InputGroupAddon>\n          </InputGroup>\n        </ButtonGroup>\n      </ButtonGroup>\n    </TooltipProvider>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\nimport { AudioLinesIcon, PlusIcon } from '@/lib/example-icons'\n\nexport default function ButtonGroupNestedExample() {\n  return (\n    <TooltipProvider>\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon\" aria-label=\"Add attachment\">\n            <PlusIcon />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <InputGroup>\n            <InputGroupInput placeholder=\"Send a message...\" />\n            <InputGroupAddon align=\"inline-end\">\n              <Tooltip>\n                <TooltipTrigger asChild>\n                  <InputGroupButton aria-label=\"Voice Mode\">\n                    <AudioLinesIcon />\n                  </InputGroupButton>\n                </TooltipTrigger>\n                <TooltipContent>Voice Mode</TooltipContent>\n              </Tooltip>\n            </InputGroupAddon>\n          </InputGroup>\n        </ButtonGroup>\n      </ButtonGroup>\n    </TooltipProvider>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-group-nested.tsx"
     }

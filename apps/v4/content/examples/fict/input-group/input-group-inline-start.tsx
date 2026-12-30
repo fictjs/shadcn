@@ -1,7 +1,6 @@
-import { Search as SearchIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { SearchIcon } from '@/lib/component-icons'
 
 export default function InputGroupInlineStartExample() {
   return (
@@ -10,7 +9,7 @@ export default function InputGroupInlineStartExample() {
       <InputGroup>
         <InputGroupInput id="inline-start-input" placeholder="Search..." />
         <InputGroupAddon align="inline-start">
-          <Icon icon={SearchIcon} />
+          <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
       <FieldDescription>Icon positioned at the start.</FieldDescription>

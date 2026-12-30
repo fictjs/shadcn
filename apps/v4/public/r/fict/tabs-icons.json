@@ -3,17 +3,15 @@
   "name": "tabs-icons",
   "type": "registry:example",
   "description": "Tabs wrappers example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "icon",
+    "example-icons",
     "tabs"
   ],
   "files": [
     {
       "path": "src/examples/tabs-icons.tsx",
-      "content": "import { AppWindow, Code } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nfunction AppWindowIcon() {\n  return <Icon icon={AppWindow} size={16} />\n}\n\nfunction CodeIcon() {\n  return <Icon icon={Code} size={16} />\n}\n\nexport default function TabsIconsExample() {\n  return (\n    <Tabs defaultValue=\"preview\">\n      <TabsList>\n        <TabsTrigger value=\"preview\"><AppWindowIcon />Preview</TabsTrigger>\n        <TabsTrigger value=\"code\"><CodeIcon />Code</TabsTrigger>\n      </TabsList>\n    </Tabs>\n  )\n}\n",
+      "content": "import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'\nimport { AppWindowIcon, CodeIcon } from '@/lib/example-icons'\n\nexport default function TabsIconsExample() {\n  return (\n    <Tabs defaultValue=\"preview\">\n      <TabsList>\n        <TabsTrigger value=\"preview\"><AppWindowIcon size={16} />Preview</TabsTrigger>\n        <TabsTrigger value=\"code\"><CodeIcon size={16} />Code</TabsTrigger>\n      </TabsList>\n    </Tabs>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/tabs-icons.tsx"
     }

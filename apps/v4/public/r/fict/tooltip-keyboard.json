@@ -3,19 +3,17 @@
   "name": "tooltip-keyboard",
   "type": "registry:example",
   "description": "Tooltip primitive wrappers example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
-    "icon",
+    "example-icons",
     "kbd",
     "tooltip"
   ],
   "files": [
     {
       "path": "src/examples/tooltip-keyboard.tsx",
-      "content": "import { Save } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\nimport { Kbd } from '@/components/ui/kbd'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nfunction SaveIcon() {\n  return <Icon icon={Save} size={16} />\n}\n\nexport default function TooltipKeyboardExample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild><Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Save changes\"><SaveIcon /></Button></TooltipTrigger>\n        <TooltipContent class=\"pr-1.5\"><div class=\"flex items-center gap-2\">Save Changes <Kbd>S</Kbd></div></TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Kbd } from '@/components/ui/kbd'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\nimport { SaveIcon } from '@/lib/example-icons'\n\nexport default function TooltipKeyboardExample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild><Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Save changes\"><SaveIcon size={16} /></Button></TooltipTrigger>\n        <TooltipContent class=\"pr-1.5\"><div class=\"flex items-center gap-2\">Save Changes <Kbd>S</Kbd></div></TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/tooltip-keyboard.tsx"
     }

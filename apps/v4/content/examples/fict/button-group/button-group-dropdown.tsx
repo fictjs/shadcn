@@ -1,14 +1,3 @@
-import {
-  AlertTriangle as AlertTriangleIcon,
-  Check as CheckIcon,
-  ChevronDown as ChevronDownIcon,
-  Copy as CopyIcon,
-  Share as ShareIcon,
-  Trash as TrashIcon,
-  UserRoundX as UserRoundXIcon,
-  VolumeOff as VolumeOffIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import {
@@ -18,6 +7,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import {
+  AlertTriangleIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CopyIcon,
+  ShareIcon,
+  TrashIcon,
+  UserRoundXIcon,
+  VolumeOffIcon,
+} from '@/lib/example-icons'
 
 export default function ButtonGroupDropdownExample() {
   return (
@@ -26,37 +25,37 @@ export default function ButtonGroupDropdownExample() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" class="pl-2!" aria-label="Follow options">
-            <Icon icon={ChevronDownIcon} />
+            <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" class="w-44">
             <DropdownMenuItem>
-              <Icon icon={VolumeOffIcon} />
+              <VolumeOffIcon />
               Mute Conversation
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={CheckIcon} />
+              <CheckIcon />
               Mark as Read
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={AlertTriangleIcon} />
+              <AlertTriangleIcon />
               Report Conversation
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={UserRoundXIcon} />
+              <UserRoundXIcon />
               Block User
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={ShareIcon} />
+              <ShareIcon />
               Share Conversation
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={CopyIcon} />
+              <CopyIcon />
               Copy Conversation
             </DropdownMenuItem>
           <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive">
-              <Icon icon={TrashIcon} />
+              <TrashIcon />
               Delete Conversation
             </DropdownMenuItem>
         </DropdownMenuContent>

@@ -1,13 +1,12 @@
-import { Search as SearchIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { SearchIcon } from '@/lib/component-icons'
 
 export default function InputGroupDemoExample() {
   return (
     <InputGroup class="max-w-xs">
       <InputGroupInput placeholder="Search..." />
       <InputGroupAddon>
-        <Icon icon={SearchIcon} />
+        <SearchIcon />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
     </InputGroup>

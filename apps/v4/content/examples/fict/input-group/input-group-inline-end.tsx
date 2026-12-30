@@ -1,7 +1,6 @@
-import { EyeOff as EyeOffIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { EyeOffIcon } from '@/lib/example-icons'
 
 export default function InputGroupInlineEndExample() {
   return (
@@ -10,7 +9,7 @@ export default function InputGroupInlineEndExample() {
       <InputGroup>
         <InputGroupInput id="inline-end-input" type="password" placeholder="Enter password" />
         <InputGroupAddon align="inline-end">
-          <Icon icon={EyeOffIcon} />
+          <EyeOffIcon />
         </InputGroupAddon>
       </InputGroup>
       <FieldDescription>Icon positioned at the end.</FieldDescription>

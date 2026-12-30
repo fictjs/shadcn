@@ -3,18 +3,16 @@
   "name": "button-group-split",
   "type": "registry:example",
   "description": "Button grouping container with orientation support example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
     "button-group",
-    "icon"
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/button-group-split.tsx",
-      "content": "import { Plus as PlusIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group'\n\nexport default function ButtonGroupSplitExample() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\">Button</Button>\n      <ButtonGroupSeparator />\n      <Button size=\"icon\" variant=\"secondary\" aria-label=\"Add\">\n        <Icon icon={PlusIcon} />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group'\nimport { PlusIcon } from '@/lib/example-icons'\n\nexport default function ButtonGroupSplitExample() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\">Button</Button>\n      <ButtonGroupSeparator />\n      <Button size=\"icon\" variant=\"secondary\" aria-label=\"Add\">\n        <PlusIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-group-split.tsx"
     }

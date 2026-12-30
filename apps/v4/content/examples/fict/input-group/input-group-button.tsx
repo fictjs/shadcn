@@ -1,7 +1,5 @@
 import { useClipboard } from '@fictjs/hooks'
 import { $state } from 'fict'
-import { Check, Copy, Info, Star } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import {
   InputGroup,
   InputGroupAddon,
@@ -9,6 +7,7 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { CheckIcon, CopyIcon, InfoIcon, StarIcon } from '@/lib/example-icons'
 
 const address = 'https://x.com/shadcn'
 
@@ -26,7 +25,7 @@ export default function InputGroupButtonExample() {
         <InputGroupInput value={address} readOnly aria-label="Profile URL" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton aria-label="Copy" size="icon-xs" onClick={copy}>
-            <Icon icon={clipboard.copied() ? Check : Copy} />
+            {clipboard.copied() ? <CheckIcon /> : <CopyIcon />}
           </InputGroupButton>
           <span class="sr-only" role="status">{failed ? 'Copy failed' : clipboard.copied() ? 'Copied' : ''}</span>
         </InputGroupAddon>
@@ -36,7 +35,7 @@ export default function InputGroupButtonExample() {
           <Popover>
             <PopoverTrigger asChild>
               <InputGroupButton aria-label="Connection info" size="icon-xs" variant="secondary">
-                <Icon icon={Info} />
+                <InfoIcon />
               </InputGroupButton>
             </PopoverTrigger>
             <PopoverContent align="start" class="flex flex-col gap-1 rounded-xl text-sm">
@@ -54,7 +53,7 @@ export default function InputGroupButtonExample() {
             size="icon-xs"
             onClick={() => { favorite = !favorite }}
           >
-            <Icon icon={Star} class={favorite ? 'fill-blue-600 stroke-blue-600' : ''} />
+            <StarIcon class={favorite ? 'fill-blue-600 stroke-blue-600' : ''} />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

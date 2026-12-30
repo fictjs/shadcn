@@ -3,18 +3,16 @@
   "name": "input-group-kbd",
   "type": "registry:example",
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "icon",
+    "component-icons",
     "input-group",
     "kbd"
   ],
   "files": [
     {
       "path": "src/examples/input-group-kbd.tsx",
-      "content": "import { Search as SearchIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default function InputGroupKbdExample() {\n  return (\n    <InputGroup class=\"max-w-sm\">\n      <InputGroupInput placeholder=\"Search...\" />\n      <InputGroupAddon>\n        <Icon icon={SearchIcon} />\n      </InputGroupAddon>\n      <InputGroupAddon align=\"inline-end\">\n        <Kbd>⌘K</Kbd>\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n",
+      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Kbd } from '@/components/ui/kbd'\nimport { SearchIcon } from '@/lib/component-icons'\n\nexport default function InputGroupKbdExample() {\n  return (\n    <InputGroup class=\"max-w-sm\">\n      <InputGroupInput placeholder=\"Search...\" />\n      <InputGroupAddon>\n        <SearchIcon />\n      </InputGroupAddon>\n      <InputGroupAddon align=\"inline-end\">\n        <Kbd>⌘K</Kbd>\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/input-group-kbd.tsx"
     }

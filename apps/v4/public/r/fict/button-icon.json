@@ -3,17 +3,15 @@
   "name": "button-icon",
   "type": "registry:example",
   "description": "Accessible button with variants example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
-    "icon"
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/button-icon.tsx",
-      "content": "import { CircleArrowUp } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction CircleArrowIcon() {\n  return <Icon icon={CircleArrowUp} size={16} />\n}\n\nexport default function ButtonIconExample() {\n  return <Button variant=\"outline\" size=\"icon\" aria-label=\"Submit\"><CircleArrowIcon /></Button>\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { CircleFadingArrowUpIcon } from '@/lib/example-icons'\n\nexport default function ButtonIconExample() {\n  return <Button variant=\"outline\" size=\"icon\" aria-label=\"Submit\"><CircleFadingArrowUpIcon size={16} /></Button>\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-icon.tsx"
     }

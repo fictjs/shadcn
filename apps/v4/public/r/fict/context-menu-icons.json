@@ -3,17 +3,15 @@
   "name": "context-menu-icons",
   "type": "registry:example",
   "description": "Context menu wrappers example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "context-menu",
-    "icon"
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/context-menu-icons.tsx",
-      "content": "import {\n  ClipboardPaste as ClipboardPasteIcon,\n  Copy as CopyIcon,\n  Scissors as ScissorsIcon,\n  Trash as TrashIcon,\n} from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport default function ContextMenuIconsExample() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger class=\"flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm\">\n        <span class=\"hidden pointer-fine:inline-block\">Right click here</span>\n        <span class=\"hidden pointer-coarse:inline-block\">Long press here</span>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuItem>\n            <Icon icon={CopyIcon} />\n            Copy\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <Icon icon={ScissorsIcon} />\n            Cut\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <Icon icon={ClipboardPasteIcon} />\n            Paste\n          </ContextMenuItem>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <ContextMenuGroup>\n          <ContextMenuItem variant=\"destructive\">\n            <Icon icon={TrashIcon} />\n            Delete\n          </ContextMenuItem>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "content": "import {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\nimport { ClipboardPasteIcon, CopyIcon, ScissorsIcon, TrashIcon } from '@/lib/example-icons'\n\nexport default function ContextMenuIconsExample() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger class=\"flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm\">\n        <span class=\"hidden pointer-fine:inline-block\">Right click here</span>\n        <span class=\"hidden pointer-coarse:inline-block\">Long press here</span>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuItem>\n            <CopyIcon />\n            Copy\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <ScissorsIcon />\n            Cut\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <ClipboardPasteIcon />\n            Paste\n          </ContextMenuItem>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <ContextMenuGroup>\n          <ContextMenuItem variant=\"destructive\">\n            <TrashIcon />\n            Delete\n          </ContextMenuItem>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/context-menu-icons.tsx"
     }

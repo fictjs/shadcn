@@ -1,16 +1,15 @@
-import { Minus as MinusIcon, Plus as PlusIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
+import { MinusIcon, PlusIcon } from '@/lib/example-icons'
 
 export default function ButtonGroupOrientationExample() {
   return (
     <ButtonGroup orientation="vertical" aria-label="Media controls" class="h-fit">
       <Button variant="outline" size="icon" aria-label="Increase volume">
-        <Icon icon={PlusIcon} />
+        <PlusIcon />
       </Button>
       <Button variant="outline" size="icon" aria-label="Decrease volume">
-        <Icon icon={MinusIcon} />
+        <MinusIcon />
       </Button>
     </ButtonGroup>
   )
