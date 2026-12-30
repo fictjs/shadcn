@@ -5,7 +5,21 @@ import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
-type SelectProps = Parameters<typeof SelectPrimitive.Root>[0]
+type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
+type ItemData = { value: string | null; label: FictNode }
+type SelectProps = RootProps & { multiple?: false; items?: readonly ItemData[] }
+type Values = readonly string[] | (() => readonly string[] | undefined)
+type MultipleProps = Omit<RootProps, 'value' | 'defaultValue' | 'onValueChange'> & {
+  multiple: true
+  items?: readonly ItemData[]
+  value?: Values
+  defaultValue?: Values
+  onValueChange?: (values: string[]) => void
+}
+
+function read<T>(input: T | (() => T)): T {
+  return typeof input === 'function' ? (input as () => T)() : input
+}
 
 // The primitive's static scan cannot see keyed JSX maps before the portal
 // mounts. Read marked accessors only, never invoke arbitrary child callbacks.
@@ -32,21 +46,31 @@ function itemLabel(node: unknown, value: string, depth = 0): FictNode | undefine
 }
 
 type SelectDisplay = {
+  multiple?: {
+    values: () => string[]
+    toggle: (value: string) => void
+    trigger: { current: HTMLButtonElement | null }
+  }
   label: (placeholder?: FictNode) => FictNode
   empty: () => boolean
   required: () => boolean
 }
 const DisplayContext = createContext<SelectDisplay | null>(null)
 
-export function Select(props: SelectProps) {
-  const { onValueChange, ...rest } = props
+export function Select(props: SelectProps | MultipleProps) {
+  return props.multiple ? <MultipleSelect {...props} /> : <SingleSelect {...props} />
+}
+
+function SingleSelect(props: SelectProps) {
+  const { onValueChange, multiple, items, ...rest } = props
   const initial = untrack(() => typeof props.defaultValue === 'function' ? props.defaultValue() : props.defaultValue)
   const local = createSignal(initial)
   const current = () => (typeof props.value === 'function' ? props.value() : props.value) ?? local()
   const display: SelectDisplay = {
     label(placeholder) {
       const value = current()
-      return value ? itemLabel(props.children, value) : placeholder
+      return value ? items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
+        : placeholder ?? items?.find(item => item.value === null)?.label
     },
     empty: () => !current(),
     required: () => !!(typeof props.required === 'function' ? props.required() : props.required),
@@ -62,14 +86,94 @@ export function Select(props: SelectProps) {
   )
 }
 
+// Radix owns positioning, focus, dismissal and keyboard movement. Multiple
+// selection keeps the list open and submits one native option per distinct key.
+function createMultiple(props: MultipleProps) {
+  const initial = [...new Set(read(props.defaultValue) ?? [])]
+  const local = createSignal(initial)
+  const values = () => props.value === undefined ? local() : [...new Set(read(props.value) ?? [])]
+  const trigger = { current: null as HTMLButtonElement | null }
+  let control: HTMLSelectElement | null = null
+  function reset(event: Event) {
+    if (!control || event.target !== control.form) return
+    queueMicrotask(() => {
+      if (event.defaultPrevented || !control) return
+      if (props.value === undefined) local(initial)
+    })
+  }
+  function bind(node: HTMLSelectElement | null) {
+    control?.ownerDocument.removeEventListener('reset', reset)
+    control = node
+    control?.ownerDocument.addEventListener('reset', reset)
+  }
+  function toggle(value: string) {
+    if (read(props.disabled)) return
+    const entries = values()
+    const next = entries.includes(value) ? entries.filter(item => item !== value) : [...entries, value]
+    if (props.value === undefined) local(next)
+    props.onValueChange?.(next)
+    queueMicrotask(() => {
+      if (!control) return
+      control.dispatchEvent(new Event('input', { bubbles: true }))
+      control.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+  }
+  const display: SelectDisplay = {
+    multiple: { values, toggle, trigger },
+    empty: () => values().length === 0,
+    required: () => !!read(props.required),
+    label(placeholder) {
+      const entries = values()
+      if (!entries.length) return placeholder
+      return entries.flatMap((value, index) => {
+        const label = props.items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
+        return index ? [', ', label ?? value] : [label ?? value]
+      })
+    },
+  }
+  return { display, bind, values, trigger }
+}
+
+// A browser reset restores defaultSelected after firing the reset event.
+// This control contains only selected entries, including controlled values.
+function markSelected(node: HTMLOptionElement | null) {
+  if (node) node.defaultSelected = true
+}
+
+function MultipleSelect(props: MultipleProps) {
+  const model = untrack(() => createMultiple(props))
+  const { multiple, value, defaultValue, onValueChange, name, required, form, items, children, ...rest } = props
+  onDestroy(() => model.bind(null))
+  return (
+    <DisplayContext.Provider value={model.display}>
+      <SelectPrimitive.Root {...rest}>
+        {children}
+      </SelectPrimitive.Root>
+      <select
+        class="sr-only" tabIndex={-1} aria-hidden="true" data-slot="select-native"
+        multiple name={read(name)} form={read(form)} required={read(required)} disabled={read(props.disabled)}
+        ref={model.bind}
+        onInvalid={event => { event.preventDefault(); model.trigger.current?.focus() }}
+      >
+        {model.values().map(entry => <option key={entry} ref={markSelected} value={entry} selected>{entry}</option>)}
+      </select>
+    </DisplayContext.Provider>
+  )
+}
+
 type TriggerProps = Parameters<typeof SelectPrimitive.Trigger>[0] & { size?: 'sm' | 'default' }
 
 export function SelectTrigger(props: TriggerProps) {
   const display = useContext(DisplayContext)
-  const { class: classProp, className = classProp, size = 'default', children, ...rest } = props
+  const { class: classProp, className = classProp, size = 'default', children, ref, ...rest } = props
   return (
     <SelectPrimitive.Trigger
       role='combobox'
+      ref={node => {
+        if (display?.multiple) display.multiple.trigger.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      }}
       aria-required={display?.required() || undefined}
       data-placeholder={display?.empty() ? '' : undefined}
       data-slot='select-trigger'
@@ -89,7 +193,8 @@ export function SelectTrigger(props: TriggerProps) {
   )
 }
 
-type ValueProps = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placeholder'> & {
+type ValueProps = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placeholder' | 'children'> & {
+  children?: FictNode | ((values: string[]) => FictNode)
   placeholder?: FictNode | (() => FictNode)
 }
 
@@ -98,7 +203,8 @@ export function SelectValue(props: ValueProps) {
   const { class: classProp, className = classProp, children, placeholder, ...rest } = props
   return (
     <span data-slot='select-value' class={cn('inline-flex min-w-0 items-center gap-2 truncate [&_svg]:size-4', className)} {...rest}>
-      {children ?? display?.label(typeof placeholder === 'function' ? placeholder() : placeholder) ?? <SelectPrimitive.Value />}
+      {typeof children === 'function' ? children(display?.multiple?.values() ?? []) :
+        children ?? display?.label(typeof placeholder === 'function' ? placeholder() : placeholder) ?? <SelectPrimitive.Value />}
     </span>
   )
 }
@@ -173,6 +279,7 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
 
 export function SelectPopover(props: ContentProps) {
   const viewport = createViewport()
+  const display = useContext(DisplayContext)
   const direction = useDirection()
   const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
   const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side)) ? 'item-aligned' : 'popper')
@@ -181,6 +288,7 @@ export function SelectPopover(props: ContentProps) {
       <SelectPrimitive.Portal container={container}>
         <SelectPrimitive.Content
           data-slot='select-content'
+          aria-multiselectable={display?.multiple ? 'true' : undefined}
           class={cn(
             'relative z-50 flex max-h-[var(--radix-select-content-available-height)] min-w-[max(8rem,var(--radix-select-trigger-width))] flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md',
             className,
@@ -352,7 +460,8 @@ type ItemProps = Parameters<typeof SelectPrimitive.Item>[0] & { textValue?: stri
 
 export function SelectItem(props: ItemProps) {
   const viewport = useContext(ViewportContext)
-  const { class: classProp, className = classProp, children, textValue, disabled, ...rest } = props
+  const multiple = useContext(DisplayContext)?.multiple
+  const { class: classProp, className = classProp, children, textValue, disabled, onClick, asChild, ...rest } = props
   const matches = () => {
     const search = viewport?.search()
     const text = textValue ?? (typeof children === 'string' ? children : '')
@@ -362,16 +471,41 @@ export function SelectItem(props: ItemProps) {
   const group = useContext(GroupFilters)
   viewport?.register(matches)
   group?.register(matches)
+  const styles = cn(
+    'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
+    '[&[hidden]]:hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+    className,
+  )
+  if (multiple) {
+    const selected = () => multiple.values().includes(props.value)
+    return (
+      <SelectPrimitive.Item
+        {...rest}
+        asChild
+        disabled={unavailable}
+        onClick={event => {
+          onClick?.(event)
+          if (event.defaultPrevented || unavailable()) return
+          event.preventDefault()
+          multiple.toggle(props.value)
+        }}
+      >
+        <div data-slot="select-item" class={styles} hidden={!matches()}
+          data-state={selected() ? 'checked' : 'unchecked'} aria-selected={selected() ? 'true' : 'false'}>
+          <span>{children}</span>
+          {selected() && <span class="absolute end-2" aria-hidden="true">✓</span>}
+        </div>
+      </SelectPrimitive.Item>
+    )
+  }
   return (
     <SelectPrimitive.Item
       data-slot='select-item'
       hidden={!matches()}
       disabled={unavailable}
-      class={cn(
-        'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
-        '[&[hidden]]:hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-        className,
-      )}
+      class={styles}
+      asChild={asChild}
+      onClick={onClick}
       {...rest}
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
