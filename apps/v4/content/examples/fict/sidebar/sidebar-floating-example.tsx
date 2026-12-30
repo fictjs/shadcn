@@ -1,8 +1,17 @@
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ExampleMoreHorizontalIcon } from '@/lib/example-icons'
 import { Field } from '@/components/ui/field'
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger } from '@/components/ui/sidebar'
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger } from '@/components/ui/sidebar'
+
+const groups = [
+  { title: 'Getting started', pages: ['Overview', 'Installation', 'Project structure'] },
+  { title: 'Build your application', pages: ['Routing', 'Data fetching', 'Rendering', 'Testing', 'Deploying'] },
+  { title: 'API reference', pages: ['Components', 'Functions', 'CLI'] },
+  { title: 'Architecture', pages: ['Accessibility', 'Supported browsers', 'Fict compiler'] },
+]
 
 export default function SidebarFloatingExampleExample() {
   let active = $state('Overview')
@@ -19,29 +28,40 @@ export default function SidebarFloatingExampleExample() {
   return (
     <SidebarProvider class="min-h-0 overflow-hidden rounded-xl border" cookieName={false} openMobile={mobile} onOpenMobileChange={value => { mobile = value }}>
       <Sidebar position="sticky" class="h-[30rem]" variant="floating">
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg" onClick={() => choose('Overview')}>
+                <span class="grid">
+                  <span class="font-medium">Documentation</span>
+                  <span class="text-xs text-muted-foreground">v1.0.0</span>
+                </span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupLabel>Guides</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Overview" isActive={active === 'Overview'} onClick={() => choose('Overview')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7v10H3z" /></svg>
-                    <span class="group-data-[collapsible=icon]:sr-only">Overview</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Inbox" isActive={active === 'Inbox'} onClick={() => choose('Inbox')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
-                    <span class="group-data-[collapsible=icon]:sr-only">Inbox</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Documents" isActive={active === 'Documents'} onClick={() => choose('Documents')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4z M8 8h8 M8 12h6 M8 16h4" /></svg>
-                    <span class="group-data-[collapsible=icon]:sr-only">Documents</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                {groups.map(group => (
+                  <SidebarMenuItem key={group.title}>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <SidebarMenuButton isActive={group.pages.includes(active)}>
+                          {group.title}
+                          <ExampleMoreHorizontalIcon class="ms-auto" />
+                        </SidebarMenuButton>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent side="right" align="start">
+                        {group.pages.map(page => (
+                          <DropdownMenuItem key={page} onSelect={() => choose(page)}>{page}</DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </SidebarMenuItem>
+                ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
