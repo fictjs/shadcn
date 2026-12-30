@@ -74,7 +74,6 @@ const targets = materializePreviews(runtimeRoot, entries, catalog)
 // Put each story's code and component in the same lazy chunk. A nested block
 // ID such as auth/login-form still resolves relative to its own generated file.
 for (const item of entries.values()) {
-  if (item.type === 'registry:example') continue
   const target = targets.get(item.name)
   const modulePath = path.join(runtimeRoot, 'items', item.name + '.js')
   const specifier = path.relative(path.dirname(modulePath), path.join(runtimeRoot, target?.path ?? item.files[0].path))
@@ -103,3 +102,17 @@ function stories(title, groups, relativePath) {
 }
 
 writeFile(outputPath, stories('Builtin Registry', { component: componentNames, block: blockNames, theme: themeNames }, './'))
+
+const groups = path.join(runtimeRoot, 'groups')
+const covered = new Set()
+for (const [family, ids] of Object.entries(catalog)) {
+  // A few guides intentionally share examples. Give each one a single URL.
+  const names = ids.filter(id => !covered.has(id))
+  if (!names.length) continue
+  for (const id of names) covered.add(id)
+  const title = family.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join(' ')
+  writeFile(path.join(groups, family + '.stories.jsx'), stories('Examples/' + title, { example: names }, '../../../'))
+}
+if (covered.size !== examples.length || examples.some(name => !covered.has(name))) {
+  throw new Error('Storybook catalog and packaged example inventory disagree. Regenerate the registry before building.')
+}
