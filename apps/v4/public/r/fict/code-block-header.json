@@ -5,12 +5,13 @@
   "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "code-block"
+    "code-block",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/code-block-header.tsx",
-      "content": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockHeaderExample() {\n  const command = 'pnpm install --frozen-lockfile'\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>Install dependencies</CodeBlockTitle>\n        <CodeBlockActions><CodeBlockCopyButton value={command} /></CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={command} language=\"sh\" />\n    </CodeBlock>\n  )\n}\n",
+      "content": "import {\n  CodeBlock,\n  CodeBlockActions,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n  CodeBlockHeader,\n  CodeBlockTitle,\n} from '@/components/ui/code-block'\nimport { TerminalIcon } from '@/lib/example-icons'\n\nexport default function CodeBlockHeaderExample() {\n  const command = 'pnpm install --frozen-lockfile'\n  return (\n    <CodeBlock class=\"max-w-lg\">\n      <CodeBlockHeader>\n        <CodeBlockTitle class=\"flex items-center gap-2\">\n          <TerminalIcon class=\"size-4 shrink-0\" />\n          Install dependencies\n        </CodeBlockTitle>\n        <CodeBlockActions>\n          <CodeBlockCopyButton value={command} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent value={command} language=\"sh\" />\n    </CodeBlock>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/code-block-header.tsx"
     }
