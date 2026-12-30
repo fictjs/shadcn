@@ -2,6 +2,7 @@ import type { JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/cn'
+import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 
 export const markerVariants = cva('group/marker relative flex w-full items-center gap-2 py-2 text-xs font-medium text-muted-foreground', {
   variants: {
@@ -14,12 +15,12 @@ export const markerVariants = cva('group/marker relative flex w-full items-cente
   defaultVariants: { variant: 'default' },
 })
 
-type MarkerProps = JSX.IntrinsicElements['div'] & VariantProps<typeof markerVariants> & { asChild?: boolean }
+type MarkerProps = JSX.IntrinsicElements['div'] & VariantProps<typeof markerVariants> & RenderTarget & { asChild?: boolean }
 
 export function Marker(props: MarkerProps) {
-  const { class: classProp, className = classProp, variant = 'default', asChild, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', asChild, render, ...rest } = props
   const styles = cn(markerVariants({ variant }), 'cn-marker', className)
-  if (asChild) return <Slot.Root data-slot='marker' data-variant={variant} class={styles} {...rest} />
+  if (asChild || render != null) return <Slot.Root data-slot='marker' data-variant={variant} class={styles} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
   return <div data-slot='marker' data-variant={variant} class={styles} {...rest} />
 }
 

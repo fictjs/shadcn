@@ -103,3 +103,4 @@ export default function MarkerDemo() {
 
 - `Marker` centers its content by default. Set `variant="separator"` for a line on each side or `variant="border"` for a top border.
 - Use `MarkerIcon` and `MarkerContent` for a status label. To make the whole marker interactive, pass `asChild` with one button or link. `markerVariants` returns the variant classes for another host.
+- To make a marker actionable, pass `render={<button type="button" />}` or an anchor. Keep the label in `MarkerContent`.

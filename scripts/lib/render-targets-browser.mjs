@@ -29,5 +29,10 @@ export async function checkRenderTargets(page, mount, example) {
   await expect(link('Guide')).toHaveAttribute('data-variant', 'outline')
   await page.getByText('Search', { exact: true }).click()
   await expect(page.getByLabel('Search')).toBeFocused()
+  await expect(link('Read file')).toHaveAttribute('data-slot', 'attachment-trigger')
+  await expect(link('Reply 3')).toHaveAttribute('href', '#reply')
+  await button('Show replies').press('Enter')
+  await expect(link('Reply 4')).toHaveAttribute('data-slot', 'bubble-content')
+  await expect(button('Show replies')).toHaveAttribute('data-slot', 'marker')
   await expect(page.locator('[nativebutton], [render], [aschild]')).toHaveCount(0)
 }

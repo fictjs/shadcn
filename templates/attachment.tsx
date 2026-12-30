@@ -2,6 +2,7 @@ import type { JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 
 type AttachmentProps = JSX.IntrinsicElements['div'] & {
   state?: 'idle' | 'uploading' | 'processing' | 'error' | 'done'
@@ -78,15 +79,18 @@ export function AttachmentAction(props: Parameters<typeof Button>[0]) {
   return <Button variant='ghost' size='icon-xs' type='button' data-slot='attachment-action' {...props} />
 }
 
-type TriggerProps =
+type DefaultTriggerProps =
   | (JSX.IntrinsicElements['button'] & { asChild?: false })
-  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
+  | (Parameters<typeof Slot.Root>[0] & { asChild: true; render?: never })
+type TriggerProps = DefaultTriggerProps | (Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & { asChild?: false })
 
+export function AttachmentTrigger(props: DefaultTriggerProps): JSX.Element
+export function AttachmentTrigger(props: TriggerProps): JSX.Element
 export function AttachmentTrigger(props: TriggerProps) {
   const styles = cn('absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-attachment-trigger', props.className ?? props.class)
-  if (props.asChild) {
-    const { asChild, class: classProp, className, ...rest } = props
-    return <Slot.Root {...rest} data-slot='attachment-trigger' class={styles} />
+  if (props.asChild || 'render' in props) {
+    const { asChild, render, class: classProp, className, ...rest } = props
+    return <Slot.Root {...rest} data-slot='attachment-trigger' class={styles}>{renderChild(render, () => props.children)}</Slot.Root>
   }
   const { asChild, class: classProp, className, type = 'button', ...rest } = props
   return <button {...rest} type={type} data-slot='attachment-trigger' class={styles} />

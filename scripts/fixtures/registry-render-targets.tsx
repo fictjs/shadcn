@@ -5,6 +5,9 @@ import { BreadcrumbLink } from '@/components/ui/breadcrumb'
 import { ButtonGroupText } from '@/components/ui/button-group'
 import { Label } from '@/components/ui/label'
 import { Item, ItemTitle } from '@/components/ui/item'
+import { Attachment, AttachmentTrigger } from '@/components/ui/attachment'
+import { Bubble, BubbleContent } from '@/components/ui/bubble'
+import { Marker, MarkerContent } from '@/components/ui/marker'
 
 export default function RenderTargets() {
   const count = createSignal(0)
@@ -26,6 +29,14 @@ export default function RenderTargets() {
       <ButtonGroupText render={<Label htmlFor="query" />}>Search</ButtonGroupText>
       <input id="query" />
       <Item variant="outline" render={<a href="#guide" />}><ItemTitle>Guide</ItemTitle></Item>
+      <Attachment>
+        <AttachmentTrigger render={<a href="#asset" aria-label="Read file" />} />
+        Project notes
+      </Attachment>
+      <Bubble><BubbleContent render={<a href="#reply" />}>Reply {count()}</BubbleContent></Bubble>
+      <Marker render={<button type="button" onClick={() => count(count() + 1)} />}>
+        <MarkerContent>Show replies</MarkerContent>
+      </Marker>
       <output>{log()}</output>
     </div>
   )
