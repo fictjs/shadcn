@@ -1,10 +1,11 @@
-// A direct lucide-react import has no upstream mapping for other providers.
-// Keep the original Lucide shape and list the Fict equivalents in this order:
+// A direct Lucide or Tabler import has no upstream mapping for other providers.
+// Keep the original shape and list the Fict equivalents in this order:
 // Tabler, Phosphor, Remix Icon, Hugeicons. The importer verifies every ID.
 export const docsIconEquivalents = {
   ArrowDownFromLineIcon: ['IconArrowBarDown', 'ArrowLineDownIcon', 'RiArrowDownLine', 'Download04Icon'],
   ArrowUpCircleIcon: ['IconCircleArrowUp', 'ArrowCircleUpIcon', 'RiArrowUpCircleLine', 'CircleArrowUp01Icon'],
   ArrowUpFromLineIcon: ['IconArrowBarUp', 'ArrowLineUpIcon', 'RiArrowUpLine', 'Upload04Icon'],
+  AtSignIcon: ['IconAt', 'AtIcon', 'RiAtLine', 'AtIcon'],
   AudioWaveformIcon: ['IconWavesElectricity', 'WaveformIcon', 'RiVoiceprintLine', 'AudioWave01Icon'],
   BarChartIcon: ['IconChartBar', 'ChartBarIcon', 'RiBarChartLine', 'Chart01Icon'],
   BookOpenCheckIcon: ['IconBook2', 'BookOpenIcon', 'RiBookOpenLine', 'BookOpen02Icon'],
@@ -26,11 +27,14 @@ export const docsIconEquivalents = {
   FilePenIcon: ['IconFilePencil', 'FileTextIcon', 'RiFileEditLine', 'FileEditIcon'],
   FilePlusIcon: ['IconFilePlus', 'FilePlusIcon', 'RiFileAddLine', 'FileAddIcon'],
   FlaskConicalIcon: ['IconFlask', 'FlaskIcon', 'RiFlaskLine', 'TestTubeIcon'],
+  FolderCodeIcon: ['IconFolderCode', 'FolderSimpleIcon', 'RiFolderLine', 'CodeFolderIcon'],
   FootprintsIcon: ['IconShoe', 'FootprintsIcon', 'RiFootprintLine', 'RunningShoesIcon'],
   ForwardIcon: ['IconShare3', 'ShareFatIcon', 'RiShareForwardLine', 'ForwardIcon'],
   GitCommitHorizontalIcon: ['IconGitCommit', 'GitCommitIcon', 'RiGitCommitLine', 'GitCommitIcon'],
   GitCommitVerticalIcon: ['IconGitCommit', 'GitCommitIcon', 'RiGitCommitLine', 'GitCommitIcon'],
+  GitForkIcon: ['IconGitFork', 'GitForkIcon', 'RiGitForkLine', 'GitForkIcon'],
   GithubIcon: ['IconBrandGithub', 'GithubLogoIcon', 'RiGithubLine', 'GithubIcon'],
+  Grid2X2Icon: ['IconApps', 'SquaresFourIcon', 'RiAppsLine', 'GridIcon'],
   HistoryIcon: ['IconHistory', 'ClockCounterClockwiseIcon', 'RiHistoryLine', 'Clock03Icon'],
   LayersIcon: ['IconStack', 'StackIcon', 'RiStackLine', 'LayersIcon'],
   LineChartIcon: ['IconChartLine', 'ChartLineIcon', 'RiLineChartLine', 'ChartLineData01Icon'],

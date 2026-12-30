@@ -113,13 +113,15 @@ for (const [lucide, [tabler, phosphor, remixicon, hugeicons]] of Object.entries(
   additional.set(lucide, { lucide, tabler, phosphor, remixicon, hugeicons })
 }
 const normalize = name => name.replace(/Icon$/, '')
-const covered = new Set([...additional.values(), ...names.values()].map(row => normalize(row.lucide)))
-function checkLucideImports(file, code) {
-  for (const [, imports] of code.matchAll(/import\s*\{([^{}]+)\}\s*from\s*['"]lucide-react['"]/g)) {
+const allRows = [...additional.values(), ...names.values()]
+const covered = new Set(allRows.map(row => normalize(row.lucide)))
+const tabler = new Set(allRows.map(row => row.tabler))
+function checkProviderImports(file, code) {
+  for (const [, imports, provider] of code.matchAll(/import\s*\{([^{}]+)\}\s*from\s*['"](lucide-react|@tabler\/icons-react)['"]/g)) {
     for (const entry of imports.split(',')) {
       const [name] = entry.trim().split(/\s+/)
       if (!name || ['type', 'LucideIcon', 'Icon', 'icons'].includes(name)) continue
-      assert.ok(covered.has(normalize(name)), `Missing equivalent for ${name} from ${file}`)
+      assert.ok(provider === 'lucide-react' ? covered.has(normalize(name)) : tabler.has(name), `Missing equivalent for ${name} from ${file}`)
     }
   }
 }
@@ -131,7 +133,7 @@ for (const directory of [
   const root = path.join(app, directory)
   for (const file of readdirSync(root, { recursive: true })) {
     if (file.endsWith('.tsx') && !path.basename(file).startsWith('_')) {
-      checkLucideImports(file, readFileSync(path.join(root, file), 'utf8'))
+      checkProviderImports(file, readFileSync(path.join(root, file), 'utf8'))
     }
   }
 }
@@ -139,7 +141,7 @@ for (const style of ['default', 'new-york']) {
   const root = path.join(app, 'public/r/styles', style)
   for (const file of readdirSync(root).filter(name => name.endsWith('.json'))) {
     for (const source of JSON.parse(readFileSync(path.join(root, file), 'utf8')).files ?? []) {
-      if (source.content) checkLucideImports(file, source.content)
+      if (source.content) checkProviderImports(file, source.content)
     }
   }
 }

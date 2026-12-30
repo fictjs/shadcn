@@ -27,7 +27,7 @@ Importing the full `icons` object prevents unused icons from being removed.
 ## Component glyphs
 
 The `/lucide`, `/tabler`, `/phosphor`, `/remixicon` and `/hugeicons` exports
-share 353 names. The 192 public registry entries include five legacy names
+share 357 names. The 192 public registry entries include five legacy names
 with provider equivalents for ArrowUpDown, BellRing, Circle, MailOpen and
 Slash. The compact module includes the 21 names used by 49 icon placements
 in the reference components, plus the submit arrow in the default button
@@ -38,9 +38,9 @@ to select the public catalog mapping when it differs from a component's
 mapping. See `/r/icons/index.json` for all names and their provider symbols.
 The gallery sources use 86 additional combinations of these providers.
 For instance, a button and a menu can share a Lucide glyph and pick
-different Tabler or Hugeicons glyphs. Another 56 names cover direct
-Lucide imports from the documentation, charts, examples and legacy registry.
-For those imports, Fict pairs the original Lucide outline with alternatives
+different Tabler or Hugeicons glyphs. Another 60 names cover direct
+Lucide and Tabler imports from the documentation, charts, examples and legacy registry.
+For those imports, Fict pairs the original outline with alternatives
 in `scripts/lib/docs-icon-equivalents.mjs`. The snapshot script verifies each
 export in all five libraries. Install `example-icons` to import
 these combinations from `@/lib/example-icons`. The CLI copies only the

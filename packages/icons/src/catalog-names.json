@@ -1945,6 +1945,13 @@
     "remixicon": "RiArrowUpLine",
     "hugeicons": "Upload04Icon"
   },
+  "AtSignIcon": {
+    "lucide": "AtSignIcon",
+    "tabler": "IconAt",
+    "phosphor": "AtIcon",
+    "remixicon": "RiAtLine",
+    "hugeicons": "AtIcon"
+  },
   "AudioWaveformIcon": {
     "lucide": "AudioWaveformIcon",
     "tabler": "IconWavesElectricity",
@@ -2092,6 +2099,13 @@
     "remixicon": "RiFlaskLine",
     "hugeicons": "TestTubeIcon"
   },
+  "FolderCodeIcon": {
+    "lucide": "FolderCodeIcon",
+    "tabler": "IconFolderCode",
+    "phosphor": "FolderSimpleIcon",
+    "remixicon": "RiFolderLine",
+    "hugeicons": "CodeFolderIcon"
+  },
   "FootprintsIcon": {
     "lucide": "FootprintsIcon",
     "tabler": "IconShoe",
@@ -2120,12 +2134,26 @@
     "remixicon": "RiGitCommitLine",
     "hugeicons": "GitCommitIcon"
   },
+  "GitForkIcon": {
+    "lucide": "GitForkIcon",
+    "tabler": "IconGitFork",
+    "phosphor": "GitForkIcon",
+    "remixicon": "RiGitForkLine",
+    "hugeicons": "GitForkIcon"
+  },
   "GithubIcon": {
     "lucide": "GithubIcon",
     "tabler": "IconBrandGithub",
     "phosphor": "GithubLogoIcon",
     "remixicon": "RiGithubLine",
     "hugeicons": "GithubIcon"
+  },
+  "Grid2X2Icon": {
+    "lucide": "Grid2X2Icon",
+    "tabler": "IconApps",
+    "phosphor": "SquaresFourIcon",
+    "remixicon": "RiAppsLine",
+    "hugeicons": "GridIcon"
   },
   "HistoryIcon": {
     "lucide": "HistoryIcon",

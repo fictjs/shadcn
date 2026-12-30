@@ -115,7 +115,7 @@ describe('extended example glyphs', () => {
     expect(file.path).toBe('library/example-icons.ts')
     expect(file.type).toBe('registry:lib')
     expect(item.registryDependencies).toEqual(['component-icons'])
-    expect(file.content.match(/export const \w+ = /g)).toHaveLength(331)
+    expect(file.content.match(/export const \w+ = /g)).toHaveLength(335)
     expect(file.content).toContain('import { createGlyph } from "~/library/component-icons"')
     expect(file.content).toContain(`createGlyph('${iconLibrary}',`)
     expect(file.content).not.toMatch(/from ['"](?:react|\.\.\/glyph)/)
