@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import catalog from '../packages/icons/src/catalog-names.json'
 import { transformIcons } from '../src/utils'
 import {
   getIconModuleSpecifier, iconLibraries, parseImportTemplate, parseUsageTemplate,
@@ -62,4 +63,15 @@ it('resolves catalog glyphs, legacy provider hints and conflicting library pairs
   expect(output).toContain('<BellRing title="New" />')
   expect(output).toContain('<RegistryInfoIcon />')
   expect(output).toContain('<InfoIcon />')
+})
+
+it('resolves every full provider tuple even when its Lucide name is ambiguous', () => {
+  const prefix = "import { IconPlaceholder } from './icon-placeholder'\n"
+  for (const [name, row] of Object.entries(catalog)) {
+    const attributes = Object.entries(row).map(([key, value]) => `${key}="${value}"`).join(' ')
+    const source = prefix + `const icon = <IconPlaceholder ${attributes} />`
+    const output = transformIcons(source, { iconLibrary: 'phosphor' })
+    expect(output, name).toContain(`import { ${name} } from '@fictjs/shadcn-icons/phosphor'`)
+    expect(output, name).toContain(`const icon = <${name} />`)
+  }
 })

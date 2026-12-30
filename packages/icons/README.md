@@ -27,7 +27,7 @@ Importing the full `icons` object prevents unused icons from being removed.
 ## Component glyphs
 
 The `/lucide`, `/tabler`, `/phosphor`, `/remixicon` and `/hugeicons` exports
-share 211 names. The 192 public registry entries include five legacy names
+share 297 names. The 192 public registry entries include five legacy names
 with provider equivalents for ArrowUpDown, BellRing, Circle, MailOpen and
 Slash. The 49 icon placements in the component sources use a compact subset
 of 21 names. Only this subset is copied by the CLI for standard components.
@@ -35,7 +35,11 @@ of 21 names. Only this subset is copied by the CLI for standard components.
 Use `RegistryArrowDownIcon`, `RegistryCircleCheckIcon` or `RegistryInfoIcon`
 to select the public catalog mapping when it differs from a component's
 mapping. See `/r/icons/index.json` for all names and their provider symbols.
-Named imports keep other glyphs out of the client bundle.
+The gallery sources use 86 additional combinations of these providers.
+For instance, a button and a menu can share a Lucide glyph and pick
+different Tabler or Hugeicons glyphs. Install `example-icons` to import
+these combinations from `@/lib/example-icons`. The CLI copies only the
+selected library. Named imports keep other glyphs out of the client bundle.
 
 ```tsx
 import { CheckIcon, SelectorIcon } from '@fictjs/shadcn-icons/tabler'

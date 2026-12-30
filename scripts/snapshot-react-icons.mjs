@@ -71,6 +71,47 @@ for (const [name, input] of Object.entries(reference)) {
   additional.set(alias, row)
 }
 
+// The public registry is only one mapping per name. Galleries and blocks
+// also use specialized variants (e.g. a different arrow for a provider).
+// Preserve the existing public names, adding aliases for distinct tuples.
+const providers = Object.keys(libraries)
+const keyOf = row => providers.map(key => row[key]).join('/')
+const mapped = new Set([...names.values(), ...additional.values()].map(keyOf))
+const variants = new Map()
+function collect(tag, file) {
+  const row = Object.fromEntries(providers.map(library => {
+    const id = tag.match(new RegExp('\\b' + library + '(?:=|:\\s*)"([A-Za-z]\\w*)"'))?.[1]
+    if (!id) throw new Error(`Missing ${library} gallery icon in ${file}`)
+    return [library, id]
+  }))
+  const key = keyOf(row)
+  if (!mapped.has(key)) variants.set(key, row)
+}
+
+for (const base of ['radix', 'base', 'aria', 'ui-sdk']) {
+  const dir = path.join(app, 'registry/bases', base)
+  for (const file of readdirSync(dir, { recursive: true }).filter(name => name.endsWith('.tsx'))) {
+    const source = readFileSync(path.join(dir, file), 'utf8')
+    for (const [tag] of source.matchAll(/<IconPlaceholder\b[\s\S]*?\/>/g)) {
+      if (tag.includes('lucide={icon.lucide}')) {
+        const grid = source.match(/const PREVIEW_ICONS = \[([\s\S]*?)\n\]/)?.[1]
+        assert.ok(grid, 'Expected the preview icon table in ' + file)
+        for (const [item] of grid.matchAll(/\{[^{}]+\}/g)) collect(item, file)
+      } else collect(tag, file)
+    }
+  }
+}
+for (const key of [...variants.keys()].sort()) {
+  const row = variants.get(key)
+  let name = row.lucide
+  let index = 0
+  while (names.has(name) || additional.has(name)) {
+    index++
+    name = 'Example' + row.lucide + (index === 1 ? '' : index)
+  }
+  additional.set(name, row)
+}
+
 // Parse only the simple path geometry used by these controls. Never embed raw SVG.
 function attributes(input) {
   const values = {}
@@ -106,7 +147,7 @@ for (const [library, [pkg, version]] of Object.entries(libraries)) {
   assert.equal(info.version, version, 'Check the reference icon package before updating its snapshot.')
   const entry = library === 'phosphor' ? info.exports['./dist/ssr'].import : info.module ?? info.main
   const icons = await import(pathToFileURL(path.resolve(root, entry)).href)
-  // Only the small component subset is copied into an application by add.
+  // Controls only need the small glyph set. The catalog is opt-in.
   for (const [destination, entries] of [[glyphs, names], [catalog, additional]]) {
     const output = [`// Generated from ${pkg}@${version} by scripts/snapshot-react-icons.mjs.`]
     if (library === 'hugeicons') {
@@ -125,8 +166,14 @@ for (const [library, [pkg, version]] of Object.entries(libraries)) {
     }
     output.push("import { createGlyph } from '../glyph'", '')
     if (destination === catalog) output.push(`export * from '../glyphs/${library}'`, '')
+    const emitted = new Map()
     for (const [name, row] of entries) {
       const id = row[library]
+      if (destination === catalog && emitted.has(id)) {
+        output.push(`export const ${name} = ${emitted.get(id)}`)
+        continue
+      }
+      emitted.set(id, name)
       assert.ok(icons[id], id)
       const data = library === 'hugeicons'
         ? `{ viewBox: '0 0 24 24', fill: 'none' }, Shape${id}`
@@ -138,4 +185,4 @@ for (const [library, [pkg, version]] of Object.entries(libraries)) {
 }
 writeFileSync(path.join(target, 'src/glyph-names.json'), JSON.stringify(Object.fromEntries(names), null, 2) + '\n')
 writeFileSync(path.join(target, 'src/catalog-names.json'), JSON.stringify(Object.fromEntries(additional), null, 2) + '\n')
-stdout.write(`Mapped ${Object.keys(reference).length} registry icons and ${uses} component uses to ${names.size + additional.size} names in ${Object.keys(libraries).length} libraries.\n`)
+stdout.write(`Mapped ${Object.keys(reference).length} registry icons, ${uses} component uses and ${variants.size} gallery variants to ${names.size + additional.size} names in ${Object.keys(libraries).length} libraries.\n`)

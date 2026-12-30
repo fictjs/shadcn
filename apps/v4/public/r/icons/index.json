@@ -1475,5 +1475,607 @@
     "phosphor": "MagnifyingGlassMinusIcon",
     "remixicon": "RiSearchEyeLine",
     "hugeicons": "ZoomOutAreaIcon"
+  },
+  "AlertCircleIcon": {
+    "lucide": "AlertCircleIcon",
+    "tabler": "IconAlertCircle",
+    "phosphor": "WarningCircleIcon",
+    "remixicon": "RiErrorWarningLine",
+    "hugeicons": "AlertCircleIcon"
+  },
+  "ExampleArrowDownIcon": {
+    "lucide": "ArrowDownIcon",
+    "tabler": "IconArrowDown",
+    "phosphor": "ArrowDownIcon",
+    "remixicon": "RiArrowDownLine",
+    "hugeicons": "ArrowDown01Icon"
+  },
+  "ArrowLeftIcon": {
+    "lucide": "ArrowLeftIcon",
+    "tabler": "IconArrowLeft",
+    "phosphor": "ArrowLeftIcon",
+    "remixicon": "RiArrowLeftLine",
+    "hugeicons": "ArrowLeft01Icon"
+  },
+  "ExampleArrowLeftIcon": {
+    "lucide": "ArrowLeftIcon",
+    "tabler": "IconArrowLeft",
+    "phosphor": "ArrowLeftIcon",
+    "remixicon": "RiArrowLeftLine",
+    "hugeicons": "ArrowLeft02Icon"
+  },
+  "ArrowRightIcon": {
+    "lucide": "ArrowRightIcon",
+    "tabler": "IconArrowForward",
+    "phosphor": "ShareFatIcon",
+    "remixicon": "RiShareForwardLine",
+    "hugeicons": "ArrowRightIcon"
+  },
+  "ExampleArrowRightIcon": {
+    "lucide": "ArrowRightIcon",
+    "tabler": "IconArrowRight",
+    "phosphor": "ArrowRightIcon",
+    "remixicon": "RiArrowRightLine",
+    "hugeicons": "ArrowRight01Icon"
+  },
+  "ExampleArrowRightIcon2": {
+    "lucide": "ArrowRightIcon",
+    "tabler": "IconArrowRight",
+    "phosphor": "ArrowRightIcon",
+    "remixicon": "RiArrowRightLine",
+    "hugeicons": "ArrowRight02Icon"
+  },
+  "ExampleArrowUpIcon": {
+    "lucide": "ArrowUpIcon",
+    "tabler": "IconArrowUp",
+    "phosphor": "ArrowUpIcon",
+    "remixicon": "RiArrowUpLine",
+    "hugeicons": "ArrowUp01Icon"
+  },
+  "ExampleArrowUpIcon2": {
+    "lucide": "ArrowUpIcon",
+    "tabler": "IconArrowUp",
+    "phosphor": "ArrowUpIcon",
+    "remixicon": "RiArrowUpLine",
+    "hugeicons": "ArrowUp02Icon"
+  },
+  "ExampleArrowUpRightIcon": {
+    "lucide": "ArrowUpRightIcon",
+    "tabler": "IconArrowRight",
+    "phosphor": "ArrowUpRightIcon",
+    "remixicon": "RiArrowRightUpLine",
+    "hugeicons": "ArrowRight02Icon"
+  },
+  "ExampleArrowUpRightIcon2": {
+    "lucide": "ArrowUpRightIcon",
+    "tabler": "IconArrowUpRight",
+    "phosphor": "ArrowUpRightIcon",
+    "remixicon": "RiArrowRightUpLine",
+    "hugeicons": "ArrowRight02Icon"
+  },
+  "ExampleArrowUpRightIcon3": {
+    "lucide": "ArrowUpRightIcon",
+    "tabler": "IconArrowUpRight",
+    "phosphor": "ArrowUpRightIcon",
+    "remixicon": "RiArrowRightUpLine",
+    "hugeicons": "ArrowUpRight01Icon"
+  },
+  "ExampleAudioLinesIcon": {
+    "lucide": "AudioLinesIcon",
+    "tabler": "IconHeadphones",
+    "phosphor": "MicrophoneIcon",
+    "remixicon": "RiMicLine",
+    "hugeicons": "AudioWave01Icon"
+  },
+  "ExampleAudioLinesIcon2": {
+    "lucide": "AudioLinesIcon",
+    "tabler": "IconWaveSine",
+    "phosphor": "WaveformIcon",
+    "remixicon": "RiPulseLine",
+    "hugeicons": "AudioWave01Icon"
+  },
+  "ExampleBellIcon": {
+    "lucide": "BellIcon",
+    "tabler": "IconBell",
+    "phosphor": "BellIcon",
+    "remixicon": "RiBellLine",
+    "hugeicons": "Notification03Icon"
+  },
+  "ExampleBellIcon2": {
+    "lucide": "BellIcon",
+    "tabler": "IconBell",
+    "phosphor": "BellIcon",
+    "remixicon": "RiNotificationLine",
+    "hugeicons": "NotificationIcon"
+  },
+  "BoldIcon": {
+    "lucide": "BoldIcon",
+    "tabler": "IconBold",
+    "phosphor": "TextBIcon",
+    "remixicon": "RiBold",
+    "hugeicons": "TextBoldIcon"
+  },
+  "CalculatorIcon": {
+    "lucide": "CalculatorIcon",
+    "tabler": "IconCalculator",
+    "phosphor": "CalculatorIcon",
+    "remixicon": "RiCalculatorLine",
+    "hugeicons": "CalculatorIcon"
+  },
+  "CalendarIcon": {
+    "lucide": "CalendarIcon",
+    "tabler": "IconCalendar",
+    "phosphor": "CalendarBlankIcon",
+    "remixicon": "RiCalendarLine",
+    "hugeicons": "CalendarIcon"
+  },
+  "ExampleCalendarIcon": {
+    "lucide": "CalendarIcon",
+    "tabler": "IconCalendar",
+    "phosphor": "CalendarIcon",
+    "remixicon": "RiCalendarLine",
+    "hugeicons": "Calendar03Icon"
+  },
+  "ExampleCalendarIcon2": {
+    "lucide": "CalendarIcon",
+    "tabler": "IconCalendar",
+    "phosphor": "CalendarIcon",
+    "remixicon": "RiCalendarLine",
+    "hugeicons": "CalendarIcon"
+  },
+  "ExampleChartBarIcon": {
+    "lucide": "ChartBarIcon",
+    "tabler": "IconChartBar",
+    "phosphor": "ChartBarIcon",
+    "remixicon": "RiBarChartLine",
+    "hugeicons": "Chart03Icon"
+  },
+  "ExampleChartLineIcon": {
+    "lucide": "ChartLineIcon",
+    "tabler": "IconChartLine",
+    "phosphor": "ChartBarIcon",
+    "remixicon": "RiBarChartLine",
+    "hugeicons": "Chart03Icon"
+  },
+  "ExampleChartLineIcon2": {
+    "lucide": "ChartLineIcon",
+    "tabler": "IconChartLine",
+    "phosphor": "ChartLineIcon",
+    "remixicon": "RiLineChartLine",
+    "hugeicons": "Chart03Icon"
+  },
+  "ChevronsUpDownIcon": {
+    "lucide": "ChevronsUpDownIcon",
+    "tabler": "IconSelector",
+    "phosphor": "CaretUpDownIcon",
+    "remixicon": "RiArrowUpDownLine",
+    "hugeicons": "UnfoldMoreIcon"
+  },
+  "ExampleCirclePlusIcon": {
+    "lucide": "CirclePlusIcon",
+    "tabler": "IconCirclePlus",
+    "phosphor": "PlusCircleIcon",
+    "remixicon": "RiAddCircleLine",
+    "hugeicons": "PlusSignCircleIcon"
+  },
+  "ExampleCodeIcon": {
+    "lucide": "CodeIcon",
+    "tabler": "IconBrandJavascript",
+    "phosphor": "CodeIcon",
+    "remixicon": "RiCodeLine",
+    "hugeicons": "CodeIcon"
+  },
+  "ExampleCopyIcon": {
+    "lucide": "CopyIcon",
+    "tabler": "IconCopy",
+    "phosphor": "CopyIcon",
+    "remixicon": "RiFileCopyLine",
+    "hugeicons": "CopyIcon"
+  },
+  "CreditCardIcon": {
+    "lucide": "CreditCardIcon",
+    "tabler": "IconCreditCard",
+    "phosphor": "CreditCardIcon",
+    "remixicon": "RiBankCardLine",
+    "hugeicons": "CreditCardIcon"
+  },
+  "ExampleDownloadIcon": {
+    "lucide": "DownloadIcon",
+    "tabler": "IconDownload",
+    "phosphor": "DownloadIcon",
+    "remixicon": "RiDownloadLine",
+    "hugeicons": "Download01Icon"
+  },
+  "ExampleDownloadIcon2": {
+    "lucide": "DownloadIcon",
+    "tabler": "IconDownload",
+    "phosphor": "DownloadSimpleIcon",
+    "remixicon": "RiDownloadLine",
+    "hugeicons": "Download01Icon"
+  },
+  "ExampleFileCodeIcon": {
+    "lucide": "FileCodeIcon",
+    "tabler": "IconFileCode",
+    "phosphor": "CodeIcon",
+    "remixicon": "RiCodeLine",
+    "hugeicons": "CodeIcon"
+  },
+  "ExampleFileCodeIcon2": {
+    "lucide": "FileCodeIcon",
+    "tabler": "IconFileCode",
+    "phosphor": "FileCodeIcon",
+    "remixicon": "RiFileCodeLine",
+    "hugeicons": "CodeIcon"
+  },
+  "ExampleFileIcon": {
+    "lucide": "FileIcon",
+    "tabler": "IconFile",
+    "phosphor": "FileIcon",
+    "remixicon": "RiFileLine",
+    "hugeicons": "File01Icon"
+  },
+  "ExampleFileIcon2": {
+    "lucide": "FileIcon",
+    "tabler": "IconFile",
+    "phosphor": "FileIcon",
+    "remixicon": "RiFileLine",
+    "hugeicons": "FileIcon"
+  },
+  "ExampleFileTextIcon": {
+    "lucide": "FileTextIcon",
+    "tabler": "IconFileAi",
+    "phosphor": "FileTextIcon",
+    "remixicon": "RiFileTextLine",
+    "hugeicons": "File01Icon"
+  },
+  "ExampleFileTextIcon2": {
+    "lucide": "FileTextIcon",
+    "tabler": "IconFileText",
+    "phosphor": "FileTextIcon",
+    "remixicon": "RiFileTextLine",
+    "hugeicons": "File01Icon"
+  },
+  "ExampleFileTextIcon3": {
+    "lucide": "FileTextIcon",
+    "tabler": "IconFileText",
+    "phosphor": "FileTextIcon",
+    "remixicon": "RiFileTextLine",
+    "hugeicons": "File02Icon"
+  },
+  "ExampleFileTextIcon4": {
+    "lucide": "FileTextIcon",
+    "tabler": "IconFileText",
+    "phosphor": "FileTextIcon",
+    "remixicon": "RiFileTextLine",
+    "hugeicons": "FileIcon"
+  },
+  "ExampleFolderIcon": {
+    "lucide": "FolderIcon",
+    "tabler": "IconFolder",
+    "phosphor": "FolderIcon",
+    "remixicon": "RiFolderLine",
+    "hugeicons": "FolderIcon"
+  },
+  "ExampleGlobeIcon": {
+    "lucide": "GlobeIcon",
+    "tabler": "IconGlobe",
+    "phosphor": "GlobeIcon",
+    "remixicon": "RiGlobeLine",
+    "hugeicons": "Globe02Icon"
+  },
+  "GripVerticalIcon": {
+    "lucide": "GripVerticalIcon",
+    "tabler": "IconGripVertical",
+    "phosphor": "DotsSixVerticalIcon",
+    "remixicon": "RiDraggable",
+    "hugeicons": "DragDropVerticalIcon"
+  },
+  "ExampleHeartIcon": {
+    "lucide": "HeartIcon",
+    "tabler": "IconHeart",
+    "phosphor": "HeartIcon",
+    "remixicon": "RiHeartLine",
+    "hugeicons": "FavouriteIcon"
+  },
+  "ExampleHomeIcon": {
+    "lucide": "HomeIcon",
+    "tabler": "IconHome",
+    "phosphor": "HouseIcon",
+    "remixicon": "RiHomeLine",
+    "hugeicons": "Home01Icon"
+  },
+  "ExampleImageIcon": {
+    "lucide": "ImageIcon",
+    "tabler": "IconPhoto",
+    "phosphor": "ImageIcon",
+    "remixicon": "RiImageLine",
+    "hugeicons": "ImageIcon"
+  },
+  "ExampleInboxIcon": {
+    "lucide": "InboxIcon",
+    "tabler": "IconArchive",
+    "phosphor": "ArchiveIcon",
+    "remixicon": "RiArchiveLine",
+    "hugeicons": "Archive02Icon"
+  },
+  "ExampleInboxIcon2": {
+    "lucide": "InboxIcon",
+    "tabler": "IconArchive",
+    "phosphor": "TrayIcon",
+    "remixicon": "RiInboxLine",
+    "hugeicons": "Archive02Icon"
+  },
+  "ItalicIcon": {
+    "lucide": "ItalicIcon",
+    "tabler": "IconItalic",
+    "phosphor": "TextItalicIcon",
+    "remixicon": "RiItalic",
+    "hugeicons": "TextItalicIcon"
+  },
+  "ExampleLayoutDashboardIcon": {
+    "lucide": "LayoutDashboardIcon",
+    "tabler": "IconLayoutDashboard",
+    "phosphor": "SquaresFourIcon",
+    "remixicon": "RiDashboardLine",
+    "hugeicons": "DashboardSquare01Icon"
+  },
+  "ExampleListIcon": {
+    "lucide": "ListIcon",
+    "tabler": "IconList",
+    "phosphor": "ListIcon",
+    "remixicon": "RiListUnordered",
+    "hugeicons": "Menu05Icon"
+  },
+  "ExampleLockIcon": {
+    "lucide": "LockIcon",
+    "tabler": "IconLock",
+    "phosphor": "LockIcon",
+    "remixicon": "RiLockLine",
+    "hugeicons": "ShieldIcon"
+  },
+  "ExampleLogOutIcon": {
+    "lucide": "LogOutIcon",
+    "tabler": "IconLogout",
+    "phosphor": "SignOutIcon",
+    "remixicon": "RiLogoutBoxLine",
+    "hugeicons": "LogoutIcon"
+  },
+  "MailIcon": {
+    "lucide": "MailIcon",
+    "tabler": "IconMail",
+    "phosphor": "EnvelopeIcon",
+    "remixicon": "RiMailLine",
+    "hugeicons": "Mail01Icon"
+  },
+  "ExampleMailIcon": {
+    "lucide": "MailIcon",
+    "tabler": "IconMail",
+    "phosphor": "EnvelopeIcon",
+    "remixicon": "RiMailLine",
+    "hugeicons": "MailIcon"
+  },
+  "ExampleMessageSquareIcon": {
+    "lucide": "MessageSquareIcon",
+    "tabler": "IconMessage",
+    "phosphor": "ChatCircleIcon",
+    "remixicon": "RiChat1Line",
+    "hugeicons": "MessageIcon"
+  },
+  "MoonIcon": {
+    "lucide": "MoonIcon",
+    "tabler": "IconMoon",
+    "phosphor": "MoonIcon",
+    "remixicon": "RiMoonLine",
+    "hugeicons": "MoonIcon"
+  },
+  "ExampleMoreHorizontalIcon": {
+    "lucide": "MoreHorizontalIcon",
+    "tabler": "IconDots",
+    "phosphor": "DotsThreeOutlineIcon",
+    "remixicon": "RiMoreLine",
+    "hugeicons": "MoreHorizontalCircle01Icon"
+  },
+  "ExampleMoreHorizontalIcon2": {
+    "lucide": "MoreHorizontalIcon",
+    "tabler": "IconDotsVertical",
+    "phosphor": "DotsThreeIcon",
+    "remixicon": "RiMore2Line",
+    "hugeicons": "MoreVerticalCircle01Icon"
+  },
+  "ExamplePanelLeftIcon": {
+    "lucide": "PanelLeftIcon",
+    "tabler": "IconLayoutSidebar",
+    "phosphor": "SidebarIcon",
+    "remixicon": "RiLayoutLeftLine",
+    "hugeicons": "SidebarLeftIcon"
+  },
+  "ExamplePanelLeftIcon2": {
+    "lucide": "PanelLeftIcon",
+    "tabler": "IconLayoutSidebar",
+    "phosphor": "SidebarIcon",
+    "remixicon": "RiSideBarLine",
+    "hugeicons": "LayoutLeftIcon"
+  },
+  "PlusIcon": {
+    "lucide": "PlusIcon",
+    "tabler": "IconPlus",
+    "phosphor": "PlusIcon",
+    "remixicon": "RiAddLine",
+    "hugeicons": "Add01Icon"
+  },
+  "ExamplePlusIcon": {
+    "lucide": "PlusIcon",
+    "tabler": "IconPlus",
+    "phosphor": "PlusIcon",
+    "remixicon": "RiAddLine",
+    "hugeicons": "PlusSignIcon"
+  },
+  "ExampleRefreshCwIcon": {
+    "lucide": "RefreshCwIcon",
+    "tabler": "IconRefresh",
+    "phosphor": "ArrowClockwiseIcon",
+    "remixicon": "RiRefreshLine",
+    "hugeicons": "RefreshIcon"
+  },
+  "ExampleSearchIcon": {
+    "lucide": "SearchIcon",
+    "tabler": "IconSearch",
+    "phosphor": "MagnifyingGlassIcon",
+    "remixicon": "RiSearchLine",
+    "hugeicons": "Search01Icon"
+  },
+  "SettingsIcon": {
+    "lucide": "SettingsIcon",
+    "tabler": "IconSettings",
+    "phosphor": "GearIcon",
+    "remixicon": "RiSettingsLine",
+    "hugeicons": "Settings01Icon"
+  },
+  "ExampleSettingsIcon": {
+    "lucide": "SettingsIcon",
+    "tabler": "IconSettings",
+    "phosphor": "GearIcon",
+    "remixicon": "RiSettingsLine",
+    "hugeicons": "SettingsIcon"
+  },
+  "ExampleSettingsIcon2": {
+    "lucide": "SettingsIcon",
+    "tabler": "IconSettings",
+    "phosphor": "TerminalIcon",
+    "remixicon": "RiSettingsLine",
+    "hugeicons": "SettingsIcon"
+  },
+  "ExampleShareIcon": {
+    "lucide": "ShareIcon",
+    "tabler": "IconShare",
+    "phosphor": "ShareIcon",
+    "remixicon": "RiShareLine",
+    "hugeicons": "Share03Icon"
+  },
+  "ExampleShareIcon2": {
+    "lucide": "ShareIcon",
+    "tabler": "IconShare",
+    "phosphor": "ShareIcon",
+    "remixicon": "RiShareLine",
+    "hugeicons": "ShareIcon"
+  },
+  "ExampleShareIcon3": {
+    "lucide": "ShareIcon",
+    "tabler": "IconShare2",
+    "phosphor": "ShareIcon",
+    "remixicon": "RiShareLine",
+    "hugeicons": "Share03Icon"
+  },
+  "SmileIcon": {
+    "lucide": "SmileIcon",
+    "tabler": "IconMoodSmile",
+    "phosphor": "SmileyIcon",
+    "remixicon": "RiEmotionLine",
+    "hugeicons": "SmileIcon"
+  },
+  "ExampleSparklesIcon": {
+    "lucide": "SparklesIcon",
+    "tabler": "IconServerSpark",
+    "phosphor": "SparkleIcon",
+    "remixicon": "RiSparklingLine",
+    "hugeicons": "SparklesIcon"
+  },
+  "SunIcon": {
+    "lucide": "SunIcon",
+    "tabler": "IconSun",
+    "phosphor": "SunIcon",
+    "remixicon": "RiSunLine",
+    "hugeicons": "Sun03Icon"
+  },
+  "ExampleSunIcon": {
+    "lucide": "SunIcon",
+    "tabler": "IconSun",
+    "phosphor": "SunIcon",
+    "remixicon": "RiSunLine",
+    "hugeicons": "SunIcon"
+  },
+  "TerminalIcon": {
+    "lucide": "TerminalIcon",
+    "tabler": "IconCommand",
+    "phosphor": "CommandIcon",
+    "remixicon": "RiCommandLine",
+    "hugeicons": "CommandIcon"
+  },
+  "ExampleTerminalIcon": {
+    "lucide": "TerminalIcon",
+    "tabler": "IconTerminal",
+    "phosphor": "TerminalIcon",
+    "remixicon": "RiTerminalBoxLine",
+    "hugeicons": "ComputerTerminal01Icon"
+  },
+  "ExampleTrashIcon": {
+    "lucide": "TrashIcon",
+    "tabler": "IconTrash",
+    "phosphor": "TrashIcon",
+    "remixicon": "RiDeleteBinLine",
+    "hugeicons": "Delete02Icon"
+  },
+  "ExampleTrendingUpIcon": {
+    "lucide": "TrendingUpIcon",
+    "tabler": "IconTrendingUp",
+    "phosphor": "TrendUpIcon",
+    "remixicon": "RiLineChartLine",
+    "hugeicons": "AnalyticsUpIcon"
+  },
+  "ExampleTrendingUpIcon2": {
+    "lucide": "TrendingUpIcon",
+    "tabler": "IconTrendingUp",
+    "phosphor": "TrendUpIcon",
+    "remixicon": "RiLineChartLine",
+    "hugeicons": "ChartUpIcon"
+  },
+  "ExampleTrendingUpIcon3": {
+    "lucide": "TrendingUpIcon",
+    "tabler": "IconTrendingUp",
+    "phosphor": "TrendUpIcon",
+    "remixicon": "RiLineChartLine",
+    "hugeicons": "TradeUpIcon"
+  },
+  "UnderlineIcon": {
+    "lucide": "UnderlineIcon",
+    "tabler": "IconUnderline",
+    "phosphor": "TextUnderlineIcon",
+    "remixicon": "RiUnderline",
+    "hugeicons": "TextUnderlineIcon"
+  },
+  "UserIcon": {
+    "lucide": "UserIcon",
+    "tabler": "IconUser",
+    "phosphor": "UserIcon",
+    "remixicon": "RiUserLine",
+    "hugeicons": "UserIcon"
+  },
+  "ExampleUsersIcon": {
+    "lucide": "UsersIcon",
+    "tabler": "IconUsers",
+    "phosphor": "UsersIcon",
+    "remixicon": "RiTeamLine",
+    "hugeicons": "UserGroupIcon"
+  },
+  "ExampleWalletIcon": {
+    "lucide": "WalletIcon",
+    "tabler": "IconWallet",
+    "phosphor": "WalletIcon",
+    "remixicon": "RiWalletLine",
+    "hugeicons": "WalletIcon"
+  },
+  "ExampleZoomInIcon": {
+    "lucide": "ZoomInIcon",
+    "tabler": "IconZoomIn",
+    "phosphor": "MagnifyingGlassMinusIcon",
+    "remixicon": "RiSearchEyeLine",
+    "hugeicons": "ZoomInAreaIcon"
+  },
+  "ExampleZoomOutIcon": {
+    "lucide": "ZoomOutIcon",
+    "tabler": "IconZoomOut",
+    "phosphor": "MagnifyingGlassPlusIcon",
+    "remixicon": "RiZoomInLine",
+    "hugeicons": "ZoomOutAreaIcon"
   }
 }
