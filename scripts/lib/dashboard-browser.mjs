@@ -6,6 +6,13 @@ export async function checkDashboard(page, mount, example) {
   const rows = page.locator('tbody tr')
   await expect(page.locator('button button')).toHaveCount(0)
   await expect(rows).toHaveCount(10)
+  const nav = page.getByRole('navigation', { name: 'Workspace' })
+  await expect(button('Acme Inc.')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Documents')
+  for (const name of ['Dashboard', 'Lifecycle', 'Analytics', 'Projects', 'Team', 'Data Library', 'Reports',
+    'Word Assistant', 'Quick Create', 'Inbox', 'Settings', 'Get Help', 'Search']) {
+    await expect(nav.getByRole('button', { name, exact: true })).toBeVisible()
+  }
   const metrics = page.getByRole('region', { name: 'Key metrics' })
   await expect(metrics.locator('[data-slot=card-description]')).toHaveText([
     'Total Revenue', 'New Customers', 'Active Accounts', 'Growth Rate',
@@ -50,7 +57,38 @@ export async function checkDashboard(page, mount, example) {
   ])
   await expect(rows.first()).toContainText('Eddie Lake')
   await expect(rows.first()).toContainText('In Process')
+  await button('Analytics').click()
+  await expect(page.getByRole('table')).toHaveCount(0)
+  await expect(button('Analytics')).toHaveAttribute('data-active', 'true')
+  await expect(plot).toBeVisible()
+  await button('Quick Create').click()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Add Section')
+  await button('Cancel').click()
+  await button('Team').click()
+  await expect(page.getByRole('tabpanel')).toHaveAccessibleName(/Key Personnel/)
+  await button('Search').click()
+  await expect(page.getByRole('searchbox', { name: 'Filter sections' })).toBeFocused()
+  await button('Settings').click()
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Reviewer' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(button('Columns')).toBeFocused()
+  try {
+    await page.setViewportSize({ width: 375, height: 740 })
+    const toggle = page.locator('[data-slot=sidebar-trigger]')
+    await toggle.click()
+    await button('Quick Create').click()
+    await expect(page.getByRole('dialog')).toHaveAccessibleName('Add Section')
+    await expect(page.getByRole('dialog')).toHaveAttribute('data-drawer-direction', 'bottom')
+    await button('Cancel').click()
+    await toggle.click()
+    await button('Search').click()
+    await expect(nav).toHaveCount(0)
+    await expect(page.getByLabel('Filter sections')).toBeFocused()
+  } finally {
+    await page.setViewportSize(viewport)
+  }
   await button('Reports').click()
+  await expect(button('Reports')).toHaveAttribute('data-active', 'true')
   await expect(plot).toBeHidden()
   const target = page.getByRole('spinbutton', { name: 'Target for Cover page' })
   await expect(target).toHaveValue('18')

@@ -4,7 +4,7 @@ import {
   rowSelectionFeature, rowSortingFeature, sortFn_text, tableFeatures,
 } from '@tanstack/table-core'
 import { useId } from '@fictjs/id'
-import { createEffect, untrack } from 'fict'
+import { createEffect, onMount, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
@@ -232,10 +232,18 @@ const reportViews = [
 
 const noReports = () => 'No results'
 
-export function Reports() {
+export interface ReportControls {
+  show(view: 'outline' | 'past-performance' | 'key-personnel' | 'focus-documents'): void
+  add(): void
+  search(): void
+  columns(): void
+}
+
+export function Reports(props: { onReady?: (controls?: ReportControls) => void }) {
   const mobile = useIsMobile()
   const data = createSignal(initial)
   const view = createSignal('outline')
+  const columnsOpen = createSignal(false)
   const editing = createSignal<Report | null>(null)
   const deleting = createSignal<Report | null>(null)
   const open = () => editing() !== null
@@ -247,6 +255,25 @@ export function Reports() {
     data(data().map(row => row.id === id ? { ...row, [field]: value } : row))
     toast.success('Saved ' + current.header)
   }
+  onMount(() => {
+    props.onReady?.({
+      show: value => view(value),
+      add,
+      search() {
+        view('outline')
+        requestAnimationFrame(() => root?.querySelector<HTMLInputElement>('input[type="search"]')?.focus())
+      },
+      columns() {
+        view('outline')
+        requestAnimationFrame(() => {
+          if (!root?.isConnected) return
+          root.querySelector<HTMLButtonElement>('[data-columns]')?.focus()
+          columnsOpen(true)
+        })
+      },
+    })
+    return () => props.onReady?.()
+  })
   let serial = 0
   const nextId = () => 'local-' + ++serial
   let root: HTMLElement | null = null
@@ -367,8 +394,8 @@ export function Reports() {
             ))}
           </TabsList>
           <div class="flex flex-wrap items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="outline" size="sm"><Columns3Icon class="size-4" />Columns</Button></DropdownMenuTrigger>
+            <DropdownMenu open={columnsOpen()} onOpenChange={value => columnsOpen(value)}>
+              <DropdownMenuTrigger asChild><Button variant="outline" size="sm" data-columns=""><Columns3Icon class="size-4" />Columns</Button></DropdownMenuTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuContent align="end">
                   {table.getAllLeafColumns().filter(col => col.getCanHide()).map(col => (
