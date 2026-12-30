@@ -1,4 +1,4 @@
-import { createContext, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, mergeProps, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { autoUpdate, flip, offset, shift, size, useFloating, type Placement, type Side } from '@fictjs/floating-ui-dom'
 import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
@@ -11,7 +11,14 @@ import { cn } from '@/lib/cn'
 type DivProps = JSX.IntrinsicElements['div']
 type InputProps = JSX.IntrinsicElements['input']
 type ButtonProps = JSX.IntrinsicElements['button']
-type ComboboxProps<T> = Omit<DivProps, 'defaultValue' | 'onChange'> & ComboboxOptions<T> & {
+type ComboboxProps<T> = Omit<DivProps, 'defaultValue' | 'onChange' | 'onSelectionChange'> & ComboboxOptions<T> & {
+  isDisabled?: boolean
+  isInvalid?: boolean
+  allowsEmptyCollection?: boolean
+  selectionMode?: 'single' | 'multiple'
+  selectedKey?: string | null | (() => string | null)
+  defaultSelectedKey?: string | null
+  onSelectionChange?: (key: string | null) => void
   name?: string
   form?: string
   required?: boolean
@@ -27,7 +34,21 @@ function attach<T>(ref: ((value: T | null) => void) | { current: T | null } | nu
 }
 
 function createScope(props: ComboboxProps<unknown>, id: string) {
-  const model = createCombobox(props)
+  const keyed = props.selectionMode !== undefined || props.selectedKey !== undefined ||
+    props.defaultSelectedKey !== undefined || props.onSelectionChange !== undefined
+  const model = createCombobox<unknown>(mergeProps(props, {
+    get value() { return props.value === undefined ? props.selectedKey : props.value },
+    get defaultValue() { return props.defaultValue === undefined ? props.defaultSelectedKey : props.defaultValue },
+    get multiple() { return props.multiple ?? props.selectionMode === 'multiple' },
+    get disabled() { return props.disabled ?? props.isDisabled },
+    onValueChange(value: unknown) {
+      if (props.onValueChange) props.onValueChange(value)
+      else if (!Array.isArray(value)) props.onSelectionChange?.(value == null ? null : model.key(value))
+    },
+  }))
+  // Leave rows mounted while filtering so they can register and reappear.
+  const visible = () => props.allowsEmptyCollection !== false || model.hasMatches()
+  const expanded = () => model.open() && visible()
   const root = { current: null as HTMLDivElement | null }
   const input = { current: null as HTMLInputElement | null }
   const listId = id + '-options'
@@ -114,7 +135,8 @@ function createScope(props: ComboboxProps<unknown>, id: string) {
     }
   }
 
-  return { model, input, listId, root, keyDown, connect, toggle, restoreTrigger, required: () => !!props.required }
+  return { model, keyed, input, listId, root, keyDown, connect, toggle, restoreTrigger, visible, expanded,
+    required: () => !!props.required, control: props }
 }
 
 const Scope = createContext<ReturnType<typeof createScope> | null>(null)
@@ -141,7 +163,9 @@ export function Combobox<T = string>(props: ComboboxProps<T>) {
   const {
     class: classProp, className = classProp, children, ref, items, value, defaultValue, onValueChange, inputValue, defaultInputValue,
     onInputValueChange, open, defaultOpen, onOpenChange, multiple, disabled, readOnly, autoHighlight, loopFocus,
-    itemToStringValue, itemToStringLabel, isItemEqualToValue, filter, name, form, required, ...rest
+    itemToStringValue, itemToStringLabel, isItemEqualToValue, filter, name, form, required,
+    isDisabled, isInvalid, allowsEmptyCollection, selectionMode, selectedKey, defaultSelectedKey, onSelectionChange,
+    'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...rest
   } = props
   return (
     <Scope.Provider value={scope}>
@@ -164,15 +188,19 @@ export function Combobox<T = string>(props: ComboboxProps<T>) {
 type ControlProps = InputProps & { chips?: boolean }
 
 function TextControl(props: ControlProps) {
-  const { model, input, keyDown, listId, required } = useCombobox()
+  const { model, input, keyDown, listId, required, expanded, control } = useCombobox()
   const { chips, class: classProp, className = classProp, ref, onFocus, onClick, onInput, onKeyDown, disabled, ...rest } = props
   return (
     <input
       type='text'
       role='combobox'
       aria-autocomplete='list'
-      aria-expanded={model.open()}
-      aria-controls={model.open() ? listId : undefined}
+      aria-label={control['aria-label']}
+      aria-labelledby={control['aria-labelledby']}
+      aria-describedby={control['aria-describedby']}
+      aria-invalid={control['aria-invalid'] ?? control.isInvalid}
+      aria-expanded={expanded()}
+      aria-controls={expanded() ? listId : undefined}
       aria-activedescendant={model.activeId()}
       autoComplete='off'
       value={model.inputValue()}
@@ -279,11 +307,12 @@ function EmptyState(props: { render: () => FictNode }) {
 }
 
 export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean; renderEmptyState?: () => FictNode }) {
-  const { model, listId } = useCombobox()
+  const { model, listId, visible } = useCombobox()
   const { class: classProp, className = classProp, children, items, forceMount, renderEmptyState, ...rest } = props
   return model.open() || forceMount ? (
     <div
       id={listId}
+      hidden={!visible()}
       role='listbox'
       aria-multiselectable={model.multiple || undefined}
       data-slot='combobox-list'
@@ -317,7 +346,7 @@ function placementFor(props: ContentProps, direction: 'ltr' | 'rtl'): Placement 
 }
 
 export function ComboboxContent(props: ContentProps) {
-  const { model, root } = useCombobox()
+  const { model, root, visible } = useCombobox()
   const {
     class: classProp, className = classProp, children, forceMount, anchor, side, align, sideOffset, alignOffset,
     placement, offset: distance, crossOffset, avoidCollisions, ref, ...rest
@@ -351,6 +380,7 @@ export function ComboboxContent(props: ContentProps) {
   return model.open() || forceMount ? (
     <div
       data-slot='combobox-content'
+      hidden={!visible()}
       data-empty={model.hasMatches() ? undefined : ''}
       data-side={floating.placement().split('-')[0]}
       data-align={floating.placement().split('-')[1] ?? 'center'}
@@ -469,7 +499,7 @@ type TriggerState = { open: boolean; disabled: boolean }
 type TriggerProps = ButtonProps & RenderProps<'button', TriggerState>
 
 export function ComboboxTrigger(props: TriggerProps) {
-  const { model, listId, keyDown, toggle } = useCombobox()
+  const { model, listId, keyDown, toggle, expanded, control } = useCombobox()
   const { class: classProp, className = classProp, children, onClick, onKeyDown, disabled, ...rest } = props
   const unavailable = () => !!disabled || model.disabled
   const click: NonNullable<ButtonProps['onClick']> = event => {
@@ -484,8 +514,12 @@ export function ComboboxTrigger(props: TriggerProps) {
     type: 'button',
     role: 'combobox',
     'aria-haspopup': 'listbox',
-    'aria-expanded': prop(() => String(model.open())),
-    'aria-controls': prop(() => model.open() ? listId : undefined),
+    'aria-label': prop(() => control['aria-label']),
+    'aria-labelledby': prop(() => control['aria-labelledby']),
+    'aria-describedby': prop(() => control['aria-describedby']),
+    'aria-invalid': prop(() => control['aria-invalid'] ?? control.isInvalid),
+    'aria-expanded': prop(() => String(expanded())),
+    'aria-controls': prop(() => expanded() ? listId : undefined),
     'aria-activedescendant': prop(model.activeId),
     'data-slot': 'combobox-trigger',
     disabled: prop(unavailable),
@@ -500,16 +534,19 @@ export function ComboboxTrigger(props: TriggerProps) {
   })
 }
 
-type ItemProps<T> = Omit<ButtonProps, 'value'> & { value: T; textValue?: string }
+type ItemProps<T> = Omit<ButtonProps, 'value' | 'id'> & { textValue?: string; isDisabled?: boolean } &
+  ({ value: T; id?: string } | { id: string; value?: never })
 
 export function ComboboxItem<T = string>(props: ItemProps<T>) {
-  const { model, restoreTrigger } = useCombobox()
+  const { model, restoreTrigger, keyed } = useCombobox()
   const generated = useId()
-  const { id, class: classProp, className = classProp, children, value, textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
-  const optionId = untrack(() => id ?? generated())
+  const { id, class: classProp, className = classProp, children, value: entry, isDisabled, disabled = isDisabled,
+    textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
+  const optionId = untrack(() => !keyed && props.value !== undefined && id ? id : generated())
+  const value = id !== undefined && (keyed || entry === undefined) ? id : entry
   const text = () => textValue ?? (typeof children === 'string' ? children : model.label(value))
   const unregister = untrack(() => model.register({
-    id: optionId, value: () => props.value, text, disabled: () => !!props.disabled,
+    id: optionId, value: () => value, text, disabled: () => !!disabled,
   }))
   onDestroy(unregister)
   return model.matches(value, text()) ? (
@@ -519,7 +556,8 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       role='option'
       tabIndex={-1}
       aria-selected={model.contains(value)}
-      aria-disabled={props.disabled || undefined}
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
       data-slot='combobox-item'
       data-state={model.contains(value) ? 'selected' : 'idle'}
       data-highlighted={model.activeId() === optionId ? 'true' : undefined}
@@ -531,12 +569,12 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       )}
       onPointerMove={event => {
         onPointerMove?.(event)
-        if (!event.defaultPrevented && !props.disabled) model.highlight(optionId)
+        if (!event.defaultPrevented && !disabled) model.highlight(optionId)
       }}
       onMouseDown={event => { onMouseDown?.(event); if (!event.defaultPrevented) event.preventDefault() }}
       onClick={event => {
         onClick?.(event)
-        if (event.defaultPrevented || props.disabled) return
+        if (event.defaultPrevented || disabled) return
         if (!model.multiple) restoreTrigger()
         model.selectValue(value)
       }}

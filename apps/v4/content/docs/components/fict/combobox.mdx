@@ -156,3 +156,4 @@ export default function ComboboxExample() {
 - For multiple selections, render `ComboboxChip` entries in `ComboboxChips` and keep `ComboboxChipsInput` available for filtering.
 - `ComboboxContent` accepts `side`, `align` and `sideOffset` for popover placement.
 - `ComboboxList` accepts `renderEmptyState={empty}` to show a message only while no options match. Define `const empty = () => <ComboboxEmpty>No matches</ComboboxEmpty>` outside the list.
+- Give options `id` keys and use `selectedKey`, `defaultSelectedKey` or `onSelectionChange` for single selection. For `selectionMode="multiple"` use `value` or `defaultValue` and `onValueChange` with key arrays. Use `isDisabled` on the root or options and `isInvalid` on the root. Set `allowsEmptyCollection={false}` to hide the popup when no options match.

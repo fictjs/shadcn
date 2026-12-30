@@ -14,6 +14,7 @@ import { checkRadioSelection } from './radio-selection-browser.mjs'
 import { checkSliderValues } from './slider-values-browser.mjs'
 import { checkSelectKeys } from './select-keys-browser.mjs'
 import { checkSelectCollections } from './select-collections-browser.mjs'
+import { checkComboboxKeys } from './combobox-keys-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -224,6 +225,7 @@ export async function checkBrowserExamples(url, names) {
     await checkSliderValues(page, mount, 'registry-slider-values')
     await checkSelectKeys(page, mount, 'registry-select-keys')
     await checkSelectCollections(page, mount, 'registry-select-collections')
+    await checkComboboxKeys(page, mount, 'registry-combobox-keys')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')
