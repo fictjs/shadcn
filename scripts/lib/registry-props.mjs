@@ -10,7 +10,7 @@ export function componentProps(file, code) {
   const imports = new Map()
   for (const node of source.statements) {
     if (!ts.isImportDeclaration(node) || node.importClause?.isTypeOnly) continue
-    const module = node.moduleSpecifier.text.match(/\/ui\/([\w-]+)$/)?.[1]
+    const module = node.moduleSpecifier.text.match(/\/ui(?:-rtl)?\/([\w-]+)$/)?.[1]
     const bindings = node.importClause?.namedBindings
     if (!module || !bindings || !ts.isNamedImports(bindings)) continue
     for (const item of bindings.elements) {

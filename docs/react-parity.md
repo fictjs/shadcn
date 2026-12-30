@@ -9,7 +9,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | Reference | What the checks compare |
 | --- | --- |
 | 72 modules | 436 named exports, including types, and 405 `data-slot` names |
-| 674 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix, Base, UI SDK and New York v4 blocks, charts and examples |
+| 931 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix, Base, Aria, UI SDK and New York v4 blocks, charts, examples and featured applications, including RTL imports |
 | 65 blocks and 70 charts | Current and legacy names, chart families and the cards in three preview layouts |
 | 752 distinct examples | Installable manifests for the union of the source and documentation example directories |
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
@@ -34,6 +34,8 @@ The [Fict index](../apps/v4/public/r/index.json) includes additional Fict-specif
 | Application templates | Vite for client rendering, Kit with the Node adapter for SSR, and Kit with the static adapter for prerendering. Each supports JS, TS and shared UI workspaces. |
 
 The Fict base uses `@fictjs/radix-ui` and local primitives. Use Fict props, signals and events when adapting React examples. React hooks, JSX runtime objects, renderer-specific ref contracts and Next.js server components are outside the compatibility surface. The CLI cannot convert arbitrary third-party React registry sources into Fict. The reference's hosted v0 service, private Figma assets and deployment credentials are also outside the local implementation.
+
+Calendar supports single, multiple and range selection with native local `Date` values and `{ from, to }` ranges. A nested `I18nProvider` supplies the default locale and direction. The Aria-style trigger form pairs its control and overlay inside the trigger, as in `<DialogTrigger><Button>Open</Button><Dialog>…</Dialog></DialogTrigger>`. The separate Radix-style `TooltipTrigger` form requires a `TooltipProvider`.
 
 For generated code, read the [upgrade notes](../apps/v4/content/docs/(root)/changelog.mdx) before updating. In particular, `InputOTP` associates `id` with the first input and accepts `containerId` for the wrapper. The default mobile breakpoint ends at 767px. New Kit starters run the Kit Vite plugin for `dev` so dependency optimization preserves hook metadata. Existing projects keep their scripts.
 

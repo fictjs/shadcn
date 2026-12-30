@@ -158,8 +158,9 @@ const snapshot = {
   revision,
   bases,
   registryProps: referenceProps([
-    ...['radix', 'base', 'ui-sdk'].map(base => path.join(root, 'apps/v4/examples', base)),
-    ...['bases/radix', 'bases/base', 'bases/ui-sdk', 'new-york-v4'].flatMap(base =>
+    routes,
+    ...bases.filter(base => base.startsWith('bases/')).map(base => path.join(root, 'apps/v4/examples', path.basename(base))),
+    ...bases.flatMap(base =>
       ['examples', 'blocks', 'charts'].map(folder => path.join(registry, base, folder))),
   ]),
   slots: Object.fromEntries([...slots.keys()].sort().map(id => [id, slots.get(id)])),
