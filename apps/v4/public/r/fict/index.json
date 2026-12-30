@@ -2617,6 +2617,12 @@
     "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
   },
   {
+    "name": "chart-example-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
     "name": "chart-example-grid",
     "type": "registry:example",
     "version": "0.7.0",

@@ -1376,7 +1376,7 @@ test.describe("Fict shadcn website", () => {
 
     const expectedSources = [
       ["chart-demo", "$state<'desktop' | 'mobile'>('desktop')", "showGrid showAxis showTooltip"],
-      ["chart-example", "secondaryValue: 80"],
+      ["chart-example-basic", "secondaryValue: 80"],
       ["chart-example-grid", "showGrid"],
       ["chart-example-axis", "showGrid showAxis"],
       ["chart-example-tooltip", "showGrid showAxis showTooltip"],

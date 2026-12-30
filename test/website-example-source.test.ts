@@ -645,6 +645,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     for (const type of ['area', 'bar', 'line', 'pie', 'radial', 'radar']) {
       expect(loadChart('chart-example')).toContain(`<ChartPlot type="${type}"`)
     }
+    expect(loadChart('chart-example-basic')).toContain('secondaryValue: 80')
     expect(loadChart('chart-example-grid')).toContain('showGrid primaryLabel="Desktop"')
     expect(loadChart('chart-example-axis')).toContain('showGrid showAxis')
     expect(loadChart('chart-example-tooltip')).toContain('showGrid showAxis showTooltip')

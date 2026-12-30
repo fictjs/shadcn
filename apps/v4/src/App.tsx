@@ -5855,8 +5855,8 @@ function DocChartPreview(props: { name: string }) {
   const isDemo = name === "chart-demo"
   const isTooltipGuide = name === "chart-tooltip"
   const isRtl = name === "chart-rtl"
-  const showGrid = !["chart-example"].includes(name)
-  const showAxis = !["chart-example", "chart-example-grid"].includes(name)
+  const showGrid = !["chart-example-basic"].includes(name)
+  const showAxis = !["chart-example-basic", "chart-example-grid"].includes(name)
   const showLegend = name === "chart-example-legend" || isRtl
   const values = [[186, 80], [305, 200], [237, 120], [73, 190], [209, 130], [214, 140]]
   // Recharts lays the plot out with a 5px margin and a "nice" y-domain of 320
