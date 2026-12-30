@@ -49,4 +49,21 @@ export async function checkModalSlots(page, mount, example) {
   await expect(page.locator('[data-slot="sheet-overlay"]')).toHaveCount(0)
   await page.getByRole('button', { name: 'Read panel ref' }).click()
   await expect(host).toHaveText('closed')
+
+  for (const [kind, element] of [
+    ['dialog', 'section[data-owner=editor]'],
+    ['sheet', 'aside[data-owner=panel]'],
+  ]) {
+    const opener = page.getByRole('button', { name: 'Custom ' + kind })
+    await opener.press('Enter')
+    const content = page.locator(element)
+    await expect(content).toHaveAttribute('role', 'dialog')
+    await expect(content).toHaveAttribute('data-slot', kind + '-content')
+    await expect(host).toHaveText(kind + '-content')
+    const close = content.getByRole('button', { name: 'Close' })
+    await close.press('Space')
+    await expect(content).toHaveCount(0)
+    await expect(opener).toBeFocused()
+    await expect(host).toHaveText('closed')
+  }
 }

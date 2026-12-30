@@ -55,7 +55,8 @@ export const overlayComponentRegistry: RegistryEntry[] = [
         path: '{{componentsDir}}/dialog.tsx',
         content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+import { jsx } from 'fict/jsx-runtime'
+import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
@@ -77,11 +78,12 @@ type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { show
 ${contentRef}
 
 function DialogSurface(props: DialogContentProps) {
-  const { class: classProp, className = classProp, ref, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, ref, asChild, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <DialogOverlay />
       <DialogPrimitive.Content
+        asChild={asChild}
         data-slot='dialog-content'
         class={cn(
           'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg',
@@ -91,7 +93,8 @@ function DialogSurface(props: DialogContentProps) {
         {...rest}
       >
         {ref && <ContentRef target={ref} />}
-        {children}
+        {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
+        {asChild ? jsx(Slot.Slottable, { children }) : children}
         {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-dialog-close')}>
           <XIcon class='size-4' />
         </DialogPrimitive.Close>}
@@ -353,7 +356,8 @@ function HoverCardSurface(props: HoverCardContentProps) {
         path: '{{componentsDir}}/sheet.tsx',
         content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+import { jsx } from 'fict/jsx-runtime'
+import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -396,13 +400,14 @@ export function SheetOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0
 ${contentRef}
 
 function SheetSurface(props: SheetContentProps) {
-  const { class: classProp, className = classProp, ref, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, ref, asChild, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       {overlay === undefined ? <SheetOverlay /> : overlay}
-      <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), 'cn-sheet-content', className)} {...rest}>
+      <DialogPrimitive.Content asChild={asChild} data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), 'cn-sheet-content', className)} {...rest}>
         {ref && <ContentRef target={ref} />}
-        {children}
+        {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
+        {asChild ? jsx(Slot.Slottable, { children }) : children}
         {showCloseButton && (
           <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2', 'cn-sheet-close')}>
             <XIcon class='size-4' />

@@ -63,6 +63,24 @@ export default function ModalSlots() {
           </SheetHeader>
         </SheetContent>
       </Sheet>
+      <Dialog>
+        <DialogTrigger>Custom dialog</DialogTrigger>
+        <DialogContent asChild ref={host}>
+          <section data-owner="editor">
+            <DialogTitle>Editor</DialogTitle>
+            <DialogDescription>Mounted on a section</DialogDescription>
+          </section>
+        </DialogContent>
+      </Dialog>
+      <Sheet>
+        <SheetTrigger>Custom sheet</SheetTrigger>
+        <SheetContent asChild ref={host}>
+          <aside data-owner="panel">
+            <SheetTitle>Panel</SheetTitle>
+            <SheetDescription>Mounted on an aside</SheetDescription>
+          </aside>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }
