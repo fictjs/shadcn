@@ -16,7 +16,7 @@ export default function TableRtlExample() {
   let language = $state<keyof typeof translations>('ar')
   const t = translations[language]
   return (
-    <div>
+    <div class="max-w-full">
       <select aria-label="Preview language" value={language} onChange={event => language = event.currentTarget.value as keyof typeof translations}>
         <option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option>
       </select>
