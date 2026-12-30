@@ -13,8 +13,10 @@ export async function checkGalleryControls(page, mount) {
   await expect(page.getByText('0.4, 0.7')).toBeVisible()
 
   await mount('input-otp-example')
-  const otp = page.locator('#with-separator [data-otp-index]')
-  await otp.first().focus()
+  const group = page.locator('[data-slot=input-otp]').filter({ has: page.locator('#with-separator') })
+  const otp = group.locator('[data-otp-index]')
+  await page.locator('label[for=with-separator]').click()
+  await expect(otp.first()).toBeFocused()
   await page.keyboard.type('123456')
   await expect(otp.nth(5)).toHaveValue('6')
   await expect(otp.first()).toHaveValue('1')

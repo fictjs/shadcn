@@ -625,6 +625,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     registryDependencies: ['button', 'input', 'textarea'],
   }),
   componentSource('input-otp', 'OTP input slots with keyboard-aware focus behavior', inputOtpSource, {
+    version: '0.8.0',
     registryDependencies: ['component-icons'],
     dependencies: ['@fictjs/radix-ui'],
   }),

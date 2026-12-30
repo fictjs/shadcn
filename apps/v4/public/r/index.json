@@ -37,7 +37,7 @@
   {"name":"icon","type":"registry:ui","version":"0.7.0","description":"Render a named Lucide icon with accessible SVG defaults","manifest":"fict/icon.json"},
   {"name":"input","type":"registry:ui","version":"0.7.0","description":"Styled text input","manifest":"fict/input.json"},
   {"name":"input-group","type":"registry:ui","version":"0.7.0","description":"An accessible input or textarea grouped with inline and block controls","manifest":"fict/input-group.json"},
-  {"name":"input-otp","type":"registry:ui","version":"0.7.0","description":"OTP input slots with keyboard-aware focus behavior","manifest":"fict/input-otp.json"},
+  {"name":"input-otp","type":"registry:ui","version":"0.8.0","description":"OTP input slots with keyboard-aware focus behavior","manifest":"fict/input-otp.json"},
   {"name":"is-mobile","type":"registry:hook","version":"0.4.0","description":"Viewport mobile helpers and subscription utility","manifest":"fict/is-mobile.json"},
   {"name":"item","type":"registry:ui","version":"0.7.0","description":"List item layout primitives for rich rows","manifest":"fict/item.json"},
   {"name":"kbd","type":"registry:ui","version":"0.7.0","description":"Keyboard keycap component","manifest":"fict/kbd.json"},

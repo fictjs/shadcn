@@ -10,6 +10,8 @@ export const REGEXP_ONLY_DIGITS_AND_CHARS = /^[a-zA-Z0-9]+$/
 
 type DivProps = JSX.IntrinsicElements['div']
 type InputOTPProps = Omit<Parameters<typeof OTP.Root>[0], 'onChange' | 'validationType' | 'sanitizeValue'> & {
+  /** The input id labels the first character. Use containerId for the entire group. */
+  containerId?: string
   containerClass?: string
   containerClassName?: string
   maxLength?: number
@@ -62,13 +64,14 @@ const InputOTPContext = createContext<ReturnType<typeof createRules> | null>(nul
 export function InputOTP(props: InputOTPProps) {
   const rules = createRules(props)
   const {
-    children, class: classProp, className = classProp, containerClass, containerClassName, pattern, required, maxLength, onChange,
+    children, class: classProp, className = classProp, containerClass, containerClassName, id, containerId, pattern, required, maxLength, onChange,
     onValueChange, onComplete, pasteTransformer, onPaste, ...rest
   } = props
   return (
     <InputOTPContext.Provider value={rules}>
       <OTP.Root
         data-slot='input-otp'
+        id={containerId}
         validationType='none'
         sanitizeValue={rules.sanitize}
         onValueChange={rules.change}
@@ -105,6 +108,7 @@ export function InputOTPSlot(props: SlotProps) {
   return (
     <OTP.Input
       index={index}
+      id={index === 0 ? rules.props.id : undefined}
       data-otp-index={index}
       data-slot='input-otp-slot'
       aria-label={'Character ' + (index + 1) + ' of ' + (total ?? rules.limit())}

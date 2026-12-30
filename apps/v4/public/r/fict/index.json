@@ -232,7 +232,7 @@
   {
     "name": "input-otp",
     "type": "ui-component",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "OTP input slots with keyboard-aware focus behavior"
   },
   {
