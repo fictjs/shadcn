@@ -1,6 +1,7 @@
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+import { MinusIcon, PlusIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: { dir: 'rtl', locale: 'ar-EG', trigger: 'فتح الدرج', title: 'نقل الهدف', description: 'حدد هدف نشاطك اليومي.', calories: 'سعرات حرارية/يوم', decrease: 'تقليل', increase: 'زيادة', submit: 'إرسال', cancel: 'إلغاء' },
@@ -22,7 +23,7 @@ export default function DrawerRtlExample() {
         <DrawerContent dir={text().dir} data-lang={text().dir === 'rtl' ? language : undefined}>
           <div class="mx-auto w-full max-w-sm">
             <DrawerHeader><DrawerTitle>{text().title}</DrawerTitle><DrawerDescription>{text().description}</DrawerDescription></DrawerHeader>
-            <div class="flex items-center justify-center gap-2 p-4"><Button variant="outline" size="icon" onClick={() => adjust(-10)} disabled={goal <= 200} aria-label={text().decrease}>−</Button><div class="text-center"><strong class="text-7xl">{goal.toLocaleString(text().locale)}</strong><div>{text().calories}</div></div><Button variant="outline" size="icon" onClick={() => adjust(10)} disabled={goal >= 400} aria-label={text().increase}>+</Button></div>
+            <div class="flex items-center justify-center gap-2 p-4"><Button variant="outline" size="icon" onClick={() => adjust(-10)} disabled={goal <= 200} aria-label={text().decrease}><MinusIcon /></Button><div class="text-center"><strong class="text-7xl">{goal.toLocaleString(text().locale)}</strong><div>{text().calories}</div></div><Button variant="outline" size="icon" onClick={() => adjust(10)} disabled={goal >= 400} aria-label={text().increase}><PlusIcon /></Button></div>
             <DrawerFooter><Button>{text().submit}</Button><DrawerClose asChild><Button variant="outline">{text().cancel}</Button></DrawerClose></DrawerFooter>
           </div>
         </DrawerContent>
