@@ -80,7 +80,7 @@
   {"name":"toast","type":"registry:ui","version":"0.7.0","description":"Accessible notification regions with actions, async updates and independent queues","registryDependencies":["component-icons"],"manifest":"fict/toast.json"},
   {"name":"toggle","type":"registry:ui","version":"0.7.0","description":"Toggle primitive wrapper","manifest":"fict/toggle.json"},
   {"name":"toggle-group","type":"registry:ui","version":"0.7.0","description":"Toggle group wrappers","registryDependencies":["toggle"],"manifest":"fict/toggle-group.json"},
-  {"name":"tooltip","type":"registry:ui","version":"0.7.0","description":"Tooltip primitive wrappers","registryDependencies":["direction"],"manifest":"fict/tooltip.json"},
+  {"name":"tooltip","type":"registry:ui","version":"0.7.0","description":"Tooltip primitive wrappers","registryDependencies":["direction","overlay-branches"],"manifest":"fict/tooltip.json"},
   {"name":"trace","type":"registry:ui","version":"0.7.0","description":"Expandable activity traces with running, pending and error states","registryDependencies":["component-icons","collapsible"],"manifest":"fict/trace.json"},
   {"name":"use-chat","type":"registry:hook","version":"0.7.0","description":"Reactive AI SDK chat, stream controls and transport cleanup","manifest":"fict/use-chat.json"},
   {"name":"use-form","type":"registry:hook","version":"0.7.0","description":"Typed TanStack Form fields and Standard Schema validation for Fict","manifest":"fict/use-form.json"},

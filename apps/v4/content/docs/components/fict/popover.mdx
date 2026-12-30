@@ -109,3 +109,4 @@ export default function PopoverExample() {
 - Pass `placement`, `offset`, `crossOffset` and classes to the root to position the panel across portals. The content can override these defaults with `side`, `align`, `sideOffset` or `alignOffset`.
 - A nested Popover, Select or menu can use its own portal. Moving focus into that panel or choosing an item keeps the outer panel open. Escape dismisses the top panel first.
 - Set `dir="rtl"` on `Popover` for right-to-left text and logical placement. An explicit `dir` on the content takes precedence.
+- In the paired form, wrap a Button and a `Popover` containing the panel body in `PopoverTrigger`. Control that pair with `isOpen`, `defaultOpen` and `onOpenChange` on the trigger. Use `open` on `Popover` for a separate trigger and content.

@@ -39,7 +39,7 @@ npm install @fictjs/radix-ui
 
 <Step>Add the supporting files.</Step>
 
-Follow the manual steps for [direction](/docs/components/fict/direction).
+Follow the manual steps for [direction](/docs/components/fict/direction), [overlay-branches](/docs/components/fict/overlay-branches).
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -93,8 +93,9 @@ export default function TooltipExample() {
 
 ## API Reference
 
-- Every `Tooltip` needs a `TooltipProvider` ancestor, including during server rendering. Multiple tooltips can share one provider. The Fict wrapper defaults `delayDuration` to zero.
+- When using `TooltipContent`, place a `TooltipProvider` above the root, including during server rendering. Multiple tooltips can share one provider. The Fict wrapper defaults `delayDuration` to zero.
 - Use `asChild` for a focusable trigger. Keep the trigger label meaningful without the hint. Press Escape to dismiss the tooltip.
 - Use `TooltipTrigger render={<Button />}` to apply tooltip behavior directly to a button.
 - Pass `placement`, `offset`, `crossOffset` and classes to the root to position the panel across portals. The content can override these defaults with `side`, `align`, `sideOffset` or `alignOffset`.
 - `dir="rtl"` on `Tooltip` moves the logical `start` side to the right and aligns the text in the same direction.
+- A paired `TooltipTrigger` takes a button followed by a `Tooltip` containing the hint. It supplies its own provider, defaults to the top and accepts `delay` in milliseconds.

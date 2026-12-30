@@ -2,10 +2,37 @@ import { contentRef, portalComponents } from './portal'
 import { componentSource, renderTarget, slottedControl } from './source-template'
 import type { RegistryEntry } from '../types'
 
+const triggerControls = `type TriggerControls = {
+  isOpen?: PortalRootProps['open']
+  defaultOpen?: PortalRootProps['defaultOpen']
+  onOpenChange?: PortalRootProps['onOpenChange']
+}`
+
+function floatingTrigger(name: 'Popover' | 'Tooltip' | 'HoverCard') {
+  const tooltip = name === 'Tooltip'
+  const defaults = name === 'HoverCard' ? ' openDelay={props.delay} closeDelay={props.closeDelay}' : ''
+  const placement = tooltip ? 'top' : 'bottom'
+  const body = `<${name} open={isOpen} defaultOpen={defaultOpen} onOpenChange={onOpenChange}${defaults} placement="${placement}" {...pair.options}>
+        <TriggerHost {...host} asChild>{pair.host}</TriggerHost>
+        <${name}Content>{pair.content}</${name}Content>
+      </${name}>`
+  return `${triggerControls}
+
+export function ${name}Trigger(props: TriggerProps & TriggerControls${tooltip ? " & { delay?: PortalRootProps['delayDuration'] }" : ''}) {
+  const { isOpen, defaultOpen, onOpenChange, ${tooltip ? 'delay, ' : ''}...host } = props
+  const pair = untrack(() => props.asChild || props.render != null ? undefined : splitOverlayTrigger(props.children, ${name}))
+  if (!pair) return <TriggerHost {...host} />
+  return (
+    ${tooltip ? '<TooltipProvider delayDuration={delay}>\n      ' + body + '\n    </TooltipProvider>' : body.replaceAll('\n  ', '\n')}
+  )
+}`
+}
+
 const tooltipSource = `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Direction, Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
 import { overlayPosition, type PlacementProps, type SideProp } from '@/components/ui/direction'
+import { splitOverlayTrigger } from '@/lib/primitives/overlay-branches'
 import { cn } from '@/lib/cn'
 
 ${renderTarget}
@@ -17,7 +44,10 @@ export function TooltipProvider(props: Parameters<typeof TooltipPrimitive.Provid
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...rest} />
 }
 
-${slottedControl('TooltipTrigger', 'TooltipPrimitive.Trigger', 'tooltip-trigger')}
+type TriggerProps = Parameters<typeof TooltipPrimitive.Trigger>[0] & RenderTarget
+${floatingTrigger('Tooltip')}
+
+${slottedControl('TriggerHost', 'TooltipPrimitive.Trigger', 'tooltip-trigger')}
 
 type TooltipContentProps = Omit<Parameters<typeof TooltipPrimitive.Content>[0], 'side'> & { side?: SideProp }
 function TooltipSurface(props: TooltipContentProps) {
@@ -46,12 +76,6 @@ function TooltipSurface(props: TooltipContentProps) {
 
 ${portalComponents('Tooltip', 'tooltip')}
 `
-
-const triggerControls = `type TriggerControls = {
-  isOpen?: PortalRootProps['open']
-  defaultOpen?: PortalRootProps['defaultOpen']
-  onOpenChange?: PortalRootProps['onOpenChange']
-}`
 
 // The two supported shapes are a normal trigger inside a root or a trigger
 // around one host and one matching panel. Never wrap a Button in a button.
@@ -363,7 +387,7 @@ export function AlertDialogCancel(props: AlertDialogActionProps) {
 import { createSignal } from 'fict/advanced'
 import { Direction, Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
-import { OverlayOwners, useOverlayBranch } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
+import { OverlayOwners, splitOverlayTrigger, useOverlayBranch } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { overlayPosition, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
@@ -375,7 +399,9 @@ export function PopoverAnchor(props: Parameters<typeof PopoverPrimitive.Anchor>[
 }
 type TriggerProps = Parameters<typeof PopoverPrimitive.Trigger>[0] & RenderTarget & { nativeButton?: boolean }
 
-export function PopoverTrigger(props: TriggerProps) {
+${floatingTrigger('Popover')}
+
+function TriggerHost(props: TriggerProps) {
   const { render, asChild, children, nativeButton, onKeyDown, onClickCapture, disabled, type, ...rest } = props
   return (
     <PopoverPrimitive.Trigger
@@ -459,7 +485,7 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
   },
   componentSource('tooltip', 'Tooltip primitive wrappers', tooltipSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['direction', 'overlay-branches'],
   }),
   {
     name: 'hover-card',
@@ -476,7 +502,7 @@ import { createSignal } from 'fict/advanced'
 import { Direction, HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { overlayPosition, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
-import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
+import { splitOverlayTrigger, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -505,7 +531,9 @@ export function HoverCard(props: RootProps) {
   )
 }
 
-export function HoverCardTrigger(props: TriggerProps) {
+${floatingTrigger('HoverCard')}
+
+function TriggerHost(props: TriggerProps) {
   const delays = useContext(TriggerDelays)
   const { render, asChild, children, delay, closeDelay, onPointerEnter, onFocus, ...rest } = props
   // Set the active trigger before the primitive schedules its own timer.
