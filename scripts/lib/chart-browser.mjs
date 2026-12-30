@@ -6,6 +6,7 @@ export async function checkChart(page, mount, example) {
   const plot = page.getByRole('group', { name: 'Visits' })
   const bars = plot.locator('rect[data-series="0"]')
   const points = plot.locator('[data-chart-point]')
+  await expect(main).toHaveAttribute('data-slot', 'chart')
   await expect(bars).toHaveCount(2)
   await expect(bars.first()).toHaveCSS('fill', 'rgb(255, 17, 17)')
   await page.getByRole('button', { name: 'Theme' }).click()

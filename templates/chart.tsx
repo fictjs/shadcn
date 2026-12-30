@@ -90,7 +90,7 @@ export function ChartContainer(props: ContainerProps) {
     <ChartContext.Provider value={context}>
       <div
         id={id}
-        data-slot='chart-container'
+        data-slot='chart'
         data-chart={chartId}
         class={cn('relative min-w-0 rounded-lg border bg-card p-4 text-card-foreground', className)}
         {...rest}
