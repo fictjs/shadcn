@@ -1,16 +1,21 @@
 import { createContext, createMemo, Fragment, useContext, type FictNode, type FictVNode, type JSX } from 'fict'
-import { isReactive } from 'fict/advanced'
+import { createSignal, isReactive } from 'fict/advanced'
+import { createKeySelection, type Key, type KeySelectionOptions } from '@/lib/primitives/aria-selection'
 import { cn } from '@/lib/cn'
 
 type DivProps = JSX.IntrinsicElements['div']
 export type TableSortDescriptor = { column: string | number; direction: 'ascending' | 'descending' }
-type TableProps = JSX.IntrinsicElements['table'] & {
+type TableProps = Omit<JSX.IntrinsicElements['table'], 'onSelectionChange'> & Omit<KeySelectionOptions, 'keys'> & {
   sortDescriptor?: TableSortDescriptor | (() => TableSortDescriptor | undefined)
   onSortChange?: (sort: TableSortDescriptor) => void
 }
 type SectionProps = JSX.IntrinsicElements['thead']
 type BodyProps = JSX.IntrinsicElements['tbody'] & { renderEmptyState?: () => FictNode }
-type RowProps = JSX.IntrinsicElements['tr']
+type RowProps = Omit<JSX.IntrinsicElements['tr'], 'id'> & {
+  id?: Key
+  value?: unknown
+  'data-state'?: string
+}
 type HeadProps = JSX.IntrinsicElements['th'] & { isRowHeader?: boolean; allowsSorting?: boolean }
 type CellProps = JSX.IntrinsicElements['td']
 type CaptionProps = JSX.IntrinsicElements['caption']
@@ -79,7 +84,100 @@ function rowContent(children: FictNode, headers: Set<number> | undefined) {
   })
 }
 
+function keyFor(id: unknown, value: unknown) {
+  const key = id ?? (value && typeof value === 'object' && 'id' in value ? value.id : value)
+  return typeof key === 'string' || typeof key === 'number' ? key : undefined
+}
+
+function displayedKeys(children: FictNode) {
+  const order: Key[] = []
+  for (const body of parts(children)) {
+    if (!element(body) || body.type !== TableBody) continue
+    for (const row of parts(body.props?.children)) {
+      if (!element(row) || row.type !== TableRow || read(row.props?.hidden)) continue
+      const key = keyFor(read(row.props?.id), read(row.props?.value))
+      if (key !== undefined) order.push(key)
+    }
+  }
+  return order
+}
+
+function createRows(props: TableProps) {
+  const keys = createMemo(() => displayedKeys(props.children))
+  const selection = createKeySelection({
+    keys: () => keys(),
+    get selectionMode() { return props.selectionMode ?? 'none' },
+    get defaultSelectedKeys() { return props.defaultSelectedKeys },
+    get selectedKeys() { return props.selectedKeys },
+    get disabledKeys() { return props.disabledKeys },
+    get disallowEmptySelection() { return props.disallowEmptySelection },
+    onSelectionChange: next => props.onSelectionChange?.(next),
+  })
+  const focused = createSignal<Key | undefined>(undefined)
+  const tabStop = createMemo(() => {
+    const active = focused()
+    if (active !== undefined && !selection.isDisabled(active) && keys().includes(active)) return active
+    return keys().find(key => !selection.isDisabled(key))
+  })
+  return { selection, focus: (key: Key) => focused(key), tabStop: () => tabStop() }
+}
+
+type Rows = ReturnType<typeof createRows>
+const BodyContext = createContext<Rows | null>(null)
+
+function rowActions(rows: Rows | null, props: RowProps) {
+  if (!rows) return {}
+  const { selection } = rows
+  const key = () => keyFor(props.id, props.value)
+  const enabled = () => selection.mode() !== 'none' && key() !== undefined
+  const unavailable = () => enabled() && selection.isDisabled(key()!)
+  const selected = () => enabled() && selection.has(key()!)
+  const actions: JSX.IntrinsicElements['tr'] & { 'data-state'?: string } = {
+    get 'aria-selected'() { return enabled() ? selected() : props['aria-selected'] },
+    get 'aria-disabled'() { return unavailable() || props['aria-disabled'] },
+    get 'data-state'() { return selected() ? 'selected' : props['data-state'] },
+    get tabIndex() { return enabled() ? (unavailable() ? undefined : rows.tabStop() === key() ? 0 : -1) : props.tabIndex },
+    onFocus(event) {
+      props.onFocus?.(event)
+      if (enabled() && !unavailable() && event.target === event.currentTarget) rows.focus(key()!)
+    },
+    onClick(event) {
+      props.onClick?.(event)
+      if (!enabled() || unavailable() || event.defaultPrevented) return
+      const target = event.target as Element
+      if (target.closest('button, a, input, select, textarea, label, summary, [role=checkbox], [role=button], [contenteditable]')) return
+      if (target.closest('tr') !== event.currentTarget) return
+      event.currentTarget.focus({ preventScroll: true })
+      selection.toggle(key()!, event.shiftKey)
+    },
+    onKeyDown(event) {
+      props.onKeyDown?.(event)
+      if (!enabled() || unavailable() || event.defaultPrevented || event.target !== event.currentTarget) return
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        if (!event.repeat) selection.toggle(key()!, event.shiftKey)
+      } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a' && selection.mode() === 'multiple') {
+        event.preventDefault()
+        selection.selectAll()
+      } else if (event.key === 'Escape') {
+        if (selection.clear()) event.preventDefault()
+      } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        const row = event.currentTarget
+        const table = row.closest('table')
+        if (!table) return
+        const items = Array.from(table.rows).filter(item => item.hasAttribute('aria-selected') && !item.hidden && item.getAttribute('aria-disabled') !== 'true')
+        const index = items.indexOf(row)
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : index + (event.key === 'ArrowDown' ? 1 : -1)
+        event.preventDefault()
+        items[next]?.focus()
+      }
+    },
+  }
+  return actions
+}
+
 function createTableScope(props: TableProps) {
+  const rows = 'selectionMode' in props ? createRows(props) : null
   const layout = createMemo(() => columns(props.children))
   const descriptor = () => typeof props.sortDescriptor === 'function' ? props.sortDescriptor() : props.sortDescriptor
   function direction(column: string) {
@@ -89,14 +187,17 @@ function createTableScope(props: TableProps) {
   function sortBy(column: string) {
     props.onSortChange?.({ column, direction: direction(column) === 'ascending' ? 'descending' : 'ascending' })
   }
-  return { layout: () => layout(), direction, sortBy, sortable: () => !!props.onSortChange }
+  return { rows, layout: () => layout(), direction, sortBy, sortable: () => !!props.onSortChange }
 }
 
 const TableContext = createContext<ReturnType<typeof createTableScope> | null>(null)
 
 export function Table(props: TableProps) {
   const scope = createTableScope(props)
-  const { sortDescriptor, onSortChange, class: classProp, className = classProp, ...rest } = props
+  const {
+    sortDescriptor, onSortChange, selectionMode, selectedKeys, defaultSelectedKeys,
+    disabledKeys, onSelectionChange, disallowEmptySelection, class: classProp, className = classProp, ...rest
+  } = props
   return (
     <TableContext.Provider value={scope}>
       <div data-slot='table-container' class={cn('relative w-full overflow-x-auto', 'cn-table-container')}>
@@ -122,7 +223,9 @@ export function TableBody(props: BodyProps) {
   const empty = !!renderEmptyState && !parts(children).length
   return (
     <tbody data-slot='table-body' data-empty={empty ? '' : undefined} class={cn('[&_tr:last-child]:border-0', 'cn-table-body', className)} {...rest}>
-      {empty ? <tr><td colSpan={scope?.layout().count ?? 1} class="h-24 text-center">{renderEmptyState?.()}</td></tr> : children}
+      <BodyContext.Provider value={scope?.rows ?? null}>
+        {empty ? <tr><td colSpan={scope?.layout().count ?? 1} class="h-24 text-center">{renderEmptyState?.()}</td></tr> : children}
+      </BodyContext.Provider>
     </tbody>
   )
 }
@@ -134,9 +237,10 @@ export function TableFooter(props: SectionProps) {
 
 export function TableRow(props: RowProps) {
   const scope = useContext(TableContext)
-  const { class: classProp, className = classProp, children, ...rest } = props
+  const actions = rowActions(useContext(BodyContext), props)
+  const { class: classProp, className = classProp, children, value, id, ...rest } = props
   return (
-    <tr data-slot='table-row' class={cn('border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted', 'cn-table-row', className)} {...rest}>
+    <tr id={id == null ? undefined : String(id)} data-slot='table-row' class={cn('border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted', 'cn-table-row', className)} {...rest} {...actions}>
       {rowContent(children, scope?.layout().rowHeaders)}
     </tr>
   )

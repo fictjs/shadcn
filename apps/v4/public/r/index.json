@@ -71,7 +71,7 @@
   {"name":"sonner","type":"registry:ui","version":"0.7.0","description":"A drop-in notification surface with typed toast methods and provider aliases","registryDependencies":["toast"],"manifest":"fict/sonner.json"},
   {"name":"spinner","type":"registry:ui","version":"0.7.0","description":"Animated spinner indicator with size variants","registryDependencies":["component-icons"],"manifest":"fict/spinner.json"},
   {"name":"switch","type":"registry:ui","version":"0.7.0","description":"Switch primitive wrapper","manifest":"fict/switch.json"},
-  {"name":"table","type":"registry:ui","version":"0.7.0","description":"Table composition primitives","manifest":"fict/table.json"},
+  {"name":"table","type":"registry:ui","version":"0.7.0","description":"Table composition primitives","registryDependencies":["aria-selection"],"manifest":"fict/table.json"},
   {"name":"tabs","type":"registry:ui","version":"0.7.0","description":"Tabs wrappers","manifest":"fict/tabs.json"},
   {"name":"textarea","type":"registry:ui","version":"0.7.0","description":"Styled textarea","manifest":"fict/textarea.json"},
   {"name":"theme-provider","type":"registry:ui","version":"0.7.0","description":"Light, dark and system preferences with storage and SSR support","manifest":"fict/theme-provider.json"},

@@ -3,6 +3,7 @@ import { checkMenuBranches } from './menu-branches-browser.mjs'
 import { checkModalSlots } from './modal-slots-browser.mjs'
 import { checkEmptyStates } from './empty-states-browser.mjs'
 import { checkTableColumns } from './table-columns-browser.mjs'
+import { checkTableSelection } from './table-selection-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -202,6 +203,7 @@ export async function checkBrowserExamples(url, names) {
     await checkRenderTargets(page, mount, 'registry-render-targets')
     await checkEmptyStates(page, mount, 'registry-empty-states')
     await checkTableColumns(page, mount, 'registry-table-columns')
+    await checkTableSelection(page, mount, 'registry-table-selection')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')

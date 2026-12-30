@@ -31,6 +31,10 @@ fictcn add table
 
 See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
 
+<Step>Add the supporting files.</Step>
+
+Follow the manual steps for [aria-selection](/docs/components/fict/aria-selection).
+
 <Step>Copy the Fict shadcn component into your project.</Step>
 
 <ComponentSource name="table" path="src/components/ui/table.tsx" title="components/ui/table.tsx" />
@@ -84,3 +88,4 @@ export default function TableExample() {
 - Use `TableHead` for headers and `TableCell` for values. Provide `scope` on headers when rows and columns both have labels.
 - You can put `TableHead` directly inside `TableHeader` for a single header row. Set `isRowHeader` on a column to render the corresponding body cells as row headings. `TableBody` accepts a `renderEmptyState` callback for an empty collection.
 - For controlled sorting, put `allowsSorting` and a stable `id` on a `TableHead` with a plain label. The header renders a keyboard-accessible button. Set `sortDescriptor` and update the displayed rows in `onSortChange`, which receives the column and direction.
+- Set `selectionMode` to `single` or `multiple` and give each body row a stable `id` or a `value` with an `id`. Set `selectedKeys` and `onSelectionChange` to control selection. Arrow keys move between enabled rows. Space or Enter toggles selection, Shift selects a range, and Ctrl+A or Command+A selects all enabled rows in multiple mode.
