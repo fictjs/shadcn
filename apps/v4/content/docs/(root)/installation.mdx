@@ -3,9 +3,24 @@ title: Installation
 description: Configure Fict shadcn and install your first component.
 ---
 
-## Create an app
+## Use the source CLI
 
-The new templates are available in the source build. Until the next release, build this checkout with `pnpm install --frozen-lockfile`, `pnpm build:packages` and `pnpm build`, then use `node /path/to/shadcn/dist/bin/fictcn.js` wherever a guide shows `fictcn`. The published 0.6 CLI supports the existing-project setup below.
+These guides cover the next release, including new templates, blocks and components. To try them before publication, open a Bash or Zsh terminal in the [shadcn repository](https://github.com/fictjs/shadcn) checkout that matches the site. Build it once and make `fictcn` available in that terminal.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build:packages
+pnpm build
+FICTCN_CLI="$PWD/dist/bin/fictcn.js"
+fictcn() {
+  node "$FICTCN_CLI" "$@"
+}
+fictcn --help
+```
+
+Change to your projects directory in the same terminal before creating an app. In other shells, replace `fictcn` with `node /path/to/shadcn/dist/bin/fictcn.js`. The published 0.6 CLI also supports the [existing project setup](#initialize-a-fict-project) below.
+
+## Create an app
 
 ```bash
 fictcn init --template vite --name studio --preset nova button-demo

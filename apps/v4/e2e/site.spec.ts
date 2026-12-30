@@ -7367,6 +7367,16 @@ test("navigation links remain clickable across header breakpoints", async ({ pag
   }
 })
 
+test("component guides lead to the source CLI used by the install commands", async ({ page }) => {
+  await page.goto("/docs/components/fict/calendar")
+  const panel = page.locator(".doc-tabs-panel:visible")
+  await expect(panel.locator("pre:visible")).toContainText("fictcn add calendar")
+  await panel.getByRole("link", { name: "source CLI" }).click()
+  await expect(page).toHaveURL(/\/docs\/installation#use-the-source-cli$/)
+  await expect(page.locator("#use-the-source-cli")).toBeVisible()
+  await expect(page.locator("pre").filter({ hasText: "FICTCN_CLI=" })).toBeVisible()
+})
+
 test("manual installation exposes the component, supporting dependencies and every implementation file", async ({ page }) => {
   await page.goto("/docs/components/fict/calendar")
   await page.getByRole("button", { name: "Manual" }).click()

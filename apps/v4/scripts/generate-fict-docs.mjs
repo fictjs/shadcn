@@ -89,8 +89,10 @@ for (const entry of components) {
 </TabsList>
 <TabsContent value="cli">
 
+Use the [source CLI](/docs/installation#use-the-source-cli) for this version.
+
 \`\`\`bash
-npx @fictjs/shadcn@latest add ${entry.name}
+fictcn add ${entry.name}
 \`\`\`
 
 </TabsContent>
