@@ -47,7 +47,18 @@ npm install @fictjs/radix-ui
 ## Usage
 
 ```tsx
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemHeader, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Item, ItemContent, ItemTitle, ItemDescription } from "@/components/ui/item"
+
+export default function ItemExample() {
+  return (
+    <Item variant="outline" href="/reports">
+      <ItemContent>
+        <ItemTitle>Reports</ItemTitle>
+        <ItemDescription>View your team's weekly activity.</ItemDescription>
+      </ItemContent>
+    </Item>
+  )
+}
 ```
 
 ## Examples
@@ -107,3 +118,9 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemHeader,
 ### Example
 
 <ComponentPreview name="item-example" />
+
+## API Reference
+
+- `variant` supports `default`, `outline` and `muted`. `size` accepts `default`, `sm` or `xs`.
+- Pass `href` for a linked item. For separate interactive actions, use `ItemActions` inside a non-interactive item.
+- Use `ItemGroup` to arrange related items and `ItemSeparator` between rows.

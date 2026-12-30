@@ -53,7 +53,20 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel"
+
+export default function CarouselExample() {
+  return (
+    <Carousel class="mx-auto w-full max-w-xs" aria-label="Highlights">
+      <CarouselContent>
+        <CarouselItem>Overview</CarouselItem>
+        <CarouselItem>Recent changes</CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  )
+}
 ```
 
 ## Examples
@@ -93,3 +106,9 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 ### Example
 
 <ComponentPreview name="carousel-example" />
+
+## API Reference
+
+- `orientation` controls the slide axis. Set `loop` to continue past the last slide.
+- Pass Embla options through `opts` and plugins through `plugins`. `setApi` receives the mounted carousel API.
+- `onSlideChange` receives the active index and slide count. Use the previous and next buttons for keyboard access.

@@ -51,12 +51,20 @@ npm install @fictjs/id
 ## Usage
 
 ```tsx
-import {
-  BarSparkline,
-  ChartContainer,
-  ChartLegend,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+import { ChartContainer, BarSparkline } from "@/components/ui/chart"
+
+export default function ChartExample() {
+  const visits = [
+    { label: "Monday", value: 64 },
+    { label: "Tuesday", value: 83 },
+    { label: "Wednesday", value: 57 },
+  ]
+  return (
+    <ChartContainer>
+      <BarSparkline data={visits} showGrid showTooltip primaryLabel="Visits" />
+    </ChartContainer>
+  )
+}
 ```
 
 ## Examples
@@ -120,3 +128,8 @@ import {
 ### Example
 
 <ComponentPreview name="chart-example" />
+
+## API Reference
+
+- `BarSparkline` accepts an array or an accessor returning points with `label` and `value`. Set `showAxis`, `showGrid` and `showTooltip` independently.
+- Use `ChartContainer` to share series configuration between a plot, legend and tooltip. See [charts](/charts) for complete datasets and layouts.

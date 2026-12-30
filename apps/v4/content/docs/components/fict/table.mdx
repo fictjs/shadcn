@@ -41,7 +41,21 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 ## Usage
 
 ```tsx
-import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableCaption, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"
+
+export default function TableExample() {
+  return (
+    <Table>
+      <TableCaption>Active projects</TableCaption>
+      <TableHeader>
+        <TableRow><TableHead>Name</TableHead><TableHead>Owner</TableHead></TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow><TableCell>Atlas</TableCell><TableCell>Jordan</TableCell></TableRow>
+      </TableBody>
+    </Table>
+  )
+}
 ```
 
 ## Examples
@@ -61,3 +75,8 @@ import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, Tabl
 ### Example
 
 <ComponentPreview name="table-example" />
+
+## API Reference
+
+- `Table` wraps a native table in a horizontally scrollable container. Use `TableCaption` to describe the data.
+- Use `TableHead` for headers and `TableCell` for values. Provide `scope` on headers when rows and columns both have labels.

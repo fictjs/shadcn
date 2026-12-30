@@ -48,6 +48,19 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { ScrollArea, ScrollAreaViewport, ScrollBar } from "@/components/ui/scroll-area"
+
+export default function ScrollAreaExample() {
+  return (
+    <ScrollArea class="h-40 w-56 rounded-md border">
+      <ScrollAreaViewport>
+        <ol class="grid gap-3 p-3">
+          {Array.from({ length: 20 }, (_, i) => <li key={i}>Revision {i + 1}</li>)}
+        </ol>
+      </ScrollAreaViewport>
+      <ScrollBar />
+    </ScrollArea>
+  )
+}
 ```
 
 ## Examples
@@ -63,3 +76,8 @@ import { ScrollArea, ScrollAreaViewport, ScrollBar } from "@/components/ui/scrol
 ### Example
 
 <ComponentPreview name="scroll-area-example" />
+
+## API Reference
+
+- Give `ScrollArea` a bounded height or width. Put the scrollable content in `ScrollAreaViewport`.
+- Use `orientation="horizontal"` on `ScrollBar` for horizontal scrolling. Add one scrollbar for each axis in use.

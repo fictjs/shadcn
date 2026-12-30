@@ -41,7 +41,19 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 ## Usage
 
 ```tsx
-import { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyAction } from "@/components/ui/empty"
+
+export default function EmptyExample() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>No projects yet</EmptyTitle>
+        <EmptyDescription>Create a project to organize your files.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyAction><a href="/new">Create project</a></EmptyAction>
+    </Empty>
+  )
+}
 ```
 
 ## Examples
@@ -81,3 +93,8 @@ import { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTit
 ### Example
 
 <ComponentPreview name="empty-example" />
+
+## API Reference
+
+- Use `EmptyHeader` for the title and a short explanation. An optional `EmptyMedia` can hold an image or icon.
+- Place the next available action inside `EmptyAction`. Keep the link or button label specific.

@@ -51,7 +51,36 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarItem, SidebarSection, SidebarSectionTitle } from "@/components/ui/sidebar"
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarInset,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+
+export default function SidebarExample() {
+  return (
+    <SidebarProvider>
+      <Sidebar collapsible="icon">
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild><a href="/projects">Projects</a></SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <SidebarTrigger />
+        <h1>Projects</h1>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
 ```
 
 ## Examples
@@ -129,3 +158,9 @@ Fict uses `$async` and `Suspense` here. Synchronous SSR returns skeletons, while
 ### Inset Example
 
 <ComponentPreview name="sidebar-inset-example" />
+
+## API Reference
+
+- `SidebarProvider` manages desktop and mobile state separately. Control them with `open`, `onOpenChange`, `openMobile` and `onOpenMobileChange`.
+- `collapsible` supports `offcanvas`, `icon` and `none`. `side` chooses left or right placement.
+- Put `SidebarTrigger` and the main content inside the provider. Set `keyboardShortcut={false}` to disable the shortcut.

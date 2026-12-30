@@ -46,6 +46,18 @@ Follow the manual steps for [table](/docs/components/fict/table).
 
 ```tsx
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table"
+
+type Project = { id: string; name: string; members: number }
+
+const columns: DataTableColumn<Project>[] = [
+  { key: "name", header: "Project" },
+  { key: "members", header: "Members", cell: row => <strong>{row.members}</strong> },
+]
+
+export default function Projects() {
+  const data = [{ id: "atlas", name: "Atlas", members: 8 }]
+  return <DataTable columns={columns} data={data} emptyText="No projects yet." />
+}
 ```
 
 ## Examples
@@ -53,3 +65,8 @@ import { DataTable, type DataTableColumn } from "@/components/ui/data-table"
 ### Rtl
 
 <ComponentPreview name="data-table-rtl" />
+
+## API Reference
+
+- Provide a stable string or number `id` for each row. `columns` defines the key, header and optional `cell` renderer.
+- `emptyText` fills the table when no rows match. For sorting and pagination, see [useTable](/docs/components/fict/use-table).

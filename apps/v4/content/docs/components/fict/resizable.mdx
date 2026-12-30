@@ -49,7 +49,17 @@ npm install @fictjs/id
 ## Usage
 
 ```tsx
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable"
+
+export default function ResizableExample() {
+  return (
+    <ResizablePanelGroup direction="horizontal" class="h-60">
+      <ResizablePanel defaultSize={35} minSize={20}>Files</ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize={65}>Editor</ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}
 ```
 
 ## Examples
@@ -73,3 +83,8 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 ### Example
 
 <ComponentPreview name="resizable-example" />
+
+## API Reference
+
+- Choose `horizontal` or `vertical` for `direction`. Panels share the available space. Use `defaultSize` for the initial allocation and `minSize` or `maxSize` for bounds.
+- Put a `ResizableHandle` between adjacent panels. `withHandle` displays a grip. Focus the separator to resize with the arrow keys.
