@@ -1479,10 +1479,18 @@ test.describe("Fict shadcn website", () => {
     }
   })
 
-  test("chart docs keep tooltips inside a narrow viewport", async ({ page }) => {
+  test("chart docs fit series controls, sample panels and tooltips in a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     await page.goto("/docs/components/fict/chart")
     await waitForClientReady(page)
+    for (const demo of ["chart-demo", "chart-tooltip"]) {
+      const stage = page.locator(`[data-doc-preview-name="${demo}"] .doc-component-preview-stage`)
+      const size = await stage.evaluate(el => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight])
+      expect(size).toEqual([0, 0])
+    }
+    const mobile = page.locator('[data-doc-chart-series="mobile"]')
+    await mobile.click()
+    await expect(mobile).toHaveAttribute("aria-pressed", "true")
     const graph = page.locator('[data-doc-preview-name="chart-example-legend"]')
     for (const month of ["January", "June"]) {
       await graph.locator(`[data-label="${month}"] rect`).first().hover()
