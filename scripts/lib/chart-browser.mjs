@@ -31,6 +31,13 @@ export async function checkChart(page, mount, example) {
   await expect(tooltip.locator('strong.chart-heading')).toHaveText('May')
   await expect(tooltip).toContainText('Mobile37')
   await expect(tooltip.locator('[data-indicator=line]')).toHaveCount(2)
+  // Keep the same data and focus while changing the space used by the axes.
+  await page.getByRole('button', { name: 'Axes' }).evaluate(button => button.click())
+  await expect(points.nth(1)).toBeFocused()
+  const target = points.nth(1).locator('rect').first()
+  await expect(target).not.toHaveAttribute('x', start)
+  await expect(guide).toHaveAttribute('x', await target.getAttribute('x'))
+  await expect(tooltip).toContainText('May')
   await points.nth(1).press('Escape')
   await expect(tooltip).toHaveCount(0)
   await expect(guide).toHaveCount(0)

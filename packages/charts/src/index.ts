@@ -73,7 +73,7 @@ export function createChartInteraction() {
 function draw(mark: Mark, index: number, id: string) {
   const gradient = mark.attrs['data-gradient']
   const fill = gradient === undefined ? mark.attrs.fill : 'url(#' + id + '-' + gradient + ')'
-  return jsx(mark.type, { ...mark.attrs, fill, key: index, children: mark.text })
+  return jsx(mark.type, { ...mark.attrs, fill, children: mark.text }, index)
 }
 
 function description(datum: ChartDatum) {
@@ -84,7 +84,8 @@ function makeChart(props: ChartPlotProps, id: string) {
   const rows = createMemo(() => typeof props.data === 'function' ? props.data() : props.data)
   // The default selection can also be read before the SVG mounts. Pointer
   // and keyboard changes reuse the groups that were drawn in the SVG.
-  const layout = () => buildPlot({ ...props, data: rows() })
+  const options = createMemo(() => ({ ...props, data: rows() }))
+  const layout = () => buildPlot(options())
   const active = createSignal<Group | null>(null)
   const interaction = untrack(() => props.interaction)
   if (interaction) onDestroy(interaction.connect(layout))
@@ -96,12 +97,22 @@ function makeChart(props: ChartPlotProps, id: string) {
     props.onActiveChange?.(group?.datum ?? null)
   }
 
-  // Replacing SVG marks does not reliably fire blur or pointerleave. Clear
-  // the shared selection too, so a sibling tooltip cannot show an old row.
+  // A layout change can move a focused point without firing another focus
+  // event. Follow the same row, but clear it if it disappears or is replaced.
   createEffect(() => {
-    const data = rows()
-    const group = untrack(active)
-    if (group && data[group.datum.index] !== group.datum.row) untrack(() => highlight(null))
+    const settings = options()
+    const previous = untrack(active)
+    if (!previous) return
+    const { groups } = buildPlot(settings)
+    const { index, row } = previous.datum
+    const next = groups[index]?.datum.index === index
+      ? groups[index] : groups.find(group => group.datum.index === index)
+    if (!next || next.datum.row !== row) {
+      untrack(() => highlight(null))
+    } else if (next !== previous) {
+      active(next)
+      if (interaction && untrack(interaction.active) === previous.datum) interaction.select(layout, next)
+    }
   })
 
   function cursor() {
@@ -123,10 +134,10 @@ function makeChart(props: ChartPlotProps, id: string) {
     const title = jsx('title', { children: label })
     const definitions = props.gradient ? jsx('defs', {
       children: plot.colors.map((color, index) => jsx('linearGradient', {
-        id: id + '-' + index, key: index, x1: '0%', y1: '0%', x2: '0%', y2: '100%',
+        id: id + '-' + index, x1: '0%', y1: '0%', x2: '0%', y2: '100%',
         children: [jsx('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': 0.65 }),
           jsx('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': 0.04 })],
-      })),
+      }, index)),
     }) : null
 
     return jsx('svg', {
@@ -134,9 +145,12 @@ function makeChart(props: ChartPlotProps, id: string) {
       width: '100%', role: 'group', 'aria-label': label, 'data-chart-type': props.type,
       style: { display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' },
       children: [
-        title, definitions, ...marks(plot.background), interaction ? reactive(cursor) : null, ...marks(plot.series),
+        title, definitions,
+        jsx('g', { children: marks(plot.background) }, 'background'),
+        interaction ? reactive(cursor) : null,
+        jsx('g', { children: marks(plot.series) }, 'series'),
         ...plot.groups.map((group, index) => jsx('g', {
-          key: group.datum.index, 'data-chart-point': group.datum.index,
+          'data-chart-point': group.datum.index,
           'aria-label': description(group.datum),
           role: props.onSelect ? 'button' : 'img',
           tabIndex: interaction || props.tooltip || props.onSelect || props.onActiveChange ? 0 : undefined,
@@ -158,8 +172,8 @@ function makeChart(props: ChartPlotProps, id: string) {
             }
           },
           children: marks(group.marks),
-        })),
-        ...marks(plot.foreground),
+        }, group.datum.index)),
+        jsx('g', { children: marks(plot.foreground) }, 'foreground'),
       ],
     })
   }
@@ -187,7 +201,7 @@ function makeChart(props: ChartPlotProps, id: string) {
   }
 
   return jsx('div', {
-    class: props.className ?? props.class, 'data-slot': 'chart-plot', style: { position: 'relative', width: '100%', minWidth: 0 },
+    class: reactive(() => props.className ?? props.class), 'data-slot': 'chart-plot', style: { position: 'relative', width: '100%', minWidth: 0 },
     children: [reactive(graphic), reactive(tooltip)],
   })
 }
@@ -195,5 +209,7 @@ function makeChart(props: ChartPlotProps, id: string) {
 export function ChartPlot(props: ChartPlotProps): JSX.Element {
   const generated = useId()
   const id = untrack(() => 'chart-gradient-' + generated().replace(/[^a-z0-9_-]/gi, '-'))
-  return makeChart(props, id)
+  // Set up a single owner for the interaction. The graphic and tooltip track
+  // live props themselves, also when this source is compiled in a consumer.
+  return untrack(() => makeChart(props, id))
 }

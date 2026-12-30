@@ -11,14 +11,16 @@ const config = {
 export default function ChartFixture() {
   const theme = createSignal(false)
   const cursor = createSignal(false)
+  const axes = createSignal(true)
   const data = createSignal([{ label: 'April', web: 12, app: 22 }, { label: 'May', web: 25, app: 37 }])
   return (
     <div class={theme() ? 'dark' : ''}>
       <button onClick={() => theme(!theme())}>Theme</button>
       <button onClick={() => cursor(!cursor())}>Cursor</button>
+      <button onClick={() => axes(!axes())}>Axes</button>
       <button onClick={() => data([{ label: 'June', web: 30, app: 25 }])}>Refresh</button>
       <ChartContainer id="access" config={config}>
-        <ChartPlot type="bar" data={data} label="Visits" />
+        <ChartPlot type="bar" data={data} axes={axes()} label="Visits" />
         <ChartLegend />
         <ChartTooltip defaultIndex={1} cursor={cursor()} content={<ChartTooltipContent indicator="line" labelClassName="chart-heading" />} />
       </ChartContainer>

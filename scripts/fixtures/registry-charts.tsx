@@ -5,6 +5,7 @@ const data = [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 32 }, { label:
 
 export default function Charts() {
   const selected = createSignal('')
+  const axes = createSignal(true)
   const selection = createChartInteraction()
   selection.tooltip({ defaultIndex: 1 })
   return (
@@ -14,7 +15,8 @@ export default function Charts() {
       <ChartPlot type="pie" data={data} innerRadius={48} centerText="63" />
       <ChartPlot type="radial" data={data} />
       <ChartPlot type="radar" data={data} grid="circle" />
-      <ChartPlot type="line" data={data} interaction={selection} label="Forecast" />
+      <button onClick={() => axes(!axes())}>Axes</button>
+      <ChartPlot type="line" data={data} axes={axes()} interaction={selection} label="Forecast" />
       <span data-current="forecast">{selection.active()?.label}</span>
       <ChartPlot type="bar" data={data} />
       <output>{selected()}</output>
