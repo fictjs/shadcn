@@ -1,3 +1,4 @@
+import { visitorChartData } from '../../../templates/blocks/dashboard-01-data'
 import type { TemplateContext } from '../types'
 
 // Each installed block is a standalone example. Keep unused variants, imports,
@@ -5,7 +6,7 @@ import type { TemplateContext } from '../types'
 const plots: Record<string, Record<string, string>> = {
   area: {
     axes: 'axes dots', default: 'axes={false} curve="smooth"', gradient: 'gradient',
-    icons: 'gradient stacked', interactive: 'gradient stacked', legend: 'stacked',
+    icons: 'gradient stacked', interactive: 'axes="x" gradient stacked series={[{ key: "mobile" }, { key: "desktop" }]}', legend: 'stacked',
     linear: 'curve="linear"', 'stacked-expand': 'stacked="expand"', stacked: 'stacked', step: 'curve="step"',
   },
   bar: {
@@ -54,6 +55,15 @@ const tooltips: Record<string, string> = {
   'label-none': 'hideLabel',
 }
 
+// Each recipe can be installed alone. Emit stable day labels so the same
+// April–June series renders identically across server and browser time zones.
+function daily() {
+  const formatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  const rows = visitorChartData.map(({ date, desktop, mobile }) =>
+    `  { label: '${formatter.format(new Date(date))}', desktop: ${desktop}, mobile: ${mobile} },`)
+  return '[\n' + rows.join('\n') + '\n]'
+}
+
 const monthly = `[
   { label: 'Jan', desktop: 186, mobile: 80 },
   { label: 'Feb', desktop: 305, mobile: 200 },
@@ -89,13 +99,15 @@ function controls(kind: string) {
         </select>`,
   }
   if (kind === 'area') return {
-    state: `  const months = createSignal(6)
-  const visible = () => data.slice(-months())
+    state: `  const range = createSignal('90d')
+  // Include both endpoints of the range ending on June 30.
+  const visible = () => data.slice(-(Number.parseInt(range(), 10) + 1))
 `,
     input: `
-        <select aria-label="Period" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={months()} onChange={(event: Event) => months(Number((event.currentTarget as HTMLSelectElement).value))}>
-          <option value="6">Last 6 months</option>
-          <option value="3">Last 3 months</option>
+        <select aria-label="Period" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={range()} onChange={(event: Event) => range((event.currentTarget as HTMLSelectElement).value)}>
+          <option value="90d">Last 3 months</option>
+          <option value="30d">Last 30 days</option>
+          <option value="7d">Last 7 days</option>
         </select>`,
   }
   return {
@@ -127,8 +139,10 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const byBrowser = donuts || kind === 'radial' || variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
   const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
   const legend = !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
-  const data = variant === 'negative' ? signed : byBrowser ? browsers : monthly
-  const title = [kind, 'chart', ...parts].filter(word => word !== 'default' && !(word === 'chart' && hint))
+  const data = byPeriod ? daily() : variant === 'negative' ? signed : byBrowser ? browsers : monthly
+  const description = byPeriod ? 'Showing total visitors for the last 3 months'
+    : (byBrowser ? 'Visitors by browser' : 'Monthly visitors') + ' · January – June'
+  const title = byPeriod ? 'Area Chart - Interactive' : [kind, 'chart', ...parts].filter(word => word !== 'default' && !(word === 'chart' && hint))
     .map(word => word[0].toUpperCase() + word.slice(1)).join(' ')
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
@@ -170,7 +184,7 @@ ${state}  return (
     <Card class="w-full">
       <CardHeader>
         <CardTitle>${title}</CardTitle>
-        <CardDescription>${byBrowser ? 'Visitors by browser' : 'Monthly visitors'} · January – June</CardDescription>${input}
+        <CardDescription>${description}</CardDescription>${input}
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} class="border-0 p-0">
