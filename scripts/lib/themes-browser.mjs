@@ -7,9 +7,11 @@ export async function checkThemes(page, mount) {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.evaluate(k => globalThis.localStorage.removeItem(k), key)
   await mount('mode-toggle')
+  const toggle = page.getByRole('button', { name: 'Toggle theme' })
+  await expect(toggle.locator('svg')).toHaveCount(2)
   await expect.poll(mode).toBe('light')
   const choose = async name => {
-    await page.getByRole('button', { name: 'Toggle theme' }).click()
+    await toggle.click()
     await page.getByRole('menuitemradio', { name }).click()
   }
   await choose('Dark')

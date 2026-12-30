@@ -1,6 +1,7 @@
 import { ThemeProvider, useTheme } from '@/components/ui/theme-provider'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { MoonIcon, SunIcon } from '@/lib/example-icons'
 
 function ModeToggle() {
   const mode = useTheme()
@@ -10,9 +11,9 @@ function ModeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Toggle theme">
-          <span aria-hidden="true" class="text-lg dark:hidden">☀</span>
-          <span aria-hidden="true" class="hidden text-lg dark:inline">☾</span>
+        <Button variant="outline" size="icon" class="relative" aria-label="Toggle theme">
+          <SunIcon class="size-4 rotate-0 scale-100 motion-safe:transition-transform dark:-rotate-90 dark:scale-0" />
+          <MoonIcon class="absolute size-4 rotate-90 scale-0 motion-safe:transition-transform dark:rotate-0 dark:scale-100" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
