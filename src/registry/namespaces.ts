@@ -7,7 +7,7 @@ import {
 } from '../../packages/registry/src/namespace'
 import { readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
-import { RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError } from '../../packages/registry/src/errors'
+import { RegistryItemNotFoundError, RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError } from '../../packages/registry/src/errors'
 import type { FictcnConfig } from '../core/types'
 import { builtinLibrary } from './builtin'
 import { getBuiltinExample } from './examples'
@@ -94,7 +94,7 @@ export async function loadNamespacedEntries(
     const parsed = parseRegistryName(reference)
     if (!parsed || isBuiltinNamespace(parsed.namespace)) {
       const item = builtin(parsed?.name ?? reference)
-      if (!item) throw new Error('Unknown built-in registry entry: ' + reference)
+      if (!item) throw new RegistryItemNotFoundError(reference)
       entries.set(reference, { ...item, source: 'builtin', name: reference })
       for (const child of item.registryDependencies) queue.add(child)
       continue

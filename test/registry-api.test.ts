@@ -77,7 +77,11 @@ it('uses the same custom layout, dependency graph and conflicts as CLI view and 
 
 it('reports typed registry errors and keeps failed credentials out of search results and diagnostics', async () => {
   await expect(getRegistry('foo', { cwd })).rejects.toBeInstanceOf(RegistryInvalidNamespaceError)
-  await expect(getRegistryItems(['missing'], { cwd })).rejects.toBeInstanceOf(RegistryItemNotFoundError)
+  for (const itemName of ['missing', '@fict/missing', '@shadcn/constructor']) {
+    const result = getRegistryItems([itemName], { cwd })
+    await expect(result).rejects.toBeInstanceOf(RegistryItemNotFoundError)
+    await expect(result).rejects.toMatchObject({ itemName, statusCode: 404 })
+  }
   await expect(getRegistryItems(['@unknown/item'], { cwd })).rejects.toBeInstanceOf(RegistryNotConfiguredError)
   const server = createServer((_req, res) => { res.writeHead(403); res.end('private') })
   server.listen(0, '127.0.0.1')

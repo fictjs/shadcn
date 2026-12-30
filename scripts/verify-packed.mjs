@@ -80,7 +80,9 @@ try {
       assert.equal(root.getRegistry, registry.getRegistry)
       const [button] = await root.getRegistryItems(['button'])
       assert.equal(button.name, 'button')
-      await assert.rejects(root.getRegistryItems(['no-such-item']), registry.RegistryItemNotFoundError)
+      for (const name of ['no-such-item', '@fict/no-such-item']) {
+        await assert.rejects(root.getRegistryItems([name]), registry.RegistryItemNotFoundError)
+      }
     }
     for (const name of ['@fictjs/shadcn/utils', '@fictjs/shadcn-registry/transform']) {
       const tsx = 'export const Demo = (x: string) => <p>{x}</p>'
