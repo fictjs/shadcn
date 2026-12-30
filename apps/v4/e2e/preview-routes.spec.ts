@@ -97,3 +97,18 @@ test("small previews preserve tab navigation, RTL actions and usable code inputs
   await page.keyboard.type("123456")
   await expect(slots.last()).toHaveValue("6")
 })
+
+test("dashboard tables scroll inside the report panel at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto("/view/fict-nova/dashboard-01")
+  await expect(page.locator("#preview")).toHaveAttribute("data-ready", "dashboard-01")
+  await page.evaluate(() => document.fonts.ready)
+  const scroller = page.locator('[data-slot="table-container"]').filter({
+    has: page.getByRole("table", { name: "Sections" }),
+  })
+  await expect(scroller).toBeVisible()
+  expect(await scroller.evaluate(element => {
+    element.scrollLeft = element.scrollWidth
+    return element.scrollLeft > 0 && document.documentElement.scrollWidth <= window.innerWidth
+  })).toBe(true)
+})

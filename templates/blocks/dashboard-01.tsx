@@ -19,7 +19,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
 } from '@/components/ui/sidebar'
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { moveItem, useSortable } from '@/lib/hooks/use-sortable'
 import { FlexRender, useTable } from '@/lib/hooks/use-table'
 
@@ -160,7 +160,7 @@ function Reports() {
           </DropdownMenuPortal>
         </DropdownMenu>
       </div>
-      <TableContainer>
+      <div class="min-w-0 overflow-hidden rounded-md border">
         <Table aria-label="Sections">
           <TableHeader class="bg-muted">
             <TableRow>
@@ -205,7 +205,7 @@ function Reports() {
             )}
           </TableBody>
         </Table>
-      </TableContainer>
+      </div>
       <p class="text-xs text-muted-foreground">
         {sorted() ? 'Clear column sorting to reorder.' : 'Drag a handle or press Space, use arrow keys, then press Space again.'}
       </p>
