@@ -1,0 +1,34 @@
+import { createSignal } from 'fict/advanced'
+import { Table, TableHeader, TableHead, TableBody, TableRow, TableCell } from '@/components/ui/table'
+
+const empty = () => <span role="status">No matching projects</span>
+
+export default function ProjectColumns() {
+  const visible = createSignal(true)
+  const projects = ['Alpha', 'Beta']
+  return (
+    <div>
+      <button type="button" onClick={() => visible(!visible())}>Filter</button>
+      <Table aria-label="Projects">
+        <TableHeader>
+          <TableHead>ID</TableHead>
+          <TableHead isRowHeader>Name</TableHead>
+          <TableHead colSpan={2}>Owners</TableHead>
+        </TableHeader>
+        <TableBody renderEmptyState={empty}>
+          {projects.filter(() => visible()).map((name, i) => (
+            <TableRow key={name}>
+              <TableCell>{i}</TableCell>
+              <TableCell class="project">{name}</TableCell>
+              <TableCell colSpan={2}>Unassigned</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Table aria-label="Archive">
+        <TableHeader><TableRow><TableHead>Label</TableHead></TableRow></TableHeader>
+        <TableBody renderEmptyState={empty} />
+      </Table>
+    </div>
+  )
+}
