@@ -754,7 +754,7 @@ async function normalizeRemoteFile(
     path: targetPath,
     registryType,
     ...(file.target !== undefined && { explicitTarget: true as const }),
-    content: context => remapRegistryImports(content, context),
+    content: context => remapRegistryImports(content, context, targetPath),
   }
 }
 

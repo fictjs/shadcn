@@ -1,5 +1,6 @@
 import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getComponentsRoot, getExamplesDir, getThemesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
+import { rewriteModuleSpecifiers } from './module-specifiers'
 import type { TemplateContext } from './types'
 
 export function createTemplateContext(config: FictcnConfig): TemplateContext {
@@ -36,14 +37,16 @@ function toAliasImport(config: FictcnConfig, relativePath: string): string {
 
 // Public manifests contain the default project's paths. Rewrite only module
 // specifiers in the Fict registry namespaces, leaving data and packages alone.
-export function remapRegistryImports(source: string, context: TemplateContext): string {
-  return source.replace(
-    /\b(from\s*|import\s*(?:\(\s*)?)(['"])@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)\2/g,
-    (_, prefix: string, quote: string, directory: string, name: string) => {
-      const target = directory === 'components/ui' ? context.uiImport(name)
-        : directory === 'lib' ? context.aliasFor(`${context.config.libDir}/${name}`)
-          : context.aliasFor(`${getBlocksDir(context.config)}/${name}`)
-      return prefix + quote + target + quote
-    },
-  )
+export function remapRegistryImports(source: string, context: TemplateContext, file = 'example.tsx'): string {
+  if (!source.includes('@/')) return source
+  const directories: Record<string, string> = {
+    'components/ui': context.uiImport(''),
+    'components/blocks': context.aliasFor(getBlocksDir(context.config) + '/'),
+    lib: context.aliasFor(context.config.libDir + '/'),
+  }
+  if (Object.entries(directories).every(([dir, target]) => target === '@/' + dir + '/')) return source
+  return rewriteModuleSpecifiers(source, file, id => {
+    const match = /^@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)$/.exec(id)
+    if (match) return directories[match[1]!] + match[2]!
+  })
 }

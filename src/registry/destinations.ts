@@ -3,6 +3,7 @@ import path from 'node:path'
 import { resolvePathWithinRoot } from '../core/io'
 import type { FictcnConfig, FictcnLock } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from './context'
+import { rewriteModuleSpecifiers } from './module-specifiers'
 import type { TargetEntry } from './targets'
 
 const moduleName = (file: string) => file.replace(/\.[cm]?[jt]sx?$/, '')
@@ -72,19 +73,14 @@ export function registryDestinations(config: FictcnConfig, lock: FictcnLock, ove
     rewrite(from: string, source: string) {
       const to = files.get(from) ?? from
       if (occupied.has(to) && occupied.get(to) !== from) throw new Error('Conflicting registry targets: ' + to)
-      if (!/\.[cm]?[jt]sx?$/.test(from)) return source
-      return source.replace(
-        /\b(from\s*|import\s*(?:\(\s*)?)(['"])([^'"\r\n]+)\2/g,
-        (match, prefix: string, quote: string, specifier: string) => {
-          const local = specifier.startsWith('./') || specifier.startsWith('../')
-          const original = local ? path.posix.join(path.posix.dirname(from), specifier) : specifier
-          const target = aliases.get(moduleName(original)) ?? (local && from !== to ? original : null)
-          if (!target) return match
-          const relative = path.posix.relative(path.posix.dirname(to), moduleName(target))
-          const spec = relative.startsWith('.') ? relative : './' + relative
-          return prefix + quote + spec.replaceAll(quote, '\\' + quote) + quote
-        },
-      )
+      return rewriteModuleSpecifiers(source, from, specifier => {
+        const local = specifier.startsWith('./') || specifier.startsWith('../')
+        const original = local ? path.posix.join(path.posix.dirname(from), specifier) : specifier
+        const target = aliases.get(moduleName(original)) ?? (local && from !== to ? original : null)
+        if (!target) return
+        const relative = path.posix.relative(path.posix.dirname(to), moduleName(target))
+        return relative.startsWith('.') ? relative : './' + relative
+      })
     },
   }
 }
