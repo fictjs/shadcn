@@ -7,13 +7,14 @@
   "registryDependencies": [
     "button",
     "button-group",
+    "example-icons",
     "input",
     "select"
   ],
   "files": [
     {
       "path": "src/examples/button-group-select.tsx",
-      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Input } from '@/components/ui/input'\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nexport default function ButtonGroupSelectExample() {\n  let currency = $state('$')\n  return (\n    <ButtonGroup>\n      <Select\n        value={currency}\n        onValueChange={value => {\n          currency = value\n        }}\n      >\n        <SelectTrigger class=\"w-20\">\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"$\">$</SelectItem>\n          <SelectItem value=\"€\">€</SelectItem>\n          <SelectItem value=\"£\">£</SelectItem>\n        </SelectContent>\n      </Select>\n      <Input aria-label=\"Amount\" placeholder=\"0.00\" />\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Continue\">\n        →\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { ButtonGroup } from '@/components/ui/button-group'\nimport { Input } from '@/components/ui/input'\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\nimport { ArrowRightIcon } from '@/lib/example-icons'\n\nexport default function ButtonGroupSelectExample() {\n  let currency = $state('$')\n  return (\n    <ButtonGroup>\n      <Select\n        value={currency}\n        onValueChange={value => {\n          currency = value\n        }}\n      >\n        <SelectTrigger aria-label=\"Currency\" class=\"w-20\">\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"$\">$</SelectItem>\n          <SelectItem value=\"€\">€</SelectItem>\n          <SelectItem value=\"£\">£</SelectItem>\n        </SelectContent>\n      </Select>\n      <Input aria-label=\"Amount\" placeholder=\"0.00\" />\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Continue\">\n        <ArrowRightIcon class=\"rtl:rotate-180\" />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-group-select.tsx"
     }

@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { ArrowRightIcon } from '@/lib/example-icons'
 
 export default function ButtonGroupSelectExample() {
   let currency = $state('$')
@@ -20,7 +21,7 @@ export default function ButtonGroupSelectExample() {
           currency = value
         }}
       >
-        <SelectTrigger class="w-20">
+        <SelectTrigger aria-label="Currency" class="w-20">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -31,7 +32,7 @@ export default function ButtonGroupSelectExample() {
       </Select>
       <Input aria-label="Amount" placeholder="0.00" />
       <Button variant="outline" size="icon" aria-label="Continue">
-        →
+        <ArrowRightIcon class="rtl:rotate-180" />
       </Button>
     </ButtonGroup>
   )

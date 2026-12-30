@@ -7,16 +7,17 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group'
+import { AudioLinesIcon, PlusIcon } from '@/lib/example-icons'
 
 export default function ButtonGroupInputGroupExample() {
   let voiceEnabled = $state(false)
   return (
     <ButtonGroup>
       <Button variant="outline" size="icon" aria-label="Add">
-        +
+        <PlusIcon />
       </Button>
       <InputGroup>
-        <InputGroupInput placeholder="Send a message..." />
+        <InputGroupInput aria-label="Message draft" placeholder="Send a message..." />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-pressed={voiceEnabled}
@@ -25,7 +26,7 @@ export default function ButtonGroupInputGroupExample() {
             }}
             aria-label="Voice input"
           >
-            {voiceEnabled ? '●' : '○'}
+            <AudioLinesIcon class={voiceEnabled ? 'text-primary' : 'text-muted-foreground'} />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

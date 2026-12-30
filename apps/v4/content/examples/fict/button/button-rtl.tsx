@@ -1,6 +1,7 @@
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
+import { ArrowRightIcon, PlusIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: { button: 'زر', delete: 'حذف', submit: 'إرسال', loading: 'جاري التحميل' },
@@ -23,8 +24,8 @@ export default function ButtonRtlExample() {
       <div class="flex flex-wrap items-center gap-2" dir={direction()}>
         <Button variant="outline">{text().button}</Button>
         <Button variant="destructive">{text().delete}</Button>
-        <Button variant="outline">{text().submit} →</Button>
-        <Button variant="outline" size="icon" aria-label="Add">+</Button>
+        <Button variant="outline">{text().submit}<ArrowRightIcon class="rtl:rotate-180" data-icon="inline-end" /></Button>
+        <Button variant="outline" size="icon" aria-label="Add"><PlusIcon /></Button>
         <Button variant="secondary" disabled><Spinner />{text().loading}</Button>
       </div>
     </div>
