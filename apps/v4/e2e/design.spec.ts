@@ -372,3 +372,29 @@ test("gallery controls and selected options use the exact glyph for the active l
   }
   expect(errors).toEqual([])
 })
+
+test("questionnaire actions stay inside narrow Sera cards in both directions", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  const actions = page.locator('[data-slot="questionnaire-actions"]')
+  const assertFits = async () => {
+    await expect(actions.getByRole("button")).toHaveCount(3)
+    expect(await actions.evaluate(root => {
+      const box = root.getBoundingClientRect()
+      return Array.from(root.querySelectorAll("button:not([hidden])")).filter(button => {
+        const bounds = button.getBoundingClientRect()
+        return bounds.left < box.left - 1 || bounds.right > box.right + 1
+      }).map(button => button.textContent)
+    })).toEqual([])
+  }
+  for (const rtl of [false, true]) {
+    await page.goto(`/preview/index.html?item=questionnaire-resume&preset=sera&rtl=${rtl}`)
+    await expect(actions).toHaveCSS("direction", rtl ? "rtl" : "ltr")
+    await page.evaluate(() => document.fonts.ready)
+    await assertFits()
+    await actions.locator('[data-slot="questionnaire-next"]').press("Enter")
+    await expect(actions.locator('[data-slot="questionnaire-submit"]')).toBeVisible()
+    await assertFits()
+    await actions.locator('[data-slot="questionnaire-previous"]').click()
+    await expect(page.getByRole("checkbox", { name: "Build" })).toBeChecked()
+  }
+})

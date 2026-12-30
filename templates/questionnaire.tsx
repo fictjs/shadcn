@@ -112,7 +112,7 @@ export function QuestionnaireActions(props: JSX.IntrinsicElements['div']) {
   return (
     <div
       data-slot='questionnaire-actions'
-      class={cn('flex items-center justify-end gap-2 border-t pt-4', 'cn-questionnaire-actions', className)}
+      class={cn('flex flex-wrap items-center justify-end gap-2 border-t pt-4', 'cn-questionnaire-actions', className)}
       {...rest}
     />
   )
