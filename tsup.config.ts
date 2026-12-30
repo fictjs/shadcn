@@ -7,6 +7,8 @@ export default defineConfig([
     entry: {
       index: 'src/index.ts',
       mcp: 'src/mcp/index.ts',
+      registry: 'packages/registry/src/index.ts',
+      schema: 'packages/registry/src/schema.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {

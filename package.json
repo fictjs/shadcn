@@ -30,6 +30,14 @@
       "import": { "types": "./dist/mcp.d.ts", "default": "./dist/mcp.js" },
       "require": { "types": "./dist/mcp.d.cts", "default": "./dist/mcp.cjs" }
     },
+    "./registry": {
+      "import": { "types": "./dist/registry.d.ts", "default": "./dist/registry.js" },
+      "require": { "types": "./dist/registry.d.cts", "default": "./dist/registry.cjs" }
+    },
+    "./schema": {
+      "import": { "types": "./dist/schema.d.ts", "default": "./dist/schema.js" },
+      "require": { "types": "./dist/schema.d.cts", "default": "./dist/schema.cjs" }
+    },
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },

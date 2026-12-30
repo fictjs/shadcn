@@ -39,6 +39,9 @@ function checkPackageTypes() {
     const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
+    import api = require('@fictjs/shadcn/registry')
+    import schemas = require('@fictjs/shadcn/schema')
+    const example: schemas.RegistryItem = api.registryItemSchema.parse({ name: 'sample', type: 'registry:example' })
     import registry = require('@fictjs/shadcn-registry')
     import schema = require('@fictjs/shadcn-registry/schema')
     import transforms = require('@fictjs/shadcn-registry/transform')
@@ -79,6 +82,10 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { searchRegistryItems } from '@fictjs/shadcn/registry'
+    import { registryItemSchema, type RegistryItem } from '@fictjs/shadcn/schema'
+    const item: RegistryItem = registryItemSchema.parse({ name: 'card', type: 'registry:ui' })
+    searchRegistryItems([item], 'card')
     import { buildRegistry, registrySchema, resolveRegistryRequest } from '@fictjs/shadcn-registry'
     import type { Registry, RegistryConfig } from '@fictjs/shadcn-registry/schema'
     import { transformDirection } from '@fictjs/shadcn-registry/transform'
@@ -157,7 +164,13 @@ async function prepareConsumer() {
     assert.equal(mod.transformDirection('<div class="ml-2" />'), '<div class="ms-2" />')
     assert.equal(mod.transformRegistryImports("import c from 'clsx'", 'cn').changes, 1)
   }
-  for (const mod of [require('@fictjs/shadcn-registry'), await import('@fictjs/shadcn-registry')]) {
+  for (const mod of [require('@fictjs/shadcn/schema'), await import('@fictjs/shadcn/schema')]) {
+    assert.equal(mod.registryItemTypeSchema.safeParse('registry:example').success, true)
+  }
+  for (const mod of [
+    require('@fictjs/shadcn-registry'), await import('@fictjs/shadcn-registry'),
+    require('@fictjs/shadcn/registry'), await import('@fictjs/shadcn/registry'),
+  ]) {
     const request = mod.resolveRegistryRequest('https://example.org/{style}/{name}', 'card', 'nova')
     assert.equal(request.url, 'https://example.org/nova/card')
     assert.equal(typeof mod.buildRegistry, 'function')
