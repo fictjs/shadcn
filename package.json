@@ -92,6 +92,7 @@
     "storybook:smoke": "pnpm storybook:prepare && pnpm exec storybook dev --ci --smoke-test",
     "website:registry": "pnpm build && node scripts/generate-website-registry.mjs",
     "website:docs": "node apps/v4/scripts/generate-fict-docs.mjs",
+    "verify:starters": "pnpm build && node scripts/verify-starter-dev.mjs",
     "verify:styles": "pnpm build && node scripts/verify-component-styles.mjs",
     "verify:packed": "pnpm build:packages && pnpm build && node scripts/verify-packed.mjs",
     "verify:javascript": "pnpm build:packages && pnpm build && node scripts/verify-registry-consumer.mjs --javascript",
