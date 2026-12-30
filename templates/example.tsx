@@ -8,7 +8,7 @@ export function ExampleWrapper(props: DivProps) {
   return (
     <div class="w-full bg-muted dark:bg-background">
       <div data-slot="example-wrapper"
-        class={cn('mx-auto grid min-h-screen w-full max-w-5xl min-w-0 content-center items-start gap-8 p-4 sm:p-6 md:grid-cols-2 lg:p-12 2xl:max-w-6xl', className)}
+        class={cn('mx-auto grid min-h-screen w-full max-w-5xl min-w-0 content-center items-start gap-8 px-2 py-4 sm:p-6 md:grid-cols-2 lg:p-12 2xl:max-w-6xl', className)}
         {...rest} />
     </div>
   )
@@ -22,7 +22,11 @@ export function Example(props: DivProps & { containerClassName?: string }) {
       {...rest}>
       {title && <div class="px-1.5 py-2 text-xs font-medium text-muted-foreground">{title}</div>}
       <div data-slot="example-content"
-        class={cn('flex min-w-0 flex-1 flex-col items-start gap-6 rounded-xl bg-card p-12 text-card-foreground', className)}>
+        class={cn(
+          'flex min-w-0 flex-1 flex-col items-start gap-6 rounded-xl bg-card p-12 text-card-foreground',
+          "max-sm:p-3 sm:max-lg:p-6 max-sm:*:max-w-full max-sm:[&>div:not([class*='w-'])]:w-full",
+          className,
+        )}>
         {children}
       </div>
     </div>

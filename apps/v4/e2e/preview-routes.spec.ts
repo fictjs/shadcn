@@ -46,3 +46,17 @@ test("standalone view routes select all shipped styles", async ({ page, request 
   }
   expect(classes.size).toBeGreaterThan(1)
 })
+
+test("galleries fit a 320px viewport while keeping desktop spacing", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  for (const name of ["card-example", "combobox-example", "calendar-example"]) {
+    await page.goto("/examples/fict/" + name + "?preset=nova")
+    await expect(page.locator("#preview")).toHaveAttribute("data-ready", name)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(320)
+  }
+  const card = page.locator('[data-slot="example-content"]').first()
+  await expect(card).toHaveCSS("padding-left", "12px")
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(card).toHaveCSS("padding-left", "48px")
+})
