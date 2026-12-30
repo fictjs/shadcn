@@ -40,6 +40,8 @@ export type CalendarDayProps = Omit<ButtonProps, 'day' | 'onSelect'> & {
 type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' | 'autoFocus' | 'value'> &
   Omit<SelectionRules, 'mode' | 'selectionMode'> & {
     buttonVariant?: CalendarButtonProps['variant']
+    weeksInMonth?: number
+    headerFormat?: Intl.DateTimeFormatOptions
     weekdayFormat?: 'narrow' | 'short' | 'long'
     month?: MaybeAccessor<DateLike>
     defaultMonth?: DateLike
@@ -256,7 +258,7 @@ export function Calendar(props: CalendarProps) {
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, isDateUnavailable, allowsNonContiguousRanges, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
-    components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, ref, ...rest
+    components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, weeksInMonth, headerFormat, ref, ...rest
   } = props
   let root: HTMLDivElement | null = null
   function attach(node: HTMLDivElement | null) {
@@ -301,18 +303,18 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
   const context = useCalendar()
   const { class: classProp, className = classProp, children, monthOffset = 0, ...rest } = props
   const renderTitle = () => {
-    const { captionLayout = 'label', classNames, formatters, disableNavigation } = context.props
+    const { captionLayout = 'label', classNames, formatters, disableNavigation, headerFormat } = context.props
     const { month, monthsInYear, shift } = context.system()
     const current = month(context.month(), monthOffset)
     const locale = context.locale()
-    const caption = formatters?.formatCaption?.(current) ?? new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(current)
+    const caption = formatters?.formatCaption?.(current) ?? new Intl.DateTimeFormat(locale, headerFormat ?? { month: 'long', year: 'numeric' }).format(current)
     if (captionLayout === 'label') return children ?? caption
     const changed = (event: Event) => {
       const day = toLocalDate((event.currentTarget as HTMLSelectElement).value)
       if (day) context.setMonth(month(day, -monthOffset))
     }
-    const short = new Intl.DateTimeFormat(locale, { month: 'short' })
-    const year = new Intl.DateTimeFormat(locale, { year: 'numeric' })
+    const monthName = new Intl.DateTimeFormat(locale, { month: headerFormat?.month ?? 'short' })
+    const year = new Intl.DateTimeFormat(locale, { year: headerFormat?.year ?? 'numeric' })
     const first = context.firstMonth()
     const last = context.lastMonth()
     const within = (date: Date) => (!first || date >= month(first)) && (!last || date <= month(last))
@@ -323,11 +325,11 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
     const dropdown = cn('appearance-none rounded-sm bg-transparent py-1 ps-1 pe-5 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', 'cn-calendar-dropdown-root', classNames?.dropdown)
     return (
       <>
-        {captionLayout === 'dropdown-years' ? short.format(current) : (
+        {captionLayout === 'dropdown-years' ? monthName.format(current) : (
           <span class="relative inline-flex">
             <select aria-label="Choose the Month" disabled={disableNavigation} class={dropdown} value={dateKey(current)} onChange={changed}>
               {monthsInYear(current).map(day => (
-                <option key={dateKey(day)} value={dateKey(day)} disabled={!within(day)}>{formatters?.formatMonthDropdown?.(day) ?? short.format(day)}</option>
+                <option key={dateKey(day)} value={dateKey(day)} disabled={!within(day)}>{formatters?.formatMonthDropdown?.(day) ?? monthName.format(day)}</option>
               ))}
             </select>
             <CalendarChevronDownIcon class="pointer-events-none absolute end-1 top-1/2 size-3 -translate-y-1/2" />
@@ -433,7 +435,7 @@ export function CalendarGrid(props: CalendarGridProps) {
     const selection = context.selection()
     const today = context.today()
     const tabStop = context.tabStop()
-    const days = system.days(month, fixedWeeks)
+    const days = system.days(month, fixedWeeks ?? context.props.weeksInMonth)
     const weekday = new Intl.DateTimeFormat(locale, { weekday: context.props.weekdayFormat ?? 'short' })
     const numeral = new Intl.DateTimeFormat(locale, { day: 'numeric' })
     const row = cn('grid items-center', showWeekNumber ? 'grid-cols-8' : 'grid-cols-7')

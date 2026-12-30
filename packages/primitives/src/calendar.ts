@@ -167,11 +167,13 @@ export function calendarSystem(locale = 'en-US', weekStartsOn?: number, iso = fa
     return Math.floor((value - beginning) / 7) + 1
   }
 
-  function days(day: Date, fixed = false) {
+  function days(day: Date, fixed: boolean | number = false) {
     const date = startOfMonth(calendarDate(day))
     const first = local(date)
     const padding = offset(first)
-    const length = fixed ? 42 : Math.ceil((padding + calendar.getDaysInMonth(date)) / 7) * 7
+    const natural = Math.ceil((padding + calendar.getDaysInMonth(date)) / 7)
+    const minimum = typeof fixed === 'number' ? Math.min(6, Math.trunc(fixed) || 0) : fixed ? 6 : 0
+    const length = Math.max(natural, minimum) * 7
     return Array.from({ length }, (_, i) => addDays(first, i - padding))
   }
 

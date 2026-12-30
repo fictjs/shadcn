@@ -27,6 +27,7 @@ import { checkTriggerDialog } from './trigger-dialog-browser.mjs'
 import { checkTriggerPanels } from './trigger-panels-browser.mjs'
 import { checkCalendarSelection } from './calendar-selection-browser.mjs'
 import { checkCalendarUnavailable } from './calendar-unavailable-browser.mjs'
+import { checkCalendarLayout } from './calendar-layout-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -250,6 +251,7 @@ export async function checkBrowserExamples(url, names) {
     await checkTriggerPanels(page, mount, 'registry-trigger-panels')
     await checkCalendarSelection(page, mount, 'registry-calendar-selection')
     await checkCalendarUnavailable(page, mount, 'registry-calendar-unavailable')
+    await checkCalendarLayout(page, mount, 'registry-calendar-layout')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')
