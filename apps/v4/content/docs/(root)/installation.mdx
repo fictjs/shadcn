@@ -3,6 +3,20 @@ title: Installation
 description: Configure Fict shadcn and install your first component.
 ---
 
+## Create an app
+
+The new templates are available in the source build. Until the next release, build this checkout with `pnpm install --frozen-lockfile`, `pnpm build:packages` and `pnpm build`, then use `node /path/to/shadcn/dist/bin/fictcn.js` wherever a guide shows `fictcn`. The published 0.6 CLI supports the existing-project setup below.
+
+```bash
+fictcn init --template vite --name studio --preset nova button-demo
+cd studio
+pnpm dev
+```
+
+Choose `vite` for client rendering, `kit` for a Node server with SSR, or `start` for a static Kit build. The first built-in example or block in the command becomes the home page. With no example or block selected, you get an interactive counter. Use `--dry-run` to check the selection before creating any files.
+
+Choose a [shared UI workspace](/docs/monorepo) to reuse components across apps, or [configure a design](/create?project=studio) before choosing the template.
+
 ## Initialize a Fict project
 
 Use Node.js 22.18.0 or later for Fict 0.40 and its native compiler. The CLI alone runs on Node.js 22.13.0 or later. If you installed on an older version, upgrade Node.js and reinstall dependencies with optional packages enabled.
@@ -22,6 +36,12 @@ npx @fictjs/shadcn@latest add button dialog input
 ```
 
 Generated files use Fict JSX and `@fictjs/radix-ui` 0.5. Import `src/styles/globals.css` in your application entry point to load Tailwind CSS 4 and the design tokens.
+
+## Configure Kit
+
+In a fresh Kit scaffold the source CLI detects the `~` alias and imports the global stylesheet from the default `src/entry-client.ts`. If that file is customized, import the CSS yourself. A stock Kit Tailwind 3 scaffold can be upgraded in place. For a customized integration, migrate your plugins and stylesheet to Tailwind 4 first.
+
+Kit projects with the recommended TypeScript ESLint rules can use `ignoreRestSiblings: true` on `@typescript-eslint/no-unused-vars` for UI components. They destructure component options to avoid forwarding them to DOM elements. New Kit templates include this setting.
 
 ## Configure Vite
 

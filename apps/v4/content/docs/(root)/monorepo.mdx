@@ -1,0 +1,58 @@
+---
+title: Monorepo
+description: Share Fict components, tokens and dependencies across applications.
+---
+
+## Start with two packages
+
+The monorepo template in this checkout creates a web app and a shared, private UI package. Run the built CLI from the directory that should contain your new workspace.
+
+```bash
+fictcn init --template kit --name studio --monorepo --preset mira button-group-example
+cd studio
+pnpm dev
+```
+
+This example uses the Kit Node adapter and renders the Button Group example on the home page. Choose `--template vite` for a client app or `--template start` for static output. The [project designer](/create?project=studio&template=kit&monorepo=true&item=button-group-example&preset=mira) includes the same layout option.
+
+## Where files go
+
+- `apps/web` owns the app entry, routes, bundler and PostCSS configuration. Its client entry imports `@workspace/ui/styles.css`.
+- `packages/ui` owns `fictcn.json`, `fictcn.lock.json`, the Tailwind configuration and the installed sources. Keep both JSON files in version control.
+- The workspace root declares the package locations and scripts. The shared package exports source files so the Fict plugin compiles them with the app.
+
+```tsx
+import { Button } from '@workspace/ui/components/ui/button'
+
+export function SaveAction() {
+  return <Button type="submit">Save</Button>
+}
+```
+
+## Add and maintain components
+
+Run these from the workspace root. A command inside `apps/web` selects the same UI package. Use a CLI on your PATH, or pass `--cwd` to the built binary from this checkout.
+
+```bash
+fictcn add calendar-demo
+fictcn --cwd apps/web add sidebar-01
+fictcn info
+fictcn diff
+fictcn doctor
+pnpm typecheck
+pnpm build
+```
+
+## Use an existing workspace
+
+Declare the shared package in the root `package.json`. It must have a name, its own `fictcn.json` and a location inside the workspace. The CLI recognizes explicit directories and direct children of globs such as `packages/*`.
+
+```json
+{
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "fictcn": { "ui": "packages/ui" }
+}
+```
+
+Declare the UI package as an app dependency. Set `aliases.base` in the UI config to the package name and expose the corresponding source paths and stylesheet. A local `fictcn.json` always takes priority. Without the shared package setting each project keeps its own configuration. [MCP initialization](/docs/cli) targets the editor project you run it in.

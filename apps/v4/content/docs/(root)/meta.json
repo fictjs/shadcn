@@ -1,4 +1,14 @@
 {
   "title": "Get Started",
-  "pages": ["index", "installation", "fictcn-json", "theming", "cli", "blocks", "rtl", "registry"]
+  "pages": [
+    "index",
+    "installation",
+    "monorepo",
+    "fictcn-json",
+    "theming",
+    "cli",
+    "blocks",
+    "rtl",
+    "registry"
+  ]
 }
