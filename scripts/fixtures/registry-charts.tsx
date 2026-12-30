@@ -23,7 +23,7 @@ export default function Charts() {
       <ChartPlot type="radar" data={data} grid="circle" />
       <button onClick={() => axes(!axes())}>Axes</button>
       <button onClick={() => reversed(!reversed())}>Reverse</button>
-      <ChartPlot type="line" data={data} reversed={reversed()} axes={axes()} interaction={selection} label="Forecast" />
+      <ChartPlot type="line" data={data} responsive width={390} height={232} reversed={reversed()} axes={axes()} interaction={selection} label="Forecast" />
       <span data-current="forecast">{selection.active()?.label}</span>
       <ChartPlot type="bar" data={data} label="Rank" reversed horizontal tooltip />
       <output>{selected()}</output>

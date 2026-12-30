@@ -4,6 +4,12 @@ Responsive, accessible SVG charts for Fict. Import `ChartPlot` from
 `@fictjs/shadcn-charts` or install the shadcn `chart` entry for a local copy
 of the same implementation. The chart does not require a React runtime.
 
+By default the SVG scales its entire viewBox to the available width. For a
+fixed-height chart, pass `responsive height={250}`. The plot observes its
+container and recalculates the coordinates and ticks when its width changes.
+`width` supplies the initial width during SSR and before measurement. A
+hidden panel keeps its last nonzero measurement until it becomes visible.
+
 ```tsx
 import { ChartPlot } from '@fictjs/shadcn-charts'
 

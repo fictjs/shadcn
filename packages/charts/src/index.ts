@@ -19,6 +19,8 @@ export type ChartDotProps = {
 export type ChartPlotProps = Omit<LayoutOptions, 'data' | 'dots'> & {
   dots?: LayoutOptions['dots'] | ((point: ChartDotProps) => FictNode)
   data: readonly object[] | (() => readonly object[])
+  /** Use the container's measured width with a fixed viewBox height. */
+  responsive?: boolean
   class?: string
   className?: string
   label?: string
@@ -90,12 +92,26 @@ function description(datum: ChartDatum) {
 }
 
 function makeChart(props: ChartPlotProps, id: string) {
+  const measured = createSignal(0)
+  function measure(host: HTMLDivElement | null) {
+    return createEffect(() => {
+      if (!host || !props.responsive || typeof ResizeObserver === 'undefined') return
+      const observer = new ResizeObserver(([entry]) => {
+        // A hidden panel reports zero. Keep the last usable layout until it reopens.
+        const width = entry?.contentRect.width
+        if (width > 0) measured(width)
+      })
+      observer.observe(host)
+      return () => observer.disconnect()
+    })
+  }
   const rows = createMemo(() => typeof props.data === 'function' ? props.data() : props.data)
   // The default selection can also be read before the SVG mounts. Pointer
   // and keyboard changes reuse the groups that were drawn in the SVG.
   const options = createMemo(() => {
-    const { dots, ...settings } = props
-    return { ...settings, data: rows(), dots: typeof dots === 'function' ? true : dots }
+    const { dots, responsive, ...settings } = props
+    const width = (responsive && measured()) || settings.width
+    return { ...settings, width, data: rows(), dots: typeof dots === 'function' ? true : dots }
   })
   const layout = () => buildPlot(options())
   const active = createSignal<Group | null>(null)
@@ -215,7 +231,7 @@ function makeChart(props: ChartPlotProps, id: string) {
     const group = active()
     if (!props.tooltip || !group) return null
     if (rows()[group.datum.index] !== group.datum.row) return null
-    const x = group.x * 100 / (props.width || 440)
+    const x = group.x * 100 / (options().width || 440)
     const y = group.y * 100 / (props.height || 248)
     const custom = typeof props.tooltip === 'function'
     return jsx('div', {
@@ -234,6 +250,7 @@ function makeChart(props: ChartPlotProps, id: string) {
   }
 
   return jsx('div', {
+    ref: 'responsive' in props ? measure : undefined,
     class: reactive(() => props.className ?? props.class), 'data-slot': 'chart-plot', style: { position: 'relative', width: '100%', minWidth: 0 },
     children: [reactive(graphic), reactive(tooltip)],
   })
