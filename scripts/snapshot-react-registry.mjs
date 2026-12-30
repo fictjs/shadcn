@@ -6,6 +6,7 @@ import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
+import { cliReference } from './lib/cli-reference.mjs'
 import { referenceProps } from './lib/registry-props.mjs'
 import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols, registryTools } from './lib/registry-symbols.mjs'
 
@@ -155,6 +156,7 @@ const packageExports = {
 const mcp = path.join(root, 'packages/shadcn/src/mcp/index.ts')
 const snapshot = {
   charts,
+  cliCommands: cliReference(path.join(root, 'packages/shadcn/src')),
   mcpTools: registryTools(mcp, readFileSync(mcp, 'utf8')),
   packageExports,
   revision,

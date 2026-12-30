@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { env, execPath, stdout } from 'node:process'
+import { checkCliConsumer } from './lib/cli-consumer.mjs'
 import { checkMcpConsumer } from './lib/mcp-consumer.mjs'
 
 // Stay outside every workspace node_modules. Hoisted devDependencies can hide
@@ -50,6 +51,7 @@ try {
   assert.ok(existsSync(path.join(cwd, 'node_modules/.bin/fictcn')))
   cli('init')
   const fixture = read(path.join(root, 'test/fixtures/react-registry.json'))
+  checkCliConsumer(cwd, cliPath, fixture.cliCommands)
   await checkMcpConsumer(cwd, cliPath, fixture.mcpTools)
   cli('add', 'card', 'aria-selection-demo', 'overlay-branches-demo', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
   cli('doctor')

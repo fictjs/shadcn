@@ -71,6 +71,203 @@
     "chart-tooltip-label-formatter",
     "chart-tooltip-label-none"
   ],
+  "cliCommands": {
+    "add": [
+      "--all",
+      "--cwd",
+      "--diff",
+      "--dry-run",
+      "--overwrite",
+      "--path",
+      "--silent",
+      "--view",
+      "--yes",
+      "-a",
+      "-c",
+      "-o",
+      "-p",
+      "-s",
+      "-y"
+    ],
+    "apply": [
+      "--cwd",
+      "--only",
+      "--preset",
+      "--silent",
+      "--yes",
+      "-c",
+      "-s",
+      "-y"
+    ],
+    "build": [
+      "--cwd",
+      "--output",
+      "-c",
+      "-o"
+    ],
+    "create": [
+      "--base",
+      "--css-variables",
+      "--cwd",
+      "--defaults",
+      "--force",
+      "--monorepo",
+      "--name",
+      "--no-css-variables",
+      "--no-monorepo",
+      "--no-pointer",
+      "--no-reinstall",
+      "--no-rtl",
+      "--pointer",
+      "--preset",
+      "--reinstall",
+      "--rtl",
+      "--silent",
+      "--template",
+      "--yes",
+      "-b",
+      "-c",
+      "-d",
+      "-f",
+      "-n",
+      "-p",
+      "-s",
+      "-t",
+      "-y"
+    ],
+    "diff": [
+      "--cwd",
+      "--yes",
+      "-c",
+      "-y"
+    ],
+    "docs": [
+      "--base",
+      "--cwd",
+      "--json",
+      "-b",
+      "-c"
+    ],
+    "eject": [
+      "--cwd",
+      "--silent",
+      "--yes",
+      "-c",
+      "-s",
+      "-y"
+    ],
+    "info": [
+      "--cwd",
+      "--json",
+      "-c"
+    ],
+    "init": [
+      "--base",
+      "--css-variables",
+      "--cwd",
+      "--defaults",
+      "--force",
+      "--monorepo",
+      "--name",
+      "--no-css-variables",
+      "--no-monorepo",
+      "--no-pointer",
+      "--no-reinstall",
+      "--no-rtl",
+      "--pointer",
+      "--preset",
+      "--reinstall",
+      "--rtl",
+      "--silent",
+      "--template",
+      "--yes",
+      "-b",
+      "-c",
+      "-d",
+      "-f",
+      "-n",
+      "-p",
+      "-s",
+      "-t",
+      "-y"
+    ],
+    "list": [
+      "--cwd",
+      "--json",
+      "--limit",
+      "--offset",
+      "--query",
+      "--type",
+      "-c",
+      "-l",
+      "-o",
+      "-q",
+      "-t"
+    ],
+    "mcp": [
+      "--cwd",
+      "-c"
+    ],
+    "mcp init": [
+      "--client"
+    ],
+    "migrate": [
+      "--cwd",
+      "--from",
+      "--list",
+      "--to",
+      "--yes",
+      "-c",
+      "-f",
+      "-l",
+      "-t",
+      "-y"
+    ],
+    "preset": [],
+    "preset decode": [
+      "--json"
+    ],
+    "preset info": [
+      "--cwd",
+      "--json",
+      "-c"
+    ],
+    "preset open": [],
+    "preset resolve": [
+      "--cwd",
+      "--json",
+      "-c"
+    ],
+    "preset url": [],
+    "registry": [],
+    "registry add": [
+      "--cwd",
+      "--silent",
+      "-c",
+      "-s"
+    ],
+    "registry validate": [
+      "--cwd",
+      "-c"
+    ],
+    "search": [
+      "--cwd",
+      "--json",
+      "--limit",
+      "--offset",
+      "--query",
+      "--type",
+      "-c",
+      "-l",
+      "-o",
+      "-q",
+      "-t"
+    ],
+    "view": [
+      "--cwd",
+      "-c"
+    ]
+  },
   "mcpTools": {
     "get_project_registries": [],
     "list_items_in_registries": [

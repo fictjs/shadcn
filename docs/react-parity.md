@@ -15,6 +15,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
 | 5 featured applications | Authentication, Dashboard, Playground, RTL and Tasks, including 16 RTL demonstrations |
 | 3 legacy themes and 24 v4 palettes | Registry names and color data, including light and dark modes |
+| 24 CLI command paths and aliases | The installed executable recognizes each command and its documented option names, with 49 distinct long and short flags |
 | 7 MCP tools | The packed CLI completes an editor handshake over stdio, exposes the 13 expected input keys across the tools and handles a request to each |
 | 9 JavaScript entry points | 111 public values, 26 type exports and 22 parts of compound components |
 
@@ -33,6 +34,8 @@ The [Fict index](../apps/v4/public/r/index.json) includes additional Fict-specif
 | Chat, AI Elements and streaming output | [AI SDK chat](../packages/chat/README.md), [TanStack AI](../packages/tanstack-ai/README.md), [message parts](../packages/message-parts/README.md) and [Markdown](../packages/markdown/README.md). Framework-independent `@shadcn/helpers` can be used directly. |
 | Design presets and presentation | [Styles](../packages/styles/README.md), [icons](../packages/icons/README.md), [color mode](../packages/themes/README.md) and [Typeset](../packages/typeset/README.md). |
 | Application templates | Vite for client rendering, Kit with the Node adapter for SSR, and Kit with the static adapter for prerendering. Each supports JS, TS and shared UI workspaces. |
+
+The command check covers option names. For `init` and `docs`, choose `--base fict` or its `radix` alias. The CLI installs a combined Fict implementation for each entry. Use `--template vite`, `kit` or `start` for a new application. Provide a name or code to `--preset` and explicit parts to `apply --only`. Framework-specific starters, interactive prompts, defaults and command output can differ from React.
 
 The Fict base uses `@fictjs/radix-ui` and local primitives. Use Fict props, signals and events when adapting React examples. React hooks, JSX runtime objects, renderer-specific ref contracts and Next.js server components are outside the compatibility surface. The CLI cannot convert arbitrary third-party React registry sources into Fict. The reference's hosted v0 service, private Figma assets and deployment credentials are also outside the local implementation.
 
