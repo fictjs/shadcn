@@ -47,4 +47,7 @@ export async function checkInputGroupControls(page, mount) {
   const favorite = page.getByRole('button', { name: 'Add to favorites' })
   await favorite.click()
   await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+  await mount('input-group-with-addons')
+  await page.locator('#input-addon-21').fill('recording')
+  await expect(page.getByText('9/240 characters')).toBeVisible()
 }
