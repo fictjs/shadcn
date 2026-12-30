@@ -6,11 +6,6 @@ import {
 } from '@tanstack/table-core'
 import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
-import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, CheckCircle, ChevronLeft, ChevronRight,
-  ChevronsLeft, ChevronsRight, Circle, CircleOff, HelpCircle, MoreHorizontal, PlusCircle,
-  SlidersHorizontal, Star, Timer, X,
-} from 'lucide'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -24,18 +19,45 @@ import {
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub,
   DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { FlexRender, useTable } from '@/lib/hooks/use-table'
 import { taskRows, type TaskRow } from './tasks-01-data'
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  ArrowUpDown,
+  ArrowUpIcon,
+  CheckCircleIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
+  Circle,
+  CircleOffIcon,
+  HelpCircleIcon,
+  MoreHorizontalIcon,
+  PlusCircleIcon,
+  Settings2Icon,
+  StarIcon,
+  TimerIcon,
+  XIcon,
+} from '@/lib/example-icons'
 
 const statuses = {
-  backlog: HelpCircle, todo: Circle, 'in progress': Timer, done: CheckCircle, canceled: CircleOff,
+  backlog: () => <HelpCircleIcon class="size-4 text-muted-foreground" />,
+  todo: () => <Circle class="size-4 text-muted-foreground" />,
+  'in progress': () => <TimerIcon class="size-4 text-muted-foreground" />,
+  done: () => <CheckCircleIcon class="size-4 text-muted-foreground" />,
+  canceled: () => <CircleOffIcon class="size-4 text-muted-foreground" />,
 }
-const priorities = { low: ArrowDown, medium: ArrowRight, high: ArrowUp }
+const priorities = {
+  low: () => <ArrowDownIcon class="size-4 text-muted-foreground" />,
+  medium: () => <ArrowRightIcon class="size-4 text-muted-foreground" />,
+  high: () => <ArrowUpIcon class="size-4 text-muted-foreground" />,
+}
 const labels = ['bug', 'feature', 'documentation']
 const display = (value: string) => value.replace(/\b\w/g, letter => letter.toUpperCase())
 type Task = TaskRow & { favorite?: boolean }
@@ -54,7 +76,7 @@ const columns = column.columns([
     header: 'Title', filterFn: 'includesString', sortFn: 'text', enableHiding: false,
     cell: context => (
       <div class="flex items-center gap-2">
-        {context.row.original.favorite && <Icon icon={Star} title="Favorite" class="size-4 fill-current" />}
+        {context.row.original.favorite && <StarIcon title="Favorite" class="size-4 fill-current" />}
         <Badge variant="outline">{display(context.row.original.label)}</Badge>
         <span class="max-w-96 truncate font-medium" title={context.getValue()}>{context.getValue()}</span>
       </div>
@@ -64,7 +86,7 @@ const columns = column.columns([
     header: 'Status', sortFn: 'text', filterFn: (row, id, values: string[]) => values.includes(row.getValue(id)),
     cell: context => (
       <span class="flex items-center gap-2">
-        <Icon icon={statuses[context.getValue() as keyof typeof statuses]} class="size-4 text-muted-foreground" />
+        {statuses[context.getValue() as keyof typeof statuses]()}
         {display(context.getValue())}
       </span>
     ),
@@ -73,7 +95,7 @@ const columns = column.columns([
     header: 'Priority', sortFn: 'text', filterFn: (row, id, values: string[]) => values.includes(row.getValue(id)),
     cell: context => (
       <span class="flex items-center gap-2">
-        <Icon icon={priorities[context.getValue() as keyof typeof priorities]} class="size-4 text-muted-foreground" />
+        {priorities[context.getValue() as keyof typeof priorities]()}
         {display(context.getValue())}
       </span>
     ),
@@ -122,7 +144,7 @@ function Facet(props: { model: Tasks; field: 'status' | 'priority' }) {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" class="border-dashed">
-          <Icon icon={PlusCircle} size={16} />
+          <PlusCircleIcon size={16} />
           {display(props.field)}
           {selected().length > 0 && (
             <Badge variant="secondary">
@@ -140,6 +162,7 @@ function Facet(props: { model: Tasks; field: 'status' | 'priority' }) {
               {choices.map(value => (
                 <CommandItem key={value} value={value} textValue={display(value)} data-checked={selected().includes(value)}
                   aria-checked={selected().includes(value)} onSelect={() => toggle(value)}>
+                  {props.field === 'status' ? statuses[value as keyof typeof statuses]() : priorities[value as keyof typeof priorities]()}
                   {display(value)}
                   <span class="ms-auto font-mono text-xs">{facet.getFacetedUniqueValues().get(value) ?? 0}</span>
                 </CommandItem>
@@ -165,12 +188,12 @@ function TaskToolbar(props: { model: Tasks }) {
       <Facet model={props.model} field="priority" />
       {table.state.columnFilters.length > 0 && (
         <Button size="sm" variant="ghost" onClick={() => { table.resetColumnFilters(); table.firstPage() }}>
-          Reset <Icon icon={X} size={16} />
+          Reset <XIcon size={16} />
         </Button>
       )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="outline" class="ms-auto"><Icon icon={SlidersHorizontal} size={16} /> View</Button>
+          <Button size="sm" variant="outline" class="ms-auto"><Settings2Icon size={16} /> View</Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
@@ -202,13 +225,13 @@ function TaskPagination(props: { model: Tasks }) {
       <span>Page {table.state.pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())}</span>
       <div class="flex gap-2">
         <Button size="icon-sm" variant="outline" aria-label="First page" disabled={!table.getCanPreviousPage()}
-          onClick={() => table.firstPage()}><Icon icon={ChevronsLeft} class="size-4 rtl:rotate-180" /></Button>
+          onClick={() => table.firstPage()}><ChevronsLeftIcon class="size-4 rtl:rotate-180" /></Button>
         <Button size="icon-sm" variant="outline" aria-label="Previous page" disabled={!table.getCanPreviousPage()}
-          onClick={() => table.previousPage()}><Icon icon={ChevronLeft} class="size-4 rtl:rotate-180" /></Button>
+          onClick={() => table.previousPage()}><ChevronLeftIcon class="size-4 rtl:rotate-180" /></Button>
         <Button size="icon-sm" variant="outline" aria-label="Next page" disabled={!table.getCanNextPage()}
-          onClick={() => table.nextPage()}><Icon icon={ChevronRight} class="size-4 rtl:rotate-180" /></Button>
+          onClick={() => table.nextPage()}><ChevronRightIcon class="size-4 rtl:rotate-180" /></Button>
         <Button size="icon-sm" variant="outline" aria-label="Last page" disabled={!table.getCanNextPage()}
-          onClick={() => table.lastPage()}><Icon icon={ChevronsRight} class="size-4 rtl:rotate-180" /></Button>
+          onClick={() => table.lastPage()}><ChevronsRightIcon class="size-4 rtl:rotate-180" /></Button>
       </div>
     </div>
   )
@@ -225,12 +248,12 @@ function TaskHeader(props: { column: TaskColumn }) {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="sm" class="-ms-3">
             {title()}
-            <Icon icon={sort() === 'asc' ? ArrowUp : sort() ? ArrowDown : ArrowUpDown} size={16} />
+            {sort() === 'asc' ? <ArrowUpIcon size={16} /> : sort() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
-          <DropdownMenuItem onSelect={() => props.column.toggleSorting(false)}><Icon icon={ArrowUp} size={16} /> Asc</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => props.column.toggleSorting(true)}><Icon icon={ArrowDown} size={16} /> Desc</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => props.column.toggleSorting(false)}><ArrowUpIcon size={16} /> Asc</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => props.column.toggleSorting(true)}><ArrowDownIcon size={16} /> Desc</DropdownMenuItem>
           {sort() && <DropdownMenuItem onSelect={() => props.column.clearSorting()}>Clear sorting</DropdownMenuItem>}
           {props.column.getCanHide() && <DropdownMenuItem onSelect={() => props.column.toggleVisibility(false)}>Hide</DropdownMenuItem>}
         </DropdownMenuContent>
@@ -256,7 +279,7 @@ function TaskActions(props: {
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon-sm" ref={node => { button = node }} aria-label={label}>
-          <Icon icon={MoreHorizontal} size={16} />
+          <MoreHorizontalIcon size={16} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" onCloseAutoFocus={(event: Event) => { if (dialog) event.preventDefault(); dialog = false }}>

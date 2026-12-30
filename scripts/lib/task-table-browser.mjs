@@ -8,6 +8,7 @@ export async function checkTaskTable(page, mount, example) {
   const filter = page.getByRole('searchbox', { name: 'Filter tasks' })
   const action = button('Actions for TASK-8782')
   await expect(rows).toHaveCount(25)
+  await expect(button('First page').locator('svg[data-icon-library]')).toBeVisible()
   await page.getByRole('checkbox', { name: 'Select TASK-8782' }).click()
   await expect(count).toHaveText('1 of 100 row(s) selected.')
   await button('Last page').click()
