@@ -138,3 +138,4 @@ export default function DropdownMenuExample() {
 - Pass `open` and `onOpenChange` to manage visibility. Use `asChild` on the trigger to wrap one button.
 - Use `DropdownMenuCheckboxItem` for independent options and `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` for a single choice.
 - A nested menu uses `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent`.
+- `DropdownMenuCheckboxItem` accepts `defaultChecked` for an initial check mark or `"indeterminate"` for a mixed state. Use `closeOnSelect={false}` to toggle several choices. Use `checked` and `onCheckedChange` to retain choices when the panel unmounts.

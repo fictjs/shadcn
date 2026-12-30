@@ -2,6 +2,12 @@ import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
 import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
+const menuCheckboxState = `const [current, change] = useControllableState<CheckState>({
+    prop: () => typeof checked === 'function' ? checked() : checked,
+    defaultProp: () => defaultChecked ?? false,
+    onChange: next => onCheckedChange?.(next),
+  })`
+
 function menuPortal(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar', slot: string) {
   return `const InPortal = createContext(false)
 type PortalProps = Parameters<typeof ${menu}Primitive.Portal>[0]
@@ -57,6 +63,12 @@ function useMenuDirection() {
 }
 
 type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean }
+
+type CheckState = boolean | 'indeterminate'
+type CheckboxProps = Parameters<typeof ${menu}Primitive.CheckboxItem>[0] & Selection & {
+  inset?: boolean
+  defaultChecked?: CheckState
+}
 
 function useSelection() {
   const parents = useContext(Branches)
@@ -288,14 +300,17 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
   )
 }
 
-export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+export function DropdownMenuCheckboxItem(props: CheckboxProps) {
   const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  ${menuCheckboxState}
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot='dropdown-menu-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      checked={current()}
+      onCheckedChange={change}
       onSelect={event => select(props, event)}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator start-2')}>
@@ -436,14 +451,17 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
   )
 }
 
-export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+export function ContextMenuCheckboxItem(props: CheckboxProps) {
   const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  ${menuCheckboxState}
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-slot='context-menu-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      checked={current()}
+      onCheckedChange={change}
       onSelect={event => select(props, event)}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator start-2')}>
@@ -594,14 +612,17 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
   )
 }
 
-export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+export function MenubarCheckboxItem(props: CheckboxProps) {
   const select = useSelection()
-  const { class: classProp, className = classProp, children, inset, ...rest } = props
+  const { class: classProp, className = classProp, children, inset, checked, defaultChecked, onCheckedChange, ...rest } = props
+  ${menuCheckboxState}
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot='menubar-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      checked={current()}
+      onCheckedChange={change}
       onSelect={event => select(props, event)}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-checkbox-item-indicator')}>

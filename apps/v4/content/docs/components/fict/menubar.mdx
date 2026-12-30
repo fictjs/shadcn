@@ -100,3 +100,4 @@ export default function MenubarExample() {
 
 - Each `MenubarMenu` has a trigger and a content panel. Use `MenubarGroup` and `MenubarSeparator` to organize commands.
 - Use `onSelect` for activation. `MenubarShortcut` displays a key combination. Register the key handler in your application.
+- `MenubarCheckboxItem` accepts `defaultChecked` for an initial check mark or `"indeterminate"` for a mixed state. Use `closeOnSelect={false}` to toggle several choices. Use `checked` and `onCheckedChange` to retain choices when the panel unmounts.
