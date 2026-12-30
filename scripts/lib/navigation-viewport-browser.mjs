@@ -1,6 +1,22 @@
 import { expect } from '@playwright/test'
 
 export async function checkNavigationViewport(page, mount) {
+  for (const [locale, trigger, labels] of [
+    [null, 'With Icon', ['Backlog', 'To Do', 'Done']],
+    ['ar', 'مع أيقونة', ['قائمة الانتظار', 'المهام', 'منجز']],
+    ['he', 'עם אייקון', ['רשימת המתנה', 'לעשות', 'הושלם']],
+    ['en', 'With Icon', ['Backlog', 'To Do', 'Done']],
+  ]) {
+    if (!locale || locale === 'ar') await mount(locale ? 'navigation-menu-rtl' : 'navigation-menu-demo')
+    if (locale) await page.getByLabel('Preview language').selectOption(locale)
+    const button = page.getByRole('button', { name: trigger })
+    await button.press('Enter')
+    const links = page.locator('[data-slot=navigation-menu-content]').getByRole('link')
+    await expect(links).toHaveText(labels)
+    await expect(links.locator('svg')).toHaveCount(3)
+    await page.keyboard.press('Escape')
+    await expect(button).toBeFocused()
+  }
   await mount('navigation-menu-example')
   const basic = page.locator('[data-slot=navigation-menu][aria-label="Quick start"]')
   await basic.getByRole('button', { name: 'With Icon' }).press('Enter')
