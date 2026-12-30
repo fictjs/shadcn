@@ -2,6 +2,57 @@ import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
 import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
+function menuPortal(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar', slot: string) {
+  return `const InPortal = createContext(false)
+type PortalProps = Parameters<typeof ${menu}Primitive.Portal>[0]
+type PortalOptions = Pick<PortalProps, 'container' | 'forceMount'> & { portalled?: boolean }
+
+function MountedContent(props: { children?: FictNode }) {
+  const mounted = createSignal(false)
+  onMount(() => { mounted(true) })
+  return mounted() ? props.children : null
+}
+
+export function ${menu}Portal(props: PortalProps) {
+  const { children, ...rest } = props
+  return (
+    <${menu}Primitive.Portal data-slot='${slot}-portal' {...rest}>
+      <InPortal.Provider value={true}><MountedContent>{children}</MountedContent></InPortal.Provider>
+    </${menu}Primitive.Portal>
+  )
+}
+
+function Layer(props: PortalOptions & { children?: FictNode }) {
+  const explicit = useContext(InPortal)
+  if (explicit || props.portalled === false) {
+    return <InPortal.Provider value={false}>{props.children}</InPortal.Provider>
+  }
+  return (
+    <${menu}Portal container={props.container} forceMount={props.forceMount}>
+      <InPortal.Provider value={false}>{props.children}</InPortal.Provider>
+    </${menu}Portal>
+  )
+}
+
+export function ${menu}Content(props: GenericProps & PortalOptions & { side?: SideProp }) {
+  const { portalled, container, ...rest } = props
+  return (
+    <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
+      <Surface {...rest} />
+    </Layer>
+  )
+}
+
+export function ${menu}SubContent(props: GenericProps & PortalOptions) {
+  const { portalled, container, ...rest } = props
+  return (
+    <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
+      <SubSurface {...rest} />
+    </Layer>
+  )
+}`
+}
+
 function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
   const slot = menu === 'Menubar' ? 'menubar' : menu === 'DropdownMenu' ? 'dropdown-menu' : 'context-menu'
   return `export function ${menu}SubTrigger(props: GenericProps & { onSelect?: (event: Event) => void }) {
@@ -42,7 +93,8 @@ export const navigationComponentRegistry: RegistryEntry[] = [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
         content:
-          context => `import type { FictNode, JSX } from 'fict'
+          context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
@@ -58,9 +110,7 @@ export function DropdownMenuRadioGroup(props: Parameters<typeof DropdownMenuPrim
 export function DropdownMenuGroup(props: Parameters<typeof DropdownMenuPrimitive.Group>[0]) {
   return <DropdownMenuPrimitive.Group data-slot='dropdown-menu-group' {...props} />
 }
-export function DropdownMenuPortal(props: Parameters<typeof DropdownMenuPrimitive.Portal>[0]) {
-  return <DropdownMenuPrimitive.Portal data-slot='dropdown-menu-portal' {...props} />
-}
+${menuPortal('DropdownMenu', 'dropdown-menu')}
 export function DropdownMenuSub(props: Parameters<typeof DropdownMenuPrimitive.Sub>[0]) {
   return <DropdownMenuPrimitive.Sub data-slot='dropdown-menu-sub' {...props} />
 }
@@ -77,7 +127,7 @@ export function DropdownMenuTrigger(props: GenericProps) {
   return <DropdownMenuPrimitive.Trigger data-slot='dropdown-menu-trigger' {...props} />
 }
 
-export function DropdownMenuContent(props: GenericProps & { side?: SideProp }) {
+function Surface(props: GenericProps & { side?: SideProp }) {
   const direction = useDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   return (
@@ -159,7 +209,7 @@ export function DropdownMenuShortcut(props: JSX.IntrinsicElements['span']) {
 
 ${submenuTrigger('DropdownMenu')}
 
-export function DropdownMenuSubContent(props: GenericProps) {
+function SubSurface(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <DropdownMenuPrimitive.SubContent data-slot='dropdown-menu-sub-content'
@@ -182,7 +232,8 @@ export function DropdownMenuSubContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
-        content: context => `import type { FictNode, JSX } from 'fict'
+        content: context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
@@ -191,9 +242,7 @@ import { cn } from '${context.imports.cn}'
 export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0]) {
   return <ContextMenuPrimitive.Root data-slot='context-menu' {...props} />
 }
-export function ContextMenuPortal(props: Parameters<typeof ContextMenuPrimitive.Portal>[0]) {
-  return <ContextMenuPrimitive.Portal data-slot='context-menu-portal' {...props} />
-}
+${menuPortal('ContextMenu', 'context-menu')}
 export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
   return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' {...props} />
 }
@@ -215,7 +264,7 @@ type GenericProps = {
   [key: string]: unknown
 }
 
-export function ContextMenuContent(props: GenericProps & { side?: SideProp }) {
+function Surface(props: GenericProps & { side?: SideProp }) {
   const direction = useDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   return (
@@ -297,7 +346,7 @@ export function ContextMenuShortcut(props: JSX.IntrinsicElements['span']) {
 
 ${submenuTrigger('ContextMenu')}
 
-export function ContextMenuSubContent(props: GenericProps) {
+function SubSurface(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <ContextMenuPrimitive.SubContent data-slot='context-menu-sub-content'
@@ -315,12 +364,14 @@ export function ContextMenuSubContent(props: GenericProps) {
     version: '0.7.0',
     type: 'ui-component',
     description: 'Menubar wrappers',
-    dependencies: ['@fictjs/radix-ui'],
+    dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
     registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/menubar.tsx',
-        content: context => `import type { FictNode } from 'fict'
+        content: context => `import { createContext, onMount, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
+import { useId } from '@fictjs/id'
 import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
@@ -330,11 +381,16 @@ export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', className)} {...rest} />
 }
-export function MenubarPortal(props: Parameters<typeof MenubarPrimitive.Portal>[0]) {
-  return <MenubarPrimitive.Portal data-slot='menubar-portal' {...props} />
-}
+${menuPortal('Menubar', 'menubar')}
+const MenuOwner = createContext('')
+
 export function MenubarMenu(props: Parameters<typeof MenubarPrimitive.Menu>[0]) {
-  return <MenubarPrimitive.Menu data-slot='menubar-menu' {...props} />
+  const id = useId()
+  return (
+    <MenuOwner.Provider value={id()}>
+      <MenubarPrimitive.Menu data-slot='menubar-menu' {...props} />
+    </MenuOwner.Provider>
+  )
 }
 export function MenubarGroup(props: Parameters<typeof MenubarPrimitive.Group>[0]) {
   return <MenubarPrimitive.Group data-slot='menubar-group' {...props} />
@@ -351,6 +407,7 @@ type GenericProps = {
   className?: string
   inset?: boolean
   variant?: 'default' | 'destructive'
+  onInteractOutside?: Parameters<typeof MenubarPrimitive.Content>[0]['onInteractOutside']
   children?: FictNode
   [key: string]: unknown
 }
@@ -365,11 +422,21 @@ export function MenubarTrigger(props: GenericProps) {
   )
 }
 
-export function MenubarContent(props: GenericProps & { side?: SideProp }) {
+function Surface(props: GenericProps & { side?: SideProp }) {
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, ...rest } = props
+  const owner = useContext(MenuOwner)
+  const { side, class: classProp, className = classProp, onInteractOutside, ...rest } = props
   return (
     <MenubarPrimitive.Content
+      onInteractOutside={event => {
+        // Focus may have crossed a portal while staying inside this menu.
+        const target = event.detail.originalEvent.target
+        if (target instanceof Element && owner && target.closest('[data-menubar-owner]')?.getAttribute('data-menubar-owner') === owner) {
+          event.preventDefault()
+          return
+        }
+        onInteractOutside?.(event)
+      }}
       data-slot='menubar-content'
       side={resolveSide(side, direction())}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
@@ -442,9 +509,10 @@ export function MenubarShortcut(props: GenericProps) {
 
 ${submenuTrigger('Menubar')}
 
-export function MenubarSubContent(props: GenericProps) {
+function SubSurface(props: GenericProps) {
+  const owner = useContext(MenuOwner)
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
+  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' data-menubar-owner={owner} class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
 }
 
 export function MenubarLabel(props: GenericProps) {
