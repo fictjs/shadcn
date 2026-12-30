@@ -115,6 +115,8 @@ function reportColumns(edit: (report: Report) => void) {
   ])
 }
 
+const noReports = () => 'No results'
+
 function Reports() {
   const data = createSignal(initial)
   const editing = createSignal<Report | null>(null)
@@ -169,7 +171,7 @@ function Reports() {
         </DropdownMenu>
       </div>
       <div class="min-w-0 overflow-hidden rounded-md border">
-        <Table aria-label="Sections">
+        <Table aria-label="Sections" dragAndDropHooks={sortable}>
           <TableHeader class="bg-muted">
             <TableRow>
               <TableHead class="w-10"><span class="sr-only">Reorder</span></TableHead>
@@ -178,7 +180,7 @@ function Reports() {
                   onCheckedChange={value => table.toggleAllPageRowsSelected(value === true)} />
               </TableHead>
               {table.getVisibleLeafColumns().map(col => (
-                <TableHead key={col.id} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
+                <TableHead key={col.id} isRowHeader={col.id === 'title'} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
                   <Button variant="ghost" size="sm" onClick={() => col.toggleSorting()}>
                     {String(col.columnDef.header)}
                     {col.getIsSorted() === 'asc' ? <ArrowUpIcon size={16} /> : col.getIsSorted() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
@@ -187,12 +189,12 @@ function Reports() {
               ))}
             </TableRow>
           </TableHeader>
-          <TableBody data-sortable-list="">
+          <TableBody renderEmptyState={noReports}>
             {rows().map(row => {
               const handle = sortable.handle(row.id)
               return (
-                <TableRow key={row.id} data-sortable-id={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}
-                  class={sortable.over() === row.id ? 'ring-2 ring-inset ring-ring' : undefined}>
+                <TableRow key={row.id} value={row.original} data-state={row.getIsSelected() ? 'selected' : undefined}
+                  class="data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-inset data-[drop-target=true]:ring-ring">
                   <TableCell>
                     <button type="button" class="grid size-8 touch-none place-items-center rounded-md hover:bg-muted disabled:opacity-40"
                       aria-label={'Move ' + row.original.title} aria-pressed={sortable.active() === row.id}
@@ -208,16 +210,12 @@ function Reports() {
                 </TableRow>
               )
             })}
-            {!rows().length && (
-              <TableRow><TableCell class="h-24 text-center" colSpan={table.getVisibleLeafColumns().length + 2}>No results</TableCell></TableRow>
-            )}
           </TableBody>
         </Table>
       </div>
       <p class="text-xs text-muted-foreground">
         {sorted() ? 'Clear column sorting to reorder.' : 'Drag a handle or press Space, use arrow keys, then press Space again.'}
       </p>
-      <span class="sr-only" role="status">{sortable.status()}</span>
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
         <output>{count()} of {table.getFilteredRowModel().rows.length} selected</output>
         <div class="flex items-center gap-2">
