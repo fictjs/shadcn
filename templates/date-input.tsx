@@ -6,6 +6,7 @@ import { Calendar } from '@/components/ui/calendar'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { toLocalDate } from '@fictjs/shadcn-primitives/calendar'
+import { CalendarIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export function parseDateInput(text: string, reference = new Date()): Date | undefined {
@@ -67,10 +68,7 @@ export function DateInput(props: DateInputProps) {
       <Popover open={open} onOpenChange={toggle}>
         <PopoverTrigger type="button" disabled={disabled || readOnly} aria-label={triggerLabel ?? 'Select date'}
           class="absolute end-1 top-1 inline-flex size-7 items-center justify-center rounded-sm hover:bg-accent disabled:opacity-50">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M7 3v5M17 3v5M3 11h18" />
-          </svg>
+          <CalendarIcon class="size-4" />
         </PopoverTrigger>
         <PopoverContent align="end" class="w-auto p-0">
           <Calendar captionLayout="dropdown" autoFocus selected={parsed()} onSelect={select} month={month} onMonthChange={month} />

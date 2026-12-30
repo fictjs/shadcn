@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { Calendar, type CalendarDateRange, type CalendarProps } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { dateKey } from '@fictjs/shadcn-primitives/calendar'
+import { CalendarIcon, ChevronDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type PickerOptions<T> = {
@@ -115,12 +116,10 @@ export function DatePicker(props: DatePickerProps | (DateRangePickerProps & { mo
         <PopoverTrigger type="button" data-slot="date-picker" id={props.id} disabled={props.disabled}
             aria-label={props['aria-label']} aria-invalid={props['aria-invalid']} aria-describedby={props['aria-describedby']}
             dir={props.dir}
-            class={cn(buttonVariants({ variant: 'outline' }), 'justify-start gap-2 text-start font-normal', !state.start() && 'text-muted-foreground', props.className ?? props.class)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4 shrink-0" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M7 3v5M17 3v5M3 11h18" />
-            </svg>
+            class={cn(buttonVariants({ variant: 'outline' }), 'gap-2 text-start font-normal', props.mode === 'range' ? 'justify-start' : 'justify-between', !state.start() && 'text-muted-foreground', props.className ?? props.class)}>
+            {props.mode === 'range' ? <CalendarIcon class="size-4 shrink-0" /> : null}
             {state.text()}
+            {props.mode === 'range' ? null : <ChevronDownIcon class="size-4 shrink-0" />}
         </PopoverTrigger>
         <PopoverContent align="start" class="w-auto max-w-[calc(100vw-2rem)] overflow-auto p-0" dir={props.dir}>
           {props.mode === 'range' ? (

@@ -122,11 +122,11 @@ export const compositions = [
     registryDependencies: ['input'],
   }),
   componentSource('date-picker', 'A calendar popover for single dates and date ranges with form values', datePickerSource, {
-    registryDependencies: ['button', 'popover', 'calendar'],
+    registryDependencies: ['component-icons', 'button', 'popover', 'calendar'],
   }),
   componentSource('date-input', 'Editable English dates and relative phrases synchronized with a calendar', dateInputSource, {
     dependencies: ['chrono-node@^2.8.2'],
-    registryDependencies: ['input', 'popover', 'calendar'],
+    registryDependencies: ['component-icons', 'input', 'popover', 'calendar'],
   }),
   componentSource('use-toast', 'Legacy toast handles backed by the shared Toaster', useToastSource, {
     path: '{{libDir}}/hooks/use-toast.ts',
