@@ -245,25 +245,25 @@ function InputGroupWithButtons() {
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-14" />
+            <InputGroupInput id="input-button-14" aria-label="Text with outline action" />
             <InputGroupAddon>
               <InputGroupButton variant="outline">Outline</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-15" />
+            <InputGroupInput id="input-button-15" aria-label="Text with secondary action" />
             <InputGroupAddon>
               <InputGroupButton variant="secondary">Secondary</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-16" />
+            <InputGroupInput id="input-button-16" aria-label="Text with trailing action" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton variant="secondary">Button</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-17" />
+            <InputGroupInput id="input-button-17" aria-label="Text to copy" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton size="icon-xs" aria-label="Copy text" onClick={copy}>
                 <Icon icon={CopyIcon} />
@@ -271,7 +271,7 @@ function InputGroupWithButtons() {
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-18" />
+            <InputGroupInput id="input-button-18" aria-label="Clearable text" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton variant="secondary" size="icon-xs" aria-label="Clear text" onClick={clear}>
                 <Icon icon={TrashIcon} />
@@ -380,7 +380,7 @@ function InputGroupWithKbd() {
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-kbd-23" />
+            <InputGroupInput id="input-kbd-23" aria-label="Command search" />
             <InputGroupAddon align="inline-end">
               <Kbd>⌘K</Kbd>
             </InputGroupAddon>
