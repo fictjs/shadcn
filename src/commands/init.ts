@@ -42,12 +42,14 @@ async function initialize(options: InitOptions) {
   const initialized = await exists(resolvePathWithinRoot(projectRoot, CONFIG_FILE))
   const kit = initialized ? undefined : await detectKitProject(projectRoot)
   if (kit) previous.aliases = { ...previous.aliases, base: '~' }
+  if (kit?.upgradeTailwind) previous.css = 'src/styles.css'
   const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
   if (initialized && !isDeepStrictEqual(config, previous)) {
     throw new Error('Use fictcn apply to change the design of an initialized project.')
   }
   const dryRun = Boolean(options.dryRun)
   const force = Boolean(options.force)
+  const replaceStyles = force || Boolean(kit?.upgradeTailwind)
   const components = [...(options.components ?? [])]
   if (options.reinstall) {
     const lock = await loadLock(projectRoot)
@@ -61,18 +63,25 @@ async function initialize(options: InitOptions) {
   let styledCss = css
   if (config.design) {
     const existing = await readTextIfExists(resolvePathWithinRoot(projectRoot, config.css))
-    const base = existing === null || force ? css : (await upgradeLegacyStylesheet(projectRoot, existing, css)) ?? existing
+    const base = existing === null || replaceStyles ? css : (await upgradeLegacyStylesheet(projectRoot, existing, css)) ?? existing
     styledCss = rewriteDesignCss(base, previous.design, config.design, { force, allowMissing: true })
   }
 
-  if (kit?.needsImport) log(colors.yellow("Import './styles/globals.css' from src/entry-client.ts to load the theme."))
+  if (kit?.needsImport) log(colors.yellow(`Import './${path.posix.relative('src', config.css)}' from src/entry-client.ts to load the theme.`))
+  if (kit?.upgradeTailwind) log('Upgrading the default Kit stylesheet and PostCSS plugin to Tailwind CSS 4.')
   if (!dryRun) {
     await ensureConfigFile(projectRoot, config)
     if (kit?.client) await upsertTextFile(projectRoot, 'src/entry-client.ts', kit.client)
+    if (kit?.upgradeTailwind) {
+      await upsertTextFile(projectRoot, 'postcss.config.cjs', createPostcssConfig('cjs'))
+      await upsertTextFile(projectRoot, config.tailwindConfig, createTailwindConfig([
+        './index.html', './src/**/*.{ts,tsx,js,jsx}', ...getTailwindContentGlobs(config),
+      ]))
+    }
     if (config.design) {
       await upsertTextFile(projectRoot, config.css, styledCss)
     } else {
-      await writeScaffoldFile(projectRoot, config.css, css, force, log, current =>
+      await writeScaffoldFile(projectRoot, config.css, css, replaceStyles, log, current =>
         upgradeLegacyStylesheet(projectRoot, current, css),
       )
     }
@@ -97,7 +106,12 @@ async function initialize(options: InitOptions) {
 
     log(colors.cyan(`Installing dependencies via ${packageManager}...`))
     await runPackageManagerInstall(packageManager, projectRoot, [...runtime], false, options.silent)
-    await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true, options.silent)
+    const kitPostcss = kit?.upgradeTailwind || initialized && config.css === 'src/styles.css' &&
+      await readTextIfExists(resolvePathWithinRoot(projectRoot, 'postcss.config.cjs')) === createPostcssConfig('cjs')
+    const dev = kitPostcss
+      ? DEV_DEPENDENCIES.map(name => name === 'tailwindcss' || name === '@tailwindcss/postcss' ? name + '@^4' : name)
+      : DEV_DEPENDENCIES
+    await runPackageManagerInstall(packageManager, projectRoot, dev, true, options.silent)
   }
 
   if (plan) {

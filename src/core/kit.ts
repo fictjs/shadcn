@@ -1,4 +1,5 @@
 import path from 'node:path'
+import semver from 'semver'
 
 import { exists, readJsonFile, readJsoncFile, readTextIfExists, resolvePathWithinRoot } from './io'
 
@@ -23,10 +24,47 @@ export async function detectKitProject(root: string) {
     }
   }
 
+  const version = manifest.devDependencies?.tailwindcss ?? manifest.dependencies?.tailwindcss
+  if (version && semver.validRange(version) && semver.subset(version, '^3.0.0')) {
+    // Only replace the untouched create-fict --tailwind v3 scaffold. The
+    // client already imports this CSS file, so keep that import and path.
+    for (const [name, source] of Object.entries(kitTailwind3)) {
+      const current = await readTextIfExists(file(name))
+      if (current?.replaceAll('\r\n', '\n').trim() !== source) {
+        throw new Error(`Custom Kit file ${name}. Upgrade to Tailwind CSS 4 and @tailwindcss/postcss before running init.`)
+      }
+    }
+    return { client: null, needsImport: !/^\s*import\s+['"]\.\/styles\.css['"]/m.test(entry), upgradeTailwind: true }
+  }
+
   const original = /^import\s+['"]virtual:fict-kit\/entry-client['"];?$/.test(entry.trim())
   const newline = entry.includes('\r\n') ? '\r\n' : '\n'
   return {
+    upgradeTailwind: false,
     client: original ? "import './styles/globals.css'" + newline + entry : null,
     needsImport: !original && !/^\s*import\s+['"]\.\/styles\/globals\.css['"]/m.test(entry),
   }
+}
+
+const kitTailwind3 = {
+  'src/styles.css': `@tailwind base;
+@tailwind components;
+@tailwind utilities;`,
+  'postcss.config.cjs': `module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}`,
+  'tailwind.config.ts': `import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: ['./index.html', './src/**/*.{ts,tsx,js,jsx}'],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+export default config`,
 }

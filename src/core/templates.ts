@@ -254,10 +254,11 @@ export default config
 `
 }
 
-export function createPostcssConfig(): string {
-  return `export default {
+export function createPostcssConfig(format: TailwindConfigModuleFormat = 'esm'): string {
+  const cjs = format === 'cjs'
+  return `${cjs ? 'module.exports =' : 'export default'} {
   plugins: {
-    '@tailwindcss/postcss': { base: import.meta.dirname },
+    '@tailwindcss/postcss': { base: ${cjs ? 'module.path' : 'import.meta.dirname'} },
     autoprefixer: {},
   },
 }
