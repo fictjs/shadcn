@@ -7,12 +7,18 @@ import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
 import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import { ChevronRightIcon, FileTextIcon } from '@/lib/example-icons'
 
-const question = "What is this package called?"
-const script = createChat().user(question).assistant(({ writer }) => {
-  writer.tool('readFile', { dynamic: true, input: {"file": "package.json"} }).sleep(450).output("{ \"name\": \"coast\" }")
-  writer.text("The package is called coast.")
-})
+const question = 'What is this package called?'
+const script = createChat()
+  .user(question)
+  .assistant(({ writer }) => {
+    writer
+      .tool('readFile', { dynamic: true, input: { file: 'package.json' } })
+      .sleep(450)
+      .output('{ "name": "coast" }')
+    writer.text('The package is called coast.')
+  })
 
 export default function ToolSheetExample() {
   const chat = useChat({
@@ -37,7 +43,11 @@ export default function ToolSheetExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">
@@ -46,7 +56,15 @@ export default function ToolSheetExample() {
               <Sheet>
                 <SheetTrigger asChild>
                   <button type="button" class="w-fit text-start hover:underline">
-                    <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Read package.json</TraceTitle></TraceLine>
+                    <TraceLine>
+                      <TraceIcon>
+                        <FileTextIcon />
+                      </TraceIcon>
+                      <TraceTitle>Read package.json</TraceTitle>
+                      <TraceIcon>
+                        <ChevronRightIcon class="rtl:-scale-x-100" />
+                      </TraceIcon>
+                    </TraceLine>
                   </button>
                 </SheetTrigger>
                 <SheetContent>
@@ -61,7 +79,11 @@ export default function ToolSheetExample() {
                   </div>
                 </SheetContent>
               </Sheet>
-            ) : <TraceLine status="running"><Spinner /> Reading package.json</TraceLine>}
+            ) : (
+              <TraceLine status="running">
+                <Spinner /> Reading package.json
+              </TraceLine>
+            )}
           </Trace>
           {response() && <p>{response()}</p>}
         </MessageContent>
