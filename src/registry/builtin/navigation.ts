@@ -117,9 +117,7 @@ function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
     >
       {children}
       {!props.asChild && (
-        <svg aria-hidden='true' viewBox='0 0 24 24' class='ms-auto size-4 shrink-0 rtl:rotate-180' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
-          <path d='m9 18 6-6-6-6' />
-        </svg>
+        <ChevronRightIcon class='ms-auto size-4 shrink-0 rtl:rotate-180' />
       )}
     </${menu}Primitive.SubTrigger>
   )
@@ -133,7 +131,7 @@ export const navigationComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['separator', 'direction'],
+    registryDependencies: ['component-icons', 'separator', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
@@ -143,6 +141,7 @@ import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { useControllableState } from '@fictjs/radix-ui/internal'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
+import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
@@ -230,9 +229,9 @@ export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPr
       {...rest}
       onSelect={event => select(props, event)}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
-        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
-        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator start-2')}>
+        <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
+        <MinusIcon class='hidden size-4 group-data-[state=indeterminate]/choice:inline' />
       </DropdownMenuPrimitive.ItemIndicator>
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
@@ -249,8 +248,8 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
       {...rest}
       onSelect={event => select(props, event)}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
-        ●
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator start-2')}>
+        <CheckIcon class='size-4' />
       </DropdownMenuPrimitive.ItemIndicator>
       {children}
     </DropdownMenuPrimitive.RadioItem>
@@ -293,7 +292,7 @@ function SubSurface(props: GenericProps) {
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['separator', 'direction'],
+    registryDependencies: ['component-icons', 'separator', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
@@ -302,6 +301,7 @@ import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { useControllableState } from '@fictjs/radix-ui/internal'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
+import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
@@ -387,9 +387,9 @@ export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrim
       {...rest}
       onSelect={event => select(props, event)}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
-        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
-        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator start-2')}>
+        <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
+        <MinusIcon class='hidden size-4 group-data-[state=indeterminate]/choice:inline' />
       </ContextMenuPrimitive.ItemIndicator>
       {children}
     </ContextMenuPrimitive.CheckboxItem>
@@ -406,8 +406,8 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
       {...rest}
       onSelect={event => select(props, event)}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
-        ●
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class={cn('absolute flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator start-2')}>
+        <CheckIcon class='size-4' />
       </ContextMenuPrimitive.ItemIndicator>
       {children}
     </ContextMenuPrimitive.RadioItem>
@@ -450,7 +450,7 @@ function SubSurface(props: GenericProps) {
     type: 'ui-component',
     description: 'Menubar wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['component-icons', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/menubar.tsx',
@@ -459,6 +459,7 @@ import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { useControllableState } from '@fictjs/radix-ui/internal'
 import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
+import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
@@ -556,8 +557,8 @@ export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.Ch
       onSelect={event => select(props, event)}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-checkbox-item-indicator')}>
-        <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
-        <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
+        <CheckIcon class='size-4 group-data-[state=indeterminate]/choice:hidden' />
+        <MinusIcon class='hidden size-4 group-data-[state=indeterminate]/choice:inline' />
       </MenubarPrimitive.ItemIndicator>
       {children}
     </MenubarPrimitive.CheckboxItem>
@@ -575,7 +576,7 @@ export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.Radio
       onSelect={event => select(props, event)}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-radio-item-indicator')}>
-        ●
+        <CheckIcon class='size-4' />
       </MenubarPrimitive.ItemIndicator>
       {children}
     </MenubarPrimitive.RadioItem>
