@@ -79,3 +79,8 @@ export default function CheckpointDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Mark a message with a `data-checkpoint` part. Keep the message ID for restoring the transcript and use the part’s label for the button.
+- `restore(id)` keeps the selected message and everything before it with `chat.setMessages`. `script.next(history)` supplies the following turn for replay. Reconcile any changes outside the transcript in your application.

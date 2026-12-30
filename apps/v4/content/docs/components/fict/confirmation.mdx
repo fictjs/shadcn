@@ -99,3 +99,8 @@ export default function ConfirmationDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Render the decision controls when the tool part reaches `approval-requested`. Send `{ id: part.approval.id, approved }` to `chat.addToolApprovalResponse`. A decline uses the same approval ID with `approved: false`.
+- `lastAssistantMessageIsCompleteWithApprovalResponses` allows the chat to continue when all requested decisions have arrived. The scripted reply checks the decision before reporting its outcome.

@@ -116,3 +116,8 @@ export default function ToolDemoExample() {
 ### Approval
 
 <ComponentPreview name="tool-approval" />
+
+## API Reference
+
+- Read `dynamic-tool` parts from the assistant reply and use `toolCallId` as the row key. Keep the requested input available while the result is pending.
+- Show the tool’s `output` for `output-available` and its `errorText` for `output-error`. Use the approval example to send a decision when a tool explicitly requests permission.

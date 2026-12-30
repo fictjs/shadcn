@@ -122,3 +122,8 @@ export default function SubagentDemoExample() {
 ### Details
 
 <ComponentPreview name="subagent-details" />
+
+## API Reference
+
+- The `tool-review` part carries a report with a completed count and an optional finding. The script sends intermediate reports with `preliminary: true` and a final report when the review finishes.
+- An `output-available` part can still contain a preliminary report. Check `preliminary` before ending the running state. Use the completed count to select the steps to show.

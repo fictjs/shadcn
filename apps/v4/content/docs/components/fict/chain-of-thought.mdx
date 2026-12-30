@@ -105,3 +105,8 @@ export default function ChainOfThoughtDemoExample() {
 ### Basic
 
 <ComponentPreview name="chain-of-thought-basic" />
+
+## API Reference
+
+- This recipe renders observable tool activity. Each `writer.tool` call has a name, an input and an eventual outcome. Use public, user-facing descriptions for each step.
+- Group the tool parts in transcript order. Key each `TraceCollapsible` by `toolCallId` so the reader can open one action independently, and render text parts separately for the final reply.

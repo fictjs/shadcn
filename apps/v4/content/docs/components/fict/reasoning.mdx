@@ -95,3 +95,8 @@ export default function ReasoningDemoExample() {
 ### Duration
 
 <ComponentPreview name="reasoning-duration" />
+
+## API Reference
+
+- The example reads a displayable summary from a `reasoning` part and keeps the final text in a separate section. Supply a summary that the user is allowed to see.
+- A still-streaming response can have a finished summary. The indicator checks both the chat status and the summary’s `done` state. Use `TraceCollapsible` so the reader can expand the details.
