@@ -345,12 +345,13 @@ export function ComboboxContent(props: ContentProps) {
   return model.open() || forceMount ? (
     <div
       data-slot='combobox-content'
+      data-empty={model.hasMatches() ? undefined : ''}
       data-side={floating.placement().split('-')[0]}
       data-align={floating.placement().split('-')[1] ?? 'center'}
       data-chips={!!anchor}
       ref={bind}
       class={cn(
-        'absolute z-50 max-h-[var(--available-height)] w-[var(--anchor-width,100%)] max-w-[var(--available-width)] overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
+        'group/combobox-content absolute z-50 max-h-[var(--available-height)] w-[var(--anchor-width,100%)] max-w-[var(--available-width)] overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
         'cn-combobox-content',
         className,
       )}

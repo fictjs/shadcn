@@ -54,6 +54,8 @@ function generate() {
     for (const part of ['Button', 'Input', 'Card', 'Switch']) {
       imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
     }
+    const combo = ['Combobox', 'ComboboxInput', 'ComboboxContent', 'ComboboxEmpty', 'ComboboxList', 'ComboboxItem']
+    imports.push(`import { ${combo.map(part => part + ' as ' + title + part).join(', ')} } from '@/components/${folder}/combobox'`)
     imports.push(`import { NativeSelect as ${title}Native } from '@/components/${folder}/native-select'`)
     imports.push(`import { InputGroup as ${title}Group, InputGroupInput as ${title}Control, InputGroupAddon as ${title}Addon } from '@/components/${folder}/input-group'`)
     imports.push(`import { Progress as ${title}Progress, ProgressLabel as ${title}Label, ProgressTrack as ${title}Track } from '@/components/${folder}/progress'`)
@@ -67,6 +69,13 @@ function generate() {
           <${title}Control aria-label="Search" />
           <${title}Addon>Find</${title}Addon>
         </${title}Group>
+        <${title}Combobox items={['Paris', 'Roma']}>
+          <${title}ComboboxInput aria-label="City" />
+          <${title}ComboboxContent>
+            <${title}ComboboxEmpty>No matches</${title}ComboboxEmpty>
+            <${title}ComboboxList<string>>{city => <${title}ComboboxItem value={city}>{city}</${title}ComboboxItem>}</${title}ComboboxList>
+          </${title}ComboboxContent>
+        </${title}Combobox>
         <${title}Native aria-label="Language"><option>Português</option></${title}Native>
         <${title}Switch aria-label="Volume" />
         <${title}Switch aria-label="Mute" size="sm" />
@@ -143,6 +152,13 @@ async function check(url) {
       await expect(control).toBeFocused()
       const input = section.getByRole('textbox', { name: 'Message' })
       await expect(input).toHaveCSS('height', height)
+      const city = section.getByRole('combobox', { name: 'City' })
+      await city.fill('xyz')
+      await expect(section.getByText('No matches'), name + ' empty search').toBeVisible()
+      await city.fill('Par')
+      await expect(section.getByText('No matches')).toHaveCount(0)
+      await expect(section.getByRole('option', { name: 'Paris' })).toBeVisible()
+      await city.press('Escape')
       const progress = section.getByRole('progressbar')
       const track = section.locator('[data-slot=progress-track]')
       await expect(track).toBeVisible()
