@@ -1,6 +1,6 @@
 import { CircleAlert as CircleAlertIcon } from 'lucide'
 import { Icon } from '@/components/ui/icon'
-import { type JSX } from 'fict'
+import { Fragment, type JSX } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
   NavigationMenu,
@@ -50,9 +50,89 @@ const components: { title: string; href: string; description: string }[] = [
 export default function NavigationMenuExample() {
   return (
     <ExampleWrapper class="lg:grid-cols-1">
+      <Example title="Basic">
+        <NavigationMenu aria-label="Quick start">
+          <NavigationMenuList>
+            <GuideLinks />
+            <StatusLinks />
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild class={navigationMenuTriggerStyle()}>
+                <a href="/docs">Documentation</a>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </Example>
       <NavigationMenuWithViewport />
       <NavigationMenuWithoutViewport />
     </ExampleWrapper>
+  )
+}
+
+function GuideLinks() {
+  return (
+    <Fragment>
+      <NavigationMenuItem>
+        <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+        <NavigationMenuContent>
+          <ul class="w-96">
+            <ListItem href="/docs" title="Introduction">
+              Re-usable components built with Tailwind CSS.
+            </ListItem>
+            <ListItem href="/docs/installation" title="Installation">
+              How to install dependencies and structure your app.
+            </ListItem>
+            <ListItem href="/docs/primitives/typography" title="Typography">
+              Styles for headings, paragraphs, lists...etc
+            </ListItem>
+          </ul>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+      <NavigationMenuItem>
+        <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+        <NavigationMenuContent>
+          <ul class="grid w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            {components.map(component => (
+              <ListItem key={component.title} title={component.title} href={component.href}>
+                {component.description}
+              </ListItem>
+            ))}
+          </ul>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+    </Fragment>
+  )
+}
+
+function StatusLinks() {
+  return (
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul class="grid w-[200px]">
+          <li>
+            <NavigationMenuLink asChild>
+              <a href="#" class="flex-row items-center gap-2">
+                <Icon icon={CircleAlertIcon} />
+                Backlog
+              </a>
+            </NavigationMenuLink>
+            <NavigationMenuLink asChild>
+              <a href="#" class="flex-row items-center gap-2">
+                <Icon icon={CircleAlertIcon} />
+                To Do
+              </a>
+            </NavigationMenuLink>
+            <NavigationMenuLink asChild>
+              <a href="#">
+                <Icon icon={CircleAlertIcon} />
+                Done
+              </a>
+            </NavigationMenuLink>
+          </li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
   )
 }
 
@@ -61,34 +141,7 @@ function NavigationMenuWithViewport() {
     <Example title="With Viewport">
       <NavigationMenu>
         <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul class="w-96">
-                <ListItem href="/docs" title="Introduction">
-                  Re-usable components built with Tailwind CSS.
-                </ListItem>
-                <ListItem href="/docs/installation" title="Installation">
-                  How to install dependencies and structure your app.
-                </ListItem>
-                <ListItem href="/docs/primitives/typography" title="Typography">
-                  Styles for headings, paragraphs, lists...etc
-                </ListItem>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul class="grid w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                {components.map((component) => (
-                  <ListItem key={component.title} title={component.title} href={component.href}>
-                    {component.description}
-                  </ListItem>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+          <GuideLinks />
           <NavigationMenuItem>
             <NavigationMenuLink asChild class={navigationMenuTriggerStyle()}>
               <a href="/docs">Documentation</a>
@@ -173,33 +226,7 @@ function NavigationMenuWithoutViewport() {
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul class="grid w-[200px]">
-                <li>
-                  <NavigationMenuLink asChild>
-                    <a href="#" class="flex-row items-center gap-2">
-                      <Icon icon={CircleAlertIcon} />
-                      Backlog
-                    </a>
-                  </NavigationMenuLink>
-                  <NavigationMenuLink asChild>
-                    <a href="#" class="flex-row items-center gap-2">
-                      <Icon icon={CircleAlertIcon} />
-                      To Do
-                    </a>
-                  </NavigationMenuLink>
-                  <NavigationMenuLink asChild>
-                    <a href="#">
-                      <Icon icon={CircleAlertIcon} />
-                      Done
-                    </a>
-                  </NavigationMenuLink>
-                </li>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+          <StatusLinks />
         </NavigationMenuList>
       </NavigationMenu>
     </Example>

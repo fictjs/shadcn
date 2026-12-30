@@ -2,7 +2,11 @@ import { expect } from '@playwright/test'
 
 export async function checkNavigationViewport(page, mount) {
   await mount('navigation-menu-example')
-  const menu = page.locator('[data-slot=navigation-menu][data-viewport=true]')
+  const basic = page.locator('[data-slot=navigation-menu][aria-label="Quick start"]')
+  await basic.getByRole('button', { name: 'With Icon' }).press('Enter')
+  await expect(basic.getByRole('link', { name: 'Backlog' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  const menu = page.locator('[data-slot=example]').filter({ hasText: 'With Viewport' }).locator('[data-slot=navigation-menu][data-viewport=true]')
   const trigger = menu.getByRole('button', { name: 'Getting started' })
   await trigger.press('Enter')
   const panel = menu.locator('[data-slot=navigation-menu-viewport]')
