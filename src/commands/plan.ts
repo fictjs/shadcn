@@ -6,6 +6,7 @@ import { hashContent, readTextIfExists, resolvePathWithinRoot } from '../core/io
 import { findProjectRoot } from '../core/project'
 import type { FictcnConfig } from '../core/types'
 import { ensureTrailingNewline } from '../core/text'
+import { registryDestinations } from '../registry/destinations'
 import { getInstallDependencies, renderRegistryEntryFiles, type RenderedRegistryFile } from '../registry/render'
 import { loadRegistryCatalog, loadRegistryDataset } from '../registry/source'
 import { resolveTargetEntries, type TargetEntry } from '../registry/targets'
@@ -62,14 +63,15 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const targets = resolveTargetEntries(lock, names, registry,
     mode === 'themes' ? 'theme' : mode === 'blocks' ? 'block' : undefined)
 
+  const destinations = registryDestinations(config, lock, { root: projectRoot, path: options.path, targets, names })
   const seen = new Map<string, PlannedFile>()
-  const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[] })[] = []
+  const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[]; targets?: Record<string, string> })[] = []
   const dependencies = new Set<string>()
   const imports = new Map<string, string>()
   for (const target of targets) {
     const files: PlannedFile[] = []
     const conflicts: string[] = []
-    for (const file of renderRegistryEntryFiles(target.entry, config)) {
+    for (const file of renderRegistryEntryFiles(target.entry, config, destinations)) {
       const location = resolvePathWithinRoot(projectRoot, file.relativePath)
       const previous = seen.get(location)
       if (previous && previous.hash !== file.hash) throw new Error(`Conflicting registry targets: ${file.relativePath}`)
@@ -81,11 +83,12 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
       }
       files.push(planned)
     }
-    groups.push({ ...target, files, conflicts })
+    const moved = files.flatMap(file => file.originalPath ? [[file.originalPath, file.relativePath]] : [])
+    groups.push({ ...target, files, conflicts, targets: moved.length ? Object.fromEntries(moved) : undefined })
     if (conflicts.length) continue
     for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
-    for (const { relativePath } of files) {
-      if (relativePath.endsWith('.css') && (target.kind === 'theme' || relativePath.startsWith(getThemesDir(config) + '/registry/'))) {
+    for (const { originalPath, relativePath } of files) {
+      if (relativePath.endsWith('.css') && (target.kind === 'theme' || (originalPath ?? relativePath).startsWith(getThemesDir(config) + '/registry/'))) {
         imports.set(relativePath, target.entry.name)
       }
     }

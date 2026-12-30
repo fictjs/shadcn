@@ -87,7 +87,8 @@ export async function runRemove(options: RemoveOptions): Promise<RemoveResult> {
         owners.set(location, remaining)
         if (remaining) continue
         await rm(location, { force: true })
-        if (target.kind === 'theme' || relativePath.startsWith(getThemesDir(config) + '/registry/')) {
+        const moved = Object.entries(target.lockEntry.targets ?? {}).find(([, file]) => file === relativePath)
+        if (target.kind === 'theme' || (moved?.[0] ?? relativePath).startsWith(getThemesDir(config) + '/registry/')) {
           removedThemeFiles.add(relativePath)
         }
       }

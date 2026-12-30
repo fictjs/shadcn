@@ -27,7 +27,7 @@ export async function installPlan(
   const updated: string[] = []
   const skipped: string[] = []
 
-  for (const { kind, entry, files, conflicts } of groups) {
+  for (const { kind, entry, files, conflicts, targets } of groups) {
     const installed = kind === 'block' ? lock.blocks : kind === 'theme' ? lock.themes : lock.components
     const report = mode !== 'blocks' || kind === 'block'
     if (conflicts.length > 0) {
@@ -51,7 +51,7 @@ export async function installPlan(
       results.push(entry.name)
     }
 
-    if (!dryRun && recordInstallation(installed, entry, entry.source ?? registry.source, fileHashes)) {
+    if (!dryRun && recordInstallation(installed, entry, entry.source ?? registry.source, fileHashes, targets)) {
       lockChanged = true
     }
   }

@@ -43,6 +43,10 @@
           "type": "string",
           "format": "date-time"
         },
+        "targets": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
         "files": {
           "type": "object",
           "additionalProperties": {

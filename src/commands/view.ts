@@ -1,4 +1,5 @@
-import { loadConfig } from '../core/config'
+import { registryDestinations } from '../registry/destinations'
+import { loadConfig, loadLock } from '../core/config'
 import { DEFAULT_LOCK } from '../core/constants'
 import { findProjectRoot } from '../core/project'
 import { renderRegistryManifest } from '../registry/manifest'
@@ -24,5 +25,6 @@ export async function runView(options: ViewOptions) {
   const resolved = resolveTargetEntries(DEFAULT_LOCK, requested, registry)
   const targets = options.dependencies ? resolved
     : [...new Set(requested)].flatMap(name => resolved.filter(target => target.entry.name === name))
-  return targets.map(({ entry }) => renderRegistryManifest(entry, config))
+  const destinations = registryDestinations(config, await loadLock(project))
+  return targets.map(({ entry }) => renderRegistryManifest(entry, config, destinations))
 }

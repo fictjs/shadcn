@@ -25,6 +25,7 @@ export interface LockEntry {
   name: string
   version: string
   source: string
+  targets?: Record<string, string>
   installedAt: string
   files: Record<string, string>
 }

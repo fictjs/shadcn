@@ -325,6 +325,20 @@ function validateLockSection(
       continue
     }
 
+    if (entryValue.targets !== undefined) {
+      if (!isPlainObject(entryValue.targets)) {
+        errors.push(`Field "${entryPrefix}targets" must be an object.`)
+      } else {
+        for (const [from, to] of Object.entries(entryValue.targets)) {
+          if (!from || typeof to !== 'string' || !to || !Object.hasOwn(files, to)) {
+            errors.push(`Field "${entryPrefix}targets" must reference tracked files.`)
+            continue
+          }
+          validateProjectRelativePathField({ from, to }, 'from', errors)
+          validateProjectRelativePathField({ from, to }, 'to', errors)
+        }
+      }
+    }
     for (const [filePath, hash] of Object.entries(files)) {
       if (typeof hash !== 'string' || hash.trim().length === 0) {
         errors.push(`Field "${entryPrefix}files.${filePath}" must be a non-empty string.`)

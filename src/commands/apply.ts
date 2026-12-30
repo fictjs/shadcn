@@ -10,6 +10,7 @@ import { hashContent, patchJsonc, readJsonFile, readTextIfExists, resolvePathWit
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnConfig } from '../core/types'
+import { registryDestinations } from '../registry/destinations'
 import { getBuiltinComponent } from '../registry'
 import { renderRegistryEntryFiles } from '../registry/render'
 import { loadRegistryDataset } from '../registry/source'
@@ -83,6 +84,7 @@ export async function runApply(options: ApplyOptions) {
 
   // Never follow an arbitrary URL from the lockfile. CSS-only changes do
   // not need to contact the registry at all.
+  const destinations = registryDestinations(previous, lock)
   const entries = Object.entries(lock.components)
   const templatesChanged = previous.style !== next.style ||
     previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
@@ -108,8 +110,8 @@ export async function runApply(options: ApplyOptions) {
       const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec
       packages.set(name, spec)
     }
-    const before = renderRegistryEntryFiles(entry, previous)
-    const after = renderRegistryEntryFiles(targetEntry, next)
+    const before = renderRegistryEntryFiles(entry, previous, destinations)
+    const after = renderRegistryEntryFiles(targetEntry, next, destinations)
     const hashes = { ...installed.files }
     let changed = false
     for (const file of after) {
@@ -131,7 +133,7 @@ export async function runApply(options: ApplyOptions) {
       hashes[target] = file.hash
       changed = true
     }
-    if (changed && recordInstallation(lock.components, { name, version: targetEntry.version }, installed.source, hashes)) save = true
+    if (changed && recordInstallation(lock.components, { name, version: targetEntry.version }, installed.source, hashes, installed.targets)) save = true
   }
   if (conflicts.size) {
     throw new Error(`Local changes or outdated templates. Update the components or use --force to replace:\n${[...conflicts].join('\n')}`)

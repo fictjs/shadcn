@@ -5,6 +5,7 @@ export interface AddOptions {
   silent?: boolean
   components: string[]
   all?: boolean
+  path?: string
   cwd?: string
   overwrite?: boolean
   skipInstall?: boolean

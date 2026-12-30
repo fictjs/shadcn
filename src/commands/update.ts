@@ -61,7 +61,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       }
     }
 
-    if (!dryRun && recordInstallation(lockMap, target.entry, target.entry.source ?? registry.source, fileHashes)) {
+    if (!dryRun && recordInstallation(lockMap, target.entry, target.entry.source ?? registry.source, fileHashes, target.targets)) {
       lockChanged = true
     }
     updated.add(target.entry.name)

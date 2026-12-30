@@ -91,6 +91,7 @@ export async function main(argv: string[]): Promise<void> {
     .argument('[components...]', 'Registry names, e.g. button dialog-example login-01')
     .option('-y, --yes', 'Run non-interactively (the default)')
     .option('-s, --silent', 'Suppress installation output')
+    .option('-p, --path <path>', 'Install into a project directory or give the primary file a custom name')
     .option('-a, --all', 'Install all components and supporting hooks and libraries')
     .option('-o, --overwrite', 'Overwrite existing conflicting files')
     .option('--skip-install', 'Skip dependency installation')
@@ -100,7 +101,7 @@ export async function main(argv: string[]): Promise<void> {
     .action(async (components: string[], options) => {
       if (options.view || options.diff) {
         const output = await runAddPreview({
-          ...location(), components, all: options.all, view: options.view, diff: options.diff,
+          ...location(), components, path: options.path, all: options.all, view: options.view, diff: options.diff,
         })
         console.log(output)
         return
@@ -109,6 +110,7 @@ export async function main(argv: string[]): Promise<void> {
         ...location(),
         ...(options.silent ? { silent: true } : {}),
         components,
+        ...(options.path !== undefined && { path: options.path }),
         ...(options.all ? { all: true } : {}),
         overwrite: Boolean(options.overwrite),
         skipInstall: Boolean(options.skipInstall),
