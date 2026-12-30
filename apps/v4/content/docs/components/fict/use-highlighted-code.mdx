@@ -68,3 +68,9 @@ export default function UseHighlightedCodeDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `useHighlightedCode(value, language)` accepts strings or accessors and returns a line accessor. Call it inside a binding to receive updated Fict nodes.
+- Server rendering and the initial browser render use plain text. Supported grammars load asynchronously. Unknown languages and failed loads keep the text readable.
+- For append-only streams the hook reuses the completed lines and tokenizes the unfinished line again. Replacing the completed prefix or switching grammars invalidates that cache.

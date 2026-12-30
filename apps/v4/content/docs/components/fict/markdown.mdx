@@ -81,3 +81,10 @@ export default function MarkdownDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Give `Markdown` a string or accessor through `value` or `children`. Use `mode="streaming"` for partial output. When `mode` is omitted, `isAnimating` selects streaming or static rendering.
+- Set `allowImages={false}` to display alternative text. `identifierPrefix` namespaces footnote links and `dir` sets the reading direction.
+- `controls={false}` disables the default code block controls. A custom `components.code` renderer receives `code`, `language`, `meta` and `incomplete` so it can defer actions on unfinished fences.
+- `typeset` applies the article class. Include the [Typeset stylesheet](/docs/typeset) in the consuming application.
