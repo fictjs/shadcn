@@ -84,7 +84,7 @@ export async function runApply(options: ApplyOptions) {
 
   // Never follow an arbitrary URL from the lockfile. CSS-only changes do
   // not need to contact the registry at all.
-  const destinations = registryDestinations(previous, lock)
+  const destinations = await registryDestinations(previous, lock, { root })
   const entries = Object.entries(lock.components)
   const templatesChanged = previous.style !== next.style ||
     previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary

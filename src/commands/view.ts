@@ -30,6 +30,6 @@ export async function runView(options: ViewOptions) {
   const resolved = resolveTargetEntries(DEFAULT_LOCK, requested, registry)
   const targets = options.dependencies ? resolved
     : [...new Set(requested)].flatMap(name => resolved.filter(target => target.entry.name === name))
-  const destinations = registryDestinations(config, await loadLock(project))
+  const destinations = await registryDestinations(config, await loadLock(project), { root: project, targets: resolved })
   return targets.map(({ entry }) => renderRegistryManifest(entry, config, destinations))
 }

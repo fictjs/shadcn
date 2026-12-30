@@ -3,6 +3,7 @@ import path from 'node:path'
 import { resolvePathWithinRoot } from '../core/io'
 import type { FictcnConfig, FictcnLock } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from './context'
+import { packageImports } from './package-imports'
 import { rewriteModuleSpecifiers } from './module-specifiers'
 import type { TargetEntry } from './targets'
 
@@ -11,13 +12,13 @@ const moduleName = (file: string) => file.replace(/\.[cm]?[jt]sx?$/, '')
 interface Override {
   root: string
   path?: string
-  targets: TargetEntry[]
-  names: string[]
+  targets?: TargetEntry[]
+  names?: string[]
 }
 
 // Map canonical registry paths to project destinations. A later installation
 // can import a file that was relocated by an earlier, independent add.
-export function registryDestinations(config: FictcnConfig, lock: FictcnLock, override?: Override) {
+export async function registryDestinations(config: FictcnConfig, lock: FictcnLock, override: Override) {
   const files = new Map<string, string>()
   const occupied = new Map<string, string>()
   const installed = new Set<string>()
@@ -30,8 +31,8 @@ export function registryDestinations(config: FictcnConfig, lock: FictcnLock, ove
       }
     }
   }
-  if (override?.path !== undefined) {
-    const { root, targets, names } = override
+  if (override.path !== undefined) {
+    const { root, targets = [], names = [] } = override
     if (!override.path.trim()) throw new Error('Expected a file or directory for --path.')
     const absolute = resolvePathWithinRoot(root, override.path.replaceAll('\\', '/'))
     const destination = path.relative(root, absolute).split(path.sep).join('/')
@@ -60,8 +61,27 @@ export function registryDestinations(config: FictcnConfig, lock: FictcnLock, ove
     if (single && !used) throw new Error('No primary file for --path.')
   }
 
-  if (!files.size) return
+  const resolveImport = await packageImports(override.root)
+  if (!files.size && !resolveImport) return
   const context = createTemplateContext(config)
+  const specifiers = new Map<string, string>()
+  if (resolveImport) {
+    const candidates = new Set([...installed, ...files.keys(), config.libDir + '/cn.ts', config.libDir + '/variants.ts'])
+    for (const { entry } of override.targets ?? []) {
+      for (const file of entry.files) candidates.add(resolveTemplatePath(file.path, config))
+    }
+    for (const file of candidates) {
+      if (!/\.[cm]?[jt]sx?$/.test(file) || file.endsWith('.d.ts')) continue
+      const id = resolveImport(files.get(file) ?? file)
+      if (!id) continue
+      for (const specifier of [file, context.aliasFor(file)]) {
+        const name = moduleName(specifier)
+        specifiers.set(name, id)
+        if (name.endsWith('/index')) specifiers.set(name.slice(0, -6), id)
+      }
+    }
+    if (!files.size && !specifiers.size) return
+  }
   const aliases = new Map<string, string>()
   for (const [from, to] of files) {
     aliases.set(moduleName(context.aliasFor(from)), to)
@@ -76,6 +96,8 @@ export function registryDestinations(config: FictcnConfig, lock: FictcnLock, ove
       return rewriteModuleSpecifiers(source, from, specifier => {
         const local = specifier.startsWith('./') || specifier.startsWith('../')
         const original = local ? path.posix.join(path.posix.dirname(from), specifier) : specifier
+        const reference = specifiers.get(moduleName(original))
+        if (reference) return reference
         const target = aliases.get(moduleName(original)) ?? (local && from !== to ? original : null)
         if (!target) return
         const relative = path.posix.relative(path.posix.dirname(to), moduleName(target))
@@ -85,4 +107,4 @@ export function registryDestinations(config: FictcnConfig, lock: FictcnLock, ove
   }
 }
 
-export type RegistryDestinations = ReturnType<typeof registryDestinations>
+export type RegistryDestinations = Awaited<ReturnType<typeof registryDestinations>>

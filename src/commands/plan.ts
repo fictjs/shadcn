@@ -65,7 +65,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const targets = resolveTargetEntries(lock, names, registry,
     mode === 'themes' ? 'theme' : mode === 'blocks' ? 'block' : undefined)
 
-  const destinations = registryDestinations(config, lock, { root: projectRoot, path: options.path, targets, names })
+  const destinations = await registryDestinations(config, lock, { root: projectRoot, path: options.path, targets, names })
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[]; targets?: Record<string, string> })[] = []
   const dependencies = new Set<string>()
