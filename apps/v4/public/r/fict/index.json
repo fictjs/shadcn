@@ -2,1416 +2,1699 @@
   {
     "name": "accordion",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Accordion wrappers"
   },
   {
     "name": "alert",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Alert component with semantic variants"
   },
   {
     "name": "alert-dialog",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Alert dialog wrappers"
   },
   {
     "name": "aspect-ratio",
     "type": "ui-component",
+    "version": "0.2.0",
     "description": "Aspect ratio primitive wrapper"
   },
   {
     "name": "attachment",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Attachment cards with file states, media, triggers and independent actions"
   },
   {
     "name": "avatar",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Avatar primitives with badges, sizes, and groups"
   },
   {
     "name": "badge",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Small status badge with variants"
   },
   {
     "name": "breadcrumb",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Composable breadcrumb navigation primitives"
   },
   {
     "name": "bubble",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Message bubbles with alignment, reactions and slotted interactive content"
   },
   {
     "name": "button",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Accessible button with variants"
   },
   {
     "name": "button-group",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Button grouping container with orientation support"
   },
   {
     "name": "calendar",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Localized date grid with single, multiple and range selection"
   },
   {
     "name": "card",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Card layout primitives"
   },
   {
     "name": "carousel",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Draggable carousel with responsive slides, external controls and autoplay"
   },
   {
     "name": "chart",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Themed SVG charts with accessible legends, series and tooltips"
   },
   {
     "name": "checkbox",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Checkbox primitive wrapper"
   },
   {
     "name": "code-block",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback"
   },
   {
     "name": "collapsible",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Collapsible wrappers"
   },
   {
     "name": "combobox",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Filterable combobox with controlled value and open state"
   },
   {
     "name": "command",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Filterable command palette with controlled selection"
   },
   {
     "name": "context-menu",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Context menu wrappers"
   },
   {
     "name": "create-tanstack-chat",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Local scripted transport for TanStack AI conversations"
   },
   {
     "name": "data-table",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Headless data table renderer over table primitives"
   },
   {
     "name": "date-input",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Editable English dates and relative phrases synchronized with a calendar"
   },
   {
     "name": "date-picker",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "A calendar popover for single dates and date ranges with form values"
   },
   {
     "name": "dialog",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Dialog primitives with styled wrappers"
   },
   {
     "name": "direction",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Text direction and locale context shared with Radix primitives"
   },
   {
     "name": "drawer",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Directional drawers with swipe gestures, snap points and nested dialogs"
   },
   {
     "name": "dropdown-menu",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Dropdown menu wrappers"
   },
   {
     "name": "empty",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Empty-state layout primitives"
   },
   {
     "name": "example",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Responsive grid and titled panels for component examples"
   },
   {
     "name": "field",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Field composition primitives for labels and messages"
   },
   {
     "name": "form",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Form field structure wrappers"
   },
   {
     "name": "hover-card",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Hover card primitive wrappers"
   },
   {
     "name": "icon",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Render a named Lucide icon with accessible SVG defaults"
   },
   {
     "name": "input",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Styled text input"
   },
   {
     "name": "input-group",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "An accessible input or textarea grouped with inline and block controls"
   },
   {
     "name": "input-otp",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "OTP input slots with keyboard-aware focus behavior"
   },
   {
     "name": "is-mobile",
     "type": "ui-component",
+    "version": "0.4.0",
     "description": "Viewport mobile helpers and subscription utility"
   },
   {
     "name": "item",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "List item layout primitives for rich rows"
   },
   {
     "name": "kbd",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Keyboard keycap component"
   },
   {
     "name": "label",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Form label wrapper"
   },
   {
     "name": "markdown",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks."
   },
   {
     "name": "marker",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Transcript dividers and status markers with slotted triggers"
   },
   {
     "name": "menubar",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Menubar wrappers"
   },
   {
     "name": "message",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Headings, authors, bodies and footers for both sides of a conversation"
   },
   {
     "name": "message-parts",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Group typed message parts and render text, tools, files and custom data"
   },
   {
     "name": "message-scroller",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Anchored transcript with history preservation and optional automatic following"
   },
   {
     "name": "native-select",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Styled native select control"
   },
   {
     "name": "navigation-menu",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Navigation links with an optional shared content viewport"
   },
   {
     "name": "pagination",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Pagination primitives aligned with button variants"
   },
   {
     "name": "popover",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Popover primitive wrappers"
   },
   {
     "name": "progress",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Progress primitive wrapper"
   },
   {
     "name": "qr-code",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Responsive SVG QR codes with an accessible label and quiet zone"
   },
   {
     "name": "questionnaire",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Step-by-step form with shortcuts, freeform answers, skip and validation"
   },
   {
     "name": "radio-group",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Radio group primitives with style wrappers"
   },
   {
     "name": "range-calendar",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Two-month range calendar composition"
   },
   {
     "name": "render-element",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Compose native Fict elements and callbacks with live primitive state"
   },
   {
     "name": "resizable",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Keyboard and pointer resizable panels with nested groups and layout controls"
   },
   {
     "name": "scroll-area",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Scroll area wrappers with themed scrollbar"
   },
   {
     "name": "select",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Searchable select menus with bounded scrolling and accessible options"
   },
   {
     "name": "separator",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Visual separator based on primitives"
   },
   {
     "name": "sheet",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Drawer-style sheet based on dialog primitives"
   },
   {
     "name": "sidebar",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers"
   },
   {
     "name": "skeleton",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Skeleton placeholder"
   },
   {
     "name": "slider",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Slider primitive wrapper"
   },
   {
     "name": "sonner",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "A drop-in notification surface with typed toast methods and provider aliases"
   },
   {
     "name": "spinner",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Animated spinner indicator with size variants"
   },
   {
     "name": "switch",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Switch primitive wrapper"
   },
   {
     "name": "table",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Table composition primitives"
   },
   {
     "name": "tabs",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Tabs wrappers"
   },
   {
     "name": "textarea",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Styled textarea"
   },
   {
     "name": "theme-provider",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Light, dark and system preferences with storage and SSR support"
   },
   {
     "name": "time-picker",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Time input with native validation, minute and second precision"
   },
   {
     "name": "toast",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Accessible notification regions with actions, async updates and independent queues"
   },
   {
     "name": "toggle",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Toggle primitive wrapper"
   },
   {
     "name": "toggle-group",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Toggle group wrappers"
   },
   {
     "name": "tooltip",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Tooltip primitive wrappers"
   },
   {
     "name": "trace",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Expandable activity traces with running, pending and error states"
   },
   {
     "name": "use-chat",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Reactive AI SDK chat, stream controls and transport cleanup"
   },
   {
     "name": "use-form",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Typed TanStack Form fields and Standard Schema validation for Fict"
   },
   {
     "name": "use-form-action",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Abortable FormData submissions with pending, error and reset state"
   },
   {
     "name": "use-highlighted-code",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Lazy syntax highlighting with incremental line updates and plain text fallback"
   },
   {
     "name": "use-mobile",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Lifecycle-aware viewport breakpoint accessor"
   },
   {
     "name": "use-sortable",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Keyboard and pointer reordering with stable item identities"
   },
   {
     "name": "use-table",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Reactive table state and cell rendering for TanStack Table 9"
   },
   {
     "name": "use-tanstack-chat",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "TanStack AI streams, structured responses and cancellation for Fict"
   },
   {
     "name": "use-toast",
     "type": "ui-component",
+    "version": "0.7.0",
     "description": "Legacy toast handles backed by the shared Toaster"
   },
   {
     "name": "utils",
     "type": "ui-component",
+    "version": "0.4.0",
     "description": "Shared utility helpers for classes and formatting"
   },
   {
     "name": "app-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Local task manager with completion, removal and cross-tab updates"
   },
   {
     "name": "auth/login-form",
     "type": "block",
+    "version": "0.1.0",
     "description": "Authentication login form block"
   },
   {
     "name": "auth/signup-form",
     "type": "block",
+    "version": "0.1.0",
     "description": "Authentication sign-up form block"
   },
   {
     "name": "button-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "A centered gradient button"
   },
   {
     "name": "calendar-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Single date"
   },
   {
     "name": "calendar-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "Select a date across two months"
   },
   {
     "name": "calendar-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "Select up to five days"
   },
   {
     "name": "calendar-04",
     "type": "block",
+    "version": "0.7.0",
     "description": "Date range in a single month"
   },
   {
     "name": "calendar-05",
     "type": "block",
+    "version": "0.7.0",
     "description": "Date range spanning two months"
   },
   {
     "name": "calendar-06",
     "type": "block",
+    "version": "0.7.0",
     "description": "Five-night minimum stay"
   },
   {
     "name": "calendar-07",
     "type": "block",
+    "version": "0.7.0",
     "description": "Minimum and maximum stay"
   },
   {
     "name": "calendar-08",
     "type": "block",
+    "version": "0.7.0",
     "description": "Prevent past dates"
   },
   {
     "name": "calendar-09",
     "type": "block",
+    "version": "0.7.0",
     "description": "Weekday reservations"
   },
   {
     "name": "calendar-10",
     "type": "block",
+    "version": "0.7.0",
     "description": "Jump to today"
   },
   {
     "name": "calendar-11",
     "type": "block",
+    "version": "0.7.0",
     "description": "Bounded months"
   },
   {
     "name": "calendar-12",
     "type": "block",
+    "version": "0.7.0",
     "description": "Change calendar language"
   },
   {
     "name": "calendar-13",
     "type": "block",
+    "version": "0.7.0",
     "description": "Choose month and year dropdowns"
   },
   {
     "name": "calendar-14",
     "type": "block",
+    "version": "0.7.0",
     "description": "Unavailable dates"
   },
   {
     "name": "calendar-15",
     "type": "block",
+    "version": "0.7.0",
     "description": "ISO week numbers"
   },
   {
     "name": "calendar-16",
     "type": "block",
+    "version": "0.7.0",
     "description": "Start and end time"
   },
   {
     "name": "calendar-17",
     "type": "block",
+    "version": "0.7.0",
     "description": "Inline time inputs"
   },
   {
     "name": "calendar-18",
     "type": "block",
+    "version": "0.7.0",
     "description": "Responsive day size"
   },
   {
     "name": "calendar-19",
     "type": "block",
+    "version": "0.7.0",
     "description": "Quick date presets"
   },
   {
     "name": "calendar-20",
     "type": "block",
+    "version": "0.7.0",
     "description": "Pick an available time slot"
   },
   {
     "name": "calendar-21",
     "type": "block",
+    "version": "0.7.0",
     "description": "Daily rates and custom captions"
   },
   {
     "name": "calendar-22",
     "type": "block",
+    "version": "0.7.0",
     "description": "Choose a date in a popover"
   },
   {
     "name": "calendar-23",
     "type": "block",
+    "version": "0.7.0",
     "description": "Choose travel dates"
   },
   {
     "name": "calendar-24",
     "type": "block",
+    "version": "0.7.0",
     "description": "Choose a date and time"
   },
   {
     "name": "calendar-25",
     "type": "block",
+    "version": "0.7.0",
     "description": "Schedule an appointment"
   },
   {
     "name": "calendar-26",
     "type": "block",
+    "version": "0.7.0",
     "description": "Start and end timestamps"
   },
   {
     "name": "calendar-27",
     "type": "block",
+    "version": "0.7.0",
     "description": "Filter analytics by date range"
   },
   {
     "name": "calendar-28",
     "type": "block",
+    "version": "0.7.0",
     "description": "Type or select a subscription date"
   },
   {
     "name": "calendar-29",
     "type": "block",
+    "version": "0.7.0",
     "description": "Schedule with natural language"
   },
   {
     "name": "calendar-30",
     "type": "block",
+    "version": "0.7.0",
     "description": "Compact localized date interval"
   },
   {
     "name": "calendar-31",
     "type": "block",
+    "version": "0.7.0",
     "description": "Agenda by day"
   },
   {
     "name": "calendar-32",
     "type": "block",
+    "version": "0.7.0",
     "description": "Choose a date from a bottom drawer"
   },
   {
     "name": "chart-area-axes",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-axes"
   },
   {
     "name": "chart-area-default",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-default"
   },
   {
     "name": "chart-area-gradient",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-gradient"
   },
   {
     "name": "chart-area-icons",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-icons"
   },
   {
     "name": "chart-area-interactive",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-interactive"
   },
   {
     "name": "chart-area-legend",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-legend"
   },
   {
     "name": "chart-area-linear",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-linear"
   },
   {
     "name": "chart-area-stacked",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-stacked"
   },
   {
     "name": "chart-area-stacked-expand",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-stacked-expand"
   },
   {
     "name": "chart-area-step",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-area-step"
   },
   {
     "name": "chart-bar-active",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-active"
   },
   {
     "name": "chart-bar-default",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-default"
   },
   {
     "name": "chart-bar-horizontal",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-horizontal"
   },
   {
     "name": "chart-bar-interactive",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-interactive"
   },
   {
     "name": "chart-bar-label",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-label"
   },
   {
     "name": "chart-bar-label-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-label-custom"
   },
   {
     "name": "chart-bar-mixed",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-mixed"
   },
   {
     "name": "chart-bar-multiple",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-multiple"
   },
   {
     "name": "chart-bar-negative",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-negative"
   },
   {
     "name": "chart-bar-stacked",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-bar-stacked"
   },
   {
     "name": "chart-line-default",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-default"
   },
   {
     "name": "chart-line-dots",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-dots"
   },
   {
     "name": "chart-line-dots-colors",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-dots-colors"
   },
   {
     "name": "chart-line-dots-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-dots-custom"
   },
   {
     "name": "chart-line-interactive",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-interactive"
   },
   {
     "name": "chart-line-label",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-label"
   },
   {
     "name": "chart-line-label-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-label-custom"
   },
   {
     "name": "chart-line-linear",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-linear"
   },
   {
     "name": "chart-line-multiple",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-multiple"
   },
   {
     "name": "chart-line-step",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-line-step"
   },
   {
     "name": "chart-pie-donut",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-donut"
   },
   {
     "name": "chart-pie-donut-active",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-donut-active"
   },
   {
     "name": "chart-pie-donut-text",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-donut-text"
   },
   {
     "name": "chart-pie-interactive",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-interactive"
   },
   {
     "name": "chart-pie-label",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-label"
   },
   {
     "name": "chart-pie-label-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-label-custom"
   },
   {
     "name": "chart-pie-label-list",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-label-list"
   },
   {
     "name": "chart-pie-legend",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-legend"
   },
   {
     "name": "chart-pie-separator-none",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-separator-none"
   },
   {
     "name": "chart-pie-simple",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-simple"
   },
   {
     "name": "chart-pie-stacked",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-pie-stacked"
   },
   {
     "name": "chart-radar-default",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-default"
   },
   {
     "name": "chart-radar-dots",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-dots"
   },
   {
     "name": "chart-radar-grid-circle",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-circle"
   },
   {
     "name": "chart-radar-grid-circle-fill",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-circle-fill"
   },
   {
     "name": "chart-radar-grid-circle-no-lines",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-circle-no-lines"
   },
   {
     "name": "chart-radar-grid-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-custom"
   },
   {
     "name": "chart-radar-grid-fill",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-fill"
   },
   {
     "name": "chart-radar-grid-none",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-grid-none"
   },
   {
     "name": "chart-radar-icons",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-icons"
   },
   {
     "name": "chart-radar-label-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-label-custom"
   },
   {
     "name": "chart-radar-legend",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-legend"
   },
   {
     "name": "chart-radar-lines-only",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-lines-only"
   },
   {
     "name": "chart-radar-multiple",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-multiple"
   },
   {
     "name": "chart-radar-radius",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radar-radius"
   },
   {
     "name": "chart-radial-grid",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-grid"
   },
   {
     "name": "chart-radial-label",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-label"
   },
   {
     "name": "chart-radial-shape",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-shape"
   },
   {
     "name": "chart-radial-simple",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-simple"
   },
   {
     "name": "chart-radial-stacked",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-stacked"
   },
   {
     "name": "chart-radial-text",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-radial-text"
   },
   {
     "name": "chart-tooltip-advanced",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-advanced"
   },
   {
     "name": "chart-tooltip-default",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-default"
   },
   {
     "name": "chart-tooltip-formatter",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-formatter"
   },
   {
     "name": "chart-tooltip-icons",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-icons"
   },
   {
     "name": "chart-tooltip-indicator-line",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-indicator-line"
   },
   {
     "name": "chart-tooltip-indicator-none",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-indicator-none"
   },
   {
     "name": "chart-tooltip-label-custom",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-label-custom"
   },
   {
     "name": "chart-tooltip-label-formatter",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-label-formatter"
   },
   {
     "name": "chart-tooltip-label-none",
     "type": "block",
+    "version": "0.7.0",
     "description": "Expanded chart block template for chart-tooltip-label-none"
   },
   {
     "name": "dashboard-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Responsive dashboard with device trends and an editable, reorderable report table"
   },
   {
     "name": "dashboard/layout",
     "type": "block",
+    "version": "0.1.0",
     "description": "Dashboard layout scaffold"
   },
   {
     "name": "dashboard/sidebar",
     "type": "block",
+    "version": "0.5.0",
     "description": "Dashboard sidebar navigation"
   },
   {
     "name": "demo-sidebar",
     "type": "block",
+    "version": "0.7.0",
     "description": "Minimal workspace navigation"
   },
   {
     "name": "demo-sidebar-controlled",
     "type": "block",
+    "version": "0.7.0",
     "description": "Control sidebar state outside the panel"
   },
   {
     "name": "demo-sidebar-footer",
     "type": "block",
+    "version": "0.7.0",
     "description": "Account switcher in a footer menu"
   },
   {
     "name": "demo-sidebar-group",
     "type": "block",
+    "version": "0.7.0",
     "description": "Separate project navigation into groups"
   },
   {
     "name": "demo-sidebar-group-action",
     "type": "block",
+    "version": "0.7.0",
     "description": "Add a project from a group action"
   },
   {
     "name": "demo-sidebar-group-collapsible",
     "type": "block",
+    "version": "0.7.0",
     "description": "Toggle a section independently"
   },
   {
     "name": "demo-sidebar-header",
     "type": "block",
+    "version": "0.7.0",
     "description": "Workspace branding and header navigation"
   },
   {
     "name": "demo-sidebar-menu",
     "type": "block",
+    "version": "0.7.0",
     "description": "Compact icon menu with tooltips"
   },
   {
     "name": "demo-sidebar-menu-action",
     "type": "block",
+    "version": "0.7.0",
     "description": "Pin a project using a menu action"
   },
   {
     "name": "demo-sidebar-menu-badge",
     "type": "block",
+    "version": "0.7.0",
     "description": "Show unread counts beside links"
   },
   {
     "name": "demo-sidebar-menu-collapsible",
     "type": "block",
+    "version": "0.7.0",
     "description": "Toggle the project submenu"
   },
   {
     "name": "demo-sidebar-menu-sub",
     "type": "block",
+    "version": "0.7.0",
     "description": "Navigate a nested menu"
   },
   {
     "name": "dialogs/confirm-delete",
     "type": "block",
+    "version": "0.1.0",
     "description": "Delete confirmation dialog block"
   },
   {
     "name": "forms/validated-form",
     "type": "block",
+    "version": "0.1.0",
     "description": "Validated profile form block"
   },
   {
     "name": "login-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Login with centered card"
   },
   {
     "name": "login-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "Login with split cover"
   },
   {
     "name": "login-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "Login with muted background"
   },
   {
     "name": "login-04",
     "type": "block",
+    "version": "0.7.0",
     "description": "Login with illustrated card"
   },
   {
     "name": "login-05",
     "type": "block",
+    "version": "0.7.0",
     "description": "Login with email and social providers"
   },
   {
     "name": "new-components-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Search projects and filter running deployments using field, item and empty states"
   },
   {
     "name": "otp-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "6-digit verification with centered card"
   },
   {
     "name": "otp-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "6-digit verification with split cover"
   },
   {
     "name": "otp-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "6-digit verification with muted background"
   },
   {
     "name": "otp-04",
     "type": "block",
+    "version": "0.7.0",
     "description": "6-digit verification with illustrated card"
   },
   {
     "name": "otp-05",
     "type": "block",
+    "version": "0.7.0",
     "description": "4-digit verification with compact entry"
   },
   {
     "name": "preview",
     "type": "block",
+    "version": "0.7.0",
     "description": "A gallery of project, development, productivity, profile and analytics panels"
   },
   {
     "name": "preview-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "Finance, home and publishing controls in a responsive gallery."
   },
   {
     "name": "preview-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "Four streaming AI SDK chat examples with transcripts, attachments and a group conversation"
   },
   {
     "name": "settings/profile",
     "type": "block",
+    "version": "0.1.0",
     "description": "Profile settings block"
   },
   {
     "name": "sidebar-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Navigation grouped by section"
   },
   {
     "name": "sidebar-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "Collapsible navigation sections"
   },
   {
     "name": "sidebar-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "Nested navigation with submenus"
   },
   {
     "name": "sidebar-04",
     "type": "block",
+    "version": "0.7.0",
     "description": "Floating sidebar with submenus"
   },
   {
     "name": "sidebar-05",
     "type": "block",
+    "version": "0.7.0",
     "description": "Independently collapsible submenus"
   },
   {
     "name": "sidebar-06",
     "type": "block",
+    "version": "0.7.0",
     "description": "Submenus in dropdown menus"
   },
   {
     "name": "sidebar-07",
     "type": "block",
+    "version": "0.7.0",
     "description": "Collapsible icon rail with a workspace switcher"
   },
   {
     "name": "sidebar-08",
     "type": "block",
+    "version": "0.7.0",
     "description": "Inset sidebar with secondary navigation"
   },
   {
     "name": "sidebar-09",
     "type": "block",
+    "version": "0.7.0",
     "description": "Nested mail folders with search and unread filtering"
   },
   {
     "name": "sidebar-10",
     "type": "block",
+    "version": "0.7.0",
     "description": "Navigation actions inside a popover"
   },
   {
     "name": "sidebar-11",
     "type": "block",
+    "version": "0.7.0",
     "description": "Folders and files in an expandable tree"
   },
   {
     "name": "sidebar-12",
     "type": "block",
+    "version": "0.7.0",
     "description": "Calendar and selectable schedules"
   },
   {
     "name": "sidebar-13",
     "type": "block",
+    "version": "0.7.0",
     "description": "Settings dialog with sidebar navigation"
   },
   {
     "name": "sidebar-14",
     "type": "block",
+    "version": "0.7.0",
     "description": "Right-aligned sidebar"
   },
   {
     "name": "sidebar-15",
     "type": "block",
+    "version": "0.7.0",
     "description": "Left workspace and right schedule sidebars"
   },
   {
     "name": "sidebar-16",
     "type": "block",
+    "version": "0.7.0",
     "description": "Sticky header with filterable workspace pages"
   },
   {
     "name": "signup-01",
     "type": "block",
+    "version": "0.7.0",
     "description": "Signup with centered card"
   },
   {
     "name": "signup-02",
     "type": "block",
+    "version": "0.7.0",
     "description": "Signup with split cover"
   },
   {
     "name": "signup-03",
     "type": "block",
+    "version": "0.7.0",
     "description": "Signup with muted background"
   },
   {
     "name": "signup-04",
     "type": "block",
+    "version": "0.7.0",
     "description": "Signup with illustrated card"
   },
   {
     "name": "signup-05",
     "type": "block",
+    "version": "0.7.0",
     "description": "Signup with email and social providers"
   },
   {
     "name": "tables/users-table",
     "type": "block",
+    "version": "0.5.0",
     "description": "Users table with filter and row actions"
   },
   {
     "name": "v0-sidebar-16",
     "type": "block",
+    "version": "0.7.0",
     "description": "Inset sidebar with a site navigation menu"
   },
   {
     "name": "init",
     "type": "theme",
+    "version": "0.3.0",
     "description": "Expanded built-in base theme tokens for initialization"
   },
   {
     "name": "theme-brand-ocean",
     "type": "theme",
+    "version": "0.1.0",
     "description": "Brand-oriented ocean palette"
   },
   {
     "name": "theme-daylight",
     "type": "theme",
+    "version": "0.7.0",
     "description": "daylight palette with light and dark chart colors"
   },
   {
     "name": "theme-default",
     "type": "theme",
+    "version": "0.1.0",
     "description": "Default neutral theme tokens"
   },
   {
     "name": "theme-emerald",
     "type": "theme",
+    "version": "0.7.0",
     "description": "emerald palette with light and dark chart colors"
   },
   {
     "name": "theme-midnight",
     "type": "theme",
+    "version": "0.7.0",
     "description": "midnight palette with light and dark chart colors"
   },
   {
     "name": "theme-slate",
     "type": "theme",
+    "version": "0.1.0",
     "description": "Slate color palette"
   },
   {
     "name": "theme-stone",
     "type": "theme",
+    "version": "0.1.0",
     "description": "Stone color palette"
   },
   {
     "name": "theme-v4-amber",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Amber v4 accent palette"
   },
   {
     "name": "theme-v4-blue",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Blue v4 accent palette"
   },
   {
     "name": "theme-v4-cyan",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Cyan v4 accent palette"
   },
   {
     "name": "theme-v4-emerald",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Emerald v4 accent palette"
   },
   {
     "name": "theme-v4-fuchsia",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Fuchsia v4 accent palette"
   },
   {
     "name": "theme-v4-green",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Green v4 accent palette"
   },
   {
     "name": "theme-v4-indigo",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Indigo v4 accent palette"
   },
   {
     "name": "theme-v4-lime",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Lime v4 accent palette"
   },
   {
     "name": "theme-v4-mauve",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Mauve v4 base palette"
   },
   {
     "name": "theme-v4-mist",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Mist v4 base palette"
   },
   {
     "name": "theme-v4-neutral",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Neutral v4 base palette"
   },
   {
     "name": "theme-v4-olive",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Olive v4 base palette"
   },
   {
     "name": "theme-v4-orange",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Orange v4 accent palette"
   },
   {
     "name": "theme-v4-pink",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Pink v4 accent palette"
   },
   {
     "name": "theme-v4-purple",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Purple v4 accent palette"
   },
   {
     "name": "theme-v4-red",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Red v4 accent palette"
   },
   {
     "name": "theme-v4-rose",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Rose v4 accent palette"
   },
   {
     "name": "theme-v4-sky",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Sky v4 accent palette"
   },
   {
     "name": "theme-v4-stone",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Stone v4 base palette"
   },
   {
     "name": "theme-v4-taupe",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Taupe v4 base palette"
   },
   {
     "name": "theme-v4-teal",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Teal v4 accent palette"
   },
   {
     "name": "theme-v4-violet",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Violet v4 accent palette"
   },
   {
     "name": "theme-v4-yellow",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Yellow v4 accent palette"
   },
   {
     "name": "theme-v4-zinc",
     "type": "theme",
+    "version": "0.7.0",
     "description": "Zinc v4 base palette"
   },
   {
     "name": "theme-zinc",
     "type": "theme",
+    "version": "0.1.0",
     "description": "Zinc color palette"
   }
 ]

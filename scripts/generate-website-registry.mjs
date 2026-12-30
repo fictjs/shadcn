@@ -115,6 +115,7 @@ for (const [previewName, componentName] of previews) {
 const index = entries.map(entry => ({
   name: entry.name,
   type: entry.type,
+  version: entry.version,
   description: entry.description,
 }))
 fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')

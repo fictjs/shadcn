@@ -88,6 +88,7 @@ export async function loadRegistryCatalog(options: RegistrySourceOptions = {}): 
 
 interface RegistryDatasetOptions extends RegistrySourceOptions {
   requireFiles: boolean
+  names?: readonly string[]
 }
 
 export async function loadRegistryDataset(options: RegistryDatasetOptions): Promise<RegistryDataset> {
@@ -101,7 +102,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     }
   }
 
-  const entries = await fetchRemoteRegistryEntries(source, options.requireFiles)
+  const entries = await fetchRemoteRegistryEntries(source, options)
   return {
     source,
     components: toRegistryMap(entries.filter(entry => entry.type === 'ui-component')),
@@ -198,14 +199,14 @@ function resolveGraph(
   }
 }
 
-async function fetchRemoteRegistryEntries(source: string, requireFiles: boolean): Promise<RegistryEntry[]> {
+async function fetchRemoteRegistryEntries(source: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
   const candidates = resolveRegistryUrls(source)
   let lastError: RegistryFetchError | null = null
 
   for (let index = 0; index < candidates.length; index += 1) {
     const url = candidates[index]
     try {
-      return await fetchRemoteRegistryEntriesFromUrl(url, requireFiles)
+      return await fetchRemoteRegistryEntriesFromUrl(url, options)
     } catch (error) {
       const wrapped = toRegistryFetchError(url, error)
       lastError = wrapped
@@ -227,16 +228,15 @@ async function fetchRemoteRegistryEntries(source: string, requireFiles: boolean)
   )
 }
 
-async function fetchRemoteRegistryEntriesFromUrl(url: string, requireFiles: boolean): Promise<RegistryEntry[]> {
+async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
   const now = Date.now()
   const cached = remoteRegistryCache.get(url)
   const rawEntries =
     cached && cached.expiresAt > now ? cached.entries : await fetchAndCacheRemoteRegistryEntries(url)
 
-  const normalized = await normalizeRemoteEntries(rawEntries, {
-    requireFiles,
-    registryUrl: url,
-  })
+  const normalized = options.requireFiles
+    ? await loadRemoteItems(rawEntries, url, options.names)
+    : await normalizeRemoteEntries(rawEntries, { requireFiles: false, registryUrl: url })
 
   if (normalized.length === 0) {
     throw new RegistryFetchError('Remote registry payload did not contain valid entries.')
@@ -337,6 +337,61 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
   }
 
   throw new Error('Remote registry payload must provide an "entries" or "items" array.')
+}
+
+// A public index can contain just { name, type, description }. Fetch sibling
+// item manifests in dependency order without downloading unrelated examples.
+// Inline registries and catalogs with referenced source files work as before.
+async function loadRemoteItems(
+  entries: RemoteRegistryEntry[],
+  registryUrl: string,
+  names?: readonly string[],
+): Promise<RegistryEntry[]> {
+  const catalog = await normalizeRemoteEntries(entries, { requireFiles: false, registryUrl })
+  const byName = new Map<string, RemoteRegistryEntry[]>()
+  for (const entry of entries) {
+    const name = normalizeString(entry?.name)
+    if (!name || !normalizeRemoteEntryType(entry.type)) continue
+    const group = byName.get(name) ?? []
+    group.push(entry)
+    byName.set(name, group)
+  }
+
+  const requested = new Set(names ?? byName.keys())
+  const loaded = new Map<string, RegistryEntry>()
+  const seen = new Set<string>()
+  while (requested.size) {
+    const batch = [...requested].flatMap(name => byName.get(name) ?? [])
+    for (const name of requested) seen.add(name)
+    requested.clear()
+    const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
+      const name = normalizeString(entry.name)!
+      let item = entry
+      if (entry.files === undefined) {
+        if (!/^[\w-]+(?:\.[\w-]+)*(?:\/[\w-]+(?:\.[\w-]+)*)*$/.test(name)) {
+          throw new Error(`Invalid registry item name "${name}".`)
+        }
+        const raw = await readRemoteRegistryFile(`${name}.json`, registryUrl)
+        const detail = JSON.parse(raw) as RemoteRegistryEntry
+        if (detail?.name !== name || normalizeRemoteEntryType(detail.type) !== normalizeRemoteEntryType(entry.type)) {
+          throw new Error(`Registry item "${name}" does not match its index entry.`)
+        }
+        item = { ...entry, ...detail }
+      }
+      const result = await normalizeRemoteEntry(item, { requireFiles: true, registryUrl })
+      if (!result) throw new Error(`Registry item "${name}" has no usable files.`)
+      return result
+    })
+    for (const item of items) {
+      loaded.set(`${item.type}:${item.name}`, item)
+      for (const dependency of item.registryDependencies) {
+        if (!byName.has(dependency)) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
+        if (!seen.has(dependency)) requested.add(dependency)
+      }
+    }
+  }
+  // Preserve the full catalog for unknown-item diagnostics and kind resolution.
+  return catalog.map(item => loaded.get(`${item.type}:${item.name}`) ?? item)
 }
 
 async function normalizeRemoteEntries(
@@ -559,6 +614,7 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
   if (
     normalized === 'ui-component' ||
     normalized === 'component' ||
+    normalized === 'registry:component' ||
     normalized === 'registry:ui' ||
     normalized === 'registry:hook' ||
     normalized === 'registry:lib' ||

@@ -36,6 +36,7 @@ export async function runBlocksInstall(options: BlockInstallOptions): Promise<Ad
     cwd: projectRoot,
     registry: config.registry,
     requireFiles: true,
+    names: options.blocks,
   })
   const entries = resolveBlockGraph(registry, options.blocks)
   const componentDependencies = blockComponentNames(registry, entries)

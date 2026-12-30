@@ -34,6 +34,7 @@ export async function runThemeApply(options: ThemeApplyOptions): Promise<AddResu
     cwd: projectRoot,
     registry: config.registry,
     requireFiles: true,
+    names: options.themes,
   })
 
   const context = createTemplateContext(config)

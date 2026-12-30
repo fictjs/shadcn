@@ -34,6 +34,7 @@ export async function runAdd(options: AddOptions): Promise<AddResult> {
     cwd: projectRoot,
     registry: config.registry,
     requireFiles: true,
+    names: options.components,
   })
   const resolved = resolveComponentGraph(registry, options.components)
   const context = createTemplateContext(config)

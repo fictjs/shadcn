@@ -35,6 +35,54 @@ describe('remote registry support', () => {
     }
   })
 
+  it('loads only the requested website manifests and follows newly discovered dependencies', async () => {
+    const calls: string[] = []
+    const { registryUrl } = await startCustomRegistryServer(servers, (request, response) => {
+      const filename = request.url!.slice('/registry/'.length)
+      calls.push(filename)
+      if (!['index.json', 'select.json', 'direction.json'].includes(filename)) {
+        response.writeHead(404)
+        response.end()
+        return
+      }
+      void readFile(path.resolve('apps/v4/public/r/fict', filename)).then(
+        json => response.end(json),
+        () => { response.writeHead(404); response.end() },
+      )
+    })
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-index-'))
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: registryUrl }))
+    expect(await runListFromRegistry({ cwd })).toContain('select')
+    expect(calls).toEqual(['index.json'])
+    const result = await runAdd({ cwd, components: ['select'], skipInstall: true })
+    expect(result.added).toEqual(['direction', 'select'])
+    const lock = JSON.parse(await readFile(path.join(cwd, LOCK_FILE), 'utf8'))
+    expect(lock.components.select.version).toBe('0.7.0')
+    const target = path.join(cwd, 'src/components/ui/select.tsx')
+    const contents = await readFile(target, 'utf8')
+    expect(contents).toContain('export function Select(')
+    expect((await runDiff({ cwd })).changed).toEqual([])
+    await writeFile(target, 'local edit')
+    expect((await runDiff({ cwd })).changed).toEqual(['select'])
+    await runUpdate({ cwd, force: true, skipInstall: true })
+    expect(await readFile(target, 'utf8')).toBe(contents)
+    expect(calls).toEqual(['index.json', 'select.json', 'direction.json'])
+  })
+
+  it('rejects a mismatched item before writing any of its files', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-mismatch-'))
+    const registry = pathToFileURL(path.join(cwd, 'index.json')).href
+    await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry }))
+    await writeFile(path.join(cwd, 'package.json'), '{}')
+    await writeFile(path.join(cwd, 'index.json'), JSON.stringify([{ name: 'badge', type: 'registry:ui' }]))
+    await writeFile(path.join(cwd, 'badge.json'), JSON.stringify({
+      name: 'button', type: 'registry:ui', files: [{ path: 'button.tsx', content: 'button' }],
+    }))
+    await expect(runAdd({ cwd, components: ['badge'], skipInstall: true })).rejects.toThrow('does not match')
+    await expect(readFile(path.join(cwd, 'button.tsx'))).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('lists remote entries from an index endpoint', async () => {
     const { registryUrl } = await startRegistryServer(servers, [
       {

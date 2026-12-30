@@ -21,12 +21,15 @@ export async function runDiff(options: DiffOptions = {}): Promise<DiffResult> {
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
   const config = await loadConfig(projectRoot)
+  const lock = await loadLock(projectRoot)
   const registry = await loadRegistryDataset({
     cwd: projectRoot,
     registry: config.registry,
     requireFiles: true,
+    names: options.components?.length ? options.components : [
+      ...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes),
+    ],
   })
-  const lock = await loadLock(projectRoot)
 
   const targets = resolveTargetEntries(lock, options.components, registry)
 
