@@ -70,9 +70,9 @@ function useSelection() {
 }
 type ContentProps = Omit<Parameters<typeof ${menu}Primitive.Content>[0], 'side'> & { side?: SideProp }
 type SubContentProps = Parameters<typeof ${menu}Primitive.SubContent>[0]
-const SubInput = createContext<{ keyboard: boolean } | null>(null)
+const SubInput = createContext<{ keyboard: boolean; panel: WeakRef<HTMLElement> | null } | null>(null)
 export function ${menu}Sub(props: Parameters<typeof ${menu}Primitive.Sub>[0]) {
-  const input = { keyboard: false }
+  const input = { keyboard: false, panel: null }
   return (
     <SubInput.Provider value={input}>
       <${menu}Primitive.Sub data-slot='${slot}-sub' {...props} />
@@ -82,8 +82,7 @@ export function ${menu}Sub(props: Parameters<typeof ${menu}Primitive.Sub>[0]) {
 
 // The primitive retries initial focus on a timer. Focus once to avoid
 // undoing the first arrow key, without taking focus on pointer-opened branches.
-function focusMenu(event: Event) {
-  const panel = event.currentTarget
+function focusMenu(event: Event, panel = event.currentTarget) {
   if (event.defaultPrevented || !(panel instanceof HTMLElement)) return
   const first = Array.from(panel.querySelectorAll<HTMLElement>(
     '[data-menu-item]:not([data-disabled]):not([disabled]):not([aria-disabled="true"]):not([hidden])',
@@ -145,6 +144,7 @@ export function ${menu}SubContent(props: Omit<SubContentProps, 'side'> & PortalO
         <SubSurface {...rest} side={resolveSide(props.side, direction())} data-menu-ancestors={ancestors.join(' ')} {...events}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
+            if (input && event.currentTarget instanceof HTMLElement) input.panel = new WeakRef(event.currentTarget)
             if (input?.keyboard) {
               input.keyboard = false
               focusMenu(event)
@@ -170,9 +170,16 @@ function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
       class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'ps-8', 'cn-${slot}-sub-trigger', className)}
       onKeyDown={event => {
         onKeyDown?.(event)
-        if (input) input.keyboard = !event.defaultPrevented && (
-          event.key === 'Enter' || event.key === ' ' || event.key === (direction() === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
-        )
+        if (!input || event.defaultPrevented) return
+        const openKey = direction() === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+        input.keyboard = event.key === 'Enter' || event.key === ' ' || event.key === openKey
+        // Hover may already have mounted the panel, so no new focus event
+        // will run when the user switches from pointer to keyboard.
+        const panel = input.panel?.deref()
+        if (input.keyboard && panel?.isConnected && event.currentTarget.getAttribute('aria-expanded') === 'true') {
+          input.keyboard = false
+          focusMenu(event, panel)
+        }
       }}
       onPointerMove={event => {
         if (input) input.keyboard = false

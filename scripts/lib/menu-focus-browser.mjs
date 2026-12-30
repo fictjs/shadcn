@@ -43,6 +43,17 @@ export async function checkMenuFocus(page, mount) {
     await expect(nested).toBeFocused()
     await page.keyboard.press('ArrowLeft')
     await expect(branch).toBeFocused()
-    await page.keyboard.press('Escape')
+    await branch.hover()
+    await expect(nested).toBeVisible()
+    await expect(branch).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(nested).toBeFocused()
+    await nested.hover()
+    const first = page.getByRole('menuitem', { name: 'Cancel' })
+    await expect(first).toBeVisible()
+    await expect(nested).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(first).toBeFocused()
+    for (let depth = 0; depth < 3; depth++) await page.keyboard.press('Escape')
   }
 }
