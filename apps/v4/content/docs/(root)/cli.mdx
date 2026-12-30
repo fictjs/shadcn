@@ -51,6 +51,8 @@ fictcn apply mira --only theme
 fictcn migrate --list
 ```
 
+`fictcn preset info` and `fictcn preset current` are aliases for `fictcn preset resolve`.
+
 Use [Theming](/docs/theming) to adjust an existing design. `migrate` supports the Fict primitive imports, class utility, icons, base color and [RTL](/docs/rtl). Check `fictcn eject --dry-run` to see whether a project imports the CLI's Tailwind CSS. Ejecting inlines that stylesheet and can remove the CLI dependency. Use `--keep-dependency` if another script or import still needs the package.
 
 Use `--no-css-variables` with `init` or `apply` to generate inline color utilities. Use `--css-variables` to restore semantic color classes. See [Theming](/docs/theming) for the effect on existing components.

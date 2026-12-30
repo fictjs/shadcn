@@ -31,7 +31,7 @@ export function registerPreset(program: Command) {
   preset.command('open <preset>').description('Open a preset in the browser')
     .action(openPreset)
   preset.command('resolve').description('Resolve the current project settings into a share code')
-    .alias('current')
+    .aliases(['info', 'current'])
     .option('--json', 'Output as JSON')
     .action(async options => report(await resolveProjectPreset(program.opts().cwd), options.json))
 }

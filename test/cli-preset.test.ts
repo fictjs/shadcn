@@ -36,6 +36,15 @@ describe('preset CLI', () => {
       await writeFile(config, JSON.stringify(original))
       const report = await resolveProjectPreset(cwd)
       expect(report?.derived).toEqual([])
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+      try {
+        for (const command of ['resolve', 'info', 'current']) {
+          await main(['node', 'fictcn', 'preset', command, '--cwd', cwd, '--json'])
+          expect(JSON.parse(log.mock.calls.at(-1)![0])).toEqual(report)
+        }
+      } finally {
+        log.mockRestore()
+      }
       expect(configureDesign({ style: 'mira' }, { preset: report!.url })).toEqual(original)
       expect(configureDesign({ style: 'mira' }, { preset: report!.url, rtl: false }).design?.rtl).toBe(false)
       await writeFile(config, JSON.stringify({ style: 'mira', design: { radius: 'small' } }))
