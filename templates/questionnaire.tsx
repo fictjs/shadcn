@@ -85,11 +85,13 @@ export function QuestionnaireChoiceDescription(props: JSX.IntrinsicElements['spa
 export function QuestionnaireInput(props: Parameters<typeof Primitive.Input>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <Primitive.Input
-      data-slot='questionnaire-input'
-      class={cn('h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive disabled:opacity-50', className)}
-      {...rest}
-    />
+    <div data-slot='questionnaire-input-wrapper' class='group/questionnaire-input relative min-w-0'>
+      <Primitive.Input
+        data-slot='questionnaire-input'
+        class={cn('h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive disabled:opacity-50', className)}
+        {...rest}
+      />
+    </div>
   )
 }
 
@@ -165,14 +167,34 @@ export function QuestionnaireChoice(props: Parameters<typeof Primitive.Choice>[0
     <Primitive.Choice
       data-slot='questionnaire-choice'
       class={cn(
-        'relative flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 text-start transition-colors',
+        'group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 text-start transition-colors',
         'hover:bg-muted/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring data-[checked]:border-primary data-[checked]:bg-muted',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,
       )}
       {...rest}
     >
-      <Primitive.ChoiceInput data-slot='questionnaire-choice-input' class='mt-0.5 size-4 shrink-0 accent-primary' />
+      <Primitive.ChoiceInput
+        data-slot='questionnaire-choice-input'
+        class='absolute start-3 top-3.5 z-10 size-4 cursor-pointer opacity-0'
+      />
+      <span
+        data-slot='questionnaire-choice-indicator'
+        aria-hidden='true'
+        class='pointer-events-none mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input group-data-[type=radio]/questionnaire-choice:rounded-full group-data-[checked]/questionnaire-choice:border-primary group-data-[checked]/questionnaire-choice:bg-primary group-data-[checked]/questionnaire-choice:text-primary-foreground'
+      >
+        <span
+          data-slot='questionnaire-choice-indicator-dot'
+          class='hidden size-1.5 rounded-full bg-current group-data-[type=radio]/questionnaire-choice:group-data-[checked]/questionnaire-choice:block'
+        />
+        <svg
+          data-slot='questionnaire-choice-indicator-check'
+          class='hidden size-3.5 group-data-[type=checkbox]/questionnaire-choice:group-data-[checked]/questionnaire-choice:block'
+          viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'
+        >
+          <path d='m5 12 4 4L19 6' />
+        </svg>
+      </span>
       <Primitive.ChoiceLabel data-slot='questionnaire-choice-label' class='flex flex-1 flex-col text-sm font-medium'>
         {children}
       </Primitive.ChoiceLabel>
