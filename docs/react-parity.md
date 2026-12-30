@@ -24,6 +24,12 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 
 The [chart package](../packages/charts/README.md) renders SVG from Fict data. The interactive area, line and bar charts use daily samples from April through June 2024. The area picker includes both ends of the selected range. Changing the month in the pie chart updates its center value. Selecting a slice with the keyboard updates the month picker too. Tests mount the 70 chart blocks individually, then exercise the controls together.
 
+Install `dashboard-01` with `fictcn blocks add dashboard-01`. Its four files contain the layout, analytics, reports and sample data. The report table supports editing targets, limits and reviewers, reordering sections by pointer or keyboard, and managing document shortcuts. Edits last until the block unmounts. As in the reference, Outline contains the table and the other three report views contain empty panels.
+
+`Dashboard01Block` accepts an optional `avatar` URL and shows the initials CN as a fallback. Supply `onAction(action, document?)` to handle the account menu, Inbox, Word Assistant and Share. The local example displays a notice when no handler is provided. Sharing passes the document name as the second argument.
+
+The comparison checks the values and order of all 68 report rows, 91 daily samples, six monthly samples and 100 task rows in the installable blocks. Refreshing the reference also checks the dashboard data against the featured application and all four dashboard registry sources.
+
 The [Fict index](../apps/v4/public/r/index.json) includes additional Fict-specific items. The counts in [the inventory](../README.md#built-in-registry) cover that whole catalog. An installed example can bring in several other entries. The website's featured example pages also reuse installable blocks.
 
 ## Using the equivalents
