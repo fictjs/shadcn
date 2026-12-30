@@ -7,7 +7,7 @@ import {
   TraceLine,
   TraceTitle,
 } from '@/components/ui/trace'
-import { ArrowUpRightIcon, CircleCheckIcon, SearchIcon } from '@/lib/example-icons'
+import { CircleCheckIcon, FileSearchIcon, FileTextIcon, SearchIcon } from '@/lib/example-icons'
 
 export default function TaskBasicExample() {
   return (
@@ -32,16 +32,16 @@ export default function TaskBasicExample() {
             <a class="hover:underline" href="https://github.com/fictjs/shadcn" target="_blank" rel="noreferrer">
               <TraceLine>
                 <TraceIcon>
-                  <ArrowUpRightIcon />
+                  <FileTextIcon />
                 </TraceIcon>
                 <TraceTitle>Reviewed the repository</TraceTitle>
               </TraceLine>
             </a>
             <TraceLine>
               <TraceIcon>
-                <CircleCheckIcon />
+                <FileSearchIcon />
               </TraceIcon>
-              <TraceTitle>Found 3 imports</TraceTitle>
+              <TraceTitle>Scanned 52 files</TraceTitle>
             </TraceLine>
           </Trace>
         </TraceCollapsibleContent>

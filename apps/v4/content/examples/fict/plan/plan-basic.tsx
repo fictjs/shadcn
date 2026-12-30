@@ -1,4 +1,3 @@
-import { Spinner } from '@/components/ui/spinner'
 import {
   Trace,
   TraceCollapsible,
@@ -8,7 +7,7 @@ import {
   TraceLine,
   TraceTitle,
 } from '@/components/ui/trace'
-import { Circle, CircleCheckIcon, RouteIcon } from '@/lib/example-icons'
+import { Circle, CircleCheckIcon, CircleDotIcon, RouteIcon } from '@/lib/example-icons'
 
 export default function PlanBasicExample() {
   return (
@@ -38,7 +37,7 @@ export default function PlanBasicExample() {
             </TraceLine>
             <TraceLine status="running">
               <TraceIcon>
-                <Spinner />
+                <CircleDotIcon />
               </TraceIcon>
               <TraceTitle>Verify contrast</TraceTitle>
             </TraceLine>

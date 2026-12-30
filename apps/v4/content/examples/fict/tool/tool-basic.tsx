@@ -8,7 +8,7 @@ import {
   TraceLine,
   TraceTitle,
 } from '@/components/ui/trace'
-import { FileTextIcon } from '@/lib/example-icons'
+import { TerminalIcon } from '@/lib/example-icons'
 
 export default function ToolBasicExample() {
   return (
@@ -17,7 +17,7 @@ export default function ToolBasicExample() {
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
-              <FileTextIcon />
+              <TerminalIcon />
             </TraceIcon>
             <TraceTitle>Read project</TraceTitle>
           </TraceLine>
