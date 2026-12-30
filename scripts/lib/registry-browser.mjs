@@ -1,3 +1,4 @@
+import { checkGalleryChart } from './gallery-chart-browser.mjs'
 import { checkGalleryCode } from './gallery-code-browser.mjs'
 import { checkGalleryTrace } from './gallery-trace-browser.mjs'
 import { checkGalleryChat } from './gallery-chat-browser.mjs'
@@ -155,6 +156,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGalleryChart(page, mount)
     await checkGalleryCode(page, mount)
     await checkGalleryTrace(page, mount)
     await checkGalleryChat(page, mount)
