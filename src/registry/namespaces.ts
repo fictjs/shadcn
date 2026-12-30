@@ -29,7 +29,7 @@ export async function fetchNamespace(
   } else {
     // Never forward a configured private header to a redirect or cache one
     // caller's credentials and response for another caller.
-    if (!request.headers.has('accept')) request.headers.set('accept', 'application/json')
+    request.headers.accept ??= 'application/json'
     const response = await fetch(url, {
       headers: request.headers, redirect: 'error', signal: AbortSignal.timeout(timeout),
     }).catch(() => { throw failed('network error') })

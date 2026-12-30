@@ -34,7 +34,7 @@ it('parses nested item names and substitutes the selected style and environment 
   expect(() => resolveRegistryRequest(config, 'news', 'nova', {})).toThrow('Missing registry environment variable TOKEN')
   const request = resolveRegistryRequest(config, 'cards/news', 'nova', { TOKEN: 'hello&x=1' })
   expect(request.url).toBe('https://example.org/nova/cards/news.json?key=hello%26x%3D1&language=a+%26+b')
-  expect(request.headers.get('authorization')).toBe('Bearer hello&x=1')
+  expect(request.headers.authorization).toBe('Bearer hello&x=1')
   expect(() => resolveRegistryRequest(config, 'news', 'nova', { TOKEN: '\nsecret' + '\rx' })).toThrow('Invalid registry')
 })
 

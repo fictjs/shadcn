@@ -47,8 +47,8 @@ export type RegistryConfig = z.infer<typeof registryConfigSchema>
 export type RegistryConfigItem = z.infer<typeof registryConfigItemSchema>
 
 export function resolveRegistryRequest(
-  item: RegistryConfigItem, name: string, style: string, env: NodeJS.ProcessEnv = process.env,
-) {
+  item: RegistryConfigItem, name: string, style: string, env: Record<string, string | undefined> = process.env,
+): { url: string; headers: Record<string, string> } {
   const input = registryConfigItemSchema.parse(item)
   const { url, params, headers } = typeof input === 'string' ? { url: input } : input
   if (!isRegistryItemName(name) || !/^[\w-]+$/.test(style)) throw new Error('Invalid registry item or style.')
@@ -73,5 +73,7 @@ export function resolveRegistryRequest(
       throw new Error('Invalid registry request header.')
     }
   }
-  return { url: location.href, headers: result }
+  const normalized: Record<string, string> = Object.create(null)
+  result.forEach((value, key) => { normalized[key] = value })
+  return { url: location.href, headers: normalized }
 }
