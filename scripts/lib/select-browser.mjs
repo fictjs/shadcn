@@ -15,6 +15,8 @@ export async function checkSelect(page, mount, example) {
   await expect(panel).toHaveAttribute('data-side', 'bottom')
   await expect(input).toBeVisible()
   await expect(input).toBeFocused()
+  await expect(page.locator('[data-slot=select-input-wrapper] [data-slot=select-input]')).toBeVisible()
+  await expect(page.locator('[data-slot=select-item-indicator]')).toHaveCount(1)
   await expect(down).toBeVisible()
   await down.click()
   await expect.poll(() => list.evaluate(node => node.scrollTop)).toBeGreaterThan(0)

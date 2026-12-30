@@ -18,6 +18,7 @@ export async function checkSelectMultiple(page, mount, example) {
   await expect(option('Indigo')).toBeFocused()
   await page.keyboard.press('Space')
   await expect(option('Indigo')).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('[data-slot=select-item-indicator]')).toHaveCount(2)
   await expect(option('Scarlet')).toHaveAttribute('aria-selected', 'true')
   await page.keyboard.press('Escape')
   await expect(colors).toBeFocused()

@@ -81,7 +81,7 @@ function SingleSelect(props: SelectProps) {
   }
   return (
     <DisplayContext.Provider value={display}>
-      <SelectPrimitive.Root onValueChange={change} {...rest} />
+      <SelectPrimitive.Root data-slot='select' onValueChange={change} {...rest} />
     </DisplayContext.Provider>
   )
 }
@@ -146,7 +146,7 @@ function MultipleSelect(props: MultipleProps) {
   onDestroy(() => model.bind(null))
   return (
     <DisplayContext.Provider value={model.display}>
-      <SelectPrimitive.Root {...rest}>
+      <SelectPrimitive.Root data-slot='select' {...rest}>
         {children}
       </SelectPrimitive.Root>
       <select
@@ -351,37 +351,39 @@ export function SelectInput(props: JSX.IntrinsicElements['input']) {
   const { class: classProp, className = classProp, onInput, onKeyDown, ref, autoFocus = true, ...rest } = props
   onDestroy(() => viewport?.search(''))
   return (
-    <input
-      type='search'
-      aria-label='Search options'
-      placeholder='Search…'
-      data-slot='select-input'
-      class={cn('h-9 w-full shrink-0 border-b bg-transparent px-3 text-sm outline-none', className)}
-      ref={node => {
-        if (viewport && autoFocus) viewport.searchInput.current = node
-        if (node) viewport?.search(searchText(node.value))
-        if (typeof ref === 'function') ref(node)
-        else if (ref) ref.current = node
-      }}
-      onInput={event => {
-        onInput?.(event)
-        if (!event.defaultPrevented) viewport?.search(searchText(event.currentTarget.value))
-      }}
-      onKeyDown={event => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented || event.key === 'Escape' || event.key === 'Tab' || event.isComposing) return
-        event.stopPropagation()
-        const options = viewport?.options() ?? []
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-          event.preventDefault()
-          options.at(event.key === 'ArrowDown' ? 0 : -1)?.focus()
-        } else if (event.key === 'Enter') {
-          event.preventDefault()
-          options[0]?.click()
-        }
-      }}
-      {...rest}
-    />
+    <div data-slot='select-input-wrapper' class='min-w-0 shrink-0'>
+      <input
+        type='search'
+        aria-label='Search options'
+        placeholder='Search…'
+        data-slot='select-input'
+        class={cn('h-9 w-full shrink-0 border-b bg-transparent px-3 text-sm outline-none', className)}
+        ref={node => {
+          if (viewport && autoFocus) viewport.searchInput.current = node
+          if (node) viewport?.search(searchText(node.value))
+          if (typeof ref === 'function') ref(node)
+          else if (ref) ref.current = node
+        }}
+        onInput={event => {
+          onInput?.(event)
+          if (!event.defaultPrevented) viewport?.search(searchText(event.currentTarget.value))
+        }}
+        onKeyDown={event => {
+          onKeyDown?.(event)
+          if (event.defaultPrevented || event.key === 'Escape' || event.key === 'Tab' || event.isComposing) return
+          event.stopPropagation()
+          const options = viewport?.options() ?? []
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            options.at(event.key === 'ArrowDown' ? 0 : -1)?.focus()
+          } else if (event.key === 'Enter') {
+            event.preventDefault()
+            options[0]?.click()
+          }
+        }}
+        {...rest}
+      />
+    </div>
   )
 }
 
@@ -493,7 +495,7 @@ export function SelectItem(props: ItemProps) {
         <div data-slot="select-item" class={styles} hidden={!matches()}
           data-state={selected() ? 'checked' : 'unchecked'} aria-selected={selected() ? 'true' : 'false'}>
           <span>{children}</span>
-          {selected() && <span class="absolute end-2" aria-hidden="true">✓</span>}
+          {selected() && <span data-slot="select-item-indicator" class="absolute end-2" aria-hidden="true">✓</span>}
         </div>
       </SelectPrimitive.Item>
     )
@@ -509,7 +511,7 @@ export function SelectItem(props: ItemProps) {
       {...rest}
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator class='absolute end-2' aria-hidden='true'>✓</SelectPrimitive.ItemIndicator>
+      <SelectPrimitive.ItemIndicator data-slot='select-item-indicator' class='absolute end-2' aria-hidden='true'>✓</SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
 }
