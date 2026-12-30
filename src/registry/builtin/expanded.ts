@@ -227,7 +227,7 @@ export function EmptyHeader(props: DivProps) {
 
 export function EmptyMedia(props: DivProps & { variant?: 'default' | 'icon' }) {
   const { class: classProp, className = classProp, variant = 'default', ...rest } = props
-  return <div data-slot='empty-media' data-variant={variant} class={cn('cn-empty-media mb-2 flex shrink-0 items-center justify-center', variant === 'icon' && 'size-10 rounded-lg bg-muted text-foreground [&_svg]:size-5', className)} {...rest} />
+  return <div data-slot='empty-icon' data-variant={variant} class={cn('cn-empty-media mb-2 flex shrink-0 items-center justify-center', variant === 'icon' && 'size-10 rounded-lg bg-muted text-foreground [&_svg]:size-5', className)} {...rest} />
 }
 
 export function EmptyTitle(props: HeadingProps) {

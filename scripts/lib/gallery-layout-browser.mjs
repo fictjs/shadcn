@@ -3,6 +3,8 @@ import { expect } from '@playwright/test'
 export async function checkGalleryLayout(page, mount) {
   await mount('aspect-ratio-demo')
   await expect(page.locator('[data-slot="aspect-ratio"] img')).toHaveCount(1)
+  await mount('empty-icon')
+  await expect(page.locator('[data-slot=empty-icon][data-variant=icon] svg')).toBeVisible()
   await mount('tabs-vertical')
   const tabs = page.getByRole('tab')
   await expect(page.getByRole('tablist')).toHaveCSS('flex-direction', 'column')
