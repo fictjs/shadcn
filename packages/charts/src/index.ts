@@ -115,6 +115,8 @@ function makeChart(props: ChartPlotProps, id: string) {
   })
   const layout = () => buildPlot(options())
   const active = createSignal<Group | null>(null)
+  // Rove within the existing SVG without rebuilding the plot on every key.
+  const keyboard = { index: 0 }
   const interaction = untrack(() => props.interaction)
   if (interaction) onDestroy(interaction.connect(layout))
 
@@ -156,9 +158,58 @@ function makeChart(props: ChartPlotProps, id: string) {
   function graphic() {
     const data = rows()
     const plot = layout()
+    const focusable = interaction || props.tooltip || props.onSelect || props.onActiveChange
+    if (keyboard.index >= plot.groups.length) keyboard.index = 0
     const sideways = props.type === 'bar' && props.horizontal
     const reversed = props.reversed && (props.type === 'bar' || props.type === 'line' || props.type === 'area')
     const dots = props.dots
+    // SVG focus listeners alone can add static points to the browser's Tab order.
+    function pointEvents(group: Group, index: number) {
+      return {
+        tabIndex: keyboard.index === index ? 0 : -1,
+        // Scrolling to a focused point can fire pointerenter on a different
+        // point under a stationary mouse. Only take over on actual input.
+        onPointerMove: () => highlight(group),
+        onPointerDown: () => highlight(group),
+        onPointerLeave(event: PointerEvent) {
+          const node = event.currentTarget as SVGGElement
+          if (node.ownerDocument.activeElement !== node && untrack(active)?.datum.index === group.datum.index) {
+            highlight(null)
+          }
+        },
+        onFocus(event: FocusEvent) {
+          const point = event.currentTarget as SVGGElement
+          if (point.tabIndex !== 0) {
+            const previous = point.parentElement?.querySelector<SVGGElement>('[data-chart-point][tabindex="0"]')
+            if (previous) previous.tabIndex = -1
+            point.tabIndex = 0
+          }
+          keyboard.index = index
+          highlight(group)
+        },
+        onBlur: () => highlight(null),
+        onClick: () => props.onSelect?.(group.datum),
+        onKeyDown(event: KeyboardEvent) {
+          if (event.key === 'Escape') highlight(null)
+          else if (props.onSelect && (event.key === ' ' || event.key === 'Enter')) {
+            event.preventDefault()
+            props.onSelect(group.datum)
+          } else if (event.key === 'Home' || event.key === 'End' ||
+            event.key === 'ArrowLeft' || event.key === 'ArrowRight' ||
+            (sideways && (event.key === 'ArrowUp' || event.key === 'ArrowDown'))) {
+            event.preventDefault()
+            const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+            const delta = forward !== !!reversed ? 1 : -1
+            const points = (event.currentTarget as SVGGElement).parentElement?.querySelectorAll<SVGGElement>('[data-chart-point]')
+            if (!points?.length) return
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? points.length - 1
+              : (index + delta + points.length) % points.length
+            points[next]?.focus()
+          }
+        },
+      }
+    }
+
     const marks = (values: Mark[], datum?: ChartDatum) => values.map((mark, index) => {
       if (typeof dots !== 'function' || !datum || mark.dotSeries === undefined) return draw(mark, index, id)
       const seriesIndex = mark.dotSeries
@@ -192,34 +243,7 @@ function makeChart(props: ChartPlotProps, id: string) {
           'data-chart-point': group.datum.index,
           'aria-label': description(group.datum),
           role: props.onSelect ? 'button' : 'img',
-          tabIndex: interaction || props.tooltip || props.onSelect || props.onActiveChange ? 0 : undefined,
-          // Scrolling to a focused point can fire pointerenter on a different
-          // point under a stationary mouse. Only take over on actual input.
-          onPointerMove: () => highlight(group),
-          onPointerDown: () => highlight(group),
-          onPointerLeave(event: PointerEvent) {
-            const node = event.currentTarget as SVGGElement
-            if (node.ownerDocument.activeElement !== node && untrack(active)?.datum.index === group.datum.index) {
-              highlight(null)
-            }
-          },
-          onFocus: () => highlight(group),
-          onBlur: () => highlight(null),
-          onClick: () => props.onSelect?.(group.datum),
-          onKeyDown(event: KeyboardEvent) {
-            if (event.key === 'Escape') highlight(null)
-            else if (props.onSelect && (event.key === ' ' || event.key === 'Enter')) {
-              event.preventDefault()
-              props.onSelect(group.datum)
-            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' ||
-              (sideways && (event.key === 'ArrowUp' || event.key === 'ArrowDown'))) {
-              event.preventDefault()
-              const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown'
-              const delta = forward !== !!reversed ? 1 : -1
-              const points = (event.currentTarget as SVGGElement).parentElement?.querySelectorAll<SVGGElement>('[data-chart-point]')
-              points?.[(index + delta + points.length) % points.length]?.focus()
-            }
-          },
+          ...(focusable ? pointEvents(group, index) : {}),
           children: marks(group.marks, group.datum),
         }, group.datum.index)),
         jsx('g', { children: marks(plot.foreground) }, 'foreground'),

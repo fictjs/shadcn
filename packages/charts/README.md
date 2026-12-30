@@ -66,8 +66,11 @@ the values. Use `gridFill` for a track as thick as the ring. Angles start at
 the top and increase clockwise. Labels follow the starting angle.
 
 Pass a function to `tooltip` for custom content. Pointer hover or focus activates
-a datum. The arrow keys change points, Escape dismisses the tooltip, and Enter
-or Space calls `onSelect` when supplied. Use `buildPlot(options)` for standalone
+a datum. Tab enters an interactive plot at the last focused point and leaves it
+in one step. Left and Right follow the plotted order, including reversed axes.
+Horizontal bars also accept Up and Down. Home and End move to the first and
+last data points. Escape dismisses the tooltip. Enter or Space calls `onSelect`
+when supplied. Use `buildPlot(options)` for standalone
 geometry with the same viewBox dimensions as the renderer.
 
 To coordinate a separate tooltip with a plot, create a controller with
