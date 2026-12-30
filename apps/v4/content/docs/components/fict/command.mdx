@@ -109,3 +109,4 @@ export default function CommandExample() {
 - Use `value` and `keywords` for matching and `onSelect` to handle activation. `disabled` items are skipped during keyboard navigation.
 - For a modal palette use `CommandDialog` with a title and a description.
 - `CommandList` accepts `renderEmptyState={empty}` to show a message only while no options match. Define `const empty = () => <CommandEmpty>No matches</CommandEmpty>` outside the list.
+- Use `isDisabled` or `disabled` on `CommandItem` to keep a result visible while excluding it from keyboard, pointer and native button activation.

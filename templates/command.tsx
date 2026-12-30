@@ -12,6 +12,7 @@ type Button = JSX.IntrinsicElements['button']
 type Input = JSX.IntrinsicElements['input']
 type CommandProps = Omit<Div, 'value'> & CommandOptions & { label?: string; vimBindings?: boolean }
 type ItemProps = Omit<Button, 'onSelect' | 'value'> & {
+  isDisabled?: boolean
   value?: string
   textValue?: string
   keywords?: string[]
@@ -221,7 +222,7 @@ export function CommandItem(props: ItemProps) {
   const close = useContext(DialogContext)
   const group = useContext(GroupContext)
   const generated = useId()
-  const { class: classProp, className = classProp, children, value, textValue, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, ...rest } = props
+  const { class: classProp, className = classProp, children, value, textValue, keywords, id, keepOpen, forceMount, onSelect, onClick, style, onPointerMove, disabled, isDisabled, ...rest } = props
   const model = scope.model
   const record: CommandRecord = {
     id: untrack(() => id ?? generated()),
@@ -229,7 +230,7 @@ export function CommandItem(props: ItemProps) {
     value: () => props.value ?? props.textValue ?? textContent(props.children).trim(),
     label: () => props.textValue ?? textContent(props.children).trim(),
     keywords: () => props.keywords ?? [],
-    disabled: () => !!props.disabled,
+    disabled: () => !!(props.disabled ?? props.isDisabled),
     forceMount,
   }
   const unregister = untrack(() => model.register(record))
@@ -238,7 +239,7 @@ export function CommandItem(props: ItemProps) {
   return model.visible(record) ? (
     <button type="button" role="option" tabIndex={-1} id={record.id} aria-selected={active()}
       data-slot="command-item" data-value={record.value()} data-state={active() ? 'selected' : 'idle'}
-      aria-disabled={record.disabled()} data-disabled={record.disabled() || undefined}
+      disabled={disabled ?? isDisabled} aria-disabled={record.disabled()} data-disabled={record.disabled() || undefined}
       style={typeof style === 'string' ? style : { order: model.order(record.id), ...style }}
       class={cn('group/command-item flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none data-[state=selected]:bg-accent data-[state=selected]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50', 'cn-command-item', className)}
       onPointerMove={event => {

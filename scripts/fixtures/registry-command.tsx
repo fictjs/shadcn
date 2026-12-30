@@ -16,7 +16,7 @@ export default function CommandFixture() {
           <CommandEmpty>No items</CommandEmpty>
           <CommandGroup heading="Documents">
             <CommandItem value="a" textValue="First document">Alpha</CommandItem>
-            <CommandItem value="b" disabled>Beta</CommandItem>
+            <CommandItem value="b" isDisabled>Beta</CommandItem>
           </CommandGroup>
           <CommandGroup heading="Other">
             <CommandItem value="c" data-checked="true" keywords={['Coffee']}>Café</CommandItem>
