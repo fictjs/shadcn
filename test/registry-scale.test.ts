@@ -43,7 +43,7 @@ describe('builtin registry scale', () => {
     expect(renderedComponentSources).toContain('export interface DataTableColumn')
     expect(renderedComponentSources).toContain('export function InputOTPSlot')
     expect(renderedComponentSources).toContain('useSonner')
-    expect(renderedComponentSources).toContain('export function cn')
+    expect(renderedComponentSources).toContain("export { cn } from 'cn'")
 
     const expandedBlocks = builtinBlocks.filter(entry => !entry.name.includes('/'))
     expect(expandedBlocks.length).toBeGreaterThan(0)

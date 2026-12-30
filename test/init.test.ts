@@ -24,7 +24,7 @@ describe('runInit', () => {
     const tsconfig = await readFile(path.join(cwd, 'tsconfig.json'), 'utf8')
 
     expect(config).toContain('"style": "tailwind-css-vars"')
-    expect(cnFile).toContain('twMerge')
+    expect(cnFile).toContain("export { cn } from 'cn'")
     expect(globals).toContain('@import "tailwindcss";')
     expect(globals).toContain('@config "../../tailwind.config.ts";')
     expect(globals).toContain('@fictcn tokens:start')
@@ -69,7 +69,7 @@ describe('runInit', () => {
 
     expect(config).toContain('"componentsDir": "custom/ui"')
     expect(config).toContain('"aliases": {\n    "base": "~"\n  }')
-    expect(cnFile).toContain('twMerge')
+    expect(cnFile).toContain("export { cn } from 'cn'")
     expect(globals).toContain('@fictcn tokens:start')
     expect(globals).toContain('@config "../tailwind.custom.ts";')
     expect(tailwindConfig).toContain('tailwindcss-animate')
@@ -142,7 +142,7 @@ describe('runInit', () => {
     await runInit({ cwd, skipInstall: true, force: true })
 
     expect(await readFile(path.join(cwd, 'src/styles/globals.css'), 'utf8')).toContain('@fictcn tokens:start')
-    expect(await readFile(path.join(cwd, 'src/lib/cn.ts'), 'utf8')).toContain('twMerge')
+    expect(await readFile(path.join(cwd, 'src/lib/cn.ts'), 'utf8')).toContain("export { cn } from 'cn'")
     expect(await readFile(path.join(cwd, 'src/lib/variants.ts'), 'utf8')).toContain('cva')
   })
 

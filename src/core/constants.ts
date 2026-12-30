@@ -26,11 +26,12 @@ export const DEFAULT_LOCK: FictcnLock = {
   themes: {},
 }
 
+export const CN_PACKAGE = 'cn@0.5.2'
+
 export const RUNTIME_DEPENDENCIES = [
   '@fictjs/radix-ui',
   'class-variance-authority',
-  'clsx',
-  'tailwind-merge',
+  'cn',
 ]
 
 export const DEV_DEPENDENCIES = ['autoprefixer', 'postcss', '@tailwindcss/postcss', 'tailwindcss', 'tailwindcss-animate']

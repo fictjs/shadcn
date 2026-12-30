@@ -6,7 +6,7 @@ import semver from 'semver'
 
 import { configureDesign, designFonts } from '../../packages/styles/src/design'
 import { rewriteDesignCss } from '../core/design-css'
-import { CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
+import { CN_PACKAGE, CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig, loadLock } from '../core/config'
 import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
@@ -81,7 +81,7 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
 
     log(colors.cyan(`Installing dependencies via ${packageManager}...`))
     const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
-    const runtime = new Set([...RUNTIME_DEPENDENCIES, ...fonts, ...(plan?.dependencies ?? [])])
+    const runtime = new Set([...RUNTIME_DEPENDENCIES.map(name => name === 'cn' ? CN_PACKAGE : name), ...fonts, ...(plan?.dependencies ?? [])])
     await runPackageManagerInstall(packageManager, projectRoot, [...runtime], false, options.silent)
     await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true, options.silent)
   }

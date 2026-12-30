@@ -63,7 +63,7 @@ describe('expanded registry entries', () => {
     expect(chartSource).toContain('export interface ChartPoint')
     expect(drawerSource).toContain('export function Drawer(props: DrawerProps)')
     expect(drawerSource).toContain('<DrawerDirectionContext.Provider value={direction}>')
-    expect(utilsSource).toContain('export function cn')
+    expect(utilsSource).toContain("export { cn } from 'cn'")
 
     assertTranspileOk(alertSource, 'alert.tsx')
     assertTranspileOk(commandSource, 'command.tsx')

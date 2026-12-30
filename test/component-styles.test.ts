@@ -1,3 +1,6 @@
+import { cn } from 'cn'
+import { clsx } from 'clsx'
+import { twMerge } from 'tailwind-merge'
 import { describe, expect, it } from 'vitest'
 import rules from '../packages/styles/src/classes.json'
 import { getStyleMap, isStyle, resolveStyleClasses, styles } from '../packages/styles/src'
@@ -30,4 +33,18 @@ describe('shadcn component styles', () => {
     expect(content).toContain('[&:has(>_[data-slot=questionnaire-choices])]:flex')
     expect(content?.split(' ')).not.toContain('flex')
   })
+})
+
+it('keeps the existing class merge results across every reference style and part', () => {
+  const mismatches: string[] = []
+  for (const [style, map] of Object.entries(rules)) {
+    for (const [name, classes] of Object.entries(map)) {
+      if (cn(classes) !== twMerge(classes)) mismatches.push(style + '/' + name)
+      for (const override of ['px-6', 'mx-3', 'size-5', 'p-4', 'bg-background', 'gap-3', 'rounded-md']) {
+        const inputs = [classes, { hidden: false }, [override, undefined, { 'text-sm': true }]]
+        if (cn(inputs) !== twMerge(clsx(inputs))) mismatches.push(style + '/' + name + '/' + override)
+      }
+    }
+  }
+  expect(mismatches).toEqual([])
 })

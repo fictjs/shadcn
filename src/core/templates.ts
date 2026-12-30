@@ -126,13 +126,7 @@ ${utilities.trim()}
 }
 
 export function createCnUtility(): string {
-  return `import { type ClassValue, clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
-
-export function cn(...inputs: ClassValue[]): string {
-  return twMerge(clsx(inputs))
-}
-`
+  return "export { cn } from 'cn'\n"
 }
 
 export function createVariantsUtility(): string {

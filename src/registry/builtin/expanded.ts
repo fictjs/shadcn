@@ -1,3 +1,4 @@
+import { CN_PACKAGE } from '../../core/constants'
 import paginationSource from '../../../templates/pagination.tsx?raw'
 import breadcrumbSource from '../../../templates/breadcrumb.tsx?raw'
 import scrollAreaSource from '../../../templates/scroll-area.tsx?raw'
@@ -533,12 +534,7 @@ export function subscribeIsMobile(
 }
 `
 
-const utilsTemplate: TemplateFn = () => `import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
-
-export function cn(...inputs: ClassValue[]): string {
-  return twMerge(clsx(inputs))
-}
+const utilsTemplate: TemplateFn = () => `export { cn } from 'cn'
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
@@ -678,10 +674,10 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'utils',
-    version: '0.4.0',
+    version: '0.7.0',
     description: 'Shared utility helpers for classes and formatting',
     path: '{{libDir}}/utils.ts',
-    dependencies: ['clsx', 'tailwind-merge'],
+    dependencies: [CN_PACKAGE],
     content: utilsTemplate,
   }),
 ]
