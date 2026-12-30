@@ -347,14 +347,14 @@ function Surface(props: ContentProps) {
   const direction = useMenuDirection()
   const options = useContext(RootMenu)?.position
   const { side, class: classProp, className = classProp, ...rest } = props
-  const position = overlayPosition(options, side, direction())
+  const position = overlayPosition(options, side, direction(), undefined, props, { align: 'start' })
   return (
     <DropdownMenuPrimitive.Content
       data-slot='dropdown-menu-content'
       side={position.side} align={position.align} dir={position.dir}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-dropdown-menu-content', options?.className ?? options?.class, className)}
-      {...rest}
+      {...rest} {...position.adjustment}
     />
   )
 }
@@ -481,14 +481,14 @@ function Surface(props: ContentProps) {
   const direction = useMenuDirection()
   const options = useContext(RootMenu)?.position
   const { side, class: classProp, className = classProp, ...rest } = props
-  const position = overlayPosition(options, side, direction())
+  const position = overlayPosition(options, side, direction(), undefined, props, { align: 'start', side: 'right' })
   return (
     <ContextMenuPrimitive.Content
       data-slot='context-menu-content'
       side={position.side} align={position.align} dir={position.dir}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-context-menu-content', options?.className ?? options?.class, className)}
-      {...rest}
+      {...rest} {...position.adjustment}
     />
   )
 }

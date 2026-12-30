@@ -55,21 +55,25 @@ function TooltipSurface(props: TooltipContentProps) {
   const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited ?? 'ltr'
   const { side, class: classProp, className = classProp, asChild, children, ...rest } = props
   const options = useContext(PortalScope).root
-  const position = overlayPosition(options, side, direction(), options?.placement ? 4 : 0)
+  const position = overlayPosition(options, side, direction(), options?.placement ? 4 : 0, props)
   const classes = cn(
     'z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background',
     'cn-tooltip-content rounded-md px-3 py-1.5 text-xs',
+    position.centered !== 0 && 'data-[side=top]:[--arrow-sign:-1] data-[side=left]:[--arrow-sign:-1]',
     options?.className ?? options?.class, className,
   )
   if (asChild) {
     return <TooltipPrimitive.Content asChild data-slot="tooltip-content" side={position.side} align={position.align} dir={inherited ?? position.dir}
-      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest}>{children}</TooltipPrimitive.Content>
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest} {...position.adjustment}>{children}</TooltipPrimitive.Content>
   }
   return (
     <TooltipPrimitive.Content data-slot="tooltip-content" side={position.side} align={position.align} dir={inherited ?? position.dir}
-      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest}>
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest} {...position.adjustment}>
       {children}
-      <TooltipPrimitive.Arrow data-slot="tooltip-arrow" class={cn('z-50 fill-foreground', 'cn-tooltip-arrow')} />
+      <TooltipPrimitive.Arrow data-slot="tooltip-arrow"
+        class={cn('z-50 fill-foreground', 'cn-tooltip-arrow')}
+        style={position.centered ? { translate: 'calc(' + position.centered + 'px * var(--arrow-sign, 1))' } : undefined}
+      />
     </TooltipPrimitive.Content>
   )
 }
@@ -443,7 +447,7 @@ function PopoverSurface(props: PopoverContentProps) {
   const branch = useOverlayBranch()
   const { side, onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
-  const position = overlayPosition(options, side, direction(), 4)
+  const position = overlayPosition(options, side, direction(), 4, props)
   return (
     <OverlayOwners.Provider value={branch.descendants}>
       <PopoverPrimitive.Content
@@ -459,7 +463,7 @@ function PopoverSurface(props: PopoverContentProps) {
           'rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none',
           'cn-popover-content', options?.className ?? options?.class, className,
         )}
-        {...rest}
+        {...rest} {...position.adjustment}
       />
     </OverlayOwners.Provider>
   )
@@ -566,14 +570,14 @@ function HoverCardSurface(props: HoverCardContentProps) {
   const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited ?? 'ltr'
   const { side, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
-  const position = overlayPosition(options, side, direction(), 4)
+  const position = overlayPosition(options, side, direction(), 4, props)
   return (
     <HoverCardPrimitive.Content
       data-slot='hover-card-content' data-overlay-owners={owners}
       side={position.side} align={position.align ?? 'center'} dir={inherited ?? position.dir}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', options?.className ?? options?.class, className)}
-      {...rest}
+      {...rest} {...position.adjustment}
     />
   )
 }

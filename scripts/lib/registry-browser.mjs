@@ -31,6 +31,7 @@ import { checkCalendarLayout } from './calendar-layout-browser.mjs'
 import { checkCalendarCells } from './calendar-cells-browser.mjs'
 import { checkCalendarFocus } from './calendar-focus-browser.mjs'
 import { checkCalendarLocale } from './calendar-locale-browser.mjs'
+import { checkCrossOffset } from './cross-offset-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -258,6 +259,7 @@ export async function checkBrowserExamples(url, names) {
     await checkCalendarCells(page, mount, 'registry-calendar-cells')
     await checkCalendarFocus(page, mount, 'registry-calendar-focus')
     await checkCalendarLocale(page, mount, 'registry-calendar-locale')
+    await checkCrossOffset(page, mount, 'registry-cross-offset')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')

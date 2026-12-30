@@ -74,4 +74,4 @@ export default function DirectionDemo() {
 - `useLocale()` returns the active locale and direction. `useDirection(dir?)` returns an accessor. Use `dir` on the DOM container as well, especially for [mixed-language sections](/docs/rtl).
 - `resolveSide(side, dir)` maps `inline-start` and `inline-end` to physical sides and preserves `top`, `bottom`, `left` and `right`. `I18nProvider` is an alias of `DirectionProvider`.
 - `resolvePlacement(placement, direction)` translates logical sides and edge alignments to physical sides and start, center or end alignment. For example, `start top` opens to the right at the top edge in RTL.
-- `overlayPosition` converts root placement and offsets to panel defaults and accounts for the reversed alignment axis on the end edge.
+- `overlayPosition` keeps `crossOffset` physical when alignment or writing direction changes. A positive value moves a top or bottom panel to the right, or a side panel down. Centered panels keep the requested collision padding.
