@@ -6006,6 +6006,7 @@ function wireCreateRoute(): void {
   const groupCount = routeShell.querySelector(".create-explorer-group-head span")
   const previewTitle = routeShell.querySelector(".create-preview-header h2")
   const previewDescription = routeShell.querySelector(".create-preview-copy")
+  const openPreview = routeShell.querySelector<HTMLAnchorElement>("[data-open-preview]")
   const commandCode = routeShell.querySelector(".create-command-code code")
   const previewStageShell = routeShell.querySelector(".create-preview-stage-shell")
   const badgeSpans = routeShell.querySelectorAll(".create-preview-badges span")
@@ -6111,6 +6112,12 @@ function wireCreateRoute(): void {
       switcher.querySelectorAll<HTMLButtonElement>("[data-preview-layout]").forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.previewLayout === activeItem.id))
       })
+    }
+    if (openPreview) {
+      const path = activeItem.kind === "example" ? "/examples/fict/" : "/preview/fict/"
+      const query = new URLSearchParams({ theme: state.theme, font: state.font })
+      writeCreateDesign(query, design)
+      openPreview.href = withSiteBasePath(path + activeItem.id + "?" + query)
     }
     previewTitle.textContent = activeItem.title
     previewDescription.textContent = activeItem.description
