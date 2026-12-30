@@ -23,14 +23,19 @@ import { CheckIcon, MinusIcon } from '${context.aliasFor(context.config.libDir +
 import { cn } from '${context.imports.cn}'
 
 type CheckboxProps = Parameters<typeof CheckboxPrimitive.Root>[0] & {
+  indeterminate?: boolean | (() => boolean | undefined)
   indicatorClass?: string
 }
 
 export function Checkbox(props: CheckboxProps) {
-  const { class: classProp, className = classProp, indicatorClass, children, ...rest } = props
+  const { class: classProp, className = classProp, indicatorClass, checked, indeterminate, children, ...rest } = props
+  const state = () => {
+    if (typeof indeterminate === 'function' ? indeterminate() : indeterminate) return 'indeterminate' as const
+    return typeof checked === 'function' ? checked() : checked
+  }
 
   return (
-    <CheckboxPrimitive.Root data-slot='checkbox'
+    <CheckboxPrimitive.Root data-slot='checkbox' checked={state}
       class={cn(
         'group/checkbox peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         'cn-checkbox',

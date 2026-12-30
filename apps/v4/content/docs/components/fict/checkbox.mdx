@@ -113,5 +113,5 @@ export default function CheckboxExample() {
 
 ## API Reference
 
-- Pass `checked` and `onCheckedChange` for controlled state. A mixed selection can use `"indeterminate"`.
+- Pass `checked` and `onCheckedChange` for controlled state. For a mixed selection, set `checked="indeterminate"` or pass `indeterminate={someSelected}` alongside a boolean `checked`. Activating a mixed checkbox requests `true`.
 - Use `defaultChecked` to set the initial state. Supply a visible label and a `name` when submitting a form.
