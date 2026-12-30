@@ -1,3 +1,5 @@
+import { cubicControls } from './curves'
+
 export type ChartKind = 'area' | 'bar' | 'line' | 'pie' | 'radar' | 'radial'
 export type ChartSeries = { key: string; label?: string; color?: string }
 export type ChartDatum = {
@@ -27,7 +29,7 @@ export interface LayoutOptions {
   /** Reverse the Cartesian category axis while keeping row indices stable. */
   reversed?: boolean
   stacked?: boolean | 'expand'
-  curve?: 'linear' | 'step' | 'smooth'
+  curve?: 'linear' | 'step' | 'smooth' | 'natural' | 'monotone'
   dots?: boolean | 'color' | 'square'
   labels?: boolean | ((value: number, datum: ChartDatum) => string)
   innerRadius?: number
@@ -88,8 +90,11 @@ function dot({ x, y }: Position, fill: string, size = 4, square = false): Mark {
 }
 
 function line(points: Position[], curve: LayoutOptions['curve']) {
+  const controls = curve === 'natural' || curve === 'monotone' ? cubicControls(points, curve) : undefined
   return points.map((current, index) => {
     if (index === 0) return 'M' + xy(current)
+    const pair = controls?.[index - 1]
+    if (pair) return 'C' + xy(pair[0]) + ' ' + xy(pair[1]) + ' ' + xy(current)
     const previous = points[index - 1]
     const mid = round((previous.x + current.x) / 2)
     if (curve === 'step') return 'H' + mid + 'V' + round(current.y) + 'H' + round(current.x)

@@ -37,6 +37,11 @@ also support Up and Down for moving between rows.
 A positive `innerRadius` cuts a donut hole in a pie. Polar angles are measured clockwise in degrees from twelve
 o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 
+Line and area plots support `curve="natural"` for a natural cubic spline and
+`curve="monotone"` to keep each segment between its two endpoint values.
+`linear` and `step` draw straight segments and steps. The default `smooth`
+uses horizontal tangents at each point.
+
 Radar charts accept `radiusAxisAngle` to display numeric ticks along a
 radius in degrees clockwise from the top. Set `axes={false}` to omit the
 category names. The value ticks follow the series scale and `gridLevels`.

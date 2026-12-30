@@ -18,6 +18,7 @@ import { renderChartBlock } from './chart-blocks'
 import { cards as chartCards } from './chart-content.json'
 import { chartIcons } from './chart-data'
 import chartsSource from '../../../packages/charts/src/index.ts?raw'
+import chartCurves from '../../../packages/charts/src/curves.ts?raw'
 import chartLayout from '../../../packages/charts/src/layout.ts?raw'
 import chartSource from '../../../templates/chart.tsx?raw'
 import carouselPrimitive from '../../../packages/primitives/src/carousel.ts?raw'
@@ -601,6 +602,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     files: [
       sourceFile('{{libDir}}/charts/index.tsx', chartsSource),
       sourceFile('{{libDir}}/charts/layout.ts', chartLayout),
+      sourceFile('{{libDir}}/charts/curves.ts', chartCurves),
     ],
   }),
   componentSource('command', 'Filterable command palette with controlled selection', commandSource, {

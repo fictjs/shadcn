@@ -56,6 +56,7 @@ import {
   LucideXIcon,
 } from "./example-icons"
 import { playgroundModels, playgroundPresets, playgroundSliders } from "../../../templates/blocks/playground-01-data"
+import { naturalControlPoints } from "../../../packages/charts/src/curves"
 import { dashboardTableRows, taskRows, visitorChartData } from "./example-data"
 import { withSiteBasePath } from "./site-path"
 
@@ -259,49 +260,6 @@ function niceChartMax(max: number): number {
   }
 
   return max
-}
-
-/**
- * Natural cubic spline control points, matching d3-shape's curveNatural — the
- * curve recharts renders for `type="natural"`.
- */
-function naturalControlPoints(values: number[]): number[][] {
-  const n = values.length - 1
-  const a: number[] = new Array(n)
-  const b: number[] = new Array(n)
-  const r: number[] = new Array(n)
-
-  a[0] = 0
-  b[0] = 2
-  r[0] = values[0] + 2 * values[1]
-
-  for (let i = 1; i < n - 1; i += 1) {
-    a[i] = 1
-    b[i] = 4
-    r[i] = 4 * values[i] + 2 * values[i + 1]
-  }
-
-  a[n - 1] = 2
-  b[n - 1] = 7
-  r[n - 1] = 8 * values[n - 1] + values[n]
-
-  for (let i = 1; i < n; i += 1) {
-    const m = a[i] / b[i - 1]
-    b[i] -= m
-    r[i] -= m * r[i - 1]
-  }
-
-  a[n - 1] = r[n - 1] / b[n - 1]
-  for (let i = n - 2; i >= 0; i -= 1) {
-    a[i] = (r[i] - a[i + 1]) / b[i]
-  }
-
-  b[n - 1] = (values[n] + a[n - 1]) / 2
-  for (let i = 0; i < n - 1; i += 1) {
-    b[i] = 2 * values[i + 1] - a[i + 1]
-  }
-
-  return [a, b]
 }
 
 /** Just the cubic segments, so a curve can be appended to an open subpath. */
