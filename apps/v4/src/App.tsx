@@ -13,6 +13,7 @@ import type {
   ThemeEntry,
 } from "./types"
 import { LiveExamplePage } from "./example-pages"
+import { docExampleLinks, formatDisplayLabel } from "./site-search"
 import { withSiteBasePath } from "./site-path"
 import { highlightCode } from "./highlight-code"
 import { TypesetPage } from "./typeset-page"
@@ -213,11 +214,6 @@ const routeThemeStorageKey = "shadcn-v4-active-theme"
 const layoutStorageKey = "layout"
 
 type SiteLayoutMode = "fixed" | "full"
-
-function formatDisplayLabel(value: string): string {
-  const normalized = value.replace(/[-_]/g, " ").replace(/\s+/g, " ").trim()
-  return normalized
-}
 
 function resolveStoredColorMode(): "light" | "dark" | null {
   if (typeof window === "undefined") {
@@ -548,14 +544,6 @@ function ColorModeImage(props: { lightSrc: string; darkSrc: string; alt: string;
   )
 }
 
-interface SiteSearchEntry {
-  href: string
-  title: string
-  kind: string
-  description: string
-  keywords: string
-}
-
 interface SiteNavLink {
   href: string
   label: string
@@ -594,161 +582,8 @@ const mobileDocLinks: SiteNavLink[] = [
   { href: "/docs/cli", label: "CLI" },
 ]
 
-function docExampleLinks(route: ResolvedRoute): Record<string, string> {
-  const links: Record<string, string> = {}
-  for (const [href, names] of Object.entries(route.examplesByDoc)) {
-    for (const name of names) links[name] = `${href}#example-${name}`
-  }
-  return links
-}
-
-function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] {
-  const entries: SiteSearchEntry[] = []
-  const seen = new Set<string>()
-
-  const pushEntry = (entry: SiteSearchEntry) => {
-    const key = `${entry.href}::${entry.title}`
-    if (seen.has(key)) {
-      return
-    }
-
-    seen.add(key)
-    entries.push(entry)
-  }
-
-  pushEntry({
-    href: "/",
-    title: "Home",
-    kind: "Page",
-    description: "Landing page with the design-system overview and featured examples.",
-    keywords: "home root landing page overview",
-  })
-  pushEntry({
-    href: "/docs",
-    title: "Docs",
-    kind: "Page",
-    description: "Browse the full documentation tree.",
-    keywords: "docs documentation getting started installation",
-  })
-  pushEntry({
-    href: "/docs/components",
-    title: "Components",
-    kind: "Page",
-    description: "Browse component documentation.",
-    keywords: "components ui docs registry",
-  })
-  pushEntry({
-    href: "/examples",
-    title: "Examples",
-    kind: "Page",
-    description: "Explore live examples and application shells.",
-    keywords: "examples live dashboard tasks playground authentication rtl",
-  })
-  pushEntry({
-    href: "/charts/area",
-    title: "Charts",
-    kind: "Page",
-    description: "Preview chart blocks and graph styles.",
-    keywords: "charts area bar line pie radar radial tooltip",
-  })
-  pushEntry({
-    href: "/blocks",
-    title: "Blocks",
-    kind: "Page",
-    description: "Browse higher-level UI blocks.",
-    keywords: "blocks layouts auth dashboard sidebar login",
-  })
-  pushEntry({
-    href: "/themes",
-    title: "Themes",
-    kind: "Page",
-    description: "Customize accent colors and preview tokens.",
-    keywords: "themes colors accents customizer",
-  })
-  pushEntry({
-    href: "/colors",
-    title: "Colors",
-    kind: "Page",
-    description: "Inspect the Tailwind color scales.",
-    keywords: "colors palette tailwind oklch hsl rgb hex",
-  })
-  pushEntry({
-    href: "/typeset",
-    title: "Typeset",
-    kind: "Page",
-    description: "Pick fonts and spacing for Markdown and streaming messages.",
-    keywords: "typeset typography fonts settings rhythm leading size markdown chat",
-  })
-  pushEntry({
-    href: "/create",
-    title: "New Project",
-    kind: "Page",
-    description: "Generate a starter project and preview the design system.",
-    keywords: "create new project starter template theme font",
-  })
-
-  for (const doc of route.docs) {
-    const href = doc.slug ? `/docs/${doc.slug}` : "/docs"
-    const isComponentDoc = doc.slug.startsWith("components/")
-    pushEntry({
-      href,
-      title: doc.title,
-      kind: isComponentDoc ? "Component" : "Docs",
-      description: doc.description || doc.section || "Documentation page",
-      keywords: `${doc.title} ${doc.slug} ${doc.section} ${doc.description}`.trim(),
-    })
-  }
-
-  for (const example of route.examplePages) {
-    pushEntry({
-      href: `/examples/${example.slug}`,
-      title: example.title,
-      kind: "Example",
-      description: example.description,
-      keywords: `${example.slug} example live demo`,
-    })
-  }
-
-  const exampleLinks = docExampleLinks(route)
-  for (const example of Object.keys(exampleLinks).sort()) {
-    pushEntry({
-      href: exampleLinks[example],
-      title: formatDisplayLabel(example),
-      kind: "Example",
-      description: `View ${formatDisplayLabel(example)} in the component documentation.`,
-      keywords: `${example} example live demo`,
-    })
-  }
-
-  for (const chartType of route.chartTypes) {
-    pushEntry({
-      href: `/charts/${chartType}`,
-      title: `${formatDisplayLabel(chartType)} charts`,
-      kind: "Chart",
-      description: `Browse ${formatDisplayLabel(chartType)} chart previews.`,
-      keywords: `${chartType} charts graph data visualization`,
-    })
-  }
-
-  return entries
-}
-
-function filterSiteSearchEntries(entries: SiteSearchEntry[], query: string): SiteSearchEntry[] {
-  const normalizedQuery = query.trim().toLowerCase()
-  if (!normalizedQuery) {
-    return entries.slice(0, 10)
-  }
-
-  const filtered = entries.filter((entry) =>
-    `${entry.title} ${entry.kind} ${entry.description} ${entry.keywords}`.toLowerCase().includes(normalizedQuery)
-  )
-
-  return filtered.slice(0, 12)
-}
-
 export function App(props: AppProps) {
   const route = props.route
-  const routeSnapshot = untrack(() => props.route)
   const primaryNavLinks: SiteNavLink[] = [
     { href: "/docs/installation", label: "Docs" },
     { href: "/docs/components", label: "Components" },
@@ -759,7 +594,6 @@ export function App(props: AppProps) {
     { href: "/create", label: "Create" },
   ]
   let isMobileNavOpen = $state(false)
-  let isSearchOpen = $state(false)
   let activeLayout = $state<SiteLayoutMode>(untrack(() => resolveStoredLayout() || "full"))
   let activeThemeName = $state(
     untrack(() => {
@@ -791,7 +625,6 @@ export function App(props: AppProps) {
     document.documentElement.classList.remove("layout-fixed")
     document.documentElement.dataset.layout = "full"
   })
-  const searchEntries = buildSiteSearchEntries(routeSnapshot)
 
   return (
     <>
@@ -800,8 +633,8 @@ export function App(props: AppProps) {
         <div class="site-shell">
         <header
           class="site-header"
-          inert={isSearchOpen || isMobileNavOpen}
-          aria-hidden={isSearchOpen || isMobileNavOpen ? "true" : undefined}
+          inert={isMobileNavOpen}
+          aria-hidden={isMobileNavOpen ? "true" : undefined}
         >
           <div class="container header-row">
             <div class="header-primary">
@@ -811,7 +644,6 @@ export function App(props: AppProps) {
                 aria-label="Toggle menu"
                 aria-expanded={isMobileNavOpen}
                 onClick$={() => {
-                  isSearchOpen = false
                   isMobileNavOpen = !isMobileNavOpen
                 }}
               >
@@ -844,12 +676,13 @@ export function App(props: AppProps) {
                 class="header-search-button"
                 aria-label="Search documentation..."
                 aria-haspopup="dialog"
-                aria-expanded={isSearchOpen}
-                onClick$={() => {
-                  isMobileNavOpen = false
-                  isSearchOpen = true
-                }}
+                aria-expanded="false"
+                aria-controls="site-search-dialog"
               >
+                <svg class="header-search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="10.5" cy="10.5" r="7.5" />
+                  <path d="m16 16 5 5" stroke-linecap="round" />
+                </svg>
                 <span class="header-search-copy">Search documentation...</span>
                 <span class="header-search-short">Search...</span>
               </button>
@@ -888,8 +721,8 @@ export function App(props: AppProps) {
 
         <main
           class="main-content"
-          inert={isSearchOpen || isMobileNavOpen}
-          aria-hidden={isSearchOpen || isMobileNavOpen ? "true" : undefined}
+          inert={isMobileNavOpen}
+          aria-hidden={isMobileNavOpen ? "true" : undefined}
         >
           {route.kind === "home" ? <HomePage route={route} activeThemeName={activeThemeName} onThemeChange={handleThemeChange} /> : null}
           {route.kind === "docs-index" ? <DocsIndexPage docs={route.docs} /> : null}
@@ -944,83 +777,26 @@ export function App(props: AppProps) {
           </div>
         ) : null}
 
-        {isSearchOpen ? (
-          <div
-            class="site-search-overlay"
-            role="presentation"
-            onClick$={(event: MouseEvent) => {
-              if (event.target !== event.currentTarget) {
-                return
-              }
-
-              isSearchOpen = false
-            }}
-          >
-            <div class="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
-              <div class="site-search-header">
-                <div>
-                  <p class="eyebrow">Search</p>
-                  <h2 id="site-search-title">Search documentation...</h2>
-                </div>
-                <button
-                  type="button"
-                  class="header-icon-link site-search-close"
-                  aria-label="Close search"
-                  onClick$={() => {
-                    isSearchOpen = false
-                  }}
-                >
-                  Close
-                </button>
-              </div>
-
-              <label class="sr-only" for="site-search-input">
-                Search documentation
-              </label>
-              <input
-                id="site-search-input"
-                class="site-search-input"
-                type="text"
-                placeholder="Search documentation..."
-              />
-
-              <div class="site-search-status">
-                <p>Jump to docs, examples, charts, and top-level pages.</p>
-                <span class="site-search-shortcut" aria-hidden="true">
-                  ⌘K
-                </span>
-              </div>
-
-              <div class="site-search-results" role="list">
-                  {searchEntries.map((entry, index) => (
-                    <a
-                      key={`${entry.href}:${entry.title}`}
-                      class="site-search-result"
-                      hidden={index >= 10}
-                      data-search-title={entry.title.toLowerCase()}
-                      data-search-text={`${entry.title} ${entry.kind} ${entry.description} ${entry.keywords}`.toLowerCase()}
-                      href={withSiteBasePath(entry.href)}
-                    >
-                      <div class="site-search-result-copy">
-                        <div class="site-search-result-topline">
-                          <span class="site-search-kind">{entry.kind}</span>
-                          <span class="site-search-path">{entry.href}</span>
-                        </div>
-                        <strong>{entry.title}</strong>
-                        <p>{entry.description}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              <div class="site-search-empty" hidden>No results found.</div>
-            </div>
+        <dialog id="site-search-dialog" class="site-search-dialog" aria-labelledby="site-search-title">
+          <div class="site-search-header">
+            <h2 id="site-search-title">Search documentation...</h2>
+            <button type="button" class="button button-ghost site-search-close" aria-label="Close search">Close</button>
           </div>
-        ) : null}
+          <label class="sr-only" for="site-search-input">Search documentation</label>
+          <input id="site-search-input" class="site-search-input" type="search" autoComplete="off"
+            placeholder="Search docs, examples, blocks and charts" aria-controls="site-search-results" />
+          <div class="site-search-status">
+            <p role="status" aria-live="polite"></p>
+            <span class="site-search-shortcut" aria-hidden="true">↑ ↓ Enter</span>
+          </div>
+          <nav class="site-search-results" id="site-search-results" aria-label="Search results"></nav>
+          <button type="button" class="button button-outline site-search-retry" hidden>Retry search</button>
+        </dialog>
 
         <footer
           class="site-footer"
-          inert={isSearchOpen || isMobileNavOpen}
-          aria-hidden={isSearchOpen || isMobileNavOpen ? "true" : undefined}
+          inert={isMobileNavOpen}
+          aria-hidden={isMobileNavOpen ? "true" : undefined}
         >
           <div class="container footer-row">
             <p>
@@ -7303,7 +7079,7 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
       <div class="route-theme-container" data-theme-name={props.activeThemeName}>
       <div class="charts-grid" id="charts">
         {visibleCharts.map((chart) => (
-          <article class="chart-display-card" data-full-width={chart.fullWidth ? "true" : "false"} key={chart.id}>
+          <article class="chart-display-card" id={chart.id} data-full-width={chart.fullWidth ? "true" : "false"} key={chart.id}>
             <div class="chart-display-toolbar">
               <div class="chart-display-title">
                 <ChartFamilyIcon chartId={chart.id} />

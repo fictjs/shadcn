@@ -5,6 +5,7 @@ import { localizeRtlMarkup } from "./rtl-localization"
 import { resolveRoute } from "./server-data"
 import "./styles.css"
 
+export { getSearchIndex, searchPages } from "./search-assets"
 export { getMarkdownFiles } from "./markdown-assets"
 
 // SSR and static export both load the build manifest before importing this module.

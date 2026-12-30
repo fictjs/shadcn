@@ -8,6 +8,7 @@ import { withSiteBasePath } from "./site-path"
 import {
   configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
 } from "./create-design"
+import { wireSearch } from "./search-client"
 import { wireProjectControls } from "./create-project"
 import { wireDesignActions } from "./create-design-actions"
 import { wireMarkdownCopy, writeClipboardText } from "./clipboard"
@@ -30,6 +31,7 @@ function initResumableClient(): void {
   wireColorModeManager()
   wireLayoutManager()
   wireSiteChrome()
+  wireSearch()
   wireDocTabsFallback()
   wireDocPreviewCode()
   wireMarkdownCopy()
@@ -5901,8 +5903,6 @@ function wireClientFilters(): void {
 const colorModeStorageKey = "shadcn-v4-color-mode"
 const routeThemeStorageKey = "shadcn-v4-active-theme"
 const layoutStorageKey = "layout"
-const siteSearchResultCache = new WeakMap<HTMLElement, HTMLElement[]>()
-
 initResumableClient()
 
 function wireColorModeManager(): void {
@@ -5970,67 +5970,8 @@ function wireSiteChrome(): void {
     }
   })
 
-  document.addEventListener("input", (event) => {
-    const input = event.target
-    if (!(input instanceof HTMLInputElement) || input.id !== "site-search-input") {
-      return
-    }
-
-    const dialog = input.closest(".site-search-dialog")
-    if (!(dialog instanceof HTMLElement)) {
-      return
-    }
-
-    const resultsRoot = dialog.querySelector(".site-search-results")
-    if (!(resultsRoot instanceof HTMLElement)) {
-      return
-    }
-
-    let allResults = siteSearchResultCache.get(dialog)
-    if (!allResults) {
-      allResults = Array.from(resultsRoot.querySelectorAll<HTMLElement>(".site-search-result"))
-      siteSearchResultCache.set(dialog, allResults)
-    }
-
-    const normalizedQuery = input.value.trim().toLowerCase()
-    const exactMatches = normalizedQuery.length === 0
-      ? []
-      : allResults.filter((result) => result.dataset.searchTitle === normalizedQuery)
-    const visibleResults = (normalizedQuery.length === 0
-      ? allResults
-      : exactMatches.length > 0
-        ? exactMatches
-        : allResults.filter((result) => (result.dataset.searchText || "").includes(normalizedQuery))
-    ).slice(0, normalizedQuery.length === 0 ? 10 : 12)
-    visibleResults.forEach((result) => {
-      result.hidden = false
-    })
-    resultsRoot.replaceChildren(...visibleResults)
-
-    const emptyState = dialog.querySelector(".site-search-empty")
-    if (emptyState instanceof HTMLElement) {
-      emptyState.hidden = visibleResults.length > 0
-    }
-  })
-
   document.addEventListener("keydown", (event) => {
-    const isSearchShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k"
-    if (isSearchShortcut) {
-      event.preventDefault()
-      document.querySelector<HTMLButtonElement>(".header-search-button")?.click()
-      return
-    }
-
-    if (event.key !== "Escape") {
-      return
-    }
-
-    const searchClose = document.querySelector<HTMLButtonElement>(".site-search-close")
-    if (searchClose) {
-      searchClose.click()
-      return
-    }
-
+    if (event.key !== "Escape" || document.querySelector("#site-search-dialog[open]")) return
     document.querySelector<HTMLElement>(".mobile-nav-overlay")?.click()
   })
 }

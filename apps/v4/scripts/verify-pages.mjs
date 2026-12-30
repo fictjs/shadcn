@@ -30,7 +30,7 @@ for (const file of files) {
   if (!file.endsWith('.html')) continue
   const html = readFileSync(path.join(root, file), 'utf8')
   for (const [, value] of html.matchAll(/\s(?:href|src|action)="(\/[^"]*)"/g)) checkTarget(value, file)
-  const ids = new Set(Array.from(html.matchAll(/ id="(example-[^"]+)"/g), match => match[1]))
+  const ids = new Set(Array.from(html.matchAll(/ id="([^"]+)"/g), match => match[1]))
   for (const [, name] of html.matchAll(/ data-doc-preview-name="([^"]+)"/g)) {
     assert.ok(ids.has('example-' + name), `${file}: missing anchor for ${name}`)
     expectedPreviews.add('example-' + name)
@@ -86,13 +86,17 @@ try {
   await page.getByRole('button', { name: 'Search documentation...' }).click()
   await expect(page.getByRole('dialog', { name: 'Search documentation...' })).toBeVisible()
   await checkPaths()
-  const results = await page.locator('.site-search-result').evaluateAll(links =>
-    links.map(link => ({ pathname: link.pathname, hash: link.hash })),
-  )
+  await expect(page.locator('#site-search-input')).toBeFocused()
+  await expect(page.locator('.site-search-result')).toHaveCount(10)
+  // The dialog only materializes the top matches. Check the whole index,
+  // including every preview, block and chart anchor, against exported HTML.
+  const entries = await (await page.request.get(origin + site + '/api/search.json')).json()
+  const results = entries.map(({ href }) => new URL(site + href, origin))
   const previews = new Set()
   for (const { pathname, hash } of results) {
     const file = path.posix.join(pathname.slice(site.length + 1), 'index.html')
     assert.ok(documents.has(file), pathname)
+    if (hash) assert.ok(documents.get(file).has(hash.slice(1)), pathname + hash)
     if (hash.startsWith('#example-')) {
       const id = hash.slice(1)
       assert.ok(documents.get(file).has(id), pathname + hash)
@@ -102,6 +106,10 @@ try {
   }
   assert.ok(previews.size > 0, 'No component examples in search')
   assert.deepEqual(previews, expectedPreviews)
+  for (const id of previews) {
+    await page.locator('#site-search-input').fill(id.slice('example-'.length))
+    await expect(page.locator('.site-search-result[href$="#' + id + '"]')).toHaveCount(1)
+  }
   await page.locator('#site-search-input').fill('tasks')
   await page.getByRole('link', { name: /Tasks/ }).click()
   await expect(page).toHaveURL(origin + site + '/examples/tasks/')

@@ -9,7 +9,7 @@
     "build:pages": "SITE_BASE_PATH=/shadcn/ pnpm build && node scripts/export-static.mjs",
     "build:previews": "vite build --config preview/vite.config.mjs",
     "build:client": "vite build --outDir dist/client",
-    "build:server": "vite build --outDir dist/server --ssr src/entry-server.tsx && node scripts/export-markdown.mjs",
+    "build:server": "vite build --outDir dist/server --ssr src/entry-server.tsx && node scripts/export-site-data.mjs",
     "start": "NODE_ENV=production node server.js",
     "typecheck": "tsc --noEmit",
     "verify:build": "node scripts/verify-build.mjs",

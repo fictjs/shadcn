@@ -602,26 +602,41 @@ a {
   height: 1.125rem;
 }
 
-.site-search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
-  place-items: start center;
-  padding: 4.5rem 1rem 1rem;
+body:has(.site-search-dialog[open]) {
+  overflow: hidden;
+}
+
+.site-search-dialog::backdrop {
   background: color-mix(in oklab, var(--background) 65%, transparent);
   backdrop-filter: blur(12px);
 }
 
-.site-search-dialog {
-  width: min(42rem, 100%);
+.site-search-dialog:not([open]),
+.site-search-retry[hidden],
+.header-search-icon {
+  display: none;
+}
+
+.site-search-dialog[open] {
+  width: min(42rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  color: var(--foreground);
   display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
   border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
   border-radius: 1rem;
-  background: color-mix(in oklab, var(--card) 94%, var(--muted) 6%);
+  background: var(--card);
   box-shadow: 0 28px 80px color-mix(in oklab, var(--foreground) 12%, transparent);
+  margin: auto;
   padding: 1rem;
+}
+
+.site-search-dialog :focus-visible {
+  outline: 2px solid var(--ring, var(--foreground));
+  outline-offset: 2px;
 }
 
 .site-search-header,
@@ -658,8 +673,7 @@ a {
 }
 
 .site-search-status p,
-.site-search-result-copy p,
-.site-search-empty {
+.site-search-result-copy p {
   margin: 0;
 }
 
@@ -677,6 +691,12 @@ a {
 }
 
 .site-search-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+  scrollbar-gutter: stable;
+  padding: 4px;
   display: grid;
   gap: 0.65rem;
 }
@@ -689,6 +709,7 @@ a {
   padding: 0.85rem 0.9rem;
 }
 
+.site-search-result:focus-visible,
 .site-search-result:hover {
   border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
   background: color-mix(in oklab, var(--muted) 42%, var(--card));
@@ -709,12 +730,15 @@ a {
   font-size: 0.82rem;
 }
 
-.site-search-empty {
-  border: 1px dashed color-mix(in oklab, var(--border) 82%, transparent);
-  border-radius: 0.9rem;
-  padding: 1rem;
-  color: var(--muted-foreground);
-  text-align: center;
+.site-search-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block-display-card[id], .chart-display-card[id] {
+  scroll-margin-top: 5rem;
 }
 
 .main-content {
@@ -13169,8 +13193,7 @@ body[data-dashboard-drawer-open="true"] {
     justify-content: flex-start;
   }
 
-  .site-nav,
-  .header-search-button {
+  .site-nav {
     display: none;
   }
 
@@ -13743,4 +13766,27 @@ body[data-dashboard-drawer-open="true"] {
     width: 2.75rem;
     height: 2.75rem;
   }
+}
+
+@media (max-width: 860px) {
+  .header-search-button {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    justify-content: center;
+    border: none;
+    background: transparent;
+  }
+
+  .header-search-icon { display: block; }
+  .header-search-copy, .header-search-short { display: none; }
+  .site-search-input { font-size: 1rem; }
+  .site-search-shortcut { display: none; }
+  .site-search-dialog[open] { padding: .75rem; gap: .65rem; }
+}
+
+@media (max-width: 360px) {
+  .header-github-count { display: none; }
+  .header-actions { gap: .25rem; }
 }
