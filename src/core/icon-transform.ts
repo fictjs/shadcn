@@ -1,8 +1,9 @@
 import { iconLibraries, type IconLibraryName } from '../../packages/icons/src/templates'
+import catalog from '../../packages/icons/src/catalog-names.json'
 import names from '../../packages/icons/src/glyph-names.json'
 import { parseSource, walk, editSource, type Edit } from '../../packages/registry/src/syntax'
 
-const glyphs = Object.entries(names)
+const glyphs = Object.entries({ ...names, ...catalog })
 
 /** Resolve static registry placeholders to the same named Fict glyphs as the installer. */
 export function transformIcons(source: string, { iconLibrary, file = 'source.tsx' }: {
@@ -32,10 +33,11 @@ export function transformIcons(source: string, { iconLibrary, file = 'source.tsx
     if (node.type !== 'JSXOpeningElement' || node.name.type !== 'JSXIdentifier' || node.name.name !== tag) return
     const providers = new Map<IconLibraryName, string>()
     for (const attr of node.attributes) {
-      if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier' || !Object.hasOwn(iconLibraries, attr.name.name)) continue
+      if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier' ||
+          (!Object.hasOwn(iconLibraries, attr.name.name) && attr.name.name !== 'radix')) continue
       const value = attr.value?.type === 'JSXExpressionContainer' ? attr.value.expression : attr.value
       if (value?.type !== 'StringLiteral') { unresolved = true; return }
-      providers.set(attr.name.name as IconLibraryName, value.value)
+      if (attr.name.name !== 'radix') providers.set(attr.name.name as IconLibraryName, value.value)
       let start = attr.start!
       while (start > node.name.end! && /\s/.test(source[start - 1])) start--
       edits.push({ start, end: attr.end!, text: '' })

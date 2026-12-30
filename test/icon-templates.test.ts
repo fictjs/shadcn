@@ -49,3 +49,17 @@ it('uses calendar-specific shapes, avoids collisions and preserves arbitrary att
     expect(transformIcons(mixed, { iconLibrary: 'tabler' })).toBe(mixed)
   }
 })
+
+it('resolves catalog glyphs, legacy provider hints and conflicting library pairs', () => {
+  const input = [
+    "import { IconPlaceholder as Glyph } from './icon-placeholder';",
+    'const a = <Glyph lucide="BellRing" radix="BellIcon" title="New" />',
+    'const b = <Glyph lucide="InfoIcon" hugeicons="AlertCircleIcon" />',
+    'const c = <Glyph lucide="InfoIcon" hugeicons="InformationCircleIcon" />',
+  ].join('\n')
+  const output = transformIcons(input, { iconLibrary: 'hugeicons' })
+  expect(output).toContain("import { BellRing, RegistryInfoIcon, InfoIcon } from '@fictjs/shadcn-icons/hugeicons';")
+  expect(output).toContain('<BellRing title="New" />')
+  expect(output).toContain('<RegistryInfoIcon />')
+  expect(output).toContain('<InfoIcon />')
+})
