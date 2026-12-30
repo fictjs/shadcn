@@ -27,7 +27,10 @@ export function renderRegistryEntryFiles(entry: RegistryEntry, config: FictcnCon
 
   return entry.files.map(file => {
     const relativePath = resolveTemplatePath(file.path, config)
-    const source = file.content(context)
+    let source = file.content(context)
+    if (config.design?.rtl && file.path === '{{componentsDir}}/direction.tsx') {
+      source = source.replace("const defaultDirection: TextDirection = 'ltr'", "const defaultDirection: TextDirection = 'rtl'")
+    }
     const content = ensureTrailingNewline(
       file.path.startsWith('{{componentsDir}}/') && relativePath.endsWith('.tsx') && entry.type === 'ui-component' && !entry.example
         ? renderStyleGroups(source, config.style) : source,

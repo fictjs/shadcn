@@ -26,7 +26,8 @@ function generate() {
   write('package.json', JSON.stringify({ type: 'module', name: 'styles-consumer', private: true }))
   cli('init', '--style', 'mira', '--skip-install')
   cli('add', '--all', '--skip-install')
-  const imports = []
+  cli('apply', '--rtl', '--skip-install')
+  const imports = [`import { DirectionProvider, useDirection } from '@/components/ui/direction'`]
   const demos = []
   for (const { name } of componentStyles) {
     // Use the CLI-installed files for Mira. Install the others side by side
@@ -67,7 +68,21 @@ function generate() {
       </${title}Card>
     </section>`)
   }
-  write('Demo.tsx', imports.join('\n') + '\nexport function Demo() { return <main>' + demos.join('\n') + '</main> }\n')
+  write('Demo.tsx', imports.join('\n') + `
+    function DirectionProbe() {
+      const dir = useDirection()
+      return <output>{dir()}</output>
+    }
+    export function Demo() {
+      return <main dir="ltr">
+        <DirectionProvider>
+          <DirectionProbe />
+          <DirectionProvider dir="ltr"><DirectionProbe /></DirectionProvider>
+        </DirectionProvider>
+        ${demos.join('\n')}
+      </main>
+    }
+  `)
   write('server.tsx', `import { renderToString } from '@fictjs/ssr'
     import { Demo } from './Demo'
     export const html = renderToString(() => <Demo />)`)
@@ -92,6 +107,8 @@ async function check(url) {
     const errors = []
     page.on('pageerror', error => errors.push(error))
     await page.goto(url)
+    await expect(page.locator('html')).toHaveCSS('direction', 'rtl')
+    await expect(page.locator('main > output')).toHaveText(['rtl', 'ltr'])
     await page.addStyleTag({ content: '* { transition: none !important }' })
     for (const { name } of componentStyles) {
       const section = page.locator('#' + name)

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { presetValues } from '../packages/styles/src/preset'
 import schema from '../schemas/fictcn.schema.json'
+import { DEFAULT_CONFIG, renderComponentFiles } from '../src'
 import { main } from '../src/cli/main'
 import { runInit } from '../src/commands/init'
 import { loadConfig } from '../src/core/config'
@@ -58,6 +59,14 @@ describe('preset installation', () => {
     await main(init)
     await expect(readFile(path.join(cwd, config.css), 'utf8')).resolves.toBe(css)
     await expect(runInit({ cwd, preset: 'maia', skipInstall: true })).rejects.toThrow(/fictcn apply/)
+  })
+
+  it('sets the default provider direction without replacing explicit nested directions', () => {
+    for (const rtl of [true, false]) {
+      const [file] = renderComponentFiles('direction', { ...DEFAULT_CONFIG, design: { rtl } })
+      expect(file.content).toContain(`const defaultDirection: TextDirection = '${rtl ? 'rtl' : 'ltr'}'`)
+      expect(file.content).toContain('dir ?? inherited ?? defaultDirection')
+    }
   })
 
   it('retains custom rules, charset, CRLF and an explicit dark variant', async () => {

@@ -4,13 +4,17 @@ import { Direction } from '@fictjs/radix-ui'
 type TextDirection = 'ltr' | 'rtl'
 type Locale = { locale: string; direction: TextDirection }
 type DirectionProps = { dir?: TextDirection; direction?: TextDirection; locale?: string; children?: FictNode }
-const LocaleContext = createContext<Locale>({ locale: 'en-US', direction: 'ltr' })
+const defaultDirection: TextDirection = 'ltr'
+const LocaleContext = createContext<Locale>({ locale: 'en-US', direction: defaultDirection })
 
 export function useLocale() {
   return useContext(LocaleContext)
 }
 
-export const useDirection = Direction.useDirection
+export function useDirection(dir?: TextDirection) {
+  const inherited = useContext(Direction.DirectionContext)
+  return () => dir ?? inherited ?? defaultDirection
+}
 
 export type PhysicalSide = 'top' | 'right' | 'bottom' | 'left'
 export type OverlaySide = PhysicalSide | 'inline-start' | 'inline-end'
