@@ -1,5 +1,5 @@
 import { validateDesign } from '../../packages/styles/src/design'
-import { isComponentStyle } from './styles'
+import { componentStyles, isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
 import { exists, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
 import type { FictcnConfig, FictcnLock } from './types'
@@ -118,7 +118,8 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
   })
   validateLiteralField(value, 'version', 1, errors, mode === 'full')
   if ((mode === 'full' || value.style !== undefined) && !isComponentStyle(value.style)) {
-    errors.push('Field "style" must be a known component style.')
+    const styles = ['tailwind-css-vars', ...componentStyles.map(style => style.name)]
+    errors.push(`Field "style" must be one of ${styles.join(', ')}.`)
   }
   if (value.design !== undefined) {
     try {

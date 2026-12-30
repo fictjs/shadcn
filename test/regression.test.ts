@@ -87,7 +87,7 @@ describe('regressions', () => {
     expect(thrown).toBeInstanceOf(Error)
     expect(thrown?.message).toContain('Invalid fictcn.json')
     expect(thrown?.message).toContain('Field "version" must be 1.')
-    expect(thrown?.message).toContain('Field "style" must be "tailwind-css-vars".')
+    expect(thrown?.message).toContain('Field "style" must be one of tailwind-css-vars, vega, nova, maia, lyra, mira, luma, sera, rhea.')
     expect(thrown?.message).toContain('Field "componentsDir" must be a string.')
     expect(thrown?.message).toContain('Unknown field "aliases.extra".')
     expect(thrown?.message).toContain('Field "aliases.base" cannot be empty.')
