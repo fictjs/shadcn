@@ -9,8 +9,18 @@ export async function checkGalleryControls(page, mount) {
 
   await mount('slider-example')
   const range = page.locator('#slider-demo-temperature')
+  await expect(range).toHaveAccessibleName('Temperature')
+  await expect(range.getByRole('slider').first()).toHaveAccessibleName('Minimum')
+  await expect(range.getByRole('slider').last()).toHaveAccessibleName('Maximum')
+  await expect(page.getByRole('slider', { name: 'Bass' })).toBeVisible()
+  await expect(page.getByRole('slider', { name: 'Volume (disabled)' })).toBeDisabled()
   await range.getByRole('slider').first().press('ArrowRight')
   await expect(page.getByText('0.4, 0.7')).toBeVisible()
+
+  await mount('field-example')
+  await expect(page.getByRole('slider', { name: 'Screen Brightness' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Price Range' }).getByRole('slider')).toHaveCount(2)
+  await expect(page.getByRole('slider', { name: 'Invalid Slider' })).toHaveAttribute('aria-invalid', 'true')
 
   await mount('input-otp-example')
   const group = page.locator('[data-slot=input-otp]').filter({ has: page.locator('#with-separator') })

@@ -162,7 +162,7 @@ export function Switch(props: SwitchProps) {
   }),
   {
     name: 'slider',
-    version: '0.7.0',
+    version: '0.8.0',
     type: 'ui-component',
     description: 'Slider primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
@@ -181,10 +181,22 @@ function sliderValues(value: SliderProps['value']) {
 }
 
 export function Slider(props: SliderProps) {
-  const { class: classProp, className = classProp, children, ...rest } = props
+  const {
+    class: classProp, className = classProp, children,
+    'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, 'aria-invalid': invalid,
+    ...rest
+  } = props
   const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
+  // A single track is named on its focusable thumb. Range sliders keep the
+  // primitive's distinct per-thumb names and share the name of their group.
+  const group = () => children != null || thumbCount() > 1
+  const thumbName = group() ? {} : { 'aria-label': label, 'aria-labelledby': labelledBy }
+  const disabled = () => typeof props.disabled === 'function' ? props.disabled() : props.disabled
   return (
     <SliderPrimitive.Root data-slot='slider'
+      role={group() && (label || labelledBy) ? 'group' : undefined}
+      aria-label={group() ? label : undefined}
+      aria-labelledby={group() ? labelledBy : undefined}
       class={cn('relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', 'cn-slider', className)}
       {...rest}
     >
@@ -194,7 +206,15 @@ export function Slider(props: SliderProps) {
             <SliderPrimitive.Range data-slot='slider-range' class={cn('absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full', 'cn-slider-range')} />
           </SliderPrimitive.Track>
           {Array.from({ length: thumbCount() }, (_, index) => (
-            <SliderPrimitive.Thumb data-slot='slider-thumb' key={index} class={cn('block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-slider-thumb')} />
+            <SliderPrimitive.Thumb
+              data-slot='slider-thumb'
+              key={index}
+              {...thumbName}
+              aria-describedby={describedBy}
+              aria-invalid={invalid}
+              aria-disabled={disabled() || undefined}
+              class={cn('block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-slider-thumb')}
+            />
           ))}
         </>
       )}

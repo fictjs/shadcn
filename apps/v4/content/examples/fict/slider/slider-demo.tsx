@@ -2,6 +2,6 @@ import { Slider } from '@/components/ui/slider'
 
 export default function SliderDemoExample() {
   return (
-    <Slider defaultValue={[75]} min={0} max={100} step={1} />
+    <Slider aria-label="Volume" defaultValue={[75]} min={0} max={100} step={1} />
   )
 }

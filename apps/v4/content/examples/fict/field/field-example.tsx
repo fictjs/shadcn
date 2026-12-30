@@ -530,13 +530,13 @@ function SliderFields() {
     <Example title="Slider Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel for="slider-volume">Volume</FieldLabel>
-          <Slider id="slider-volume" value={volume} onValueChange={setVolume} max={100} step={1} />
+          <FieldTitle id="slider-volume-label">Volume</FieldTitle>
+          <Slider id="slider-volume" aria-labelledby="slider-volume-label" value={volume} onValueChange={setVolume} max={100} step={1} />
         </Field>
         <Field>
-          <FieldLabel for="slider-brightness">Screen Brightness</FieldLabel>
+          <FieldTitle id="slider-brightness-label">Screen Brightness</FieldTitle>
           <Slider
-            id="slider-brightness"
+            id="slider-brightness" aria-labelledby="slider-brightness-label"
             value={brightness}
             onValueChange={setBrightness}
             max={100}
@@ -545,14 +545,14 @@ function SliderFields() {
           <FieldDescription>Current brightness: {brightness[0]}%</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel for="slider-quality">Video Quality</FieldLabel>
+          <FieldTitle id="slider-quality-label">Video Quality</FieldTitle>
           <FieldDescription>Higher quality uses more bandwidth.</FieldDescription>
-          <Slider id="slider-quality" defaultValue={[720]} max={1080} min={360} step={360} />
+          <Slider id="slider-quality" aria-labelledby="slider-quality-label" defaultValue={[720]} max={1080} min={360} step={360} />
         </Field>
         <Field>
-          <FieldLabel for="slider-temperature">Temperature Range</FieldLabel>
+          <FieldTitle id="slider-temperature-label">Temperature Range</FieldTitle>
           <Slider
-            id="slider-temperature"
+            id="slider-temperature" aria-labelledby="slider-temperature-label"
             value={temperature}
             onValueChange={setTemperature}
             min={0}
@@ -564,9 +564,9 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel for="slider-price-range">Price Range</FieldLabel>
+          <FieldTitle id="slider-price-range-label">Price Range</FieldTitle>
           <Slider
-            id="slider-price-range"
+            id="slider-price-range" aria-labelledby="slider-price-range-label"
             value={priceRange}
             onValueChange={setPriceRange}
             max={100}
@@ -577,9 +577,9 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel for="slider-color-balance">Color Balance</FieldLabel>
+          <FieldTitle id="slider-color-balance-label">Color Balance</FieldTitle>
           <Slider
-            id="slider-color-balance"
+            id="slider-color-balance" aria-labelledby="slider-color-balance-label"
             value={colorBalance}
             onValueChange={setColorBalance}
             max={100}
@@ -590,13 +590,13 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field data-invalid>
-          <FieldLabel for="slider-invalid">Invalid Slider</FieldLabel>
-          <Slider id="slider-invalid" defaultValue={[30]} max={100} aria-invalid />
+          <FieldTitle id="slider-invalid-label">Invalid Slider</FieldTitle>
+          <Slider id="slider-invalid" aria-labelledby="slider-invalid-label" defaultValue={[30]} max={100} aria-invalid />
           <FieldDescription>This slider has validation errors.</FieldDescription>
         </Field>
         <Field data-disabled>
-          <FieldLabel for="slider-disabled-field">Disabled Slider</FieldLabel>
-          <Slider id="slider-disabled-field" defaultValue={[50]} max={100} disabled />
+          <FieldTitle id="slider-disabled-field-label">Disabled Slider</FieldTitle>
+          <Slider id="slider-disabled-field" aria-labelledby="slider-disabled-field-label" defaultValue={[50]} max={100} disabled />
           <FieldDescription>This slider is currently disabled.</FieldDescription>
         </Field>
       </FieldGroup>
@@ -769,10 +769,10 @@ function HorizontalFields() {
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel for="horizontal-slider">Volume</FieldLabel>
+            <FieldTitle id="horizontal-slider-label">Volume</FieldTitle>
             <FieldDescription>Adjust the volume level.</FieldDescription>
           </FieldContent>
-          <Slider id="horizontal-slider" defaultValue={[50]} max={100} />
+          <Slider id="horizontal-slider" aria-labelledby="horizontal-slider-label" defaultValue={[50]} max={100} />
         </Field>
       </FieldGroup>
     </Example>

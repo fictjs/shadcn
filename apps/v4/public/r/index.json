@@ -65,7 +65,7 @@
   {"name":"sheet","type":"registry:ui","version":"0.7.0","description":"Drawer-style sheet based on dialog primitives","manifest":"fict/sheet.json"},
   {"name":"sidebar","type":"registry:ui","version":"0.7.0","description":"Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers","manifest":"fict/sidebar.json"},
   {"name":"skeleton","type":"registry:ui","version":"0.7.0","description":"Skeleton placeholder","manifest":"fict/skeleton.json"},
-  {"name":"slider","type":"registry:ui","version":"0.7.0","description":"Slider primitive wrapper","manifest":"fict/slider.json"},
+  {"name":"slider","type":"registry:ui","version":"0.8.0","description":"Slider primitive wrapper","manifest":"fict/slider.json"},
   {"name":"sonner","type":"registry:ui","version":"0.7.0","description":"A drop-in notification surface with typed toast methods and provider aliases","manifest":"fict/sonner.json"},
   {"name":"spinner","type":"registry:ui","version":"0.7.0","description":"Animated spinner indicator with size variants","manifest":"fict/spinner.json"},
   {"name":"switch","type":"registry:ui","version":"0.7.0","description":"Switch primitive wrapper","manifest":"fict/switch.json"},

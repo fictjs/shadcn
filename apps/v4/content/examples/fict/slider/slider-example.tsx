@@ -1,6 +1,5 @@
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
-import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 
 export default function SliderExample() {
@@ -19,7 +18,7 @@ export default function SliderExample() {
 function SliderBasic() {
   return (
     <Example title="Basic">
-      <Slider defaultValue={[50]} max={100} step={1} />
+      <Slider aria-label="Volume" defaultValue={[50]} max={100} step={1} />
     </Example>
   )
 }
@@ -27,7 +26,7 @@ function SliderBasic() {
 function SliderRange() {
   return (
     <Example title="Range">
-      <Slider defaultValue={[25, 50]} max={100} step={5} />
+      <Slider aria-label="Price range" defaultValue={[25, 50]} max={100} step={5} />
     </Example>
   )
 }
@@ -35,7 +34,7 @@ function SliderRange() {
 function SliderMultiple() {
   return (
     <Example title="Multiple Thumbs">
-      <Slider defaultValue={[10, 20, 70]} max={100} step={10} />
+      <Slider aria-label="Thresholds" defaultValue={[10, 20, 70]} max={100} step={10} />
     </Example>
   )
 }
@@ -44,8 +43,8 @@ function SliderVertical() {
   return (
     <Example title="Vertical">
       <div class="flex items-center gap-6">
-        <Slider defaultValue={[50]} max={100} step={1} orientation="vertical" class="h-40" />
-        <Slider defaultValue={[25]} max={100} step={1} orientation="vertical" class="h-40" />
+        <Slider aria-label="Bass" defaultValue={[50]} max={100} step={1} orientation="vertical" class="h-40" />
+        <Slider aria-label="Treble" defaultValue={[25]} max={100} step={1} orientation="vertical" class="h-40" />
       </div>
     </Example>
   )
@@ -61,11 +60,12 @@ function SliderControlled() {
     <Example title="Controlled">
       <div class="grid w-full gap-3">
         <div class="flex items-center justify-between gap-2">
-          <Label for="slider-demo-temperature">Temperature</Label>
+          <span id="temperature-label" class="text-sm font-medium">Temperature</span>
           <span class="text-sm text-muted-foreground">{value.join(', ')}</span>
         </div>
         <Slider
           id="slider-demo-temperature"
+          aria-labelledby="temperature-label"
           value={value}
           onValueChange={setValue}
           min={0}
@@ -80,7 +80,7 @@ function SliderControlled() {
 function SliderDisabled() {
   return (
     <Example title="Disabled">
-      <Slider defaultValue={[50]} max={100} step={1} disabled />
+      <Slider aria-label="Volume (disabled)" defaultValue={[50]} max={100} step={1} disabled />
     </Example>
   )
 }
