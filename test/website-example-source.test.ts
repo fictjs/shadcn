@@ -1186,10 +1186,13 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(responsive).toContain('collapsible="icon"')
     const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sidebar', previewName: 'sidebar-demo' })!
     expect(source).toContain("let collapsed = $state(false)")
-    expect(source).toContain("{ title: 'Models', items: ['Genesis', 'Explorer', 'Quantum'] }")
-    expect(source).toContain("event.ctrlKey && event.key === 'b'")
+    expect(source).toContain("items: ['Genesis', 'Explorer', 'Quantum']")
+    expect(source).toContain('<SidebarProvider')
     expect(source).toContain('Acme Inc')
-    expect(source).toContain('<SidebarLink key={item} href="#">{item}</SidebarLink>')
+    expect(source).toContain('<SidebarTrigger />')
+    expect(source).toContain('<SidebarMenuSubButton asChild isActive={active === item}>')
+    expect(source).toContain('More actions for ')
+    expect(source).not.toContain('href="#"')
   })
 
   it('keeps every Typography source aligned with its rendered preview', () => {
