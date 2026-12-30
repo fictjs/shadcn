@@ -1,6 +1,7 @@
 import type { JSX } from 'fict'
 import { Questionnaire as Primitive } from '@fictjs/shadcn-primitives/questionnaire'
 import { buttonVariants } from '@/components/ui/button'
+import { CheckIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type ButtonOptions = Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'size' | 'variant'>
@@ -188,13 +189,10 @@ export function QuestionnaireChoice(props: Parameters<typeof Primitive.Choice>[0
           data-slot='questionnaire-choice-indicator-dot'
           class={cn('hidden size-1.5 rounded-full bg-current group-data-[type=radio]/questionnaire-choice:group-data-[checked]/questionnaire-choice:block', 'cn-questionnaire-choice-indicator-dot')}
         />
-        <svg
+        <CheckIcon
           data-slot='questionnaire-choice-indicator-check'
           class={cn('hidden size-3.5 group-data-[type=checkbox]/questionnaire-choice:group-data-[checked]/questionnaire-choice:block', 'cn-questionnaire-choice-indicator-check')}
-          viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'
-        >
-          <path d='m5 12 4 4L19 6' />
-        </svg>
+        />
       </span>
       <Primitive.ChoiceLabel data-slot='questionnaire-choice-label' class={cn('flex flex-1 flex-col text-sm font-medium', 'cn-questionnaire-choice-content')}>
         {children}

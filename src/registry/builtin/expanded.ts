@@ -436,6 +436,7 @@ export function KbdGroup(props: KbdProps) {
 `
 
 const nativeSelectTemplate: TemplateFn = context => `import type { JSX } from 'fict'
+import { SelectorIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cn } from '${context.imports.cn}'
 
 type SelectProps = Omit<JSX.IntrinsicElements['select'], 'size'> & { size?: 'default' | 'sm' }
@@ -455,7 +456,7 @@ export function NativeSelect(props: SelectProps) {
         )}
         {...rest}
       />
-      <svg data-slot='native-select-icon' class={cn('pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground', 'cn-native-select-icon')} viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6' /></svg>
+      <SelectorIcon data-slot='native-select-icon' class={cn('pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground', 'cn-native-select-icon')} />
     </div>
   )
 }
@@ -612,6 +613,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     registryDependencies: ['button', 'input', 'textarea'],
   }),
   componentSource('input-otp', 'OTP input slots with keyboard-aware focus behavior', inputOtpSource, {
+    registryDependencies: ['component-icons'],
     dependencies: ['@fictjs/radix-ui'],
   }),
   createComponentEntry({
@@ -628,6 +630,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     content: kbdTemplate,
   }),
   createComponentEntry({
+    registryDependencies: ['component-icons'],
     name: 'native-select',
     version: '0.7.0',
     description: 'Styled native select control',

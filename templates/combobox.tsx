@@ -5,6 +5,7 @@ import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/
 
 import { renderElement, type RenderProps } from '@fictjs/shadcn-primitives/render-element'
 import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
+import { CheckIcon, ChevronDownIcon, XIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type DivProps = JSX.IntrinsicElements['div']
@@ -217,12 +218,12 @@ export function ComboboxClear(props: ButtonProps) {
         input.current?.focus()
       }}
       {...rest}
-    >{children ?? '×'}</button>
+    >{children ?? <XIcon class='cn-combobox-clear-icon pointer-events-none size-4' />}</button>
   )
 }
 
 function ComboboxChevron() {
-  return <svg data-slot="combobox-trigger-icon" aria-hidden="true" class={cn('pointer-events-none', 'cn-combobox-trigger-icon size-4')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg>
+  return <ChevronDownIcon data-slot="combobox-trigger-icon" class={cn('pointer-events-none', 'cn-combobox-trigger-icon size-4')} />
 }
 
 export function ComboboxInput(props: InputProps & { showClear?: boolean; showTrigger?: boolean }) {
@@ -436,7 +437,7 @@ export function ComboboxChip<T = string>(props: ChipProps<T>) {
           class='cn-combobox-chip-remove'
           disabled={disabled || model.disabled || model.readOnly}
           onClick={() => { model.removeValue(value); input.current?.focus() }}
-        >×</button>
+        ><XIcon class='size-3.5' /></button>
       ) : null}
     </span>
   )
@@ -537,9 +538,7 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       <span class='cn-combobox-item-text'>{children ?? model.label(value)}</span>
       {model.contains(value) ? (
         <span data-slot='combobox-item-indicator' class={cn('pointer-events-none absolute end-2 flex size-4 items-center justify-center', 'cn-combobox-item-indicator')} aria-hidden='true'>
-          <svg class='size-4' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
-            <path d='m5 12 4 4L19 6' />
-          </svg>
+          <CheckIcon class='size-4' />
         </span>
       ) : null}
     </button>

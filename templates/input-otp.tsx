@@ -1,6 +1,7 @@
 import { createContext, useContext, type JSX } from 'fict'
 import { unstable_OneTimePasswordField as OTP } from '@fictjs/radix-ui'
 
+import { MinusIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export const REGEXP_ONLY_DIGITS = /^\d+$/
@@ -131,7 +132,7 @@ export function InputOTPSeparator(props: DivProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <div role='separator' data-slot='input-otp-separator' class={cn('text-muted-foreground', 'cn-input-otp-separator', className)} {...rest}>
-      {children ?? '−'}
+      {children ?? <MinusIcon class='size-4' />}
     </div>
   )
 }

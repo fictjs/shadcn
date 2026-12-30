@@ -12,11 +12,12 @@ export const formComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Checkbox primitive wrapper',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['component-icons'],
     files: [
       {
         path: '{{componentsDir}}/checkbox.tsx',
         content: context => `import { Checkbox as CheckboxPrimitive } from '@fictjs/radix-ui'
+import { CheckIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
 
@@ -30,14 +31,19 @@ export function Checkbox(props: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root data-slot='checkbox'
       class={cn(
-        'peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'group/checkbox peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         'cn-checkbox',
         className,
       )}
       {...rest}
     >
       <CheckboxPrimitive.Indicator data-slot='checkbox-indicator' class={cn('flex items-center justify-center text-[10px]', 'cn-checkbox-indicator', indicatorClass)}>
-        {children ?? '✓'}
+        {children ?? (
+          <>
+            <CheckIcon class='size-3.5 group-data-[state=indeterminate]/checkbox:hidden' />
+            <MinusIcon class='hidden size-3.5 group-data-[state=indeterminate]/checkbox:inline' />
+          </>
+        )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
@@ -147,11 +153,11 @@ export function Switch(props: SwitchProps) {
   },
   componentSource('select', 'Searchable select menus with bounded scrolling and accessible options', selectSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['component-icons', 'direction'],
   }),
   componentSource('combobox', 'Filterable combobox with controlled value and open state', comboboxSource, {
     dependencies: ['@fictjs/id', '@fictjs/floating-ui-dom'],
-    registryDependencies: ['render-element', 'direction'],
+    registryDependencies: ['component-icons', 'render-element', 'direction'],
     files: [sourceFile('{{libDir}}/primitives/combobox.ts', comboboxPrimitive)],
   }),
   {

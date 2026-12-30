@@ -3,6 +3,7 @@ import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
@@ -188,7 +189,7 @@ export function SelectTrigger(props: TriggerProps) {
     >
       {children}
       <SelectPrimitive.Icon aria-hidden='true' class='shrink-0 opacity-60'>
-        <svg class='cn-select-trigger-icon' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5'><path d='m3 6 5 5 5-5' /></svg>
+        <SelectorIcon class='cn-select-trigger-icon pointer-events-none size-3.5' />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -427,7 +428,7 @@ function ScrollButton(props: ScrollProps & { direction: -1 | 1 }) {
       }}
       onPointerLeave={stop}
       {...rest}
-    >{children ?? (up ? '⌃' : '⌄')}</Control>
+    >{children ?? (up ? <ChevronUpIcon class='size-4' /> : <ChevronDownIcon class='size-4' />)}</Control>
   )
 }
 
@@ -497,7 +498,7 @@ export function SelectItem(props: ItemProps) {
         <div data-slot="select-item" class={styles} hidden={!matches()}
           data-state={selected() ? 'checked' : 'unchecked'} aria-selected={selected() ? 'true' : 'false'}>
           <span class='cn-select-item-text'>{children}</span>
-          {selected() && <span data-slot="select-item-indicator" class={cn("absolute end-2", 'cn-select-item-indicator')} aria-hidden="true">✓</span>}
+          {selected() && <span data-slot="select-item-indicator" class={cn("absolute end-2", 'cn-select-item-indicator')} aria-hidden="true"><CheckIcon class='cn-select-item-indicator-icon pointer-events-none size-4' /></span>}
         </div>
       </SelectPrimitive.Item>
     )
@@ -513,7 +514,9 @@ export function SelectItem(props: ItemProps) {
       {...rest}
     >
       <SelectPrimitive.ItemText class='cn-select-item-text'>{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator data-slot='select-item-indicator' class={cn('absolute end-2', 'cn-select-item-indicator')} aria-hidden='true'>✓</SelectPrimitive.ItemIndicator>
+      <SelectPrimitive.ItemIndicator data-slot='select-item-indicator' class={cn('absolute end-2', 'cn-select-item-indicator')} aria-hidden='true'>
+        <CheckIcon class='cn-select-item-indicator-icon pointer-events-none size-4' />
+      </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
 }

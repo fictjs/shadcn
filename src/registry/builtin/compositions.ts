@@ -107,7 +107,7 @@ export const compositions = [
   }),
   componentSource('questionnaire', 'Step-by-step form with shortcuts, freeform answers, skip and validation', questionnaireSource, {
     dependencies: ['@fictjs/id'],
-    registryDependencies: ['button', 'render-element'],
+    registryDependencies: ['component-icons', 'button', 'render-element'],
     files: [sourceFile('{{libDir}}/primitives/questionnaire.tsx', questionnairePrimitive)],
   }),
   componentSource('use-highlighted-code', 'Lazy syntax highlighting with incremental line updates and plain text fallback', useHighlightedCodeSource, {
