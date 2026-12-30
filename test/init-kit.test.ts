@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { scaffoldProject } from '@fictjs/create-fict'
@@ -91,4 +91,20 @@ it.each(['src/styles.css', 'tailwind.config.ts', 'postcss.config.cjs'])('protect
   await expect(runInit(options())).rejects.toThrow('Upgrade to Tailwind CSS 4')
   expect(await read(file)).toBe(original)
   await expect(read('fictcn.json')).rejects.toMatchObject({ code: 'ENOENT' })
+})
+
+it('detects JavaScript Kit apps without creating a competing TypeScript entry', async () => {
+  await scaffold()
+  const original = await read(entry)
+  for (const [from, to] of [
+    [entry, 'src/entry-client.js'], ['fict.config.ts', 'fict.config.mjs'], ['tsconfig.json', 'jsconfig.json'],
+  ]) await rename(path.join(cwd, from), path.join(cwd, to))
+  await runInit(options())
+  expect((await loadConfig(cwd)).tsx).toBe(false)
+  expect(JSON.parse(await read('jsconfig.json')).compilerOptions.paths).toEqual({ '~/*': ['./src/*'] })
+  expect(await read('src/components/ui/button.jsx')).toContain('~/lib/cn')
+  await runInit(options())
+  expect(await read('src/entry-client.js')).toBe("import './styles/globals.css'\n" + original)
+  await expect(read(entry)).rejects.toMatchObject({ code: 'ENOENT' })
+  expect((await runDiff({ cwd })).changed).toEqual([])
 })

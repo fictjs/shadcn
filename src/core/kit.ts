@@ -1,6 +1,8 @@
+import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 import semver from 'semver'
 
+import { projectLanguageConfig } from './language'
 import { exists, readJsonFile, readJsoncFile, readTextIfExists, resolvePathWithinRoot } from './io'
 
 type Manifest = { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
@@ -10,14 +12,16 @@ type Tsconfig = { compilerOptions?: { baseUrl?: string; paths?: Record<string, s
 // recognize its src scaffold, never execute project configuration at init.
 export async function detectKitProject(root: string) {
   const file = (name: string) => resolvePathWithinRoot(root, name)
-  if (!await exists(file('fict.config.ts'))) return
+  if (!(await readdir(root)).some(name => /^fict\.config\.[cm]?[jt]s$/.test(name))) return
   const manifest = await readJsonFile<Manifest>(file('package.json'))
   if (!manifest.dependencies?.['@fictjs/kit'] && !manifest.devDependencies?.['@fictjs/kit']) return
-  const entry = await readTextIfExists(file('src/entry-client.ts'))
+  const entryFile = await exists(file('src/entry-client.ts')) ? 'src/entry-client.ts' : 'src/entry-client.js'
+  const entry = await readTextIfExists(file(entryFile))
   if (!entry || !/^import\s+['"]virtual:fict-kit\/entry-client['"];?\s*$/m.test(entry)) return
 
-  if (await exists(file('tsconfig.json'))) {
-    const { compilerOptions } = await readJsoncFile<Tsconfig>(file('tsconfig.json'))
+  const config = file(await projectLanguageConfig(root, entryFile.endsWith('.ts')))
+  if (await exists(config)) {
+    const { compilerOptions } = await readJsoncFile<Tsconfig>(config)
     const paths = compilerOptions?.paths?.['~/*']
     if (paths && (paths.length !== 1 || path.resolve(root, compilerOptions?.baseUrl ?? '.', paths[0]!) !== path.resolve(root, 'src/*'))) {
       throw new Error('Kit expects ~/* to resolve to src/*. Specify your aliases in fictcn.json before running init.')
@@ -34,12 +38,13 @@ export async function detectKitProject(root: string) {
         throw new Error(`Custom Kit file ${name}. Upgrade to Tailwind CSS 4 and @tailwindcss/postcss before running init.`)
       }
     }
-    return { client: null, needsImport: !/^\s*import\s+['"]\.\/styles\.css['"]/m.test(entry), upgradeTailwind: true }
+    return { entryFile, client: null, needsImport: !/^\s*import\s+['"]\.\/styles\.css['"]/m.test(entry), upgradeTailwind: true }
   }
 
   const original = /^import\s+['"]virtual:fict-kit\/entry-client['"];?$/.test(entry.trim())
   const newline = entry.includes('\r\n') ? '\r\n' : '\n'
   return {
+    entryFile,
     upgradeTailwind: false,
     client: original ? "import './styles/globals.css'" + newline + entry : null,
     needsImport: !original && !/^\s*import\s+['"]\.\/styles\/globals\.css['"]/m.test(entry),

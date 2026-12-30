@@ -50,9 +50,10 @@ async function initialize(options: InitOptions) {
   if (initialized && options.tsx !== undefined && options.tsx !== (previous.tsx ?? true)) {
     throw new Error('Choose JavaScript or TypeScript when initializing a new project. Existing files cannot be converted in place.')
   }
-  if (!initialized && (options.tsx === false || options.tsx === undefined &&
-      await exists(resolvePathWithinRoot(projectRoot, 'jsconfig.json')) &&
-      !await exists(resolvePathWithinRoot(projectRoot, 'tsconfig.json')))) {
+  const jsProject = !initialized && options.tsx === undefined && (kit?.entryFile.endsWith('.js') ||
+    await exists(resolvePathWithinRoot(projectRoot, 'jsconfig.json')) &&
+    !await exists(resolvePathWithinRoot(projectRoot, 'tsconfig.json')))
+  if (!initialized && (options.tsx === false || jsProject)) {
     config.tsx = false
     if (!await exists(resolvePathWithinRoot(projectRoot, config.tailwindConfig))) {
       config.tailwindConfig = 'tailwind.config.js'
@@ -84,11 +85,11 @@ async function initialize(options: InitOptions) {
     styledCss = rewriteDesignCss(base, previous.design, config.design, { force, allowMissing: true })
   }
 
-  if (kit?.needsImport) log(colors.yellow(`Import './${path.posix.relative('src', config.css)}' from src/entry-client.ts to load the theme.`))
+  if (kit?.needsImport) log(colors.yellow(`Import './${path.posix.relative('src', config.css)}' from ${kit.entryFile} to load the theme.`))
   if (kit?.upgradeTailwind) log('Upgrading the default Kit stylesheet and PostCSS plugin to Tailwind CSS 4.')
   if (!dryRun) {
     await ensureConfigFile(projectRoot, config)
-    if (kit?.client) await upsertTextFile(projectRoot, 'src/entry-client.ts', kit.client)
+    if (kit?.client) await upsertTextFile(projectRoot, kit.entryFile, kit.client)
     if (kit?.upgradeTailwind) {
       await upsertTextFile(projectRoot, 'postcss.config.cjs', createPostcssConfig('cjs'))
       await upsertTextFile(projectRoot, config.tailwindConfig, createTailwindConfig([
