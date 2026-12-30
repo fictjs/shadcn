@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
-import { iconKey, referenceIconRows } from './lib/gallery-icons.mjs'
+import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
 import { galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
@@ -26,14 +26,20 @@ const blocks = new Set()
 const previews = {}
 const examples = new Set()
 const galleries = new Map()
+const docsIcons = new Map()
 function addExamples(dir, includeGalleries = false) {
   if (!existsSync(dir)) return
   for (const file of readdirSync(dir)) {
     if (file.startsWith('_') || !file.endsWith('.tsx')) continue
     const name = path.parse(file).name
     examples.add(name)
-    if (!includeGalleries) continue
-    const titles = galleryTitles(file, readFileSync(path.join(dir, file), 'utf8'))
+    const code = readFileSync(path.join(dir, file), 'utf8')
+    if (!includeGalleries) {
+      const icons = referenceDocumentIcons(file, code)
+      if (icons.size) docsIcons.set(name, [...new Set([...(docsIcons.get(name) ?? []), ...icons])].sort())
+      continue
+    }
+    const titles = galleryTitles(file, code)
     if (titles.length) galleries.set(name, [...new Set([...(galleries.get(name) ?? []), ...titles])].sort())
   }
 }
@@ -133,6 +139,7 @@ const snapshot = {
   showcases,
   rtlGallery,
   galleryIcons,
+  docsIcons: Object.fromEntries([...docsIcons.keys()].sort().map(key => [key, docsIcons.get(key)])),
   galleries: Object.fromEntries([...galleries.keys()].sort().map(key => [key, galleries.get(key)])),
   registryExamples,
   docsExamples: [...examples].sort(),

@@ -1802,6 +1802,1115 @@
       "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/Delete02Icon"
     ]
   },
+  "docsIcons": {
+    "ai-sdk-helper-demo": [
+      "lucide:ArrowUp",
+      "lucide:Globe",
+      "lucide:Image",
+      "lucide:MessageCircleDashed",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope"
+    ],
+    "alert-basic": [
+      "lucide:CheckCircle2"
+    ],
+    "alert-colors": [
+      "lucide:AlertTriangle"
+    ],
+    "alert-demo": [
+      "lucide:CheckCircle2",
+      "lucide:Info"
+    ],
+    "alert-destructive": [
+      "lucide:AlertCircle"
+    ],
+    "alert-dialog-destructive": [
+      "lucide:Trash2"
+    ],
+    "alert-dialog-media": [
+      "lucide:CircleFadingPlus"
+    ],
+    "alert-dialog-rtl": [
+      "lucide:Bluetooth"
+    ],
+    "alert-dialog-small-media": [
+      "lucide:Bluetooth"
+    ],
+    "alert-rtl": [
+      "lucide:CheckCircle2",
+      "lucide:Info"
+    ],
+    "attachment-demo": [
+      "lucide:FileCode",
+      "lucide:X"
+    ],
+    "attachment-group": [
+      "lucide:FileCode",
+      "lucide:FileText",
+      "lucide:Table",
+      "lucide:X"
+    ],
+    "attachment-image": [
+      "lucide:X"
+    ],
+    "attachment-sizes": [
+      "lucide:FileText"
+    ],
+    "attachment-states": [
+      "lucide:Check",
+      "lucide:Clock",
+      "lucide:FileText",
+      "lucide:FileWarning",
+      "lucide:RefreshCw",
+      "lucide:X"
+    ],
+    "attachment-trigger": [
+      "lucide:Copy",
+      "lucide:FileSearch",
+      "lucide:X"
+    ],
+    "avatar-badge-icon": [
+      "lucide:Plus"
+    ],
+    "avatar-group-count-icon": [
+      "lucide:Plus"
+    ],
+    "badge-icon": [
+      "lucide:BadgeCheck",
+      "lucide:Bookmark"
+    ],
+    "badge-link": [
+      "lucide:ArrowUpRight"
+    ],
+    "badge-rtl": [
+      "lucide:BadgeCheck",
+      "lucide:Bookmark"
+    ],
+    "breadcrumb-dropdown": [
+      "lucide:ChevronDown",
+      "lucide:Dot"
+    ],
+    "breadcrumb-rtl": [
+      "lucide:ChevronDown",
+      "lucide:Dot"
+    ],
+    "breadcrumb-separator": [
+      "lucide:Dot"
+    ],
+    "bubble-collapsible": [
+      "lucide:ChevronDown"
+    ],
+    "bubble-popover": [
+      "lucide:Info"
+    ],
+    "bubble-tooltip": [
+      "lucide:Check"
+    ],
+    "button-demo": [
+      "lucide:ArrowUp"
+    ],
+    "button-group-demo": [
+      "lucide:Archive",
+      "lucide:ArrowLeft",
+      "lucide:CalendarPlus",
+      "lucide:Clock",
+      "lucide:ListFilter",
+      "lucide:MailCheck",
+      "lucide:MoreHorizontal",
+      "lucide:Tag",
+      "lucide:Trash2"
+    ],
+    "button-group-dropdown": [
+      "lucide:AlertTriangle",
+      "lucide:Check",
+      "lucide:ChevronDown",
+      "lucide:Copy",
+      "lucide:Share",
+      "lucide:Trash",
+      "lucide:UserRoundX",
+      "lucide:VolumeOff"
+    ],
+    "button-group-input": [
+      "lucide:Search"
+    ],
+    "button-group-input-group": [
+      "lucide:AudioLines",
+      "lucide:Plus"
+    ],
+    "button-group-nested": [
+      "lucide:AudioLines",
+      "lucide:Plus"
+    ],
+    "button-group-orientation": [
+      "lucide:Minus",
+      "lucide:Plus"
+    ],
+    "button-group-popover": [
+      "lucide:Bot",
+      "lucide:ChevronDown"
+    ],
+    "button-group-rtl": [
+      "lucide:Archive",
+      "lucide:ArrowLeft",
+      "lucide:CalendarPlus",
+      "lucide:Clock",
+      "lucide:ListFilter",
+      "lucide:MailCheck",
+      "lucide:MoreHorizontal",
+      "lucide:Tag",
+      "lucide:Trash2"
+    ],
+    "button-group-select": [
+      "lucide:ArrowRight"
+    ],
+    "button-group-size": [
+      "lucide:Plus"
+    ],
+    "button-group-split": [
+      "tabler:IconPlus"
+    ],
+    "button-icon": [
+      "lucide:CircleFadingArrowUp"
+    ],
+    "button-rounded": [
+      "lucide:ArrowUp"
+    ],
+    "button-rtl": [
+      "lucide:ArrowRight",
+      "lucide:Plus"
+    ],
+    "button-size": [
+      "lucide:ArrowUpRight"
+    ],
+    "button-with-icon": [
+      "tabler:IconGitBranch",
+      "tabler:IconGitFork"
+    ],
+    "calendar-hijri": [
+      "lucide:ChevronDown",
+      "lucide:ChevronLeft",
+      "lucide:ChevronRight"
+    ],
+    "calendar-time": [
+      "lucide:Clock2"
+    ],
+    "card-small": [
+      "lucide:ChevronRight"
+    ],
+    "chain-of-thought-basic": [
+      "lucide:CircleCheck"
+    ],
+    "chain-of-thought-demo": [
+      "lucide:ArrowUpRight",
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:Globe",
+      "lucide:LoaderCircle"
+    ],
+    "chat-demo": [
+      "lucide:ArrowUp",
+      "lucide:CircleCheck",
+      "lucide:Globe",
+      "lucide:LoaderCircle",
+      "lucide:MessageCircleDashed",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope",
+      "lucide:Terminal"
+    ],
+    "code-block-actions": [
+      "lucide:Download",
+      "lucide:Terminal",
+      "lucide:WrapText"
+    ],
+    "code-block-ansi": [
+      "lucide:Terminal"
+    ],
+    "code-block-demo": [
+      "lucide:Download",
+      "lucide:FileCode",
+      "lucide:WrapText"
+    ],
+    "code-block-header": [
+      "lucide:Terminal"
+    ],
+    "code-block-rtl": [
+      "lucide:Terminal"
+    ],
+    "code-block-show-more": [
+      "lucide:ChevronDown"
+    ],
+    "code-block-show-more-scroll": [
+      "lucide:ChevronDown"
+    ],
+    "code-block-size": [
+      "lucide:Terminal"
+    ],
+    "code-block-streaming": [
+      "lucide:RotateCcw"
+    ],
+    "code-block-trace": [
+      "lucide:Terminal"
+    ],
+    "code-block-typeset": [
+      "lucide:FileCode"
+    ],
+    "collapsible-basic": [
+      "lucide:ChevronDown"
+    ],
+    "collapsible-demo": [
+      "lucide:ChevronsUpDown"
+    ],
+    "collapsible-file-tree": [
+      "lucide:ChevronRight",
+      "lucide:File",
+      "lucide:Folder"
+    ],
+    "collapsible-rtl": [
+      "lucide:ChevronsUpDown"
+    ],
+    "collapsible-settings": [
+      "lucide:Maximize",
+      "lucide:Minimize"
+    ],
+    "combobox-input-group": [
+      "lucide:Globe"
+    ],
+    "command-demo": [
+      "lucide:Calculator",
+      "lucide:Calendar",
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:Smile",
+      "lucide:User"
+    ],
+    "command-dialog": [
+      "lucide:Calculator",
+      "lucide:Calendar",
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:Smile",
+      "lucide:User"
+    ],
+    "command-groups": [
+      "lucide:Calculator",
+      "lucide:Calendar",
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:Smile",
+      "lucide:User"
+    ],
+    "command-rtl": [
+      "lucide:Calculator",
+      "lucide:Calendar",
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:Smile",
+      "lucide:User"
+    ],
+    "command-scrollable": [
+      "lucide:Bell",
+      "lucide:Calculator",
+      "lucide:Calendar",
+      "lucide:ClipboardPaste",
+      "lucide:Code",
+      "lucide:Copy",
+      "lucide:CreditCard",
+      "lucide:FileText",
+      "lucide:Folder",
+      "lucide:FolderPlus",
+      "lucide:HelpCircle",
+      "lucide:Home",
+      "lucide:Image",
+      "lucide:Inbox",
+      "lucide:LayoutGrid",
+      "lucide:List",
+      "lucide:Plus",
+      "lucide:Scissors",
+      "lucide:Settings",
+      "lucide:Trash",
+      "lucide:User",
+      "lucide:ZoomIn",
+      "lucide:ZoomOut"
+    ],
+    "command-shortcuts": [
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:User"
+    ],
+    "confirmation-demo": [
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle",
+      "lucide:Terminal"
+    ],
+    "context-menu-destructive": [
+      "lucide:Pencil",
+      "lucide:Share",
+      "lucide:Trash"
+    ],
+    "context-menu-icons": [
+      "lucide:ClipboardPaste",
+      "lucide:Copy",
+      "lucide:Scissors",
+      "lucide:Trash"
+    ],
+    "context-menu-rtl": [
+      "lucide:ArrowLeft",
+      "lucide:ArrowRight",
+      "lucide:RotateCw"
+    ],
+    "data-picker-with-dropdowns": [
+      "lucide:ChevronDown"
+    ],
+    "data-table-demo": [
+      "lucide:ArrowUpDown",
+      "lucide:ChevronDown",
+      "lucide:MoreHorizontal"
+    ],
+    "data-table-rtl": [
+      "lucide:ArrowUpDown",
+      "lucide:ChevronDown",
+      "lucide:MoreHorizontal"
+    ],
+    "date-picker-demo": [
+      "lucide:ChevronDown"
+    ],
+    "date-picker-input": [
+      "lucide:Calendar"
+    ],
+    "date-picker-natural-language": [
+      "lucide:Calendar"
+    ],
+    "date-picker-range": [
+      "lucide:Calendar"
+    ],
+    "date-picker-rtl": [
+      "lucide:ChevronDown"
+    ],
+    "date-picker-time": [
+      "lucide:ChevronDown"
+    ],
+    "drawer-demo": [
+      "lucide:Minus",
+      "lucide:Plus"
+    ],
+    "drawer-rtl": [
+      "lucide:Minus",
+      "lucide:Plus"
+    ],
+    "dropdown-menu-avatar": [
+      "lucide:BadgeCheck",
+      "lucide:Bell",
+      "lucide:CreditCard",
+      "lucide:LogOut"
+    ],
+    "dropdown-menu-checkboxes-icons": [
+      "lucide:Bell",
+      "lucide:Mail",
+      "lucide:MessageSquare"
+    ],
+    "dropdown-menu-complex": [
+      "lucide:Bell",
+      "lucide:CreditCard",
+      "lucide:Download",
+      "lucide:Eye",
+      "lucide:File",
+      "lucide:FileCode",
+      "lucide:FileText",
+      "lucide:Folder",
+      "lucide:FolderOpen",
+      "lucide:FolderSearch",
+      "lucide:HelpCircle",
+      "lucide:Keyboard",
+      "lucide:Languages",
+      "lucide:Layout",
+      "lucide:LogOut",
+      "lucide:Mail",
+      "lucide:Monitor",
+      "lucide:Moon",
+      "lucide:MoreHorizontal",
+      "lucide:Palette",
+      "lucide:Save",
+      "lucide:Settings",
+      "lucide:Shield",
+      "lucide:Sun",
+      "lucide:User"
+    ],
+    "dropdown-menu-destructive": [
+      "lucide:Pencil",
+      "lucide:Share",
+      "lucide:Trash"
+    ],
+    "dropdown-menu-icons": [
+      "lucide:CreditCard",
+      "lucide:LogOut",
+      "lucide:Settings",
+      "lucide:User"
+    ],
+    "dropdown-menu-radio-icons": [
+      "lucide:Building2",
+      "lucide:CreditCard",
+      "lucide:Wallet"
+    ],
+    "dropdown-menu-rtl": [
+      "lucide:CreditCard",
+      "lucide:Settings",
+      "lucide:User"
+    ],
+    "empty-avatar-group": [
+      "lucide:Plus"
+    ],
+    "empty-background": [
+      "lucide:RefreshCcw",
+      "tabler:IconBell"
+    ],
+    "empty-card": [
+      "lucide:ArrowUpRight",
+      "lucide:Folder"
+    ],
+    "empty-demo": [
+      "lucide:ArrowUpRight",
+      "tabler:IconFolderCode"
+    ],
+    "empty-input-group": [
+      "lucide:Search"
+    ],
+    "empty-outline": [
+      "tabler:IconCloud"
+    ],
+    "empty-rtl": [
+      "lucide:ArrowUpRight",
+      "tabler:IconFolderCode"
+    ],
+    "file-tree-demo": [
+      "lucide:ChevronRight",
+      "lucide:File",
+      "lucide:Folder"
+    ],
+    "file-upload-list": [
+      "lucide:File"
+    ],
+    "input-group-block-start": [
+      "lucide:Copy",
+      "lucide:FileCode"
+    ],
+    "input-group-button": [
+      "tabler:IconCheck",
+      "tabler:IconCopy",
+      "tabler:IconInfoCircle",
+      "tabler:IconStar"
+    ],
+    "input-group-button-group": [
+      "lucide:Link2"
+    ],
+    "input-group-demo": [
+      "lucide:Search"
+    ],
+    "input-group-dropdown": [
+      "lucide:ChevronDown",
+      "lucide:MoreHorizontal"
+    ],
+    "input-group-icon": [
+      "lucide:Check",
+      "lucide:CreditCard",
+      "lucide:Info",
+      "lucide:Mail",
+      "lucide:Search",
+      "lucide:Star"
+    ],
+    "input-group-in-card": [
+      "lucide:ExternalLink",
+      "lucide:Mail"
+    ],
+    "input-group-inline-end": [
+      "lucide:EyeOff"
+    ],
+    "input-group-inline-start": [
+      "lucide:Search"
+    ],
+    "input-group-kbd": [
+      "lucide:Search"
+    ],
+    "input-group-label": [
+      "lucide:Info"
+    ],
+    "input-group-rtl": [
+      "lucide:Search"
+    ],
+    "input-group-spinner": [
+      "lucide:Loader"
+    ],
+    "input-group-textarea": [
+      "tabler:IconBrandJavascript",
+      "tabler:IconCopy",
+      "tabler:IconCornerDownLeft",
+      "tabler:IconRefresh"
+    ],
+    "input-group-textarea-examples": [
+      "lucide:ArrowUp",
+      "lucide:Code",
+      "lucide:Copy",
+      "lucide:Info",
+      "lucide:RefreshCw"
+    ],
+    "input-group-tooltip": [
+      "lucide:HelpCircle",
+      "lucide:Info"
+    ],
+    "input-group-with-addons": [
+      "lucide:Copy",
+      "lucide:EyeOff",
+      "lucide:Info",
+      "lucide:Mic",
+      "lucide:Radio",
+      "lucide:Search",
+      "lucide:Star"
+    ],
+    "input-group-with-buttons": [
+      "lucide:Copy",
+      "lucide:Trash"
+    ],
+    "input-group-with-kbd": [
+      "lucide:Check",
+      "lucide:Info",
+      "lucide:Search",
+      "lucide:Sparkles"
+    ],
+    "input-group-with-tooltip": [
+      "lucide:ChevronDown",
+      "lucide:Info",
+      "lucide:Star"
+    ],
+    "input-input-group": [
+      "lucide:Info"
+    ],
+    "input-otp-form": [
+      "lucide:RefreshCw"
+    ],
+    "item-avatar": [
+      "lucide:Plus"
+    ],
+    "item-demo": [
+      "lucide:BadgeCheck",
+      "lucide:ChevronRight"
+    ],
+    "item-dropdown": [
+      "lucide:ChevronDown"
+    ],
+    "item-group": [
+      "lucide:Plus"
+    ],
+    "item-icon": [
+      "lucide:ShieldAlert"
+    ],
+    "item-link": [
+      "lucide:ChevronRight",
+      "lucide:ExternalLink"
+    ],
+    "item-rtl": [
+      "lucide:BadgeCheck",
+      "lucide:ChevronRight"
+    ],
+    "item-size": [
+      "lucide:Inbox"
+    ],
+    "item-variant": [
+      "lucide:Inbox"
+    ],
+    "kbd-input-group": [
+      "lucide:Search"
+    ],
+    "marker-border": [
+      "lucide:FileText",
+      "lucide:GitBranch",
+      "lucide:Search"
+    ],
+    "marker-demo": [
+      "lucide:GitBranch",
+      "lucide:Search"
+    ],
+    "marker-icon": [
+      "lucide:BookOpenCheck",
+      "lucide:GitBranch",
+      "lucide:Search"
+    ],
+    "marker-link-button": [
+      "lucide:GitBranch",
+      "lucide:RotateCcw"
+    ],
+    "menubar-icons": [
+      "lucide:File",
+      "lucide:Folder",
+      "lucide:HelpCircle",
+      "lucide:Save",
+      "lucide:Settings",
+      "lucide:Trash"
+    ],
+    "message-actions": [
+      "lucide:Copy",
+      "lucide:RefreshCcw",
+      "lucide:ThumbsDown",
+      "lucide:ThumbsUp"
+    ],
+    "message-attachment": [
+      "lucide:Download",
+      "lucide:FileText"
+    ],
+    "message-pattern": [
+      "lucide:Check",
+      "lucide:Copy",
+      "lucide:Pencil",
+      "lucide:RefreshCcw",
+      "lucide:ThumbsDown",
+      "lucide:ThumbsUp"
+    ],
+    "message-scroller-anchoring": [
+      "lucide:ArrowUp",
+      "lucide:MessageCircleDashed",
+      "lucide:RotateCw"
+    ],
+    "message-scroller-animation": [
+      "lucide:ArrowUp",
+      "lucide:MessageCircleDashed",
+      "lucide:RotateCw"
+    ],
+    "message-scroller-demo": [
+      "lucide:ArrowUp",
+      "lucide:Globe",
+      "lucide:Image",
+      "lucide:MessageCircleDashed",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope"
+    ],
+    "message-scroller-group-chat": [
+      "lucide:RotateCw"
+    ],
+    "message-scroller-load-history": [
+      "lucide:RotateCw"
+    ],
+    "message-scroller-previous-context": [
+      "lucide:ArrowUp",
+      "lucide:Globe",
+      "lucide:Image",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope"
+    ],
+    "message-scroller-streaming": [
+      "lucide:ArrowUp",
+      "lucide:Globe",
+      "lucide:Image",
+      "lucide:MessageCircleDashed",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope"
+    ],
+    "model-selector-demo": [
+      "lucide:ArrowUp",
+      "lucide:ChevronDown",
+      "lucide:Plus"
+    ],
+    "navigation-menu-demo": [
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:CircleDashed"
+    ],
+    "navigation-menu-rtl": [
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:CircleDashed"
+    ],
+    "outline-item-group": [
+      "lucide:Inbox"
+    ],
+    "plan-basic": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:CircleDot",
+      "lucide:Route"
+    ],
+    "plan-demo": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:CircleDot",
+      "lucide:Route"
+    ],
+    "plan-description": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:Route"
+    ],
+    "prompt-input-demo": [
+      "lucide:ArrowUp",
+      "lucide:ChevronDown",
+      "lucide:FileText",
+      "lucide:Plus",
+      "lucide:X"
+    ],
+    "queue-basic": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:ListChecks",
+      "lucide:ListTodo"
+    ],
+    "queue-demo": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:CircleDot",
+      "lucide:ListChecks",
+      "lucide:ListTodo"
+    ],
+    "queue-descriptions": [
+      "lucide:Circle",
+      "lucide:CircleCheck",
+      "lucide:ListChecks",
+      "lucide:ListTodo"
+    ],
+    "reasoning-basic": [
+      "lucide:CircleCheck"
+    ],
+    "reasoning-duration": [
+      "lucide:CircleCheck"
+    ],
+    "sidebar-controlled": [
+      "lucide:Frame",
+      "lucide:LifeBuoy",
+      "lucide:Map",
+      "lucide:PanelLeftClose",
+      "lucide:PanelLeftOpen",
+      "lucide:PieChart",
+      "lucide:Send"
+    ],
+    "sidebar-demo": [
+      "lucide:AudioWaveform",
+      "lucide:BadgeCheck",
+      "lucide:Bell",
+      "lucide:BookOpen",
+      "lucide:Bot",
+      "lucide:ChevronRight",
+      "lucide:ChevronsUpDown",
+      "lucide:Command",
+      "lucide:CreditCard",
+      "lucide:Folder",
+      "lucide:Forward",
+      "lucide:Frame",
+      "lucide:GalleryVerticalEnd",
+      "lucide:LogOut",
+      "lucide:Map",
+      "lucide:MoreHorizontal",
+      "lucide:PieChart",
+      "lucide:Plus",
+      "lucide:Settings2",
+      "lucide:Sparkles",
+      "lucide:SquareTerminal",
+      "lucide:Trash2"
+    ],
+    "sidebar-footer": [
+      "lucide:ChevronUp"
+    ],
+    "sidebar-group": [
+      "lucide:LifeBuoy",
+      "lucide:Send"
+    ],
+    "sidebar-group-action": [
+      "lucide:Frame",
+      "lucide:Map",
+      "lucide:PieChart",
+      "lucide:Plus"
+    ],
+    "sidebar-group-collapsible": [
+      "lucide:ChevronDown",
+      "lucide:LifeBuoy",
+      "lucide:Send"
+    ],
+    "sidebar-header": [
+      "lucide:ChevronDown"
+    ],
+    "sidebar-menu": [
+      "lucide:Frame",
+      "lucide:LifeBuoy",
+      "lucide:Map",
+      "lucide:PieChart",
+      "lucide:Send"
+    ],
+    "sidebar-menu-action": [
+      "lucide:Frame",
+      "lucide:LifeBuoy",
+      "lucide:Map",
+      "lucide:MoreHorizontal",
+      "lucide:PieChart",
+      "lucide:Send"
+    ],
+    "sidebar-menu-badge": [
+      "lucide:Frame",
+      "lucide:LifeBuoy",
+      "lucide:Map",
+      "lucide:PieChart",
+      "lucide:Send"
+    ],
+    "sidebar-menu-collapsible": [
+      "lucide:ChevronRight"
+    ],
+    "sidebar-rsc": [
+      "lucide:Frame",
+      "lucide:LifeBuoy",
+      "lucide:Map",
+      "lucide:PieChart",
+      "lucide:Send"
+    ],
+    "sidebar-rtl": [
+      "lucide:BadgeCheck",
+      "lucide:Bell",
+      "lucide:BookOpen",
+      "lucide:Bot",
+      "lucide:ChevronRight",
+      "lucide:ChevronsUpDown",
+      "lucide:CreditCard",
+      "lucide:Folder",
+      "lucide:Forward",
+      "lucide:Frame",
+      "lucide:GalleryVerticalEnd",
+      "lucide:LogOut",
+      "lucide:Map",
+      "lucide:MoreHorizontal",
+      "lucide:PieChart",
+      "lucide:Settings2",
+      "lucide:Sparkles",
+      "lucide:SquareTerminal",
+      "lucide:Trash2"
+    ],
+    "sources-basic": [
+      "lucide:ArrowUpRight",
+      "lucide:Globe"
+    ],
+    "sources-demo": [
+      "lucide:ArrowUpRight",
+      "lucide:Globe"
+    ],
+    "spinner-custom": [
+      "lucide:Loader"
+    ],
+    "spinner-input-group": [
+      "lucide:ArrowUp"
+    ],
+    "stack-trace-basic": [
+      "lucide:CircleX"
+    ],
+    "stack-trace-demo": [
+      "lucide:FileCode",
+      "lucide:Layers",
+      "lucide:Terminal"
+    ],
+    "stack-trace-frames": [
+      "lucide:CircleX",
+      "lucide:FileCode",
+      "lucide:Layers"
+    ],
+    "subagent-basic": [
+      "lucide:CircleCheck"
+    ],
+    "subagent-demo": [
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle"
+    ],
+    "subagent-details": [
+      "lucide:CircleCheck"
+    ],
+    "subagent-running": [
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle"
+    ],
+    "suggestion-demo": [
+      "lucide:ArrowUp",
+      "lucide:Plus"
+    ],
+    "table-actions": [
+      "lucide:MoreHorizontal"
+    ],
+    "tabs-icons": [
+      "lucide:AppWindow",
+      "lucide:Code"
+    ],
+    "tanstack-ai-helper-demo": [
+      "lucide:ArrowUp",
+      "lucide:Globe",
+      "lucide:Image",
+      "lucide:MessageCircleDashed",
+      "lucide:Paperclip",
+      "lucide:Plus",
+      "lucide:RotateCw",
+      "lucide:Telescope"
+    ],
+    "task-basic": [
+      "lucide:FileSearch",
+      "lucide:FileText",
+      "lucide:Search"
+    ],
+    "task-demo": [
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle"
+    ],
+    "terminal-basic": [
+      "lucide:Terminal"
+    ],
+    "terminal-demo": [
+      "lucide:Terminal"
+    ],
+    "terminal-error": [
+      "lucide:Terminal"
+    ],
+    "test-results-basic": [
+      "lucide:Check",
+      "lucide:FlaskConical",
+      "lucide:X"
+    ],
+    "test-results-demo": [
+      "lucide:Check",
+      "lucide:CircleDashed",
+      "lucide:FileCode",
+      "lucide:FlaskConical",
+      "lucide:X"
+    ],
+    "test-results-suites": [
+      "lucide:Check",
+      "lucide:CircleDashed",
+      "lucide:FileCode",
+      "lucide:FlaskConical",
+      "lucide:X"
+    ],
+    "toggle-demo": [
+      "lucide:Bookmark"
+    ],
+    "toggle-group-demo": [
+      "lucide:Bold",
+      "lucide:Italic",
+      "lucide:Underline"
+    ],
+    "toggle-group-disabled": [
+      "lucide:Bold",
+      "lucide:Italic",
+      "lucide:Underline"
+    ],
+    "toggle-group-vertical": [
+      "lucide:Bold",
+      "lucide:Italic",
+      "lucide:Underline"
+    ],
+    "toggle-outline": [
+      "lucide:Bold",
+      "lucide:Italic"
+    ],
+    "toggle-rtl": [
+      "lucide:Bookmark"
+    ],
+    "toggle-text": [
+      "lucide:Italic"
+    ],
+    "tool-approval": [
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle",
+      "lucide:Terminal"
+    ],
+    "tool-basic": [
+      "lucide:Terminal"
+    ],
+    "tool-demo": [
+      "lucide:Terminal"
+    ],
+    "tool-sheet": [
+      "lucide:ChevronRight",
+      "lucide:FileText"
+    ],
+    "tool-states": [
+      "lucide:Terminal"
+    ],
+    "tooltip-keyboard": [
+      "lucide:Save"
+    ],
+    "trace-collapsible": [
+      "lucide:Terminal"
+    ],
+    "trace-commit": [
+      "lucide:ChevronRight",
+      "lucide:FilePen",
+      "lucide:FilePlus",
+      "lucide:GitCommitHorizontal"
+    ],
+    "trace-demo": [
+      "lucide:ArrowUpRight",
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:Globe",
+      "lucide:LoaderCircle"
+    ],
+    "trace-description": [
+      "lucide:FilePen",
+      "lucide:Search",
+      "lucide:Terminal"
+    ],
+    "trace-dialog": [
+      "lucide:ArrowUpRight",
+      "lucide:ChevronRight",
+      "lucide:Globe"
+    ],
+    "trace-group": [
+      "lucide:FileText",
+      "lucide:Search",
+      "lucide:Terminal"
+    ],
+    "trace-link": [
+      "lucide:ArrowUpRight",
+      "lucide:ChevronRight",
+      "lucide:FileText",
+      "lucide:Globe"
+    ],
+    "trace-open": [
+      "lucide:Terminal"
+    ],
+    "trace-sheet": [
+      "lucide:ChevronRight",
+      "lucide:FolderSearch"
+    ],
+    "trace-sources": [
+      "lucide:ArrowUpRight",
+      "lucide:Globe"
+    ],
+    "trace-static": [
+      "lucide:GitBranch"
+    ],
+    "trace-status": [
+      "lucide:Circle",
+      "lucide:CircleAlert",
+      "lucide:CircleCheck",
+      "lucide:LoaderCircle"
+    ],
+    "trace-steps": [
+      "lucide:ChevronRight",
+      "lucide:FileText",
+      "lucide:Search"
+    ],
+    "trace-thinking": [
+      "lucide:Brain"
+    ],
+    "trace-tool-calls": [
+      "lucide:Terminal"
+    ],
+    "trace-turn": [
+      "lucide:Brain",
+      "lucide:ChevronRight",
+      "lucide:FileText",
+      "lucide:Terminal"
+    ]
+  },
   "galleries": {
     "accordion-example": [
       "Basic",
