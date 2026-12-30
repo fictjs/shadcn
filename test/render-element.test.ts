@@ -23,6 +23,18 @@ describe('primitive host rendering', () => {
     expect(renderChild(null, read)).toBe('Done')
   })
 
+  it('renders a callback host with the composed label and honors replacement children', () => {
+    const read = () => 'Details'
+    const link = renderChild(props => jsx('a', { ...props, href: '#details' }), read)
+    const named = renderChild(props => jsx('span', { ...props, children: 'Custom' }), read)
+    const html = renderToString(() => link)
+    expect(html).toContain('href="#details"')
+    expect(html).toContain('>Details<')
+    const replacement = renderToString(() => named)
+    expect(replacement).toContain('>Custom<')
+    expect(replacement).not.toContain('Details')
+  })
+
   it('keeps default host attributes and exposes the live state to callbacks', () => {
     const state = { active: true, label: 'Next' }
     const result = renderToString(() => renderElement('button', {

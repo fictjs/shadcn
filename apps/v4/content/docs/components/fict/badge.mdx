@@ -103,3 +103,4 @@ export default function BadgeExample() {
 - `Badge` renders a span. Use `asChild` with an anchor to make a linked badge.
 - `variant` accepts `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`. Use text to communicate status independently of color.
 - For a replacement element, use `<Badge render={<a href="/releases" />}>Latest</Badge>`.
+- A [render callback](/docs/components/fict/render-element) can also forward the badge props to a link. Keep the supplied children to preserve live labels.

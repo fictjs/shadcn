@@ -74,3 +74,4 @@ export default function RenderElementDemoExample() {
 - Pass an element to compose the host through `Slot`. The element can supply its own children. Otherwise the primitive’s children are retained.
 - A render callback receives host props and the state object. Forward the props, including the ref and handlers, to the returned host. Read live state through its getters so the host keeps focus across updates.
 - Use `renderChild(render, () => props.children)` inside a slot to keep a live label on a replacement element. Explicit children on that element take priority.
+- For a slot callback such as `<Badge render={link}>Details</Badge>`, define `const link = (props: Record<string, unknown>) => <a {...props} href="#details" />`. This form receives the composed attributes, handlers, ref and children in one argument. Define the function once for a stable host.

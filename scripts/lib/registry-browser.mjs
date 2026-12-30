@@ -35,6 +35,7 @@ import { checkCrossOffset } from './cross-offset-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
+import { checkRenderCallbacks } from './render-callbacks-browser.mjs'
 import { checkRenderTargets } from './render-targets-browser.mjs'
 import { checkHoverDelay } from './hover-delay-browser.mjs'
 import { checkGroupSelection } from './group-selection-browser.mjs'
@@ -230,6 +231,7 @@ export async function checkBrowserExamples(url, names) {
     await checkGroupSelection(page, mount, 'registry-group-selection')
     await checkHoverDelay(page, mount, 'registry-hover-delay')
     await checkRenderTargets(page, mount, 'registry-render-targets')
+    await checkRenderCallbacks(page, mount, 'registry-render-callbacks')
     await checkEmptyStates(page, mount, 'registry-empty-states')
     await checkTableColumns(page, mount, 'registry-table-columns')
     await checkTableSelection(page, mount, 'registry-table-selection')

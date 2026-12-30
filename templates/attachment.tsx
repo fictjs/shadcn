@@ -82,8 +82,10 @@ export function AttachmentAction(props: Parameters<typeof Button>[0]) {
 type DefaultTriggerProps =
   | (JSX.IntrinsicElements['button'] & { asChild?: false })
   | (Parameters<typeof Slot.Root>[0] & { asChild: true; render?: never })
-type TriggerProps = DefaultTriggerProps | (Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & { asChild?: false })
+type RenderTriggerProps = JSX.IntrinsicElements['div'] & Required<RenderTarget> & { asChild?: false }
+type TriggerProps = DefaultTriggerProps | RenderTriggerProps
 
+export function AttachmentTrigger(props: RenderTriggerProps): JSX.Element
 export function AttachmentTrigger(props: DefaultTriggerProps): JSX.Element
 export function AttachmentTrigger(props: TriggerProps): JSX.Element
 export function AttachmentTrigger(props: TriggerProps) {

@@ -60,7 +60,7 @@ type DefaultButtonProps = VariantProps<typeof buttonVariants> & (
   | (Parameters<typeof Slot.Root>[0] & PressProps<'div'> & { asChild: true; disabled?: boolean })
 )
 
-type RenderButtonProps = VariantProps<typeof buttonVariants> & Parameters<typeof Slot.Root>[0] & PressProps<'div'> & Required<RenderTarget> & {
+type RenderButtonProps = VariantProps<typeof buttonVariants> & JSX.IntrinsicElements['div'] & PressProps<'div'> & Required<RenderTarget> & {
   asChild?: false
   nativeButton?: boolean
   disabled?: boolean
@@ -138,8 +138,8 @@ function SlottedButton(props: SlottedButtonProps) {
     onClickCapture={disabled ? preventPress : onClickCapture} onClick={pressHandler(onClick, onPress)} {...rest} />
 }
 
-export function Button(props: DefaultButtonProps): JSX.Element
 export function Button(props: RenderButtonProps): JSX.Element
+export function Button(props: DefaultButtonProps): JSX.Element
 export function Button(props: ButtonProps): JSX.Element
 export function Button(props: ButtonProps) {
   // A wrapper may create a fresh props object on every aria or data change.
@@ -201,11 +201,11 @@ type DefaultBadgeProps = VariantProps<typeof badgeVariants> & (
   | (JSX.IntrinsicElements['span'] & { asChild?: false })
   | (Parameters<typeof Slot.Root>[0] & { asChild: true; render?: never })
 )
-type RenderBadgeProps = VariantProps<typeof badgeVariants> & Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & { asChild?: false }
+type RenderBadgeProps = VariantProps<typeof badgeVariants> & JSX.IntrinsicElements['div'] & Required<RenderTarget> & { asChild?: false }
 export type BadgeProps = DefaultBadgeProps | RenderBadgeProps
 
-export function Badge(props: DefaultBadgeProps): JSX.Element
 export function Badge(props: RenderBadgeProps): JSX.Element
+export function Badge(props: DefaultBadgeProps): JSX.Element
 export function Badge(props: BadgeProps): JSX.Element
 export function Badge(props: BadgeProps) {
   if (props.asChild || 'render' in props) {

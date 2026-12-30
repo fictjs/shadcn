@@ -1,4 +1,7 @@
 // Compiled against the installed source with the consumer's strict Fict JSX settings.
+import { AttachmentTrigger } from '@/components/ui/attachment'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { InputGroupButton } from '@/components/ui/input-group'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
@@ -174,3 +177,15 @@ export const groupActions = (
 )
 // @ts-expect-error A plain group action still has a native button target.
 export const invalidGroupButton = <InputGroupButton onClick={event => event.currentTarget.href} />
+
+// Overload order must preserve contextual typing in both rendering modes.
+export const callbackHosts = (
+  <>
+    <Button ref={node => node?.form?.reset()} onClick={event => event.currentTarget.form?.reset()} />
+    <Button render={attrs => <a {...attrs} href="#file" />} ref={node => node?.focus()} />
+    <InputGroupButton render={attrs => <span {...attrs} />} onPress={event => event.currentTarget.focus()} />
+    <Badge render={attrs => <a {...attrs} href="#badge" />} ref={node => node?.focus()} />
+    <AttachmentTrigger ref={node => node?.form?.reset()} />
+    <AttachmentTrigger render={attrs => <a {...attrs} href="#asset" />} ref={node => node?.focus()} />
+  </>
+)
