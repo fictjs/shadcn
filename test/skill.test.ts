@@ -37,3 +37,26 @@ it('counts direct imports in a Fict showcase using project resolution and exclud
     await rm(cwd, { force: true, recursive: true })
   }
 })
+
+it('uses jsconfig aliases in a JavaScript app nested under a TypeScript workspace', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-skill-js-'))
+  const app = path.join(cwd, 'apps/web')
+  const script = path.resolve('skills/fictcn/scripts/showcase-coverage.mjs')
+  try {
+    await mkdir(path.join(cwd, 'node_modules'))
+    const ts = createRequire(import.meta.url).resolve('typescript/package.json')
+    await symlink(path.dirname(ts), path.join(cwd, 'node_modules/typescript'), 'junction')
+    await writeFile(path.join(cwd, 'tsconfig.json'), '{"compilerOptions":{"paths":{"@/*":["./workspace/*"]}}}')
+    await mkdir(path.join(app, 'src/ui'), { recursive: true })
+    await writeFile(path.join(app, 'jsconfig.json'), JSON.stringify({
+      compilerOptions: { paths: { '@/*': ['./src/*'] }, moduleResolution: 'bundler', module: 'ESNext', jsx: 'preserve' },
+    }))
+    await writeFile(path.join(app, 'src/ui/button.jsx'), 'export const Button = () => <button />')
+    await writeFile(path.join(app, 'src/demo.jsx'), "import { Button } from '@/ui/button'")
+    const report = JSON.parse(execFileSync(process.execPath, [script, 'src/ui', 'src/demo.jsx'],
+      { cwd: app, encoding: 'utf8' }))
+    expect(report).toEqual({ components: 1, files: 1, imported: 1, missing: [] })
+  } finally {
+    await rm(cwd, { force: true, recursive: true })
+  }
+})

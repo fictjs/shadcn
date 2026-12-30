@@ -1,12 +1,17 @@
 import { readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { relative, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import { argv, cwd, stdout } from 'node:process'
 
 const [ui, ...roots] = argv.slice(2)
 if (!ui || !roots.length) throw new Error('Expected a UI directory and one or more showcase files or directories.')
 const ts = createRequire(resolve(cwd(), 'package.json'))('typescript')
-const config = ts.findConfigFile(cwd(), ts.sys.fileExists, 'tsconfig.json')
+// Prefer the nearest project. A workspace tsconfig must not override a
+// JavaScript app's own path mappings. TypeScript wins ties in one folder.
+const config = ['tsconfig.json', 'jsconfig.json']
+  .map(name => ts.findConfigFile(cwd(), ts.sys.fileExists, name))
+  .filter(Boolean)
+  .sort((left, right) => dirname(right).length - dirname(left).length)[0]
 const options = config
   ? ts.getParsedCommandLineOfConfigFile(config, {}, {
     ...ts.sys,
