@@ -16,6 +16,13 @@ async function checkChartCard(page, name) {
   const card = chartCatalog.cards[name]
   const plot = page.locator('#app [data-chart-type]')
   await expect(plot, name).toHaveAccessibleName(card.title)
+  const footer = page.locator('#app [data-slot=card-footer]')
+  await expect(footer, name).toHaveCount(card.footer ? 1 : 0)
+  if (card.footer) {
+    await expect(footer, name).toContainText('Trending up by 5.2% this month')
+    await expect(footer, name).toContainText(card.footer)
+    await expect(footer.locator('svg[data-icon-name]'), name).toHaveCount(1)
+  }
   const legend = page.locator('#app [data-slot=chart-legend-content]')
   await expect(legend, name).toHaveCount(card.legend ? 1 : 0)
   if (card.legend) {

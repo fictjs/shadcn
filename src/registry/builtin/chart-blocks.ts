@@ -107,7 +107,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const byPeriod = interactive && kind === 'area'
   const donuts = kind === 'pie'
   const recipe = recipes[name]
-  const { title, subtitle, legend } = recipe
+  const { title, subtitle, legend, footer } = recipe
   const icons = chartIcons(recipe)
   const data = chartRows(recipe, byDevice)
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
@@ -162,7 +162,14 @@ const formatDate = (date: unknown) => fullDate.format(new Date(String(date)))`)
   const series = hint ? ' axes="x" grid={false} tickFormatter={formatWeekday}' + (activities ? ' series={[{ key: "running" }, { key: "swimming" }]}' : '')
     : byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
     : monthlyAxis ? ' tickFormatter={formatMonth}' : ''
-  return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
+  const trend = footer ? `
+      <CardFooter class="flex-col items-start gap-2 text-sm">
+        <div class="flex items-center gap-2 font-medium">
+          Trending up by 5.2% this month <TrendingUpIcon class="size-4 shrink-0" />
+        </div>
+        <div class="text-muted-foreground">${footer}</div>
+      </CardFooter>` : ''
+  return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, ${footer ? 'CardFooter, ' : ''}CardHeader, CardTitle } from '${context.uiImport('card')}'
 import { ${imports.join(', ')} } from '${context.uiImport('chart')}'${icons.length ? `
 import { ${icons.join(', ')} } from '${context.aliasFor(context.config.libDir + '/example-icons')}'` : ''}
 
@@ -182,7 +189,7 @@ ${state}  return (
         <ChartContainer config={config} class="border-0 p-0">
           <ChartPlot type="${plot}" label="${title}" data={${byPeriod ? 'visible' : 'data'}}${series}${options ? ' ' + options : ''}${hint || !recipe.tooltip ? '' : ' tooltip'} />${details}${legend ? '\n          <ChartLegend' + legendItems + ' />' : ''}
         </ChartContainer>
-      </CardContent>
+      </CardContent>${trend}
     </Card>
   )
 }

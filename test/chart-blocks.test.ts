@@ -12,7 +12,9 @@ describe('chart block recipes', () => {
     const [{ content }] = renderRegistryEntryFiles(entry, DEFAULT_CONFIG)
     const card = cards[name as keyof typeof cards]
     const icons = Object.values(card.config).flatMap(series => 'icon' in series ? [series.icon] : [])
-    expect(entry.registryDependencies).toEqual(icons.length ? ['card', 'chart', 'example-icons'] : ['card', 'chart'])
+    expect(content.includes('<CardFooter')).toBe('footer' in card)
+    if ('footer' in card) expect(content).toContain(card.footer)
+    expect(entry.registryDependencies).toEqual(icons.length || 'footer' in card ? ['card', 'chart', 'example-icons'] : ['card', 'chart'])
     for (const icon of icons) expect(content).toContain(`<${icon}Icon `)
     expect(content.includes('<ChartLegend')).toBe('legend' in card)
     for (const key of card.series) expect(content).toContain(`${key}: { label:`)

@@ -43,6 +43,7 @@ export function chartRows(recipe: ChartRecipe, year: boolean) {
 
 export function chartIcons(recipe: ChartRecipe) {
   const icons = new Set<string>()
+  if (recipe.footer) icons.add('TrendingUpIcon')
   for (const entry of Object.values(recipe.config)) if (entry.icon) icons.add(entry.icon + 'Icon')
   return [...icons]
 }

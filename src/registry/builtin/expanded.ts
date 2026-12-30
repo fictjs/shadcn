@@ -712,7 +712,7 @@ export const expandedBlockRegistry: RegistryEntry[] = Object.entries(chartCards)
   type: 'block',
   description: card.description,
   dependencies: [],
-  registryDependencies: ['card', 'chart', ...chartIcons(card).length ? ['example-icons'] : []],
+  registryDependencies: ['card', 'chart', ...(chartIcons(card).length ? ['example-icons'] : [])],
   files: [{
     path: `{{blocksDir}}/${name}.tsx`,
     content: context => renderChartBlock(name, context, toPascalCase(name) + 'Block'),
