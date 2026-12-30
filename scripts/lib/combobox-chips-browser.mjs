@@ -5,7 +5,7 @@ export async function checkComboboxChips(page, mount, example) {
   const tools = page.getByRole('combobox', { name: 'Tools' })
   const chip = name => page.getByRole('listitem').filter({ hasText: name })
   const remove = name => page.getByRole('button', { name: 'Remove ' + name })
-  const entries = () => page.locator('form').evaluate(form => new FormData(form).getAll('tools'))
+  const entries = () => page.locator('form').evaluate(form => new globalThis.FormData(form).getAll('tools'))
   await expect(page.getByRole('combobox', { name: 'Package' })).toHaveValue('Hooks')
   await expect(chip('Fict')).toBeVisible()
   await tools.click()

@@ -14,6 +14,6 @@ export async function checkRadioSelection(page, mount, example) {
   await expect(radio('Later')).toBeChecked()
   await expect(group).not.toHaveAttribute('aria-invalid', 'true')
   await expect(page.locator('output')).toHaveText('later')
-  expect(await page.locator('form').evaluate(form => new FormData(form).get('time'))).toBe('later')
+  expect(await page.locator('form').evaluate(form => new globalThis.FormData(form).get('time'))).toBe('later')
   await expect(page.locator('[isdisabled], [isinvalid]')).toHaveCount(0)
 }

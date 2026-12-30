@@ -6,7 +6,7 @@ export async function checkSelectKeys(page, mount, example) {
   const fruit = combobox('Fruit')
   const colors = combobox('Colors')
   const item = name => page.getByRole('option', { name })
-  const entries = key => page.locator('form').evaluate((node, name) => new FormData(node).getAll(name), key)
+  const entries = key => page.locator('form').evaluate((node, name) => new globalThis.FormData(node).getAll(name), key)
   await expect(fruit).toHaveClass(/\broot\b/)
   await expect(fruit).toHaveText('Choose')
   await expect(fruit).toHaveAccessibleDescription('Choose fruit')

@@ -15,7 +15,7 @@ export async function checkSelectCollections(page, mount, example) {
   await page.keyboard.press('Escape')
   await expect(cities).toHaveText('Tokyo, London')
   await expect(page.locator('output')).toHaveText('0,1')
-  expect(await page.locator('form').evaluate(node => new FormData(node).getAll('cities'))).toEqual(['jp', 'gb'])
+  expect(await page.locator('form').evaluate(node => new globalThis.FormData(node).getAll('cities'))).toEqual(['jp', 'gb'])
   await destination.click()
   await option('Tokyo').click()
   await expect(destination).toHaveText('Tokyo')

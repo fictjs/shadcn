@@ -13,7 +13,7 @@ export async function checkSliderValues(page, mount, example) {
   await expect(volume).toBeFocused()
   await page.keyboard.press('Home')
   await expect(page.locator('output')).toHaveText('2.0||2|10,40')
-  expect(await page.locator('form').evaluate(form => new FormData(form).get('volume'))).toBe('2')
+  expect(await page.locator('form').evaluate(form => new globalThis.FormData(form).get('volume'))).toBe('2')
   await thumb('Minimum').press('ArrowRight')
   await expect(page.locator('output')).toHaveText('2.0|11-40|2|11,40')
   await expect(thumb('Minimum')).toBeFocused()

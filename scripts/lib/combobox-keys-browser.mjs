@@ -18,7 +18,7 @@ export async function checkComboboxKeys(page, mount, example) {
   await ticker.press('Enter')
   await expect(page.locator('output')).toHaveText('FCT')
   await expect(ticker).toHaveValue('FCT')
-  expect(await page.locator('form').evaluate(node => new FormData(node).get('ticker'))).toBe('FCT')
+  expect(await page.locator('form').evaluate(node => new globalThis.FormData(node).get('ticker'))).toBe('FCT')
   await ticker.fill('none')
   await expect(page.getByText('No tickers')).toBeVisible()
   await expect(ticker).toHaveAttribute('aria-expanded', 'true')
