@@ -1,6 +1,7 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 import { presetValues } from '../packages/styles/src/preset'
@@ -19,6 +20,32 @@ describe('component icon installation', () => {
     expect(file.content).toContain(`createGlyph('${iconLibrary}',`)
     expect(file.content).not.toMatch(/from ['"](?:react|\.\.\/glyph)/)
     expect(item.dependencies).toEqual(iconLibrary === 'hugeicons' ? ['@hugeicons/core-free-icons@1.2.1'] : [])
+  })
+
+  it('selects glyphs when adding from the website and respects custom libraries with the same name', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-remote-icons-'))
+    const file = path.join(cwd, 'src/lib/component-icons.ts')
+    const options = { cwd, skipInstall: true }
+    try {
+      await writeFile(path.join(cwd, 'package.json'), '{}')
+      const registry = pathToFileURL(path.resolve('apps/v4/public/r/fict/index.json')).href
+      const config = { ...DEFAULT_CONFIG, registry, design: { iconLibrary: 'tabler' } }
+      await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify(config))
+      await runAdd({ ...options, components: ['select'] })
+      expect(await readFile(file, 'utf8')).toContain("createGlyph('tabler'")
+      expect((await runDiff({ cwd })).changed).toEqual([])
+
+      const index = path.join(cwd, 'index.json')
+      await writeFile(index, JSON.stringify([{
+        name: 'component-icons', type: 'registry:lib',
+        files: [{ path: 'src/lib/component-icons.ts', content: 'export const custom = true' }],
+      }]))
+      await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ ...config, registry: pathToFileURL(index).href }))
+      await runAdd({ ...options, components: ['component-icons'], overwrite: true })
+      expect(await readFile(file, 'utf8')).toBe('export const custom = true\n')
+    } finally {
+      await rm(cwd, { force: true, recursive: true })
+    }
   })
 
   it('switches the shared source without rewriting its consumers and detects user edits', async () => {

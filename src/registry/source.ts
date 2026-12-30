@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url'
 import { assertPackageSpec } from '../core/dependency'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
-import { remapRegistryImports } from './context'
+import { DEFAULT_CONFIG } from '../core/constants'
+import { componentIcons } from './builtin/component-icons'
+import { createTemplateContext, remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
 import { builtinBlocks, builtinComponents, builtinThemes, toRegistryMap } from './builtin'
 import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
@@ -436,6 +438,18 @@ async function normalizeRemoteEntry(
   const dependencies = mergeStringArrays(entry.dependencies, entry.devDependencies)
   if (options.requireFiles) dependencies.forEach(assertPackageSpec)
 
+  let designDependencies: RegistryEntry['designDependencies']
+  // A JSON manifest contains the rendered default glyphs. Only restore the
+  // selector for an exact copy, never for a third-party library by name alone.
+  if (name === componentIcons.name && entry.type === 'registry:lib' && files.length === 1 &&
+      files[0].path === componentIcons.files[0].path) {
+    const context = createTemplateContext(DEFAULT_CONFIG)
+    if (files[0].content(context) === componentIcons.files[0].content(context)) {
+      files[0] = componentIcons.files[0]
+      designDependencies = componentIcons.designDependencies
+    }
+  }
+
   return {
     name,
     type,
@@ -445,6 +459,7 @@ async function normalizeRemoteEntry(
     version: normalizeString(entry.version) ?? '0.0.0',
     description: normalizeString(entry.description) ?? '',
     dependencies,
+    designDependencies,
     registryDependencies: normalizeStringArray(entry.registryDependencies),
     files,
   }
