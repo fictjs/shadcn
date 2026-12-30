@@ -3,6 +3,9 @@ import { expect } from '@playwright/test'
 export async function checkTraceSamples(page, mount) {
   const button = name => page.getByRole('button', { name })
   await mount('trace-open')
+  await expect(page.locator('pre')).toContainText('v24.16.0')
+  await button('Ran node --version').click()
+  await expect(page.locator('pre')).toHaveCount(0)
   await button('Show output').click()
   await expect(page.locator('pre')).toContainText('38 tests')
   await button('Ran pnpm test').click()
