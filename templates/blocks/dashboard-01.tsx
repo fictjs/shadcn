@@ -1,7 +1,9 @@
 import { createSignal } from 'fict/advanced'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
-  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -10,6 +12,7 @@ import {
 } from '@/components/ui/sidebar'
 import { Toaster, toast } from '@/components/ui/sonner'
 import {
+  BellIcon, CircleUserRoundIcon, CreditCardIcon, EllipsisVerticalIcon, LogOutIcon,
   ChartBarIcon, CircleHelpIcon, CirclePlusIcon, CommandIcon, DatabaseIcon, FileChartColumnIcon, FileIcon,
   FolderIcon, LayoutDashboardIcon, ListIcon, MailIcon, MoreHorizontalIcon, SearchIcon, Settings2Icon, ShareIcon, Trash2Icon, UsersIcon,
 } from '@/lib/example-icons'
@@ -30,9 +33,24 @@ const documents = [
   { title: 'Word Assistant', icon: FileIcon },
 ] as const
 
+function Profile(props: { image?: string }) {
+  return (
+    <>
+      <Avatar class="size-8 rounded-lg grayscale">
+        {props.image && <AvatarImage src={props.image} class="rounded-lg" alt="" />}
+        <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+      </Avatar>
+      <span class="grid min-w-0 flex-1 text-start text-sm leading-tight">
+        <span class="truncate font-medium">shadcn</span>
+        <span class="truncate text-xs text-muted-foreground">m@example.com</span>
+      </span>
+    </>
+  )
+}
+
 type Section = (typeof workspace)[number] | (typeof documents)[number]
 
-export function Dashboard01Block(props: { onAction?: (action: string, document?: string) => void }) {
+export function Dashboard01Block(props: { avatar?: string; onAction?: (action: string, document?: string) => void }) {
   const section = createSignal('Dashboard')
   const mobile = createSignal(false)
   const hidden = createSignal<string[]>([])
@@ -163,7 +181,31 @@ export function Dashboard01Block(props: { onAction?: (action: string, document?:
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter class="p-4 text-sm">shadcn</SidebarFooter>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <SidebarMenuButton size="lg" aria-label="Account menu" class="data-[state=open]:bg-sidebar-accent">
+                    <Profile image={props.avatar} />
+                    <EllipsisVerticalIcon class="ms-auto size-4" />
+                  </SidebarMenuButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent side={mobile() ? 'bottom' : 'right'} align="end" class="min-w-56 rounded-lg">
+                  <DropdownMenuLabel class="flex items-center gap-2">
+                    <Profile image={props.avatar} />
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => action('Account')}><CircleUserRoundIcon class="size-4" />Account</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => action('Billing')}><CreditCardIcon class="size-4" />Billing</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => action('Notifications')}><BellIcon class="size-4" />Notifications</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => action('Log out')}><LogOutIcon class="size-4" />Log out</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
