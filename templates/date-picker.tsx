@@ -1,5 +1,7 @@
-import { onDestroy, onMount, untrack, type JSX } from 'fict'
+import { onDestroy, onMount, untrack, useContext, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { Direction } from '@fictjs/radix-ui'
+import { useLocale } from '@/components/ui/direction'
 import { buttonVariants } from '@/components/ui/button'
 import { Calendar, type CalendarDateRange, type CalendarProps } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -35,7 +37,7 @@ type PickerOptions<T> = {
 export type DatePickerProps = PickerOptions<Date> & { mode?: 'single' }
 export type DateRangePickerProps = PickerOptions<CalendarDateRange> & { mode?: 'range'; endName?: string }
 
-function createPicker(props: DatePickerProps | DateRangePickerProps) {
+function createPicker(props: DatePickerProps | DateRangePickerProps, inherited: ReturnType<typeof useLocale>) {
   const initial = props.defaultValue
   const value = createSignal<Date | CalendarDateRange | undefined>(initial)
   const expanded = createSignal(props.defaultOpen ?? false)
@@ -56,7 +58,10 @@ function createPicker(props: DatePickerProps | DateRangePickerProps) {
     if (props.closeOnSelect !== false && (next instanceof Date || next?.to)) change(false)
   }
   function format(day: Date) {
-    return props.formatDate?.(day) ?? new Intl.DateTimeFormat(props.locale ?? 'en-US', { dateStyle: 'medium' }).format(day)
+    if (props.formatDate) return props.formatDate(day)
+    const locale = props.calendarProps?.locale
+    const language = props.locale ?? (typeof locale === 'function' ? locale() : locale) ?? inherited.locale
+    return new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(day)
   }
   const start = () => {
     const day = current()
@@ -84,7 +89,9 @@ export function DateRangePicker(props: DateRangePickerProps) {
 }
 
 export function DatePicker(props: DatePickerProps | (DateRangePickerProps & { mode: 'range' })) {
-  const state = untrack(() => createPicker(props))
+  const inherited = useLocale()
+  const direction = useContext(Direction.DirectionContext)
+  const state = untrack(() => createPicker(props, inherited))
   let field: HTMLInputElement | null = null
   let form: HTMLFormElement | null = null
   let lastField: HTMLInputElement | null = null
@@ -110,24 +117,25 @@ export function DatePicker(props: DatePickerProps | (DateRangePickerProps & { mo
   })
   const fieldName = (index: number) => props.mode === 'range' && index === 1 ? props.endName ?? props.name : props.name
   const calendar = props.calendarProps ?? {}
+  const dir = () => props.dir ?? (calendar.dir === 'rtl' || calendar.dir === 'ltr' ? calendar.dir : direction)
   return (
     <>
-      <Popover open={state.open} onOpenChange={state.change}>
+      <Popover dir={dir()} open={state.open} onOpenChange={state.change}>
         <PopoverTrigger type="button" data-slot="date-picker" id={props.id} disabled={props.disabled}
             aria-label={props['aria-label']} aria-invalid={props['aria-invalid']} aria-describedby={props['aria-describedby']}
-            dir={props.dir}
+            dir={dir()}
             class={cn(buttonVariants({ variant: 'outline' }), 'gap-2 text-start font-normal', props.mode === 'range' ? 'justify-start' : 'justify-between', !state.start() && 'text-muted-foreground', props.className ?? props.class)}>
             {props.mode === 'range' ? <CalendarIcon class="size-4 shrink-0" /> : null}
             {state.text()}
             {props.mode === 'range' ? null : <ChevronDownIcon class="size-4 shrink-0" />}
         </PopoverTrigger>
-        <PopoverContent align="start" class="w-auto max-w-[calc(100vw-2rem)] overflow-auto p-0" dir={props.dir}>
+        <PopoverContent align="start" class="w-auto max-w-[calc(100vw-2rem)] overflow-auto p-0" dir={dir()}>
           {props.mode === 'range' ? (
             <Calendar {...calendar} mode="range" numberOfMonths={calendar.numberOfMonths ?? 2}
-              locale={props.locale ?? calendar.locale} dir={props.dir} autoFocus required={props.required}
+              locale={props.locale ?? calendar.locale} dir={dir()} autoFocus required={props.required}
               selected={state.current() as CalendarDateRange | undefined} onSelect={state.select} />
           ) : (
-            <Calendar {...calendar} mode="single" locale={props.locale ?? calendar.locale} dir={props.dir} autoFocus required={props.required}
+            <Calendar {...calendar} mode="single" locale={props.locale ?? calendar.locale} dir={dir()} autoFocus required={props.required}
               selected={state.current() as Date | undefined} onSelect={state.select} />
           )}
         </PopoverContent>

@@ -135,7 +135,8 @@ export const compositions = [
     registryDependencies: ['input'],
   }),
   componentSource('date-picker', 'A calendar popover for single dates and date ranges with form values', datePickerSource, {
-    registryDependencies: ['component-icons', 'button', 'popover', 'calendar'],
+    dependencies: ['@fictjs/radix-ui'],
+    registryDependencies: ['component-icons', 'button', 'popover', 'calendar', 'direction'],
   }),
   componentSource('date-input', 'Editable English dates and relative phrases synchronized with a calendar', dateInputSource, {
     dependencies: ['chrono-node@^2.8.2'],

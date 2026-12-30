@@ -31,9 +31,15 @@ fictcn add date-picker
 
 See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
 
+<Step>Install the runtime dependencies.</Step>
+
+```bash
+npm install @fictjs/radix-ui
+```
+
 <Step>Add the supporting files.</Step>
 
-Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [button](/docs/components/fict/button), [popover](/docs/components/fict/popover), [calendar](/docs/components/fict/calendar).
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [button](/docs/components/fict/button), [popover](/docs/components/fict/popover), [calendar](/docs/components/fict/calendar), [direction](/docs/components/fict/direction).
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -115,3 +121,4 @@ export default function DatePickerComposed() {
 - Set `name` to submit a local `YYYY-MM-DD` value. A range uses `endName` for its second field, or repeats `name` if you omit `endName`.
 - `open` and `onOpenChange` control the popover. Set `closeOnSelect={false}` to keep it open after selection. Pass `calendarProps` to change the caption, month count or selectable dates.
 - Use `locale` for the calendar and button, `dir` for direction and `formatDate` for custom button text. For a typed date or relative phrase use [Date Input](/docs/components/fict/date-input).
+- The trigger and calendar share `locale` and `dir`. The picker overrides `calendarProps`, then falls back to the surrounding `I18nProvider`. Form values stay in ISO date format.
