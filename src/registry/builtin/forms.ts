@@ -231,8 +231,7 @@ export function Slider(props: SliderProps) {
     files: [
       {
         path: '{{componentsDir}}/toggle.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Toggle as TogglePrimitive } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -258,12 +257,7 @@ const toggleVariants = cva(
   },
 )
 
-type ToggleProps = VariantProps<typeof toggleVariants> & {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type ToggleProps = Parameters<typeof TogglePrimitive.Root>[0] & VariantProps<typeof toggleVariants>
 
 export function Toggle(props: ToggleProps) {
   const { class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props

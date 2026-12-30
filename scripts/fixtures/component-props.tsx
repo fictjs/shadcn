@@ -4,6 +4,7 @@ import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } fr
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
 import { AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { RadioGroup } from '@/components/ui/radio-group'
+import { Toggle } from '@/components/ui/toggle'
 
 export function Disclosure() {
   return (
@@ -48,3 +49,7 @@ export const invalidPanel = <AccordionContent forceMount="always" />
 export const radios = <RadioGroup value={() => 'monthly'} onValueChange={value => value.toUpperCase()} />
 // @ts-expect-error values in a radio group must be strings
 export const invalidChoice = <RadioGroup value={12} />
+
+export const pin = <Toggle onPressedChange={pressed => pressed.valueOf()} pressed={() => true}>Pin</Toggle>
+// @ts-expect-error a toggle reports boolean state
+export const invalidToggle = <Toggle onPressedChange={(value: string) => value} />
