@@ -19,6 +19,17 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it('keeps circular reference rings independent of the radial sweep and count', () => {
+    const single = buildPlot({
+      type: 'radial', grid: 'circle', startAngle: 180, endAngle: 80, data: [{ value: 30 }],
+      innerRadius: 65, outerRadius: 95, gridFill: true, labels: true,
+    })
+    expect(single.background).toMatchObject([{ type: 'circle', attrs: { r: 80, 'stroke-width': 30 } }])
+    expect(single.groups[0].marks.find(mark => mark.type === 'text')?.attrs.y).toBe(single.height / 2 + 84)
+    const multiple = buildPlot({ type: 'radial', grid: 'circle', data: [{ value: 2 }, { value: 5 }] })
+    expect(multiple.background.map(mark => mark.attrs['stroke-width'])).toEqual([1, 1])
+  })
+
   it('draws both halves of full circles and retains holes in donut rings', () => {
     const plot = buildPlot({ type: 'pie', innerRadius: 45, data: [{ value: 3 }, { value: 0 }] })
     expect(plot.groups).toHaveLength(1)

@@ -325,9 +325,16 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       const radius = outer - thickness * (datum.index + 0.5)
       const props = { 'stroke-width': thickness * 0.76, 'stroke-linecap': options.rounded ? 'round' : 'butt' }
       const marks: Mark[] = []
-      if (options.grid !== false) plot.background.push(path('M' + xy(point(center, radius, start)) + arc(center, radius, start, start + extent), {
-        stroke: 'var(--chart-muted, #e2e8f0)', ...props,
-      }))
+      if (options.grid === 'circle') {
+        plot.background.push({ type: 'circle', attrs: {
+          cx: center.x, cy: center.y, r: radius, fill: 'none', stroke: border,
+          'stroke-width': options.gridFill ? thickness : 1,
+        } })
+      } else if (options.grid !== false) {
+        plot.background.push(path('M' + xy(point(center, radius, start)) + arc(center, radius, start, start + extent), {
+          stroke: 'var(--chart-muted, #e2e8f0)', ...props,
+        }))
+      }
       let from = start
       for (const [k, item] of datum.values.entries()) {
         if (!options.stacked && k > 0) break
@@ -338,9 +345,12 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
         from = to
       }
       const anchor = point(center, radius, from)
-      if (options.labels) marks.push(text(center.x + 4, center.y - radius + 4, labelFor(options, datum, datum.values[0].value), {
-        'text-anchor': 'start', fill: 'currentColor',
-      }))
+      if (options.labels) {
+        const label = point(center, radius, start)
+        marks.push(text(label.x + 4, label.y + 4, labelFor(options, datum, datum.values[0].value), {
+          'text-anchor': 'start', fill: 'currentColor',
+        }))
+      }
       plot.groups.push({ ...anchor, datum, marks })
     }
   }

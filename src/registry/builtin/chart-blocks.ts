@@ -35,9 +35,12 @@ const plots: Record<string, Record<string, string>> = {
     multiple: '', radius: 'innerRadius={32} outerRadius={95}',
   },
   radial: {
-    grid: 'grid', label: 'labels={formatLabel} grid={false}', shape: 'rounded={8} endAngle={290}',
-    simple: 'grid={false}', stacked: 'stacked startAngle={-90} endAngle={90} innerRadius={67}',
-    text: 'innerRadius={62} centerText={total} centerLabel="Visitors"',
+    grid: 'grid="circle" innerRadius={30} outerRadius={100} startAngle={90} endAngle={-270}',
+    label: 'labels={formatLabel} innerRadius={30} outerRadius={110} startAngle={180} endAngle={-180}',
+    shape: 'innerRadius={65} outerRadius={95} startAngle={90} endAngle={-10} grid="circle" gridFill centerText={total} centerLabel="Visitors"',
+    simple: 'innerRadius={30} outerRadius={110} startAngle={90} endAngle={-270}',
+    stacked: 'stacked startAngle={90} endAngle={-90} innerRadius={80} outerRadius={110} rounded={5} centerText={total} centerLabel="Visitors"',
+    text: 'innerRadius={80} outerRadius={90} startAngle={90} endAngle={-160} grid="circle" gridFill rounded={10} centerText={total} centerLabel="Visitors"',
   },
   tooltip: {
     advanced: 'stacked', default: 'stacked', formatter: 'stacked', icons: 'stacked',
@@ -137,11 +140,12 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const byDevice = interactive && ['bar', 'line'].includes(kind)
   const byPeriod = interactive && kind === 'area'
   const donuts = kind === 'pie'
-  const byBrowser = donuts || kind === 'radial' || variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
+  const polar = donuts || kind === 'radial'
+  const byBrowser = variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
   const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
   const recipe = recipes[name]
-  const legend = donuts ? recipe.legend : !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
-  const data = donuts ? chartRows(recipe, false) : byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
+  const legend = polar ? recipe.legend : !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
+  const data = polar ? chartRows(recipe, false) : byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
   const { title, subtitle } = recipe
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
@@ -153,9 +157,10 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
     const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
     helpers.push(`const formatLabel = (value: number, datum: ChartDatum) => ${label}`)
   }
-  if (options.includes('total')) helpers.push(donuts
-    ? "const total = data.reduce((sum, row) => sum + row.visitors, 0).toLocaleString('en-US')"
-    : 'const total = String(data.reduce((sum, row) => sum + row.desktop, 0))')
+  if (options.includes('total')) {
+    const sum = recipe.series.map(key => 'row.' + key).join(' + ')
+    helpers.push(`const total = data.reduce((sum, row) => sum + ${sum}, 0).toLocaleString('en-US')`)
+  }
   if (donuts && interactive) imports.push('type ChartDatum')
   const tooltipProps = tooltips[variant] ?? ''
   if (hint) {
@@ -169,7 +174,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   }
   const mobile = dual ? `
   mobile: { label: 'Mobile', color: 'var(--chart-2)'${icons ? ', icon: () => <span aria-hidden="true">▯</span>' : ''} },` : ''
-  const config = donuts ? chartConfig(recipe) : `  desktop: { label: '${dual ? 'Desktop' : 'Visitors'}', color: 'var(--chart-1)'${icons ? ', icon: () => <span aria-hidden="true">▣</span>' : ''} },${mobile}`
+  const config = polar ? chartConfig(recipe) : `  desktop: { label: '${dual ? 'Desktop' : 'Visitors'}', color: 'var(--chart-1)'${icons ? ', icon: () => <span aria-hidden="true">▣</span>' : ''} },${mobile}`
   const details = hint ? `
           <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} />` : ''
   const legendItems = donuts && !dual ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
@@ -191,7 +196,7 @@ ${state}  return (
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} class="border-0 p-0">
-          <ChartPlot type="${plot}" label="${title}" data={${byPeriod ? 'visible' : 'data'}}${series}${options ? ' ' + options : ''}${hint || (donuts && !recipe.tooltip) ? '' : ' tooltip'} />${details}${legend ? '\n          <ChartLegend' + legendItems + ' />' : ''}
+          <ChartPlot type="${plot}" label="${title}" data={${byPeriod ? 'visible' : 'data'}}${series}${options ? ' ' + options : ''}${hint || !recipe.tooltip ? '' : ' tooltip'} />${details}${legend ? '\n          <ChartLegend' + legendItems + ' />' : ''}
         </ChartContainer>
       </CardContent>
     </Card>

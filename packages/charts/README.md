@@ -37,6 +37,10 @@ also support Up and Down for moving between rows.
 A positive `innerRadius` cuts a donut hole in a pie. Polar angles are measured clockwise in degrees from twelve
 o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 
+For partial radial charts, set `grid="circle"` to draw complete rings behind
+the values. Use `gridFill` for a track as thick as the ring. Angles start at
+the top and increase clockwise. Labels follow the starting angle.
+
 Pass a function to `tooltip` for custom content. Pointer hover or focus activates
 a datum. The arrow keys change points, Escape dismisses the tooltip, and Enter
 or Space calls `onSelect` when supplied. Use `buildPlot(options)` for standalone

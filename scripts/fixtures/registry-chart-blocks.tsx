@@ -6,6 +6,8 @@ import { ChartPieInteractiveBlock } from '@/components/blocks/chart-pie-interact
 import { ChartLineInteractiveBlock } from '@/components/blocks/chart-line-interactive'
 import { ChartLineDotsCustomBlock } from '@/components/blocks/chart-line-dots-custom'
 import { ChartRadarGridCircleBlock } from '@/components/blocks/chart-radar-grid-circle'
+import { ChartRadialShapeBlock } from '@/components/blocks/chart-radial-shape'
+import { ChartRadialTextBlock } from '@/components/blocks/chart-radial-text'
 import { ChartRadialStackedBlock } from '@/components/blocks/chart-radial-stacked'
 import { ChartTooltipAdvancedBlock } from '@/components/blocks/chart-tooltip-advanced'
 
@@ -21,6 +23,8 @@ export default function ChartBlockFixture() {
       <ChartLineDotsCustomBlock />
       <ChartRadarGridCircleBlock />
       <ChartRadialStackedBlock />
+      <ChartRadialShapeBlock />
+      <ChartRadialTextBlock />
       <ChartTooltipAdvancedBlock />
     </div>
   )
