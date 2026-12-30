@@ -49,34 +49,8 @@ const registryExports = new Map(
 
 fs.rmSync(outputRoot, { recursive: true, force: true })
 
-function registryFileType(file) {
-  if (file.endsWith('.css')) return 'registry:style'
-  if (file.startsWith('src/lib/hooks/')) return 'registry:hook'
-  if (file.startsWith('src/lib/')) return 'registry:lib'
-  if (file.startsWith('src/components/blocks/')) return 'registry:component'
-  return 'registry:ui'
-}
-
 for (const entry of entries) {
-  const files = registry.renderRegistryEntryFiles(entry, config).map(file => ({
-    path: file.relativePath,
-    content: file.content,
-    type: registryFileType(file.relativePath.replaceAll('\\', '/')),
-  }))
-  const payload = {
-    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-    name: entry.name,
-    type:
-      entry.type === 'ui-component'
-        ? files[0].type
-        : entry.type === 'block'
-          ? 'registry:block'
-          : 'registry:style',
-    description: entry.description,
-    dependencies: entry.dependencies,
-    registryDependencies: entry.registryDependencies,
-    files,
-  }
+  const payload = registry.renderRegistryManifest(entry, config)
   const outputPath = path.join(outputRoot, `${entry.name}.json`)
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
   fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')

@@ -10,6 +10,7 @@ import { runListFromRegistry } from '../commands/list'
 import { runRemove } from '../commands/remove'
 import { runSearchFromRegistry } from '../commands/search'
 import { runThemeApply } from '../commands/theme'
+import { runView } from '../commands/view'
 import { runUpdate } from '../commands/update'
 
 export async function main(argv: string[]): Promise<void> {
@@ -57,6 +58,17 @@ export async function main(argv: string[]): Promise<void> {
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),
       })
+    })
+
+  program
+    .command('view')
+    .description('Print the registry items and files for this project as JSON')
+    .argument('<items...>', 'Component, example, block or theme names')
+    .option('--registry <registry>', 'Registry name or index URL')
+    .option('--dependencies', 'Include all transitive registry dependencies')
+    .action(async (items: string[], options) => {
+      const payload = await runView({ ...location(), items, registry: options.registry, dependencies: options.dependencies })
+      console.log(JSON.stringify(payload, null, 2))
     })
 
   program
