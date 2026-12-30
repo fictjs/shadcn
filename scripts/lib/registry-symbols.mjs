@@ -41,3 +41,22 @@ export function previewCards(file, code) {
   visit(source)
   return [...used].sort()
 }
+
+// Galleries in different bases can share a filename and still demonstrate
+// different interactions. Track each named case independently.
+export function galleryTitles(file, code) {
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
+  const titles = new Set()
+  function visit(node) {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
+        node.tagName.getText(source) === 'Example') {
+      const title = node.attributes.properties.find(prop =>
+        ts.isJsxAttribute(prop) && prop.name.getText(source) === 'title')?.initializer
+      if (!title || !ts.isStringLiteral(title)) throw new Error(`Expected a literal Example title in ${file}`)
+      titles.add(title.text)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return [...titles].sort()
+}

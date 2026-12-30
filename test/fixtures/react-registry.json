@@ -837,6 +837,611 @@
       "SimpleChat"
     ]
   },
+  "galleries": {
+    "accordion-example": [
+      "Basic",
+      "In Card",
+      "Multiple",
+      "With Borders",
+      "With Disabled"
+    ],
+    "alert-dialog-example": [
+      "Basic",
+      "Destructive",
+      "In Dialog",
+      "Small",
+      "Small With Media",
+      "With Media"
+    ],
+    "alert-example": [
+      "Basic",
+      "Destructive",
+      "Inside Card",
+      "With Actions",
+      "With Icons"
+    ],
+    "aspect-ratio-example": [
+      "16:9",
+      "1:1",
+      "21:9",
+      "9:16"
+    ],
+    "attachment-example": [
+      "Content Only",
+      "Files",
+      "Image States",
+      "Images",
+      "Scrollable Group",
+      "Sizes",
+      "States",
+      "Triggers"
+    ],
+    "avatar-example": [
+      "Badge",
+      "Badge with Icon",
+      "Group",
+      "Group with Count",
+      "Group with Icon Count",
+      "In Empty",
+      "Sizes"
+    ],
+    "badge-example": [
+      "Custom Colors",
+      "Icon Left",
+      "Icon Right",
+      "Long Text",
+      "Variants",
+      "With Spinner",
+      "asChild"
+    ],
+    "breadcrumb-example": [
+      "Basic",
+      "With Dropdown",
+      "With Link"
+    ],
+    "bubble-example": [
+      "Alignment",
+      "Button & Links",
+      "Collapsible",
+      "Grouped",
+      "Reaction Placement",
+      "Reactions Buttons",
+      "Sizes",
+      "Variants"
+    ],
+    "button-example": [
+      "Examples",
+      "Icon Left",
+      "Icon Only",
+      "Icon Right",
+      "Invalid States",
+      "Variants & Sizes"
+    ],
+    "button-group-example": [
+      "Basic",
+      "Navigation",
+      "Nested",
+      "Pagination",
+      "Pagination Split",
+      "Text Alignment",
+      "Vertical",
+      "Vertical Nested",
+      "With Dropdown",
+      "With Fields",
+      "With Icons",
+      "With Input",
+      "With Input Group",
+      "With Like",
+      "With Select",
+      "With Select and Input",
+      "With Text"
+    ],
+    "calendar-example": [
+      "Booked Dates",
+      "Custom Days",
+      "Date Picker Range",
+      "Date Picker Simple",
+      "Date Picker with Dropdowns",
+      "In Card",
+      "In Popover",
+      "Multiple",
+      "Range",
+      "Range Multiple Months",
+      "Single",
+      "Week Numbers",
+      "With Presets",
+      "With Time"
+    ],
+    "card-example": [
+      "Content Edge to Edge",
+      "Custom Spacing",
+      "Default Size",
+      "Footer with Border",
+      "Footer with Border (Small)",
+      "Header with Border",
+      "Header with Border (Small)",
+      "Login",
+      "Meeting Notes",
+      "Small Size",
+      "With Image",
+      "With Image (Small)"
+    ],
+    "carousel-example": [
+      "Basic",
+      "Multiple",
+      "With Gap"
+    ],
+    "chart-example": [
+      "Area Chart",
+      "Bar Chart",
+      "Line Chart",
+      "Pie Chart",
+      "Radar Chart",
+      "Radial Chart"
+    ],
+    "checkbox-example": [
+      "Basic",
+      "Disabled",
+      "Group",
+      "In Table",
+      "Invalid",
+      "With Description",
+      "With Title"
+    ],
+    "code-block-example": [
+      "Actions",
+      "Card and Dialog",
+      "Chat Answer",
+      "Destructive",
+      "Diff",
+      "Diff, Wrap and Highlighting",
+      "Empty",
+      "Header",
+      "Header Edges",
+      "Height",
+      "Highlighted Lines",
+      "Languages",
+      "Line Numbers",
+      "Markdown",
+      "Plain",
+      "RTL",
+      "Show More",
+      "Show More with Max Height",
+      "Single Line and Empty",
+      "Small",
+      "Small Combinations",
+      "Small Destructive",
+      "Start Line",
+      "Streaming",
+      "Syntax Highlighting",
+      "Tabs",
+      "Trace",
+      "Typeset",
+      "Wrap",
+      "Wrap and Line Numbers"
+    ],
+    "collapsible-example": [
+      "File Tree",
+      "Settings"
+    ],
+    "combobox-example": [
+      "Basic",
+      "Combobox Multiple",
+      "Combobox Multiple (No Remove)",
+      "Combobox Multiple Disabled",
+      "Combobox Multiple Invalid",
+      "Combobox in Dialog",
+      "Combobox in Popup",
+      "Disabled",
+      "Disabled Items",
+      "Form with Combobox",
+      "Invalid",
+      "Large List (100 items)",
+      "Sides",
+      "With Auto Highlight",
+      "With Clear Button",
+      "With Custom Item Rendering",
+      "With Groups",
+      "With Groups and Separator",
+      "With Icon Addon",
+      "With Other Inputs"
+    ],
+    "command-example": [
+      "Basic",
+      "Inline",
+      "Many Groups & Items",
+      "With Groups",
+      "With Shortcuts"
+    ],
+    "component-example": [
+      "Card",
+      "Form"
+    ],
+    "context-menu-example": [
+      "Basic",
+      "In Dialog",
+      "With Checkboxes",
+      "With Destructive Items",
+      "With Groups, Labels & Separators",
+      "With Icons",
+      "With Inset",
+      "With Radio Group",
+      "With Shortcuts",
+      "With Sides",
+      "With Submenu"
+    ],
+    "dialog-example": [
+      "Chat Settings",
+      "No Close Button",
+      "Scrollable Content",
+      "With Form",
+      "With Sticky Footer"
+    ],
+    "drawer-example": [
+      "Custom Width and Height",
+      "Demo",
+      "Nested",
+      "Non Modal",
+      "Position",
+      "Scrollable Content",
+      "Sides",
+      "Snap Points",
+      "Swipe Handle"
+    ],
+    "dropdown-menu-example": [
+      "Basic",
+      "Checkboxes with Icons",
+      "Complex",
+      "In Dialog",
+      "Radio with Icons",
+      "Sides",
+      "With Avatar",
+      "With Checkboxes",
+      "With Destructive Items",
+      "With Icons",
+      "With Inset",
+      "With Radio Group",
+      "With Shortcuts",
+      "With Submenu"
+    ],
+    "empty-example": [
+      "Basic",
+      "In Card",
+      "With Border",
+      "With Icon",
+      "With Muted Background",
+      "With Muted Background Alt"
+    ],
+    "field-example": [
+      "Checkbox Fields",
+      "Horizontal Fields",
+      "Input Fields",
+      "Native Select Fields",
+      "OTP Input Fields",
+      "Radio Fields",
+      "Select Fields",
+      "Slider Fields",
+      "Switch Fields",
+      "Textarea Fields"
+    ],
+    "hover-card-example": [
+      "In Dialog",
+      "Sides"
+    ],
+    "input-example": [
+      "Basic",
+      "Disabled",
+      "Form",
+      "Input Types",
+      "Invalid",
+      "With Button",
+      "With Description",
+      "With Label",
+      "With Native Select",
+      "With Select"
+    ],
+    "input-group-example": [
+      "Basic",
+      "In Card",
+      "Textarea",
+      "With Addons",
+      "With Buttons",
+      "With Kbd",
+      "With Tooltip, Dropdown, Popover"
+    ],
+    "input-otp-example": [
+      "4 Digits",
+      "Alphanumeric",
+      "Digits Only",
+      "Disabled",
+      "Form",
+      "Invalid State",
+      "Simple",
+      "With Separator"
+    ],
+    "item-example": [
+      "Default",
+      "Default - ItemMedia image",
+      "Extra Small",
+      "Item with Drawer",
+      "ItemFooter",
+      "ItemGroup",
+      "ItemHeader",
+      "ItemHeader + ItemFooter",
+      "ItemSeparator",
+      "Muted",
+      "Muted - Extra Small",
+      "Muted - ItemGroup",
+      "Muted - ItemMedia image",
+      "Muted - Small",
+      "Muted - asChild",
+      "Outline",
+      "Outline - Extra Small",
+      "Outline - ItemGroup",
+      "Outline - ItemMedia image",
+      "Outline - ItemMedia image - Extra Small",
+      "Outline - ItemMedia image - Small",
+      "Outline - Small",
+      "Outline - asChild",
+      "Outline - links",
+      "Small",
+      "asChild"
+    ],
+    "kbd-example": [
+      "Arrow Keys",
+      "Basic",
+      "InputGroup",
+      "KbdGroup",
+      "Modifier Keys",
+      "Tooltip",
+      "With Icons",
+      "With Icons and Text",
+      "With samp"
+    ],
+    "label-example": [
+      "Disabled",
+      "With Checkbox",
+      "With Input",
+      "With Textarea"
+    ],
+    "marker-example": [
+      "Accordion",
+      "Border",
+      "Drawer",
+      "Markers",
+      "Separator"
+    ],
+    "menubar-example": [
+      "Basic",
+      "Destructive",
+      "Format",
+      "In Dialog",
+      "Insert",
+      "Sides",
+      "With Checkboxes",
+      "With Icons",
+      "With Inset",
+      "With Radio",
+      "With Shortcuts",
+      "With Submenu"
+    ],
+    "message-example": [
+      "Actions",
+      "Attachment",
+      "Attachment Group",
+      "Avatar",
+      "Group",
+      "Group Chat",
+      "Header and Footer",
+      "Message"
+    ],
+    "message-scroller-example": [
+      "Chat"
+    ],
+    "native-select-example": [
+      "Basic",
+      "Disabled",
+      "Invalid",
+      "Sizes",
+      "With Field",
+      "With Groups"
+    ],
+    "navigation-menu-example": [
+      "Basic",
+      "With Viewport",
+      "Without Viewport"
+    ],
+    "pagination-example": [
+      "Basic",
+      "Simple",
+      "With Select"
+    ],
+    "popover-example": [
+      "Alignments",
+      "Basic",
+      "In Dialog",
+      "Sides",
+      "With Form"
+    ],
+    "progress-example": [
+      "Controlled",
+      "File Upload List",
+      "Progress Bar",
+      "With Label"
+    ],
+    "questionnaire-example": [
+      "Card",
+      "Dialog",
+      "Disabled",
+      "No description",
+      "Standalone"
+    ],
+    "radio-group-example": [
+      "Basic",
+      "Disabled",
+      "Grid Layout",
+      "Invalid",
+      "With Descriptions",
+      "With FieldSet"
+    ],
+    "resizable-example": [
+      "Controlled",
+      "Horizontal",
+      "Nested",
+      "Vertical",
+      "With Handle"
+    ],
+    "scroll-area-example": [
+      "Horizontal",
+      "Vertical"
+    ],
+    "select-example": [
+      "Basic",
+      "Disabled",
+      "In Dialog",
+      "Inline with Input & NativeSelect",
+      "Invalid",
+      "Item Aligned",
+      "Large List",
+      "Multiple Selection",
+      "Popper",
+      "Sides",
+      "Sizes",
+      "Subscription Plan",
+      "With Autocomplete",
+      "With Button",
+      "With Field",
+      "With Groups & Labels",
+      "With Icons"
+    ],
+    "separator-example": [
+      "Horizontal",
+      "In List",
+      "Vertical",
+      "Vertical Menu"
+    ],
+    "sheet-example": [
+      "No Close Button",
+      "Sides",
+      "With Form"
+    ],
+    "skeleton-example": [
+      "Avatar",
+      "Card",
+      "Form",
+      "Table",
+      "Text"
+    ],
+    "slider-example": [
+      "Basic",
+      "Controlled",
+      "Disabled",
+      "Multiple Thumbs",
+      "Range",
+      "Vertical"
+    ],
+    "sonner-example": [
+      "Basic",
+      "With Description"
+    ],
+    "spinner-example": [
+      "Basic",
+      "In Badges",
+      "In Buttons",
+      "In Empty State",
+      "In Input Group"
+    ],
+    "switch-example": [
+      "Basic",
+      "Disabled",
+      "Sizes",
+      "With Description",
+      "With Label"
+    ],
+    "table-example": [
+      "Basic",
+      "Simple",
+      "With Actions",
+      "With Badges",
+      "With Footer",
+      "With Input",
+      "With Select"
+    ],
+    "tabs-example": [
+      "Basic",
+      "Disabled",
+      "Icon Only",
+      "Line",
+      "Line Disabled",
+      "Line With Content",
+      "Multiple",
+      "Variants Alignment",
+      "Vertical",
+      "With Content",
+      "With Dropdown",
+      "With Icons",
+      "With Input and Button"
+    ],
+    "textarea-example": [
+      "Basic",
+      "Disabled",
+      "Invalid",
+      "With Description",
+      "With Label"
+    ],
+    "toast-example": [
+      "Basic",
+      "Promise",
+      "With Action"
+    ],
+    "toggle-example": [
+      "Basic",
+      "Disabled",
+      "Outline",
+      "Sizes",
+      "With Button Icon",
+      "With Button Icon + Text",
+      "With Button Text",
+      "With Icon"
+    ],
+    "toggle-group-example": [
+      "Basic",
+      "Date Range",
+      "Filter",
+      "Font Weight Selector",
+      "Outline",
+      "Outline With Icons",
+      "Sizes",
+      "Sort",
+      "Vertical",
+      "Vertical Outline",
+      "Vertical Outline With Icons",
+      "Vertical With Spacing",
+      "With Icons",
+      "With Input and Select",
+      "With Spacing"
+    ],
+    "tooltip-example": [
+      "Basic",
+      "Disabled",
+      "Formatted Content",
+      "Long Content",
+      "On Link",
+      "Sides",
+      "With Icon",
+      "With Keyboard Shortcut"
+    ],
+    "trace-example": [
+      "Chain of Thought",
+      "Chat",
+      "Reasoning",
+      "Rows",
+      "Sources",
+      "Task",
+      "Tool Calls",
+      "Whole Turn"
+    ]
+  },
   "registryExamples": [
     "accordion-demo",
     "accordion-example",

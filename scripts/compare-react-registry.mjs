@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
-import { registrySymbols } from './lib/registry-symbols.mjs'
+import { galleryTitles, registrySymbols } from './lib/registry-symbols.mjs'
 
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 const modules = new Map()
@@ -31,12 +31,17 @@ for (const name of examples) {
     const data = JSON.parse(readFileSync(source, 'utf8'))
     if (data.type !== 'registry:example' || data.name !== name || !data.files?.[0]?.content) {
       missing.push(`Invalid example ${name}`)
+    } else if (reference.galleries[name]) {
+      const titles = galleryTitles(name + '.tsx', data.files[0].content)
+      for (const title of reference.galleries[name]) {
+        if (!titles.includes(title)) missing.push(`Missing gallery case ${name} > ${title}`)
+      }
     }
   }
 }
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)

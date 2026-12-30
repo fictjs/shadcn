@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs'
 import { URL } from 'node:url'
 import { expect } from '@playwright/test'
 
-const { previews } = JSON.parse(readFileSync(new URL('../../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
+const { galleries, previews } = JSON.parse(readFileSync(new URL('../../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
+
+export async function checkMountedGallery(page, name) {
+  if (!galleries[name]) return
+  const titles = await page.locator('#app [data-slot=example]').evaluateAll(nodes =>
+    nodes.map(node => node.firstElementChild?.textContent.trim()))
+  expect(titles, name).toEqual(expect.arrayContaining(galleries[name]))
+}
 
 export async function checkGallery(page, name) {
   const cards = page.locator('[data-slot=capture-target] [data-preview]')

@@ -1,3 +1,4 @@
+import { checkMountedGallery } from './gallery-check.mjs'
 import { checkGallerySelect } from './gallery-select-browser.mjs'
 import { checkSelectMultiple } from './select-multiple-browser.mjs'
 import { checkGallerySides } from './gallery-sides-browser.mjs'
@@ -150,6 +151,7 @@ export async function checkBrowserExamples(url, names) {
 
     for (const name of names) {
       await mount(name)
+      await checkMountedGallery(page, name)
       const populated = await page.evaluate(async () => {
         await new Promise(resolve => globalThis.requestAnimationFrame(resolve))
         const root = globalThis.document.getElementById('app')

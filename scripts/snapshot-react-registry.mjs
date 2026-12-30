@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
-import { previewCards, registrySymbols } from './lib/registry-symbols.mjs'
+import { galleryTitles, previewCards, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const root = path.resolve(argv[2])
@@ -23,15 +23,21 @@ function addModule(file, code) {
 const blocks = new Set()
 const previews = {}
 const examples = new Set()
-function addExamples(dir) {
+const galleries = new Map()
+function addExamples(dir, includeGalleries = false) {
   if (!existsSync(dir)) return
   for (const file of readdirSync(dir)) {
-    if (!file.startsWith('_') && file.endsWith('.tsx')) examples.add(path.parse(file).name)
+    if (file.startsWith('_') || !file.endsWith('.tsx')) continue
+    const name = path.parse(file).name
+    examples.add(name)
+    if (!includeGalleries) continue
+    const titles = galleryTitles(file, readFileSync(path.join(dir, file), 'utf8'))
+    if (titles.length) galleries.set(name, [...new Set([...(galleries.get(name) ?? []), ...titles])].sort())
   }
 }
 for (const base of bases) {
   const baseDir = path.join(registry, base)
-  addExamples(path.join(baseDir, 'examples'))
+  addExamples(path.join(baseDir, 'examples'), true)
   for (const folder of ['ui', 'hooks', 'lib', 'components']) {
     const dir = path.join(baseDir, folder)
     if (!existsSync(dir)) continue
@@ -95,6 +101,7 @@ const snapshot = {
   themes: [...themes].sort(),
   palettes,
   previews,
+  galleries: Object.fromEntries([...galleries.keys()].sort().map(key => [key, galleries.get(key)])),
   registryExamples,
   docsExamples: [...examples].sort(),
 }
