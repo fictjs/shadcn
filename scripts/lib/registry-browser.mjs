@@ -1,3 +1,4 @@
+import { checkGallerySelect } from './gallery-select-browser.mjs'
 import { checkSelectMultiple } from './select-multiple-browser.mjs'
 import { checkGallerySides } from './gallery-sides-browser.mjs'
 import { checkLogicalSides } from './logical-sides-browser.mjs'
@@ -160,6 +161,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGallerySelect(page, mount)
     await checkSelectMultiple(page, mount, 'registry-select-multiple')
     await checkGallerySides(page, mount)
     await checkLogicalSides(page, mount, 'registry-logical-sides')

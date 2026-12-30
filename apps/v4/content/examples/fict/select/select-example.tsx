@@ -18,6 +18,10 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import {
   Select,
   SelectContent,
+  SelectEmpty,
+  SelectInput,
+  SelectList,
+  SelectPopover,
   SelectGroup,
   SelectItem,
   SelectLabel,
@@ -36,13 +40,16 @@ export default function SelectExample() {
       <SelectSizes />
       <SelectPlan />
       <SelectWithButton />
-      <SelectItemAligned />
+      <SelectPopper />
       <SelectWithField />
       <SelectInvalid />
       <SelectInline />
       <SelectDisabled />
       <SelectInDialog />
       <SelectSides />
+      <SelectMultiple />
+      <SelectAligned />
+      <SelectAutocomplete />
     </ExampleWrapper>
   )
 }
@@ -257,7 +264,7 @@ function SelectWithButton() {
   )
 }
 
-function SelectItemAligned() {
+function SelectPopper() {
   return (
     <Example title="Popper">
       <Select>
@@ -502,6 +509,99 @@ function SelectSides() {
           </Select>
         ))}
       </div>
+    </Example>
+  )
+}
+
+const fruitChoices = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple', 'Strawberry', 'Watermelon'].map(
+  label => ({
+    label,
+    value: label.toLowerCase(),
+  }),
+)
+
+function SelectMultiple() {
+  return (
+    <Example title="Multiple Selection">
+      <Select items={fruitChoices} multiple defaultValue={[]}>
+        <SelectTrigger aria-label="Choose fruits" class="w-72">
+          <SelectValue>
+            {values => {
+              if (!values.length) return 'Select fruits'
+              if (values.length === 1) return fruitChoices.find(item => item.value === values[0])?.label
+              return values.length + ' fruits selected'
+            }}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {fruitChoices.map(item => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectAligned() {
+  return (
+    <Example title="Item Aligned">
+      <Select items={fruitChoices} defaultValue="banana">
+        <SelectTrigger aria-label="Aligned fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger>
+          <SelectGroup>
+            {fruitChoices.map(item => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectAutocomplete() {
+  const countries = [
+    'Australia',
+    'Brazil',
+    'Canada',
+    'China',
+    'France',
+    'Japan',
+    'Kenya',
+    'Mexico',
+    'Türkiye',
+    'United Kingdom',
+    'United States',
+  ]
+  return (
+    <Example title="With Autocomplete">
+      <Select>
+        <SelectTrigger aria-label="Find a country" class="w-48">
+          <SelectValue placeholder="Select country" />
+        </SelectTrigger>
+        <SelectPopover>
+          <SelectInput placeholder="Search countries" />
+          <SelectList>
+            <SelectGroup>
+              {countries.map(country => (
+                <SelectItem key={country} textValue={country} value={country}>
+                  {country}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectEmpty>No items found.</SelectEmpty>
+          </SelectList>
+        </SelectPopover>
+      </Select>
     </Example>
   )
 }
