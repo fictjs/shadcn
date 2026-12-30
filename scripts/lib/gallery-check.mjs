@@ -22,11 +22,29 @@ async function checkAccessibleControls(page, name) {
       .filter(field => field.getClientRects().length && !field.closest('[aria-hidden=true]') &&
         !field.labels?.length && !field.ariaLabel && !field.hasAttribute('aria-labelledby') && !field.title && !field.placeholder)
       .map(field => field.id || field.dataset.slot || field.name || field.type)
+    const visible = node => node.getClientRects().length && !node.closest('[hidden], [aria-hidden=true]')
+    const references = ['aria-labelledby', 'aria-describedby']
+    const missingReferences = Array.from(element.querySelectorAll('[aria-labelledby], [aria-describedby]'))
+      .filter(visible)
+      .flatMap(node => references.flatMap(attribute => {
+        const ids = node.getAttribute(attribute)?.trim().split(/\s+/) ?? []
+        return ids.filter(id => id && !node.ownerDocument.getElementById(id))
+          .map(id => [node.dataset.slot || node.tagName, attribute, id])
+      }))
+    const actions = 'button, a[href], [role=button], [role=link]'
+    const nestedControls = Array.from(element.querySelectorAll(actions + ', input:not([type=hidden]), select, textarea'))
+      .filter(visible)
+      .flatMap(node => {
+        const parent = node.parentElement?.closest(actions)
+        return parent ? [[parent.dataset.slot || parent.tagName, node.dataset.slot || node.tagName]] : []
+      })
     const invalidClasses = Array.from(element.querySelectorAll('[class*="=>"], [class*="[object Object]"], [class^="function "]'))
       .map(node => [node.dataset.slot || node.tagName, node.getAttribute('class')])
-    return { duplicateIds, missingControls, unnamedFields, invalidClasses }
+    return { duplicateIds, missingControls, unnamedFields, missingReferences, nestedControls, invalidClasses }
   })
-  expect(issues, name).toEqual({ duplicateIds: [], missingControls: [], unnamedFields: [], invalidClasses: [] })
+  expect(issues, name).toEqual({
+    duplicateIds: [], missingControls: [], unnamedFields: [], missingReferences: [], nestedControls: [], invalidClasses: [],
+  })
 }
 
 export async function checkMountedGallery(page, name) {
