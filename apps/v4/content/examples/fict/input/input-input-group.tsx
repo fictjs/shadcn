@@ -4,6 +4,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group'
+import { InfoIcon } from '@/lib/component-icons'
 
 export default function InputInputGroupExample() {
   return (
@@ -13,7 +14,7 @@ export default function InputInputGroupExample() {
         <InputGroupInput id="input-group-url" placeholder="example.com" />
         <InputGroupAddon>https://</InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <span aria-hidden="true">ⓘ</span>
+          <InfoIcon />
         </InputGroupAddon>
       </InputGroup>
     </Field>

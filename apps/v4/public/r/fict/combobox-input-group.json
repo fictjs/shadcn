@@ -5,12 +5,13 @@
   "description": "Filterable combobox with controlled value and open state example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "combobox"
+    "combobox",
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/combobox-input-group.tsx",
-      "content": "import { Combobox, ComboboxContent, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList } from '@/components/ui/combobox'\n\nconst timezones = [\n  ['Americas', ['(GMT-5) New York', '(GMT-8) Los Angeles', '(GMT-6) Chicago', '(GMT-5) Toronto', '(GMT-8) Vancouver', '(GMT-3) São Paulo']],\n  ['Europe', ['(GMT+0) London', '(GMT+1) Paris', '(GMT+1) Berlin', '(GMT+1) Rome', '(GMT+1) Madrid', '(GMT+1) Amsterdam']],\n  ['Asia/Pacific', ['(GMT+9) Tokyo', '(GMT+8) Shanghai', '(GMT+8) Singapore', '(GMT+4) Dubai', '(GMT+11) Sydney', '(GMT+9) Seoul']],\n] as const\n\nfunction GlobeIcon() {\n  return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" /><path d=\"M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18\" /></svg>\n}\n\nexport default function ComboboxInputGroupExample() {\n  return (\n    <Combobox><ComboboxInput placeholder=\"Select a timezone\"><GlobeIcon /></ComboboxInput><ComboboxContent class=\"w-60\"><ComboboxList>{timezones.map(([group, items]) => <ComboboxGroup key={group}><ComboboxLabel>{group}</ComboboxLabel>{items.map(item => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxGroup>)}</ComboboxList></ComboboxContent></Combobox>\n  )\n}\n",
+      "content": "import {\n  Combobox,\n  ComboboxContent,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n} from '@/components/ui/combobox'\nimport { GlobeIcon } from '@/lib/example-icons'\n\nconst timezones = [\n  [\n    'Americas',\n    [\n      '(GMT-5) New York',\n      '(GMT-8) Los Angeles',\n      '(GMT-6) Chicago',\n      '(GMT-5) Toronto',\n      '(GMT-8) Vancouver',\n      '(GMT-3) São Paulo',\n    ],\n  ],\n  [\n    'Europe',\n    ['(GMT+0) London', '(GMT+1) Paris', '(GMT+1) Berlin', '(GMT+1) Rome', '(GMT+1) Madrid', '(GMT+1) Amsterdam'],\n  ],\n  [\n    'Asia/Pacific',\n    ['(GMT+9) Tokyo', '(GMT+8) Shanghai', '(GMT+8) Singapore', '(GMT+4) Dubai', '(GMT+11) Sydney', '(GMT+9) Seoul'],\n  ],\n] as const\n\nexport default function ComboboxInputGroupExample() {\n  return (\n    <Combobox>\n      <ComboboxInput placeholder=\"Select a timezone\">\n        <GlobeIcon />\n      </ComboboxInput>\n      <ComboboxContent class=\"w-60\">\n        <ComboboxList>\n          {timezones.map(([group, items]) => (\n            <ComboboxGroup key={group}>\n              <ComboboxLabel>{group}</ComboboxLabel>\n              {items.map(item => (\n                <ComboboxItem key={item} value={item}>\n                  {item}\n                </ComboboxItem>\n              ))}\n            </ComboboxGroup>\n          ))}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/combobox-input-group.tsx"
     }
