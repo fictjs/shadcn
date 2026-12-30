@@ -26,6 +26,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@types/json-schema": "^7.0.15",
     "ai": "7.1.22",
     "zod": "^4.1.8"
   },

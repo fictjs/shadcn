@@ -60,7 +60,7 @@ export const compositions = [
     ],
   }),
   componentSource('use-chat', 'Reactive AI SDK chat, stream controls and transport cleanup', chatSource, {
-    dependencies: ['ai@7.1.22', 'zod@^4.1.8'],
+    dependencies: ['@types/json-schema@^7.0.15', 'ai@7.1.22', 'zod@^4.1.8'],
     path: '{{libDir}}/hooks/use-chat.ts',
   }),
   componentSource('qr-code', 'Responsive SVG QR codes with an accessible label and quiet zone', qrCodeSource, {

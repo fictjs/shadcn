@@ -121,7 +121,7 @@ describe('example', () => {
 describe('Chat hook', () => {
   it('embeds the chat adapter under a consumer-defined library path', () => {
     const entry = getBuiltinComponent('use-chat')!
-    expect(entry.dependencies).toEqual(['ai@7.1.22', 'zod@^4.1.8'])
+    expect(entry.dependencies).toEqual(['@types/json-schema@^7.0.15', 'ai@7.1.22', 'zod@^4.1.8'])
     const [file] = renderRegistryEntryFiles(entry, { ...DEFAULT_CONFIG, libDir: 'src/services' })
     expect(file.relativePath).toBe('src/services/hooks/use-chat.ts')
     expect(file.content).toContain('export function useChat<')

@@ -4,6 +4,7 @@
   "type": "registry:hook",
   "description": "Reactive AI SDK chat, stream controls and transport cleanup",
   "dependencies": [
+    "@types/json-schema@^7.0.15",
     "ai@7.1.22",
     "zod@^4.1.8"
   ],
