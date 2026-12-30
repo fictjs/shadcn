@@ -5,12 +5,13 @@
   "description": "Toggle primitive wrapper example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "toggle"
   ],
   "files": [
     {
       "path": "src/examples/toggle-text.tsx",
-      "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default function ToggleTextExample() {\n  return <Toggle aria-label=\"Toggle italic\">Italic</Toggle>\n}\n",
+      "content": "import { Toggle } from '@/components/ui/toggle'\nimport { ItalicIcon } from '@/lib/example-icons'\n\nexport default function ToggleTextExample() {\n  return <Toggle class=\"gap-2\" aria-label=\"Toggle italic\"><ItalicIcon />Italic</Toggle>\n}\n",
       "type": "registry:page",
       "target": "src/examples/toggle-text.tsx"
     }

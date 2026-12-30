@@ -756,7 +756,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toggle-group', previewName: 'toggle-group-example' })).toContain("font-{fontWeight}")
     const loadToggleGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toggle-group', previewName })!
     expect(loadToggleGroup('toggle-group-demo')).toContain('variant="outline" type="multiple"')
-    expect(loadToggleGroup('toggle-group-demo')).toContain('<FormatIcon kind="underline" />')
+    expect(loadToggleGroup('toggle-group-demo')).toContain('<UnderlineIcon />')
     expect(loadToggleGroup('toggle-group-outline')).toContain('defaultValue="all"')
     expect(loadToggleGroup('toggle-group-sizes').match(/<ToggleGroup type="single"/g)).toHaveLength(2)
     expect(loadToggleGroup('toggle-group-sizes')).toContain('size="sm"')
@@ -861,9 +861,9 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
   it('keeps every Toggle source aligned with its rendered preview', () => {
     expectCuratedFamily('toggle')
     const loadToggle = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toggle', previewName })!
-    expect(loadToggle('toggle-demo')).toContain('<BookmarkIcon />Bookmark')
+    expect(loadToggle('toggle-demo')).toContain('<BookmarkIcon class="group-aria-pressed/toggle:fill-foreground" />')
     expect(loadToggle('toggle-outline').match(/variant="outline"/g)).toHaveLength(2)
-    expect(loadToggle('toggle-text')).toContain('aria-label="Toggle italic">Italic')
+    expect(loadToggle('toggle-text')).toContain('<ItalicIcon />Italic')
     expect(loadToggle('toggle-sizes')).toContain('size="sm"')
     expect(loadToggle('toggle-sizes')).toContain('size="lg"')
     expect(loadToggle('toggle-disabled').match(/disabled/g)).toHaveLength(4)

@@ -1,9 +1,6 @@
 import { Toggle } from '@/components/ui/toggle'
-
-function BookmarkIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4z" /></svg>
-}
+import { BookmarkIcon } from '@/lib/example-icons'
 
 export default function ToggleDemoExample() {
-  return <Toggle variant="outline" size="sm" aria-label="Toggle bookmark"><BookmarkIcon />Bookmark</Toggle>
+  return <Toggle variant="outline" class="group/toggle gap-2" size="sm" aria-label="Toggle bookmark"><BookmarkIcon class="group-aria-pressed/toggle:fill-foreground" />Bookmark</Toggle>
 }

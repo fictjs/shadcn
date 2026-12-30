@@ -4903,9 +4903,9 @@ test.describe("Fict shadcn website", () => {
     await expect(rtlToggle).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
 
     const expectedSources = [
-      ["toggle-demo", "<BookmarkIcon />Bookmark"],
+      ["toggle-demo", "<BookmarkIcon class=\"group-aria-pressed/toggle:fill-foreground\" />"],
       ["toggle-outline", 'aria-label="Toggle bold"'],
-      ["toggle-text", 'aria-label="Toggle italic">Italic'],
+      ["toggle-text", '<ItalicIcon />Italic'],
       ["toggle-sizes", 'size="sm"', 'size="lg"'],
       ["toggle-disabled", '<Toggle disabled', 'disabled variant="outline"'],
       ["toggle-rtl", "$state<keyof typeof translations>", "dir={text().dir}"],
@@ -5001,7 +5001,7 @@ test.describe("Fict shadcn website", () => {
     await expect(rtl.getByRole("button", { name: "Grid" })).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
 
     const expectedSources = [
-      ["toggle-group-demo", 'variant="outline" type="multiple"', '<FormatIcon kind="underline" />'],
+      ["toggle-group-demo", 'variant="outline" type="multiple"', '<UnderlineIcon />'],
       ["toggle-group-outline", 'defaultValue="all"'],
       ["toggle-group-sizes", 'size="sm"', "directions.map"],
       ["toggle-group-spacing", "spacing={2}"],

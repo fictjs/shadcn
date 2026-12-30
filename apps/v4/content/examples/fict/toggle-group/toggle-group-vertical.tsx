@@ -1,11 +1,18 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { BoldIcon, ItalicIcon, UnderlineIcon } from '@/lib/example-icons'
 
 export default function ToggleGroupVerticalExample() {
   return (
     <ToggleGroup type="multiple" orientation="vertical" spacing={1} defaultValue={['bold', 'italic']}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">B</ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">I</ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">U</ToggleGroupItem>
+      <ToggleGroupItem value="bold" aria-label="Toggle bold">
+        <BoldIcon />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Toggle italic">
+        <ItalicIcon />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Toggle underline">
+        <UnderlineIcon />
+      </ToggleGroupItem>
     </ToggleGroup>
   )
 }
