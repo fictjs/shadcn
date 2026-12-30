@@ -1,10 +1,32 @@
 import { decodePresetCode } from '../src/commands/preset'
 import { describe, expect, it } from 'vitest'
 import {
+  DEFAULT_PRESET_CONFIG, PRESET_BASES, PRESET_STYLES, fromBase62, generateRandomConfig,
+  generateRandomPreset, isPresetBase, isPresetCode, isValidPreset, toBase62,
   decodePreset, defaultPresets, encodePreset, fonts, isPresetValue, presetValues, resolvePreset,
 } from '../packages/styles/src/preset'
 
 describe('portable shadcn preset codes', () => {
+  it('distinguishes syntax, supported fields, and portable base names', () => {
+    expect(PRESET_STYLES).toEqual(presetValues.style)
+    expect(PRESET_BASES.every(isPresetBase)).toBe(true)
+    expect(isPresetBase('fict')).toBe(false)
+    expect(isPresetCode('bzzzzzzzzz')).toBe(true)
+    expect(isValidPreset('bzzzzzzzzz')).toBe(false)
+    expect(isPresetCode('c0')).toBe(false)
+    expect(isValidPreset('a0')).toBe(true)
+    expect(decodePreset('b0')).toEqual(DEFAULT_PRESET_CONFIG)
+    for (const n of [0, 1, 62, 4096, 2 ** 40, Number.MAX_SAFE_INTEGER]) expect(fromBase62(toBase62(n))).toBe(n)
+    expect(fromBase62('!')).toBe(-1)
+    expect(fromBase62('zzzzzzzzzzzz')).toBe(-1)
+    expect(() => toBase62(Infinity)).toThrow(RangeError)
+    for (let i = 0; i < 100; i++) {
+      const config = generateRandomConfig()
+      expect(decodePreset(encodePreset(config))).toEqual(config)
+      expect(isValidPreset(generateRandomPreset())).toBe(true)
+    }
+  })
+
   it('matches the reference code including the high-order chart and heading fields', () => {
     const preset = {
       style: 'rhea', theme: 'amber', chartColor: 'blue', baseColor: 'taupe', font: 'geist-mono',

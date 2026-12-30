@@ -39,6 +39,8 @@ function checkPackageTypes() {
     const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
+    import presets = require('@fictjs/shadcn/preset')
+    const code: string = presets.encodePreset(presets.DEFAULT_PRESET_CONFIG)
     import api = require('@fictjs/shadcn/registry')
     import schemas = require('@fictjs/shadcn/schema')
     const example: schemas.RegistryItem = api.registryItemSchema.parse({ name: 'sample', type: 'registry:example' })
@@ -82,6 +84,8 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { generateRandomConfig, type PresetConfig } from '@fictjs/shadcn/preset'
+    const design: PresetConfig = generateRandomConfig()
     import { searchRegistryItems } from '@fictjs/shadcn/registry'
     import { registryItemSchema, type RegistryItem } from '@fictjs/shadcn/schema'
     const item: RegistryItem = registryItemSchema.parse({ name: 'card', type: 'registry:ui' })
@@ -163,6 +167,10 @@ async function prepareConsumer() {
   for (const mod of [require(transformEntry), await import(transformEntry)]) {
     assert.equal(mod.transformDirection('<div class="ml-2" />'), '<div class="ms-2" />')
     assert.equal(mod.transformRegistryImports("import c from 'clsx'", 'cn').changes, 1)
+  }
+  for (const mod of [require('@fictjs/shadcn/preset'), await import('@fictjs/shadcn/preset')]) {
+    assert.deepEqual(mod.decodePreset('b0'), mod.DEFAULT_PRESET_CONFIG)
+    assert.equal(mod.isValidPreset(mod.generateRandomPreset()), true)
   }
   for (const mod of [require('@fictjs/shadcn/schema'), await import('@fictjs/shadcn/schema')]) {
     assert.equal(mod.registryItemTypeSchema.safeParse('registry:example').success, true)

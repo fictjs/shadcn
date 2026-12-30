@@ -38,6 +38,10 @@
       "import": { "types": "./dist/schema.d.ts", "default": "./dist/schema.js" },
       "require": { "types": "./dist/schema.d.cts", "default": "./dist/schema.cjs" }
     },
+    "./preset": {
+      "import": { "types": "./dist/preset.d.ts", "default": "./dist/preset.js" },
+      "require": { "types": "./dist/preset.d.cts", "default": "./dist/preset.cjs" }
+    },
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },

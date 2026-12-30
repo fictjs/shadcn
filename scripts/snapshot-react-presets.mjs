@@ -49,6 +49,7 @@ if (JSON.stringify(version1) !== JSON.stringify(source.slice(0, version1.length)
   throw new Error('The preset field layout changed.')
 }
 const catalog = {
+  presetBases: registry('PRESET_BASES'),
   presetValues: fields,
   presetBits: bits,
   legacyFields: version1.map(({ key }) => key),

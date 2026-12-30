@@ -9,6 +9,7 @@ export default defineConfig([
       mcp: 'src/mcp/index.ts',
       registry: 'packages/registry/src/index.ts',
       schema: 'packages/registry/src/schema.ts',
+      preset: 'packages/styles/src/preset.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {
