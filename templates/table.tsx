@@ -230,12 +230,14 @@ export function TableBody(props: BodyProps) {
   const scope = useContext(TableContext)
   const { class: classProp, className = classProp, children, renderEmptyState, ...rest } = props
   const empty = !!renderEmptyState && !parts(children).length
+  // Keep the provider outside the element whose spread props change with the rows.
+  // Replacing the provider also disposes keyed rows and their focused controls.
   return (
-    <tbody data-slot='table-body' data-sortable-list={scope?.drag() ? '' : undefined} data-empty={empty ? '' : undefined} class={cn('[&_tr:last-child]:border-0', 'cn-table-body', className)} {...rest}>
-      <BodyContext.Provider value={scope?.rows ?? null}>
+    <BodyContext.Provider value={scope?.rows ?? null}>
+      <tbody data-slot='table-body' data-sortable-list={scope?.drag() ? '' : undefined} data-empty={empty ? '' : undefined} class={cn('[&_tr:last-child]:border-0', 'cn-table-body', className)} {...rest}>
         {empty ? <tr><td colSpan={scope?.layout().count ?? 1} class="h-24 text-center">{renderEmptyState?.()}</td></tr> : children}
-      </BodyContext.Provider>
-    </tbody>
+      </tbody>
+    </BodyContext.Provider>
   )
 }
 
