@@ -431,6 +431,23 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
   dir?: 'ltr' | 'rtl'
 }
 
+// The focus scope can finish after the content's reactive owner is disposed.
+// Capture the callback value rather than reading a disposed props memo.
+function closeFocusHandler(onCloseAutoFocus: ContentProps['onCloseAutoFocus']) {
+  return (event: Event) => {
+    onCloseAutoFocus?.(event)
+    if (event.defaultPrevented) return
+    // FocusScope restores focus on a later task. A change handler or
+    // keyboard user may already have moved on to a different field.
+    const content = event.currentTarget as HTMLElement
+    const doc = content.ownerDocument
+    const active = doc.activeElement
+    if (active && active !== doc.body && active !== doc.documentElement && !content.contains(active)) {
+      event.preventDefault()
+    }
+  }
+}
+
 export function SelectPopover(props: ContentProps) {
   const owners = useOverlayOwners()
   // Select creates a portal host even while closed. A surrounding modal
@@ -445,7 +462,7 @@ export function SelectPopover(props: ContentProps) {
   const viewport = createViewport()
   const display = useContext(DisplayContext)
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
+  const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, onCloseAutoFocus, ...rest } = props
   const located = overlayPosition({ placement, offset, crossOffset }, side, props.dir ?? direction(), 4, props, { align: 'start' })
   const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side && offset == null && crossOffset == null)) ? 'item-aligned' : 'popper')
   return ready() ? (
@@ -467,6 +484,7 @@ export function SelectPopover(props: ContentProps) {
           align={located.align ?? 'start'}
           sideOffset={located.sideOffset}
           alignOffset={located.alignOffset ?? 0}
+          onCloseAutoFocus={closeFocusHandler(onCloseAutoFocus)}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
             if (event.defaultPrevented) return
