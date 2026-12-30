@@ -81,6 +81,21 @@ async function kitProject(root: string, minimal: boolean) {
   await scaffoldProject(root, {
     yes: true, adapter: minimal ? 'static' : 'node', vitest: !minimal, eslint: !minimal, tailwind: false,
   })
+  if (minimal) return
+  // This is the untouched create-fict template in the staging directory.
+  // Never modify an existing project's lint configuration during init.
+  const eslint = await readTextIfExists(path.join(root, 'eslint.config.js'))
+  if (eslint) await upsertTextFile(root, 'eslint.config.js', eslint.replace('  prettier,', `  {
+    // Components destructure options to keep them out of forwarded DOM props.
+    files: ['src/components/**/*.tsx', 'src/lib/**/*.tsx'],
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }] },
+  },
+  {
+    // This third-party type bundle is generated from @tanstack/ai-client.
+    files: ['src/lib/tanstack-client.d.ts'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
+  prettier,`))
 }
 
 function welcome(alias: string, file: string) {

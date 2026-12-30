@@ -38,6 +38,13 @@ it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under 
   expect(html).toContain('<html class="theme-stone" dir="rtl"')
   expect(await read('src/styles/globals.css')).toContain('@import "./themes/theme-stone.css"')
   expect((await loadConfig(root())).design?.rtl).toBe(true)
+  if (template === 'kit') {
+    const rules = await read('eslint.config.js')
+    expect(rules).toContain("files: ['src/components/**/*.tsx', 'src/lib/**/*.tsx']")
+    expect(rules).toContain('ignoreRestSiblings: true')
+    expect(rules).toContain("files: ['src/lib/tanstack-client.d.ts']")
+    expect(rules).toContain('...tseslint.configs.recommended')
+  }
   if (template === 'vite') expect(await read('vite.config.ts')).toContain('plugins: [fict()]')
   else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
   expect((await runDiff({ cwd: root() })).changed).toEqual([])
