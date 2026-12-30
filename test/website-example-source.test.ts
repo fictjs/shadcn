@@ -897,6 +897,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Navigation Menu source aligned with its rendered preview', () => {
     expectCuratedFamily('navigation-menu')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'navigation-menu', previewName: 'navigation-menu-example' })).toContain("viewport={false}")
     const loadNavigationMenu = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'navigation-menu', previewName })!
     expect(loadNavigationMenu('navigation-menu-demo')).toContain('A popup that displays information related to an element when the element receives keyboard focus')
     expect(loadNavigationMenu('navigation-menu-demo')).toContain('<NavigationMenuTrigger>Getting started</NavigationMenuTrigger>')

@@ -416,7 +416,8 @@
   ],
   "navigation-menu": [
     "navigation-menu-demo",
-    "navigation-menu-rtl"
+    "navigation-menu-rtl",
+    "navigation-menu-example"
   ],
   "pagination": [
     "pagination-demo",

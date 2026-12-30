@@ -1,3 +1,5 @@
+import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
+import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
 function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
@@ -542,72 +544,7 @@ export function CollapsibleContent(props: GenericProps) {
       },
     ],
   },
-  {
-    name: 'navigation-menu',
-    version: '0.7.0',
-    type: 'ui-component',
-    description: 'Navigation menu wrappers',
+  componentSource('navigation-menu', 'Navigation links with an optional shared content viewport', navigationMenuSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
-    files: [
-      {
-        path: '{{componentsDir}}/navigation-menu.tsx',
-        content:
-          context => `import type { FictNode } from 'fict'
-import { NavigationMenu as NavigationMenuPrimitive } from '@fictjs/radix-ui'
-
-import { cn } from '${context.imports.cn}'
-
-export const NavigationMenu = NavigationMenuPrimitive.Root
-export const NavigationMenuItem = NavigationMenuPrimitive.Item
-
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-export function NavigationMenuList(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.List class={cn('group flex flex-1 list-none items-center justify-center space-x-1', className)} {...rest} />
-}
-
-export function navigationMenuTriggerStyle(options: { class?: string } = {}) {
-  return cn('group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50', options.class)
-}
-
-export function NavigationMenuTrigger(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.Trigger data-slot='navigation-menu-trigger' class={navigationMenuTriggerStyle({ class: className })} {...rest} />
-}
-
-export function NavigationMenuContent(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.Content class={cn('left-0 top-0 w-full md:absolute md:w-auto', className)} {...rest} />
-}
-
-export function NavigationMenuLink(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.Link class={cn('block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground', className)} {...rest} />
-}
-
-export function NavigationMenuIndicator(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.Indicator class={cn('top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden', className)} {...rest} />
-}
-
-export function NavigationMenuViewport(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <NavigationMenuPrimitive.Viewport class={cn('origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow', className)} {...rest} />
-}
-
-export function NavigationMenuPositioner(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='navigation-menu-positioner' class={cn('absolute start-0 top-full z-50 flex w-full justify-center', className)} {...rest} />
-}
-`,
-      },
-    ],
-  },
+  }),
 ]

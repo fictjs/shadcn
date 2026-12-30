@@ -242,7 +242,7 @@
   {
     "name": "navigation-menu",
     "type": "ui-component",
-    "description": "Navigation menu wrappers"
+    "description": "Navigation links with an optional shared content viewport"
   },
   {
     "name": "pagination",

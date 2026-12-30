@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "navigation-menu-demo",
   "type": "registry:example",
-  "description": "Navigation menu wrappers example for Fict",
+  "description": "Navigation links with an optional shared content viewport example for Fict",
   "dependencies": [],
   "registryDependencies": [
     "navigation-menu"
