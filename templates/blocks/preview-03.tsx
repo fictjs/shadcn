@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/message-scroller'
 import { Spinner } from '@/components/ui/spinner'
 import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceLine, TraceTitle } from '@/components/ui/trace'
+import { DownloadIcon } from '@/lib/example-icons'
 
 type Scenario = 'SimpleChat' | 'GroupChat' | 'ReasoningChat' | 'FilesChat'
 
@@ -63,7 +64,7 @@ function MessagePart(props: { part: UIMessage['parts'][number]; mine: boolean })
     case 'file':
       return (
         <Attachment size="sm">
-          <AttachmentMedia>↓</AttachmentMedia>
+          <AttachmentMedia><DownloadIcon class="size-4" /></AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>
               {/^data:text\/(plain|csv),/.test(part.url)
