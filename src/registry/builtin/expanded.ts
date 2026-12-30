@@ -274,7 +274,7 @@ type LegendProps = JSX.IntrinsicElements['legend']
 
 export function Field(props: DivProps & { orientation?: 'vertical' | 'horizontal' | 'responsive' }) {
   const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
-  return <div data-slot='field' data-orientation={orientation} class={cn('group/field grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', 'cn-field', className)} {...rest} />
+  return <div data-slot='field' data-orientation={orientation} class={cn('group/field grid min-w-0 grid-cols-1 gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', 'cn-field', className)} {...rest} />
 }
 
 export function FieldLabel(props: JSX.IntrinsicElements['label']) {
@@ -324,7 +324,7 @@ export function FieldLegend(props: LegendProps & { variant?: 'legend' | 'label' 
 
 export function FieldGroup(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='field-group' class={cn('group/field-group grid gap-4', 'cn-field-group', className)} {...rest} />
+  return <div data-slot='field-group' class={cn('group/field-group grid grid-cols-1 gap-4', 'cn-field-group', className)} {...rest} />
 }
 
 export function FieldContent(props: DivProps) {

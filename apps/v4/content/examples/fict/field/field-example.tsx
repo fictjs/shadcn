@@ -715,15 +715,15 @@ function InputOTPFields() {
 function HorizontalFields() {
   return (
     <Example title="Horizontal Fields">
-      <FieldGroup class="**:data-[slot=field-content]:min-w-48">
-        <Field orientation="horizontal">
+      <FieldGroup class="sm:**:data-[slot=field-content]:min-w-48">
+        <Field orientation="responsive">
           <FieldContent>
             <FieldLabel for="horizontal-input">Username</FieldLabel>
             <FieldDescription>Enter your preferred username.</FieldDescription>
           </FieldContent>
           <Input id="horizontal-input" placeholder="johndoe" />
         </Field>
-        <Field orientation="horizontal">
+        <Field orientation="responsive">
           <FieldContent>
             <FieldLabel for="horizontal-textarea">Bio</FieldLabel>
             <FieldDescription>Write a short description about yourself.</FieldDescription>
@@ -737,7 +737,7 @@ function HorizontalFields() {
           </FieldContent>
           <Switch id="horizontal-switch" />
         </Field>
-        <Field orientation="horizontal">
+        <Field orientation="responsive">
           <FieldContent>
             <FieldLabel for="horizontal-select">Favorite Fruit</FieldLabel>
             <FieldDescription>Choose your favorite fruit.</FieldDescription>
@@ -755,7 +755,7 @@ function HorizontalFields() {
             </SelectContent>
           </Select>
         </Field>
-        <Field orientation="horizontal">
+        <Field orientation="responsive">
           <FieldContent>
             <FieldLabel for="horizontal-native-select">Country</FieldLabel>
             <FieldDescription>Select your country.</FieldDescription>
