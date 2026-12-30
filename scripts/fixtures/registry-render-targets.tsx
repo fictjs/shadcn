@@ -53,6 +53,9 @@ export default function RenderTargets() {
           <section><input aria-label="Draft" /></section>
         </CollapsibleContent>
       </Collapsible>
+      <Button render={undefined} type="button">Default host</Button>
+      <Badge render={null}>Default badge</Badge>
+      <Attachment><AttachmentTrigger aria-label="Default trigger" render={undefined} /></Attachment>
       <output>{log()}</output>
     </div>
   )

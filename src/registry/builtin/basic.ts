@@ -66,8 +66,8 @@ export type ButtonProps = DefaultButtonProps | RenderButtonProps
 function RenderButton(props: RenderButtonProps) {
   const { render, nativeButton = true, asChild, class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
   const styles = cn(buttonVariants({ variant, size }), className)
-  if (nativeButton) {
-    return <Slot.Root class={styles} data-slot='button' data-variant={variant} data-size={size} {...rest}>{renderChild(render, () => children)}</Slot.Root>
+  if (nativeButton || render == null) {
+    return <Slot.Root class={styles} data-slot='button' data-variant={variant} data-size={size} {...rest}>{renderChild(render ?? <button />, () => children)}</Slot.Root>
   }
   const { type, disabled, tabIndex, onKeyDown, onKeyUp, onClickCapture, ...host } = rest
   return (
@@ -180,7 +180,7 @@ export function Badge(props: BadgeProps) {
   if (props.asChild || 'render' in props) {
     const { asChild, render, class: classProp, className = classProp, variant = 'default', ...rest } = props
     const classValue = cn(badgeVariants({ variant }), className)
-    return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
+    return <Slot.Root class={classValue} data-slot='badge' data-variant={variant} {...rest}>{asChild ? props.children : renderChild(render ?? <span />, () => props.children)}</Slot.Root>
   }
 
   const { asChild, class: classProp, className = classProp, variant = 'default', ...rest } = props

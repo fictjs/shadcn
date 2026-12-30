@@ -57,5 +57,8 @@ export async function checkRenderTargets(page, mount, example) {
   await expect(draft).toBeHidden()
   await button('Notes').click()
   await expect(draft).toHaveValue('Local changes')
+  await expect(button('Default host')).toHaveAttribute('data-slot', 'button')
+  await expect(page.locator('span[data-slot=badge]')).toHaveText('Default badge')
+  await expect(button('Default trigger')).toHaveAttribute('type', 'button')
   await expect(page.locator('[nativebutton], [render], [aschild]')).toHaveCount(0)
 }

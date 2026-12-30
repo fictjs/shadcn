@@ -90,7 +90,7 @@ export function AttachmentTrigger(props: TriggerProps) {
   const styles = cn('absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-attachment-trigger', props.className ?? props.class)
   if (props.asChild || 'render' in props) {
     const { asChild, render, class: classProp, className, ...rest } = props
-    return <Slot.Root {...rest} data-slot='attachment-trigger' class={styles}>{renderChild(render, () => props.children)}</Slot.Root>
+    return <Slot.Root {...rest} data-slot='attachment-trigger' class={styles}>{asChild ? props.children : renderChild(render ?? <button type="button" />, () => props.children)}</Slot.Root>
   }
   const { asChild, class: classProp, className, type = 'button', ...rest } = props
   return <button {...rest} type={type} data-slot='attachment-trigger' class={styles} />
