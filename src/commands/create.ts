@@ -137,6 +137,7 @@ async function workspace(
   })
   await writeJsonFile(path.join(library, 'fictcn.json'), {
     ...DEFAULT_CONFIG, aliases: { base: workspaceAlias }, ...configureDesign(DEFAULT_CONFIG, options),
+    ...(options.cssVariables !== undefined && { cssVariables: options.cssVariables }),
   })
 
   const pkg = await readJsonFile<Manifest>(path.join(app, 'package.json'))

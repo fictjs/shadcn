@@ -90,7 +90,7 @@ it.each([
 
 it.each(['kit', 'start', 'vite'] as const)('builds a %s workspace around a shared source package', async template => {
   await main(['node', 'fictcn', 'init', '--monorepo', '-t', template, '-n', 'demo', 'button-group-example',
-    '--preset', 'mira', '--rtl', '-c', cwd, '-s', '--skip-install'])
+    '--preset', 'mira', '--rtl', '--no-css-variables', '-c', cwd, '-s', '--skip-install'])
   const workspace = JSON.parse(await read('package.json'))
   expect(await read('.gitignore')).toContain('\n.env\n.env.*\n!.env.example\n')
   expect(workspace.workspaces).toEqual(['apps/*', 'packages/*'])
@@ -110,7 +110,8 @@ it.each(['kit', 'start', 'vite'] as const)('builds a %s workspace around a share
   expect(await read('apps/web/src/' + (template === 'vite' ? 'App.tsx' : 'routes/index.tsx'))).toContain("from '@workspace/ui/examples/button-group-example'")
   expect(await read('packages/ui/src/examples/button-group-example.tsx')).toContain("from '@workspace/ui/components/ui/tooltip'")
   expect(await read('packages/ui/fictcn.lock.json')).toContain('button-group-example')
-  expect((await loadConfig(path.join(root(), 'packages/ui'))).style).toBe('mira')
+  expect(await loadConfig(path.join(root(), 'packages/ui'))).toMatchObject({ style: 'mira', cssVariables: false })
+  expect(await read('packages/ui/src/components/ui/button.tsx')).toContain('dark:bg-[oklch(')
   await expect(read('apps/web/fictcn.json')).rejects.toMatchObject({ code: 'ENOENT' })
   expect((await runDiff({ cwd: root() })).changed).toEqual([])
   expect((await runDiff({ cwd: path.join(root(), 'apps/web') })).changed).toEqual([])
