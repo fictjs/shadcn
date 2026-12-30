@@ -26,6 +26,8 @@ Use `@fictjs/shadcn-registry/transform` to migrate import declarations or RTL cl
 ```ts
 import { transformDirection, transformRegistryImports } from '@fictjs/shadcn-registry/transform'
 
+const source = `import * as Dialog from '@fictjs/dialog'
+export const Title = () => <Dialog.Title class="ml-2">Files</Dialog.Title>`
 const { content, unsupported } = transformRegistryImports(source, 'radix', 'panel.tsx')
 const logical = transformDirection(content, true, 'panel.tsx')
 ```
