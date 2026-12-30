@@ -2,6 +2,7 @@ import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { MoreHorizontalIcon } from '@/lib/component-icons'
 
 export default function ComboboxDropdownMenuExample() {
   let label = $state('')
@@ -16,7 +17,7 @@ export default function ComboboxDropdownMenuExample() {
       <span>Audit release notes</span>
       <output class="text-xs text-muted-foreground">{label}</output>
       <DropdownMenu open={open} onOpenChange={next => { open = next }}>
-        <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label="Task actions">•••</Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label="Task actions"><MoreHorizontalIcon class="size-4" /></Button></DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>Task actions</DropdownMenuLabel>
           <DropdownMenuSub>

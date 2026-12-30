@@ -4,6 +4,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { MoreHorizontalIcon } from '@/lib/component-icons'
 
 export default function DropdownMenuDialogExample() {
   let fileName = $state('Document.txt')
@@ -22,7 +23,7 @@ export default function DropdownMenuDialogExample() {
       <span>{fileName}</span>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" aria-label="File actions" ref={node => { trigger = node }}>•••</Button>
+          <Button variant="outline" aria-label="File actions" ref={node => { trigger = node }}><MoreHorizontalIcon class="size-4" /></Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" onCloseAutoFocus={holdFocus}>
           <DropdownMenuLabel>File actions</DropdownMenuLabel>

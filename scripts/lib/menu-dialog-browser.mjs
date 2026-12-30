@@ -3,6 +3,7 @@ import { expect } from '@playwright/test'
 export async function checkMenuDialog(page, mount) {
   await mount('dropdown-menu-dialog')
   const trigger = page.getByRole('button', { name: 'File actions' })
+  await expect(trigger.locator('svg[data-icon-library]')).toBeVisible()
   const dialog = page.getByRole('dialog')
   await trigger.click()
   await page.getByRole('menuitem', { name: 'New file' }).click()
