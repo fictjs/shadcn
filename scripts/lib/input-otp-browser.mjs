@@ -34,4 +34,15 @@ export async function checkInputOtp(page, mount, example) {
   await expect.poll(value).toBe('')
   await expect(input.first()).toHaveValue('')
   expect(await form.evaluate(node => node.checkValidity())).toBe(false)
+
+  await mount('input-otp-rtl')
+  const picker = page.getByRole('combobox', { name: 'Preview language' })
+  for (const [lang, dir, label] of [['ar', 'rtl', 'رمز التحقق'], ['he', 'rtl', 'קוד אימות'], ['en', 'ltr', 'Verification code']]) {
+    await picker.selectOption(lang)
+    const group = page.getByRole('group', { name: label, exact: true })
+    await expect(group).toHaveCSS('direction', dir)
+    await page.getByText(label, { exact: true }).click()
+    await expect(input.first()).toBeFocused()
+    await expect(input.first()).toHaveValue('1')
+  }
 }
