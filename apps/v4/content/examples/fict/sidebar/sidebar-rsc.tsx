@@ -1,6 +1,27 @@
-import { FrameIcon } from '@/lib/example-icons'
 import { $async, Suspense, $state } from 'fict'
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@/components/ui/sidebar'
+import { FrameIcon, LifeBuoyIcon, MapIcon, PieChartIcon, SendIcon } from '@/lib/example-icons'
+
+function ProjectIcon(props: { name: string }) {
+  if (props.name === 'Sales & Marketing') return <PieChartIcon />
+  if (props.name === 'Travel') return <MapIcon />
+  if (props.name === 'Support') return <LifeBuoyIcon />
+  if (props.name === 'Feedback') return <SendIcon />
+  return <FrameIcon />
+}
 
 // The reference uses a React Server Component. This Fict example uses the
 // request-owned async graph with the same Suspense fallback on the server.
@@ -8,7 +29,7 @@ function loadProjects(signal: AbortSignal): Promise<string[]> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       signal.removeEventListener('abort', cancel)
-      resolve(['Design systems', 'Documentation', 'Marketing'])
+      resolve(['Design Engineering', 'Sales & Marketing', 'Travel', 'Support', 'Feedback'])
     }, 650)
     function cancel() {
       clearTimeout(timer)
@@ -22,8 +43,10 @@ function loadProjects(signal: AbortSignal): Promise<string[]> {
 function ProjectSkeleton() {
   return (
     <SidebarMenu aria-label="Loading projects" aria-busy="true">
-      {[0, 1, 2].map(id => (
-        <SidebarMenuItem key={id}><SidebarMenuSkeleton showIcon /></SidebarMenuItem>
+      {[0, 1, 2, 3, 4].map(id => (
+        <SidebarMenuItem key={id}>
+          <SidebarMenuSkeleton showIcon />
+        </SidebarMenuItem>
       ))}
     </SidebarMenu>
   )
@@ -38,7 +61,14 @@ export default function SidebarRscExample() {
   }
   const projects = $async(context => loadProjects(context.signal))
   return (
-    <SidebarProvider class="min-h-0 overflow-hidden rounded-xl border" cookieName={false} openMobile={mobile} onOpenMobileChange={value => { mobile = value }}>
+    <SidebarProvider
+      class="min-h-0 overflow-hidden rounded-xl border"
+      cookieName={false}
+      openMobile={mobile}
+      onOpenMobileChange={value => {
+        mobile = value
+      }}
+    >
       <Sidebar position="sticky" class="h-80">
         <SidebarContent>
           <SidebarGroup>
@@ -49,7 +79,7 @@ export default function SidebarRscExample() {
                   {projects.map(project => (
                     <SidebarMenuItem key={project}>
                       <SidebarMenuButton isActive={active === project} onClick={() => choose(project)}>
-                        <FrameIcon />
+                        <ProjectIcon name={project} />
                         <span>{project}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -63,7 +93,9 @@ export default function SidebarRscExample() {
       <SidebarInset class="min-h-80">
         <header class="flex min-h-12 items-center gap-3 border-b px-3">
           <SidebarTrigger />
-          <span class="truncate text-sm font-medium" aria-live="polite">{active}</span>
+          <span class="truncate text-sm font-medium" aria-live="polite">
+            {active}
+          </span>
         </header>
         <div class="m-3 flex-1 rounded-lg bg-muted/40" />
       </SidebarInset>
