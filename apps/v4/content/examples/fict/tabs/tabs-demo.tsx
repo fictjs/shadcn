@@ -10,8 +10,8 @@ const tabs = [
 
 export default function TabsDemoExample() {
   return (
-    <Tabs defaultValue="overview" class="w-[400px]">
-      <TabsList>
+    <Tabs defaultValue="overview" class="w-full max-w-[400px]">
+      <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
         {tabs.map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}
       </TabsList>
       {tabs.map(([value, label, description, content]) => (

@@ -1090,7 +1090,7 @@ function CodeBlockTabs() {
   return (
     <Example title="Tabs">
       <Tabs defaultValue="route">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           {files.map((file) => (
             <TabsTrigger key={file.id} value={file.id}>
               {file.title.split('/').at(-1)}

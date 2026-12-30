@@ -43,7 +43,7 @@ function TabsBasic() {
   return (
     <Example title="Basic">
       <Tabs defaultValue="home">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="home">Home</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
@@ -56,7 +56,7 @@ function TabsLine() {
   return (
     <Example title="Line">
       <Tabs defaultValue="overview">
-        <TabsList variant="line">
+        <TabsList variant="line" class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger>
@@ -69,15 +69,15 @@ function TabsLine() {
 function TabsVariantsComparison() {
   return (
     <Example title="Variants Alignment">
-      <div class="flex gap-4">
+      <div class="flex flex-wrap gap-4">
         <Tabs defaultValue="overview">
-          <TabsList>
+          <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
         </Tabs>
         <Tabs defaultValue="overview">
-          <TabsList variant="line">
+          <TabsList variant="line" class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
@@ -91,7 +91,7 @@ function TabsDisabled() {
   return (
     <Example title="Disabled">
       <Tabs defaultValue="home">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="home">Home</TabsTrigger>
           <TabsTrigger value="settings" disabled>
             Disabled
@@ -106,7 +106,7 @@ function TabsWithIcons() {
   return (
     <Example title="With Icons">
       <Tabs defaultValue="preview">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="preview">
             <Icon icon={AppWindowIcon} data-icon="inline-start" />
             Preview
@@ -125,7 +125,7 @@ function TabsIconOnly() {
   return (
     <Example title="Icon Only">
       <Tabs defaultValue="home">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="home">
             <Icon icon={HomeIcon} />
           </TabsTrigger>
@@ -145,7 +145,7 @@ function TabsMultiple() {
   return (
     <Example title="Multiple">
       <Tabs defaultValue="overview">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger>
@@ -160,7 +160,7 @@ function TabsWithContent() {
   return (
     <Example title="With Content">
       <Tabs defaultValue="account">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="account">Account</TabsTrigger>
           <TabsTrigger value="password">Password</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -179,7 +179,7 @@ function TabsLineWithContent() {
   return (
     <Example title="Line With Content">
       <Tabs defaultValue="account">
-        <TabsList variant="line">
+        <TabsList variant="line" class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="account">Account</TabsTrigger>
           <TabsTrigger value="password">Password</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -198,7 +198,7 @@ function TabsLineDisabled() {
   return (
     <Example title="Line Disabled">
       <Tabs defaultValue="overview">
-        <TabsList variant="line">
+        <TabsList variant="line" class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="reports" disabled>
@@ -214,8 +214,8 @@ function TabsWithDropdown() {
   return (
     <Example title="With Dropdown">
       <Tabs defaultValue="overview">
-        <div class="flex items-center justify-between">
-          <TabsList>
+        <div class="flex flex-wrap items-center justify-between">
+          <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="reports">Reports</TabsTrigger>
@@ -252,7 +252,7 @@ function TabsVertical() {
   return (
     <Example title="Vertical">
       <Tabs defaultValue="account" orientation="vertical">
-        <TabsList>
+        <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="account">Account</TabsTrigger>
           <TabsTrigger value="password">Password</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -277,12 +277,12 @@ function TabsWithInputAndButton() {
   return (
     <Example title="With Input and Button" containerClassName="col-span-full">
       <Tabs defaultValue="overview" class="mx-auto w-full max-w-lg">
-        <div class="flex items-center gap-4">
-          <TabsList>
+        <div class="flex flex-wrap items-center gap-4">
+          <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
-          <div class="ml-auto flex items-center gap-2">
+          <div class="ml-auto flex max-w-full flex-wrap items-center gap-2">
             <Input placeholder="Search..." class="w-44" />
             <Button>Action</Button>
           </div>
