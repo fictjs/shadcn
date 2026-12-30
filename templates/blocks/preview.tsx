@@ -138,9 +138,11 @@ export function PreviewBlock() {
       <Tile name="StyleOverview" title="Style overview">
         <div class={night() ? 'dark' : ''}>
           <div class="grid grid-cols-5 overflow-hidden rounded-lg border bg-background p-2">
-            {['bg-primary', 'bg-secondary', 'bg-accent', 'bg-muted', 'bg-destructive'].map(color => (
-              <div key={color} class={'aspect-square ' + color} title={color.slice(3)} />
-            ))}
+            <div class="aspect-square bg-primary" title="primary" />
+            <div class="aspect-square bg-secondary" title="secondary" />
+            <div class="aspect-square bg-accent" title="accent" />
+            <div class="aspect-square bg-muted" title="muted" />
+            <div class="aspect-square bg-destructive" title="destructive" />
           </div>
         </div>
         <Label class="flex items-center justify-between">Dark swatches <Switch checked={night} onCheckedChange={value => night(value)} /></Label>
