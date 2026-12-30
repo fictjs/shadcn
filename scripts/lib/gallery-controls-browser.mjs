@@ -2,7 +2,9 @@ import { expect } from '@playwright/test'
 
 export async function checkGalleryControls(page, mount) {
   await mount('progress-example')
-  const slider = page.getByRole('slider')
+  await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toHaveAttribute('aria-valuenow', '66')
+  await expect(page.getByRole('progressbar', { name: 'document.pdf' })).toHaveAttribute('aria-valuenow', '45')
+  const slider = page.getByRole('slider', { name: 'Adjust progress' })
   await slider.press('ArrowRight')
   await expect(slider).toHaveAttribute('aria-valuenow', '51')
   await expect(page.locator('[role=progressbar][aria-valuenow="51"]')).toHaveCount(1)

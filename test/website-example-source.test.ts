@@ -681,7 +681,8 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'progress', previewName: 'progress-example' })).toContain("FileUploadList")
     const loadProgress = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'progress', previewName })!
     expect(loadProgress('progress-demo')).toContain('<Progress value={66} max={100}')
-    expect(loadProgress('progress-label')).toContain('<label for="upload-progress"')
+    expect(loadProgress('progress-label')).toContain('aria-labelledby="upload-progress-label"')
+    expect(loadProgress('progress-label')).toContain('id="upload-progress-label"')
     expect(loadProgress('progress-label')).toContain('<span>66%</span>')
     expect(loadProgress('progress-controlled')).toContain('let value = $state(50)')
     expect(loadProgress('progress-controlled')).toContain('onValueChange={next => { value = next[0] }}')

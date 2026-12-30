@@ -2,7 +2,7 @@ import { $state } from 'fict'
 import { File as FileIcon } from 'lucide'
 import { Icon } from '@/components/ui/icon'
 import { Example, ExampleWrapper } from '@/components/ui/example'
-import { Field, FieldLabel } from '@/components/ui/field'
+import { Field, FieldTitle } from '@/components/ui/field'
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Progress } from '@/components/ui/progress'
 import { Slider } from '@/components/ui/slider'
@@ -22,11 +22,11 @@ function ProgressValues() {
   return (
     <Example title="Progress Bar">
       <div class="flex w-full flex-col gap-4">
-        <Progress value={0} />
-        <Progress value={25} class="w-full" />
-        <Progress value={50} />
-        <Progress value={75} />
-        <Progress value={100} />
+        <Progress aria-label="Loading progress" value={0} />
+        <Progress aria-label="Loading progress" value={25} class="w-full" />
+        <Progress aria-label="Loading progress" value={50} />
+        <Progress aria-label="Loading progress" value={75} />
+        <Progress aria-label="Loading progress" value={100} />
       </div>
     </Example>
   )
@@ -36,11 +36,11 @@ function ProgressWithLabel() {
   return (
     <Example title="With Label">
       <Field>
-        <FieldLabel for="progress-upload">
-          <span>Upload progress</span>
+        <FieldTitle>
+          <span id="progress-upload-label">Upload progress</span>
           <span class="ml-auto">66%</span>
-        </FieldLabel>
-        <Progress value={66} class="w-full" id="progress-upload" />
+        </FieldTitle>
+        <Progress value={66} class="w-full" id="progress-upload" aria-labelledby="progress-upload-label" />
       </Field>
     </Example>
   )
@@ -55,8 +55,8 @@ function ProgressControlled() {
   return (
     <Example title="Controlled">
       <div class="flex w-full flex-col gap-4">
-        <Progress value={value[0]} class="w-full" />
-        <Slider value={value} onValueChange={setValue} min={0} max={100} step={1} />
+        <Progress aria-label="Current progress" value={value[0]} class="w-full" />
+        <Slider aria-label="Adjust progress" value={value} onValueChange={setValue} min={0} max={100} step={1} />
       </div>
     </Example>
   )
@@ -102,7 +102,7 @@ function FileUploadList() {
               <ItemTitle class="inline">{file.name}</ItemTitle>
             </ItemContent>
             <ItemContent>
-              <Progress value={file.progress} class="w-32" />
+              <Progress aria-label={file.name} value={file.progress} class="w-32" />
             </ItemContent>
             <ItemActions class="w-16 justify-end">
               <span class="text-sm text-muted-foreground">{file.timeRemaining}</span>
