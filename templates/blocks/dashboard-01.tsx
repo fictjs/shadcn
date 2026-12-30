@@ -161,7 +161,7 @@ function reportColumns(edit: (report: Report) => void, update: UpdateReport) {
       header: 'Header', sortFn: 'text', filterFn: 'includesString', enableHiding: false,
       cell: context => {
         const header = context.getValue()
-        return <Button variant="link" class="h-auto p-0" onClick={() => edit(context.row.original)}>{header}</Button>
+        return <Button variant="link" class="h-auto p-0" data-section-link={context.row.id} onClick={() => edit(context.row.original)}>{header}</Button>
       },
     }),
     column.accessor('type', {
@@ -216,12 +216,36 @@ function Reports() {
     data(data().map(row => row.id === id ? { ...row, [field]: value } : row))
     toast.success('Saved ' + current.header)
   }
-  const columns = untrack(() => reportColumns(report => editing(report), update))
+  let root: HTMLElement | null = null
+  let origin: { id: string; index: number } | undefined
+  function edit(report: Report) {
+    origin = { id: report.id, index: rows().findIndex(row => row.id === report.id) }
+    editing(report)
+  }
+  function restoreFocus(event: Event) {
+    if (!origin || !root?.isConnected || open()) return
+    const { id, index } = origin
+    origin = undefined
+    // Sorting and filtering can move the edited row or remove it from this page.
+    const links = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-section-link]'))
+    const target = links.find(link => link.dataset.sectionLink === id)
+      ?? links[Math.min(index, links.length - 1)]
+      ?? root.querySelector<HTMLInputElement>('input[type="search"]')
+    if (target) {
+      event.preventDefault()
+      target.focus()
+    }
+  }
+  const columns = untrack(() => reportColumns(edit, update))
   const table = useTable(() => ({
     features, columns, data: data(), getRowId: row => row.id,
     initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
     autoResetPageIndex: false,
   }))
+  createEffect(() => {
+    const last = Math.max(0, table.getPageCount() - 1)
+    if (table.state.pagination.pageIndex > last) table.setPageIndex(last)
+  })
   const rows = () => table.getRowModel().rows
   const visibleIds = () => rows().map(row => row.id)
   const sorted = () => table.state.sorting.length > 0
@@ -247,11 +271,10 @@ function Reports() {
       reviewer: String(form.get('reviewer')), target: Number(form.get('target')), limit: Number(form.get('limit')),
     }
     data(data().map(row => row.id === next.id ? next : row))
-    table.firstPage()
     editing(null)
   }
   return (
-    <section class="grid min-w-0 grid-cols-1 gap-4" aria-label="Report sections">
+    <section ref={node => { root = node }} class="grid min-w-0 grid-cols-1 gap-4" aria-label="Report sections">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
           onInput={event => { table.getColumn('header')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
@@ -336,7 +359,7 @@ function Reports() {
       </div>
       <Drawer direction="right" open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
         <DrawerPortal>
-          <DrawerContent>
+          <DrawerContent onCloseAutoFocus={restoreFocus}>
             <DrawerHeader>
               <DrawerTitle>Edit section</DrawerTitle>
               <DrawerDescription>Update the report outline.</DrawerDescription>

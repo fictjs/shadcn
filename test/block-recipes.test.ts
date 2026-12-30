@@ -114,7 +114,7 @@ describe('Dashboard', () => {
 
   it('installs the table and sorting adapters alongside dashboard controls', () => {
     const source = recipe('dashboard-01')
-    for (const marker of ['useTable(', 'useSortable(', '<ChartPlot ', '<DrawerContent>', 'aria-sort=', 'Select page']) {
+    for (const marker of ['useTable(', 'useSortable(', '<ChartPlot ', '<DrawerContent ', 'aria-sort=', 'Select page']) {
       expect(source).toContain(marker)
     }
   })
