@@ -245,7 +245,7 @@
   {
     "name": "is-mobile",
     "type": "ui-component",
-    "version": "0.4.0",
+    "version": "0.7.0",
     "subtype": "hook",
     "description": "Viewport mobile helpers and subscription utility"
   },

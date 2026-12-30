@@ -1543,7 +1543,7 @@ it('uses the is-mobile building blocks in the live examples', () => {
 
 it('uses the use-mobile building blocks in the live examples', () => {
   expectCuratedFamily('use-mobile')
-  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-mobile', previewName: 'use-mobile-demo' })).toContain("useIsMobile('")
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-mobile', previewName: 'use-mobile-demo' })).toContain("useIsMobile()")
 })
 
 it('uses the render-element building blocks in the live examples', () => {

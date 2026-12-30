@@ -3,7 +3,7 @@ import { createSignal } from 'fict/advanced'
 import { subscribeIsMobile } from '@/lib/hooks/is-mobile'
 
 /** Read the returned accessor inside a binding. The server and first render agree. */
-export function useIsMobile(query = '(max-width: 767px)') {
+export function useIsMobile(query?: string) {
   const mobile = createSignal(false)
   let unsubscribe: (() => void) | undefined
   onMount(() => {

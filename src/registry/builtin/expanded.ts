@@ -519,7 +519,7 @@ export function Spinner(props: SpinnerProps) {
 }
 `
 
-const isMobileTemplate: TemplateFn = () => `const MOBILE_MEDIA_QUERY = '(max-width: 768px)'
+const isMobileTemplate: TemplateFn = () => `const MOBILE_MEDIA_QUERY = '(max-width: 767px)'
 
 export function isMobile(mediaQuery = MOBILE_MEDIA_QUERY): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -684,7 +684,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   createComponentEntry({
     name: 'is-mobile',
-    version: '0.4.0',
+    version: '0.7.0',
     description: 'Viewport mobile helpers and subscription utility',
     path: '{{libDir}}/hooks/is-mobile.ts',
     content: isMobileTemplate,

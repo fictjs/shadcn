@@ -11,6 +11,8 @@ The next version adds a [design editor](/create) with portable presets, a [Types
 
 Try the local CLI from a built checkout when following the [CLI](/docs/cli), [monorepo](/docs/monorepo) or [MCP](/docs/mcp) guides. The [registry guide](/docs/registry) covers creating, inspecting and distributing your own sources.
 
+The [mobile helpers](/docs/components/fict/is-mobile) and [useIsMobile](/docs/components/fict/use-mobile) now both treat 768px as desktop. Pass `(max-width: 768px)` explicitly to retain the previous inclusive boundary of `isMobile` and `subscribeIsMobile`.
+
 ## 0.6.0 (2026-12-29)
 
 This version updates the generated application to Fict 0.40.0. Doctor checks the Node.js version required by the native compiler. Create, charts and blocks provide install commands for the selected item.

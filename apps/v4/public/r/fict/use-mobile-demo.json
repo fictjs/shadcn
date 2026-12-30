@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "src/examples/use-mobile-demo.tsx",
-      "content": "import { useIsMobile } from '@/lib/hooks/use-mobile'\nimport { Badge } from '@/components/ui/badge'\n\nexport default function UseMobileDemoExample() {\n  const compact = useIsMobile('(max-width: 768px)')\n  return (\n    <Badge variant=\"secondary\">{compact() ? 'Compact navigation' : 'Desktop navigation'}</Badge>\n  )\n}\n",
+      "content": "import { useIsMobile } from '@/lib/hooks/use-mobile'\nimport { Badge } from '@/components/ui/badge'\n\nexport default function UseMobileDemoExample() {\n  const compact = useIsMobile()\n  return (\n    <Badge variant=\"secondary\">{compact() ? 'Compact navigation' : 'Desktop navigation'}</Badge>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/use-mobile-demo.tsx"
     }
