@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import schema from '../schemas/fictcn.schema.json'
 import { getStyleMap, styles } from '../packages/styles/src'
 import { DEFAULT_CONFIG, listBuiltinComponentNames, loadConfig, renderComponentFiles, runAdd, runDiff, runInit } from '../src'
+import { mapStyleGroups } from '../packages/styles/src/markers'
 import { renderStyleGroups } from '../src/core/styles'
 
 describe('component style installation', () => {
@@ -26,6 +27,34 @@ describe('component style installation', () => {
     expect(source).not.toContain('cn-button')
     expect(renderComponentFiles('card', config)[0].content).toContain('group/card flex min-w-0 flex-col')
     expect(renderComponentFiles('input', config)[0].content).toContain(getStyleMap(name)['cn-input'])
+  })
+
+  it('accounts for every shared part in the reference style maps', () => {
+    const parts = new Set(styles.flatMap(({ name }) => Object.keys(getStyleMap(name))))
+    const used = new Set<string>()
+    for (const component of listBuiltinComponentNames()) {
+      for (const file of renderComponentFiles(component, DEFAULT_CONFIG)) {
+        mapStyleGroups(file.content, key => {
+          used.add(key)
+          return undefined
+        })
+      }
+    }
+    // The primitives resolve logical sides to physical data-side attributes.
+    // Other bases need different markup for their menus, drawers and viewport.
+    const equivalents = new Map([
+      ['cn-context-menu-subcontent', 'cn-context-menu-sub-content'],
+      ['cn-dropdown-menu-subcontent', 'cn-dropdown-menu-sub-content'],
+      ['cn-drawer-content', 'cn-drawer-popup'],
+      ['cn-drawer-handle', 'cn-drawer-swipe-handle'],
+      ['cn-drawer-header', 'cn-drawer-header-base'],
+      ['cn-drawer-footer', 'cn-drawer-footer-base'],
+      ['cn-navigation-menu-popup', 'cn-navigation-menu-viewport'],
+    ])
+    const missing = [...parts].filter(part => !/-(aria|ui-sdk|logical)$/.test(part)
+      && !used.has(part) && !used.has(equivalents.get(part) ?? ''))
+    // OTP uses real input carets. Translucency is applied by designCss.
+    expect(missing.sort()).toEqual(['cn-input-otp-caret-line', 'cn-menu-translucent'])
   })
 
   it.each(styles)('connects named group selectors to parents in the installed $name components', ({ name }) => {
