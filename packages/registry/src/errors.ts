@@ -56,3 +56,60 @@ export class RegistryItemNotFoundError extends RegistryError {
     super('Unknown registry entry: ' + itemName, { code: 'NOT_FOUND', statusCode: 404 })
   }
 }
+
+export class RegistryNotConfiguredError extends RegistryError {
+  constructor(readonly registryName: string | null) {
+    super('Unconfigured registry ' + (registryName ?? '') + '. Use fictcn registry add @namespace=url.', { code: 'NOT_CONFIGURED' })
+  }
+}
+
+export class RegistryInvalidNamespaceError extends RegistryError {
+  constructor(readonly namespace: string) {
+    super('Expected a registry namespace such as @fict, or a catalog URL.', { code: 'INVALID_CONFIG' })
+  }
+}
+
+export class RegistryMissingEnvironmentVariablesError extends RegistryError {
+  constructor(readonly registryName: string, readonly missingVars: string[]) {
+    super('Missing registry environment variable ' + missingVars.join(', ') + '.', { code: 'MISSING_ENV_VARS' })
+  }
+}
+
+export class RegistriesIndexParseError extends RegistryParseError {
+  constructor(parseError: unknown) {
+    super('registries.json', parseError)
+  }
+}
+
+function publicAddress(address: string): string {
+  if (/^@[\w-]+(?:\/[\w./-]+)?$/.test(address)) return address
+  try {
+    const url = new URL(address)
+    return url.protocol === 'file:' ? 'file:' : url.origin
+  } catch {
+    return 'registry'
+  }
+}
+
+export class RegistryFetchError extends RegistryError {
+  readonly url: string
+  constructor(address: string, statusCode?: number, cause?: unknown) {
+    const url = publicAddress(address)
+    const code = statusCode === 401 ? 'UNAUTHORIZED' : statusCode === 403 ? 'FORBIDDEN'
+      : statusCode === 404 ? 'NOT_FOUND' : statusCode === 410 ? 'GONE' : 'FETCH_ERROR'
+    super('Failed to fetch registry from ' + url + (statusCode ? ': HTTP ' + statusCode : ''), { code, statusCode, cause })
+    this.url = url
+  }
+}
+export class RegistryNotFoundError extends RegistryFetchError {
+  constructor(address: string, cause?: unknown) { super(address, 404, cause) }
+}
+export class RegistryUnauthorizedError extends RegistryFetchError {
+  constructor(address: string, cause?: unknown) { super(address, 401, cause) }
+}
+export class RegistryForbiddenError extends RegistryFetchError {
+  constructor(address: string, cause?: unknown) { super(address, 403, cause) }
+}
+export class RegistryGoneError extends RegistryFetchError {
+  constructor(address: string, cause?: unknown) { super(address, 410, cause) }
+}

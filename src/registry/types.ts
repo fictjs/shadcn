@@ -23,6 +23,7 @@ export interface RegistryTemplateFile {
 
 export interface RegistryEntry {
   source?: string
+  manifest?: string
   name: string
   version: string
   type: RegistryEntryType

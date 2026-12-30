@@ -47,6 +47,8 @@ function checkPackageTypes() {
     const code: string = presets.encodePreset(presets.DEFAULT_PRESET_CONFIG)
     import api = require('@fictjs/shadcn/registry')
     import schemas = require('@fictjs/shadcn/schema')
+    const installed: Promise<void> = api.addRegistryItems(['button'], { dryRun: true })
+    const directory: Promise<schemas.Registry> = api.getRegistry('@fict')
     const example: schemas.RegistryItem = api.registryItemSchema.parse({ name: 'sample', type: 'registry:example' })
     import registry = require('@fictjs/shadcn-registry')
     import schema = require('@fictjs/shadcn-registry/schema')
@@ -99,7 +101,10 @@ function checkPackageTypes() {
     const iconModule = getIconModuleSpecifier(iconLibraries[libraryName].import)
     import { generateRandomConfig, type PresetConfig } from '@fictjs/shadcn/preset'
     const design: PresetConfig = generateRandomConfig()
-    import { searchRegistryItems } from '@fictjs/shadcn/registry'
+    import { searchRegistryItems, resolveRegistryItems, searchRegistries, getRegistryItems } from '@fictjs/shadcn/registry'
+    const manifests: Promise<RegistryItem[]> = getRegistryItems(['select'])
+    const paths = resolveRegistryItems(['chart-example']).then(tree => tree.files?.map(file => file.path))
+    const results: Promise<string[]> = searchRegistries(['@fict'], { types: ['ui'] }).then(page => page.items.map(item => item.addCommandArgument))
     import { registryItemSchema, type RegistryItem } from '@fictjs/shadcn/schema'
     const item: RegistryItem = registryItemSchema.parse({ name: 'card', type: 'registry:ui' })
     searchRegistryItems([item], 'card')
@@ -215,6 +220,15 @@ async function prepareConsumer() {
     await assert.rejects(mod.loadRegistry({ cwd }), mod.RegistryLocalFileError)
     assert.equal(typeof mod.validateRegistry, 'function')
     assert.equal(mod.registryItemSchema.parse({ name: 'news', type: 'registry:ui' }).name, 'news')
+  }
+  for (const api of [require('@fictjs/shadcn/registry'), await import('@fictjs/shadcn/registry')]) {
+    const catalog = await api.getRegistry('@fict', { cwd })
+    assert.ok(catalog.items.some(item => item.name === 'button-group-example' && item.type === 'registry:example'))
+    const result = await api.searchRegistries(['@fict'], { cwd, query: 'btton', types: ['ui'], limit: 1 })
+    assert.equal(result.items[0].addCommandArgument, '@fict/button')
+    const tree = await api.resolveRegistryItems(['button-group-example'], { cwd })
+    assert.ok(tree.files.some(file => file.path.endsWith('/tooltip.tsx')))
+    await assert.rejects(api.getRegistryItems(['not-in-the-registry'], { cwd }), api.RegistryItemNotFoundError)
   }
   await runInit(options)
   await checkMcp(cwd)

@@ -1,3 +1,4 @@
+import { RegistryItemNotFoundError } from '../../packages/registry/src/errors'
 import type { FictcnLock } from '../core/types'
 import { resolveEntryKinds, type RegistryCatalogKind, type RegistryDataset } from './source'
 import type { RegistryEntry } from './types'
@@ -34,7 +35,7 @@ export function resolveTargetEntries(
 
   function visitByName(name: string) {
     const kinds = resolveEntryKinds(registry, name)
-    if (!kinds.length) throw new Error(`Unknown registry entry: ${name}`)
+    if (!kinds.length) throw new RegistryItemNotFoundError(name)
     for (const kind of kinds) visit(name, kind)
   }
 

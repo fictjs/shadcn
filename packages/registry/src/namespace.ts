@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { RegistryMissingEnvironmentVariablesError } from './errors'
 
 export function isRegistryItemName(name: string): boolean {
   return /^[\w-]+(?:\.[\w-]+)*(?:\/[\w-]+(?:\.[\w-]+)*)*$/.test(name)
@@ -48,6 +49,7 @@ export type RegistryConfigItem = z.infer<typeof registryConfigItemSchema>
 
 export function resolveRegistryRequest(
   item: RegistryConfigItem, name: string, style: string, env: Record<string, string | undefined> = process.env,
+  namespace = '',
 ): { url: string; headers: Record<string, string> } {
   const input = registryConfigItemSchema.parse(item)
   const { url, params, headers } = typeof input === 'string' ? { url: input } : input
@@ -55,7 +57,7 @@ export function resolveRegistryRequest(
   function interpolate(value: string, encode = false) {
     return value.replace(/\$\{([a-zA-Z_]\w*)\}|\{name\}|\{style\}/g, (match, key: string) => {
       if (!key) return match === '{name}' ? name : style
-      if (!Object.hasOwn(env, key) || !env[key]) throw new Error('Missing registry environment variable ' + key + '.')
+      if (!Object.hasOwn(env, key) || !env[key]) throw new RegistryMissingEnvironmentVariablesError(namespace, [key])
       return encode ? encodeURIComponent(env[key]) : env[key]
     })
   }

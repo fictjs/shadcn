@@ -28,6 +28,7 @@ export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
   kind: RegistryCatalogKind | 'example' | 'font' | 'base'
+  manifest?: string
   type?: RegistryItemType
   subtype?: 'hook' | 'lib'
   name: string
@@ -115,6 +116,7 @@ interface RemoteRegistryContainer {
 interface NormalizeRemoteEntryOptions {
   requireFiles: boolean
   registryUrl: string
+  useCache?: boolean
   reference?: string
 }
 
@@ -228,7 +230,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     }
     const stored = addresses.get(name) ?? configured(name)
     if (stored && stored !== address) throw new Error('Conflicting registry sources for ' + name + '.')
-    const result = await normalizeRemoteEntry(payload[0], { requireFiles: options.requireFiles, registryUrl: url })
+    const result = await normalizeRemoteEntry(payload[0], { requireFiles: options.requireFiles, useCache: options.useCache, registryUrl: url })
     if (!result) throw new Error('Invalid registry item ' + name + '.')
     addresses.set(name, address)
     direct.set(name, { ...result, source: address })
@@ -270,7 +272,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
 
   if (qualified.length) {
     const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, async (payload, url, reference) => {
-      return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, registryUrl: url, reference })
+      return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, useCache: options.useCache, registryUrl: url, reference })
     })
     // Explicit names always win over the fallback inherited by a namespace.
     const defaults = new Set(extra.map(entry => entry.name))
@@ -302,6 +304,7 @@ function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): 
     kind: entry.example ? 'example' : entry.registryType === 'registry:font' ? 'font'
       : entry.registryType === 'registry:base' ? 'base' : kind,
     ...(entry.registryType && { type: entry.registryType }),
+    ...(entry.manifest && { manifest: entry.manifest }),
     subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
     ...(entry.title && { title: entry.title }),
@@ -367,7 +370,7 @@ async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryD
     if (cacheable) remoteRegistryCache.set(url, { catalog, expiresAt: now + REMOTE_REGISTRY_CACHE_TTL_MS })
   }
   const normalized = options.requireFiles
-    ? await loadRemoteItems(catalog.entries, url, options.names)
+    ? await loadRemoteItems(catalog.entries, url, options.names, options.useCache)
     : await normalizeRemoteEntries(catalog.entries, { requireFiles: false, registryUrl: url })
   if (!normalized.length && (catalog.entries.length || options.requireFiles || Array.isArray(catalog.raw))) {
     throw new RegistryFetchError('Remote registry payload did not contain valid entries.')
@@ -476,6 +479,15 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
   throw new Error('Remote registry payload must provide an "entries" or "items" array.')
 }
 
+function manifestPath(value: unknown, name: string) {
+  // A directory can serve item manifests from a child folder, always on the same origin.
+  if (typeof value !== 'string' || !isRegistryItemName(value) ||
+      (value !== name + '.json' && !value.endsWith('/' + name + '.json'))) {
+    throw new Error('Invalid registry manifest path for ' + name + '.')
+  }
+  return value
+}
+
 function portableType(type: unknown): RegistryItemType | undefined {
   if (typeof type !== 'string' || !type.toLowerCase().startsWith('registry:')) return
   return registryItemTypeSchema.safeParse(type.toLowerCase()).data
@@ -498,6 +510,7 @@ async function loadRemoteItems(
   entries: RemoteRegistryEntry[],
   registryUrl: string,
   names?: readonly string[],
+  useCache?: boolean,
 ): Promise<RegistryEntry[]> {
   const catalog = await normalizeRemoteEntries(entries, { requireFiles: false, registryUrl })
   const byName = new Map<string, RemoteRegistryEntry[]>()
@@ -534,14 +547,8 @@ async function loadRemoteItems(
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
-        // Public directories may host their item files in a child folder. Never
-        // follow a different origin, parent path, or a different item's name.
-        const manifest = entry.manifest ?? `${name}.json`
-        if (typeof manifest !== 'string' || !isRegistryItemName(manifest) ||
-            (manifest !== name + '.json' && !manifest.endsWith('/' + name + '.json'))) {
-          throw new Error('Invalid registry manifest path for ' + name + '.')
-        }
-        const raw = await readRemoteRegistryFile(manifest, registryUrl)
+        const manifest = manifestPath(entry.manifest ?? `${name}.json`, name)
+        const raw = await readRemoteRegistryFile(manifest, registryUrl, useCache)
         const detail = JSON.parse(raw) as RemoteRegistryEntry
         if (detail?.name !== name || normalizeRemoteEntryType(detail.type) !== normalizeRemoteEntryType(entry.type) ||
             (portableType(entry.type) && portableType(detail.type) !== portableType(entry.type))) {
@@ -549,7 +556,7 @@ async function loadRemoteItems(
         }
         item = { ...entry, ...detail }
       }
-      const result = await normalizeRemoteEntry(item, { requireFiles: true, registryUrl })
+      const result = await normalizeRemoteEntry(item, { requireFiles: true, registryUrl, useCache })
       if (!result) throw new Error(`Registry item "${name}" has no usable files.`)
       return result
     })
@@ -630,6 +637,7 @@ async function normalizeRemoteEntry(
     name,
     type,
     registryType: portableType(entry.type),
+    manifest: entry.manifest !== undefined ? manifestPath(entry.manifest, name) : undefined,
     font: font?.font,
     baseConfig: entry.type === 'registry:base' ? record(entry.config) : undefined,
     metadata: {
@@ -664,7 +672,7 @@ async function normalizeRemoteFiles(
   }
 
   const files = await mapWithConcurrency(value, REMOTE_REGISTRY_FETCH_CONCURRENCY, file => {
-    return normalizeRemoteFile(file, entryType, options.registryUrl)
+    return normalizeRemoteFile(file, entryType, options.registryUrl, options.useCache)
   })
 
   return files.filter((file): file is RegistryTemplateFile => file !== null)
@@ -674,6 +682,7 @@ async function normalizeRemoteFile(
   value: unknown,
   entryType: RegistryEntryType,
   registryUrl: string,
+  useCache?: boolean,
 ): Promise<RegistryTemplateFile | null> {
   if (!value || typeof value !== 'object') {
     return null
@@ -702,7 +711,7 @@ async function normalizeRemoteFile(
     ? normalizeRemoteFilePath(sourcePath, entryType, file.type)
     : registryFileTarget(file.target)
   const content =
-    typeof file.content === 'string' ? file.content : await readRemoteRegistryFile(sourcePath, registryUrl)
+    typeof file.content === 'string' ? file.content : await readRemoteRegistryFile(sourcePath, registryUrl, useCache)
 
   return {
     path: targetPath,
@@ -761,16 +770,17 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
   return sanitizeRemoteTemplatePath(mappedPath)
 }
 
-async function readRemoteRegistryFile(sourcePath: string, registryUrl: string): Promise<string> {
+async function readRemoteRegistryFile(sourcePath: string, registryUrl: string, useCache = true): Promise<string> {
   const fileUrl = resolveRemoteFileUrl(sourcePath, registryUrl)
-  const cached = fileUrl.startsWith('file:') ? undefined : remoteRegistryFileCache.get(fileUrl)
+  const cacheable = useCache && !fileUrl.startsWith('file:') && !new URL(fileUrl).search
+  const cached = cacheable ? remoteRegistryFileCache.get(fileUrl) : undefined
   const now = Date.now()
   if (cached && cached.expiresAt > now) {
     return cached.content
   }
 
   const content = await fetchRemoteFileContentWithRetry(fileUrl)
-  if (!fileUrl.startsWith('file:')) remoteRegistryFileCache.set(fileUrl, {
+  if (cacheable) remoteRegistryFileCache.set(fileUrl, {
     content,
     expiresAt: Date.now() + REMOTE_REGISTRY_CACHE_TTL_MS,
   })
@@ -1021,6 +1031,7 @@ async function mapWithConcurrency<T, TResult>(
 class RegistryFetchError extends Error {
   readonly retryable: boolean
   readonly statusCode: number | undefined
+  readonly code: string
 
   constructor(
     message: string,
@@ -1036,6 +1047,7 @@ class RegistryFetchError extends Error {
     this.name = 'RegistryFetchError'
     this.retryable = Boolean(options.retryable)
     this.statusCode = options.statusCode
+    this.code = options.cause instanceof SyntaxError ? 'PARSE_ERROR' : 'FETCH_ERROR'
   }
 }
 

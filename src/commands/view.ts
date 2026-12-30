@@ -15,11 +15,11 @@ export async function runView(options: ViewOptions) {
   if (!options.items.length) throw new Error('Provide a registry item to view.')
   const cwd = options.cwd ?? process.cwd()
   const project = await findProjectRoot(cwd).catch(() => cwd)
-  const config = await loadConfig(project)
+  const config = options.config ?? await loadConfig(project)
   const source = options.registry ?? config.registry
   const items = options.items.map(item => source.startsWith('@') && !item.startsWith('@') ? source + '/' + item : item)
   const registry = await loadRegistryDataset({
-    cwd: project, registry: source, config, requireFiles: true, names: items,
+    cwd: project, registry: source, config, useCache: options.useCache, requireFiles: true, names: items,
   })
   const requested = registry.requestedNames ?? items
   const resolved = resolveTargetEntries(DEFAULT_LOCK, requested, registry)

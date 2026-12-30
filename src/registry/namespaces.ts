@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import {
   isBuiltinNamespace, isRegistryNamespace, parseRegistryName, resolveRegistryRequest,
 } from '../../packages/registry/src/namespace'
+import { RegistryNotConfiguredError } from '../../packages/registry/src/errors'
 import type { FictcnConfig } from '../core/types'
 import { builtinLibrary } from './builtin'
 import { getBuiltinExample } from './examples'
@@ -17,15 +18,18 @@ export async function fetchNamespace(
   config: FictcnConfig, namespace: string, name: string, timeout: number, search?: URLSearchParams,
 ) {
   if (!isRegistryNamespace(namespace) || !config.registries?.[namespace]) {
-    throw new Error('Unconfigured registry ' + namespace + '. Use fictcn registry add @namespace=url.')
+    throw new RegistryNotConfiguredError(namespace)
   }
-  const request = resolveRegistryRequest(config.registries[namespace], name, config.style)
+  const request = resolveRegistryRequest(config.registries[namespace], name, config.style, process.env, namespace)
   const url = new URL(request.url)
   if (url.protocol !== 'file:') {
     for (const [key, value] of search ?? []) url.searchParams.set(key, value)
   }
   const label = namespace + '/' + name
-  const failed = (detail: string) => new Error('Failed to load ' + label + ' (' + detail + ').')
+  const failed = (detail: string, statusCode?: number) => Object.assign(
+    new Error('Failed to load ' + label + ' (' + detail + ').'),
+    { registry: label, statusCode, code: detail === 'invalid JSON' ? 'PARSE_ERROR' : 'FETCH_ERROR' },
+  )
   let text: string
   if (url.protocol === 'file:') {
     text = await readFile(fileURLToPath(url), 'utf8').catch(() => { throw failed('cannot read manifest') })
@@ -36,7 +40,7 @@ export async function fetchNamespace(
     const response = await fetch(url, {
       headers: request.headers, redirect: 'error', signal: AbortSignal.timeout(timeout),
     }).catch(() => { throw failed('network error') })
-    if (!response.ok) throw failed('HTTP ' + response.status)
+    if (!response.ok) throw failed('HTTP ' + response.status, response.status)
     text = await response.text().catch(() => { throw failed('incomplete response') })
   }
   url.search = ''

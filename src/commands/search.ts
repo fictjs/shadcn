@@ -43,6 +43,7 @@ export function runSearch(query: string): string {
 }
 
 export interface RegistrySearchOptions extends RegistryCatalogOptions {
+  includeSource?: boolean
   type?: string
   json?: boolean
   limit?: number
@@ -63,21 +64,21 @@ export async function searchRegistry(query: string, options: RegistrySearchOptio
   const pages = await loadRegistryPages(options, {
     query, types: [...types].map(type => 'registry:' + type), limit, offset,
   })
-  const typed = (record: RegistryCatalogRecord) => {
+  const typed = (source: string) => (record: RegistryCatalogRecord) => {
     const kind = record.kind === 'component' ? record.subtype ?? 'ui' : record.kind
     const type = record.type ?? ('registry:' + (kind === 'theme' ? 'style' : kind))
-    return { ...record, type }
+    return { ...record, type, ...(options.includeSource && { registry: source }) }
   }
-  const local = pages.filter(page => !page.pagination).flatMap(page => page.records.map(typed))
+  const local = pages.filter(page => !page.pagination).flatMap(page => page.records.map(typed(page.source)))
   const filtered = local.filter(record => !types.size || types.has(record.type.slice(9)) ||
     (record.kind === 'theme' && (types.has('theme') || types.has('style'))))
   const matches = searchRegistryItems(filtered, query)
   const ranked = pages.filter(page => page.pagination)
   if (ranked.length === 1 && !ranked[0].multiple) {
     // Dynamic providers may match tags or synonyms that aren't in a public record.
-    return { pagination: ranked[0].pagination!, items: ranked[0].records.map(typed) }
+    return { pagination: ranked[0].pagination!, items: ranked[0].records.map(typed(ranked[0].source)) }
   }
-  const merged = [...ranked.flatMap(page => page.records.map(typed)), ...matches]
+  const merged = [...ranked.flatMap(page => page.records.map(typed(page.source))), ...matches]
   const total = ranked.reduce((sum, page) => sum + page.pagination!.total, matches.length)
   const end = offset + limit
   // A capped provider that did not fill the over-fetch cannot supply a deeper page.

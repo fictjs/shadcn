@@ -1,9 +1,11 @@
-import type { AddResult } from '../core/types'
+import type { AddResult, FictcnConfig } from '../core/types'
 import { installEntries } from './install'
 
 export interface AddOptions {
   silent?: boolean
   components: string[]
+  config?: Partial<FictcnConfig>
+  useCache?: boolean
   all?: boolean
   path?: string
   cwd?: string

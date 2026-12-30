@@ -40,6 +40,10 @@ export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
   }
 
   const rawConfig = await readJsoncFile<unknown>(configPath)
+  return mergeProjectConfig(defaults, rawConfig, configPath)
+}
+
+export function mergeProjectConfig(defaults: FictcnConfig, rawConfig: unknown, configPath = 'config'): FictcnConfig {
   const partialValidationErrors = validateConfig(rawConfig, 'partial')
   if (partialValidationErrors.length > 0) {
     throw createConfigValidationError(configPath, partialValidationErrors)
@@ -49,9 +53,9 @@ export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
   const mergedConfig = {
     ...defaults,
     ...config,
-    ...(config.registries && { registries: { ...inherited, ...config.registries } }),
+    ...(config.registries && { registries: { ...defaults.registries, ...config.registries } }),
     aliases: {
-      ...DEFAULT_CONFIG.aliases,
+      ...defaults.aliases,
       ...config.aliases,
     },
   }

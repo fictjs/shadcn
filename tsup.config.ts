@@ -7,7 +7,7 @@ export default defineConfig([
     entry: {
       index: 'src/index.ts',
       mcp: 'src/mcp/index.ts',
-      registry: 'packages/registry/src/index.ts',
+      registry: 'src/registry-api.ts',
       schema: 'packages/registry/src/schema.ts',
       preset: 'packages/styles/src/preset.ts',
       icons: 'packages/icons/src/templates.ts',
@@ -28,6 +28,10 @@ export default defineConfig([
     esbuildPlugins: [{
       name: 'registry-source',
       setup(build) {
+        // The small registry API can be used for local files alone. Load the bundled
+        // component sources only when a command needs the Fict project resolver.
+        build.onResolve({ filter: /^\.\/index$/ }, args =>
+          args.importer.endsWith('registry-api.ts') ? { path: '@fictjs/shadcn', external: true } : undefined)
         // Keep the MCP SDK and its second registry bundle off the ordinary CLI startup path.
         build.onResolve({ filter: /^\.\.\/mcp$/ }, () => ({ path: '@fictjs/shadcn/mcp', external: true }))
         build.onLoad({ filter: /\.(?:tsx?|js|txt)$/ }, async args => {

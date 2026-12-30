@@ -1,7 +1,7 @@
 import path from 'node:path'
 
 import { developmentOnly } from '../core/dependency'
-import { loadConfig, loadLock } from '../core/config'
+import { loadConfig, loadLock, mergeProjectConfig } from '../core/config'
 import { getThemesDir } from '../core/layout'
 import { hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
@@ -34,8 +34,9 @@ function registerTheme(css: string, from: string, to: string) {
 // touching a project, including the global imports required by themes.
 export async function planInstallation(options: AddOptions, mode: InstallMode | 'update' = 'all', projectConfig?: FictcnConfig) {
   const projectRoot = await findProjectRoot(options.cwd ?? process.cwd())
-  const config = projectConfig ?? await loadConfig(projectRoot)
-  const source = { cwd: projectRoot, registry: config.registry, config }
+  const current = projectConfig ?? await loadConfig(projectRoot)
+  const config = options.config ? mergeProjectConfig(current, options.config) : current
+  const source = { cwd: projectRoot, registry: config.registry, config, useCache: options.useCache }
   let names = [...options.components]
   if (options.all) {
     const catalog = await loadRegistryCatalog(source)
