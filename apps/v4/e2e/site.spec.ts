@@ -7105,13 +7105,14 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/create")
     await waitForClientReady(page)
     const items = page.locator(".create-item-button")
-    await expect(items).toHaveCount(89)
+    await expect(items).toHaveCount(90)
+    await expect(page.locator('[data-item-id="component-icons"]')).toHaveCount(1)
     expect(await page.locator(".create-preview-stage iframe").evaluate(frame => frame.clientHeight)).toBeGreaterThan(300)
     await expect(page.locator('.create-option-card[data-value^="theme-"]')).toHaveCount(32)
     for (const [kind, count, id] of [
       ["chart", 70, "chart-area-interactive"],
       ["block", 91, "dashboard-01"],
-      ["example", 791, null],
+      ["example", 792, null],
     ] as const) {
       await page.locator(`.create-kind-pill[data-kind="${kind}"]`).click()
       await expect(items).toHaveCount(count)
