@@ -27,11 +27,11 @@ by `designFonts` in your stylesheet first.
 import { configureDesign, designCss, designFonts } from '@fictjs/shadcn-styles/design'
 import { encodePreset, resolvePreset } from '@fictjs/shadcn-styles/preset'
 
-const preset = resolvePreset('mira')
-const code = encodePreset(preset)
-const { design } = configureDesign({ style: 'mira' }, { preset: code, chartColor: 'sky' })
-if (design) {
+export function buildTheme(palettes: Parameters<typeof designCss>[1]) {
+  const code = encodePreset(resolvePreset('mira'))
+  const { design } = configureDesign({ style: 'mira' }, { preset: code, chartColor: 'sky' })
+  if (!design) return
   const imports = designFonts(design).map(font => font.dependency)
-  const css = designCss(design, palettes)
+  return { imports, css: designCss(design, palettes) }
 }
 ```
