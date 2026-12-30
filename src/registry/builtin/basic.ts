@@ -244,22 +244,25 @@ export function Separator(props: SeparatorProps) {
     files: [
       {
         path: '{{componentsDir}}/avatar.tsx',
-        content: context => `import { createContext, onDestroy, useContext, type FictNode } from 'fict'
+        content: context => `import { createContext, onDestroy, useContext, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Avatar as AvatarPrimitive, Slot } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type AvatarProps = { size?: 'default' | 'sm' | 'lg' } & (
+  | (JSX.IntrinsicElements['span'] & { asChild?: false })
+  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
+)
 
-type AvatarProps = GenericProps & {
-  asChild?: boolean
-  size?: 'default' | 'sm' | 'lg'
+// Keep the two host ref types paired with their respective spreads.
+function splitAvatarProps(props: AvatarProps) {
+  if (props.asChild) {
+    const { asChild, class: classProp, className = classProp, size = 'default', ...rest } = props
+    return { asChild, className, size, rest }
+  }
+  const { asChild, class: classProp, className = classProp, size = 'default', ...rest } = props
+  return { asChild, className, size, rest }
 }
 
 // The primitive recognizes its direct image and fallback children by identity.
@@ -270,7 +273,7 @@ const AvatarContext = createContext<{
 } | null>(null)
 
 export function Avatar(props: AvatarProps) {
-  const { asChild, class: classProp, className = classProp, size = 'default', ...rest } = props
+  const { asChild, className, size, rest } = splitAvatarProps(props)
   const loaded = createSignal(false)
   const images = new Set<object>()
   function update(image: object, ready: boolean) {
@@ -331,17 +334,17 @@ export function AvatarFallback(props: Parameters<typeof AvatarPrimitive.Fallback
   )
 }
 
-export function AvatarBadge(props: GenericProps) {
+export function AvatarBadge(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <span data-slot='avatar-badge' class={cn('absolute bottom-0 end-0 z-10 inline-flex size-2.5 items-center justify-center rounded-full ring-2 ring-background [&_svg]:size-2', 'cn-avatar-badge', className)} {...rest} />
 }
 
-export function AvatarGroup(props: GenericProps) {
+export function AvatarGroup(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='avatar-group' class={cn('group/avatar-group flex -space-x-2 rtl:space-x-reverse *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background', className)} {...rest} />
+  return <div data-slot='avatar-group' class={cn('cn-avatar-group group/avatar-group flex -space-x-2 rtl:space-x-reverse *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background', className)} {...rest} />
 }
 
-export function AvatarGroupCount(props: GenericProps) {
+export function AvatarGroupCount(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='avatar-group-count' class={cn('relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs ring-2 ring-background [&_svg]:size-4', 'cn-avatar-group-count', className)} {...rest} />
 }
