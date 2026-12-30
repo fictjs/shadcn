@@ -41,10 +41,12 @@ export async function checkDrawer(page, mount, example) {
   await expect(action('Open stack')).toBeFocused()
   await action('Open inspector').click()
   await expect(drawer('Inspector')).toBeVisible()
+  await expect(page.getByLabel('Inspector search')).toBeFocused()
   await expect(page.locator('[data-slot="drawer-overlay"]')).toHaveCount(0)
   await action('Background 0').click()
   await expect(action('Background 1')).toBeVisible()
   await expect(drawer('Inspector')).toBeVisible()
   await action('Done').click()
   await expect(drawer('Inspector')).toHaveCount(0)
+  await expect(action('Background 1')).toBeFocused()
 }

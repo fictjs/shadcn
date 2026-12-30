@@ -6,9 +6,11 @@ import {
 export default function DrawerFixture() {
   let snap = $state<number | string | null>('12rem')
   let clicks = $state(0)
+  let background: HTMLButtonElement | null = null
+  let search: HTMLInputElement | null = null
   return (
     <div>
-      <button type="button" onClick={() => { clicks++ }}>Background {clicks}</button>
+      <button type="button" ref={node => { background = node }} onClick={() => { clicks++ }}>Background {clicks}</button>
       <Drawer showSwipeHandle snapPoints={['12rem', 0.6, 1]} activeSnapPoint={snap}
         onSnapPointChange={value => { snap = value }}>
         <DrawerTrigger>Open stack</DrawerTrigger>
@@ -27,9 +29,11 @@ export default function DrawerFixture() {
       </Drawer>
       <Drawer swipeDirection="right" modal={false} disablePointerDismissal>
         <DrawerTrigger>Open inspector</DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent onOpenAutoFocus={event => { event.preventDefault(); search?.focus() }}
+          onCloseAutoFocus={event => { event.preventDefault(); background?.focus() }}>
           <DrawerTitle>Inspector</DrawerTitle>
           <DrawerDescription>Can stay open</DrawerDescription>
+          <input aria-label="Inspector search" ref={node => { search = node }} />
           <DrawerClose>Done</DrawerClose>
         </DrawerContent>
       </Drawer>

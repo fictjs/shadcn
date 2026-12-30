@@ -113,7 +113,9 @@ export function DrawerTrigger(props: Parameters<typeof SheetTrigger>[0]) {
   return <SheetTrigger data-slot='drawer-trigger' {...props} />
 }
 
-type DrawerContentProps = JSX.IntrinsicElements['div'] & {
+type DrawerContentProps = JSX.IntrinsicElements['div'] & Pick<
+  Parameters<typeof SheetContent>[0], 'onOpenAutoFocus' | 'onCloseAutoFocus'
+> & {
   onInteractOutside?: (event: Event) => void
   onEscapeKeyDown?: (event: KeyboardEvent) => void
 }
