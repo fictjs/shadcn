@@ -5,6 +5,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
 import { CircleAlertIcon, CircleCheckIcon, CircleDashedIcon } from '@/lib/example-icons'
 
@@ -38,14 +39,20 @@ const components = [
   ],
 ]
 
-function Links(props: { items: string[][] }) {
+function Links(props: { items: string[][]; columns?: boolean }) {
   return (
-    <ul class="grid gap-3 p-4">
+    <ul
+      class={
+        props.columns
+          ? 'grid max-h-64 w-[37.5rem] max-w-[calc(100vw-4rem)] gap-2 overflow-y-auto p-1 sm:grid-cols-2'
+          : 'grid max-h-60 w-96 max-w-[calc(100vw-4rem)] overflow-y-auto p-1'
+      }
+    >
       {props.items.map(([title, description, href]) => (
         <li key={href}>
-          <NavigationMenuLink href={href}>
-            <strong class="block">{title}</strong>
-            <small>{description}</small>
+          <NavigationMenuLink href={href} class="flex flex-col items-start gap-1 space-y-0 p-2 text-start text-sm">
+            <strong class="font-medium leading-none">{title}</strong>
+            <span class="line-clamp-2 leading-5 text-muted-foreground">{description}</span>
           </NavigationMenuLink>
         </li>
       ))}
@@ -55,23 +62,23 @@ function Links(props: { items: string[][] }) {
 
 export default function NavigationMenuDemoExample() {
   return (
-    <NavigationMenu class="max-w-full [&>div]:min-w-0">
+    <NavigationMenu class="mx-auto max-w-full flex-none [&>div]:min-w-0 [&_[data-slot=navigation-menu-positioner]]:inset-x-0 max-md:[&_[data-slot=navigation-menu-viewport]]:w-max [&_[data-slot=navigation-menu-viewport]]:box-content [&_[data-slot=navigation-menu-viewport]]:flex-none">
       <NavigationMenuList class="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
-          <NavigationMenuContent>
+          <NavigationMenuContent class="w-max p-1 md:w-max">
             <Links items={gettingStarted} />
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <Links items={components} />
+          <NavigationMenuContent class="w-max p-1 md:w-max">
+            <Links items={components} columns />
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
-          <NavigationMenuContent>
+          <NavigationMenuContent class="w-max p-1 md:w-max">
             <ul class="grid w-48 gap-1">
               <li>
                 <NavigationMenuLink
@@ -104,7 +111,9 @@ export default function NavigationMenuDemoExample() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
+          <NavigationMenuLink href="/docs" class={navigationMenuTriggerStyle()}>
+            Docs
+          </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>

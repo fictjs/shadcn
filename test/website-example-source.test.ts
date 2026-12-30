@@ -964,7 +964,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadNavigationMenu('navigation-menu-demo')).toContain('typically displayed as a progress bar.')
     expect(loadNavigationMenu('navigation-menu-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
     expect(loadNavigationMenu('navigation-menu-rtl')).toContain('dir={text().dir}')
-    expect(loadNavigationMenu('navigation-menu-rtl')).toContain("['טולטיפ', 'חלון קופץ")
+    expect(loadNavigationMenu('navigation-menu-rtl')).toMatch(/'טולטיפ',\s*'חלון קופץ/)
   })
 
   it('keeps every Input source aligned with its rendered preview', () => {

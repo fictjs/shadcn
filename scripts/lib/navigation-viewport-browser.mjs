@@ -23,6 +23,8 @@ export async function checkNavigationViewport(page, mount) {
     ]) {
       await triggers.nth(index).press('Enter')
       await expect(links).toHaveCount(paths.length)
+      await expect(links.first()).toBeInViewport({ ratio: 0.98 })
+      await expect(links.last()).toBeInViewport({ ratio: 0.98 })
       expect(await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual(paths)
       await page.keyboard.press('Escape')
     }
