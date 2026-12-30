@@ -8,6 +8,7 @@ import { expect, it } from 'vitest'
 import { runAdd } from '../src/commands/add'
 import { runDoctor } from '../src/commands/doctor'
 import { runInit } from '../src/commands/init'
+import { runMigrate } from '../src/commands/migrate'
 import { runThemeApply } from '../src/commands/theme'
 
 it('compiles the generated Tailwind 4 entry, theme and component utilities', async () => {
@@ -21,7 +22,13 @@ it('compiles the generated Tailwind 4 entry, theme and component utilities', asy
     const from = path.join(cwd, 'src/styles/globals.css')
     const input = await readFile(from, 'utf8')
     await writeFile(path.join(cwd, 'src/colors.tsx'), '<div class="bg-sidebar text-sidebar-primary border-sidebar-border bg-chart-3 shimmer shimmer-duration-700 shimmer-spread-6 scroll-fade scroll-fade-x scroll-fade-8 data-open:underline no-scrollbar" />')
+    await writeFile(path.join(cwd, 'src/rtl.tsx'), '<div class="origin-top-left inset-r-5 data-[side=inline-end]:slide-in-from-left-2 ml-2" />')
+    await runMigrate({ cwd, migration: 'rtl', path: 'src/rtl.tsx', yes: true, skipInstall: true })
     const { css } = await postcss([tailwindcss({ base: cwd })]).process(input, { from })
+    expect(css).toContain('.ms-2')
+    expect(css).toContain('.end-5')
+    expect(css).toContain('origin-top-right')
+    expect(css).toContain('slide-in-from-right-2')
 
     expect(css).toContain('.theme-slate')
     expect(css).toContain('.theme-v4-mist')

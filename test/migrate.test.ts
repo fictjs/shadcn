@@ -72,3 +72,49 @@ it('validates design sources, updates the installed files and protects hand edit
   expect(await read('src/components/ui/direction.tsx')).toContain("TextDirection = 'rtl'")
   expect((await runDiff({ cwd })).changed).toEqual([])
 })
+
+it('migrates selected RTL application sources and keeps managed physical layout intact', async () => {
+  await runInit({ ...options(), components: ['dropdown-menu', 'sheet', 'carousel'] })
+  const source = '<DropdownMenuSubContent side="right" class="ml-auto translate-x-1" />'
+  const sheet = 'src/components/ui/sheet.tsx'
+  const previous = await read(sheet)
+  await put('src/view.tsx', source)
+  await put('docs/file.tsx', source)
+  const job = { ...options(), migration: 'rtl', path: 'src' }
+  const preview = await runMigrate({ ...job, dryRun: true })
+  expect(preview.files).toContain('src/view.tsx')
+  expect(preview.files).toContain('src/components/ui/direction.tsx')
+  expect(preview.files).not.toContain(sheet)
+  expect(await read('src/view.tsx')).toBe(source)
+  expect((await loadConfig(cwd)).design).toBeUndefined()
+  await main(['node', 'fictcn', 'migrate', 'rtl', 'src', '-y', '-c', cwd, '--skip-install'])
+  expect(await read('src/view.tsx')).toBe('<DropdownMenuSubContent side="inline-end" class="ms-auto translate-x-1 rtl:-translate-x-1" />')
+  expect((await loadConfig(cwd)).design?.rtl).toBe(true)
+  expect(await read(sheet)).toBe(previous)
+  expect(await read('docs/file.tsx')).toBe(source)
+  expect((await runMigrate(job)).files).toEqual([])
+  expect((await runDiff({ cwd })).changed).toEqual([])
+})
+
+it('preflights selected RTL sources and managed conflicts before writing either group', async () => {
+  await runInit({ ...options(), components: ['direction'] })
+  const job = { ...options(), migration: 'rtl', path: 'src' }
+  const source = '<div class="text-left" />'
+  const direction = 'src/components/ui/direction.tsx'
+  await put('src/index.tsx', source)
+  await put('src/z.tsx', 'const =')
+  await expect(runMigrate(job)).rejects.toThrow('Unable to parse src/z.tsx')
+  expect((await loadConfig(cwd)).design).toBeUndefined()
+  await put('src/z.tsx', '')
+  await put(direction, '// local edit\n' + await read(direction))
+  await expect(runMigrate(job)).rejects.toThrow('Local changes')
+  expect(await read('src/index.tsx')).toBe(source)
+  expect((await loadConfig(cwd)).design).toBeUndefined()
+})
+
+it('accepts a standalone RTL source glob without creating a Fict configuration', async () => {
+  await put('app/demo.tsx', '<div class="border-l" />')
+  await runMigrate({ ...options(), migration: 'rtl', path: 'app/*.tsx' })
+  expect(await read('app/demo.tsx')).toBe('<div class="border-s" />')
+  await expect(read('fictcn.json')).rejects.toMatchObject({ code: 'ENOENT' })
+})

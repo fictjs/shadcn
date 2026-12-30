@@ -39,7 +39,7 @@ export async function main(argv: string[]): Promise<void> {
   program.command('migrate')
     .description('Migrate Fict component imports or project design settings')
     .argument('[migration]', 'Migration name')
-    .argument('[path]', 'Source file, directory or glob for cn and radix')
+    .argument('[path]', 'Source file, directory or glob for cn, radix or rtl')
     .option('-l, --list', 'List available migrations')
     .option('-f, --from <name>', 'Check the current icon library or base color')
     .option('-t, --to <name>', 'New icon library or base color')

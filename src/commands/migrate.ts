@@ -3,8 +3,8 @@ import { createInterface } from 'node:readline/promises'
 
 import type { ImportMigration, MigrationIssue } from '../../packages/registry/src/transform'
 import { loadConfig, loadLock, saveLock } from '../core/config'
-import { CN_PACKAGE } from '../core/constants'
-import { hashContent, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { CN_PACKAGE, CONFIG_FILE } from '../core/constants'
+import { exists, hashContent, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import { createCnUtility } from '../core/templates'
 import { runApply, type ApplyOptions } from './apply'
@@ -14,7 +14,7 @@ export const migrations = {
   radix: 'Use @fictjs/radix-ui for individual primitive namespaces',
   icons: 'Select a Fict component icon library',
   'base-color': 'Change the project base palette',
-  rtl: 'Enable right-to-left direction in managed components and CSS',
+  rtl: 'Enable right-to-left layout and migrate application classes in an optional path',
 }
 
 export interface MigrateOptions {
@@ -49,11 +49,9 @@ export function cn(...inputs: ClassValue[]): string {
 }
 `
 
-async function migrateImports(root: string, options: MigrateOptions, migration: ImportMigration) {
-  if (options.from || options.to) throw new Error('Use --from and --to with icons or base-color.')
+async function sourceFiles(root: string, path?: string) {
   const { glob } = await import('tinyglobby')
-  const { transformRegistryImports } = await import('../../packages/registry/src/transform')
-  const pattern = options.path?.replaceAll('\\', '/') ?? '**/*.{ts,tsx,js,jsx,mjs,mts,cjs,cts}'
+  const pattern = path?.replaceAll('\\', '/') ?? '**/*.{ts,tsx,js,jsx,mjs,mts,cjs,cts}'
   if (!pattern || /^(?:!|\/|[a-z]:)/i.test(pattern) || pattern.split('/').includes('..')) {
     throw new Error('Choose a project-relative migration path or glob.')
   }
@@ -61,12 +59,50 @@ async function migrateImports(root: string, options: MigrateOptions, migration: 
     cwd: root, onlyFiles: true, followSymbolicLinks: false, expandDirectories: true,
     ignore: ['**/node_modules/**', '**/.*/**', '**/dist/**', '**/build/**', '**/coverage/**', '**/storybook-static/**'],
   })
+  return candidates.filter(file => /\.[cm]?[jt]sx?$/i.test(file) && !/\.d\.[cm]?ts$/.test(file)).sort()
+}
+
+async function migrateDirection(root: string, options: MigrateOptions) {
+  const { transformDirection } = await import('../../packages/registry/src/transform')
+  const lock = await loadLock(root)
+  // The installer owns the physical coordinates of sheets, carousels and
+  // other generated surfaces. Leave them to the design update below.
+  const managed = new Set([...Object.values(lock.components), ...Object.values(lock.blocks)]
+    .flatMap(entry => Object.keys(entry.files)))
+  const writes = new Map<string, string>()
+  for (const file of await sourceFiles(root, options.path)) {
+    if (managed.has(file)) continue
+    const current = await readFile(resolvePathWithinRoot(root, file), 'utf8')
+    try {
+      const content = transformDirection(current, true, file)
+      if (content !== current) writes.set(file, content)
+    } catch (error) {
+      throw new Error('Unable to parse ' + file + '. ' + (error as Error).message, { cause: error })
+    }
+  }
+  if (!options.silent) {
+    for (const file of writes.keys()) console.log('  - ' + file)
+    if (!writes.size) console.log('No application classes or menu sides to migrate.')
+  }
+  const initialized = await exists(resolvePathWithinRoot(root, CONFIG_FILE))
+  if (initialized || writes.size) await confirm(options)
+  const result = initialized
+    ? await runApply({ cwd: root, rtl: true, dryRun: options.dryRun, silent: options.silent, skipInstall: options.skipInstall })
+    : { files: [], dependencies: [] }
+  if (!options.dryRun) {
+    for (const [file, content] of writes) await upsertTextFile(root, file, content)
+  }
+  return { ...result, files: [...result.files, ...writes.keys()], unsupported: [] }
+}
+
+async function migrateImports(root: string, options: MigrateOptions, migration: ImportMigration) {
+  if (options.from || options.to) throw new Error('Use --from and --to with icons or base-color.')
+  const { transformRegistryImports } = await import('../../packages/registry/src/transform')
   const lock = await loadLock(root)
   const writes = new Map<string, string>()
   const unsupported: (MigrationIssue & { file: string })[] = []
   let changedLock = false
-  for (const file of candidates.sort()) {
-    if (!/\.[cm]?[jt]sx?$/i.test(file) || /\.d\.[cm]?ts$/.test(file)) continue
+  for (const file of await sourceFiles(root, options.path)) {
     const current = await readFile(resolvePathWithinRoot(root, file), 'utf8')
     if (migration === 'cn' ? !/(?:clsx|tailwind-merge|cnfast)/.test(current) : !current.includes('@fictjs/')) continue
     let content: string
@@ -113,6 +149,10 @@ export async function runMigrate(options: MigrateOptions) {
   if (!Object.hasOwn(migrations, options.migration)) throw new Error('Unknown migration. Run fictcn migrate --list.')
   const root = await findProjectRoot(options.cwd ?? process.cwd())
   if (options.migration === 'cn' || options.migration === 'radix') return migrateImports(root, options, options.migration)
+  if (options.migration === 'rtl' && options.path !== undefined) {
+    if (options.from || options.to) throw new Error('Use --from and --to with icons or base-color.')
+    return migrateDirection(root, options)
+  }
   if (options.path) throw new Error('Project design migrations apply to the full project.')
   const config = await loadConfig(root)
   const flags: ApplyOptions = { cwd: root, dryRun: options.dryRun, silent: options.silent, skipInstall: options.skipInstall }
