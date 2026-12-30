@@ -10,6 +10,11 @@ import { Separator } from '@/components/ui/separator'
 import { DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog'
 import { AlertDialogAction, AlertDialogContent } from '@/components/ui/alert-dialog'
 import { SheetContent, SheetDescription } from '@/components/ui/sheet'
+import {
+  DropdownMenuTrigger, DropdownMenuContent, DropdownMenuSubTrigger, DropdownMenuSubContent,
+} from '@/components/ui/dropdown-menu'
+import { ContextMenuContent, ContextMenuSeparator, ContextMenuLabel } from '@/components/ui/context-menu'
+import { MenubarTrigger, MenubarSubContent, MenubarShortcut } from '@/components/ui/menubar'
 
 export function Disclosure() {
   return (
@@ -96,3 +101,33 @@ export const outsideAlert = <AlertDialogContent onPointerDownOutside={() => {}} 
 export const invalidEscape = <DialogContent onEscapeKeyDown={true} />
 // @ts-expect-error a sheet receives a focus event for outside focus
 export const invalidOutside = <SheetContent onFocusOutside={(event: MouseEvent) => event.button} />
+
+export const dropdown = (
+  <>
+    <DropdownMenuTrigger onClick={event => event.currentTarget.focus()} />
+    <DropdownMenuContent side="inline-end" onEscapeKeyDown={event => event.key} align="start">
+      <DropdownMenuSubTrigger inset onPointerEnter={event => event.pointerId} />
+      <DropdownMenuSubContent side={() => 'inline-start'} onCloseAutoFocus={event => event.preventDefault()} />
+    </DropdownMenuContent>
+  </>
+)
+export const contextActions = (
+  <ContextMenuContent alignOffset={3} onPointerDownOutside={event => event.detail.originalEvent.pointerType}>
+    <ContextMenuLabel inset onMouseEnter={event => event.currentTarget.focus()} />
+    <ContextMenuSeparator onFocus={event => event.currentTarget.focus()} />
+  </ContextMenuContent>
+)
+export const menuActions = (
+  <>
+    <MenubarTrigger onKeyDown={event => event.key} />
+    <MenubarSubContent portalled={false} onEscapeKeyDown={event => event.preventDefault()}>
+      <MenubarShortcut onClick={event => event.currentTarget.focus()}>⌘</MenubarShortcut>
+    </MenubarSubContent>
+  </>
+)
+// @ts-expect-error alignment is start, center, or end
+export const invalidAlign = <ContextMenuContent align="left" />
+// @ts-expect-error menu placement offsets are measured in pixels
+export const invalidOffset = <DropdownMenuContent sideOffset="1rem" />
+// @ts-expect-error the escape callback receives a keyboard event
+export const invalidMenuEscape = <MenubarSubContent onEscapeKeyDown={(event: MouseEvent) => event.button} />
