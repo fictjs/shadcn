@@ -58,6 +58,24 @@ it.each(['index', 'registry'])('builds and consumes nested manifests through %s.
   expect(await read('consumer/src/helpers/news.ts')).toContain('edition = 2')
 })
 
+it('follows explicit manifests even when an index contains enough metadata to look like a bundle', async () => {
+  const item = {
+    name: 'gallery', type: 'registry:item', registryDependencies: ['card'],
+    manifest: 'examples/gallery.json',
+  }
+  await put('package.json', {})
+  await put('index.json', [item])
+  await put(item.manifest, {
+    ...item, dependencies: ['clsx'],
+    files: [{ type: 'registry:ui', path: 'gallery.tsx', content: 'export const Gallery = () => <section />' }],
+  })
+  const registry = pathToFileURL(path.join(cwd, 'index.json')).href
+  const [view] = await runView({ cwd, registry, items: [item.name] })
+  expect(view.dependencies).toContain('clsx')
+  expect(view.registryDependencies).toEqual(['card'])
+  expect(view.files[0].content).toContain('export const Gallery')
+})
+
 it('checks every output path and source before the first write', async () => {
   const original = { ...root, items: [{ name: 'first', type: 'registry:lib' }] }
   await put('registry.json', original)

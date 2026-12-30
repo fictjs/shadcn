@@ -589,7 +589,10 @@ async function loadRemoteItems(
     const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
       const name = normalizeString(entry.name)!
       let item = entry
-      if (entry.files === undefined && (entry[catalogOnly] || !(isBundle(entry) || entry.css || entry.cssVars || entry.font))) {
+      // An explicit manifest is authoritative. A compact index can include
+      // dependency edges and font metadata without the actual install files.
+      const inline = isBundle(entry) || entry.css || entry.cssVars || entry.font
+      if (entry.files === undefined && (entry.manifest !== undefined || entry[catalogOnly] || !inline)) {
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
