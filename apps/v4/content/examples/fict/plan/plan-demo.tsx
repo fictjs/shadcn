@@ -3,26 +3,32 @@ import { useChat, getMessageText, type UIMessage } from '@/lib/hooks/use-chat'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
-import { Spinner } from '@/components/ui/spinner'
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+import { Circle, CircleCheckIcon, CircleDotIcon, RouteIcon } from '@/lib/example-icons'
 
 type ProgressMessage = UIMessage<unknown, { plan: { done: number } }>
 
-const steps = [
-  "Read the current theme",
-  "Update the palette",
-  "Verify contrast",
-  "Build the docs",
-]
+const steps = ['Read the current theme', 'Update the palette', 'Verify contrast', 'Build the docs']
 
-const question = "Apply the new color palette to the documentation."
-const script = createChat<ProgressMessage>().user(question).assistant(({ writer }) => {
-  for (let done = 0; done <= steps.length; done++) {
-    writer.data({ type: 'data-plan', id: 'progress', data: { done } })
-    if (done < steps.length) writer.sleep(380)
-  }
-  writer.text("The new palette is ready to preview.")
-})
+const question = 'Apply the new color palette to the documentation.'
+const script = createChat<ProgressMessage>()
+  .user(question)
+  .assistant(({ writer }) => {
+    for (let done = 0; done <= steps.length; done++) {
+      writer.data({ type: 'data-plan', id: 'progress', data: { done } })
+      if (done < steps.length) writer.sleep(380)
+    }
+    writer.text('The new palette is ready to preview.')
+  })
 
 export default function PlanDemoExample() {
   const chat = useChat<ProgressMessage>({
@@ -47,20 +53,43 @@ export default function PlanDemoExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">
           <Trace class="max-w-md">
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Update theme</TraceTitle><TraceDescription>{done()} of {steps.length}</TraceDescription></TraceLine>
+                <TraceLine>
+                  <TraceIcon>
+                    <RouteIcon />
+                  </TraceIcon>
+                  <TraceTitle>Update theme</TraceTitle>
+                  <TraceDescription>
+                    {done()} of {steps.length}
+                  </TraceDescription>
+                </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <Trace>
                   {steps.map((step, index) => (
-                    <TraceLine key={step} status={index < done() ? undefined : index === done() && busy() ? 'running' : 'pending'}>
-                      <TraceIcon>{index < done() ? '✓' : index === done() && busy() ? <Spinner /> : '○'}</TraceIcon>
+                    <TraceLine
+                      key={step}
+                      status={index < done() ? undefined : index === done() && busy() ? 'running' : 'pending'}
+                    >
+                      <TraceIcon>
+                        {index < done() ? (
+                          <CircleCheckIcon />
+                        ) : index === done() && busy() ? (
+                          <CircleDotIcon />
+                        ) : (
+                          <Circle />
+                        )}
+                      </TraceIcon>
                       <TraceTitle>{step}</TraceTitle>
                     </TraceLine>
                   ))}
