@@ -14,20 +14,26 @@ export function createFormAction<S>(action: FormAction<S>, initial: S) {
   const state = createSignal(initial)
   const pending = createSignal(false)
   const error = createSignal<unknown>(undefined)
-  let active: AbortController | undefined
+  let active: { cancel: () => void } | undefined
   let disposed = false
 
   async function dispatch(data: FormData) {
     if (active || disposed) return
-    const request = new AbortController()
+    const controller = new AbortController()
+    let release!: () => void
+    const cancelled = new Promise<void>(resolve => { release = resolve })
+    const request = { cancel() { release(); controller.abort() } }
     active = request
     batch(() => {
       error(undefined)
       pending(true)
     })
     try {
-      const result = await action(untrack(state), data, request.signal)
-      if (active === request) state(result)
+      if (active !== request) return
+      const result = Promise.resolve(action(untrack(state), data, controller.signal))
+      await Promise.race([result.then(value => {
+        if (active === request) state(value)
+      }), cancelled])
     } catch (cause) {
       if (active === request) error(cause)
     } finally {
@@ -46,16 +52,17 @@ export function createFormAction<S>(action: FormAction<S>, initial: S) {
   function cancel() {
     const request = active
     active = undefined
-    request?.abort()
+    pending(false)
+    request?.cancel()
   }
 
   function reset() {
     if (disposed) return
-    cancel()
     batch(() => {
       state(initial)
       error(undefined)
-      pending(false)
+      // An abort listener can dispatch again synchronously.
+      cancel()
     })
   }
 

@@ -81,5 +81,6 @@ export function Survey() {
 
 An application supplies the action and any server endpoint. The binding captures
 the submitter and repeated values in `FormData`. It ignores duplicate submits
-while a request is pending. Reset and disposal abort the current action and
-prevent later responses from overwriting newer results.
+while a request is pending. Reset and disposal abort the current action,
+settle the pending `dispatch()` or `submit()` and ignore any late response.
+Pass the signal to `fetch` to cancel the underlying network request.
