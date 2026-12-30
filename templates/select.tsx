@@ -30,23 +30,32 @@ function itemLabel(node: unknown, value: string, depth = 0): FictNode | undefine
   }
 }
 
-const DisplayContext = createContext<(() => FictNode) | null>(null)
+type SelectDisplay = {
+  label: (placeholder?: FictNode) => FictNode
+  empty: () => boolean
+  required: () => boolean
+}
+const DisplayContext = createContext<SelectDisplay | null>(null)
 
 export function Select(props: SelectProps) {
   const { onValueChange, ...rest } = props
   const initial = untrack(() => typeof props.defaultValue === 'function' ? props.defaultValue() : props.defaultValue)
   const local = createSignal(initial)
-  const label = () => {
-    const controlled = typeof props.value === 'function' ? props.value() : props.value
-    const current = controlled ?? local()
-    return current ? itemLabel(props.children, current) : undefined
+  const current = () => (typeof props.value === 'function' ? props.value() : props.value) ?? local()
+  const display: SelectDisplay = {
+    label(placeholder) {
+      const value = current()
+      return value ? itemLabel(props.children, value) : placeholder
+    },
+    empty: () => !current(),
+    required: () => !!(typeof props.required === 'function' ? props.required() : props.required),
   }
   const change = (value: string) => {
     if (props.value === undefined) local(value)
     onValueChange?.(value)
   }
   return (
-    <DisplayContext.Provider value={label}>
+    <DisplayContext.Provider value={display}>
       <SelectPrimitive.Root onValueChange={change} {...rest} />
     </DisplayContext.Provider>
   )
@@ -55,9 +64,13 @@ export function Select(props: SelectProps) {
 type TriggerProps = Parameters<typeof SelectPrimitive.Trigger>[0] & { size?: 'sm' | 'default' }
 
 export function SelectTrigger(props: TriggerProps) {
+  const display = useContext(DisplayContext)
   const { class: classProp, className = classProp, size = 'default', children, ...rest } = props
   return (
     <SelectPrimitive.Trigger
+      role='combobox'
+      aria-required={display?.required() || undefined}
+      data-placeholder={display?.empty() ? '' : undefined}
       data-slot='select-trigger'
       data-size={size}
       class={cn(
@@ -75,12 +88,16 @@ export function SelectTrigger(props: TriggerProps) {
   )
 }
 
-export function SelectValue(props: Parameters<typeof SelectPrimitive.Value>[0]) {
+type ValueProps = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placeholder'> & {
+  placeholder?: FictNode | (() => FictNode)
+}
+
+export function SelectValue(props: ValueProps) {
   const display = useContext(DisplayContext)
   const { class: classProp, className = classProp, children, placeholder, ...rest } = props
   return (
-    <span data-slot='select-value' class={cn('truncate', className)} {...rest}>
-      {children ?? display?.() ?? <SelectPrimitive.Value placeholder={placeholder} />}
+    <span data-slot='select-value' class={cn('inline-flex min-w-0 items-center gap-2 truncate [&_svg]:size-4', className)} {...rest}>
+      {children ?? display?.label(typeof placeholder === 'function' ? placeholder() : placeholder) ?? <SelectPrimitive.Value />}
     </span>
   )
 }

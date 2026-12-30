@@ -894,6 +894,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Select source aligned with its rendered preview', () => {
     expectCuratedFamily('select')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'select', previewName: 'select-example' })).toContain("Chart Type")
     const loadSelect = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'select', previewName })!
     expect(loadSelect('select-demo')).toContain('<SelectValue placeholder="Select a fruit" />')
     expect(loadSelect('select-align-item')).toContain("position={aligned ? 'item-aligned' : 'popper'}")

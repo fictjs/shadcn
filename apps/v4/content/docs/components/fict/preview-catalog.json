@@ -495,7 +495,8 @@
     "select-rtl",
     "select-search",
     "select-autocomplete",
-    "select-form"
+    "select-form",
+    "select-example"
   ],
   "separator": [
     "separator-demo",

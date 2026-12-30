@@ -1,0 +1,508 @@
+import { ChartBar as ChartBarIcon, ChartLine as ChartLineIcon, ChartPie as ChartPieIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
+import { $state } from 'fict'
+import { Example, ExampleWrapper } from '@/components/ui/example'
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+export default function SelectExample() {
+  return (
+    <ExampleWrapper>
+      <SelectBasic />
+      <SelectWithIcons />
+      <SelectWithGroups />
+      <SelectLargeList />
+      <SelectSizes />
+      <SelectPlan />
+      <SelectWithButton />
+      <SelectItemAligned />
+      <SelectWithField />
+      <SelectInvalid />
+      <SelectInline />
+      <SelectDisabled />
+      <SelectInDialog />
+    </ExampleWrapper>
+  )
+}
+
+function SelectBasic() {
+  return (
+    <Example title="Basic">
+      <Select>
+        <SelectTrigger>
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="banana">Banana</SelectItem>
+            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="grapes" disabled>
+              Grapes
+            </SelectItem>
+            <SelectItem value="pineapple">Pineapple</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectWithIcons() {
+  return (
+    <Example title="With Icons">
+      <div class="flex flex-col gap-4">
+        <Select>
+          <SelectTrigger size="sm">
+            <SelectValue
+              placeholder={
+                <>
+                  <Icon icon={ChartLineIcon} />
+                  Chart Type
+                </>
+              }
+            />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="line">
+                <Icon icon={ChartLineIcon} />
+                Line
+              </SelectItem>
+              <SelectItem value="bar">
+                <Icon icon={ChartBarIcon} />
+                Bar
+              </SelectItem>
+              <SelectItem value="pie">
+                <Icon icon={ChartPieIcon} />
+                Pie
+              </SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Select>
+          <SelectTrigger size="default">
+            <SelectValue
+              placeholder={
+                <>
+                  <Icon icon={ChartLineIcon} />
+                  Chart Type
+                </>
+              }
+            />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="line">
+                <Icon icon={ChartLineIcon} />
+                Line
+              </SelectItem>
+              <SelectItem value="bar">
+                <Icon icon={ChartBarIcon} />
+                Bar
+              </SelectItem>
+              <SelectItem value="pie">
+                <Icon icon={ChartPieIcon} />
+                Pie
+              </SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+    </Example>
+  )
+}
+
+function SelectWithGroups() {
+  return (
+    <Example title="With Groups & Labels">
+      <Select>
+        <SelectTrigger>
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Fruits</SelectLabel>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="banana">Banana</SelectItem>
+            <SelectItem value="blueberry">Blueberry</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>Vegetables</SelectLabel>
+            <SelectItem value="carrot">Carrot</SelectItem>
+            <SelectItem value="broccoli">Broccoli</SelectItem>
+            <SelectItem value="spinach">Spinach</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectLargeList() {
+  return (
+    <Example title="Large List">
+      <Select>
+        <SelectTrigger>
+          <SelectValue placeholder="Select an item" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {Array.from({ length: 100 }).map((_, i) => (
+              <SelectItem key={i} value={`item-${i}`}>
+                Item {i}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectSizes() {
+  return (
+    <Example title="Sizes">
+      <div class="flex flex-col gap-4">
+        <Select>
+          <SelectTrigger size="sm">
+            <SelectValue placeholder="Small size" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+              <SelectItem value="blueberry">Blueberry</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Select>
+          <SelectTrigger size="default">
+            <SelectValue placeholder="Default size" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+              <SelectItem value="blueberry">Blueberry</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+    </Example>
+  )
+}
+
+function SelectWithButton() {
+  return (
+    <Example title="With Button">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <Select>
+            <SelectTrigger size="sm">
+              <SelectValue placeholder="Small" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="apple">Apple</SelectItem>
+                <SelectItem value="banana">Banana</SelectItem>
+                <SelectItem value="blueberry">Blueberry</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Button variant="outline" size="sm">
+            Submit
+          </Button>
+        </div>
+        <div class="flex items-center gap-2">
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Default" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="apple">Apple</SelectItem>
+                <SelectItem value="banana">Banana</SelectItem>
+                <SelectItem value="blueberry">Blueberry</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Button variant="outline">Submit</Button>
+        </div>
+      </div>
+    </Example>
+  )
+}
+
+function SelectItemAligned() {
+  return (
+    <Example title="Popper">
+      <Select>
+        <SelectTrigger>
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="banana">Banana</SelectItem>
+            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="grapes" disabled>
+              Grapes
+            </SelectItem>
+            <SelectItem value="pineapple">Pineapple</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectWithField() {
+  return (
+    <Example title="With Field">
+      <Field>
+        <FieldLabel for="select-fruit">Favorite Fruit</FieldLabel>
+        <Select>
+          <SelectTrigger id="select-fruit">
+            <SelectValue placeholder="Select a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+              <SelectItem value="blueberry">Blueberry</SelectItem>
+              <SelectItem value="grapes">Grapes</SelectItem>
+              <SelectItem value="pineapple">Pineapple</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <FieldDescription>Choose your favorite fruit from the list.</FieldDescription>
+      </Field>
+    </Example>
+  )
+}
+
+function SelectInvalid() {
+  return (
+    <Example title="Invalid">
+      <div class="flex flex-col gap-4">
+        <Select>
+          <SelectTrigger aria-invalid="true">
+            <SelectValue placeholder="Select a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+              <SelectItem value="blueberry">Blueberry</SelectItem>
+              <SelectItem value="grapes">Grapes</SelectItem>
+              <SelectItem value="pineapple">Pineapple</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Field data-invalid>
+          <FieldLabel for="select-fruit-invalid">Favorite Fruit</FieldLabel>
+          <Select>
+            <SelectTrigger id="select-fruit-invalid" aria-invalid>
+              <SelectValue placeholder="Select a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="apple">Apple</SelectItem>
+                <SelectItem value="banana">Banana</SelectItem>
+                <SelectItem value="blueberry">Blueberry</SelectItem>
+                <SelectItem value="grapes">Grapes</SelectItem>
+                <SelectItem value="pineapple">Pineapple</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <FieldError errors={[{ message: 'Please select a valid fruit.' }]} />
+        </Field>
+      </div>
+    </Example>
+  )
+}
+
+function SelectInline() {
+  return (
+    <Example title="Inline with Input & NativeSelect">
+      <div class="flex items-center gap-2">
+        <Input placeholder="Search..." class="flex-1" />
+        <Select>
+          <SelectTrigger class="w-[140px]">
+            <SelectValue placeholder="Filter" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="inactive">Inactive</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <NativeSelect class="w-[140px]">
+          <NativeSelectOption value="">Sort by</NativeSelectOption>
+          <NativeSelectOption value="name">Name</NativeSelectOption>
+          <NativeSelectOption value="date">Date</NativeSelectOption>
+          <NativeSelectOption value="status">Status</NativeSelectOption>
+        </NativeSelect>
+      </div>
+    </Example>
+  )
+}
+
+function SelectDisabled() {
+  return (
+    <Example title="Disabled">
+      <Select disabled>
+        <SelectTrigger>
+          <SelectValue placeholder="Disabled" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="banana">Banana</SelectItem>
+            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="grapes" disabled>
+              Grapes
+            </SelectItem>
+            <SelectItem value="pineapple">Pineapple</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+const plans = [
+  {
+    name: 'Starter',
+    description: 'Perfect for individuals getting started.',
+  },
+  {
+    name: 'Professional',
+    description: 'Ideal for growing teams and businesses.',
+  },
+  {
+    name: 'Enterprise',
+    description: 'Advanced features for large organizations.',
+  },
+]
+
+function SelectPlan() {
+  let plan = $state<string>(plans[0].name)
+  function setPlan(value: string) {
+    plan = value
+  }
+
+  const selectedPlan = plans.find((p) => p.name === plan)
+
+  return (
+    <Example title="Subscription Plan">
+      <Select value={plan} onValueChange={setPlan}>
+        <SelectTrigger class="h-auto! w-72">
+          <SelectValue>{selectedPlan && <SelectPlanItem plan={selectedPlan} />}</SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {plans.map((plan) => (
+              <SelectItem key={plan.name} value={plan.name}>
+                <SelectPlanItem plan={plan} />
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Example>
+  )
+}
+
+function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
+  return (
+    <Item size="xs" class="w-full p-0">
+      <ItemContent class="gap-0 normal-case">
+        <ItemTitle class="font-sans">{plan.name}</ItemTitle>
+        <ItemDescription class="text-xs font-normal tracking-normal">{plan.description}</ItemDescription>
+      </ItemContent>
+    </Item>
+  )
+}
+
+function SelectInDialog() {
+  return (
+    <Example title="In Dialog">
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="outline">Open Dialog</Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Select Example</DialogTitle>
+            <DialogDescription>Use the select below to choose a fruit.</DialogDescription>
+          </DialogHeader>
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Select a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="apple">Apple</SelectItem>
+                <SelectItem value="banana">Banana</SelectItem>
+                <SelectItem value="blueberry">Blueberry</SelectItem>
+                <SelectItem value="grapes">Grapes</SelectItem>
+                <SelectItem value="pineapple">Pineapple</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </DialogContent>
+      </Dialog>
+    </Example>
+  )
+}
+
+/*
+Adapted from shadcn/ui, https://github.com/shadcn-ui/ui
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
