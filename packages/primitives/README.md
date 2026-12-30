@@ -113,6 +113,20 @@ set `itemToStringLabel` for display, `itemToStringValue` for native form values
 and optionally `isItemEqualToValue` for custom equality. Controlled accessors
 remain authoritative when a parent rejects an edit.
 
+## Nested portals
+
+`@fictjs/shadcn-primitives/overlay-branches` scopes outside interactions to a
+logical parent. Call `useOverlayBranch()` once in the parent panel. Pass
+`branch.descendants` to `OverlayOwners.Provider` around its children and
+`branch.owners` to `data-overlay-owners` on its own DOM node. Wrap each
+outside listener in `branch.guard(listener)`. A child panel without an
+outside listener can set `data-overlay-owners` to `useOverlayOwners()`.
+
+The guard checks the original event target and composed path. Focus and
+pointer events in a child portal stay inside the parent. Other overlays
+keep their own dismissal behavior. Escape remains under the control of
+the layer that owns keyboard focus.
+
 ## Carousel
 
 `createCarouselController()` from `@fictjs/shadcn-primitives/carousel` provides

@@ -25,6 +25,10 @@
       "import": { "types": "./dist/questionnaire.d.ts", "default": "./dist/questionnaire.js" },
       "require": { "types": "./dist/questionnaire.d.cts", "default": "./dist/questionnaire.cjs" }
     },
+    "./overlay-branches": {
+      "import": { "types": "./dist/overlay-branches.d.ts", "default": "./dist/overlay-branches.js" },
+      "require": { "types": "./dist/overlay-branches.d.cts", "default": "./dist/overlay-branches.cjs" }
+    },
     "./combobox": {
       "import": { "types": "./dist/combobox.d.ts", "default": "./dist/combobox.js" },
       "require": { "types": "./dist/combobox.d.cts", "default": "./dist/combobox.cjs" }
