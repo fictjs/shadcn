@@ -1,6 +1,24 @@
 import { children, parseSource } from './syntax'
 import type { Node, ObjectProperty, StringLiteral, TemplateLiteral } from '@babel/types'
 
+// A ':' in an arbitrary variant, custom property or quoted value is not a separator.
+export function splitUtility(token: string): [string, string] {
+  let start = 0
+  let depth = 0
+  let quote = ''
+  for (let index = 0; index < token.length; index++) {
+    const char = token[index]
+    if (char === '\\') index++
+    else if (quote) {
+      if (char === quote) quote = ''
+    } else if (char === '"' || char === "'") quote = char
+    else if (char === '[' || char === '(') depth++
+    else if (char === ']' || char === ')') depth--
+    else if (char === ':' && depth === 0) start = index + 1
+  }
+  return [token.slice(0, start), token.slice(start)]
+}
+
 const menuSides = new Set(['ContextMenuContent', 'ContextMenuSubContent', 'DropdownMenuSubContent'])
 const classProps = new Set(['class', 'className'])
 const joins = new Set(['cn', 'clsx', 'twMerge', 'classNames'])

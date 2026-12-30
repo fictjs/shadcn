@@ -136,3 +136,4 @@ export function transformRegistryImports(source: string, migration: ImportMigrat
 }
 
 export { applyRtlMapping, transformDirection } from './rtl'
+export { applyColorMapping, transformCssVars, type InlineColors } from './colors'
