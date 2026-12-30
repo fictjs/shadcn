@@ -55,9 +55,15 @@ export async function runPackageManagerInstall(
   if (dependencies.length === 0) return
 
   dependencies.forEach(assertPackageSpec)
-  const args = buildInstallArgs(pm, dependencies, dev)
+  return runPackageManager(pm, projectRoot, buildInstallArgs(pm, dependencies, dev), silent, 'installation')
+}
 
-  await new Promise<void>((resolvePromise, rejectPromise) => {
+export async function removeCliDependency(pm: PackageManager, projectRoot: string, silent = false) {
+  return runPackageManager(pm, projectRoot, [pm === 'npm' ? 'uninstall' : 'remove', '@fictjs/shadcn'], silent, 'removal')
+}
+
+function runPackageManager(pm: PackageManager, projectRoot: string, args: string[], silent: boolean, operation: string) {
+  return new Promise<void>((resolvePromise, rejectPromise) => {
     const child = spawn(pm, args, {
       cwd: projectRoot,
       stdio: silent ? ['ignore', 'ignore', 'inherit'] : 'inherit',
@@ -67,7 +73,7 @@ export async function runPackageManagerInstall(
       if (code === 0) {
         resolvePromise()
       } else {
-        rejectPromise(new Error(`Dependency installation failed: ${pm} ${args.join(' ')}`))
+        rejectPromise(new Error(`Dependency ${operation} failed: ${pm} ${args.join(' ')}`))
       }
     })
 

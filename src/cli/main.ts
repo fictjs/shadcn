@@ -36,6 +36,17 @@ export async function main(argv: string[]): Promise<void> {
   registerPreset(program)
   registerRegistry(program)
 
+  program.command('eject')
+    .description('Inline @fictjs/shadcn/tailwind.css and optionally remove the CLI')
+    .option('-y, --yes', 'Confirm the changes')
+    .option('-s, --silent', 'Mute output')
+    .option('--keep-dependency', 'Keep the CLI for other scripts and imports')
+    .option('--dry-run', 'Preview without changing files or dependencies')
+    .action(async options => {
+      const { runEject } = await import('../commands/eject')
+      await runEject({ ...location(), ...options })
+    })
+
   designOptions(program.command('init')
     .description('Initialize the current project for fictcn')
     .argument('[components...]', 'Optional registry items to install'))
