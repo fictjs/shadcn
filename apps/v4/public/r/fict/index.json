@@ -1376,6 +1376,12 @@
     "description": "Four streaming AI SDK chat examples with transcripts, attachments and a group conversation"
   },
   {
+    "name": "sera-01",
+    "type": "block",
+    "version": "0.7.0",
+    "description": "Editorial dashboard with audience analytics, article editing and an illustrated media library"
+  },
+  {
     "name": "settings/profile",
     "type": "block",
     "version": "0.1.0",

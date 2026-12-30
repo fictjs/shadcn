@@ -226,6 +226,7 @@
   {"name":"preview","type":"registry:block","version":"0.7.0","description":"A gallery of project, development, productivity, profile and analytics panels","manifest":"fict/preview.json"},
   {"name":"preview-02","type":"registry:block","version":"0.7.0","description":"Finance, home and publishing controls in a responsive gallery.","manifest":"fict/preview-02.json"},
   {"name":"preview-03","type":"registry:block","version":"0.7.0","description":"Four streaming AI SDK chat examples with transcripts, attachments and a group conversation","manifest":"fict/preview-03.json"},
+  {"name":"sera-01","type":"registry:block","version":"0.7.0","description":"Editorial dashboard with audience analytics, article editing and an illustrated media library","manifest":"fict/sera-01.json"},
   {"name":"settings/profile","type":"registry:block","version":"0.1.0","description":"Profile settings block","manifest":"fict/settings/profile.json"},
   {"name":"sidebar-01","type":"registry:block","version":"0.7.0","description":"Navigation grouped by section","manifest":"fict/sidebar-01.json"},
   {"name":"sidebar-02","type":"registry:block","version":"0.7.0","description":"Collapsible navigation sections","manifest":"fict/sidebar-02.json"},

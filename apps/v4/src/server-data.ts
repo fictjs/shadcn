@@ -909,7 +909,7 @@ function loadBlocks(): BlockEntry[] {
       : name.startsWith("calendar-") ? "calendar"
         : name.startsWith("auth/") || name.startsWith("otp-") ? "authentication"
           : name.startsWith("preview") || name.startsWith("new-components") ? "preview"
-            : name.startsWith("dashboard/") || name.startsWith("app-") ? "dashboard"
+            : name.startsWith("dashboard/") || name.startsWith("app-") || name === "sera-01" ? "dashboard"
               : "examples"
     blocks.push({ name, description, categories: name.startsWith("otp-") ? [category, "otp"] : [category] })
   }
