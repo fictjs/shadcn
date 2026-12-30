@@ -196,6 +196,13 @@ try {
     await expect(page.locator('#preview')).toHaveAttribute('data-ready', item)
     await checkPaths()
   }
+  await page.goto(origin + site + '/examples/fict/navigation-menu-demo/')
+  await page.getByRole('button', { name: 'Getting started' }).press('Enter')
+  const installation = page.getByRole('link', { name: /Installation/ })
+  await installation.focus()
+  await expect(installation).toHaveAttribute('href', site + '/docs/installation')
+  await installation.press('Enter')
+  await expect(page).toHaveURL(origin + site + '/docs/installation/')
   await page.goto(origin + site + '/preview/typeset/chat/?body=inter')
   await expect(page.locator('#specimen')).toHaveClass('typeset typeset-chat')
   await checkPaths()

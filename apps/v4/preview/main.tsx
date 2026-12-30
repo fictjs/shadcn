@@ -40,6 +40,17 @@ function syncAppearance() {
   }
 }
 
+// A copied recipe keeps root-relative links. Resolve them for the site only
+// on interaction, including links inserted later by a dropdown or portal.
+const site = import.meta.env.BASE_URL.replace(/\/preview\/$/, "")
+function prepareSiteLink(event: Event) {
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null
+  const href = link?.getAttribute("href")
+  if (!link || link.hasAttribute("download") || !href || !/^\/(?:$|(?:docs|components|blocks|examples)(?:[/?#]|$))/.test(href)) return
+  if (site && href !== site && !href.startsWith(site + "/")) link.setAttribute("href", site + href)
+  if (host && !link.hasAttribute("target")) link.target = "_parent"
+}
+
 async function start() {
   const load = items["./generated/src/entries/" + name + ".ts"]
   if (!load) throw new Error("Unknown Fict example")
@@ -57,6 +68,8 @@ async function start() {
   }
   preferred.addEventListener("change", syncAppearance)
   const dispose = render(() => <Demo />, root)
+  const linkEvents = ["focusin", "pointerover", "contextmenu", "click", "auxclick"]
+  if (site || host) for (const type of linkEvents) document.addEventListener(type, prepareSiteLink, true)
   let resize: ResizeObserver | undefined
   if (frame && frame.getAttribute("data-registry-item") === name &&
       (layout === "chart" || frame.getAttribute("data-fit-content") === "true")) {
@@ -73,6 +86,7 @@ async function start() {
     observer.disconnect()
     resize?.disconnect()
     preferred.removeEventListener("change", syncAppearance)
+    for (const type of linkEvents) document.removeEventListener(type, prepareSiteLink, true)
     dispose()
   })
 }
