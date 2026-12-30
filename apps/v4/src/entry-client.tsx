@@ -1882,16 +1882,20 @@ function wireDocCharts(): void {
     const mobile = bar.dataset.mobile ?? "0"
     tooltip.replaceChildren()
     const title = document.createElement("strong")
-    title.textContent = bar.dataset.label ?? "Visitors"
+    const language = chart.closest<HTMLElement>(".doc-rtl-preview")?.dataset.lang
+    title.textContent = bar.getAttribute("data-month-" + language) ?? bar.dataset.label ?? "Visitors"
     tooltip.append(title)
-    const desktopRow = document.createElement("span")
-    desktopRow.innerHTML = `<em>Desktop</em><b>${desktop}</b>`
-    tooltip.append(desktopRow)
-    if (mobile !== "0") {
-      const mobileRow = document.createElement("span")
-      mobileRow.innerHTML = `<em>Mobile</em><b>${mobile}</b>`
-      tooltip.append(mobileRow)
+    const addRow = (series: string, value: string) => {
+      const row = document.createElement("span")
+      const label = document.createElement("em")
+      const number = document.createElement("b")
+      label.textContent = chart.querySelector(".doc-chart-legend .is-" + series.toLowerCase() + " + b")?.textContent ?? series
+      number.textContent = value
+      row.append(label, number)
+      tooltip.append(row)
     }
+    addRow("Desktop", desktop)
+    if (mobile !== "0") addRow("Mobile", mobile)
     const rect = bar.getBoundingClientRect()
     tooltip.style.left = `${Math.round(rect.left + rect.width / 2 + 10)}px`
     tooltip.style.top = `${Math.round(rect.top + 10)}px`

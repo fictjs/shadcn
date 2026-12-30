@@ -1440,11 +1440,21 @@ test.describe("Fict shadcn website", () => {
 
     const rtl = page.locator('[data-doc-preview-name="chart-rtl"]')
     await expect(charts.nth(6)).toHaveCSS("width", "558px")
-    await expect(charts.nth(6)).toHaveAttribute("dir", "rtl")
-    await expect(charts.nth(6).locator(".doc-chart-axis text").first()).toHaveText("يون")
-    await rtl.getByLabel("Preview language").selectOption("en")
-    await expect(charts.nth(6)).toHaveAttribute("dir", "ltr")
-    await expect(charts.nth(6).locator(".doc-chart-axis text").first()).toHaveText("Jun")
+    const monthly = charts.nth(6)
+    const january = monthly.locator('[data-label="January"]')
+    const june = monthly.locator('[data-label="June"]')
+    for (const [lang, month, series] of [["ar", "يونيو", "سطح المكتب"], ["en", "January", "Desktop"], ["he", "יוני", "מחשב"]]) {
+      const reversed = lang !== "en"
+      await rtl.getByLabel("Preview language").selectOption(lang)
+      await expect(monthly).toHaveAttribute("dir", reversed ? "rtl" : "ltr")
+      await expect(monthly.locator(".doc-chart-axis text").first()).toHaveText(month.slice(0, 3))
+      expect((await january.boundingBox())!.x > (await june.boundingBox())!.x).toBe(reversed)
+      const left = reversed ? june : january
+      await left.locator("rect").first().hover()
+      const tooltip = monthly.getByRole("tooltip")
+      await expect(tooltip.locator("strong")).toHaveText(month)
+      await expect(tooltip.locator("span").first()).toHaveText(series + (reversed ? "214" : "186"))
+    }
 
     const expectedSources = [
       ["chart-demo", "$state<'desktop' | 'mobile'>('desktop')", "showGrid showAxis showTooltip"],

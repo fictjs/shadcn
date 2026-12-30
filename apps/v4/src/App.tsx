@@ -4918,25 +4918,36 @@ function DocChartPreview(props: { name: string }) {
   const gridEnd = isRtl ? 553 : 504
 
   const bars = isDemo ? [[222, 150], [97, 180], [167, 120], [242, 260], [373, 290], [301, 340], [245, 180], [409, 320], [59, 110], [261, 190], [327, 350], [292, 210], [342, 380], [137, 220], [120, 170], [138, 190], [446, 360], [364, 410], [243, 180], [89, 150], [137, 200], [224, 170], [138, 230], [387, 290], [215, 250], [75, 130], [383, 420], [122, 180], [315, 240], [454, 380]] : values
-  const renderedBars = isRtl ? [...bars].reverse() : bars
+  const months = {
+    en: ["January", "February", "March", "April", "May", "June"],
+    ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو"],
+    he: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני"],
+  }
   const chart = <div class={`doc-chart${isRtl ? " is-rtl" : ""}`} data-chart data-doc-chart dir={isRtl ? "rtl" : "ltr"} data-doc-rtl-direction={isRtl ? "true" : undefined}>
-    <svg viewBox={`0 0 ${isDemo ? 590 : isRtl ? 558 : 509} ${isDemo ? 250 : isRtl ? 314 : 286}`} role="img" aria-label="Desktop and mobile visitors">
+    <svg viewBox={`0 0 ${isDemo ? 590 : isRtl ? 558 : 509} ${isDemo ? 250 : isRtl ? 314 : 286}`} role="img"
+      aria-label={isRtl ? "الزيارات الشهرية" : "Desktop and mobile visitors"}
+      data-doc-rtl-label={isRtl ? "true" : undefined} data-label-ar="الزيارات الشهرية" data-label-he="ביקורים חודשיים" data-label-en="Monthly visits">
       <g class="doc-chart-grid">{showGrid ? (isDemo ? [0, 55, 110, 165, 220].map((y) => <line key={y} x1="12" x2="578" y1={y} y2={y}></line>) : gridLines.map((y) => <line key={y} x1="5" x2={gridEnd} y1={y} y2={y}></line>)) : null}</g>
-      <g class="doc-chart-bars">{renderedBars.map((pair, index) => {
+      <g class="doc-chart-bars">{bars.map((pair, index) => {
         const x = isDemo ? 13.9 + index * 18.85 : barStart + index * barStep
         const desktopHeight = isDemo ? pair[0] * 0.3666 : pair[0] * barScale
         const mobileHeight = isDemo ? pair[1] * 0.3666 : pair[1] * barScale
-        return <g key={index} data-doc-chart-bar data-label={isDemo ? `Apr ${index + 1}` : ["January", "February", "March", "April", "May", "June"][index]} data-desktop={pair[0]} data-mobile={pair[1]}><rect class="is-desktop" data-doc-chart-value-desktop={desktopHeight} data-doc-chart-value-mobile={mobileHeight} x={x} y={isDemo ? 220 - desktopHeight : baseline - desktopHeight} width={isDemo ? 15 : barWidth} height={desktopHeight} rx={isDemo ? "0" : "4"}></rect>{isDemo ? null : <rect class="is-mobile" x={x + mobileOffset} y={baseline - mobileHeight} width={barWidth} height={mobileHeight} rx="4"></rect>}</g>
+        const shift = (bars.length - 1 - 2 * index) * barStep
+        return <g key={index} data-doc-chart-bar data-label={isDemo ? `Apr ${index + 1}` : months.en[index]}
+          style={isRtl ? `--doc-chart-shift:${shift}px` : undefined}
+          data-month-ar={isRtl ? months.ar[index] : undefined} data-month-he={isRtl ? months.he[index] : undefined}
+          data-desktop={pair[0]} data-mobile={pair[1]}>
+          <rect class="is-desktop" data-doc-chart-value-desktop={desktopHeight} data-doc-chart-value-mobile={mobileHeight} x={x} y={isDemo ? 220 - desktopHeight : baseline - desktopHeight} width={isDemo ? 15 : barWidth} height={desktopHeight} rx={isDemo ? "0" : "4"}></rect>{isDemo ? null : <rect class="is-mobile" x={x + mobileOffset} y={baseline - mobileHeight} width={barWidth} height={mobileHeight} rx="4"></rect>}</g>
       })}</g>
-      {isDemo ? <g class="doc-chart-axis">{[2, 6, 10, 14, 18, 22, 26, 30].map((day) => <text key={day} x={21.4 + (day - 1) * 18.85} y="242" text-anchor="middle">Apr {day}</text>)}</g> : showAxis ? <g class="doc-chart-axis">{["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((label, index) => {
-        const sourceIndex = isRtl ? 5 - index : index
-        const english = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"][sourceIndex]
-        const arabic = ["ينا", "فبر", "مار", "أبر", "ماي", "يون"][sourceIndex]
-        const hebrew = ["ינו", "פבר", "מרץ", "אפר", "מאי", "יונ"][sourceIndex]
-        return <text key={label} x={barStart + (mobileOffset + barWidth) / 2 + index * barStep} y={baseline + 24} text-anchor="middle" data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar={isRtl ? arabic : undefined} data-text-he={isRtl ? hebrew : undefined} data-text-en={isRtl ? english : undefined}>{isRtl ? arabic : label}</text>
+      {isDemo ? <g class="doc-chart-axis">{[2, 6, 10, 14, 18, 22, 26, 30].map((day) => <text key={day} x={21.4 + (day - 1) * 18.85} y="242" text-anchor="middle">Apr {day}</text>)}</g> : showAxis ? <g class="doc-chart-axis">{months.en.map((month, index) => {
+        const sourceIndex = months.en.length - index - 1
+        const label = month.slice(0, 3)
+        const arabic = months.ar[sourceIndex].slice(0, 3)
+        const hebrew = months.he[sourceIndex].slice(0, 3)
+        return <text key={label} x={barStart + (mobileOffset + barWidth) / 2 + index * barStep} y={baseline + 24} text-anchor="middle" data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar={isRtl ? arabic : undefined} data-text-he={isRtl ? hebrew : undefined} data-text-en={isRtl ? label : undefined}>{isRtl ? arabic : label}</text>
       })}</g> : null}
     </svg>
-    {showLegend ? <div class="doc-chart-legend"><span><i class="is-desktop"></i><b data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar="سطح المكتب" data-text-he="שולחן עבודה" data-text-en="Desktop">{isRtl ? "سطح المكتب" : "Desktop"}</b></span><span><i class="is-mobile"></i><b data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar="الجوال" data-text-he="נייד" data-text-en="Mobile">{isRtl ? "الجوال" : "Mobile"}</b></span></div> : null}<div class="doc-chart-hover" role="tooltip" hidden></div>
+    {showLegend ? <div class="doc-chart-legend"><span><i class="is-desktop"></i><b data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar="سطح المكتب" data-text-he="מחשב" data-text-en="Desktop">{isRtl ? "سطح المكتب" : "Desktop"}</b></span><span><i class="is-mobile"></i><b data-doc-rtl-text={isRtl ? "true" : undefined} data-text-ar="الجوال" data-text-he="נייד" data-text-en="Mobile">{isRtl ? "الجوال" : "Mobile"}</b></span></div> : null}<div class="doc-chart-hover" role="tooltip" hidden></div>
   </div>
   const content = isTooltipGuide ? <div class="doc-chart-tooltip-guide"><div><strong>Page Views</strong><span>Desktop <b>186</b></span><span>Mobile <b>80</b></span></div><div><span>Chrome <b>1,286</b></span><span>Firefox <b>1,000</b></span></div><div><strong>Page Views</strong><span>Desktop <b>12,486</b></span></div><div><span>Chrome <b>1,286</b></span></div></div> : isDemo ? <article class="doc-chart-demo-card" data-slot="card"><header><div><h4>Bar Chart - Interactive</h4><p>Showing total visitors for the last 3 months</p></div><div><button type="button" data-doc-chart-series="desktop" aria-pressed="true"><span>Desktop</span><strong>7,324</strong></button><button type="button" data-doc-chart-series="mobile" aria-pressed="false"><span>Mobile</span><strong>7,250</strong></button></div></header>{chart}</article> : chart
   return isRtl ? <div class="doc-rtl-preview-shell"><div class="doc-rtl-preview-toolbar" dir="ltr"><select aria-label="Preview language" value="ar" data-doc-rtl-language><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select><button type="button" class="doc-rtl-info-button" aria-label="Toggle language information"><RtlInfoIcon /></button></div><div class="doc-rtl-preview doc-chart-rtl-preview" dir="rtl" data-lang="ar">{content}</div></div> : content

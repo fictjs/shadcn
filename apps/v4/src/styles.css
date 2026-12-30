@@ -3906,6 +3906,7 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-chart { position: relative; width: 509px; height: 286.3125px; color: var(--muted-foreground); }
 .doc-chart > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .doc-chart-grid line { stroke: var(--border); stroke-width: 1; }
+.doc-chart[dir="rtl"] [data-doc-chart-bar] { transform: translateX(var(--doc-chart-shift, 0px)); }
 .doc-chart-bars rect { cursor: crosshair; transition: opacity 150ms ease; }
 .doc-chart-bars .is-desktop,
 .doc-chart-legend i.is-desktop { fill: #2563eb; background: #2563eb; }
