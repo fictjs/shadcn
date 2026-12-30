@@ -472,11 +472,12 @@ export function NativeSelectOptGroup(props: OptGroupProps) {
 
 const spinnerTemplate: TemplateFn =
   context => `import type { JSX } from 'fict'
+import { Loader2Icon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
-const spinnerVariants = cva('inline-block animate-spin rounded-full border-2 border-current border-r-transparent', {
+const spinnerVariants = cva('inline-flex shrink-0 animate-spin items-center justify-center', {
   variants: {
     size: {
       sm: 'h-3 w-3',
@@ -492,8 +493,12 @@ const spinnerVariants = cva('inline-block animate-spin rounded-full border-2 bor
 type SpinnerProps = JSX.IntrinsicElements['span'] & VariantProps<typeof spinnerVariants>
 
 export function Spinner(props: SpinnerProps) {
-  const { class: classProp, className = classProp, size, ...rest } = props
-  return <span data-slot='spinner' role='status' aria-label='Loading' class={cn(spinnerVariants({ size }), className)} {...rest} />
+  const { class: classProp, className = classProp, size, children, ...rest } = props
+  return (
+    <span data-slot='spinner' role='status' aria-label='Loading' class={cn(spinnerVariants({ size }), className)} {...rest}>
+      {children ?? <Loader2Icon class='size-full' />}
+    </span>
+  )
 }
 `
 
@@ -657,6 +662,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     registryDependencies: ['toast'],
   }),
   createComponentEntry({
+    registryDependencies: ['component-icons'],
     name: 'spinner',
     version: '0.7.0',
     description: 'Animated spinner indicator with size variants',

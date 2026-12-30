@@ -8,6 +8,8 @@ export async function checkControlSlots(page, mount, example) {
     'toggle', 'spinner']) {
     await expect(slot(name), name).toHaveCount(1)
   }
+  await expect(slot('spinner')).toHaveAccessibleName('Loading')
+  await expect(slot('spinner').locator('svg[data-icon-name="Loader2Icon"]')).toHaveAttribute('aria-hidden', 'true')
   await expect(slot('slider-thumb')).toHaveCount(2)
   await expect(slot('button')).toHaveCount(2)
   for (const button of [page.getByRole('button', { name: 'Send' }), page.getByRole('link', { name: 'Help' })]) {
