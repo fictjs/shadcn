@@ -67,6 +67,7 @@
   },
   "scripts": {
     "build": "tsup --config tsup.config.ts",
+    "build:aria": "pnpm --filter @fictjs/shadcn-aria build",
     "build:primitives": "pnpm --filter @fictjs/shadcn-primitives build",
     "build:charts": "pnpm --filter @fictjs/shadcn-charts build",
     "build:table": "pnpm --filter @fictjs/shadcn-table build",
@@ -132,6 +133,7 @@
     "@fictjs/id": "^0.5.0",
     "@fictjs/radix-ui": "^0.5.0",
     "@fictjs/runtime": "^0.40.0",
+    "@fictjs/shadcn-aria": "workspace:*",
     "@fictjs/shadcn-charts": "workspace:*",
     "@fictjs/shadcn-chat": "workspace:*",
     "@fictjs/shadcn-form": "workspace:*",
