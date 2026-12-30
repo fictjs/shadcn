@@ -204,20 +204,27 @@ export function AlertDialogCancel(props: AlertDialogActionProps) {
     files: [
       {
         path: '{{componentsDir}}/popover.tsx',
-        content: context => `import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createSignal } from 'fict/advanced'
+import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-export const Popover = PopoverPrimitive.Root
-export const PopoverAnchor = PopoverPrimitive.Anchor
-export const PopoverPortal = PopoverPrimitive.Portal
-export const PopoverTrigger = PopoverPrimitive.Trigger
-export const PopoverClose = PopoverPrimitive.Close
+${portalComponents('Popover', 'popover')}
+export function PopoverAnchor(props: Parameters<typeof PopoverPrimitive.Anchor>[0]) {
+  return <PopoverPrimitive.Anchor data-slot='popover-anchor' {...props} />
+}
+export function PopoverTrigger(props: Parameters<typeof PopoverPrimitive.Trigger>[0]) {
+  return <PopoverPrimitive.Trigger data-slot='popover-trigger' {...props} />
+}
+export function PopoverClose(props: Parameters<typeof PopoverPrimitive.Close>[0]) {
+  return <PopoverPrimitive.Close data-slot='popover-close' {...props} />
+}
 
 type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
-export function PopoverContent(props: PopoverContentProps) {
+function PopoverSurface(props: PopoverContentProps) {
   const direction = useDirection()
   const { side, class: classProp, className = classProp, sideOffset = 4, ...rest } = props
   return (
@@ -231,19 +238,19 @@ export function PopoverContent(props: PopoverContentProps) {
   )
 }
 
-export function PopoverHeader(props: PopoverContentProps) {
+export function PopoverHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div class={cn('flex flex-col gap-1', className)} {...rest} />
+  return <div data-slot='popover-header' class={cn('flex flex-col gap-1', className)} {...rest} />
 }
 
-export function PopoverTitle(props: PopoverContentProps) {
+export function PopoverTitle(props: JSX.IntrinsicElements['h4']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h4 class={cn('font-medium leading-none', className)} {...rest} />
+  return <h4 data-slot='popover-title' class={cn('font-medium leading-none', className)} {...rest} />
 }
 
-export function PopoverDescription(props: PopoverContentProps) {
+export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <p class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <p data-slot='popover-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
 }
 `,
       },
@@ -263,19 +270,22 @@ export function PopoverDescription(props: PopoverContentProps) {
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
-        content: context => `import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+import { createSignal } from 'fict/advanced'
+import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
-export const HoverCard = HoverCardPrimitive.Root
-export const HoverCardTrigger = HoverCardPrimitive.Trigger
+${portalComponents('HoverCard', 'hover-card')}
+export function HoverCardTrigger(props: Parameters<typeof HoverCardPrimitive.Trigger>[0]) {
+  return <HoverCardPrimitive.Trigger data-slot='hover-card-trigger' {...props} />
+}
 export const HoverCardTriggerEl = HoverCardTrigger
-export const HoverCardPortal = HoverCardPrimitive.Portal
 
 type HoverCardContentProps = Omit<Parameters<typeof HoverCardPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
-export function HoverCardContent(props: HoverCardContentProps) {
+function HoverCardSurface(props: HoverCardContentProps) {
   const direction = useDirection()
   const { side, class: classProp, className = classProp, align = 'center', sideOffset = 4, ...rest } = props
   return (

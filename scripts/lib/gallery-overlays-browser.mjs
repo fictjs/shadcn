@@ -1,6 +1,16 @@
 import { expect } from '@playwright/test'
 
 export async function checkGalleryOverlays(page, mount) {
+  await mount('hover-card-demo')
+  const hover = page.getByRole('button', { name: 'Hover Here' })
+  await hover.hover()
+  const panel = page.locator('[data-slot="hover-card-content"]')
+  await expect(panel).toContainText('@fictjs')
+  await expect(hover).toHaveAttribute('data-slot', 'hover-card-trigger')
+  await expect(page.locator('#app [data-slot="hover-card-content"]')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
+
   await mount('dialog-example')
   const chat = page.getByRole('button', { name: 'Chat Settings' })
   await chat.click()
@@ -26,6 +36,7 @@ export async function checkGalleryOverlays(page, mount) {
   const opener = dialog.getByRole('button', { name: 'Open Popover' })
   await opener.click()
   await expect(page.getByText('Popover in Dialog', { exact: true })).toBeVisible()
+  await expect(dialog.locator('[data-slot="popover-content"]')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeVisible()
   await expect(opener).toBeFocused()
