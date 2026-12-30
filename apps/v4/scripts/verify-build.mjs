@@ -10,13 +10,17 @@ const clientEntry = path.join(clientRoot, 'index.html')
 const manifestPath = path.join(clientRoot, 'fict.manifest.json')
 const siteBasePath = normalizeBasePath(process.env.SITE_BASE_PATH)
 
-for (const outputPath of [clientEntry, serverEntry, manifestPath]) {
+const previewEntry = path.join(clientRoot, 'preview/index.html')
+for (const outputPath of [clientEntry, serverEntry, manifestPath, previewEntry]) {
   assert.ok(existsSync(outputPath), `Missing build output: ${path.relative(appRoot, outputPath)}`)
   assert.ok(
     statSync(outputPath).size > 0,
     `Empty build output: ${path.relative(appRoot, outputPath)}`,
   )
 }
+
+const previewHtml = readFileSync(previewEntry, 'utf8')
+assert.ok(previewHtml.includes(`src="${siteBasePath}/preview/assets/`), 'Live examples must use the configured site base path')
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 const manifestEntries = Object.entries(manifest)

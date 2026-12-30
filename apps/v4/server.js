@@ -35,6 +35,7 @@ async function createServer() {
     const serverEntry = await import("./dist/server/entry-server.js")
     render = serverEntry.render
   } else {
+    app.use("/preview", express.static(path.resolve(__dirname, "dist/client/preview")))
     const { createServer: createViteServer } = await import("vite")
     vite = await createViteServer({
       server: { middlewareMode: true },

@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { tmpdir } from 'node:os'
 import { stdout } from 'node:process'
 import { fileURLToPath } from 'node:url'
 
@@ -54,6 +55,21 @@ for (const entry of entries) {
   const outputPath = path.join(outputRoot, `${entry.name}.json`)
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
   fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+}
+
+// The site installs dependencies in isolation. Keep a deterministic copy
+// of the CLI's scaffold next to its preview runner so CI needs no workspace.
+const scaffold = fs.mkdtempSync(path.join(tmpdir(), 'fictcn-site-'))
+try {
+  fs.writeFileSync(path.join(scaffold, 'package.json'), '{"private":true,"type":"module"}')
+  await registry.runInit({ cwd: scaffold, skipInstall: true })
+  for (const name of ['src/lib/cn.ts', 'src/lib/variants.ts', config.css, config.tailwindConfig]) {
+    const filename = path.join(rootDir, 'apps/v4/preview/scaffold', name)
+    fs.mkdirSync(path.dirname(filename), { recursive: true })
+    fs.copyFileSync(path.join(scaffold, name), filename)
+  }
+} finally {
+  fs.rmSync(scaffold, { recursive: true, force: true })
 }
 
 const exampleIndex = []

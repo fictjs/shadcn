@@ -100,7 +100,7 @@ jobs:
       - name: Check the pinned upstream registry and gallery contract
         run: pnpm verify:parity
       - name: Check generated docs and registry files
-        run: git diff --exit-code -- apps/v4/content/docs apps/v4/public/r/fict
+        run: git diff --exit-code -- apps/v4/content/docs apps/v4/public/r/fict apps/v4/preview/scaffold
 
   test:
     runs-on: ubuntu-latest

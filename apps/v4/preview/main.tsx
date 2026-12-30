@@ -1,0 +1,53 @@
+import { render, type FictNode } from "fict"
+import "./preview.css"
+
+const items = import.meta.glob<{ default: () => FictNode }>("./generated/src/entries/**/*.ts")
+const palettes = import.meta.glob("./generated/src/styles/themes/theme-v4-*.css", { eager: true })
+const root = document.getElementById("preview")!
+const search = new URLSearchParams(location.search)
+const name = search.get("item") || ""
+const host = window.parent === window ? null : window.frameElement?.ownerDocument
+const preferred = window.matchMedia("(prefers-color-scheme: dark)")
+
+function syncAppearance() {
+  const dark = host ? host.documentElement.classList.contains("dark")
+    : (localStorage.getItem("shadcn-v4-color-mode") || (preferred.matches ? "dark" : "light")) === "dark"
+  document.documentElement.classList.toggle("dark", dark)
+  const theme = host?.body.dataset.activeTheme || localStorage.getItem("shadcn-v4-active-theme") || "neutral"
+  if (palettes["./generated/src/styles/themes/theme-v4-" + theme + ".css"]) {
+    document.documentElement.dataset.theme = theme
+  } else {
+    delete document.documentElement.dataset.theme
+  }
+}
+
+async function start() {
+  const load = items["./generated/src/entries/" + name + ".ts"]
+  if (!load) throw new Error("Unknown Fict example")
+  document.title = name + " · Fict shadcn"
+  root.dataset.layout = search.get("layout") === "block" ? "block" : "demo"
+  const { default: Demo } = await load()
+  syncAppearance()
+  const observer = new MutationObserver(syncAppearance)
+  if (host) {
+    observer.observe(host.documentElement, { attributes: true, attributeFilter: ["class"] })
+    observer.observe(host.body, { attributes: true, attributeFilter: ["data-active-theme"] })
+  }
+  preferred.addEventListener("change", syncAppearance)
+  const dispose = render(() => <Demo />, root)
+  root.dataset.ready = name
+  root.removeAttribute("aria-busy")
+  window.addEventListener("pagehide", event => {
+    if (event.persisted) return
+    observer.disconnect()
+    preferred.removeEventListener("change", syncAppearance)
+    dispose()
+  })
+}
+
+void start().catch(error => {
+  root.removeAttribute("aria-busy")
+  root.setAttribute("role", "alert")
+  root.textContent = "This preview could not load."
+  console.error(error)
+})
