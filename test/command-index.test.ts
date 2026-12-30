@@ -17,6 +17,25 @@ describe('command palette', () => {
     expect(commandScore('Calendar', 'dog')).toBe(0)
   })
 
+  it('does not synthesize matches by repeating a value as its label or keyword', () => {
+    expect(commandScore('Calendar', 'calc', ['CALENDAR'])).toBe(0)
+    expect(commandScore('Editor', 'new new', ['New', 'new'])).toBe(0)
+    const root = createRoot(() => createCommand({}))
+    const menu = root.value
+    try {
+      const calendar = item('Calendar')
+      const calculator = item('Calculator')
+      menu.register(calendar)
+      menu.register(calculator)
+      menu.setQuery('calc')
+      expect(menu.visible(calendar)).toBe(false)
+      expect(menu.visible(calculator)).toBe(true)
+      expect(menu.activeId()).toBe(calculator.id)
+      menu.setQuery('cal')
+      expect(menu.visible(calendar)).toBe(true)
+    } finally { root.dispose() }
+  })
+
   it('skips disabled items and navigates across groups without re-filtering', () => {
     const filter = vi.fn(commandScore)
     const root = createRoot(() => createCommand({ loop: true, filter }))

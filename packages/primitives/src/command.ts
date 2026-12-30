@@ -37,7 +37,11 @@ export function commandScore(value: string, query: string, keywords: string[] = 
   const text = normalize(value)
   if (!term || text === term) return 1
   if (text.startsWith(term)) return 0.95
-  const combined = [text, ...keywords.map(normalize)].join(' ')
+  // The display label often doubles as the value. Repeating it lets
+  // a subsequence span two copies of the same word (e.g. calc in Calendar).
+  const combined = keywords.length
+    ? [...new Set([text, ...keywords.map(normalize)])].join(' ')
+    : text
   if (combined.includes(term)) return 0.8
   let cursor = 0
   for (const char of term) {
@@ -63,7 +67,9 @@ export function createCommand(options: CommandOptions = {}) {
     if (!term || options.shouldFilter === false) return 1
     const keywords = record.keywords()
     if (options.filter) return options.filter(record.value(), term, keywords)
-    return commandScore(record.value(), term, [record.label(), ...keywords])
+    const label = record.label()
+    const value = record.value()
+    return commandScore(value, term, label && label !== value ? [label, ...keywords] : keywords)
   }
 
   const result = createMemo(() => {
