@@ -354,7 +354,7 @@ type GenericProps = {
   [key: string]: unknown
 }
 
-type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { showCloseButton?: boolean; closeLabel?: string }
+type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
 
 export function SheetOverlay(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
@@ -362,10 +362,10 @@ export function SheetOverlay(props: GenericProps) {
 }
 
 function SheetSurface(props: SheetContentProps) {
-  const { class: classProp, className = classProp, children, side = 'right', showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
-      <SheetOverlay />
+      {overlay === undefined ? <SheetOverlay /> : overlay}
       <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), className)} {...rest}>
         {children}
         {showCloseButton && (

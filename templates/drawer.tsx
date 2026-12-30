@@ -72,7 +72,7 @@ export function Drawer(props: DrawerProps) {
     <DrawerDirectionContext.Provider value={direction}>
       <DrawerContext.Provider value={state}>
         <PortalContext.Provider value={false}>
-          <Sheet open={state.open} onOpenChange={state.setOpen} modal={props.modal}>{props.children}</Sheet>
+          <Sheet data-slot="drawer" open={state.open} onOpenChange={state.setOpen} modal={props.modal}>{props.children}</Sheet>
         </PortalContext.Provider>
       </DrawerContext.Provider>
     </DrawerDirectionContext.Provider>
@@ -84,15 +84,29 @@ export function DrawerPortal(props: Parameters<typeof SheetPortal>[0]) {
   const state = useDrawer()
   // A closed portal under document.body would be hidden by the parent modal
   // before a nested drawer opens. Mount each portal with its own focus scope.
-  return state.open() ? <SheetPortal {...rest}><PortalContext.Provider value={true}>{children}</PortalContext.Provider></SheetPortal> : null
+  return state.open() ? <SheetPortal data-slot="drawer-portal" {...rest}><PortalContext.Provider value={true}>{children}</PortalContext.Provider></SheetPortal> : null
 }
-export const DrawerOverlay = SheetOverlay
-export const DrawerClose = SheetClose
-export const DrawerDescription = SheetDescription
-export const DrawerFooter = SheetFooter
-export const DrawerHeader = SheetHeader
-export const DrawerTitle = SheetTitle
-export const DrawerTrigger = SheetTrigger
+export function DrawerOverlay(props: Parameters<typeof SheetOverlay>[0]) {
+  return <SheetOverlay data-slot='drawer-overlay' {...props} />
+}
+export function DrawerClose(props: Parameters<typeof SheetClose>[0]) {
+  return <SheetClose data-slot='drawer-close' {...props} />
+}
+export function DrawerDescription(props: Parameters<typeof SheetDescription>[0]) {
+  return <SheetDescription data-slot='drawer-description' {...props} />
+}
+export function DrawerFooter(props: Parameters<typeof SheetFooter>[0]) {
+  return <SheetFooter data-slot='drawer-footer' {...props} />
+}
+export function DrawerHeader(props: Parameters<typeof SheetHeader>[0]) {
+  return <SheetHeader data-slot='drawer-header' {...props} />
+}
+export function DrawerTitle(props: Parameters<typeof SheetTitle>[0]) {
+  return <SheetTitle data-slot='drawer-title' {...props} />
+}
+export function DrawerTrigger(props: Parameters<typeof SheetTrigger>[0]) {
+  return <SheetTrigger data-slot='drawer-trigger' {...props} />
+}
 
 type DrawerContentProps = JSX.IntrinsicElements['div'] & {
   onInteractOutside?: (event: Event) => void
@@ -127,7 +141,7 @@ function DrawerSurface(props: DrawerContentProps) {
     ignoreClick = false
     if (!event.isPrimary || event.button !== 0 || event.defaultPrevented || !enabled() && !withStops()) return
     const target = event.target as HTMLElement
-    if (target.closest('[data-slot=drawer-content]') !== node) return
+    if (target.closest('[data-slot=drawer-popup]') !== node) return
     const grip = target.closest('[data-slot=drawer-swipe-handle]')
     if (!grip && (options.handleOnly || target.closest('button, a, input, textarea, select, [contenteditable], [data-vaul-no-drag], [data-drawer-no-drag]'))) return
     if (!grip) {
@@ -178,12 +192,16 @@ function DrawerSurface(props: DrawerContentProps) {
     <SheetContent
       side={direction}
       showCloseButton={false}
-      data-slot="drawer-content"
+      overlay={<DrawerOverlay />}
+      data-slot="drawer-popup"
+      data-swipe-axis={vertical ? 'y' : 'x'}
+      data-swipe-direction={direction === 'top' ? 'up' : direction === 'bottom' ? 'down' : direction}
+      data-snap-points={withStops() ? '' : undefined}
       data-drawer-direction={direction}
       data-snap-point={state.snap()}
       style={typeof style === 'string' ? style + ';--drawer-size:' + (dimension() ?? 'auto') : { ...style, '--drawer-size': dimension() }}
       class={cn(
-        'flex flex-col overflow-hidden text-sm transition-[height,width,translate] data-[dragging]:transition-none motion-reduce:transition-none',
+        'group/drawer-popup pointer-events-auto flex flex-col overflow-hidden text-sm transition-[height,width,translate] data-[dragging]:transition-none motion-reduce:transition-none',
         direction === 'bottom' && 'rounded-t-xl',
         direction === 'top' && 'flex-col-reverse rounded-b-xl',
         direction === 'left' && 'flex-row-reverse rounded-r-xl',
@@ -207,14 +225,25 @@ function DrawerSurface(props: DrawerContentProps) {
       {...rest}
     >
       {handle() && <DrawerSwipeHandle />}
-      <div data-slot="drawer-body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain">{children}</div>
+      <div data-slot="drawer-content" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain">{children}</div>
     </SheetContent>
+  )
+}
+
+function DrawerViewport(props: DrawerContentProps) {
+  const { options } = useDrawer()
+  const modal = () => (typeof options.modal === 'function' ? options.modal() : options.modal) ?? true
+  return (
+    <div data-slot="drawer-viewport" data-modal={modal()} class="pointer-events-none fixed inset-0 z-50">
+      <DrawerSurface {...props} />
+    </div>
   )
 }
 
 export function DrawerContent(props: DrawerContentProps) {
   const portal = useContext(PortalContext)
-  return portal ? <DrawerSurface {...props} /> : <DrawerPortal><DrawerSurface {...props} /></DrawerPortal>
+  if (portal) return <DrawerViewport {...props} />
+  return <DrawerPortal><DrawerViewport {...props} /></DrawerPortal>
 }
 
 export function DrawerSwipeHandle(props: JSX.IntrinsicElements['button'] & { children?: FictNode }) {
