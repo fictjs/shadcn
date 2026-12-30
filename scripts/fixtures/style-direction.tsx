@@ -1,12 +1,15 @@
 import { createSignal } from 'fict/advanced'
 import { Accordion, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { DirectionProvider } from '@/components/ui/direction'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/components/ui/navigation-menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Slider } from '@/components/ui/slider'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 function Controls() {
@@ -47,7 +50,25 @@ export function DirectionControls() {
   const override = createSignal<'ltr' | undefined>('ltr')
   return (
     <>
-      <div id="project-direction"><Controls /></div>
+      <div id="project-direction">
+        <Controls />
+        <div class="mx-auto w-48">
+          <Popover placement="start">
+            <PopoverTrigger>Tools</PopoverTrigger>
+            <PopoverContent avoidCollisions={false}>Settings</PopoverContent>
+          </Popover>
+          <TooltipProvider delayDuration={0}>
+            <Tooltip>
+              <TooltipTrigger>Hint</TooltipTrigger>
+              <TooltipContent side="inline-start" avoidCollisions={false}>Help</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          <HoverCard placement="end" openDelay={0} closeDelay={0}>
+            <HoverCardTrigger render={<button />}>Profile</HoverCardTrigger>
+            <HoverCardContent avoidCollisions={false}>Contact</HoverCardContent>
+          </HoverCard>
+        </div>
+      </div>
       <DirectionProvider dir="ltr">
         <div id="provider-direction"><Controls /></div>
         <Tabs id="explicit-direction" dir="rtl" />

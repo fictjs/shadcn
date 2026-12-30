@@ -31,7 +31,7 @@ export function ${name}Trigger(props: TriggerProps & TriggerControls${tooltip ? 
 const tooltipSource = `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Direction, Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
-import { overlayPosition, type PlacementProps, type SideProp } from '@/components/ui/direction'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '@/components/ui/direction'
 import { splitOverlayTrigger } from '@/lib/primitives/overlay-branches'
 import { cn } from '@/lib/cn'
 
@@ -51,9 +51,9 @@ ${slottedControl('TriggerHost', 'TooltipPrimitive.Trigger', 'tooltip-trigger')}
 
 type TooltipContentProps = Omit<Parameters<typeof TooltipPrimitive.Content>[0], 'side'> & { side?: SideProp }
 function TooltipSurface(props: TooltipContentProps) {
-  const inherited = useContext(Direction.DirectionContext)
-  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited ?? 'ltr'
-  const { side, class: classProp, className = classProp, asChild, children, ...rest } = props
+  const inherited = useDirection()
+  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited()
+  const { dir, side, class: classProp, className = classProp, asChild, children, ...rest } = props
   const options = useContext(PortalScope).root
   const position = overlayPosition(options, side, direction(), options?.placement ? 4 : 0, props)
   const classes = cn(
@@ -63,11 +63,11 @@ function TooltipSurface(props: TooltipContentProps) {
     options?.className ?? options?.class, className,
   )
   if (asChild) {
-    return <TooltipPrimitive.Content asChild data-slot="tooltip-content" side={position.side} align={position.align} dir={inherited ?? position.dir}
+    return <TooltipPrimitive.Content asChild data-slot="tooltip-content" side={position.side} align={position.align} dir={dir ?? inherited()}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest} {...position.adjustment}>{children}</TooltipPrimitive.Content>
   }
   return (
-    <TooltipPrimitive.Content data-slot="tooltip-content" side={position.side} align={position.align} dir={inherited ?? position.dir}
+    <TooltipPrimitive.Content data-slot="tooltip-content" side={position.side} align={position.align} dir={dir ?? inherited()}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest} {...position.adjustment}>
       {children}
       <TooltipPrimitive.Arrow data-slot="tooltip-arrow"
@@ -392,7 +392,7 @@ import { createSignal } from 'fict/advanced'
 import { Direction, Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
 import { OverlayOwners, splitOverlayTrigger, useOverlayBranch } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
-import { overlayPosition, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -442,10 +442,10 @@ ${slottedControl('PopoverClose', 'PopoverPrimitive.Close', 'popover-close')}
 type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
 function PopoverSurface(props: PopoverContentProps) {
-  const inherited = useContext(Direction.DirectionContext)
-  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited ?? 'ltr'
+  const inherited = useDirection()
+  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited()
   const branch = useOverlayBranch()
-  const { side, onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ...rest } = props
+  const { dir, side, onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
   const position = overlayPosition(options, side, direction(), 4, props)
   return (
@@ -456,7 +456,7 @@ function PopoverSurface(props: PopoverContentProps) {
         onFocusOutside={branch.guard(onFocusOutside)}
         onInteractOutside={branch.guard(onInteractOutside)}
         onPointerDownOutside={branch.guard(onPointerDownOutside)}
-        side={position.side} align={position.align} dir={inherited ?? position.dir}
+        side={position.side} align={position.align} dir={dir ?? inherited()}
         sideOffset={position.sideOffset} alignOffset={position.alignOffset}
         class={cn(
           'z-50 w-72 max-h-[var(--radix-popover-content-available-height)] max-w-[var(--radix-popover-content-available-width)] overflow-auto overscroll-contain',
@@ -505,7 +505,7 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
 import { createSignal } from 'fict/advanced'
 import { Direction, HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
-import { overlayPosition, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { splitOverlayTrigger, useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
@@ -566,15 +566,15 @@ type HoverCardContentProps = Omit<Parameters<typeof HoverCardPrimitive.Content>[
 
 function HoverCardSurface(props: HoverCardContentProps) {
   const owners = useOverlayOwners()
-  const inherited = useContext(Direction.DirectionContext)
-  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited ?? 'ltr'
-  const { side, class: classProp, className = classProp, ...rest } = props
+  const inherited = useDirection()
+  const direction = () => props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : inherited()
+  const { dir, side, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
   const position = overlayPosition(options, side, direction(), 4, props)
   return (
     <HoverCardPrimitive.Content
       data-slot='hover-card-content' data-overlay-owners={owners}
-      side={position.side} align={position.align ?? 'center'} dir={inherited ?? position.dir}
+      side={position.side} align={position.align ?? 'center'} dir={dir ?? inherited()}
       sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', options?.className ?? options?.class, className)}
       {...rest} {...position.adjustment}

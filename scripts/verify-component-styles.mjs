@@ -156,6 +156,21 @@ async function checkDirection(page) {
     await slider.press(next)
     await expect(slider).toHaveAttribute('aria-valuenow', '51')
   }
+  const button = name => page.getByRole('button', { name, exact: true })
+  const panel = async (slot, side) => {
+    const content = page.locator('[data-slot=' + slot + '-content]')
+    await expect(content).toHaveAttribute('data-side', side)
+    await expect(content).toHaveCSS('direction', 'rtl')
+    await page.keyboard.press('Escape')
+    await page.mouse.move(0, 0)
+    await expect(content).toBeHidden()
+  }
+  await button('Tools').click()
+  await panel('popover', 'right')
+  await button('Hint').focus()
+  await panel('tooltip', 'right')
+  await button('Profile').hover()
+  await panel('hover-card', 'left')
   await expect(page.locator('#explicit-direction')).toHaveAttribute('dir', 'rtl')
   const dynamic = page.locator('#dynamic-direction')
   await expect(dynamic).toHaveAttribute('dir', 'ltr')
