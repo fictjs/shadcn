@@ -5,6 +5,7 @@ export default { title: 'Fict Shadcn/Builtin Registry', parameters: { layout: 'f
 export const ComponentAccordion = createRegistryStory('component', 'accordion')
 export const ComponentAlert = createRegistryStory('component', 'alert')
 export const ComponentAlertDialog = createRegistryStory('component', 'alert-dialog')
+export const ComponentAriaSelection = createRegistryStory('component', 'aria-selection')
 export const ComponentAspectRatio = createRegistryStory('component', 'aspect-ratio')
 export const ComponentAttachment = createRegistryStory('component', 'attachment')
 export const ComponentAvatar = createRegistryStory('component', 'avatar')
