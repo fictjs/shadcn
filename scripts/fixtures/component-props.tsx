@@ -3,6 +3,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
 import { AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
+import { RadioGroup } from '@/components/ui/radio-group'
 
 export function Disclosure() {
   return (
@@ -43,3 +44,7 @@ export const question = <AccordionTrigger onClick={event => event.currentTarget.
 export const details = <AccordionContent forceMount={() => true} onFocus={event => event.currentTarget.scrollIntoView()} />
 // @ts-expect-error AccordionContent cannot mount conditionally on a string
 export const invalidPanel = <AccordionContent forceMount="always" />
+
+export const radios = <RadioGroup value={() => 'monthly'} onValueChange={value => value.toUpperCase()} />
+// @ts-expect-error values in a radio group must be strings
+export const invalidChoice = <RadioGroup value={12} />

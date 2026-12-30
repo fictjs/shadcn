@@ -66,11 +66,7 @@ export function Checkbox(props: CheckboxProps) {
 
 import { cn } from '${context.imports.cn}'
 
-type GroupProps = {
-  class?: string
-  className?: string
-  [key: string]: unknown
-}
+type GroupProps = Parameters<typeof RadioGroupPrimitive.Root>[0] & { asChild?: boolean }
 
 type ItemProps = Parameters<typeof RadioGroupPrimitive.Item>[0] & {
   indicatorClass?: string
