@@ -640,8 +640,7 @@ export function MenubarLabel(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/tabs.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Tabs as TabsPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Tabs as TabsPrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
@@ -650,23 +649,21 @@ export function Tabs(props: Parameters<typeof TabsPrimitive.Root>[0]) {
   return <TabsPrimitive.Root data-slot='tabs' class={cn('group/tabs flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-3', 'cn-tabs', className)} {...rest} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
+type TabsListProps = Parameters<typeof TabsPrimitive.List>[0] & {
+  asChild?: boolean
+  variant?: 'default' | 'line'
 }
 
-export function tabsListVariants({ variant = 'default', class: className }: { variant?: 'default' | 'line'; class?: string } = {}) {
+export function tabsListVariants({ variant = 'default', class: classProp, className }: Pick<TabsListProps, 'variant' | 'class' | 'className'> = {}) {
   return cn(
     'group/tabs-list inline-flex h-9 w-fit items-center justify-center text-muted-foreground aria-[orientation=vertical]:h-auto aria-[orientation=vertical]:flex-col aria-[orientation=vertical]:items-stretch',
     'cn-tabs-list',
-    variant === 'default' ? 'rounded-lg bg-muted p-1' : 'gap-4 border-b bg-transparent p-0 aria-[orientation=vertical]:border-b-0 aria-[orientation=vertical]:border-e',
-    className,
+    variant === 'default' ? 'cn-tabs-list-variant-default rounded-lg bg-muted p-1' : 'cn-tabs-list-variant-line gap-4 border-b bg-transparent p-0 aria-[orientation=vertical]:border-b-0 aria-[orientation=vertical]:border-e',
+    className ?? classProp,
   )
 }
 
-export function TabsList(props: GenericProps & { variant?: 'default' | 'line' }) {
+export function TabsList(props: TabsListProps) {
   const { class: classProp, className = classProp, variant = 'default', ...rest } = props
   return (
     <TabsPrimitive.List

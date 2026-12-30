@@ -1,6 +1,7 @@
 // Compiled against the installed source with the consumer's strict Fict JSX settings.
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
+import { TabsList, tabsListVariants } from '@/components/ui/tabs'
 
 export function Disclosure() {
   return (
@@ -31,3 +32,8 @@ export const frozen = <TraceCollapsible open />
 export const extraTrigger = <TraceCollapsibleTrigger asChild />
 // @ts-expect-error the trace content supplies its own inner wrapper
 export const extraContent = <TraceCollapsibleContent asChild />
+
+export const tabsClass = tabsListVariants({ variant: 'line', className: 'max-w-sm' })
+export const tabs = <TabsList variant="line" loop={() => false} onKeyDown={event => event.currentTarget.focus()} />
+// @ts-expect-error loop controls wrapping and takes a boolean or accessor
+export const invalidLoop = <TabsList loop="yes" />
