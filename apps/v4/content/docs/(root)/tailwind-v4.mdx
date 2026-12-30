@@ -1,0 +1,42 @@
+---
+title: Tailwind CSS v4
+description: Connect the Fict templates, PostCSS, design tokens and class detection in a Tailwind 4 build.
+---
+
+## Start with the stylesheet
+
+Run `fictcn init` from a Fict app or create a [starter](/docs/installation). The CLI prepares a Tailwind stylesheet, a configuration file and PostCSS plugins. Import the stylesheet once in your client entry point. New Vite and Kit starters already import it. For a manual installation, follow the [scaffold instructions](/docs/installation/manual).
+
+For the default TypeScript layout, `src/styles/globals.css` contains these directives.
+
+```css
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+```
+
+The config path is relative to the stylesheet. Use `tailwind.config.js` for a fresh [JavaScript project](/docs/javascript). Keep theme imports before other rules. The CLI checks the generated content paths for components, blocks, libraries and examples.
+
+## Check the plugin
+
+A PostCSS integration uses `@tailwindcss/postcss` in Tailwind 4. Keep other project plugins that you need. Here is a minimal `postcss.config.mjs` for an app with its own source root.
+
+```js
+export default {
+  plugins: {
+    "@tailwindcss/postcss": { base: import.meta.dirname },
+    autoprefixer: {},
+  },
+}
+```
+
+If only a library's styles are missing, check the files scanned during the app's build. An explicit `@source` directive can include shared components outside the normal scan. Resolve the path relative to the CSS file. For example, from `apps/web/src/styles/globals.css` a sibling [workspace package](/docs/monorepo) can be included with the following directive.
+
+```css
+@source "../../../../packages/ui/src";
+```
+
+## Check the palette
+
+The scaffold maps semantic utilities such as `bg-primary` through `@theme inline`. It supports the original HSL variables and the newer OKLCH overrides. The default palette sits in `@layer base`. Check both the default and `.dark` rules when changing [colors](/docs/theming).
+
+Try `fictcn add button` and check the computed background, foreground and focus ring. Run `fictcn doctor` and a production build. If a project still has three `@tailwind` directives or a Tailwind 3 plugin, see the [upgrade guide](/docs/legacy).

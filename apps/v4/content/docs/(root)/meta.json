@@ -8,6 +8,8 @@
     "fictcn-json",
     "package-imports",
     "theming",
+    "tailwind-v4",
+    "legacy",
     "dark-mode",
     "typeset",
     "ai-elements",
