@@ -211,7 +211,8 @@
     "command-groups",
     "command-scrollable",
     "command-rtl",
-    "command-dialog"
+    "command-dialog",
+    "command-example"
   ],
   "context-menu": [
     "context-menu-demo",
@@ -252,7 +253,8 @@
     "dialog-no-close-button",
     "dialog-sticky-footer",
     "dialog-scrollable-content",
-    "dialog-rtl"
+    "dialog-rtl",
+    "dialog-example"
   ],
   "direction": [
     "card-rtl",
@@ -267,7 +269,8 @@
     "drawer-nested",
     "drawer-non-modal",
     "drawer-swipe-handle",
-    "drawer-snap-points"
+    "drawer-snap-points",
+    "drawer-example"
   ],
   "dropdown-menu": [
     "dropdown-menu-demo",
@@ -324,7 +327,8 @@
     "hover-card-demo",
     "hover-card-demo",
     "hover-card-sides",
-    "hover-card-rtl"
+    "hover-card-rtl",
+    "hover-card-example"
   ],
   "input-group": [
     "input-group-demo",
@@ -451,7 +455,8 @@
     "popover-basic",
     "popover-alignments",
     "popover-form",
-    "popover-rtl"
+    "popover-rtl",
+    "popover-example"
   ],
   "progress": [
     "progress-demo",
@@ -515,7 +520,8 @@
     "sheet-demo",
     "sheet-side",
     "sheet-no-close-button",
-    "sheet-rtl"
+    "sheet-rtl",
+    "sheet-example"
   ],
   "sidebar": [
     "sidebar-demo",

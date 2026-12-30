@@ -247,6 +247,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('provides curated Fict source for every Dialog preview', () => {
     expectCuratedFamily('dialog')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'dialog', previewName: 'dialog-example' })).toContain("DialogChatSettings")
 
     const demoSource = loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -489,6 +490,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Sheet source aligned with its rendered preview', () => {
     expectCuratedFamily('sheet')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'sheet', previewName: 'sheet-example' })).toContain("SheetNoCloseButton")
 
     const loadSheet = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -509,6 +511,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Drawer source aligned with its rendered preview', () => {
     expectCuratedFamily('drawer')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'drawer', previewName: 'drawer-example' })).toContain("DrawerWithSides")
 
     const loadDrawer = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -681,6 +684,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Hover Card source aligned with its rendered preview', () => {
     expectCuratedFamily('hover-card')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'hover-card', previewName: 'hover-card-example' })).toContain("HoverCardInDialog")
     const loadHoverCard = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'hover-card', previewName })!
     expect(loadHoverCard('hover-card-demo')).toContain('<HoverCard openDelay={10} closeDelay={100}>')
     expect(loadHoverCard('hover-card-demo')).toContain('<strong>@fictjs</strong>')
@@ -915,6 +919,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Popover source aligned with its rendered preview', () => {
     expectCuratedFamily('popover')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'popover', previewName: 'popover-example' })).toContain("PopoverInDialog")
     const loadPopover = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'popover', previewName })!
     expect(loadPopover('popover-demo')).toContain("['max-height', 'Max. height', 'none']")
     expect(loadPopover('popover-basic')).toContain('<PopoverContent align="start">')
@@ -1193,6 +1198,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Command source aligned with its rendered preview', () => {
     expectCuratedFamily('command')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'command', previewName: 'command-example' })).toContain("CommandWithGroups")
     const loadCommand = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'command', previewName })!
     expect(loadCommand('command-demo')).toContain('<CommandItem value="calculator" disabled>')
     expect(loadCommand('command-basic')).toContain('<CommandTrigger class="rounded-md border px-4 py-2">Open Menu</CommandTrigger>')
