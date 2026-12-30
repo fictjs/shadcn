@@ -866,7 +866,7 @@ function CreatePage() {
               <p class="eyebrow">New Project</p>
               <h1>Customize everything.</h1>
               <p class="lead create-lead">
-                Preview and install any registry item. The three showcase apps use related starter blocks.
+                Preview components, try examples and install a complete app with your own theme.
               </p>
             </div>
 
@@ -6908,6 +6908,12 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
           <a class="button button-ghost" href={withSiteBasePath("/docs/components")}>
             View Components
           </a>
+          {activeShowcase ? (
+            <a class="button button-ghost" aria-label={`Open ${activeShowcase.title} in Create`}
+              href={withSiteBasePath(`/create?kind=example&item=${activeShowcase.slug}`)}>
+              Open in Create
+            </a>
+          ) : null}
         </div>
       </div>
 

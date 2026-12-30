@@ -51,14 +51,14 @@ const featuredExamplePages: ExampleShowcase[] = [
   {
     slug: "tasks",
     title: "Tasks",
-    description: "A task and issue tracker build using Tanstack Table.",
+    description: "Filter, edit and sort issues in a paginated task table.",
     imageLight: "/examples/tasks-light.png",
     imageDark: "/examples/tasks-dark.png",
   },
   {
     slug: "playground",
     title: "Playground",
-    description: "The OpenAI Playground built using the components.",
+    description: "Explore prompt presets, model settings and request previews.",
     imageLight: "/examples/playground-light.png",
     imageDark: "/examples/playground-dark.png",
   },
@@ -72,7 +72,7 @@ const featuredExamplePages: ExampleShowcase[] = [
   {
     slug: "rtl",
     title: "RTL",
-    description: "RTL example page with right-to-left language support.",
+    description: "Explore right-to-left forms, menus and commands in Arabic and Hebrew.",
     imageLight: "/examples/cards-light.png",
     imageDark: "/examples/cards-dark.png",
   },

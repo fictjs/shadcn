@@ -150,6 +150,12 @@ test("featured examples preview the exact block named in the install command and
   for (const name of ["dashboard", "tasks", "playground", "authentication", "rtl"]) {
     const query = "?item=" + name + "&preset=lyra"
     const target = name + "-01"
+    await page.goto("/examples/" + name)
+    const link = page.getByRole("link", { name: /^Open .+ in Create$/ })
+    await expect(link).toHaveAttribute("href", "/create?kind=example&item=" + name)
+    await link.focus()
+    await link.press("Enter")
+    await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", target)
     await page.goto("/create" + query)
     await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", target)
     await expect(page.locator(".create-command-code")).toContainText("blocks add " + target)
