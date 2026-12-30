@@ -32,4 +32,21 @@ export async function checkOverlayDirection(page, mount, example) {
   await expect(panel('hover-card')).toHaveCSS('direction', 'rtl')
   await page.mouse.move(0, 0)
   await expect(panel('hover-card')).toBeHidden()
+
+  for (const slot of ['dialog', 'drawer', 'sheet']) {
+    await mount(slot + '-rtl')
+    const trigger = page.locator('[data-slot=' + slot + '-trigger]')
+    for (const [lang, dir] of [['ar', 'rtl'], ['en', 'ltr'], ['he', 'rtl']]) {
+      await page.getByLabel('Preview language').selectOption(lang)
+      await expect(trigger).toHaveCSS('direction', dir)
+      await expect(trigger).toHaveAttribute('lang', lang)
+      await trigger.press('Enter')
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toHaveCSS('direction', dir)
+      await expect(dialog).toHaveAttribute('lang', lang)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expect(trigger).toBeFocused()
+    }
+  }
 }

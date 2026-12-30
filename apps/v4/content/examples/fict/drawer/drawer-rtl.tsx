@@ -19,8 +19,8 @@ export default function DrawerRtlExample() {
     <div class="grid gap-4">
       <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
       <Drawer>
-        <DrawerTrigger asChild><Button variant="outline">{text().trigger}</Button></DrawerTrigger>
-        <DrawerContent dir={text().dir} data-lang={text().dir === 'rtl' ? language : undefined}>
+        <DrawerTrigger asChild><Button variant="outline" dir={text().dir} lang={language}>{text().trigger}</Button></DrawerTrigger>
+        <DrawerContent dir={text().dir} lang={language} data-lang={text().dir === 'rtl' ? language : undefined}>
           <div class="mx-auto w-full max-w-sm">
             <DrawerHeader><DrawerTitle>{text().title}</DrawerTitle><DrawerDescription>{text().description}</DrawerDescription></DrawerHeader>
             <div class="flex items-center justify-center gap-2 p-4"><Button variant="outline" size="icon" onClick={() => adjust(-10)} disabled={goal <= 200} aria-label={text().decrease}><MinusIcon /></Button><div class="text-center"><strong class="text-7xl">{goal.toLocaleString(text().locale)}</strong><div>{text().calories}</div></div><Button variant="outline" size="icon" onClick={() => adjust(10)} disabled={goal >= 400} aria-label={text().increase}><PlusIcon /></Button></div>

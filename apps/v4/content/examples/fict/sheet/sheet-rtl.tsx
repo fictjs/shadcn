@@ -31,8 +31,9 @@ export default function SheetRtlExample() {
         <option value="en">English</option>
       </select>
       <Sheet>
-        <SheetTrigger asChild><Button variant="outline">{text().open}</Button></SheetTrigger>
-        <SheetContent closeLabel={text().close} dir={text().dir} side={text().dir === 'rtl' ? 'left' : 'right'}>
+        <SheetTrigger asChild><Button variant="outline" dir={text().dir} lang={language}>{text().open}</Button></SheetTrigger>
+        <SheetContent closeLabel={text().close} dir={text().dir} lang={language}
+          data-lang={text().dir === 'rtl' ? language : undefined} side={text().dir === 'rtl' ? 'left' : 'right'}>
           <SheetHeader><SheetTitle>{text().title}</SheetTitle><SheetDescription>{text().description}</SheetDescription></SheetHeader>
           <div class="grid gap-4 py-4">
             <Label for="sheet-rtl-name">{text().name}</Label><Input id="sheet-rtl-name" value="Pedro Duarte" />
