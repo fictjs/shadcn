@@ -66,6 +66,11 @@
         }
       ]
     },
+    "registryItems": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[\\w-]+(?:\\.[\\w-]+)*(?:/[\\w-]+(?:\\.[\\w-]+)*)*$" },
+      "additionalProperties": { "type": "string", "pattern": "^((?:https?|file)://[^?#]+|\\./.+\\.json)$" }
+    },
     "registries": {
       "type": "object",
       "propertyNames": { "pattern": "^@(?!shadcn$|fict$)[a-zA-Z0-9][a-zA-Z0-9_-]*$" },

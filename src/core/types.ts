@@ -15,6 +15,7 @@ export interface FictcnConfig {
   tailwindConfig: string
   registry: 'builtin' | string
   registries?: RegistryConfig
+  registryItems?: Record<string, string>
   aliases: {
     base: string
   }

@@ -15,6 +15,7 @@ interface Package {
 
 function publicRegistry(value: string) {
   if (value === 'builtin') return value
+  if (value.startsWith('./')) return 'file:'
   const url = new URL(value)
   if (url.protocol === 'file:') return 'file:'
   return url.origin
@@ -36,6 +37,9 @@ export async function runInfo(cwd = process.cwd()) {
     config: {
       ...config,
       registry: publicRegistry(config.registry),
+      ...(config.registryItems && {
+        registryItems: Object.fromEntries(Object.entries(config.registryItems).map(([name, url]) => [name, publicRegistry(url)])),
+      }),
       ...(config.registries && {
         registries: Object.fromEntries(Object.entries(config.registries).map(([name, entry]) =>
           [name, publicRegistry(typeof entry === 'string' ? entry : entry.url)])),

@@ -88,11 +88,12 @@ export async function runApply(options: ApplyOptions) {
     previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
   const names = templatesChanged ? entries.flatMap(([name, { source }]) => {
     if (source === 'builtin' && !name.startsWith('@')) return []
+    if (previous.registryItems?.[name] === source) return [name]
     if (source.startsWith('@') && name.startsWith(source + '/') && previous.registries?.[source]) return [name]
     return source === previous.registry && !name.startsWith('@') ? [name] : []
   }) : []
   const remote = names.length
-    ? await loadRegistryDataset({ cwd: root, config: previous, names, requireFiles: true })
+    ? await loadRegistryDataset({ cwd: root, config: previous, names, namedOnly: true, requireFiles: true })
     : null
   const themed = previous.style !== next.style && names.some(name => name.startsWith('@'))
     ? await loadRegistryDataset({ cwd: root, config: next, names: names.filter(name => name.startsWith('@')), requireFiles: true })

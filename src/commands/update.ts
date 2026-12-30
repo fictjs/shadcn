@@ -1,6 +1,6 @@
 import colors from 'picocolors'
 
-import { saveLock } from '../core/config'
+import { saveLock, saveRegistryItems } from '../core/config'
 import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, runPackageManagerInstall } from '../core/project'
@@ -27,7 +27,7 @@ interface ConflictDetail {
 }
 
 export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResult> {
-  const { projectRoot, registry, lock, groups, dependencies, stylesheet } = await planInstallation({
+  const { projectRoot, config, registry, lock, groups, dependencies, stylesheet } = await planInstallation({
     ...options, components: options.components ?? [], overwrite: options.force,
   }, 'update')
   const dryRun = Boolean(options.dryRun)
@@ -71,6 +71,9 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
     await upsertTextFile(projectRoot, stylesheet.relativePath, stylesheet.content)
   }
   if (lockChanged) {
+    if (registry.addresses) {
+      await saveRegistryItems(projectRoot, config, new Map([...registry.addresses].filter(([name]) => !skipped.has(name))))
+    }
     await saveLock(projectRoot, lock)
   }
 

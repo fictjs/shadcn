@@ -6,6 +6,7 @@ import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/r
 import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
+import { isItemAddress, itemAddress } from './addresses'
 import { fetchNamespace, loadNamespacedEntries } from './namespaces'
 import { assertPackageSpec } from '../core/dependency'
 import { resolvePathWithinRoot } from '../core/io'
@@ -36,6 +37,8 @@ export interface RegistrySourceOptions {
 
 export interface RegistryDataset {
   source: string
+  requestedNames?: string[]
+  addresses?: Map<string, string>
   components: Record<string, RegistryEntry>
   blocks: Record<string, RegistryEntry>
   themes: Record<string, RegistryEntry>
@@ -126,26 +129,68 @@ async function catalogForSource(options: RegistrySourceOptions): Promise<Registr
 
 interface RegistryDatasetOptions extends RegistrySourceOptions {
   requireFiles: boolean
+  namedOnly?: boolean
   names?: readonly string[]
 }
 
 export async function loadRegistryDataset(options: RegistryDatasetOptions): Promise<RegistryDataset> {
   const config = options.config ?? await registryConfig(options)
   const source = options.registry?.trim() || config.registry
-  const qualified = options.names?.filter(name => name.startsWith('@')) ?? []
-  const plain = options.names?.filter(name => !name.startsWith('@'))
+  const direct = new Map<string, RegistryEntry>()
+  const addresses = new Map<string, string>()
+  const requestedNames: string[] = []
+  const qualified: string[] = []
+  const plain: string[] = []
+  const originals = new Set(options.names)
+  const pending = new Set(originals)
+  const configured = (name: string) => config.registryItems && Object.hasOwn(config.registryItems, name)
+    ? config.registryItems[name] : undefined
+  for (const input of pending) {
+    const explicit = originals.has(input) && !options.namedOnly && !configured(input) && isItemAddress(input)
+    const addressInput = explicit ? input : configured(input)
+    if (!addressInput) {
+      if (originals.has(input)) requestedNames.push(input)
+      if (input.startsWith('@')) qualified.push(input)
+      else plain.push(input)
+      continue
+    }
+    const { address, url } = itemAddress(addressInput, options.cwd ?? process.cwd())
+    const payload = await fetchRemoteRegistryEntriesWithRetry(url)
+    const name = normalizeString(payload[0]?.name)
+    if (payload.length !== 1 || !name || !isRegistryItemName(name) || (!explicit && name !== input)) {
+      throw new Error('Expected a single registry manifest with a matching name.')
+    }
+    const stored = addresses.get(name) ?? configured(name)
+    if (stored && stored !== address) throw new Error('Conflicting registry sources for ' + name + '.')
+    const result = await normalizeRemoteEntry(payload[0], { requireFiles: options.requireFiles, registryUrl: url })
+    if (!result) throw new Error('Invalid registry item ' + name + '.')
+    addresses.set(name, address)
+    direct.set(name, { ...result, source: address })
+    if (originals.has(input)) requestedNames.push(name)
+    for (const dependency of result.registryDependencies) {
+      if (!direct.has(dependency) && configured(dependency)) pending.add(dependency)
+    }
+  }
+  for (const item of direct.values()) {
+    for (const name of item.registryDependencies) {
+      if (direct.has(name)) continue
+      if (name.startsWith('@')) qualified.push(name)
+      else if (isRegistryItemName(name)) plain.push(name)
+      else throw new Error('Unknown registry dependency in ' + item.name + '.')
+    }
+  }
   let entries: RegistryEntry[] = []
   if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
     const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS)
     const items = await normalizeRemoteEntries(unwrapRemoteEntries(payload), { requireFiles: false, registryUrl: url })
     entries = items.map(item => ({ ...item, name: source + '/' + item.name }))
   } else if (source === 'builtin' || isBuiltinNamespace(source)) {
-    entries = [...builtinComponents, ...builtinExamples(options.requireFiles, plain), ...builtinBlocks, ...builtinThemes]
+    entries = [...builtinComponents, ...builtinExamples(options.requireFiles, options.names ? plain : undefined), ...builtinBlocks, ...builtinThemes]
     if (isBuiltinNamespace(source) && !options.requireFiles) {
       entries = entries.map(item => ({ ...item, name: source + '/' + item.name }))
     }
-  } else if (plain?.length || !qualified.length) {
-    entries = await fetchRemoteRegistryEntries(source, { ...options, names: plain })
+  } else if (plain.length || !options.names || !options.names.length) {
+    entries = await fetchRemoteRegistryEntries(source, { ...options, names: options.names ? plain : undefined })
     if (options.requireFiles) {
       for (const item of entries) {
         if (item.files.length || item.bundle) qualified.push(...item.registryDependencies.filter(name => name.startsWith('@')))
@@ -161,8 +206,12 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     const defaults = new Set(extra.map(entry => entry.name))
     entries = [...extra, ...entries.filter(item => item.files.length || !defaults.has(item.name))]
   }
+  if (direct.size) {
+    entries = [...entries.filter(item => !direct.has(item.name)), ...direct.values()]
+  }
   return {
     source,
+    ...(direct.size && { requestedNames, addresses }),
     components: toRegistryMap(entries.filter(entry => entry.type === 'ui-component')),
     blocks: toRegistryMap(entries.filter(entry => entry.type === 'block')),
     themes: toRegistryMap(entries.filter(entry => entry.type === 'theme')),

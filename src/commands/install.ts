@@ -1,6 +1,6 @@
 import colors from 'picocolors'
 
-import { ensureConfigFile, saveLock } from '../core/config'
+import { ensureConfigFile, saveLock, saveRegistryItems } from '../core/config'
 import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, runPackageManagerInstall } from '../core/project'
@@ -60,6 +60,9 @@ export async function installPlan(
     await upsertTextFile(projectRoot, stylesheet.relativePath, stylesheet.content)
   }
   if (!dryRun && lockChanged) {
+    if (registry.addresses) {
+      await saveRegistryItems(projectRoot, config, new Map([...registry.addresses].filter(([name]) => !skipped.includes(name))))
+    }
     await saveLock(projectRoot, lock)
   }
 

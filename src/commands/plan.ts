@@ -34,7 +34,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const projectRoot = await findProjectRoot(options.cwd ?? process.cwd())
   const config = projectConfig ?? await loadConfig(projectRoot)
   const source = { cwd: projectRoot, registry: config.registry, config }
-  const names = [...options.components]
+  let names = [...options.components]
   if (options.all) {
     const catalog = await loadRegistryCatalog(source)
     names.push(...catalog.filter(item => item.kind === 'component').map(item => item.name))
@@ -44,7 +44,8 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const requested = names.length ? names : [
     ...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes),
   ]
-  const registry = await loadRegistryDataset({ ...source, requireFiles: true, names: requested })
+  const registry = await loadRegistryDataset({ ...source, requireFiles: true, namedOnly: !names.length, names: requested })
+  if (names.length && registry.requestedNames) names = registry.requestedNames
   if (mode === 'blocks') {
     for (const name of names) {
       if (!Object.hasOwn(registry.blocks, name)) throw new Error(`Unknown registry block: ${name}`)

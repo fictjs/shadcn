@@ -1,8 +1,9 @@
 import { isBuiltinNamespace, registryConfigSchema } from '../../packages/registry/src/namespace'
+import { assertRegistryItems } from '../registry/addresses'
 import { validateDesign } from '../../packages/styles/src/design'
 import { componentStyles, isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
-import { exists, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
+import { exists, patchJsonc, readTextIfExists, upsertTextFile, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
 import type { FictcnConfig, FictcnLock } from './types'
 
 export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
@@ -47,6 +48,16 @@ export async function saveConfig(projectRoot: string, config: FictcnConfig): Pro
     ...config,
     aliases: sortRecord(config.aliases),
   })
+}
+
+export async function saveRegistryItems(root: string, config: FictcnConfig, addresses?: Map<string, string>) {
+  if (!addresses?.size) return
+  const entries = [...addresses].filter(([name, url]) => config.registryItems?.[name] !== url)
+  if (!entries.length) return
+  const current = await readTextIfExists(resolvePathWithinRoot(root, CONFIG_FILE))
+  let text = current ?? JSON.stringify(config, null, 2) + '\n'
+  for (const [name, url] of entries) text = patchJsonc(text, ['registryItems', name], url)
+  await upsertTextFile(root, CONFIG_FILE, text)
 }
 
 export async function loadLock(projectRoot: string): Promise<FictcnLock> {
@@ -105,6 +116,7 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
     'tailwindConfig',
     'registry',
     'registries',
+    'registryItems',
     'aliases',
   ])
 
@@ -140,6 +152,13 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
   validateProjectRelativePathField(value, 'tailwindConfig', errors)
   validateStringField(value, 'registry', errors, { required: mode === 'full', allowEmpty: false })
   validateRegistryField(value, errors)
+  if (value.registryItems !== undefined) {
+    try {
+      assertRegistryItems(value.registryItems)
+    } catch (error) {
+      errors.push((error as Error).message)
+    }
+  }
   if (value.registries !== undefined) {
     const result = registryConfigSchema.safeParse(value.registries)
     if (!result.success) {
