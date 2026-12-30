@@ -31,6 +31,21 @@ export type CalendarDayModifiers = ReturnType<typeof dayState> & {
   range_end: boolean
 }
 
+export type CalendarCellRenderProps = {
+  date: Date
+  defaultChildren: FictNode
+  formattedDate: string
+  isOutsideMonth: boolean
+  isOutsideVisibleRange: boolean
+  isDisabled: boolean
+  isUnavailable: boolean
+  isReadOnly: boolean
+  isToday: boolean
+  isSelected: boolean
+  isSelectionStart: boolean
+  isSelectionEnd: boolean
+}
+
 export type CalendarDayProps = Omit<ButtonProps, 'day' | 'onSelect'> & {
   day: Date | { date: Date; outside?: boolean }
   modifiers?: Partial<CalendarDayModifiers>
@@ -69,6 +84,7 @@ type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' |
     autoFocus?: boolean
     initialFocus?: boolean
     footer?: FictNode
+    renderCell?: (cell: CalendarCellRenderProps) => FictNode
     dayContent?: (date: Date, modifiers: CalendarDayModifiers) => FictNode
     components?: { DayButton?: (props: CalendarDayProps) => FictNode }
     classNames?: Partial<Record<CalendarSlot, string>>
@@ -227,7 +243,7 @@ function createCalendarScope(props: CalendarProps) {
     focusDay(root, dest)
   }
 
-  return { props, focus, system, locale, firstMonth, lastMonth, selection, count, month, setMonth, step, disabled, today, tabStop, choose, navigate }
+  return { props, focus, contains, system, locale, firstMonth, lastMonth, selection, count, month, setMonth, step, disabled, today, tabStop, choose, navigate }
 }
 
 function focusDay(root: HTMLElement | null, day: Date) {
@@ -257,7 +273,7 @@ export function Calendar(props: CalendarProps) {
     class: classProp, className = classProp, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, isDateUnavailable, allowsNonContiguousRanges, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
-    readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
+    readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, renderCell, formatters,
     components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, weeksInMonth, headerFormat, ref, ...rest
   } = props
   let root: HTMLDivElement | null = null
@@ -443,6 +459,20 @@ export function CalendarGrid(props: CalendarGridProps) {
     const matchers = context.props.modifiers && Object.entries(context.props.modifiers)
     const classes = context.props.modifiersClassNames && Object.entries(context.props.modifiersClassNames)
     const stylesByModifier = context.props.modifiersStyles && Object.entries(context.props.modifiersStyles)
+    const content = (day: Date, modifiers: CalendarDayModifiers) => {
+      const child = dayContent?.(day, modifiers)
+      const custom = context.props.renderCell
+      if (!custom) return child ?? formatters?.formatDay?.(day) ?? numeral.format(day)
+      const formattedDate = formatters?.formatDay?.(day) ?? numeral.format(day)
+      const defaultChildren = child ?? formattedDate
+      return custom({
+        date: day, defaultChildren, formattedDate,
+        isOutsideMonth: modifiers.outside, isOutsideVisibleRange: !context.contains(day),
+        isDisabled: modifiers.disabled, isUnavailable: modifiers.unavailable,
+        isReadOnly: !!context.props.readOnly, isToday: modifiers.today,
+        isSelected: modifiers.selected, isSelectionStart: modifiers.rangeStart, isSelectionEnd: modifiers.rangeEnd,
+      })
+    }
     const renderCell = (day: Date) => {
       const outside = day < month || day >= end
       if ((!visible && outside) || matchesDate(day, hidden)) {
@@ -498,7 +528,7 @@ export function CalendarGrid(props: CalendarGridProps) {
           onClick={click}
           onKeyDown={(event: KeyboardEvent) => context.navigate(event, day)}
         >
-          {dayContent?.(day, modifiers) ?? formatters?.formatDay?.(day) ?? numeral.format(day)}
+          {content(day, modifiers)}
         </CalendarDay>
       )
     }

@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/ui/range-calendar.tsx",
-      "content": "export { RangeCalendar, type RangeCalendarProps, type CalendarDateRange } from \"@/components/ui/calendar\"\n",
+      "content": "export { RangeCalendar, type RangeCalendarProps, type CalendarDateRange, type CalendarCellRenderProps } from \"@/components/ui/calendar\"\n",
       "type": "registry:ui"
     }
   ]

@@ -1,1 +1,1 @@
-export { RangeCalendar, type RangeCalendarProps, type CalendarDateRange } from '@/components/ui/calendar'
+export { RangeCalendar, type RangeCalendarProps, type CalendarDateRange, type CalendarCellRenderProps } from '@/components/ui/calendar'

@@ -134,3 +134,4 @@ export default function CalendarExample() {
 - `selectionMode="multiple"` is equivalent to `mode="multiple"`. With `value` and `onChange`, single dates clear to `null` and multiple selections clear to an empty array. `onValueChange` takes precedence if both callbacks are given.
 - `isDateUnavailable(day)` marks booked dates. They stay in the keyboard sequence and reject pointer and keyboard selection. Disabled dates are skipped.
 - Use `weeksInMonth={6}` for a stable grid or request a smaller minimum. The grid always shows the entire month. `fixedWeeks` takes precedence. `headerFormat` accepts `Intl.DateTimeFormat` options and applies month and year styles to dropdowns.
+- `renderCell` receives the local `date`, `formattedDate`, `defaultChildren`, selection and availability flags. Use `isOutsideMonth` to omit prices on adjacent days. Increase `[--cell-size:3rem]` for a second line.
