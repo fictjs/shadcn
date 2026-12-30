@@ -3,6 +3,7 @@ import preview03Source from '../../../templates/blocks/preview-03.tsx?raw'
 import preview02Source from '../../../templates/blocks/preview-02.tsx?raw'
 import previewSource from '../../../templates/blocks/preview.tsx?raw'
 import newComponents01Source from '../../../templates/blocks/new-components-01.tsx?raw'
+import dashboardData from '../../../templates/blocks/dashboard-01-data.ts?raw'
 import dashboard01Source from '../../../templates/blocks/dashboard-01.tsx?raw'
 import rtlData from '../../../templates/blocks/rtl-01-data.ts?raw'
 import rtl01Source from '../../../templates/blocks/rtl-01.tsx?raw'
@@ -29,7 +30,7 @@ export const showcaseBlocks = [
   exampleWithData('playground-01', 'Prompt playground with local presets, model settings and request previews', playground01Source, playgroundData, ['@fictjs/hooks@0.32.0']),
   blockSource('authentication-01', 'Responsive email and GitHub sign-in form with local loading states', authSource, ['@fictjs/id']),
   exampleWithData('rtl-01', 'Arabic and Hebrew components with localized fields, actions and overlays', rtl01Source, rtlData),
-  blockSource('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source),
+  exampleWithData('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source, dashboardData),
   blockSource('sera-01', 'Editorial dashboard with audience analytics, article editing and an illustrated media library', sera01Source),
   blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),
   blockSource('button-01', 'A centered gradient button', `import { Button } from '@/components/ui/button'

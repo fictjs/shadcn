@@ -3,23 +3,26 @@ import {
   createPaginatedRowModel, createSortedRowModel, filterFn_includesString, rowPaginationFeature,
   rowSelectionFeature, rowSortingFeature, tableFeatures,
 } from '@tanstack/table-core'
-import { untrack } from 'fict'
+import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ChartContainer, ChartLegend, ChartPlot } from '@/components/ui/chart'
+import { ChartContainer, ChartPlot } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerPortal, DrawerTitle } from '@/components/ui/drawer'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useIsMobile } from '@/lib/hooks/use-mobile'
 import { moveItem, useSortable } from '@/lib/hooks/use-sortable'
 import { FlexRender, useTable } from '@/lib/hooks/use-table'
 import {
@@ -30,21 +33,32 @@ import {
   ChevronRightIcon,
   GripVerticalIcon,
 } from '@/lib/example-icons'
+import { visitorChartData } from './dashboard-01-data'
 
-const visits = [
-  { label: 'Jan', desktop: 108, mobile: 89 }, { label: 'Feb', desktop: 252, mobile: 165 },
-  { label: 'Mar', desktop: 169, mobile: 218 }, { label: 'Apr', desktop: 308, mobile: 198 },
-  { label: 'May', desktop: 260, mobile: 234 }, { label: 'Jun', desktop: 392, mobile: 261 },
-]
+const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const visits = visitorChartData.map(row => ({ ...row, label: day.format(new Date(row.date)) }))
 const chart = {
-  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-  mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+  mobile: { label: 'Mobile', color: 'color-mix(in srgb, currentColor 80%, transparent)' },
+  desktop: { label: 'Desktop', color: 'currentColor' },
 }
+const periods = [
+  { value: '90d', label: 'Last 3 months' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: '7d', label: 'Last 7 days' },
+]
 
 function Analytics() {
-  const period = createSignal(6)
-  const visible = () => visits.slice(-period())
-  const total = () => visible().reduce((sum, row) => sum + row.desktop + row.mobile, 0)
+  const mobile = useIsMobile()
+  const period = createSignal('90d')
+  createEffect(() => {
+    if (mobile()) period('7d')
+  })
+  function changePeriod(range: string) {
+    if (range) period(range)
+  }
+  // Include both endpoints of the chosen range ending on June 30.
+  const visible = () => visits.slice(-(Number.parseInt(period(), 10) + 1))
+  const total = () => visible().reduce((sum, row) => sum + row.desktop + row.mobile, 0).toLocaleString('en-US')
   return (
     <div class="grid min-w-0 gap-4">
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -61,21 +75,27 @@ function Analytics() {
           </Card>
         ))}
       </div>
-      <Card>
+      <Card class="@container/card">
         <CardHeader class="flex flex-wrap justify-between gap-3">
           <div>
-            <CardTitle>Visitors</CardTitle>
-            <CardDescription>{total()} visits in the last {period()} months</CardDescription>
+            <CardTitle>Total Visitors</CardTitle>
+            <CardDescription>{total()} visits · {periods.find(item => item.value === period())?.label}</CardDescription>
           </div>
-          <NativeSelect aria-label="Chart period" value={period()} onChange={event => period(Number(event.currentTarget.value))}>
-            <NativeSelectOption value="6">Last 6 months</NativeSelectOption>
-            <NativeSelectOption value="3">Last 3 months</NativeSelectOption>
-          </NativeSelect>
+          <ToggleGroup type="single" aria-label="Chart period" variant="outline" spacing={0}
+            class="hidden @[767px]/card:flex" value={period} onValueChange={changePeriod}>
+            {periods.map(item => <ToggleGroupItem key={item.value} value={item.value}>{item.label}</ToggleGroupItem>)}
+          </ToggleGroup>
+          <Select value={period} onValueChange={changePeriod}>
+            <SelectTrigger aria-label="Chart period" class="w-40 @[767px]/card:hidden" size="sm"><SelectValue /></SelectTrigger>
+            <SelectContent align="end">
+              {periods.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
         </CardHeader>
-        <CardContent class="py-4">
+        <CardContent class="px-2 pt-4 sm:px-6">
           <ChartContainer class="border-0 p-0" config={chart}>
-            <ChartPlot type="area" label="Visitors by device" data={visible} gradient stacked tooltip />
-            <ChartLegend />
+            <ChartPlot type="area" label="Visitors by device" class="text-primary" width={mobile() ? 340 : 800} height={250}
+              data={visible} axes="x" curve="natural" gradient stacked tooltip />
           </ChartContainer>
         </CardContent>
       </Card>
