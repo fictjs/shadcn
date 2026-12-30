@@ -9,7 +9,9 @@ import type { FictcnConfig, FictcnLock } from './types'
 export async function getPackageJsonRegistries(projectRoot: string): Promise<RegistryConfig> {
   const file = resolvePathWithinRoot(projectRoot, 'package.json')
   if (!(await exists(file))) return {}
-  const pkg = await readJsoncFile<unknown>(file)
+  // A partially scaffolded package can still use fictcn.json and the CJS
+  // fallback in init. Validate any declared registry map separately below.
+  const pkg = await readJsoncFile<unknown>(file).catch(() => null)
   if (!isPlainObject(pkg) || pkg.registries === undefined) return {}
   const errors = validateConfig({ registries: pkg.registries }, 'partial')
   if (errors.length) throw createConfigValidationError(file, errors)
