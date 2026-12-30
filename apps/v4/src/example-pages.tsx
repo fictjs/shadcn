@@ -57,7 +57,7 @@ import {
 } from "./example-icons"
 import { playgroundModels, playgroundPresets, playgroundSliders } from "../../../templates/blocks/playground-01-data"
 import { naturalControlPoints } from "../../../packages/charts/src/curves"
-import { dashboardTableRows, taskRows, visitorChartData } from "./example-data"
+import { dashboardStats, dashboardTableRows, taskRows, visitorChartData } from "./example-data"
 import { withSiteBasePath } from "./site-path"
 
 interface LiveExamplePageProps {
@@ -68,37 +68,6 @@ type DashboardRange = "90d" | "30d" | "7d"
 type DashboardView = "outline" | "past-performance" | "key-personnel" | "focus-documents"
 type DashboardPageSize = 10 | 20 | 30 | 40 | 50
 type DirectionMode = "rtl" | "ltr"
-
-const dashboardStats = [
-  {
-    label: "Total Revenue",
-    value: "$1,250.00",
-    delta: "+12.5%",
-    trend: "Trending up this month",
-    detail: "Visitors for the last 6 months",
-  },
-  {
-    label: "New Customers",
-    value: "1,234",
-    delta: "-20%",
-    trend: "Down 20% this period",
-    detail: "Acquisition needs attention",
-  },
-  {
-    label: "Active Accounts",
-    value: "45,678",
-    delta: "+12.5%",
-    trend: "Strong user retention",
-    detail: "Engagement exceed targets",
-  },
-  {
-    label: "Growth Rate",
-    value: "4.5%",
-    delta: "+4.5%",
-    trend: "Steady performance increase",
-    detail: "Meets growth projections",
-  },
-] as const
 
 const DASHBOARD_PAGE_SIZE = 10
 const TASKS_PAGE_SIZE = 25

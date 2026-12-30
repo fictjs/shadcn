@@ -18,7 +18,7 @@ export interface DashboardTableRow {
 
 export { taskRows, type TaskRow } from "../../../templates/blocks/tasks-01-data"
 
-export { visitorChartData, type VisitorPoint } from "../../../templates/blocks/dashboard-01-data"
+export { dashboardStats, visitorChartData, type VisitorPoint } from "../../../templates/blocks/dashboard-01-data"
 
 export const dashboardTableRows: DashboardTableRow[] = [
   { id: 1, header: "Cover page", type: "Cover page", status: "In Process", target: "18", limit: "5", reviewer: "Eddie Lake" },

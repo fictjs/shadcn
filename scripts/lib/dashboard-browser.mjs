@@ -6,6 +6,14 @@ export async function checkDashboard(page, mount, example) {
   const rows = page.locator('tbody tr')
   await expect(page.locator('button button')).toHaveCount(0)
   await expect(rows).toHaveCount(5)
+  const metrics = page.getByRole('region', { name: 'Key metrics' })
+  await expect(metrics.locator('[data-slot=card-description]')).toHaveText([
+    'Total Revenue', 'New Customers', 'Active Accounts', 'Growth Rate',
+  ])
+  await expect(metrics.getByRole('heading')).toHaveText(['$1,250.00', '1,234', '45,678', '4.5%'])
+  await expect(metrics.locator('[data-slot=badge]')).toHaveText(['+12.5%', '-20%', '+12.5%', '+4.5%'])
+  await expect(metrics.locator('[data-icon-name=TrendingDownIcon]')).toHaveCount(2)
+  await expect(metrics.locator('[data-slot=card-footer]').nth(1)).toContainText('Acquisition needs attention')
   const plot = page.locator('[data-chart-type=area]')
   const points = plot.locator('[data-chart-point]')
   const height = () => plot.evaluate(svg => Math.round(svg.getBoundingClientRect().height))

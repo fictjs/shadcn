@@ -7,7 +7,7 @@ import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartPlot } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerPortal, DrawerTitle } from '@/components/ui/drawer'
@@ -32,8 +32,10 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   GripVerticalIcon,
+  TrendingDownIcon,
+  TrendingUpIcon,
 } from '@/lib/example-icons'
-import { visitorChartData } from './dashboard-01-data'
+import { dashboardStats, visitorChartData } from './dashboard-01-data'
 
 const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 const visits = visitorChartData.map(row => ({ ...row, label: day.format(new Date(row.date)) }))
@@ -61,20 +63,26 @@ function Analytics() {
   const total = () => visible().reduce((sum, row) => sum + row.desktop + row.mobile, 0).toLocaleString('en-US')
   return (
     <div class="grid min-w-0 gap-4">
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[
-          ['Total revenue', '$12,480', '+12.5%'], ['New customers', '1,234', '+8.2%'],
-          ['Active accounts', '4,970', '+4.1%'], ['Retention', '94%', '−0.3%'],
-        ].map(metric => (
-          <Card key={metric[0]} class="bg-linear-to-b from-card to-muted/40">
-            <CardHeader><CardDescription>{metric[0]}</CardDescription></CardHeader>
-            <CardContent class="flex items-center justify-between gap-3 py-4">
-              <strong class="text-2xl tracking-tight tabular-nums">{metric[1]}</strong>
-              <Badge variant="outline">{metric[2]}</Badge>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <section aria-label="Key metrics" class="grid gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+        {dashboardStats.map(metric => {
+          const Trend = metric.delta.startsWith('-') ? TrendingDownIcon : TrendingUpIcon
+          return (
+            <Card key={metric.label} class="@container/card bg-linear-to-t from-primary/5 to-card shadow-xs">
+              <CardHeader>
+                <CardDescription>{metric.label}</CardDescription>
+                <CardTitle class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">{metric.value}</CardTitle>
+                <CardAction>
+                  <Badge variant="outline"><Trend class="size-3" />{metric.delta}</Badge>
+                </CardAction>
+              </CardHeader>
+              <CardFooter class="flex-col items-start gap-1.5 text-sm">
+                <div class="flex items-center gap-2 font-medium">{metric.trend} <Trend class="size-4 shrink-0" /></div>
+                <div class="text-muted-foreground">{metric.detail}</div>
+              </CardFooter>
+            </Card>
+          )
+        })}
+      </section>
       <Card class="@container/card">
         <CardHeader class="flex flex-wrap justify-between gap-3">
           <div>
@@ -301,7 +309,7 @@ export function Dashboard01Block() {
       </Sidebar>
       <SidebarInset>
         <header class="flex h-14 items-center gap-3 border-b px-4"><SidebarTrigger /><h1>{section()}</h1></header>
-        <div class="grid gap-6 p-4 lg:p-6">
+        <div class="@container/main grid min-w-0 grid-cols-1 gap-6 p-4 lg:p-6">
           <div hidden={section() === 'Reports'} class="min-w-0"><Analytics /></div>
           <div hidden={section() === 'Analytics'} class="min-w-0"><Reports /></div>
         </div>
