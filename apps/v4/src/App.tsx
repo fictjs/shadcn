@@ -4924,7 +4924,7 @@ function DocChartPreview(props: { name: string }) {
     he: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני"],
   }
   const chart = <div class={`doc-chart${isRtl ? " is-rtl" : ""}`} data-chart data-doc-chart dir={isRtl ? "rtl" : "ltr"} data-doc-rtl-direction={isRtl ? "true" : undefined}>
-    <svg viewBox={`0 0 ${isDemo ? 590 : isRtl ? 558 : 509} ${isDemo ? 250 : isRtl ? 314 : 286}`} role="img"
+    <svg viewBox={`0 0 ${isDemo ? 590 : isRtl ? 558 : 509} ${isDemo ? 250 : isRtl ? 314 : 286}`} role="group"
       aria-label={isRtl ? "الزيارات الشهرية" : "Desktop and mobile visitors"}
       data-doc-rtl-label={isRtl ? "true" : undefined} data-label-ar="الزيارات الشهرية" data-label-he="ביקורים חודשיים" data-label-en="Monthly visits">
       <g class="doc-chart-grid">{showGrid ? (isDemo ? [0, 55, 110, 165, 220].map((y) => <line key={y} x1="12" x2="578" y1={y} y2={y}></line>) : gridLines.map((y) => <line key={y} x1="5" x2={gridEnd} y1={y} y2={y}></line>)) : null}</g>
@@ -4933,7 +4933,13 @@ function DocChartPreview(props: { name: string }) {
         const desktopHeight = isDemo ? pair[0] * 0.3666 : pair[0] * barScale
         const mobileHeight = isDemo ? pair[1] * 0.3666 : pair[1] * barScale
         const shift = (bars.length - 1 - 2 * index) * barStep
-        return <g key={index} data-doc-chart-bar data-label={isDemo ? `Apr ${index + 1}` : months.en[index]}
+        const label = isDemo ? `Apr ${index + 1}` : months.en[index]
+        const english = `${label}, Desktop ${pair[0]}` + (isDemo ? "" : `, Mobile ${pair[1]}`)
+        const arabic = isRtl ? `${months.ar[index]}, سطح المكتب ${pair[0]}, الجوال ${pair[1]}` : undefined
+        const hebrew = isRtl ? `${months.he[index]}, מחשב ${pair[0]}, נייד ${pair[1]}` : undefined
+        return <g key={index} data-doc-chart-bar data-label={label} role="img" tabIndex={index === 0 ? 0 : -1}
+          aria-label={arabic ?? english} data-doc-rtl-label={isRtl ? "true" : undefined}
+          data-label-ar={arabic} data-label-he={hebrew} data-label-en={isRtl ? english : undefined}
           style={isRtl ? `--doc-chart-shift:${shift}px` : undefined}
           data-month-ar={isRtl ? months.ar[index] : undefined} data-month-he={isRtl ? months.he[index] : undefined}
           data-desktop={pair[0]} data-mobile={pair[1]}>

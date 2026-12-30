@@ -1418,6 +1418,7 @@ test.describe("Fict shadcn website", () => {
     await expect(charts.nth(0)).toHaveCSS("height", "250px")
     await expect(charts.nth(0).locator("[data-doc-chart-bar]")).toHaveCount(30)
     const firstBar = charts.nth(0).locator("[data-doc-chart-bar]").first()
+    await expect(firstBar).toHaveAccessibleName("Apr 1, Desktop 222")
     await firstBar.hover()
     await expect(charts.nth(0).getByRole("tooltip")).toContainText("Apr 1")
     const seriesTooltip = charts.nth(0).getByRole("tooltip")
@@ -1429,6 +1430,24 @@ test.describe("Fict shadcn website", () => {
     await expect(seriesTooltip).toBeHidden()
     await firstBar.hover()
     await expect(seriesTooltip.locator("span")).toHaveText(["Mobile150"])
+    const lastBar = charts.nth(0).locator("[data-doc-chart-bar]").last()
+    await demo.getByRole("button", { name: /Mobile/ }).press("Tab")
+    await expect(firstBar).toBeFocused()
+    await expect(firstBar).toHaveAccessibleName("Apr 1, Mobile 150")
+    await firstBar.press("End")
+    await expect(lastBar).toBeFocused()
+    await expect(lastBar).toHaveAccessibleName("Apr 30, Mobile 380")
+    await expect(seriesTooltip.locator("span")).toHaveText(["Mobile380"])
+    await page.keyboard.press("Shift+Tab")
+    await expect(seriesTooltip).toBeHidden()
+    await expect(demo.getByRole("button", { name: /Mobile/ })).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(lastBar).toBeFocused()
+    await lastBar.press("Home")
+    await expect(firstBar).toBeFocused()
+    await expect(firstBar).toHaveCSS("outline-style", "solid")
+    await firstBar.press("Escape")
+    await expect(seriesTooltip).toBeHidden()
 
     for (let index = 1; index <= 5; index += 1) {
       await expect(charts.nth(index)).toHaveCSS("width", "509px")
@@ -1458,6 +1477,15 @@ test.describe("Fict shadcn website", () => {
       const tooltip = monthly.getByRole("tooltip")
       await expect(tooltip.locator("strong")).toHaveText(month)
       await expect(tooltip.locator("span").first()).toHaveText(series + (reversed ? "214" : "186"))
+      const right = reversed ? january : june
+      await right.press("ArrowRight")
+      await expect(left).toBeFocused()
+      await expect(left).toHaveAccessibleName(new RegExp(`^${month}, ${series} ${reversed ? 214 : 186},`))
+      await expect(tooltip.locator("strong")).toHaveText(month)
+      await left.press("ArrowLeft")
+      await expect(right).toBeFocused()
+      await right.press("Escape")
+      await expect(tooltip).toBeHidden()
     }
 
     const expectedSources = [

@@ -3913,6 +3913,7 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-chart-bars .is-mobile,
 .doc-chart-legend i.is-mobile { fill: #60a5fa; background: #60a5fa; }
 .doc-chart-bars g:hover rect { opacity: 0.75; }
+.doc-chart-bars g:focus-visible { outline: 2px solid var(--foreground); outline-offset: 1px; }
 .doc-chart-axis text { fill: var(--muted-foreground); font-size: 12px; }
 .doc-chart-legend { position: absolute; inset-inline: 0; bottom: 5px; display: flex; justify-content: center; gap: 1.25rem; font-size: 0.875rem; }
 .doc-chart-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }

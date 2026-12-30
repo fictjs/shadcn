@@ -1866,18 +1866,30 @@ function wireDocCarousels(): void {
 }
 
 function wireDocCharts(): void {
-  const hide = (chart: HTMLElement): void => {
-    const tooltip = chart.querySelector<HTMLElement>(".doc-chart-hover")
+  let current: SVGGElement | null = null
+  function hide() {
+    const tooltip = current?.closest("[data-doc-chart]")?.querySelector<HTMLElement>(".doc-chart-hover")
     if (tooltip) tooltip.hidden = true
+    current = null
   }
 
-  document.addEventListener("pointerover", (event) => {
-    const target = event.target
-    if (!(target instanceof Element)) return
-    const bar = target.closest<SVGGElement>("[data-doc-chart-bar]")
-    const chart = bar?.closest<HTMLElement>("[data-doc-chart]")
+  function position(bar: SVGGElement, tooltip: HTMLElement) {
+    const rect = bar.getBoundingClientRect()
+    tooltip.hidden = rect.bottom <= 0 || rect.top >= window.innerHeight
+    if (tooltip.hidden) return
+    const margin = 8
+    const left = rect.left + rect.width / 2 + 10
+    const top = rect.top + 10
+    tooltip.style.left = `${Math.max(margin, Math.min(left, window.innerWidth - tooltip.offsetWidth - margin))}px`
+    tooltip.style.top = `${Math.max(margin, Math.min(top, window.innerHeight - tooltip.offsetHeight - margin))}px`
+  }
+
+  function show(bar: SVGGElement) {
+    hide()
+    const chart = bar.closest<HTMLElement>("[data-doc-chart]")
     const tooltip = chart?.querySelector<HTMLElement>(".doc-chart-hover")
-    if (!bar || !chart || !tooltip) return
+    if (!chart || !tooltip) return
+    current = bar
     const desktop = bar.dataset.desktop ?? "0"
     const mobile = bar.dataset.mobile ?? "0"
     tooltip.replaceChildren()
@@ -1898,22 +1910,56 @@ function wireDocCharts(): void {
       ?.querySelector<HTMLButtonElement>('[data-doc-chart-series][aria-pressed="true"]')?.dataset.docChartSeries
     if (active !== "mobile") addRow("Desktop", desktop)
     if (active !== "desktop") addRow("Mobile", mobile)
-    const rect = bar.getBoundingClientRect()
-    tooltip.hidden = false
-    const margin = 8
-    const left = rect.left + rect.width / 2 + 10
-    const top = rect.top + 10
-    tooltip.style.left = `${Math.max(margin, Math.min(left, window.innerWidth - tooltip.offsetWidth - margin))}px`
-    tooltip.style.top = `${Math.max(margin, Math.min(top, window.innerHeight - tooltip.offsetHeight - margin))}px`
+    position(bar, tooltip)
+  }
+
+  // Scrolling a focused group into view can fire pointerover on another bar.
+  // Only transfer to the pointer when the user moves or presses it.
+  const pointTo = (event: PointerEvent) => {
+    if (!(event.target instanceof SVGElement)) return
+    const bar = event.target.closest<SVGGElement>("[data-doc-chart-bar]")
+    if (bar && bar !== current) show(bar)
+  }
+  document.addEventListener("pointermove", pointTo)
+  document.addEventListener("pointerdown", pointTo)
+  document.addEventListener("focusin", (event) => {
+    const bar = event.target
+    if (!(bar instanceof SVGGElement) || !bar.hasAttribute("data-doc-chart-bar")) return
+    const previous = bar.parentElement?.querySelector<SVGGElement>('[data-doc-chart-bar][tabindex="0"]')
+    if (previous) previous.tabIndex = -1
+    bar.tabIndex = 0
+    show(bar)
+  })
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && current) hide()
+    const bar = event.target
+    if (!(bar instanceof SVGGElement) || !bar.hasAttribute("data-doc-chart-bar")) return
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
+    const bars = Array.from(bar.parentElement!.querySelectorAll<SVGGElement>("[data-doc-chart-bar]"))
+    const reversed = bar.closest("[data-doc-chart]")?.getAttribute("dir") === "rtl"
+    const step = (event.key === "ArrowRight") !== reversed ? 1 : -1
+    const next = event.key === "Home" ? 0 : event.key === "End" ? bars.length - 1
+      : (bars.indexOf(bar) + step + bars.length) % bars.length
+    event.preventDefault()
+    bars[next]?.focus()
+  })
+  document.addEventListener("focusout", (event) => {
+    if (event.target === current) hide()
   })
 
   document.addEventListener("pointerout", (event) => {
-    const target = event.target
-    if (!(target instanceof Element)) return
-    const chart = target.closest<HTMLElement>("[data-doc-chart]")
-    const related = event.relatedTarget
-    if (chart && (!(related instanceof Node) || !chart.contains(related))) hide(chart)
+    if (!current || document.activeElement === current) return
+    const chart = current.closest("[data-doc-chart]")
+    if (!chart || !(event.target instanceof Node) || !chart.contains(event.target)) return
+    if (!(event.relatedTarget instanceof Node) || !chart.contains(event.relatedTarget)) hide()
   })
+
+  document.addEventListener("scroll", () => {
+    if (!current) return
+    const tooltip = current.closest("[data-doc-chart]")?.querySelector<HTMLElement>(".doc-chart-hover")
+    if (tooltip && (document.activeElement === current || current.matches(":hover"))) position(current, tooltip)
+    else hide()
+  }, true)
 
   document.addEventListener("click", (event) => {
     const target = event.target
@@ -1921,10 +1967,12 @@ function wireDocCharts(): void {
     const series = target.closest<HTMLButtonElement>("[data-doc-chart-series]")
     const card = series?.closest<HTMLElement>(".doc-chart-demo-card")
     if (!series || !card) return
-    hide(card)
+    hide()
     const key = series.dataset.docChartSeries === "mobile" ? "Mobile" : "Desktop"
     card.querySelectorAll<HTMLButtonElement>("[data-doc-chart-series]").forEach((button) => button.setAttribute("aria-pressed", button === series ? "true" : "false"))
     card.querySelectorAll<SVGRectElement>("[data-doc-chart-value-desktop]").forEach((bar) => {
+      const point = bar.closest<SVGGElement>("[data-doc-chart-bar]")
+      if (point) point.setAttribute("aria-label", `${point.dataset.label}, ${key} ${key === "Mobile" ? point.dataset.mobile : point.dataset.desktop}`)
       const height = Number(bar.dataset[`docChartValue${key}`])
       bar.setAttribute("height", String(height))
       bar.setAttribute("y", String(220 - height))
