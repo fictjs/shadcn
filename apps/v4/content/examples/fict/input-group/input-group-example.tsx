@@ -334,23 +334,23 @@ function InputGroupWithTooltip({
         <Field>
           <FieldLabel for="input-secure-19">Popover</FieldLabel>
           <InputGroup>
-            <Popover>
-              <PopoverTrigger asChild>
-                <InputGroupAddon>
+            <InputGroupAddon>
+              <Popover>
+                <PopoverTrigger asChild>
                   <InputGroupButton variant="secondary" size="icon-xs" aria-label="Connection security">
                     <RegistryInfoIcon />
                   </InputGroupButton>
-                </InputGroupAddon>
-              </PopoverTrigger>
-              <PopoverContent align="start">
-                <PopoverHeader>
-                  <PopoverTitle>Your connection is not secure.</PopoverTitle>
-                  <PopoverDescription>
-                    You should not enter any sensitive information on this site.
-                  </PopoverDescription>
-                </PopoverHeader>
-              </PopoverContent>
-            </Popover>
+                </PopoverTrigger>
+                <PopoverContent align="start">
+                  <PopoverHeader>
+                    <PopoverTitle>Your connection is not secure.</PopoverTitle>
+                    <PopoverDescription>
+                      You should not enter any sensitive information on this site.
+                    </PopoverDescription>
+                  </PopoverHeader>
+                </PopoverContent>
+              </Popover>
+            </InputGroupAddon>
             <InputGroupAddon class="pl-1 text-muted-foreground">https://</InputGroupAddon>
             <InputGroupInput id="input-secure-19" />
             <InputGroupAddon align="inline-end">
