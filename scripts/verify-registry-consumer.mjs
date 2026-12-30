@@ -187,14 +187,19 @@ async function prepareConsumer() {
     const styleMap = utils.createStyleMap('.wrapper .cn-card { @apply flex; }')
     assert.equal(utils.transformStyle('<div class="cn-card" />', { styleMap }), '<div class="flex" />')
   }
+  const catalog = JSON.parse(readFileSync(path.join(root, 'apps/v4/public/r/icons/index.json'), 'utf8'))
   const icons = await import('@fictjs/shadcn/icons')
   assert.deepEqual(icons.iconLibraries, require('@fictjs/shadcn-icons/templates').iconLibraries)
   for (const { name: library, import: template } of Object.values(icons.iconLibraries)) {
     const entry = require('@fictjs/shadcn/icons').getIconModuleSpecifier(template)
     assert.equal(entry, '@fictjs/shadcn-icons/' + library)
     for (const mod of [require(entry), await import(entry)]) {
-      const svg = renderToString(() => mod.CheckIcon({}))
-      assert.ok(svg.includes('<path') && svg.includes('data-icon-library="' + library + '"'))
+      for (const [name, providers] of Object.entries(catalog)) {
+        const svg = renderToString(() => mod[name]({ title: name }))
+        assert.match(svg, /<(path|circle|rect|line|ellipse|polyline|polygon)\b/)
+        assert.ok(svg.includes('data-icon-library="' + library + '"'))
+        assert.ok(svg.includes('data-icon-name="' + providers[library] + '"'))
+      }
     }
   }
   const transformEntry = '@fictjs/shadcn-registry/transform'

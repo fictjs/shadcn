@@ -148,7 +148,8 @@ writeJson('registries-legacy', Object.fromEntries(directory.map(({ name, url }) 
 writeJson('config', configJsonSchema.parse({
   presets: Object.entries(defaultPresets).map(([name, preset]) => ({ name, base: 'fict', ...preset })),
 }))
-writeJson('icons/index', iconsSchema.parse(JSON.parse(fs.readFileSync(path.join(rootDir, 'packages/icons/src/glyph-names.json'), 'utf8'))))
+const iconNames = name => JSON.parse(fs.readFileSync(path.join(rootDir, 'packages/icons/src/' + name + '-names.json'), 'utf8'))
+writeJson('icons/index', iconsSchema.parse({ ...iconNames('glyph'), ...iconNames('catalog') }))
 
 // Expose the schemas of this CLI build. Include fragments and full catalogs
 // both validate, while a root with neither items nor include is invalid.
