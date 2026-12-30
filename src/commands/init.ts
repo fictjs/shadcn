@@ -54,7 +54,7 @@ async function initialize(options: InitOptions) {
   const components = [...(options.components ?? [])]
   if (options.reinstall) {
     const lock = await loadLock(projectRoot)
-    components.push(...Object.keys(lock.components))
+    components.push(...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes))
   }
   const add = { cwd: projectRoot, components, dryRun, silent: options.silent, skipInstall: options.skipInstall }
   const plan = components.length ? await planInstallation(add, 'all', config) : null

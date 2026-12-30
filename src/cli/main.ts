@@ -100,7 +100,7 @@ export async function main(argv: string[]): Promise<void> {
     .option('--no-monorepo', 'Create a single app (the default)')
     .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
     .addOption(new Option('-b, --base <name>', 'Fict component primitives').choices(['radix']))
-    .option('--reinstall', 'Restore components recorded in the lockfile without replacing local edits')
+    .option('--reinstall', 'Restore items recorded in the lockfile without replacing local edits')
     .option('--no-reinstall', 'Skip restoring installed components')
     .option('-y, --yes', 'Run non-interactively (the default)')
     .option('-s, --silent', 'Suppress installation output')
