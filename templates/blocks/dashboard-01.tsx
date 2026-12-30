@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/sidebar'
 import { Toaster, useSonner } from '@/components/ui/sonner'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useIsMobile } from '@/lib/hooks/use-mobile'
 import { moveItem, useSortable } from '@/lib/hooks/use-sortable'
@@ -36,6 +37,7 @@ import {
   ChevronRightIcon,
   ChevronsLeftIcon,
   ChevronsRightIcon,
+  Columns3Icon,
   GripVerticalIcon,
   LoaderIcon,
   TrendingDownIcon,
@@ -262,11 +264,19 @@ function ReportForm(props: { report: Report | null; save: (event: SubmitEvent) =
   )
 }
 
+const reportViews = [
+  { value: 'outline', label: 'Outline' },
+  { value: 'past-performance', label: 'Past Performance', count: 3 },
+  { value: 'key-personnel', label: 'Key Personnel', count: 2 },
+  { value: 'focus-documents', label: 'Focus Documents' },
+]
+
 const noReports = () => 'No results'
 
 function Reports() {
   const mobile = useIsMobile()
   const data = createSignal(initial)
+  const view = createSignal('outline')
   const editing = createSignal<Report | null>(null)
   const open = () => editing() !== null
   const { toast } = useSonner()
@@ -335,88 +345,112 @@ function Reports() {
   }
   return (
     <section ref={node => { root = node }} class="grid min-w-0 grid-cols-1 gap-4" aria-label="Report sections">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
-          onInput={event => { table.getColumn('header')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild><Button variant="outline" size="sm">Columns</Button></DropdownMenuTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuContent align="end">
-              {table.getAllLeafColumns().filter(col => col.getCanHide()).map(col => (
-                <DropdownMenuCheckboxItem key={col.id} checked={col.getIsVisible()}
-                  onCheckedChange={value => col.toggleVisibility(value === true)}>
-                  {String(col.columnDef.header)}
-                </DropdownMenuCheckboxItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenuPortal>
-        </DropdownMenu>
-      </div>
-      <div class="min-w-0 overflow-hidden rounded-md border">
-        <Table aria-label="Sections" dragAndDropHooks={sortable}>
-          <TableHeader class="bg-muted">
-            <TableRow>
-              <TableHead class="w-10"><span class="sr-only">Reorder</span></TableHead>
-              <TableHead class="w-10">
-                <Checkbox aria-label="Select page" disabled={!rows().length} checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? 'indeterminate' : false)}
-                  onCheckedChange={value => table.toggleAllPageRowsSelected(value === true)} />
-              </TableHead>
-              {table.getVisibleLeafColumns().map(col => (
-                <TableHead key={col.id} isRowHeader={col.id === 'header'} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
-                  <Button variant="ghost" size="sm" onClick={() => col.toggleSorting()}>
-                    {String(col.columnDef.header)}
-                    {col.getIsSorted() === 'asc' ? <ArrowUpIcon size={16} /> : col.getIsSorted() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
-                  </Button>
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody renderEmptyState={noReports}>
-            {rows().map(row => {
-              const handle = sortable.handle(row.id)
-              return (
-                <TableRow key={row.id} value={row.original} data-state={row.getIsSelected() ? 'selected' : undefined}
-                  class="data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-inset data-[drop-target=true]:ring-ring">
-                  <TableCell>
-                    <button type="button" class="grid size-8 touch-none place-items-center rounded-md hover:bg-muted disabled:opacity-40"
-                      aria-label={'Move ' + row.original.header} aria-pressed={sortable.active() === row.id}
-                      disabled={sorted() || rows().length < 2} {...handle}><GripVerticalIcon class="pointer-events-none size-4" /></button>
-                  </TableCell>
-                  <TableCell>
-                    <Checkbox aria-label={'Select ' + row.original.header} checked={row.getIsSelected()}
-                      onCheckedChange={value => row.toggleSelected(value === true)} />
-                  </TableCell>
-                  {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}><FlexRender cell={cell} /></TableCell>
-                  ))}
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
-      </div>
-      <p class="text-xs text-muted-foreground">
-        {sorted() ? 'Clear column sorting to reorder.' : 'Drag a handle or press Space, use arrow keys, then press Space again.'}
-      </p>
-      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <output class="text-muted-foreground">{count()} of {table.getFilteredRowModel().rows.length} row(s) selected.</output>
-        <div class="flex flex-wrap items-center gap-2">
-          <span>Rows per page</span>
-          <Select value={pageSize} onValueChange={value => table.setPageSize(Number(value))}>
-            <SelectTrigger size="sm" class="w-20" aria-label="Rows per page"><SelectValue /></SelectTrigger>
-            <SelectContent side="top">
-              {[10, 20, 30, 40, 50].map(size => <SelectItem key={size} value={String(size)}>{size}</SelectItem>)}
+      <Tabs value={view} onValueChange={value => view(value)} class="min-w-0 gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <Select value={view} onValueChange={value => view(value)}>
+            <SelectTrigger aria-label="View" size="sm" class="w-44 @4xl/main:hidden"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {reportViews.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
             </SelectContent>
           </Select>
+          <TabsList aria-label="Report views" class="hidden @4xl/main:flex">
+            {reportViews.map(item => (
+              <TabsTrigger key={item.value} value={item.value}>
+                {item.label}
+                {item.count && <Badge variant="secondary" class="size-5 rounded-full px-1">{item.count}</Badge>}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild><Button variant="outline" size="sm"><Columns3Icon class="size-4" />Columns</Button></DropdownMenuTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuContent align="end">
+                {table.getAllLeafColumns().filter(col => col.getCanHide()).map(col => (
+                  <DropdownMenuCheckboxItem key={col.id} checked={col.getIsVisible()}
+                    onCheckedChange={value => col.toggleVisibility(value === true)}>
+                    {String(col.columnDef.header)}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenuPortal>
+          </DropdownMenu>
         </div>
-        <span class="tabular-nums">Page {table.state.pagination.pageIndex + 1} of {pageCount()}</span>
-        <div class="flex gap-2">
-          <Button aria-label="First page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsLeftIcon class="size-4 rtl:rotate-180" /></Button>
-          <Button aria-label="Previous page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeftIcon class="size-4 rtl:rotate-180" /></Button>
-          <Button aria-label="Next page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRightIcon class="size-4 rtl:rotate-180" /></Button>
-          <Button aria-label="Last page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsRightIcon class="size-4 rtl:rotate-180" /></Button>
-        </div>
-      </div>
+        <TabsContent value="outline" class="grid grid-cols-1 gap-4">
+          <Input type="search" class="max-w-xs" aria-label="Filter sections" placeholder="Find a section"
+            value={String(table.getColumn('header')?.getFilterValue() ?? '')}
+            onInput={event => { table.getColumn('header')?.setFilterValue(event.currentTarget.value); table.firstPage() }} />
+          <div class="min-w-0 overflow-hidden rounded-md border">
+            <Table aria-label="Sections" dragAndDropHooks={sortable}>
+              <TableHeader class="bg-muted">
+                <TableRow>
+                  <TableHead class="w-10"><span class="sr-only">Reorder</span></TableHead>
+                  <TableHead class="w-10">
+                    <Checkbox aria-label="Select page" disabled={!rows().length} checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? 'indeterminate' : false)}
+                      onCheckedChange={value => table.toggleAllPageRowsSelected(value === true)} />
+                  </TableHead>
+                  {table.getVisibleLeafColumns().map(col => (
+                    <TableHead key={col.id} isRowHeader={col.id === 'header'} aria-sort={col.getIsSorted() === 'asc' ? 'ascending' : col.getIsSorted() === 'desc' ? 'descending' : 'none'}>
+                      <Button variant="ghost" size="sm" onClick={() => col.toggleSorting()}>
+                        {String(col.columnDef.header)}
+                        {col.getIsSorted() === 'asc' ? <ArrowUpIcon size={16} /> : col.getIsSorted() ? <ArrowDownIcon size={16} /> : <ArrowUpDown size={16} />}
+                      </Button>
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody renderEmptyState={noReports}>
+                {rows().map(row => {
+                  const handle = sortable.handle(row.id)
+                  return (
+                    <TableRow key={row.id} value={row.original} data-state={row.getIsSelected() ? 'selected' : undefined}
+                      class="data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-inset data-[drop-target=true]:ring-ring">
+                      <TableCell>
+                        <button type="button" class="grid size-8 touch-none place-items-center rounded-md hover:bg-muted disabled:opacity-40"
+                          aria-label={'Move ' + row.original.header} aria-pressed={sortable.active() === row.id}
+                          disabled={sorted() || rows().length < 2} {...handle}><GripVerticalIcon class="pointer-events-none size-4" /></button>
+                      </TableCell>
+                      <TableCell>
+                        <Checkbox aria-label={'Select ' + row.original.header} checked={row.getIsSelected()}
+                          onCheckedChange={value => row.toggleSelected(value === true)} />
+                      </TableCell>
+                      {row.getVisibleCells().map(cell => (
+                        <TableCell key={cell.id}><FlexRender cell={cell} /></TableCell>
+                      ))}
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </div>
+          <p class="text-xs text-muted-foreground">
+            {sorted() ? 'Clear column sorting to reorder.' : 'Drag a handle or press Space, use arrow keys, then press Space again.'}
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <output class="text-muted-foreground">{count()} of {table.getFilteredRowModel().rows.length} row(s) selected.</output>
+            <div class="flex flex-wrap items-center gap-2">
+              <span>Rows per page</span>
+              <Select value={pageSize} onValueChange={value => table.setPageSize(Number(value))}>
+                <SelectTrigger size="sm" class="w-20" aria-label="Rows per page"><SelectValue /></SelectTrigger>
+                <SelectContent side="top">
+                  {[10, 20, 30, 40, 50].map(size => <SelectItem key={size} value={String(size)}>{size}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <span class="tabular-nums">Page {table.state.pagination.pageIndex + 1} of {pageCount()}</span>
+            <div class="flex gap-2">
+              <Button aria-label="First page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsLeftIcon class="size-4 rtl:rotate-180" /></Button>
+              <Button aria-label="Previous page" size="icon-sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeftIcon class="size-4 rtl:rotate-180" /></Button>
+              <Button aria-label="Next page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRightIcon class="size-4 rtl:rotate-180" /></Button>
+              <Button aria-label="Last page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsRightIcon class="size-4 rtl:rotate-180" /></Button>
+            </div>
+          </div>
+        </TabsContent>
+        {reportViews.slice(1).map(item => (
+          <TabsContent key={item.value} value={item.value}>
+            <div class="aspect-video w-full rounded-lg border border-dashed" aria-label={item.label} />
+          </TabsContent>
+        ))}
+      </Tabs>
       <Drawer direction={mobile() ? 'bottom' : 'right'} open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
         <DrawerPortal>
           <DrawerContent onCloseAutoFocus={restoreFocus}>
