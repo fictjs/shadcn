@@ -1,14 +1,17 @@
 import { createSignal } from 'fict/advanced'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
-  SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
+  SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { Toaster, toast } from '@/components/ui/sonner'
 import {
   ChartBarIcon, CircleHelpIcon, CirclePlusIcon, CommandIcon, DatabaseIcon, FileChartColumnIcon, FileIcon,
-  FolderIcon, LayoutDashboardIcon, ListIcon, MailIcon, SearchIcon, Settings2Icon, UsersIcon,
+  FolderIcon, LayoutDashboardIcon, ListIcon, MailIcon, MoreHorizontalIcon, SearchIcon, Settings2Icon, ShareIcon, Trash2Icon, UsersIcon,
 } from '@/lib/example-icons'
 import { Analytics } from './dashboard-01-analytics'
 import { Reports, type ReportControls } from './dashboard-01-reports'
@@ -29,17 +32,30 @@ const documents = [
 
 type Section = (typeof workspace)[number] | (typeof documents)[number]
 
-export function Dashboard01Block(props: { onAction?: (action: string) => void }) {
+export function Dashboard01Block(props: { onAction?: (action: string, document?: string) => void }) {
   const section = createSignal('Dashboard')
   const mobile = createSignal(false)
+  const hidden = createSignal<string[]>([])
+  const shortcuts = () => documents.filter(item => !hidden().includes(item.title))
+  let more: HTMLButtonElement | null = null
+  function showShortcut(title: string, visible: boolean) {
+    hidden(visible ? hidden().filter(name => name !== title) : [...hidden(), title])
+  }
+  function removeShortcut(title: string) {
+    showShortcut(title, false)
+    toast.info('Removed ' + title + ' from the sidebar', {
+      action: { label: 'Undo', onClick: () => showShortcut(title, true) },
+    })
+    requestAnimationFrame(() => more?.focus())
+  }
   let reports: ReportControls | undefined
   function connect(controls: ReportControls | undefined) {
     reports = controls
   }
-  function action(name: string) {
+  function action(name: string, document?: string) {
     mobile(false)
-    if (props.onAction) props.onAction(name)
-    else toast.info(name, { description: 'This service is unavailable in the local example.' })
+    if (props.onAction) props.onAction(name, document)
+    else toast.info(document ? name + ' ' + document : name, { description: 'This service is unavailable in the local example.' })
   }
   function navigate(item: Section) {
     if (item.title === 'Word Assistant') return action(item.title)
@@ -91,13 +107,43 @@ export function Dashboard01Block(props: { onAction?: (action: string) => void })
           <SidebarGroup>
             <SidebarGroupLabel>Documents</SidebarGroupLabel>
             <SidebarMenu>
-              {documents.map(item => (
+              {shortcuts().map(item => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton isActive={section() === item.title} onClick={() => navigate(item)}>
                     <item.icon class="size-4" /><span>{item.title}</span>
                   </SidebarMenuButton>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <SidebarMenuAction showOnHover aria-label={'More for ' + item.title}>
+                        <MoreHorizontalIcon class="size-4" />
+                      </SidebarMenuAction>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent side={mobile() ? 'bottom' : 'right'} align={mobile() ? 'end' : 'start'} class="w-36">
+                      <DropdownMenuItem onSelect={() => navigate(item)}><FolderIcon class="size-4" />Open</DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => action('Share', item.title)}><ShareIcon class="size-4" />Share</DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem variant="destructive" onSelect={() => removeShortcut(item.title)}>
+                        <Trash2Icon class="size-4" />Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </SidebarMenuItem>
               ))}
+              <SidebarMenuItem>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <SidebarMenuButton ref={node => { more = node }} class="text-sidebar-foreground/70">
+                      <MoreHorizontalIcon class="size-4" /><span>More</span>
+                    </SidebarMenuButton>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent side={mobile() ? 'bottom' : 'right'} align="end" aria-label="Document shortcuts">
+                    {documents.map(item => (
+                      <DropdownMenuCheckboxItem key={item.title} checked={!hidden().includes(item.title)}
+                        onCheckedChange={value => showShortcut(item.title, value === true)}>{item.title}</DropdownMenuCheckboxItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
           <SidebarGroup class="mt-auto">
