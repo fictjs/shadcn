@@ -3,16 +3,19 @@
   "name": "dropdown-menu-avatar",
   "type": "registry:example",
   "description": "Dropdown menu wrappers example for Fict",
-  "dependencies": [],
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
   "registryDependencies": [
     "avatar",
     "button",
-    "dropdown-menu"
+    "dropdown-menu",
+    "icon"
   ],
   "files": [
     {
       "path": "src/examples/dropdown-menu-avatar.tsx",
-      "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu'\n\nexport default function DropdownMenuAvatarExample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"ghost\" size=\"icon\" class=\"rounded-full\">\n          <Avatar>\n            <AvatarImage src=\"/avatars/shadcn.jpg\" alt=\"shadcn\" />\n            <AvatarFallback>LR</AvatarFallback>\n          </Avatar>\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            <span aria-hidden=\"true\">•</span>\n            Account\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            <span aria-hidden=\"true\">•</span>\n            Billing\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            <span aria-hidden=\"true\">•</span>\n            Notifications\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem>\n          <span aria-hidden=\"true\">•</span>\n          Sign Out\n        </DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+      "content": "import {\n  BadgeCheck as BadgeCheckIcon,\n  Bell as BellIcon,\n  CreditCard as CreditCardIcon,\n  LogOut as LogOutIcon,\n} from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu'\n\nexport default function DropdownMenuAvatarExample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"ghost\" size=\"icon\" class=\"rounded-full\">\n          <Avatar>\n            <AvatarImage src=\"/avatars/shadcn.jpg\" alt=\"shadcn\" />\n            <AvatarFallback>LR</AvatarFallback>\n          </Avatar>\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            <Icon icon={BadgeCheckIcon} />\n            Account\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            <Icon icon={CreditCardIcon} />\n            Billing\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            <Icon icon={BellIcon} />\n            Notifications\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem>\n          <Icon icon={LogOutIcon} />\n          Sign Out\n        </DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/dropdown-menu-avatar.tsx"
     }

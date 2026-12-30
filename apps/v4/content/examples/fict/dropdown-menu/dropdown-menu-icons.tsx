@@ -1,3 +1,10 @@
+import {
+  CreditCard as CreditCardIcon,
+  LogOut as LogOutIcon,
+  Settings as SettingsIcon,
+  User as UserIcon,
+} from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -15,20 +22,20 @@ export default function DropdownMenuIconsExample() {
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>
-          <span aria-hidden="true">•</span>
+          <Icon icon={UserIcon} />
           Profile
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <span aria-hidden="true">•</span>
+          <Icon icon={CreditCardIcon} />
           Billing
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <span aria-hidden="true">•</span>
+          <Icon icon={SettingsIcon} />
           Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          <span aria-hidden="true">•</span>
+          <Icon icon={LogOutIcon} />
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -1,3 +1,5 @@
+import { Pencil as PencilIcon, Share as ShareIcon, Trash as TrashIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -17,18 +19,18 @@ export default function DropdownMenuDestructiveExample() {
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={PencilIcon} />
             Edit
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={ShareIcon} />
             Share
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive">
-            <span aria-hidden="true">•</span>
+            <Icon icon={TrashIcon} />
             Delete
           </DropdownMenuItem>
         </DropdownMenuGroup>

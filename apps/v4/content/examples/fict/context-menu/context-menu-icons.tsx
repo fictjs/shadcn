@@ -1,4 +1,11 @@
 import {
+  ClipboardPaste as ClipboardPasteIcon,
+  Copy as CopyIcon,
+  Scissors as ScissorsIcon,
+  Trash as TrashIcon,
+} from 'lucide'
+import { Icon } from '@/components/ui/icon'
+import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuGroup,
@@ -17,22 +24,22 @@ export default function ContextMenuIconsExample() {
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={CopyIcon} />
             Copy
           </ContextMenuItem>
           <ContextMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={ScissorsIcon} />
             Cut
           </ContextMenuItem>
           <ContextMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={ClipboardPasteIcon} />
             Paste
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
-            <span aria-hidden="true">•</span>
+            <Icon icon={TrashIcon} />
             Delete
           </ContextMenuItem>
         </ContextMenuGroup>

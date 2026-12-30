@@ -3,14 +3,17 @@
   "name": "context-menu-destructive",
   "type": "registry:example",
   "description": "Context menu wrappers example for Fict",
-  "dependencies": [],
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
   "registryDependencies": [
-    "context-menu"
+    "context-menu",
+    "icon"
   ],
   "files": [
     {
       "path": "src/examples/context-menu-destructive.tsx",
-      "content": "import {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport default function ContextMenuDestructiveExample() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger class=\"flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm\">\n        <span class=\"hidden pointer-fine:inline-block\">Right click here</span>\n        <span class=\"hidden pointer-coarse:inline-block\">Long press here</span>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuItem>\n            <span aria-hidden=\"true\">•</span>\n            Edit\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <span aria-hidden=\"true\">•</span>\n            Share\n          </ContextMenuItem>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <ContextMenuGroup>\n          <ContextMenuItem variant=\"destructive\">\n            <span aria-hidden=\"true\">•</span>\n            Delete\n          </ContextMenuItem>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "content": "import { Pencil as PencilIcon, Share as ShareIcon, Trash as TrashIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport default function ContextMenuDestructiveExample() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger class=\"flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm\">\n        <span class=\"hidden pointer-fine:inline-block\">Right click here</span>\n        <span class=\"hidden pointer-coarse:inline-block\">Long press here</span>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuItem>\n            <Icon icon={PencilIcon} />\n            Edit\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <Icon icon={ShareIcon} />\n            Share\n          </ContextMenuItem>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <ContextMenuGroup>\n          <ContextMenuItem variant=\"destructive\">\n            <Icon icon={TrashIcon} />\n            Delete\n          </ContextMenuItem>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/context-menu-destructive.tsx"
     }

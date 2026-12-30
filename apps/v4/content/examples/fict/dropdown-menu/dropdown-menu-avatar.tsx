@@ -1,3 +1,10 @@
+import {
+  BadgeCheck as BadgeCheckIcon,
+  Bell as BellIcon,
+  CreditCard as CreditCardIcon,
+  LogOut as LogOutIcon,
+} from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -23,21 +30,21 @@ export default function DropdownMenuAvatarExample() {
       <DropdownMenuContent align="end">
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={BadgeCheckIcon} />
             Account
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={CreditCardIcon} />
             Billing
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <span aria-hidden="true">•</span>
+            <Icon icon={BellIcon} />
             Notifications
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <span aria-hidden="true">•</span>
+          <Icon icon={LogOutIcon} />
           Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
