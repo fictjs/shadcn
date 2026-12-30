@@ -1,3 +1,5 @@
+import { Loader as LoaderIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import {
   InputGroup,
   InputGroupAddon,
@@ -31,7 +33,7 @@ export default function InputGroupSpinnerExample() {
       <InputGroup>
         <InputGroupInput placeholder="Refreshing data..." />
         <InputGroupAddon>
-          <span aria-hidden="true">•</span>
+          <Icon icon={LoaderIcon} class="animate-spin" />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText class="text-muted-foreground">Please wait...</InputGroupText>

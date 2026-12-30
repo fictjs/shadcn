@@ -1,3 +1,5 @@
+import { Code as CodeIcon, Copy as CopyIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
 import {
   InputGroup,
@@ -30,10 +32,10 @@ export default function InputGroupBlockStartExample() {
             class="font-mono text-sm"
           />
           <InputGroupAddon align="block-start">
-            <span aria-hidden="true">•</span>
+            <Icon icon={CodeIcon} />
             <InputGroupText class="font-mono">script.js</InputGroupText>
             <InputGroupButton size="icon-xs" class="ml-auto">
-              <span aria-hidden="true">•</span>
+              <Icon icon={CopyIcon} />
               <span class="sr-only">Copy</span>
             </InputGroupButton>
           </InputGroupAddon>

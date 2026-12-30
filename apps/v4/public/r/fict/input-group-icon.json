@@ -3,14 +3,17 @@
   "name": "input-group-icon",
   "type": "registry:example",
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
-  "dependencies": [],
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
   "registryDependencies": [
+    "icon",
     "input-group"
   ],
   "files": [
     {
       "path": "src/examples/input-group-icon.tsx",
-      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\n\nexport default function InputGroupIconExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-6\">\n      <InputGroup>\n        <InputGroupInput placeholder=\"Search...\" />\n        <InputGroupAddon>\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput type=\"email\" placeholder=\"Enter your email\" />\n        <InputGroupAddon>\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Card number\" />\n        <InputGroupAddon>\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n        <InputGroupAddon align=\"inline-end\">\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Card number\" />\n        <InputGroupAddon align=\"inline-end\">\n          <span aria-hidden=\"true\">•</span>\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
+      "content": "import {\n  Check as CheckIcon,\n  CreditCard as CreditCardIcon,\n  Info as InfoIcon,\n  Mail as MailIcon,\n  Search as SearchIcon,\n  Star as StarIcon,\n} from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\n\nexport default function InputGroupIconExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-6\">\n      <InputGroup>\n        <InputGroupInput placeholder=\"Search...\" />\n        <InputGroupAddon>\n          <Icon icon={SearchIcon} />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput type=\"email\" placeholder=\"Enter your email\" />\n        <InputGroupAddon>\n          <Icon icon={MailIcon} />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Card number\" />\n        <InputGroupAddon>\n          <Icon icon={CreditCardIcon} />\n        </InputGroupAddon>\n        <InputGroupAddon align=\"inline-end\">\n          <Icon icon={CheckIcon} />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Card number\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Icon icon={StarIcon} />\n          <Icon icon={InfoIcon} />\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/input-group-icon.tsx"
     }

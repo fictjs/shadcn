@@ -1,4 +1,11 @@
 import {
+  Code as CodeIcon,
+  Copy as CopyIcon,
+  CornerDownLeft as CornerDownLeftIcon,
+  RefreshCw as RefreshCwIcon,
+} from 'lucide'
+import { Icon } from '@/components/ui/icon'
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
@@ -18,19 +25,19 @@ export default function InputGroupTextareaExample() {
         <InputGroupAddon align="block-end" class="border-t">
           <InputGroupText>Line 1, Column 1</InputGroupText>
           <InputGroupButton size="sm" class="ml-auto" variant="default">
-            Run <span aria-hidden="true">↵</span>
+            Run <Icon icon={CornerDownLeftIcon} />
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="block-start" class="border-b">
           <InputGroupText class="font-mono font-medium">
-            <span aria-hidden="true">JS</span>
+            <Icon icon={CodeIcon} />
             script.js
           </InputGroupText>
-          <InputGroupButton class="ml-auto" size="icon-xs">
-            <span aria-hidden="true">↻</span>
+          <InputGroupButton class="ml-auto" size="icon-xs" aria-label="Reset editor">
+            <Icon icon={RefreshCwIcon} />
           </InputGroupButton>
-          <InputGroupButton variant="ghost" size="icon-xs">
-            <span aria-hidden="true">□</span>
+          <InputGroupButton variant="ghost" size="icon-xs" aria-label="Copy code">
+            <Icon icon={CopyIcon} />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

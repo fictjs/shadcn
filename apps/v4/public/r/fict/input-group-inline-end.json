@@ -3,15 +3,18 @@
   "name": "input-group-inline-end",
   "type": "registry:example",
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
-  "dependencies": [],
+  "dependencies": [
+    "lucide@0.474.0"
+  ],
   "registryDependencies": [
     "field",
+    "icon",
     "input-group"
   ],
   "files": [
     {
       "path": "src/examples/input-group-inline-end.tsx",
-      "content": "import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\n\nexport default function InputGroupInlineEndExample() {\n  return (\n    <Field class=\"max-w-sm\">\n      <FieldLabel for=\"inline-end-input\">Input</FieldLabel>\n      <InputGroup>\n        <InputGroupInput id=\"inline-end-input\" type=\"password\" placeholder=\"Enter password\" />\n        <InputGroupAddon align=\"inline-end\">\n          <span aria-hidden=\"true\">•</span>\n        </InputGroupAddon>\n      </InputGroup>\n      <FieldDescription>Icon positioned at the end.</FieldDescription>\n    </Field>\n  )\n}\n",
+      "content": "import { EyeOff as EyeOffIcon } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Field, FieldDescription, FieldLabel } from '@/components/ui/field'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\n\nexport default function InputGroupInlineEndExample() {\n  return (\n    <Field class=\"max-w-sm\">\n      <FieldLabel for=\"inline-end-input\">Input</FieldLabel>\n      <InputGroup>\n        <InputGroupInput id=\"inline-end-input\" type=\"password\" placeholder=\"Enter password\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Icon icon={EyeOffIcon} />\n        </InputGroupAddon>\n      </InputGroup>\n      <FieldDescription>Icon positioned at the end.</FieldDescription>\n    </Field>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/input-group-inline-end.tsx"
     }
