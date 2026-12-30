@@ -46,6 +46,30 @@ function TooltipSurface(props: TooltipContentProps) {
 ${portalComponents('Tooltip', 'tooltip')}
 `
 
+// Radix leaves the close control unstyled for custom hosts. Opt into the
+// same variants as Button when a caller supplies a size or variant.
+function closeControl(name: 'Dialog' | 'Sheet', slot: string) {
+  return `type CloseProps = Parameters<typeof DialogPrimitive.Close>[0] & RenderTarget &
+  Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
+
+export function ${name}Close(props: CloseProps) {
+  const { render, asChild, children, variant, size, class: classProp, className = classProp, ...rest } = props
+  const styled = variant != null || size != null
+  return (
+    <DialogPrimitive.Close
+      data-slot='${slot}-close'
+      asChild={asChild || render != null}
+      data-variant={styled ? variant ?? 'outline' : undefined}
+      data-size={styled ? size ?? 'default' : undefined}
+      class={styled ? cn(buttonVariants({ variant: variant ?? 'outline', size: size ?? 'default' }), className) : className}
+      {...rest}
+    >
+      {renderChild(render, () => children)}
+    </DialogPrimitive.Close>
+  )
+}`
+}
+
 export const overlayComponentRegistry: RegistryEntry[] = [
   {
     name: 'dialog',
@@ -152,7 +176,7 @@ export function DialogDescription(props: Parameters<typeof DialogPrimitive.Descr
   return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', 'cn-dialog-description', className)} {...rest} />
 }
 
-${slottedControl('DialogClose', 'DialogPrimitive.Close', 'dialog-close')}
+${closeControl('Dialog', 'dialog')}
 `,
       },
     ],
@@ -536,7 +560,7 @@ ${portalComponents('Sheet', 'sheet', 'Dialog')}
 export type SheetPrimitiveProps = Parameters<typeof Sheet>[0]
 export type SheetTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
 ${slottedControl('SheetTrigger', 'DialogPrimitive.Trigger', 'sheet-trigger')}
-${slottedControl('SheetClose', 'DialogPrimitive.Close', 'sheet-close')}
+${closeControl('Sheet', 'sheet')}
 
 type SheetContentProps = Parameters<typeof DialogPrimitive.Content>[0] & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
 
