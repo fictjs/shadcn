@@ -16,6 +16,14 @@ export function useDirection(dir?: TextDirection) {
   return () => dir ?? inherited ?? defaultDirection
 }
 
+export function useRootDirection(read: () => TextDirection | (() => TextDirection | undefined) | undefined) {
+  const inherited = useDirection()
+  return () => {
+    const dir = read()
+    return (typeof dir === 'function' ? dir() : dir) ?? inherited()
+  }
+}
+
 export type PhysicalSide = 'top' | 'right' | 'bottom' | 'left'
 export type OverlaySide = PhysicalSide | 'inline-start' | 'inline-end'
 export type SideProp = OverlaySide | (() => OverlaySide | undefined)

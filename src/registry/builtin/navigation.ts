@@ -50,18 +50,10 @@ type SubmenuSide = 'left' | 'right' | 'inline-start' | 'inline-end'
 type SubmenuSideProp = SubmenuSide | (() => SubmenuSide | undefined)
 const RootMenu = createContext<{ close(): void; direction(): Direction${menu === 'Menubar' ? '' : '; position?: PlacementProps'} } | null>(null)
 
-function useRootDirection(read: () => Direction | (() => Direction | undefined) | undefined) {
-  const inherited = useDirection()
-  return () => {
-    const dir = read()
-    return (typeof dir === 'function' ? dir() : dir) ?? inherited()
-  }
-}
-
 function useMenuDirection() {
   const root = useContext(RootMenu)
   const inherited = useDirection()
-  return root?.direction ?? inherited
+  return () => root?.direction() ?? inherited()
 }
 
 type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean; closeOnClick?: boolean }
@@ -306,7 +298,7 @@ import { useControllableState } from '@fictjs/radix-ui/internal'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, resolveSide, useDirection, useRootDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
@@ -440,7 +432,7 @@ import { useControllableState } from '@fictjs/radix-ui/internal'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, resolveSide, useDirection, useRootDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
@@ -574,7 +566,7 @@ import { useControllableState } from '@fictjs/radix-ui/internal'
 import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
-import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { resolveSide, useDirection, useRootDirection, type SideProp } from '${context.uiImport('direction')}'
 import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
