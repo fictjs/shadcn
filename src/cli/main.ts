@@ -36,7 +36,7 @@ export async function main(argv: string[]): Promise<void> {
 
   program
     .command('add')
-    .description('Add one or more registry components to the current project')
+    .description('Add registry components and examples to the current project')
     .argument('<components...>', 'Component names, e.g. button dialog')
     .option('--overwrite', 'Overwrite existing conflicting files')
     .option('--skip-install', 'Skip dependency installation')
@@ -108,8 +108,8 @@ export async function main(argv: string[]): Promise<void> {
     .command('list')
     .description('List registry entries')
     .addOption(
-      new Option('--type <type>', 'components | blocks | themes | all')
-        .choices(['components', 'blocks', 'themes', 'all'])
+      new Option('--type <type>', 'components | blocks | themes | examples | all')
+        .choices(['components', 'blocks', 'themes', 'examples', 'all'])
         .default('all'),
     )
     .option('--registry <registry>', 'Registry source (`builtin` or URL to remote registry)')

@@ -21,6 +21,7 @@ export interface RegistryEntry {
   name: string
   version: string
   type: RegistryEntryType
+  example?: true
   description: string
   dependencies: string[]
   registryDependencies: string[]

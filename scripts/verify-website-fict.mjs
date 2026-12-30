@@ -83,12 +83,19 @@ for (const filePath of [...walkFiles(docsRoot), ...walkFiles(siteSourceRoot)]) {
 
 const registryIndex = JSON.parse(fs.readFileSync(path.join(registryRoot, 'index.json'), 'utf8'))
 const expectedRegistryFiles = new Set(['index.json'])
+assert.deepEqual(
+  registryIndex.filter(entry => entry.type === 'registry:example').map(entry => entry.name).sort(),
+  [...previewNames].sort(),
+  'The installable example index must match the website catalog.',
+)
 for (const entry of registryIndex) {
   expectedRegistryFiles.add(`${entry.name}.json`)
   const item = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
+  if (entry.type === 'registry:example') assert.equal(item.type, 'registry:example', entry.name)
   if (entry.type === 'ui-component') assert.equal(item.type, item.files[0].type, entry.name)
   for (const file of item.files) {
-    const expected = file.path.startsWith('src/lib/hooks/') ? 'registry:hook'
+    const expected = file.path.startsWith('src/examples/') ? 'registry:page'
+      : file.path.startsWith('src/lib/hooks/') ? 'registry:hook'
       : file.path.startsWith('src/lib/') ? 'registry:lib'
       : file.path.startsWith('src/components/blocks/') ? 'registry:component'
       : file.path.endsWith('.css') ? 'registry:style' : 'registry:ui'

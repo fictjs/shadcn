@@ -6,6 +6,7 @@ import {
   listBuiltinComponentNames,
   listBuiltinThemeNames,
 } from '../registry'
+import { builtinExamples } from '../registry/examples'
 import { loadRegistryCatalog } from '../registry/source'
 
 export function runSearch(query: string): string {
@@ -25,6 +26,7 @@ export function runSearch(query: string): string {
       name,
       description: getBuiltinBlock(name)?.description ?? '',
     })),
+    ...builtinExamples(false).map(({ name, description }) => ({ kind: 'example', name, description })),
     ...listBuiltinThemeNames().map(name => ({
       kind: 'theme',
       name,

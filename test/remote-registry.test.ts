@@ -16,6 +16,7 @@ import { runSearchFromRegistry } from '../src/commands/search'
 import { runUpdate } from '../src/commands/update'
 import { DEFAULT_CONFIG, LOCK_FILE } from '../src/core/constants'
 import { builtinBlocks, builtinComponents, builtinThemes } from '../src/registry/builtin'
+import { builtinExamples } from '../src/registry/examples'
 import { renderRegistryEntryFiles } from '../src/registry/render'
 import { loadRegistryDataset } from '../src/registry/source'
 
@@ -96,6 +97,7 @@ describe('remote registry support', () => {
     }
     for (const [published, builtins] of [
       [remote.components, builtinComponents],
+      [remote.components, builtinExamples(true)],
       [remote.blocks, builtinBlocks],
       [remote.themes, builtinThemes],
     ] as const) {

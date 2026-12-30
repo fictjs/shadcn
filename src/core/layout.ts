@@ -22,8 +22,9 @@ export function getTsconfigTarget(target: string, baseUrl = '.'): string {
   return relative.startsWith('../') ? relative : `./${relative}`
 }
 
-export function getTailwindContentGlobs(config: FictcnConfig): string[] {
+export function getTailwindContentGlobs(config: FictcnConfig, includeExamples = true): string[] {
   const directories = [config.componentsDir, getBlocksDir(config), config.libDir]
+  if (includeExamples) directories.push(getExamplesDir(config))
   return Array.from(new Set(directories.map(directory => `./${normalizeRelativePath(directory)}/**/*.{ts,tsx}`)))
 }
 
@@ -33,6 +34,12 @@ export function getBlocksDir(config: FictcnConfig): string {
     ? path.posix.dirname(normalizedComponentsDir)
     : normalizedComponentsDir
   return `${baseDir}/blocks`
+}
+
+export function getExamplesDir(config: FictcnConfig): string {
+  const directory = path.posix.dirname(getBlocksDir(config))
+  const root = path.posix.basename(directory) === 'components' ? path.posix.dirname(directory) : directory
+  return path.posix.join(root, 'examples')
 }
 
 export function getThemesDir(config: FictcnConfig): string {

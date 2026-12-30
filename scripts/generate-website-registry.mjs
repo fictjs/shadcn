@@ -82,6 +82,7 @@ for (const entry of entries) {
   fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
 }
 
+const exampleIndex = []
 const previews = new Map()
 for (const [componentName, previewNames] of Object.entries(previewCatalog)) {
   for (const previewName of previewNames) {
@@ -109,6 +110,8 @@ for (const [previewName, componentName] of previews) {
       registryDependencies: extractFictRegistryDependencies(content),
       files: [{ path: `src/examples/${previewName}.tsx`, content, type: 'registry:page' }],
     }
+    if (entriesByName.has(previewName)) throw new Error(`Duplicate registry name: ${previewName}`)
+    exampleIndex.push({ name: previewName, type: payload.type, version: '0.7.0', description: payload.description })
     fs.writeFileSync(path.join(outputRoot, `${previewName}.json`), `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
 }
 
@@ -118,6 +121,7 @@ const index = entries.map(entry => ({
   version: entry.version,
   description: entry.description,
 }))
+index.push(...exampleIndex.sort((a, b) => a.name.localeCompare(b.name, 'en')))
 fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 
 stdout.write(`Generated ${entries.length} registry entries and ${previews.size} Fict examples in ${path.relative(rootDir, outputRoot)}\n`)

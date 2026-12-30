@@ -6,9 +6,10 @@ import {
   listBuiltinComponentNames,
   listBuiltinThemeNames,
 } from '../registry'
+import { builtinExamples } from '../registry/examples'
 import { loadRegistryCatalog, type RegistryCatalogRecord } from '../registry/source'
 
-export type ListType = 'components' | 'blocks' | 'themes' | 'all'
+export type ListType = 'components' | 'blocks' | 'themes' | 'examples' | 'all'
 
 export interface ListOptions {
   json?: boolean
@@ -39,7 +40,7 @@ export async function runListFromRegistry(options: RegistryListOptions = {}): Pr
 }
 
 function formatRecords(
-  records: Array<{ kind: 'component' | 'block' | 'theme'; name: string; description: string }>,
+  records: RegistryCatalogRecord[],
   json: boolean,
 ): string {
   if (json) {
@@ -52,7 +53,7 @@ function formatRecords(
 }
 
 function collectRecords(type: ListType) {
-  const records: Array<{ kind: 'component' | 'block' | 'theme'; name: string; description: string }> = []
+  const records: RegistryCatalogRecord[] = []
 
   if (type === 'components' || type === 'all') {
     for (const name of listBuiltinComponentNames()) {
@@ -75,6 +76,11 @@ function collectRecords(type: ListType) {
     }
   }
 
+  if (type === 'examples' || type === 'all') {
+    for (const { name, description } of builtinExamples(false)) {
+      records.push({ kind: 'example', name, description })
+    }
+  }
   return records
 }
 
@@ -88,7 +94,7 @@ function filterRecordsByType(records: RegistryCatalogRecord[], type: ListType): 
   if (type === 'blocks') {
     return records.filter(record => record.kind === 'block')
   }
-  return records.filter(record => record.kind === 'theme')
+  return records.filter(record => record.kind === (type === 'examples' ? 'example' : 'theme'))
 }
 
 function normalizeListType(type: ListOptions['type']): ListType {
@@ -97,9 +103,10 @@ function normalizeListType(type: ListOptions['type']): ListType {
     case 'components':
     case 'blocks':
     case 'themes':
+    case 'examples':
     case 'all':
       return value
     default:
-      throw new Error(`Invalid list type "${value}". Expected one of: components, blocks, themes, all.`)
+      throw new Error(`Invalid list type "${value}". Expected one of: components, blocks, themes, examples, all.`)
   }
 }

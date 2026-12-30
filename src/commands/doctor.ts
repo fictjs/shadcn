@@ -7,7 +7,7 @@ import semver from 'semver'
 import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { loadConfig, loadLock } from '../core/config'
 import { exists, readJsonFile, readTextIfExists } from '../core/io'
-import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
+import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { findProjectRoot } from '../core/project'
 
 const FICT_MINIMUM = '0.40.0'
@@ -167,7 +167,8 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
       message: `Missing Tailwind config at ${config.tailwindConfig}.`,
     })
   } else {
-    const missingContentGlobs = getTailwindContentGlobs(config).filter(glob => {
+    const hasExamples = await exists(path.resolve(projectRoot, getExamplesDir(config)))
+    const missingContentGlobs = getTailwindContentGlobs(config, hasExamples).filter(glob => {
       return !(tailwindConfig.includes(`'${glob}'`) || tailwindConfig.includes(`"${glob}"`))
     })
     if (missingContentGlobs.length > 0) {

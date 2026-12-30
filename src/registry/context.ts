@@ -1,4 +1,4 @@
-import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getThemesDir } from '../core/layout'
+import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getExamplesDir, getThemesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
 import type { TemplateContext } from './types'
 
@@ -18,6 +18,7 @@ export function resolveTemplatePath(templatePath: string, config: FictcnConfig):
   return templatePath
     .replaceAll('{{componentsDir}}', config.componentsDir)
     .replaceAll('{{blocksDir}}', getBlocksDir(config))
+    .replaceAll('{{examplesDir}}', getExamplesDir(config))
     .replaceAll('{{themesDir}}', getThemesDir(config))
     .replaceAll('{{libDir}}', config.libDir)
 }
@@ -30,4 +31,18 @@ function toAliasImport(config: FictcnConfig, relativePath: string): string {
 
   if (withoutSrc.length === 0) return base
   return `${base}/${withoutSrc}`
+}
+
+// Public manifests contain the default project's paths. Rewrite only module
+// specifiers in the Fict registry namespaces, leaving data and packages alone.
+export function remapRegistryImports(source: string, context: TemplateContext): string {
+  return source.replace(
+    /\b(from\s*|import\s*(?:\(\s*)?)(['"])@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)\2/g,
+    (_, prefix: string, quote: string, directory: string, name: string) => {
+      const target = directory === 'components/ui' ? context.uiImport(name)
+        : directory === 'lib' ? context.aliasFor(`${context.config.libDir}/${name}`)
+          : context.aliasFor(`${getBlocksDir(context.config)}/${name}`)
+      return prefix + quote + target + quote
+    },
+  )
 }

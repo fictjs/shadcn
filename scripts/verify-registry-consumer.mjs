@@ -12,6 +12,7 @@ import { build, preview } from 'vite'
 import {
   listBuiltinBlockNames,
   listBuiltinComponentNames,
+  listBuiltinExampleNames,
   runAdd,
   runBlocksInstall,
   runInit,
@@ -30,6 +31,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    const previews: string[] = cli.listBuiltinExampleNames()
+    const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
     import icons = require('@fictjs/shadcn-icons')
@@ -125,7 +128,12 @@ async function prepareConsumer() {
   ], { cwd, stdio: 'inherit' })
 
   const examples = path.join(cwd, 'src/examples')
-  cpSync(path.join(root, 'apps/v4/content/examples/fict'), examples, { recursive: true })
+  const installed = await runAdd({ ...options, components: listBuiltinExampleNames() })
+  assert.deepEqual(installed.skipped, [])
+  assert.deepEqual(readdirSync(examples).sort(), listBuiltinExampleNames().map(name => name + '.tsx').sort())
+  assert.deepEqual(require('../dist/index.cjs').listBuiltinExampleNames(), listBuiltinExampleNames())
+  assert.ok(require('../dist/index.cjs').getBuiltinExample('button-group-example').files.length)
+  stdout.write(`Installed ${listBuiltinExampleNames().length} offline Fict examples.\n`)
   // Compile and mount *every* installed block including legacy nested names.
   // Type-only checks miss invalid reactive spreads and controls that fail during setup.
   const blocks = listBuiltinBlockNames()

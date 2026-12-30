@@ -3,15 +3,16 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadConfig } from '../core/config'
-import { getBlocksDir } from '../core/layout'
 import { findProjectRoot } from '../core/project'
+import { remapRegistryImports } from './context'
+import { builtinExamples } from './examples'
 import { builtinBlocks, builtinComponents, builtinThemes } from './builtin'
-import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile, TemplateContext } from './types'
+import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
 
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
-  kind: RegistryCatalogKind
+  kind: RegistryCatalogKind | 'example'
   name: string
   description: string
 }
@@ -34,7 +35,7 @@ const REMOTE_REGISTRY_RETRY_DELAY_MS = readPositiveIntEnv('FICTCN_REGISTRY_RETRY
 const REMOTE_REGISTRY_CACHE_TTL_MS = readPositiveIntEnv('FICTCN_REGISTRY_CACHE_TTL_MS', 10_000)
 const REMOTE_REGISTRY_FETCH_CONCURRENCY = readPositiveIntEnv('FICTCN_REGISTRY_FETCH_CONCURRENCY', 16)
 const ALLOWED_REMOTE_PROTOCOLS = new Set(['http:', 'https:', 'file:'])
-const ALLOWED_TEMPLATE_PATH_TOKENS = new Set(['componentsDir', 'blocksDir', 'themesDir', 'libDir'])
+const ALLOWED_TEMPLATE_PATH_TOKENS = new Set(['componentsDir', 'blocksDir', 'examplesDir', 'themesDir', 'libDir'])
 
 const remoteRegistryCache = new Map<
   string,
@@ -97,7 +98,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   if (source === 'builtin') {
     return {
       source,
-      components: toRegistryMap(builtinComponents),
+      components: toRegistryMap([...builtinComponents, ...builtinExamples(options.requireFiles, options.names)]),
       blocks: toRegistryMap(builtinBlocks),
       themes: toRegistryMap(builtinThemes),
     }
@@ -130,7 +131,7 @@ export function resolveEntryKinds(dataset: RegistryDataset, name: string): Regis
 
 function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): RegistryCatalogRecord[] {
   return entries.map(entry => ({
-    kind,
+    kind: entry.example ? 'example' : kind,
     name: entry.name,
     description: entry.description,
   }))
@@ -431,6 +432,7 @@ async function normalizeRemoteEntry(
   return {
     name,
     type,
+    ...(entry.type === 'registry:example' ? { example: true as const } : {}),
     version: normalizeString(entry.version) ?? '0.0.0',
     description: normalizeString(entry.description) ?? '',
     dependencies,
@@ -484,20 +486,6 @@ async function normalizeRemoteFile(
   }
 }
 
-// Public manifests contain the default project's paths. Rewrite only module
-// specifiers in the Fict registry namespaces, leaving data and packages alone.
-function remapRegistryImports(source: string, context: TemplateContext): string {
-  return source.replace(
-    /\b(from\s*|import\s*(?:\(\s*)?)(['"])@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)\2/g,
-    (_, prefix: string, quote: string, directory: string, name: string) => {
-      const target = directory === 'components/ui' ? context.uiImport(name)
-        : directory === 'lib' ? context.aliasFor(`${context.config.libDir}/${name}`)
-          : context.aliasFor(`${getBlocksDir(context.config)}/${name}`)
-      return prefix + quote + target + quote
-    },
-  )
-}
-
 function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryType): string {
   const normalized = toRemotePathForMapping(sourcePath)
   let mappedPath = normalized
@@ -510,6 +498,7 @@ function normalizeRemoteFilePath(sourcePath: string, entryType: RegistryEntryTyp
       { sourcePrefix: 'src/lib/registry/styles/', targetPrefix: '{{themesDir}}/' },
       { sourcePrefix: 'src/lib/registry/lib/', targetPrefix: '{{libDir}}/' },
       { sourcePrefix: 'src/lib/registry/hooks/', targetPrefix: '{{libDir}}/hooks/' },
+      { sourcePrefix: 'src/examples/', targetPrefix: '{{examplesDir}}/' },
       { sourcePrefix: 'src/components/ui/', targetPrefix: '{{componentsDir}}/' },
       { sourcePrefix: 'src/components/blocks/', targetPrefix: '{{blocksDir}}/' },
       { sourcePrefix: 'src/styles/themes/', targetPrefix: '{{themesDir}}/' },
@@ -633,6 +622,7 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
   if (
     normalized === 'ui-component' ||
     normalized === 'component' ||
+    normalized === 'registry:example' ||
     normalized === 'registry:component' ||
     normalized === 'registry:ui' ||
     normalized === 'registry:hook' ||

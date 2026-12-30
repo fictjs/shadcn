@@ -1696,5 +1696,4649 @@
     "type": "theme",
     "version": "0.1.0",
     "description": "Zinc color palette"
+  },
+  {
+    "name": "accordion-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-borders",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "accordion-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accordion wrappers example for Fict"
+  },
+  {
+    "name": "ai-sdk-helper-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "ai-sdk-helper example for Fict"
+  },
+  {
+    "name": "alert-action",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-colors",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-dialog-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-media",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-small",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-dialog-small-media",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert dialog wrappers example for Fict"
+  },
+  {
+    "name": "alert-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "alert-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Alert component with semantic variants example for Fict"
+  },
+  {
+    "name": "aspect-ratio-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Aspect ratio primitive wrapper example for Fict"
+  },
+  {
+    "name": "aspect-ratio-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Aspect ratio primitive wrapper example for Fict"
+  },
+  {
+    "name": "aspect-ratio-portrait",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Aspect ratio primitive wrapper example for Fict"
+  },
+  {
+    "name": "aspect-ratio-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Aspect ratio primitive wrapper example for Fict"
+  },
+  {
+    "name": "aspect-ratio-square",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Aspect ratio primitive wrapper example for Fict"
+  },
+  {
+    "name": "attachment-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-image",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-sizes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-states",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "attachment-trigger",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Attachment cards with file states, media, triggers and independent actions example for Fict"
+  },
+  {
+    "name": "avatar-badge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-badge-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-dropdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-group-count",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-group-count-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "avatar-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Avatar primitives with badges, sizes, and groups example for Fict"
+  },
+  {
+    "name": "badge-colors",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-link",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-outline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-secondary",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-spinner",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "badge-variants",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Small status badge with variants example for Fict"
+  },
+  {
+    "name": "breadcrumb-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-dropdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-ellipsis",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-link",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-responsive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "breadcrumb-separator",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Composable breadcrumb navigation primitives example for Fict"
+  },
+  {
+    "name": "bubble-alignment",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-collapsible",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-group-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-link-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-markdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-popover",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-reactions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "bubble-variants",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Message bubbles with alignment, reactions and slotted interactive content example for Fict"
+  },
+  {
+    "name": "button-as-child",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-aschild",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-default",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-ghost",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-group-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-dropdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-nested",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-orientation",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-popover",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-select",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-separator",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-group-split",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Button grouping container with orientation support example for Fict"
+  },
+  {
+    "name": "button-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-link",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-loading",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-outline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-render",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-rounded",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-secondary",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-spinner",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "button-with-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible button with variants example for Fict"
+  },
+  {
+    "name": "calendar-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-booked-dates",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-caption",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-custom-days",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-hijri",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-presets",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-range",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-time",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "calendar-week-numbers",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Localized date grid with single, multiple and range selection example for Fict"
+  },
+  {
+    "name": "card-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-edge-to-edge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-image",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-small",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-spacing",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "card-with-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Card layout primitives example for Fict"
+  },
+  {
+    "name": "carousel-api",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-controller",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-orientation",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-plugin",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "carousel-spacing",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Draggable carousel with responsive slides, external controls and autoplay example for Fict"
+  },
+  {
+    "name": "chain-of-thought-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "chain-of-thought example for Fict"
+  },
+  {
+    "name": "chain-of-thought-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "chain-of-thought example for Fict"
+  },
+  {
+    "name": "chart-bar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-bar-demo-axis",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-bar-demo-grid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-bar-demo-legend",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-bar-demo-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-example-axis",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-example-grid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-example-legend",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-example-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-series",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chart-tooltip-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Themed SVG charts with accessible legends, series and tooltips example for Fict"
+  },
+  {
+    "name": "chat-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "chat example for Fict"
+  },
+  {
+    "name": "checkbox-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-form-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-form-single",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-table",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkbox-with-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Checkbox primitive wrapper example for Fict"
+  },
+  {
+    "name": "checkpoint-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "checkpoint example for Fict"
+  },
+  {
+    "name": "code-block-actions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-ansi",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-chat",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-diff",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-floating-actions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-header",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-height",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-highlighted-lines",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-highlighting",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-languages",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-line-numbers",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-markdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-show-more",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-show-more-scroll",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-start-line",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-streaming",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-tabs",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-trace",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-typeset",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "code-block-wrap",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict"
+  },
+  {
+    "name": "collapsible-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "collapsible-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "collapsible-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "collapsible-file-tree",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "collapsible-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "collapsible-settings",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Collapsible wrappers example for Fict"
+  },
+  {
+    "name": "combobox-auto-highlight",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-clear",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-collection",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-custom",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-dropdown-menu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-groups",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-popover",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-popup",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-responsive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "combobox-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable combobox with controlled value and open state example for Fict"
+  },
+  {
+    "name": "command-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-dialog",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-groups",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-scrollable",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "command-shortcuts",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Filterable command palette with controlled selection example for Fict"
+  },
+  {
+    "name": "component-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Responsive grid and titled panels for component examples example for Fict"
+  },
+  {
+    "name": "confirmation-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "confirmation example for Fict"
+  },
+  {
+    "name": "context-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "context example for Fict"
+  },
+  {
+    "name": "context-menu-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-checkboxes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-groups",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-radio",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-shortcuts",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-sides",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "context-menu-submenu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Context menu wrappers example for Fict"
+  },
+  {
+    "name": "data-picker-with-dropdowns",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "data-table-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headless data table renderer over table primitives example for Fict"
+  },
+  {
+    "name": "data-table-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headless data table renderer over table primitives example for Fict"
+  },
+  {
+    "name": "date-input-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Editable English dates and relative phrases synchronized with a calendar example for Fict"
+  },
+  {
+    "name": "date-picker-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-composed",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-dob",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-natural-language",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-range",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-time",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-with-presets",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "date-picker-with-range",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A calendar popover for single dates and date ranges with form values example for Fict"
+  },
+  {
+    "name": "demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Responsive grid and titled panels for component examples example for Fict"
+  },
+  {
+    "name": "dialog-close-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-no-close-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-scrollable-content",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "dialog-sticky-footer",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dialog primitives with styled wrappers example for Fict"
+  },
+  {
+    "name": "direction-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Text direction and locale context shared with Radix primitives example for Fict"
+  },
+  {
+    "name": "drawer-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-dialog",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-nested",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-non-modal",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-scrollable-content",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-sides",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-snap-points",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "drawer-swipe-handle",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict"
+  },
+  {
+    "name": "dropdown-menu-avatar",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-checkboxes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-checkboxes-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-complex",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-dialog",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-radio-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-radio-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-shortcuts",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "dropdown-menu-submenu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Dropdown menu wrappers example for Fict"
+  },
+  {
+    "name": "empty-avatar",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-avatar-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-background",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-outline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "empty-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Empty-state layout primitives example for Fict"
+  },
+  {
+    "name": "example-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Responsive grid and titled panels for component examples example for Fict"
+  },
+  {
+    "name": "field-checkbox",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-choice-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-errors",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-fieldset",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-radio",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-responsive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-select",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-slider",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-switch",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "field-textarea",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Field composition primitives for labels and messages example for Fict"
+  },
+  {
+    "name": "file-tree-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "file-tree example for Fict"
+  },
+  {
+    "name": "file-upload-list",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "form-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form field structure wrappers example for Fict"
+  },
+  {
+    "name": "form-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form field structure wrappers example for Fict"
+  },
+  {
+    "name": "form-error",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form field structure wrappers example for Fict"
+  },
+  {
+    "name": "form-formisch-array",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-checkbox",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-complex",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-radiogroup",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-select",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-switch",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-formisch-textarea",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-formisch example for Fict"
+  },
+  {
+    "name": "form-next-complex",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-next example for Fict"
+  },
+  {
+    "name": "form-next-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-next example for Fict"
+  },
+  {
+    "name": "form-rhf-array",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-checkbox",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-complex",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-password",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-radiogroup",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-select",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-switch",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-rhf-textarea",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-rhf example for Fict"
+  },
+  {
+    "name": "form-tanstack-array",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-checkbox",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-complex",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-input",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-radiogroup",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-select",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-switch",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "form-tanstack-textarea",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "form-tanstack example for Fict"
+  },
+  {
+    "name": "hover-card-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Hover card primitive wrappers example for Fict"
+  },
+  {
+    "name": "hover-card-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Hover card primitive wrappers example for Fict"
+  },
+  {
+    "name": "hover-card-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Hover card primitive wrappers example for Fict"
+  },
+  {
+    "name": "hover-card-sides",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Hover card primitive wrappers example for Fict"
+  },
+  {
+    "name": "icon-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Render a named Lucide icon with accessible SVG defaults example for Fict"
+  },
+  {
+    "name": "inline-citation-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "inline-citation example for Fict"
+  },
+  {
+    "name": "input-badge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-button-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-field",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-fieldgroup",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-file",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-grid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-group-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-block-end",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-block-start",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-button-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-custom",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-dropdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-in-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-inline-end",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-inline-start",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-kbd",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-label",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-spinner",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-textarea",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-textarea-examples",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-with-addons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-with-buttons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-with-kbd",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-group-with-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "An accessible input or textarea grouped with inline and block controls example for Fict"
+  },
+  {
+    "name": "input-inline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-otp-alphanumeric",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-four-digits",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-pattern",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-otp-separator",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "OTP input slots with keyboard-aware focus behavior example for Fict"
+  },
+  {
+    "name": "input-required",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-with-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-with-label",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "input-with-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled text input example for Fict"
+  },
+  {
+    "name": "item-avatar",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-dropdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-header",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-image",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-link",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "item-variant",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "kbd-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "kbd-tooltip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard keycap component example for Fict"
+  },
+  {
+    "name": "label-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form label wrapper example for Fict"
+  },
+  {
+    "name": "label-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form label wrapper example for Fict"
+  },
+  {
+    "name": "label-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Form label wrapper example for Fict"
+  },
+  {
+    "name": "markdown-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Streaming Markdown with GFM tables, task lists, footnotes and highlighted code blocks. example for Fict"
+  },
+  {
+    "name": "marker-border",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-icon",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-link-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-separator",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-shimmer",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-status",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "marker-variants",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Transcript dividers and status markers with slotted triggers example for Fict"
+  },
+  {
+    "name": "menubar-checkbox",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-radio",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "menubar-submenu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Menubar wrappers example for Fict"
+  },
+  {
+    "name": "message-actions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-attachment",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-avatar",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-header-footer",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-markdown",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-parts-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Group typed message parts and render text, tools, files and custom data example for Fict"
+  },
+  {
+    "name": "message-pattern",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Headings, authors, bodies and footers for both sides of a conversation example for Fict"
+  },
+  {
+    "name": "message-scroller-anchoring",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-animation",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-commands",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-group-chat",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-load-history",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-opening-position",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-previous-context",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-scrollable",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-state",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-streaming",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "message-scroller-visibility",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Anchored transcript with history preservation and optional automatic following example for Fict"
+  },
+  {
+    "name": "mode-toggle",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Light, dark and system preferences with storage and SSR support example for Fict"
+  },
+  {
+    "name": "model-selector-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "model-selector example for Fict"
+  },
+  {
+    "name": "muted-item-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "native-select-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "native-select-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "native-select-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "native-select-groups",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "native-select-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "native-select-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled native select control example for Fict"
+  },
+  {
+    "name": "navigation-menu-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Navigation links with an optional shared content viewport example for Fict"
+  },
+  {
+    "name": "navigation-menu-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Navigation links with an optional shared content viewport example for Fict"
+  },
+  {
+    "name": "navigation-menu-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Navigation links with an optional shared content viewport example for Fict"
+  },
+  {
+    "name": "outline-item-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "List item layout primitives for rich rows example for Fict"
+  },
+  {
+    "name": "pagination-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Pagination primitives aligned with button variants example for Fict"
+  },
+  {
+    "name": "pagination-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Pagination primitives aligned with button variants example for Fict"
+  },
+  {
+    "name": "pagination-icons-only",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Pagination primitives aligned with button variants example for Fict"
+  },
+  {
+    "name": "pagination-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Pagination primitives aligned with button variants example for Fict"
+  },
+  {
+    "name": "pagination-simple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Pagination primitives aligned with button variants example for Fict"
+  },
+  {
+    "name": "plan-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "plan example for Fict"
+  },
+  {
+    "name": "plan-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "plan example for Fict"
+  },
+  {
+    "name": "plan-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "plan example for Fict"
+  },
+  {
+    "name": "popover-alignments",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "popover-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "popover-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "popover-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "popover-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "popover-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Popover primitive wrappers example for Fict"
+  },
+  {
+    "name": "progress-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "progress-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "progress-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "progress-label",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "progress-parts",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "progress-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Progress primitive wrapper example for Fict"
+  },
+  {
+    "name": "prompt-input-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "prompt-input example for Fict"
+  },
+  {
+    "name": "qr-code-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Responsive SVG QR codes with an accessible label and quiet zone example for Fict"
+  },
+  {
+    "name": "questionnaire-animated",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-conditional",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-dialog",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-freeform",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-navigation-state",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-progress",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-resume",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-shortcuts",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-skip",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "questionnaire-validation",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Step-by-step form with shortcuts, freeform answers, skip and validation example for Fict"
+  },
+  {
+    "name": "queue-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "queue example for Fict"
+  },
+  {
+    "name": "queue-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "queue example for Fict"
+  },
+  {
+    "name": "queue-descriptions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "queue example for Fict"
+  },
+  {
+    "name": "radio-fields",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-choice-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-fieldset",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "radio-group-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Radio group primitives with style wrappers example for Fict"
+  },
+  {
+    "name": "range-calendar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Two-month range calendar composition example for Fict"
+  },
+  {
+    "name": "reasoning-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "reasoning example for Fict"
+  },
+  {
+    "name": "reasoning-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "reasoning example for Fict"
+  },
+  {
+    "name": "reasoning-duration",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "reasoning example for Fict"
+  },
+  {
+    "name": "resizable-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "resizable-demo-with-handle",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "resizable-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "resizable-handle",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "resizable-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "resizable-vertical",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer resizable panels with nested groups and layout controls example for Fict"
+  },
+  {
+    "name": "scroll-area-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Scroll area wrappers with themed scrollbar example for Fict"
+  },
+  {
+    "name": "scroll-area-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Scroll area wrappers with themed scrollbar example for Fict"
+  },
+  {
+    "name": "scroll-area-horizontal-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Scroll area wrappers with themed scrollbar example for Fict"
+  },
+  {
+    "name": "scroll-area-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Scroll area wrappers with themed scrollbar example for Fict"
+  },
+  {
+    "name": "scroll-fade-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-edge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-horizontal",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-none",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-overflow",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "scroll-fade-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "scroll-fade example for Fict"
+  },
+  {
+    "name": "select-align-item",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-autocomplete",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-groups",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-scrollable",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "select-search",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Searchable select menus with bounded scrolling and accessible options example for Fict"
+  },
+  {
+    "name": "separator-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "separator-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "separator-list",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "separator-menu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "separator-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "separator-vertical",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Visual separator based on primitives example for Fict"
+  },
+  {
+    "name": "sheet-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Drawer-style sheet based on dialog primitives example for Fict"
+  },
+  {
+    "name": "sheet-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Drawer-style sheet based on dialog primitives example for Fict"
+  },
+  {
+    "name": "sheet-no-close-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Drawer-style sheet based on dialog primitives example for Fict"
+  },
+  {
+    "name": "sheet-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Drawer-style sheet based on dialog primitives example for Fict"
+  },
+  {
+    "name": "sheet-side",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Drawer-style sheet based on dialog primitives example for Fict"
+  },
+  {
+    "name": "shimmer-angle",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-color",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-duration",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-marker",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-none",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-once",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "shimmer-spread",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "shimmer example for Fict"
+  },
+  {
+    "name": "sidebar-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-floating-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-footer",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-group-action",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-group-collapsible",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-header",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-icon-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-inset-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-menu",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-menu-action",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-menu-badge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-menu-collapsible",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-menu-sub",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-responsive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-rsc",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "sidebar-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers example for Fict"
+  },
+  {
+    "name": "skeleton-avatar",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-table",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "skeleton-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Skeleton placeholder example for Fict"
+  },
+  {
+    "name": "slider-controlled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-multiple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-range",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "slider-vertical",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Slider primitive wrapper example for Fict"
+  },
+  {
+    "name": "sonner-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sonner-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sonner-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sonner-position",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sonner-toaster",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sonner-types",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict"
+  },
+  {
+    "name": "sources-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "sources example for Fict"
+  },
+  {
+    "name": "sources-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "sources example for Fict"
+  },
+  {
+    "name": "spinner-badge",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-color",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-custom",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-empty",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-input-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-item",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "spinner-size",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Animated spinner indicator with size variants example for Fict"
+  },
+  {
+    "name": "stack-trace-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "stack-trace example for Fict"
+  },
+  {
+    "name": "stack-trace-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "stack-trace example for Fict"
+  },
+  {
+    "name": "stack-trace-frames",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "stack-trace example for Fict"
+  },
+  {
+    "name": "subagent-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "subagent example for Fict"
+  },
+  {
+    "name": "subagent-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "subagent example for Fict"
+  },
+  {
+    "name": "subagent-details",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "subagent example for Fict"
+  },
+  {
+    "name": "subagent-running",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "subagent example for Fict"
+  },
+  {
+    "name": "suggestion-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "suggestion example for Fict"
+  },
+  {
+    "name": "switch-choice-card",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "switch-sizes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Switch primitive wrapper example for Fict"
+  },
+  {
+    "name": "table-actions",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Table composition primitives example for Fict"
+  },
+  {
+    "name": "table-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Table composition primitives example for Fict"
+  },
+  {
+    "name": "table-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Table composition primitives example for Fict"
+  },
+  {
+    "name": "table-footer",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Table composition primitives example for Fict"
+  },
+  {
+    "name": "table-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Table composition primitives example for Fict"
+  },
+  {
+    "name": "tabs-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-icons",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-line",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tabs-vertical",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tabs wrappers example for Fict"
+  },
+  {
+    "name": "tanstack-ai-helper-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tanstack-ai-helper example for Fict"
+  },
+  {
+    "name": "task-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "task example for Fict"
+  },
+  {
+    "name": "task-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "task example for Fict"
+  },
+  {
+    "name": "terminal-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "terminal example for Fict"
+  },
+  {
+    "name": "terminal-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "terminal example for Fict"
+  },
+  {
+    "name": "terminal-error",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "terminal example for Fict"
+  },
+  {
+    "name": "test-results-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "test-results example for Fict"
+  },
+  {
+    "name": "test-results-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "test-results example for Fict"
+  },
+  {
+    "name": "test-results-suites",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "test-results example for Fict"
+  },
+  {
+    "name": "textarea-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-field",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-form",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-invalid",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-with-button",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-with-label",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "textarea-with-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Styled textarea example for Fict"
+  },
+  {
+    "name": "theme-provider-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Light, dark and system preferences with storage and SSR support example for Fict"
+  },
+  {
+    "name": "time-picker-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Time input with native validation, minute and second precision example for Fict"
+  },
+  {
+    "name": "toast-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-destructive",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-promise",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-queue",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-simple",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-types",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-with-action",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toast-with-title",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Accessible notification regions with actions, async updates and independent queues example for Fict"
+  },
+  {
+    "name": "toggle-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-group-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-font-weight-selector",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-lg",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-outline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-single",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-sizes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-sm",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-spacing",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-group-vertical",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle group wrappers example for Fict"
+  },
+  {
+    "name": "toggle-lg",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-outline",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-sizes",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-sm",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "toggle-with-text",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Toggle primitive wrapper example for Fict"
+  },
+  {
+    "name": "tool-approval",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tool example for Fict"
+  },
+  {
+    "name": "tool-basic",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tool example for Fict"
+  },
+  {
+    "name": "tool-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tool example for Fict"
+  },
+  {
+    "name": "tool-sheet",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tool example for Fict"
+  },
+  {
+    "name": "tool-states",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "tool example for Fict"
+  },
+  {
+    "name": "tooltip-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "tooltip-disabled",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "tooltip-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "tooltip-keyboard",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "tooltip-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "tooltip-sides",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Tooltip primitive wrappers example for Fict"
+  },
+  {
+    "name": "trace-collapsible",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-commit",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-description",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-dialog",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-example",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-group",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-link",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-open",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-sheet",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-sources",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-static",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-status",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-steps",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-thinking",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-tool-calls",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "trace-turn",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Expandable activity traces with running, pending and error states example for Fict"
+  },
+  {
+    "name": "typography-blockquote",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-h1",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-h2",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-h3",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-h4",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-inline-code",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-large",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-lead",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-list",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-muted",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-p",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-rtl",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-small",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
+  },
+  {
+    "name": "typography-table",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "typography example for Fict"
   }
 ]

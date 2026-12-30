@@ -876,7 +876,7 @@ function loadCharts(): string[] {
     .sort((a, b) => a.localeCompare(b))
 }
 
-function loadFictRegistryIndex(): Array<{ name: string; type: "ui-component" | "block" | "theme" }> {
+function loadFictRegistryIndex(): Array<{ name: string; type: "ui-component" | "block" | "theme" | "registry:example" }> {
   if (!fs.existsSync(fictRegistryIndexFile)) {
     return []
   }
