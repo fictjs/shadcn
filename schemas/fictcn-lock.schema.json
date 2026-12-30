@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fict.js.org/schemas/fictcn-lock.schema.json",
+  "$id": "https://fictjs.github.io/shadcn/schema/fictcn-lock.json",
   "title": "fictcn lock",
   "type": "object",
   "required": ["version", "registry", "components", "blocks", "themes"],

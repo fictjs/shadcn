@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "calendar",
   "type": "registry:ui",
   "description": "Localized date grid with single, multiple and range selection",

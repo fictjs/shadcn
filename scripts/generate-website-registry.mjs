@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import fs from 'node:fs'
 import { copyExamples } from './lib/copy-examples.mjs'
 import path from 'node:path'
@@ -26,7 +27,7 @@ if (!fs.existsSync(distEntryPath)) {
 const registry = await import(distEntryPath)
 const api = await import('../dist/registry.js')
 const { defaultPresets } = await import('../dist/preset.js')
-const { configJsonSchema, registriesSchema, iconsSchema, registrySchema } = await import('../dist/schema.js')
+const { configJsonSchema, registriesSchema, iconsSchema, registrySchema, registryItemSchema } = await import('../dist/schema.js')
 const config = {
   ...registry.DEFAULT_CONFIG,
   aliases: { base: '@' },
@@ -100,7 +101,7 @@ for (const [previewName, componentName] of previews) {
     const entry = entriesByName.get(componentName)
     const target = `src/examples/${previewName}.tsx`
     const payload = {
-      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+      $schema: api.registryItemSchemaUrl,
       name: previewName,
       type: 'registry:example',
       description: `${entry?.description ?? componentName} example for Fict`,
@@ -128,7 +129,7 @@ fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, n
 // The generic directory and the CLI-specific index address identical files.
 // Keep one copy of each source and use the standard, source-free catalog for
 // consumers that resolve the {name} placeholder with "registry".
-const homepage = 'https://fictjs.github.io/shadcn'
+const homepage = api.siteUrl
 const catalog = api.createRegistryCatalog(registrySchema.parse({
   name: '@fict', homepage,
   items: index.map(({ name, version }) => ({ ...manifests.get(name), version })),
@@ -139,10 +140,7 @@ fs.writeFileSync(path.join(outputRoot, 'registry.json'),
   JSON.stringify(metadata, null, 2).slice(0, -2) + ',\n  "items": ' + compact(items) + '\n}\n')
 fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(items.map(({ name, version, type, title, description }) =>
   ({ name, type, version, title, description, manifest: 'fict/' + name + '.json' }))) + '\n')
-const directory = registriesSchema.parse([{
-  name: '@fict', homepage, url: homepage + '/r/fict/{name}.json',
-  description: 'Fict components, blocks, examples, themes and fonts.',
-}])
+const directory = registriesSchema.parse(api.registryDirectory)
 const writeJson = (name, data) =>
   fs.writeFileSync(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
 writeJson('registries', directory)
@@ -151,6 +149,20 @@ writeJson('config', configJsonSchema.parse({
   presets: Object.entries(defaultPresets).map(([name, preset]) => ({ name, base: 'fict', ...preset })),
 }))
 writeJson('icons/index', iconsSchema.parse(JSON.parse(fs.readFileSync(path.join(rootDir, 'packages/icons/src/glyph-names.json'), 'utf8'))))
+
+// Expose the schemas of this CLI build. Include fragments and full catalogs
+// both validate, while a root with neither items nor include is invalid.
+const schemaOptions = { io: 'input', target: 'draft-7', reused: 'ref' }
+writeJson('../schema/registry-item', {
+  ...z.toJSONSchema(registryItemSchema, schemaOptions), $id: api.registryItemSchemaUrl,
+})
+writeJson('../schema/registry', {
+  ...z.toJSONSchema(registrySchema, schemaOptions), $id: api.registrySchemaUrl,
+  anyOf: [{ required: ['items'] }, { required: ['include'] }],
+})
+for (const [file, url] of [['fictcn', 'schema.json'], ['fictcn-lock', 'schema/fictcn-lock.json']]) {
+  fs.copyFileSync(path.join(rootDir, 'schemas', file + '.schema.json'), path.join(rootDir, 'apps/v4/public', url))
+}
 
 // The browser only needs identifiers to render the Create picker. Keep source
 // files and package metadata in the separately loaded registry.

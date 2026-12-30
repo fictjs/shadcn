@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "use-form-action-demo",
   "type": "registry:example",
   "description": "Abortable FormData submissions with pending, error and reset state example for Fict",

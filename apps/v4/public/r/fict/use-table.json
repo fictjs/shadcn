@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "use-table",
   "type": "registry:hook",
   "description": "Reactive table state and cell rendering for TanStack Table 9",

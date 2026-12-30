@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "tanstack-ai-helper-demo",
   "type": "registry:example",
   "description": "tanstack-ai-helper example for Fict",

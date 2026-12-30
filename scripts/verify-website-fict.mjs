@@ -88,6 +88,15 @@ const expectedRegistryFiles = new Set(['index.json', 'registry.json'])
 const data = file => JSON.parse(fs.readFileSync(path.join(registryRoot, file + '.json'), 'utf8'))
 const portable = data('registry')
 assert.equal(portable.name, '@fict')
+const publicSchema = name => data('../../schema/' + name)
+assert.equal(portable.$schema, publicSchema('registry').$id)
+const itemSchema = publicSchema('registry-item')
+assert.equal(itemSchema.$id, portable.homepage + '/schema/registry-item.json')
+for (const [file, url] of [['fictcn', 'schema'], ['fictcn-lock', 'schema/fictcn-lock']]) {
+  const schema = data('../../' + url)
+  assert.equal(schema.$id, portable.homepage + '/' + url + '.json')
+  assert.deepEqual(schema, JSON.parse(fs.readFileSync(path.join(rootDir, 'schemas', file + '.schema.json'), 'utf8')))
+}
 assert.deepEqual(portable.items.map(item => item.name), registryIndex.map(item => item.name))
 assert.ok(portable.items.every(item => item.files?.every(file => file.content === undefined)), 'Catalog contains source bytes')
 assert.deepEqual(data('../index').map(entry => [entry.name, entry.type, entry.manifest]),
@@ -104,6 +113,7 @@ assert.deepEqual(
 for (const entry of registryIndex) {
   expectedRegistryFiles.add(`${entry.name}.json`)
   const item = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
+  assert.equal(item.$schema, itemSchema.$id, entry.name)
   if (entry.type === 'registry:example') assert.equal(item.type, 'registry:example', entry.name)
   if (entry.type === 'ui-component') {
     assert.equal(item.type, item.files[0].type, entry.name)

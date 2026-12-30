@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "input-otp-controlled",
   "type": "registry:example",
   "description": "OTP input slots with keyboard-aware focus behavior example for Fict",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "new-components-01",
   "type": "registry:block",
   "description": "Search projects and filter running deployments using field, item and empty states",

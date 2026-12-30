@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "use-form-demo",
   "type": "registry:example",
   "description": "Typed TanStack Form fields and Standard Schema validation for Fict example for Fict",

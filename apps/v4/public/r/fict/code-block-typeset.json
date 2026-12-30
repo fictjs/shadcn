@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "code-block-typeset",
   "type": "registry:example",
   "description": "Code samples with line variants, optional syntax highlighting, wrapping and clipboard feedback example for Fict",

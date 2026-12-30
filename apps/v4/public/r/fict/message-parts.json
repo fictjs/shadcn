@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "message-parts",
   "type": "registry:ui",
   "description": "Group typed message parts and render text, tools, files and custom data",

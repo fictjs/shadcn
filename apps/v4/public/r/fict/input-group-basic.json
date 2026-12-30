@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "input-group-basic",
   "type": "registry:example",
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",

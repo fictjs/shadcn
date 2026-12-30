@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { registrySchemaUrl } from '../../packages/registry/src/urls'
 import { registryItemTypeSchema, registryPaginationSchema, type Registry } from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { renderRegistryFont } from '../../packages/registry/src/font'
@@ -465,7 +466,7 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
   }
   if (Array.isArray(container.items)) {
     const items = container.items as RemoteRegistryEntry[]
-    if (container.$schema !== 'https://ui.shadcn.com/schema/registry.json') return items
+    if (container.$schema !== registrySchemaUrl && container.$schema !== 'https://ui.shadcn.com/schema/registry.json') return items
     // Standard build catalogs describe author-side file paths. Only item
     // manifests contain distributable contents and install destinations.
     return items.map(entry => Array.isArray(entry?.files) && entry.files.some(file => file?.content === undefined)

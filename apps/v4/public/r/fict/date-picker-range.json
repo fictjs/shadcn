@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "date-picker-range",
   "type": "registry:example",
   "description": "A calendar popover for single dates and date ranges with form values example for Fict",

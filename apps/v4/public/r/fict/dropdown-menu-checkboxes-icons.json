@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "dropdown-menu-checkboxes-icons",
   "type": "registry:example",
   "description": "Dropdown menu wrappers example for Fict",

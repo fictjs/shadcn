@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "message-scroller-group-chat",
   "type": "registry:example",
   "description": "Anchored transcript with history preservation and optional automatic following example for Fict",

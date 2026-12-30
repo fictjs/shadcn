@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "time-picker",
   "type": "registry:ui",
   "description": "Time input with native validation, minute and second precision",

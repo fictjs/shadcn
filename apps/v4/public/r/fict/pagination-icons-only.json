@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "pagination-icons-only",
   "type": "registry:example",
   "description": "Pagination primitives aligned with button variants example for Fict",

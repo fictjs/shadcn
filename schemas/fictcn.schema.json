@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fict.js.org/schemas/fictcn.schema.json",
+  "$id": "https://fictjs.github.io/shadcn/schema.json",
   "title": "fictcn config",
   "type": "object",
   "required": [

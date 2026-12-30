@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "qr-code",
   "type": "registry:ui",
   "description": "Responsive SVG QR codes with an accessible label and quiet zone",

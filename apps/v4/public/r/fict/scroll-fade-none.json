@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "scroll-fade-none",
   "type": "registry:example",
   "description": "scroll-fade example for Fict",

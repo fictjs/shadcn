@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { resolvePathWithinRoot } from './paths'
 import { inspectRegistry, formatRegistryDiagnostics, type RegistrySourceOptions } from './source'
+import { registrySchemaUrl, registryItemSchemaUrl } from './urls'
 import type { Registry, RegistryItem } from './schema'
 
 export interface RegistryBuildOptions extends RegistrySourceOptions {
@@ -10,12 +11,10 @@ export interface RegistryBuildOptions extends RegistrySourceOptions {
   dryRun?: boolean
 }
 
-const schemas = 'https://ui.shadcn.com/schema/'
-
 export function createRegistryCatalog(registry: Registry): Registry {
   return {
     ...registry,
-    $schema: schemas + 'registry.json',
+    $schema: registrySchemaUrl,
     name: registry.name,
     homepage: registry.homepage,
     items: registry.items.map(item => {
@@ -71,7 +70,7 @@ export async function buildRegistry(options: RegistryBuildOptions = {}) {
     outputs.set(file, JSON.stringify(value, null, 2) + '\n')
   }
   for (const item of registry.items) {
-    plan(item.name, { ...item, $schema: schemas + 'registry-item.json' })
+    plan(item.name, { ...item, $schema: registryItemSchemaUrl })
   }
   plan('registry', createRegistryCatalog(registry))
   // Some legacy registries have a real theme named "index".

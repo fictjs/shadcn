@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "chain-of-thought-demo",
   "type": "registry:example",
   "description": "chain-of-thought example for Fict",

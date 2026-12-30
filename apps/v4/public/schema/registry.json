@@ -1,22 +1,813 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
-  "description": "A shadcn registry of components, hooks, pages, etc.",
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "properties": {
+    "$schema": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
     "name": {
-      "type": "string"
+      "$ref": "#/definitions/__schema0"
     },
     "homepage": {
-      "type": "string"
+      "$ref": "#/definitions/__schema0"
+    },
+    "include": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
     },
     "items": {
       "type": "array",
       "items": {
-        "$ref": "https://ui.shadcn.com/schema/registry-item.json"
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "$schema": {
+                "$ref": "#/definitions/__schema2"
+              },
+              "name": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "version": {
+                "$ref": "#/definitions/__schema3"
+              },
+              "title": {
+                "$ref": "#/definitions/__schema4"
+              },
+              "author": {
+                "$ref": "#/definitions/__schema5"
+              },
+              "description": {
+                "$ref": "#/definitions/__schema6"
+              },
+              "extends": {
+                "$ref": "#/definitions/__schema7"
+              },
+              "dependencies": {
+                "$ref": "#/definitions/__schema8"
+              },
+              "devDependencies": {
+                "$ref": "#/definitions/__schema9"
+              },
+              "registryDependencies": {
+                "$ref": "#/definitions/__schema10"
+              },
+              "files": {
+                "$ref": "#/definitions/__schema11"
+              },
+              "cssVars": {
+                "$ref": "#/definitions/__schema14"
+              },
+              "css": {
+                "$ref": "#/definitions/__schema16"
+              },
+              "envVars": {
+                "$ref": "#/definitions/__schema18"
+              },
+              "tailwind": {
+                "$ref": "#/definitions/__schema19"
+              },
+              "meta": {
+                "$ref": "#/definitions/__schema20"
+              },
+              "docs": {
+                "$ref": "#/definitions/__schema21"
+              },
+              "categories": {
+                "$ref": "#/definitions/__schema22"
+              },
+              "type": {
+                "type": "string",
+                "const": "registry:font"
+              },
+              "font": {
+                "type": "object",
+                "properties": {
+                  "family": {
+                    "$ref": "#/definitions/__schema0"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "const": "google"
+                  },
+                  "import": {
+                    "$ref": "#/definitions/__schema0"
+                  },
+                  "variable": {
+                    "$ref": "#/definitions/__schema0"
+                  },
+                  "weight": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema1"
+                      }
+                    ]
+                  },
+                  "subsets": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema1"
+                      }
+                    ]
+                  },
+                  "selector": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema0"
+                      }
+                    ]
+                  },
+                  "dependency": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema0"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "family",
+                  "provider",
+                  "import",
+                  "variable"
+                ],
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "font"
+            ],
+            "additionalProperties": {
+              "$ref": "#/definitions/__schema23"
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "$schema": {
+                "$ref": "#/definitions/__schema2"
+              },
+              "name": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "version": {
+                "$ref": "#/definitions/__schema3"
+              },
+              "title": {
+                "$ref": "#/definitions/__schema4"
+              },
+              "author": {
+                "$ref": "#/definitions/__schema5"
+              },
+              "description": {
+                "$ref": "#/definitions/__schema6"
+              },
+              "extends": {
+                "$ref": "#/definitions/__schema7"
+              },
+              "dependencies": {
+                "$ref": "#/definitions/__schema8"
+              },
+              "devDependencies": {
+                "$ref": "#/definitions/__schema9"
+              },
+              "registryDependencies": {
+                "$ref": "#/definitions/__schema10"
+              },
+              "files": {
+                "$ref": "#/definitions/__schema11"
+              },
+              "cssVars": {
+                "$ref": "#/definitions/__schema14"
+              },
+              "css": {
+                "$ref": "#/definitions/__schema16"
+              },
+              "envVars": {
+                "$ref": "#/definitions/__schema18"
+              },
+              "tailwind": {
+                "$ref": "#/definitions/__schema19"
+              },
+              "meta": {
+                "$ref": "#/definitions/__schema20"
+              },
+              "docs": {
+                "$ref": "#/definitions/__schema21"
+              },
+              "categories": {
+                "$ref": "#/definitions/__schema22"
+              },
+              "type": {
+                "type": "string",
+                "const": "registry:base"
+              },
+              "config": {
+                "type": "object",
+                "properties": {
+                  "$schema": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema0"
+                      }
+                    ]
+                  },
+                  "style": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema0"
+                      }
+                    ]
+                  },
+                  "rsc": {
+                    "type": "boolean"
+                  },
+                  "tsx": {
+                    "type": "boolean"
+                  },
+                  "tailwind": {
+                    "type": "object",
+                    "properties": {
+                      "config": {
+                        "type": "string"
+                      },
+                      "css": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "baseColor": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "cssVariables": {
+                        "type": "boolean"
+                      },
+                      "prefix": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "iconLibrary": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/__schema0"
+                      }
+                    ]
+                  },
+                  "rtl": {
+                    "type": "boolean"
+                  },
+                  "menuColor": {
+                    "type": "string",
+                    "enum": [
+                      "default",
+                      "inverted",
+                      "default-translucent",
+                      "inverted-translucent"
+                    ]
+                  },
+                  "menuAccent": {
+                    "type": "string",
+                    "enum": [
+                      "subtle",
+                      "bold"
+                    ]
+                  },
+                  "aliases": {
+                    "type": "object",
+                    "properties": {
+                      "components": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "utils": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "ui": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "lib": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      },
+                      "hooks": {
+                        "allOf": [
+                          {
+                            "$ref": "#/definitions/__schema0"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "registries": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/__schema24"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "$ref": "#/definitions/__schema24"
+                            },
+                            "headers": {
+                              "allOf": [
+                                {
+                                  "$ref": "#/definitions/__schema25"
+                                }
+                              ]
+                            },
+                            "params": {
+                              "allOf": [
+                                {
+                                  "$ref": "#/definitions/__schema25"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": {
+              "$ref": "#/definitions/__schema23"
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "$schema": {
+                "$ref": "#/definitions/__schema2"
+              },
+              "name": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "version": {
+                "$ref": "#/definitions/__schema3"
+              },
+              "title": {
+                "$ref": "#/definitions/__schema4"
+              },
+              "author": {
+                "$ref": "#/definitions/__schema5"
+              },
+              "description": {
+                "$ref": "#/definitions/__schema6"
+              },
+              "extends": {
+                "$ref": "#/definitions/__schema7"
+              },
+              "dependencies": {
+                "$ref": "#/definitions/__schema8"
+              },
+              "devDependencies": {
+                "$ref": "#/definitions/__schema9"
+              },
+              "registryDependencies": {
+                "$ref": "#/definitions/__schema10"
+              },
+              "files": {
+                "$ref": "#/definitions/__schema11"
+              },
+              "cssVars": {
+                "$ref": "#/definitions/__schema14"
+              },
+              "css": {
+                "$ref": "#/definitions/__schema16"
+              },
+              "envVars": {
+                "$ref": "#/definitions/__schema18"
+              },
+              "tailwind": {
+                "$ref": "#/definitions/__schema19"
+              },
+              "meta": {
+                "$ref": "#/definitions/__schema20"
+              },
+              "docs": {
+                "$ref": "#/definitions/__schema21"
+              },
+              "categories": {
+                "$ref": "#/definitions/__schema22"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "registry:ui",
+                  "registry:lib",
+                  "registry:hook",
+                  "registry:component",
+                  "registry:block",
+                  "registry:file",
+                  "registry:page",
+                  "registry:style",
+                  "registry:theme",
+                  "registry:item",
+                  "registry:example",
+                  "registry:internal"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": {
+              "$ref": "#/definitions/__schema23"
+            }
+          }
+        ]
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "hasMore": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "total",
+        "offset",
+        "limit",
+        "hasMore"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "homepage"
+  ],
+  "additionalProperties": {},
+  "definitions": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema0"
+      }
+    },
+    "__schema2": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "__schema3": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "__schema4": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "__schema5": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "__schema6": {
+      "type": "string"
+    },
+    "__schema7": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "__schema8": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
+    },
+    "__schema9": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
+    },
+    "__schema10": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
+    },
+    "__schema11": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "content": {
+                "$ref": "#/definitions/__schema12"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "registry:file",
+                  "registry:page"
+                ]
+              },
+              "target": {
+                "$ref": "#/definitions/__schema0"
+              }
+            },
+            "required": [
+              "path",
+              "type",
+              "target"
+            ],
+            "additionalProperties": {
+              "$ref": "#/definitions/__schema13"
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "content": {
+                "$ref": "#/definitions/__schema12"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "registry:ui",
+                  "registry:lib",
+                  "registry:hook",
+                  "registry:component",
+                  "registry:block",
+                  "registry:style",
+                  "registry:theme",
+                  "registry:item",
+                  "registry:example",
+                  "registry:internal",
+                  "registry:base",
+                  "registry:font"
+                ]
+              },
+              "target": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/__schema0"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "type"
+            ],
+            "additionalProperties": {
+              "$ref": "#/definitions/__schema13"
+            }
+          }
+        ]
+      }
+    },
+    "__schema12": {
+      "type": "string"
+    },
+    "__schema13": {},
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema15"
+            }
+          ]
+        },
+        "dark": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema15"
+            }
+          ]
+        },
+        "theme": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema15"
+            }
+          ]
+        }
+      }
+    },
+    "__schema15": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/__schema0"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "__schema16": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/__schema0"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/__schema17"
+      }
+    },
+    "__schema17": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/definitions/__schema15"
+              }
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/__schema0"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/__schema17"
+          }
+        }
+      ]
+    },
+    "__schema18": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema15"
+        }
+      ]
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "config": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/__schema1"
+                }
+              ]
+            },
+            "theme": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/definitions/__schema0"
+              },
+              "additionalProperties": {}
+            },
+            "plugins": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/__schema1"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {}
+        }
+      },
+      "additionalProperties": {}
+    },
+    "__schema20": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/__schema0"
+      },
+      "additionalProperties": {}
+    },
+    "__schema21": {
+      "type": "string"
+    },
+    "__schema22": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
+    },
+    "__schema23": {},
+    "__schema24": {
+      "type": "string"
+    },
+    "__schema25": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string"
       }
     }
   },
-  "required": ["name", "homepage", "items"],
-  "uniqueItems": true,
-  "minItems": 1
+  "$id": "https://fictjs.github.io/shadcn/schema/registry.json",
+  "anyOf": [
+    {
+      "required": [
+        "items"
+      ]
+    },
+    {
+      "required": [
+        "include"
+      ]
+    }
+  ]
 }

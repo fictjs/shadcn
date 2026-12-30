@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "alert-dialog-small-media",
   "type": "registry:example",
   "description": "Alert dialog wrappers example for Fict",

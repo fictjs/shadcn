@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "drawer-nested",
   "type": "registry:example",
   "description": "Directional drawers with swipe gestures, snap points and nested dialogs example for Fict",

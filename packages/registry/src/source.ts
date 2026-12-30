@@ -1,6 +1,7 @@
 import {
   RegistryItemNotFoundError, RegistryLocalFileError, RegistryParseError, RegistryValidationError,
 } from './errors'
+import { registryItemSchemaUrl } from './urls'
 import { isRegistryItemName } from './namespace'
 import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
@@ -223,7 +224,7 @@ export async function loadRegistryItem(itemName: string, options: LoadRegistryOp
   const registry = await loadSources(options, itemName)
   const item = registry.items.find(candidate => candidate.name === itemName)
   if (!item) throw new RegistryItemNotFoundError(itemName)
-  return { ...item, $schema: 'https://ui.shadcn.com/schema/registry-item.json' }
+  return { ...item, $schema: registryItemSchemaUrl }
 }
 
 export async function validateRegistry(options: RegistrySourceOptions = {}): Promise<RegistryValidationReport> {

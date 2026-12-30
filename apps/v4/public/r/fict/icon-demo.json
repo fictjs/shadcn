@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "icon-demo",
   "type": "registry:example",
   "description": "Render a named Lucide icon with accessible SVG defaults example for Fict",

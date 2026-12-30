@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "attachment-image",
   "type": "registry:example",
   "description": "Attachment cards with file states, media, triggers and independent actions example for Fict",

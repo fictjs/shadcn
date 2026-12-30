@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "render-element",
   "type": "registry:lib",
   "description": "Compose native Fict elements and callbacks with live primitive state",

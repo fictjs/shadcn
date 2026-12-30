@@ -242,7 +242,7 @@ Running `fictcn init` creates a `fictcn.json` at your project root:
 
 ```jsonc
 {
-  "$schema": "https://fict.js.org/schemas/fictcn.schema.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema.json",
   "version": 1,
   "style": "tailwind-css-vars",
   "componentsDir": "src/components/ui",
@@ -442,8 +442,8 @@ pnpm test:e2e        # exercise the built Storybook site
 
 Schemas for editor autocompletion and validation:
 
-- **Config**: `https://fict.js.org/schemas/fictcn.schema.json`
-- **Lock file**: `https://fict.js.org/schemas/fictcn-lock.schema.json`
+- **Config**: `https://fictjs.github.io/shadcn/schema.json`
+- **Lock file**: `https://fictjs.github.io/shadcn/schema/fictcn-lock.json`
 
 Local copies are in the `schemas/` directory.
 

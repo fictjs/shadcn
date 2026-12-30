@@ -1,3 +1,4 @@
+import { registryItemSchemaUrl } from '../../packages/registry/src/urls'
 import { getBlocksDir, getExamplesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
 import type { RegistryDestinations } from './destinations'
@@ -26,7 +27,7 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
   })
   if (!files.length && !entry.bundle) throw new Error(`No files for ${entry.name}`)
   return {
-    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+    $schema: registryItemSchemaUrl,
     name: entry.name,
     type: entry.registryType ?? (entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
       : entry.type === 'block' ? 'registry:block'

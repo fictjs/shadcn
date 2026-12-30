@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "combobox-form",
   "type": "registry:example",
   "description": "Filterable combobox with controlled value and open state example for Fict",

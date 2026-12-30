@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "field-demo",
   "type": "registry:example",
   "description": "Field composition primitives for labels and messages example for Fict",

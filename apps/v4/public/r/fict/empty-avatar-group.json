@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "empty-avatar-group",
   "type": "registry:example",
   "description": "Empty-state layout primitives example for Fict",

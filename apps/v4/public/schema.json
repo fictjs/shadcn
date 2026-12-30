@@ -1,109 +1,105 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fictjs.github.io/shadcn/schema.json",
+  "title": "fictcn config",
   "type": "object",
+  "required": [
+    "version",
+    "style",
+    "componentsDir",
+    "libDir",
+    "css",
+    "tailwindConfig",
+    "registry",
+    "aliases"
+  ],
   "properties": {
-    "style": {
-      "type": "string",
-      "enum": ["default", "new-york", "radix-vega", "radix-nova", "radix-maia", "radix-lyra", "radix-mira", "base-vega", "base-nova", "base-maia", "base-lyra", "base-mira"]
-    },
-    "tailwind": {
-      "type": "object",
-      "properties": {
-        "config": {
-          "type": "string"
-        },
-        "css": {
-          "type": "string"
-        },
-        "baseColor": {
-          "type": "string"
-        },
-        "cssVariables": {
-          "type": "boolean"
-        },
-        "prefix": {
-          "type": "string"
-        }
-      },
-      "required": ["config", "css", "baseColor", "cssVariables"]
-    },
-    "rsc": {
-      "type": "boolean"
-    },
-    "tsx": {
-      "type": "boolean"
-    },
-    "iconLibrary": {
+    "$schema": {
       "type": "string"
     },
-    "aliases": {
+    "version": {
+      "const": 1
+    },
+    "style": {
+      "type": "string",
+      "enum": ["tailwind-css-vars", "vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
+    },
+    "design": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "utils": {
-          "type": "string"
-        },
-        "components": {
-          "type": "string"
-        },
-        "ui": {
-          "type": "string"
-        },
-        "lib": {
-          "type": "string"
-        },
-        "hooks": {
-          "type": "string"
+        "menuColor": {"type": "string", "enum": ["default", "inverted", "default-translucent", "inverted-translucent"]},
+        "menuAccent": {"type": "string", "enum": ["subtle", "bold"]},
+        "radius": {"type": "string", "enum": ["default", "none", "small", "medium", "large"]},
+        "font": {"type": "string", "enum": ["inter", "noto-sans", "nunito-sans", "figtree", "roboto", "raleway", "dm-sans", "public-sans", "outfit", "jetbrains-mono", "geist", "geist-mono", "lora", "merriweather", "playfair-display", "noto-serif", "roboto-slab", "oxanium", "manrope", "space-grotesk", "montserrat", "ibm-plex-sans", "source-sans-3", "instrument-sans", "eb-garamond", "instrument-serif"]},
+        "iconLibrary": {"type": "string", "enum": ["lucide", "hugeicons", "tabler", "phosphor", "remixicon"]},
+        "theme": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "amber", "blue", "cyan", "emerald", "fuchsia", "green", "indigo", "lime", "orange", "pink", "purple", "red", "rose", "sky", "teal", "violet", "yellow", "mauve", "olive", "mist", "taupe"]},
+        "baseColor": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "mauve", "olive", "mist", "taupe"]},
+        "chartColor": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "amber", "blue", "cyan", "emerald", "fuchsia", "green", "indigo", "lime", "orange", "pink", "purple", "red", "rose", "sky", "teal", "violet", "yellow", "mauve", "olive", "mist", "taupe"]},
+        "fontHeading": {"type": "string", "enum": ["inherit", "inter", "noto-sans", "nunito-sans", "figtree", "roboto", "raleway", "dm-sans", "public-sans", "outfit", "jetbrains-mono", "geist", "geist-mono", "lora", "merriweather", "playfair-display", "noto-serif", "roboto-slab", "oxanium", "manrope", "space-grotesk", "montserrat", "ibm-plex-sans", "source-sans-3", "instrument-sans", "eb-garamond", "instrument-serif"]},
+        "rtl": {"type": "boolean"},
+        "pointer": {"type": "boolean"}
+      }
+    },
+    "componentsDir": {
+      "type": "string",
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+"
+    },
+    "libDir": {
+      "type": "string",
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+"
+    },
+    "css": {
+      "type": "string",
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+"
+    },
+    "tailwindConfig": {
+      "type": "string",
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+"
+    },
+    "registry": {
+      "oneOf": [
+        { "const": "builtin" },
+        {
+          "type": "string",
+          "pattern": "^(https?:\\/\\/|file:\\/\\/).+"
         }
-      },
-      "required": ["utils", "components"]
+      ]
     },
-    "menuColor": {
-      "type": "string",
-      "enum": ["default", "inverted"]
-    },
-    "menuAccent": {
-      "type": "string",
-      "enum": ["subtle", "bold"]
-    },
-    "rtl": {
-      "type": "boolean"
+    "registryItems": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[\\w-]+(?:\\.[\\w-]+)*(?:/[\\w-]+(?:\\.[\\w-]+)*)*$" },
+      "additionalProperties": { "type": "string", "pattern": "^((?:https?|file)://[^?#]+|\\./.+\\.json)$" }
     },
     "registries": {
       "type": "object",
-      "patternProperties": {
-        "^@": {
-          "oneOf": [
-            {
-              "type": "string",
-              "pattern": "\\{name\\}"
+      "propertyNames": { "pattern": "^@(?!shadcn$|fict$)[a-zA-Z0-9][a-zA-Z0-9_-]*$" },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "pattern": "^(https?|file)://.*\\{name\\}" },
+          {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "pattern": "^(https?|file)://.*\\{name\\}" },
+              "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+              "params": { "type": "object", "additionalProperties": { "type": "string" } }
             },
-            {
-              "type": "object",
-              "properties": {
-                "url": {
-                  "type": "string",
-                  "pattern": "\\{name\\}"
-                },
-                "params": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "string"
-                  }
-                },
-                "headers": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "string"
-                  }
-                }
-              },
-              "required": ["url"]
-            }
-          ]
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "required": ["base"],
+      "properties": {
+        "base": {
+          "type": "string"
         }
       },
       "additionalProperties": false
     }
   },
-  "required": ["style", "tailwind", "rsc", "aliases"]
+  "additionalProperties": false
 }

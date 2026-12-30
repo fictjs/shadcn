@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "create-tanstack-chat",
   "type": "registry:hook",
   "description": "Local scripted transport for TanStack AI conversations",
