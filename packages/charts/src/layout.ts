@@ -21,6 +21,8 @@ export interface LayoutOptions {
   spokes?: boolean
   axes?: boolean | 'x' | 'y'
   horizontal?: boolean
+  /** Reverse the Cartesian category axis while keeping row indices stable. */
+  reversed?: boolean
   stacked?: boolean | 'expand'
   curve?: 'linear' | 'step' | 'smooth'
   dots?: boolean | 'color' | 'square'
@@ -158,7 +160,10 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
   const scale = (value: number) => sideways
     ? left + (value - low) / (high - low) * width
     : top + (high - value) / (high - low) * height
-  const center = (i: number) => (sideways ? top : left) + stride * (i + 0.5)
+  const center = (index: number) => {
+    const position = options.reversed ? data.length - index - 1 : index
+    return (sideways ? top : left) + stride * (position + 0.5)
+  }
   for (let i = 0; i <= 4; i++) {
     const value = low + i * (high - low) / 4
     const at = scale(value)

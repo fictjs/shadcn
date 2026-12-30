@@ -128,6 +128,8 @@ function makeChart(props: ChartPlotProps, id: string) {
   function graphic() {
     const data = rows()
     const plot = layout()
+    const sideways = props.type === 'bar' && props.horizontal
+    const reversed = props.reversed && (props.type === 'bar' || props.type === 'line' || props.type === 'area')
     const marks = (values: Mark[]) => values.map((mark, index) => draw(mark, index, id))
     const label = props.label ?? props.type + ' chart'
     if (!data.length) return jsx('div', { role: 'status', children: props.empty ?? 'No data' })
@@ -164,9 +166,11 @@ function makeChart(props: ChartPlotProps, id: string) {
             else if (props.onSelect && (event.key === ' ' || event.key === 'Enter')) {
               event.preventDefault()
               props.onSelect(group.datum)
-            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' ||
+              (sideways && (event.key === 'ArrowUp' || event.key === 'ArrowDown'))) {
               event.preventDefault()
-              const delta = event.key === 'ArrowRight' ? 1 : -1
+              const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+              const delta = forward !== !!reversed ? 1 : -1
               const points = (event.currentTarget as SVGGElement).parentElement?.querySelectorAll<SVGGElement>('[data-chart-point]')
               points?.[(index + delta + points.length) % points.length]?.focus()
             }

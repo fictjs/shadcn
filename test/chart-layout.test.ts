@@ -37,6 +37,20 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it.each(['area', 'line', 'bar'] as const)('reverses the category coordinates without changing %s data', type => {
+    const data = [{ label: 'Jan', value: 8 }, { label: 'Feb', value: 2 }, { label: 'Mar', value: 6 }]
+    const normal = buildPlot({ type, data })
+    const reversed = buildPlot({ type, data, reversed: true })
+    expect(reversed.groups.map(group => group.x)).toEqual(normal.groups.map(group => group.x).reverse())
+    expect(reversed.groups.map(group => group.y)).toEqual(normal.groups.map(group => group.y))
+    for (const [index, group] of reversed.groups.entries()) {
+      expect(group.datum.index).toBe(index)
+      expect(group.datum.row).toBe(data[index])
+      expect(group.marks.find(mark => mark.type === 'text')?.text).toBe(data[index].label)
+    }
+    if (type !== 'bar') expect(reversed.series[0].attrs.d).not.toBe(normal.series[0].attrs.d)
+  })
+
   it.each([true, false])('spaces only the requested Cartesian axis (horizontal %s)', horizontal => {
     const data = [{ label: 'April', value: 3 }, { label: 'May', value: 6 }]
     const options = { type: 'bar' as const, horizontal, data, width: 240, height: 120, padding: 0, grid: false }

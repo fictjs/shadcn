@@ -6,6 +6,7 @@ const data = [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 32 }, { label:
 export default function Charts() {
   const selected = createSignal('')
   const axes = createSignal(true)
+  const reversed = createSignal(false)
   const selection = createChartInteraction()
   selection.tooltip({ defaultIndex: 1 })
   return (
@@ -16,9 +17,10 @@ export default function Charts() {
       <ChartPlot type="radial" data={data} />
       <ChartPlot type="radar" data={data} grid="circle" />
       <button onClick={() => axes(!axes())}>Axes</button>
-      <ChartPlot type="line" data={data} axes={axes()} interaction={selection} label="Forecast" />
+      <button onClick={() => reversed(!reversed())}>Reverse</button>
+      <ChartPlot type="line" data={data} reversed={reversed()} axes={axes()} interaction={selection} label="Forecast" />
       <span data-current="forecast">{selection.active()?.label}</span>
-      <ChartPlot type="bar" data={data} />
+      <ChartPlot type="bar" data={data} label="Rank" reversed horizontal tooltip />
       <output>{selected()}</output>
     </div>
   )
