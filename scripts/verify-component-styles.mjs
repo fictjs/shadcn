@@ -30,6 +30,13 @@ function generate() {
   cli('apply', '--rtl', '--skip-install')
   const imports = [`import { DirectionProvider, useDirection } from '@/components/ui/direction'`]
   const demos = []
+  const inline = {
+    ...DEFAULT_CONFIG, style: 'mira', componentsDir: 'src/components/inline', cssVariables: false,
+    design: { baseColor: 'olive', theme: 'blue' },
+  }
+  for (const file of renderComponentFiles('button', inline)) write(file.relativePath, file.content)
+  imports.push("import { Button as InlineButton } from '@/components/inline/button'")
+  demos.push('<section id="inline"><InlineButton>Inline colors</InlineButton></section>')
   for (const library of iconLibraries) {
     cli('apply', '--icon-library', library, '--skip-install')
     const file = 'src/lib/component-icons.ts'
@@ -141,6 +148,21 @@ async function check(url) {
       await expect(svg.locator('path').first()).toBeVisible()
     }
     await page.addStyleTag({ content: '* { transition: none !important }' })
+    // Minification can turn OKLCH literals into sRGB. Compare painted
+    // channels with one unit of rounding tolerance, independent of syntax.
+    const inline = page.locator('#inline button')
+    for (const [dark, expected] of [[false, [20, 71, 230]], [true, [25, 60, 184]]]) {
+      const rgb = await inline.evaluate((node, dark) => {
+        node.parentElement.classList.toggle('dark', dark)
+        node.style.setProperty('--fictcn-primary', 'red')
+        const canvas = globalThis.document.createElement('canvas').getContext('2d')
+        canvas.fillStyle = globalThis.getComputedStyle(node).backgroundColor
+        canvas.fillRect(0, 0, 1, 1)
+        return Array.from(canvas.getImageData(0, 0, 1, 1).data)
+      }, dark)
+      expect(rgb[3]).toBe(255)
+      expect(expected.every((channel, index) => Math.abs(channel - rgb[index]) <= 1)).toBe(true)
+    }
     for (const { name } of componentStyles) {
       const section = page.locator('#' + name)
       const height = heights[name] + 'px'
