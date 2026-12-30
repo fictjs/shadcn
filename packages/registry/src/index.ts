@@ -1,3 +1,4 @@
+export * from './errors'
 export * from './schema'
 export { assertPackageSpec } from './dependency'
 export * from './source'

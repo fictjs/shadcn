@@ -54,6 +54,7 @@ function checkPackageTypes() {
     const logical: string = transforms.applyRtlMapping('pl-4')
     const entry: schema.RegistryItem = registry.registryItemSchema.parse({ name: 'kit', type: 'registry:item' })
     const endpoint: string = registry.resolveRegistryRequest('https://example.org/{name}', entry.name, 'nova').url
+    const loadItem: (item: string, options?: api.LoadRegistryOptions) => Promise<schemas.RegistryItem> = api.loadRegistryItem
     const validate: (options?: registry.RegistrySourceOptions) => Promise<registry.RegistryValidationReport> = registry.validateRegistry
     import styles = require('@fictjs/shadcn-styles')
     const mira: styles.StyleMap = styles.getStyleMap('mira')
@@ -102,9 +103,10 @@ function checkPackageTypes() {
     import { registryItemSchema, type RegistryItem } from '@fictjs/shadcn/schema'
     const item: RegistryItem = registryItemSchema.parse({ name: 'card', type: 'registry:ui' })
     searchRegistryItems([item], 'card')
-    import { buildRegistry, registrySchema, resolveRegistryRequest } from '@fictjs/shadcn-registry'
+    import { loadRegistry, buildRegistry, registrySchema, resolveRegistryRequest } from '@fictjs/shadcn-registry'
     import type { Registry, RegistryConfig } from '@fictjs/shadcn-registry/schema'
     import { transformDirection } from '@fictjs/shadcn-registry/transform'
+    const getCatalog: () => Promise<Registry> = loadRegistry
     const source: string = transformDirection('<div class="ml-2" />')
     const catalog: Registry = registrySchema.parse({ name: 'demo', homepage: 'https://example.org', items: [] })
     const sources: RegistryConfig = { '@team': 'https://example.org/{name}' }
@@ -208,6 +210,9 @@ async function prepareConsumer() {
     const request = mod.resolveRegistryRequest('https://example.org/{style}/{name}', 'card', 'nova')
     assert.equal(request.url, 'https://example.org/nova/card')
     assert.equal(typeof mod.buildRegistry, 'function')
+    assert.equal(typeof mod.loadRegistry, 'function')
+    assert.equal(typeof mod.loadRegistryItem, 'function')
+    await assert.rejects(mod.loadRegistry({ cwd }), mod.RegistryLocalFileError)
     assert.equal(typeof mod.validateRegistry, 'function')
     assert.equal(mod.registryItemSchema.parse({ name: 'news', type: 'registry:ui' }).name, 'news')
   }

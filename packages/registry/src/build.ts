@@ -14,6 +14,7 @@ const schemas = 'https://ui.shadcn.com/schema/'
 
 export function createRegistryCatalog(registry: Registry): Registry {
   return {
+    ...registry,
     $schema: schemas + 'registry.json',
     name: registry.name,
     homepage: registry.homepage,

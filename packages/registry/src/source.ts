@@ -1,3 +1,6 @@
+import {
+  RegistryItemNotFoundError, RegistryLocalFileError, RegistryParseError, RegistryValidationError,
+} from './errors'
 import { isRegistryItemName } from './namespace'
 import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
@@ -18,6 +21,7 @@ export interface RegistryDiagnostic {
   registryFile: string
   itemName?: string
   filePath?: string
+  code?: 'LOCAL_FILE_ERROR' | 'PARSE_ERROR'
   message: string
 }
 
@@ -38,13 +42,13 @@ function sourceFile(root: string, directory: string, relative: string) {
   if (!file || /^(?:[a-z][a-z\d+.-]*:|\/)/i.test(file) || file.split('/').includes('..')) {
     throw new Error('Expected a local relative path without parent traversal.')
   }
-  const absolute = resolvePathWithinRoot(root, path.resolve(directory, file))
+  const absolute = resolvePathWithinRoot(root, resolvePathWithinRoot(directory, file))
   if (absolute === directory) throw new Error('Expected a file, received a directory.')
   return absolute
 }
 
 /** Read every branch independently so a broken include cannot hide unrelated errors. */
-export async function inspectRegistry(options: RegistrySourceOptions = {}) {
+async function inspectSources(options: RegistrySourceOptions, files: true | false | string) {
   const root = path.resolve(options.cwd ?? process.cwd())
   const entry = path.resolve(root, options.registryFile ?? 'registry.json')
   const diagnostics: RegistryDiagnostic[] = []
@@ -56,12 +60,13 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
   const items: RegistryItem[] = []
   let name = ''
   let homepage = ''
+  let metadata: Record<string, unknown> = {}
   let usesInclude = false
   let count = 0
 
   async function read(file: string, depth: number): Promise<void> {
-    const problem = (text: string, itemName?: string, filePath?: string) => {
-      diagnostics.push({ registryFile: file, message: text, itemName, filePath })
+    const problem = (text: string, itemName?: string, filePath?: string, code?: RegistryDiagnostic['code']) => {
+      diagnostics.push({ registryFile: file, message: text, itemName, filePath, ...(code && { code }) })
     }
     if (depth > 32) return problem('Registry includes exceed the maximum depth of 32.')
     if (path.basename(file) !== 'registry.json') return problem('Expected a file named registry.json.')
@@ -76,7 +81,7 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
       sources.add(canonical)
       json = JSON.parse(await readFile(file, 'utf8'))
     } catch (error) {
-      return problem(message(error))
+      return problem(message(error), undefined, undefined, error instanceof SyntaxError ? 'PARSE_ERROR' : 'LOCAL_FILE_ERROR')
     }
     if (!object(json)) return problem('Expected a registry object.')
     if (!depth) {
@@ -85,6 +90,8 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
       if (typeof json.homepage !== 'string' || !json.homepage.trim()) problem('Missing registry homepage.')
       else homepage = json.homepage
       usesInclude = json.include !== undefined
+      metadata = { ...json }
+      delete metadata.include
     }
     if (json.items === undefined && json.include === undefined) problem('A registry requires items or include.')
     if (json.items !== undefined && !Array.isArray(json.items)) problem('Expected an array of items.')
@@ -132,9 +139,14 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
         try {
           if (input.target !== undefined) registryFileTarget(input.target)
           const location = sourceFile(root, directory, input.path)
-          if (input.content === undefined) {
-            sources.add(await realpath(location))
-            input.content = await readFile(location, 'utf8')
+          if (input.content === undefined && (files === true || files === item.name)) {
+            try {
+              sources.add(await realpath(location))
+              input.content = await readFile(location, 'utf8')
+            } catch (error) {
+              problem(message(error), item.name, location, 'LOCAL_FILE_ERROR')
+              continue
+            }
           }
           input.path = path.relative(usesInclude ? path.dirname(entry) : root, location).split(path.sep).join('/')
         } catch (error) {
@@ -176,11 +188,42 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
     done.add(item.name)
   }
   for (const item of items) visit(item, [])
-  const registry: Registry = { name, homepage, items }
+  const registry: Registry = { ...metadata, name, homepage, items }
   const report: RegistryValidationReport = {
     valid: !diagnostics.length, registryFiles: registryFilePaths.length, registryFilePaths, items: count, diagnostics,
   }
   return { root, registry, report, sources }
+}
+
+export function inspectRegistry(options: RegistrySourceOptions = {}) {
+  return inspectSources(options, true)
+}
+
+export type LoadRegistryOptions = RegistrySourceOptions
+
+/** Resolve includes and check their structure. Source bytes are read only for the requested item. */
+async function loadSources(options: LoadRegistryOptions, selected: false | string) {
+  const { registry, report } = await inspectSources(options, selected)
+  const first = report.diagnostics[0]
+  if (first?.code === 'LOCAL_FILE_ERROR') throw new RegistryLocalFileError(first.filePath ?? first.registryFile, first)
+  if (first?.code === 'PARSE_ERROR') throw new RegistryParseError(first.registryFile, first)
+  if (!report.valid) throw new RegistryValidationError(formatRegistryDiagnostics(report), report)
+  return registry
+}
+
+export async function loadRegistry(options: LoadRegistryOptions = {}): Promise<Registry> {
+  const registry = await loadSources(options, false)
+  for (const item of registry.items) {
+    for (const file of item.files ?? []) delete file.content
+  }
+  return registry
+}
+
+export async function loadRegistryItem(itemName: string, options: LoadRegistryOptions = {}): Promise<RegistryItem> {
+  const registry = await loadSources(options, itemName)
+  const item = registry.items.find(candidate => candidate.name === itemName)
+  if (!item) throw new RegistryItemNotFoundError(itemName)
+  return { ...item, $schema: 'https://ui.shadcn.com/schema/registry-item.json' }
 }
 
 export async function validateRegistry(options: RegistrySourceOptions = {}): Promise<RegistryValidationReport> {

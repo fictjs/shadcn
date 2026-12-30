@@ -3,7 +3,10 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-import { inspectRegistry, validateRegistry } from '../packages/registry/src'
+import {
+  inspectRegistry, validateRegistry, loadRegistry, loadRegistryItem, RegistryErrorCode,
+  RegistryItemNotFoundError, RegistryLocalFileError, RegistryParseError, RegistryValidationError,
+} from '../packages/registry/src'
 import { main } from '../src/cli/main'
 
 let cwd: string
@@ -80,4 +83,43 @@ it.skipIf(process.platform === 'win32')('keeps included and referenced files ins
   ] })
   const result = await validateRegistry({ cwd })
   expect(result.diagnostics.filter(issue => issue.message.includes('escapes project root'))).toHaveLength(2)
+})
+
+it('loads a source-free catalog and reads only the selected item in an included registry', async () => {
+  await put('r/registry.json', { ...root, version: 'draft', include: ['kit/registry.json'] })
+  const options = { cwd, registryFile: 'r/registry.json' }
+  await put('r/kit/registry.json', { items: [card, {
+    name: 'about', type: 'registry:item',
+    files: [{ path: 'about.md', type: 'registry:file', target: 'about.md', content: 'inline' }],
+  }] })
+  const catalog = await loadRegistry(options)
+  expect(catalog.include).toBeUndefined()
+  expect(catalog.version).toBe('draft')
+  expect(catalog.items.map(item => item.files?.[0].path)).toEqual(['kit/news.tsx', 'kit/about.md'])
+  expect(JSON.stringify(catalog)).not.toContain('inline')
+  expect((await loadRegistryItem('about', options)).files?.[0].content).toBe('inline')
+  await expect(loadRegistryItem('cards/news', options)).rejects.toBeInstanceOf(RegistryLocalFileError)
+  await put('r/kit/news.tsx', 'hello world')
+  const detail = await loadRegistryItem('cards/news', options)
+  expect(detail.$schema).toContain('registry-item.json')
+  expect(detail.files?.[0]).toMatchObject({ path: 'kit/news.tsx', content: 'hello world' })
+  await expect(loadRegistryItem('missing', options)).rejects.toBeInstanceOf(RegistryItemNotFoundError)
+  await expect(loadRegistryItem('missing', options)).rejects.toMatchObject({ code: RegistryErrorCode.NOT_FOUND })
+})
+
+it('distinguishes unreadable files, malformed JSON and invalid registries in the loader API', async () => {
+  await expect(loadRegistry({ cwd })).rejects.toBeInstanceOf(RegistryLocalFileError)
+  await put('registry.json', '{')
+  await expect(loadRegistry({ cwd })).rejects.toBeInstanceOf(RegistryParseError)
+  await put('registry.json', { ...root, items: [card, card] })
+  await expect(loadRegistry({ cwd })).rejects.toBeInstanceOf(RegistryValidationError)
+})
+
+it.skipIf(process.platform === 'win32')('rejects a chunk symlink reaching outside that chunk', async () => {
+  await put('registry.json', { ...root, include: ['ui/registry.json'] })
+  await put('ui/registry.json', { items: [card] })
+  await put('secret', 'private')
+  await symlink(path.join(cwd, 'secret'), path.join(cwd, 'ui/news.tsx'))
+  await expect(loadRegistryItem(card.name, { cwd })).rejects.toThrow('escapes project root')
+  await expect(loadRegistry({ cwd })).rejects.toThrow('escapes project root')
 })
