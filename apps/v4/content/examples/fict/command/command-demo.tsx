@@ -2,7 +2,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 
 export default function CommandDemoExample() {
   return (
-    <Command class="w-96 rounded-lg border">
+    <Command class="w-full max-w-96 rounded-lg border">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>

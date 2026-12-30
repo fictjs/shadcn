@@ -3,6 +3,6 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, 
 
 export default function ItemDemoExample() {
   return (
-    <ItemGroup class="w-md"><Item variant="outline"><ItemContent><ItemTitle>Basic Item</ItemTitle><ItemDescription>A simple item with title and description.</ItemDescription></ItemContent><ItemActions><Button variant="outline" size="sm">Action</Button></ItemActions></Item><Item variant="outline" size="sm" asChild><a href="#"><ItemMedia>✓</ItemMedia><ItemContent><ItemTitle>Your profile has been verified.</ItemTitle></ItemContent><ItemActions>›</ItemActions></a></Item></ItemGroup>
+    <ItemGroup class="w-full max-w-md"><Item variant="outline"><ItemContent><ItemTitle>Basic Item</ItemTitle><ItemDescription>A simple item with title and description.</ItemDescription></ItemContent><ItemActions><Button variant="outline" size="sm">Action</Button></ItemActions></Item><Item variant="outline" size="sm" asChild><a href="#"><ItemMedia>✓</ItemMedia><ItemContent><ItemTitle>Your profile has been verified.</ItemTitle></ItemContent><ItemActions>›</ItemActions></a></Item></ItemGroup>
   )
 }

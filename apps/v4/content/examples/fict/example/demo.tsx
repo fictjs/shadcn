@@ -63,8 +63,8 @@ export default function Demo() {
 
   return (
     <div class="flex min-h-screen w-full flex-col items-center justify-center bg-muted p-4 sm:p-6 lg:p-12 dark:bg-background">
-      <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
-        <div class="flex flex-col gap-4">
+      <div class="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
+        <div class="flex min-w-0 flex-col gap-4">
           <Card>
             <CardHeader>
               <CardTitle>Style Overview</CardTitle>
@@ -74,7 +74,7 @@ export default function Demo() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div class="grid grid-cols-6 gap-3">
+              <div class="grid grid-cols-3 gap-3 sm:grid-cols-6">
                 {[
                   '--background',
                   '--foreground',
@@ -104,7 +104,7 @@ export default function Demo() {
           </Card>
           <Card>
             <CardContent>
-              <div class="grid grid-cols-8 place-items-center gap-4">
+              <div class="grid grid-cols-4 place-items-center gap-4 lg:grid-cols-8">
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
                   <Icon icon={CopyIcon} />
                 </Card>
@@ -157,10 +157,10 @@ export default function Demo() {
             </CardContent>
           </Card>
         </div>
-        <div class="flex flex-col gap-4">
+        <div class="flex min-w-0 flex-col gap-4">
           <Card class="w-full">
             <CardContent class="flex flex-col gap-6">
-              <div class="flex flex-col gap-4">
+              <div class="flex min-w-0 flex-col gap-4">
                 <div class="flex flex-wrap gap-2">
                   <Button>Button</Button>
                   <Button variant="secondary">Secondary</Button>
@@ -205,7 +205,7 @@ export default function Demo() {
                   <Textarea placeholder="Message" class="resize-none" />
                 </Field>
               </FieldGroup>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <div class="flex gap-2">
                   <Badge>Badge</Badge>
                   <Badge variant="secondary">Secondary</Badge>
@@ -220,7 +220,7 @@ export default function Demo() {
                   <Checkbox />
                 </div>
               </div>
-              <div class="flex items-center gap-4">
+              <div class="flex flex-wrap items-center gap-4">
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="outline">

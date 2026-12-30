@@ -6,6 +6,6 @@ const people = [['shadcn', 'shadcn@vercel.com'], ['maxleiter', 'maxleiter@vercel
 
 export default function ItemGroupExample() {
   return (
-    <ItemGroup class="w-96">{people.map(([name, email]) => <Item key={email} variant="outline"><ItemMedia><Avatar><AvatarImage src={`https://github.com/${name}.png`} alt={name} /><AvatarFallback>{name.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>{name}</ItemTitle><ItemDescription>{email}</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="icon" aria-label={`Add ${name}`}>+</Button></ItemActions></Item>)}</ItemGroup>
+    <ItemGroup class="w-full max-w-96">{people.map(([name, email]) => <Item key={email} variant="outline"><ItemMedia><Avatar><AvatarImage src={`https://github.com/${name}.png`} alt={name} /><AvatarFallback>{name.slice(0, 2)}</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>{name}</ItemTitle><ItemDescription>{email}</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="icon" aria-label={`Add ${name}`}>+</Button></ItemActions></Item>)}</ItemGroup>
   )
 }

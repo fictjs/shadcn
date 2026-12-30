@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/examples/code-block-typeset.tsx",
-      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockTypesetExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  return (\n    <article class=\"typeset max-w-lg space-y-3 text-sm\">\n      <h3 class=\"text-lg font-semibold\">Adding a list of prices</h3>\n      <p>Pass an array of numbers to <code>total</code> to calculate the subtotal.</p>\n      <CodeBlock>\n        <CodeBlockHeader><CodeBlockTitle>sum.ts</CodeBlockTitle></CodeBlockHeader>\n        <CodeBlockContent lineNumbers language=\"ts\" value={code} />\n      </CodeBlock>\n      <p>Passing an empty array returns zero.</p>\n    </article>\n  )\n}\n",
+      "content": "import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '@/components/ui/code-block'\n\nexport default function CodeBlockTypesetExample() {\n  const code = 'function total(items: number[]) {\\n  return items.reduce((sum, item) => sum + item, 0)\\n}'\n  return (\n    <article class=\"typeset w-full max-w-lg space-y-3 text-sm\">\n      <h3 class=\"text-lg font-semibold\">Adding a list of prices</h3>\n      <p>Pass an array of numbers to <code>total</code> to calculate the subtotal.</p>\n      <CodeBlock>\n        <CodeBlockHeader><CodeBlockTitle>sum.ts</CodeBlockTitle></CodeBlockHeader>\n        <CodeBlockContent lineNumbers language=\"ts\" value={code} />\n      </CodeBlock>\n      <p>Passing an empty array returns zero.</p>\n    </article>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/code-block-typeset.tsx"
     }

@@ -4,6 +4,6 @@ const sizes = [['default', 'Default Size', 'The standard size for most use cases
 
 export default function ItemSizeExample() {
   return (
-    <ItemGroup class="w-md">{sizes.map(([size, title, description]) => <Item key={size} variant="outline" size={size}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>
+    <ItemGroup class="w-full max-w-md">{sizes.map(([size, title, description]) => <Item key={size} variant="outline" size={size}><ItemMedia>▣</ItemMedia><ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{description}</ItemDescription></ItemContent></Item>)}</ItemGroup>
   )
 }

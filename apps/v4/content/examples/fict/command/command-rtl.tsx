@@ -11,9 +11,9 @@ export default function CommandRtlExample() {
   let language = $state<keyof typeof translations>('ar')
   const t = translations[language]
   return (
-    <div>
+    <div class="w-full max-w-96">
       <select aria-label="Preview language" value={language} onChange={event => language = event.currentTarget.value as keyof typeof translations}><option value="ar">Arabic (العربية)</option><option value="he">Hebrew (עברית)</option><option value="en">English</option></select>
-      <Command dir={t.dir} class="w-96 rounded-lg border"><CommandInput placeholder={t.placeholder} /><CommandList><CommandEmpty>{t.empty}</CommandEmpty><CommandGroup heading={t.suggestions}>{t.items.slice(0, 3).map((item, index) => <CommandItem key={item} value={String(index)} disabled={index === 2}>{item}</CommandItem>)}</CommandGroup><CommandSeparator /><CommandGroup heading={t.settings}>{t.items.slice(3).map((item, index) => <CommandItem key={item} value={String(index + 3)}>{item}</CommandItem>)}</CommandGroup></CommandList></Command>
+      <Command dir={t.dir} class="w-full rounded-lg border"><CommandInput placeholder={t.placeholder} /><CommandList><CommandEmpty>{t.empty}</CommandEmpty><CommandGroup heading={t.suggestions}>{t.items.slice(0, 3).map((item, index) => <CommandItem key={item} value={String(index)} disabled={index === 2}>{item}</CommandItem>)}</CommandGroup><CommandSeparator /><CommandGroup heading={t.settings}>{t.items.slice(3).map((item, index) => <CommandItem key={item} value={String(index + 3)}>{item}</CommandItem>)}</CommandGroup></CommandList></Command>
     </div>
   )
 }
