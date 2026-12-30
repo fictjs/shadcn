@@ -103,3 +103,4 @@ export default function RadioGroupExample() {
 
 - Give every `RadioGroupItem` a distinct `value` and a label. Name the group separately.
 - Set `defaultValue` for the initial selection. Use `value` with `onValueChange` to control it.
+- Use `isInvalid` or `isDisabled` on the group, or disable an item with `isDisabled`. When `value` or `defaultValue` is set, `onChange` receives the selected string. Pass `onValueChange` to handle selection separately and keep `onChange` as a DOM event listener.

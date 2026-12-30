@@ -10,6 +10,7 @@ import { checkExpandedPanels } from './expanded-panels-browser.mjs'
 import { checkKeyedTabs } from './keyed-tabs-browser.mjs'
 import { checkButtonPress } from './button-press-browser.mjs'
 import { checkBooleanSelection } from './boolean-selection-browser.mjs'
+import { checkRadioSelection } from './radio-selection-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -216,6 +217,7 @@ export async function checkBrowserExamples(url, names) {
     await checkKeyedTabs(page, mount, 'registry-keyed-tabs')
     await checkButtonPress(page, mount, 'registry-button-press')
     await checkBooleanSelection(page, mount, 'registry-boolean-selection')
+    await checkRadioSelection(page, mount, 'registry-radio-selection')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')
