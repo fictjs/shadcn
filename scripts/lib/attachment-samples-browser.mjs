@@ -1,3 +1,4 @@
+import { URL } from 'node:url'
 import { expect } from '@playwright/test'
 
 export async function checkAttachmentSamples(page, mount) {
