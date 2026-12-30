@@ -37,7 +37,25 @@ function Layer(props: PortalOptions & { children?: FictNode }) {
 // A portalled descendant is outside the panel DOM, but still inside this menu.
 // Scope the exception to its own ancestors so unrelated menus can still dismiss.
 const Branches = createContext<readonly string[]>([])
-const RootMenu = createContext<{ close(): void } | null>(null)
+type Direction = 'ltr' | 'rtl'
+type SubmenuSide = 'left' | 'right' | 'inline-start' | 'inline-end'
+type SubmenuSideProp = SubmenuSide | (() => SubmenuSide | undefined)
+const RootMenu = createContext<{ close(): void; direction(): Direction } | null>(null)
+
+function useRootDirection(read: () => Direction | (() => Direction | undefined) | undefined) {
+  const inherited = useDirection()
+  return () => {
+    const dir = read()
+    return (typeof dir === 'function' ? dir() : dir) ?? inherited()
+  }
+}
+
+function useMenuDirection() {
+  const root = useContext(RootMenu)
+  const inherited = useDirection()
+  return root?.direction ?? inherited
+}
+
 type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean }
 
 function useSelection() {
@@ -83,7 +101,8 @@ export function ${menu}Content(props: GenericProps & PortalOptions & OutsideEven
   )
 }
 
-export function ${menu}SubContent(props: GenericProps & PortalOptions & OutsideEvents) {
+export function ${menu}SubContent(props: GenericProps & PortalOptions & OutsideEvents & { side?: SubmenuSideProp }) {
+  const direction = useMenuDirection()
   const ancestors = useContext(Branches)
   const id = useId()
   const events = branchEvents(id(), () => props)
@@ -91,7 +110,7 @@ export function ${menu}SubContent(props: GenericProps & PortalOptions & OutsideE
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
       <Branches.Provider value={[...ancestors, id()]}>
-        <SubSurface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events} />
+        <SubSurface {...rest} side={resolveSide(props.side, direction())} data-menu-ancestors={ancestors.join(' ')} {...events} />
       </Branches.Provider>
     </Layer>
   )
@@ -153,10 +172,11 @@ export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
     onChange: next => onOpenChange?.(next),
   })
+  const direction = useRootDirection(() => props.dir)
   return (
-    <RootMenu.Provider value={{ close: () => change(false) }}>
+    <RootMenu.Provider value={{ direction, close: () => change(false) }}>
       <Branches.Provider value={[]}>
-        <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} open={current()} onOpenChange={change} />
+        <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
       </Branches.Provider>
     </RootMenu.Provider>
   )
@@ -186,7 +206,7 @@ export function DropdownMenuTrigger(props: GenericProps) {
 }
 
 function Surface(props: GenericProps & { side?: SideProp }) {
-  const direction = useDirection()
+  const direction = useMenuDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <DropdownMenuPrimitive.Content
@@ -313,10 +333,11 @@ export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
     onChange: next => onOpenChange?.(next),
   })
+  const direction = useRootDirection(() => props.dir)
   return (
-    <RootMenu.Provider value={{ close: () => change(false) }}>
+    <RootMenu.Provider value={{ direction, close: () => change(false) }}>
       <Branches.Provider value={[]}>
-        <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} open={current()} onOpenChange={change} />
+        <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
       </Branches.Provider>
     </RootMenu.Provider>
   )
@@ -344,7 +365,7 @@ type GenericProps = {
 }
 
 function Surface(props: GenericProps & { side?: SideProp }) {
-  const direction = useDirection()
+  const direction = useMenuDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <ContextMenuPrimitive.Content
@@ -471,10 +492,11 @@ export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
     defaultProp: () => (typeof defaultValue === 'function' ? defaultValue() : defaultValue) ?? null,
     onChange: next => onValueChange?.(next),
   })
+  const direction = useRootDirection(() => props.dir)
   return (
-    <RootMenu.Provider value={{ close: () => change(null) }}>
+    <RootMenu.Provider value={{ direction, close: () => change(null) }}>
       <Branches.Provider value={[]}>
-        <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} value={current()} onValueChange={change} />
+        <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} dir={direction()} value={current()} onValueChange={change} />
       </Branches.Provider>
     </RootMenu.Provider>
   )
@@ -513,7 +535,7 @@ export function MenubarTrigger(props: GenericProps) {
 }
 
 function Surface(props: GenericProps & { side?: SideProp }) {
-  const direction = useDirection()
+  const direction = useMenuDirection()
   const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <MenubarPrimitive.Content
