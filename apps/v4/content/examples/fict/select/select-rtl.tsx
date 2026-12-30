@@ -108,7 +108,7 @@ export default function SelectRtlExample() {
           value = next
         }}
       >
-        <SelectTrigger class="w-32" dir={text().dir}>
+        <SelectTrigger aria-label={text().placeholder} class="w-32" dir={text().dir}>
           <SelectValue placeholder={text().placeholder} />
         </SelectTrigger>
         <SelectContent dir={text().dir}>

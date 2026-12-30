@@ -27,7 +27,7 @@ export default function SelectAlignItemExample() {
         />
       </div>
       <Select defaultValue="banana">
-        <SelectTrigger>
+        <SelectTrigger aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent position={aligned ? 'item-aligned' : 'popper'}>

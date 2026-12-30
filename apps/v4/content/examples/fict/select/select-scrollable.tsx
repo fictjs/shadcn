@@ -46,7 +46,7 @@ const zones = {
 export default function SelectScrollableExample() {
   return (
     <Select>
-      <SelectTrigger class="w-full max-w-64">
+      <SelectTrigger aria-label="Time zone" class="w-full max-w-64">
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>

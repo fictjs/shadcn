@@ -10,7 +10,7 @@ import {
 export default function SelectDisabledExample() {
   return (
     <Select disabled>
-      <SelectTrigger class="w-full max-w-48">
+      <SelectTrigger aria-label="Fruit" class="w-full max-w-48">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>

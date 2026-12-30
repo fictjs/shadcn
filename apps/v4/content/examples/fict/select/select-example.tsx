@@ -61,7 +61,7 @@ function SelectBasic() {
   return (
     <Example title="Basic">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Fruit">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
@@ -85,7 +85,7 @@ function SelectWithIcons() {
     <Example title="With Icons">
       <div class="flex flex-col gap-4">
         <Select>
-          <SelectTrigger size="sm">
+          <SelectTrigger aria-label="Chart type, small" size="sm">
             <SelectValue
               placeholder={
                 <>
@@ -113,7 +113,7 @@ function SelectWithIcons() {
           </SelectContent>
         </Select>
         <Select>
-          <SelectTrigger size="default">
+          <SelectTrigger aria-label="Chart type" size="default">
             <SelectValue
               placeholder={
                 <>
@@ -149,7 +149,7 @@ function SelectWithGroups() {
   return (
     <Example title="With Groups & Labels">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Grouped fruit">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
@@ -176,7 +176,7 @@ function SelectLargeList() {
   return (
     <Example title="Large List">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Item">
           <SelectValue placeholder="Select an item" />
         </SelectTrigger>
         <SelectContent>
@@ -198,7 +198,7 @@ function SelectSizes() {
     <Example title="Sizes">
       <div class="flex flex-col gap-4">
         <Select>
-          <SelectTrigger size="sm">
+          <SelectTrigger aria-label="Fruit, small" size="sm">
             <SelectValue placeholder="Small size" />
           </SelectTrigger>
           <SelectContent>
@@ -210,7 +210,7 @@ function SelectSizes() {
           </SelectContent>
         </Select>
         <Select>
-          <SelectTrigger size="default">
+          <SelectTrigger aria-label="Fruit, default" size="default">
             <SelectValue placeholder="Default size" />
           </SelectTrigger>
           <SelectContent>
@@ -232,7 +232,7 @@ function SelectWithButton() {
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
           <Select>
-            <SelectTrigger size="sm">
+            <SelectTrigger aria-label="Fruit, small with submit" size="sm">
               <SelectValue placeholder="Small" />
             </SelectTrigger>
             <SelectContent>
@@ -249,7 +249,7 @@ function SelectWithButton() {
         </div>
         <div class="flex items-center gap-2">
           <Select>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Fruit with submit">
               <SelectValue placeholder="Default" />
             </SelectTrigger>
             <SelectContent>
@@ -271,7 +271,7 @@ function SelectPopper() {
   return (
     <Example title="Popper">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Fruit in popper">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent position="popper">
@@ -320,7 +320,7 @@ function SelectInvalid() {
     <Example title="Invalid">
       <div class="flex flex-col gap-4">
         <Select>
-          <SelectTrigger aria-invalid="true">
+          <SelectTrigger aria-label="Fruit, invalid" aria-invalid="true">
             <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
@@ -362,7 +362,7 @@ function SelectInline() {
       <div class="flex items-center gap-2">
         <Input placeholder="Search..." class="flex-1" />
         <Select>
-          <SelectTrigger class="w-[140px]">
+          <SelectTrigger aria-label="Filter by status" class="w-[140px]">
             <SelectValue placeholder="Filter" />
           </SelectTrigger>
           <SelectContent>
@@ -388,7 +388,7 @@ function SelectDisabled() {
   return (
     <Example title="Disabled">
       <Select disabled>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Fruit, disabled">
           <SelectValue placeholder="Disabled" />
         </SelectTrigger>
         <SelectContent>
@@ -430,7 +430,7 @@ function SelectPlan() {
   return (
     <Example title="Subscription Plan">
       <Select defaultValue={plans[0]} itemToStringValue={planName}>
-        <SelectTrigger class="h-auto! w-72">
+        <SelectTrigger aria-label="Subscription plan" class="h-auto! w-72">
           <SelectValue>{(value: (typeof plans)[number]) => <SelectPlanItem plan={value} />}</SelectValue>
         </SelectTrigger>
         <SelectContent>
@@ -471,7 +471,7 @@ function SelectInDialog() {
             <DialogDescription>Use the select below to choose a fruit.</DialogDescription>
           </DialogHeader>
           <Select>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Fruit in dialog">
               <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
@@ -496,7 +496,7 @@ function SelectSides() {
       <div class="flex flex-wrap justify-center gap-2">
         {(['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const).map(side => (
           <Select key={side}>
-            <SelectTrigger class="w-32 capitalize">
+            <SelectTrigger aria-label={'Fruit, ' + side.replace('-', ' ')} class="w-32 capitalize">
               <SelectValue placeholder={side.replace('-', ' ')} />
             </SelectTrigger>
             <SelectContent side={side}>

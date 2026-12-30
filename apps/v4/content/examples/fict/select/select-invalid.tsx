@@ -12,7 +12,7 @@ export default function SelectInvalidExample() {
     <div class="grid w-full max-w-48 gap-2">
       <label>Fruit</label>
       <Select>
-        <SelectTrigger aria-invalid="true">
+        <SelectTrigger aria-label="Fruit" aria-invalid="true">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>

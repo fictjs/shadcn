@@ -3,10 +3,13 @@ import { expect } from '@playwright/test'
 export async function checkGallerySelect(page, mount) {
   await mount('select-example')
   const plan = page.locator('[data-slot=example]').filter({ hasText: 'Subscription Plan' }).getByRole('combobox')
+  await expect(page.getByRole('combobox', { name: '', exact: true })).toHaveCount(0)
+  await expect(plan).toHaveAccessibleName('Subscription plan')
   await expect(plan).toContainText('Starter')
   await plan.click()
   await page.getByRole('option', { name: /Professional/ }).click()
   await expect(plan).toContainText('Ideal for growing teams')
+  await expect(plan).toHaveAccessibleName('Subscription plan')
   await expect(plan).not.toContainText('[object Object]')
   const fruit = page.getByRole('combobox', { name: 'Choose fruits' })
   const choice = name => page.getByRole('option', { name, exact: true })
@@ -31,6 +34,7 @@ export async function checkGallerySelect(page, mount) {
   const panel = page.locator('[data-slot=select-content]')
   for (const [locale, dir, label] of [['ar', 'rtl', 'موز'], ['he', 'rtl', 'בננה'], ['en', 'ltr', 'Banana']]) {
     await page.getByLabel('Preview language').selectOption(locale)
+    await expect(trigger).toHaveAccessibleName({ ar: 'اختر فاكهة', he: 'בחר פרי', en: 'Select a fruit' }[locale])
     await expect(trigger).toHaveCSS('direction', dir)
     await trigger.click()
     await expect(panel).toHaveCSS('direction', dir)
