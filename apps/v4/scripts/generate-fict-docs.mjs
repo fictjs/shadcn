@@ -31,7 +31,6 @@ const components = registryIndex
     const payload = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
     return { ...entry, payload }
   })
-  .filter(entry => entry.payload.files.some(file => file.path.startsWith('src/components/ui/')))
   .sort((left, right) => left.name.localeCompare(right.name))
 
 // Some guides (such as Typography) have examples but no installable component.
@@ -50,25 +49,21 @@ for (const entry of components) {
   ))
   const dependencies = entry.payload.dependencies ?? []
   const dependencyStep = dependencies.length
-    ? `\n<Step>Install the runtime dependencies:</Step>\n\n\`\`\`bash\nnpm install ${dependencies.join(' ')}\n\`\`\`\n`
+    ? `\n<Step>Install the runtime dependencies.</Step>\n\n\`\`\`bash\nnpm install ${dependencies.join(' ')}\n\`\`\`\n`
     : ''
-  const examples = previews
-    .slice(1)
-    .map(name => name === 'sidebar-rsc'
-      ? '### Async projects with Suspense\n\nFict uses `$async` and `Suspense` here. Synchronous SSR returns skeletons, while `renderToStringAsync` waits for the project list. The registry retains the `sidebar-rsc` ID for compatibility with the React example.\n\n<ComponentPreview name="sidebar-rsc" />'
-      : `### ${humanize(name.replace(new RegExp(`^${escapeRegExp(entry.name)}-?`), ''))}\n\n<ComponentPreview name="${name}" />`)
-    .join('\n\n')
-  const examplesSection = examples ? `## Examples\n\n${examples}` : ''
-
-  const source = `---
-title: ${title}
-description: ${entry.description}
-component: true
----
-
-<ComponentPreview name="${previews[0]}" />
-
-## Installation
+  const links = (entry.payload.registryDependencies ?? []).map(name => {
+    if (!components.some(item => item.name === name)) throw new Error('Missing support page for ' + name)
+    return `[${name}](/docs/components/fict/${name})`
+  })
+  const support = links.length
+    ? `\n<Step>Add the supporting files.</Step>\n\nFollow the manual steps for ${links.join(', ')}.\n`
+    : ''
+  const files = entry.payload.files.map(file =>
+    `<ComponentSource name="${entry.name}" path="${file.path}" title="${file.path.replace(/^src\//, '')}" />`,
+  ).join('\n\n')
+  const hint = entry.name === 'component-icons'
+    ? '\n\nUse `fictcn apply --icon-library tabler` to switch sets across components.' : ''
+  const installation = `## Installation
 
 <CodeTabs>
 
@@ -86,17 +81,44 @@ npx @fictjs/shadcn@latest add ${entry.name}
 <TabsContent value="manual">
 
 <Steps>
-${dependencyStep}
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+${dependencyStep}${support}
 <Step>Copy the Fict shadcn component into your project.</Step>
 
-<ComponentSource name="${entry.name}" title="components/ui/${entry.name}.tsx" />
+${files}
 
 </Steps>
 
 </TabsContent>
-</CodeTabs>
+</CodeTabs>${hint}
 
-## Usage
+`
+  if (!entry.payload.files.some(file => file.path.startsWith('src/components/ui/'))) {
+    // Guides for hooks and helpers have hand-written usage and examples.
+    if (!/## Installation\n[\s\S]*?## Usage\n/.test(existing)) throw new Error('Missing guide for ' + entry.name)
+    fs.writeFileSync(targetPath, existing.replace(/## Installation\n[\s\S]*?## Usage\n/, () => installation + '## Usage\n'))
+    continue
+  }
+  const examples = previews
+    .slice(1)
+    .map(name => name === 'sidebar-rsc'
+      ? '### Async projects with Suspense\n\nFict uses `$async` and `Suspense` here. Synchronous SSR returns skeletons, while `renderToStringAsync` waits for the project list. The registry retains the `sidebar-rsc` ID for compatibility with the React example.\n\n<ComponentPreview name="sidebar-rsc" />'
+      : `### ${humanize(name.replace(new RegExp(`^${escapeRegExp(entry.name)}-?`), ''))}\n\n<ComponentPreview name="${name}" />`)
+    .join('\n\n')
+  const examplesSection = examples ? `## Examples\n\n${examples}` : ''
+
+  const source = `---
+title: ${title}
+description: ${entry.description}
+component: true
+---
+
+<ComponentPreview name="${previews[0]}" />
+
+${installation}## Usage
 
 \`\`\`tsx
 ${usage}

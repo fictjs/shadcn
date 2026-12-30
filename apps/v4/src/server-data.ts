@@ -84,7 +84,7 @@ function withSiteTitle(title: string): string {
 }
 
 let cachedCatalog: SiteCatalog | null = null
-const registryItemCache = new Map<string, { path: string; content: string } | null>()
+const registryItemCache = new Map<string, Array<{ path: string; content: string }>>()
 
 export function resolveRoute(rawUrl: string): ResolvedRoute {
   const catalog = getSiteCatalog()
@@ -1021,7 +1021,8 @@ function normalizeMdxStructures(value: string): string {
     const name = readMdxAttribute(attributes, "name") || "component-source"
     const title = readMdxAttribute(attributes, "title")
     const styleName = readMdxAttribute(attributes, "styleName") || "new-york-v4"
-    return `\n${createDocMarker("component-source", { name, title, styleName })}\n`
+    const file = readMdxAttribute(attributes, "path")
+    return `\n${createDocMarker("component-source", { name, title, file, styleName })}\n`
   })
 
   normalized = normalizeStepsMarkup(normalized)
@@ -1188,31 +1189,21 @@ function readDocMarkerAttribute(line: string, attributeName: string): string {
   return readMdxAttribute(line.replace(/^:::[a-z-]+\s*/, ""), attributeName)
 }
 
-function loadRegistryItem(_styleName: string, name: string): { path: string; content: string } | null {
-  const cacheKey = name
-  const cached = registryItemCache.get(cacheKey)
-  if (cached !== undefined) {
-    return cached
-  }
-
+function loadRegistryItem(_styleName: string, name: string, file?: string) {
   for (const candidate of getRegistryLookupCandidates(name)) {
-    const jsonPath = path.join(fictRegistryRoot, `${candidate}.json`)
-    if (fs.existsSync(jsonPath)) {
-      try {
-        const raw = fs.readFileSync(jsonPath, "utf8")
-        const parsed = JSON.parse(raw) as { files?: Array<{ path?: string; content?: string }> }
-        const firstFile = Array.isArray(parsed.files) ? parsed.files.find((file) => file.path && file.content) : null
-        if (firstFile?.path && typeof firstFile.content === "string") {
-          const resolved = { path: firstFile.path, content: firstFile.content }
-          registryItemCache.set(cacheKey, resolved)
-          return resolved
-        }
-      } catch {
-      }
+    if (!/^[\w-]+(?:\/[\w-]+)*$/.test(candidate)) continue
+    let files = registryItemCache.get(candidate)
+    if (!files) {
+      const jsonPath = path.join(fictRegistryRoot, `${candidate}.json`)
+      if (!fs.existsSync(jsonPath)) continue
+      const parsed = JSON.parse(fs.readFileSync(jsonPath, "utf8")) as { files?: Array<{ path: string; content: string }> }
+      files = Array.isArray(parsed.files) ? parsed.files.filter(item =>
+        item?.path && typeof item.content === "string") : []
+      registryItemCache.set(candidate, files)
     }
+    const item = file ? files.find(item => item.path === file) : files[0]
+    if (item) return item
   }
-
-  registryItemCache.set(cacheKey, null)
   return null
 }
 
@@ -1455,7 +1446,7 @@ function parseDocBody(body: string): {
       const styleName = readDocMarkerAttribute(trimmed, "styleName") || "new-york-v4"
       const directionValue = readDocMarkerAttribute(trimmed, "direction")
       const direction = directionValue === "rtl" ? "rtl" : "ltr"
-      const registryItem = loadRegistryItem(styleName, name)
+      const registryItem = loadRegistryItem(styleName, name, readDocMarkerAttribute(trimmed, "file"))
       const language = normalizeCodeLanguage(inferCodeLanguage(title || registryItem?.path))
 
       blocks.push({

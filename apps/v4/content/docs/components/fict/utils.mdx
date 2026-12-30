@@ -8,9 +8,41 @@ component: true
 
 ## Installation
 
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
 ```bash
 npx @fictjs/shadcn@latest add utils
 ```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
+
+```bash
+npm install cn@0.5.2
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="utils" path="src/lib/utils.ts" title="lib/utils.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
 
 ## Usage
 

@@ -25,15 +25,25 @@ npx @fictjs/shadcn@latest add combobox
 
 <Steps>
 
-<Step>Install the runtime dependencies:</Step>
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
 
 ```bash
 npm install @fictjs/id @fictjs/floating-ui-dom
 ```
 
+<Step>Add the supporting files.</Step>
+
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [render-element](/docs/components/fict/render-element), [direction](/docs/components/fict/direction).
+
 <Step>Copy the Fict shadcn component into your project.</Step>
 
-<ComponentSource name="combobox" title="components/ui/combobox.tsx" />
+<ComponentSource name="combobox" path="src/components/ui/combobox.tsx" title="components/ui/combobox.tsx" />
+
+<ComponentSource name="combobox" path="src/lib/primitives/combobox.ts" title="lib/primitives/combobox.ts" />
 
 </Steps>
 

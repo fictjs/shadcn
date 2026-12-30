@@ -8,7 +8,37 @@ component: true
 
 ## Installation
 
-Run `fictcn add component-icons`. Use `fictcn apply --icon-library tabler` to switch sets across components.
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add component-icons
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="component-icons" path="src/lib/component-icons.ts" title="lib/component-icons.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+Use `fictcn apply --icon-library tabler` to switch sets across components.
 
 ## Usage
 

@@ -7254,3 +7254,20 @@ test("navigation links remain clickable across header breakpoints", async ({ pag
     expect(hidden, "blocked controls at " + width).toEqual([])
   }
 })
+
+test("manual installation exposes the component, supporting dependencies and every implementation file", async ({ page }) => {
+  await page.goto("/docs/components/fict/calendar")
+  await page.getByRole("button", { name: "Manual" }).click()
+  const manual = page.locator(".doc-tabs-panel")
+  await expect(manual.getByRole("link", { name: "component-icons", exact: true }))
+    .toHaveAttribute("href", "/docs/components/fict/component-icons")
+  await expect(manual.getByRole("link", { name: "button", exact: true }))
+    .toHaveAttribute("href", "/docs/components/fict/button")
+  const files = manual.locator(".doc-component-card-source")
+  await expect(files.locator("p.slug")).toHaveText(["src/components/ui/calendar.tsx", "src/lib/primitives/calendar.ts"])
+  await expect(files.nth(0).locator("pre")).toContainText("function Calendar")
+  await expect(files.nth(1).locator("pre")).toContainText("export type CalendarSelection")
+  await page.goto("/docs/components/fict/use-highlighted-code")
+  await page.getByRole("button", { name: "Manual" }).click()
+  await expect(manual.locator(".doc-component-card-source")).toHaveCount(2)
+})

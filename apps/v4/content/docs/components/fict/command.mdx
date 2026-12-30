@@ -25,15 +25,25 @@ npx @fictjs/shadcn@latest add command
 
 <Steps>
 
-<Step>Install the runtime dependencies:</Step>
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
 
 ```bash
 npm install @fictjs/id
 ```
 
+<Step>Add the supporting files.</Step>
+
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [dialog](/docs/components/fict/dialog), [input-group](/docs/components/fict/input-group).
+
 <Step>Copy the Fict shadcn component into your project.</Step>
 
-<ComponentSource name="command" title="components/ui/command.tsx" />
+<ComponentSource name="command" path="src/components/ui/command.tsx" title="components/ui/command.tsx" />
+
+<ComponentSource name="command" path="src/lib/primitives/command.ts" title="lib/primitives/command.ts" />
 
 </Steps>
 

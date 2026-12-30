@@ -25,7 +25,11 @@ npx @fictjs/shadcn@latest add chart
 
 <Steps>
 
-<Step>Install the runtime dependencies:</Step>
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
 
 ```bash
 npm install @fictjs/id
@@ -33,7 +37,11 @@ npm install @fictjs/id
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
-<ComponentSource name="chart" title="components/ui/chart.tsx" />
+<ComponentSource name="chart" path="src/components/ui/chart.tsx" title="components/ui/chart.tsx" />
+
+<ComponentSource name="chart" path="src/lib/charts/index.tsx" title="lib/charts/index.tsx" />
+
+<ComponentSource name="chart" path="src/lib/charts/layout.ts" title="lib/charts/layout.ts" />
 
 </Steps>
 

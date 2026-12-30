@@ -94,7 +94,16 @@ for (const entry of registryIndex) {
   expectedRegistryFiles.add(`${entry.name}.json`)
   const item = JSON.parse(fs.readFileSync(path.join(registryRoot, `${entry.name}.json`), 'utf8'))
   if (entry.type === 'registry:example') assert.equal(item.type, 'registry:example', entry.name)
-  if (entry.type === 'ui-component') assert.equal(item.type, item.files[0].type, entry.name)
+  if (entry.type === 'ui-component') {
+    assert.equal(item.type, item.files[0].type, entry.name)
+    const guide = fs.readFileSync(path.join(familyRoot, entry.name + '.mdx'), 'utf8')
+    const sources = [...guide.matchAll(/<ComponentSource name="([^"]+)" path="([^"]+)"/g)]
+    assert.deepEqual(sources.map(match => [match[1], match[2]]), item.files.map(file => [entry.name, file.path]),
+      'Incomplete source list for ' + entry.name)
+    for (const dependency of item.registryDependencies ?? []) {
+      assert.ok(guide.includes('/docs/components/fict/' + dependency + ')'), 'Missing guide link for ' + dependency)
+    }
+  }
   for (const file of item.files) {
     const expected = file.path.startsWith('src/examples/') ? 'registry:page'
       : file.path.startsWith('src/lib/hooks/') ? 'registry:hook'

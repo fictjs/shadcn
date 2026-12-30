@@ -8,9 +8,47 @@ component: true
 
 ## Installation
 
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
 ```bash
 npx @fictjs/shadcn@latest add create-tanstack-chat
 ```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
+
+```bash
+npm install @shadcn/helpers@0.3.0
+```
+
+<Step>Add the supporting files.</Step>
+
+Follow the manual steps for [use-tanstack-chat](/docs/components/fict/use-tanstack-chat).
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="create-tanstack-chat" path="src/lib/hooks/create-tanstack-chat.js" title="lib/hooks/create-tanstack-chat.js" />
+
+<ComponentSource name="create-tanstack-chat" path="src/lib/hooks/create-tanstack-chat.d.ts" title="lib/hooks/create-tanstack-chat.d.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
 
 ## Usage
 

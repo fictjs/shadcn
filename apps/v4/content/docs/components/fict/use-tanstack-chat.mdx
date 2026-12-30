@@ -8,9 +8,45 @@ component: true
 
 ## Installation
 
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
 ```bash
 npx @fictjs/shadcn@latest add use-tanstack-chat
 ```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Install the runtime dependencies.</Step>
+
+```bash
+npm install @tanstack/ai@0.40.0 @tanstack/ai-client@0.20.0
+```
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="use-tanstack-chat" path="src/lib/hooks/use-tanstack-chat.ts" title="lib/hooks/use-tanstack-chat.ts" />
+
+<ComponentSource name="use-tanstack-chat" path="src/lib/tanstack-client.js" title="lib/tanstack-client.js" />
+
+<ComponentSource name="use-tanstack-chat" path="src/lib/tanstack-client.d.ts" title="lib/tanstack-client.d.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
 
 ## Usage
 
