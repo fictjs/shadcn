@@ -30,6 +30,11 @@ export async function checkUtilities(page, mount) {
   } finally {
     await page.emulateMedia({ reducedMotion: null })
   }
+  await mount('shimmer-rtl')
+  await withinRtlPage(page, async () => {
+    await expect(page.locator('.shimmer[lang=en]')).toHaveCSS('animation-direction', 'normal')
+    await expect(page.locator('.shimmer[lang=ar]')).toHaveCSS('animation-direction', 'reverse')
+  })
   await mount('scroll-fade-demo')
   const list = page.getByRole('region')
   await expect(list).not.toHaveCSS('mask-image', 'none')
