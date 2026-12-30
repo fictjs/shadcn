@@ -1,5 +1,5 @@
 import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
-import { componentSource } from './source-template'
+import { componentSource, renderTarget } from './source-template'
 import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
@@ -823,32 +823,65 @@ export function AccordionContent(props: Parameters<typeof AccordionPrimitive.Con
     files: [
       {
         path: '{{componentsDir}}/collapsible.tsx',
-        content: context => `import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Collapsible as CollapsiblePrimitive, Slot } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-type SlotProps = { asChild?: boolean }
+${renderTarget}
+
+type SlotProps = RenderTarget & { asChild?: boolean }
 
 export function Collapsible(props: Parameters<typeof CollapsiblePrimitive.Root>[0] & SlotProps) {
-  return <CollapsiblePrimitive.Root data-slot='collapsible' {...props} />
+  const { asChild, render, children, ...rest } = props
+  const host = { asChild: asChild || render != null }
+  return (
+    <CollapsiblePrimitive.Root data-slot='collapsible' {...host} {...rest}>
+      {renderChild(render, () => children)}
+    </CollapsiblePrimitive.Root>
+  )
 }
 
 export function CollapsibleTrigger(props: Parameters<typeof CollapsiblePrimitive.Trigger>[0] & SlotProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <CollapsiblePrimitive.Trigger data-slot='collapsible-trigger' class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest} />
+  const { asChild, render, children, class: classProp, className = classProp, ...rest } = props
+  const host = { asChild: asChild || render != null }
+  return (
+    <CollapsiblePrimitive.Trigger
+      data-slot='collapsible-trigger' {...host}
+      class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest}
+    >
+      {renderChild(render, () => children)}
+    </CollapsiblePrimitive.Trigger>
+  )
 }
 
 type ContentProps = Parameters<typeof CollapsiblePrimitive.Content>[0] & SlotProps & { keepMounted?: boolean }
 
+// The primitive supplies no children while closed. Keep the slot itself
+// present so it can discover a replacement even when initially collapsed.
+function PanelSlot(props: Parameters<typeof Slot.Root>[0] & { persist?: boolean; 'data-state'?: string }) {
+  const { persist, ...rest } = props
+  if (!persist && props['data-state'] !== 'open') return null
+  return <Slot.Root {...rest} />
+}
+
 export function CollapsibleContent(props: ContentProps) {
-  const { class: classProp, className = classProp, keepMounted, forceMount, ...rest } = props
+  const { asChild, render, children, class: classProp, className = classProp, keepMounted, forceMount, ...rest } = props
+  const styles = cn('overflow-hidden text-sm', keepMounted && 'data-[state=closed]:hidden', className)
+  if (asChild || render != null) {
+    const host = { asChild: true }
+    const persist = keepMounted || (typeof forceMount === 'function' ? forceMount() : forceMount)
+    return (
+      <CollapsiblePrimitive.Content {...host} data-slot='collapsible-content' forceMount class={styles} {...rest}>
+        <PanelSlot persist={persist}>{renderChild(render, () => children)}</PanelSlot>
+      </CollapsiblePrimitive.Content>
+    )
+  }
   return (
     <CollapsiblePrimitive.Content
-      data-slot='collapsible-content'
-      forceMount={keepMounted || forceMount}
-      class={cn('overflow-hidden text-sm', keepMounted && 'data-[state=closed]:hidden', className)}
-      {...rest}
-    />
+      data-slot='collapsible-content' forceMount={keepMounted || forceMount} class={styles} {...rest}
+    >
+      {children}
+    </CollapsiblePrimitive.Content>
   )
 }
 `,

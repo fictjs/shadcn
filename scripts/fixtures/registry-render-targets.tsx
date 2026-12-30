@@ -8,6 +8,8 @@ import { Item, ItemTitle } from '@/components/ui/item'
 import { Attachment, AttachmentTrigger } from '@/components/ui/attachment'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Marker, MarkerContent } from '@/components/ui/marker'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
 
 export default function RenderTargets() {
   const count = createSignal(0)
@@ -37,6 +39,20 @@ export default function RenderTargets() {
       <Marker render={<button type="button" onClick={() => count(count() + 1)} />}>
         <MarkerContent>Show replies</MarkerContent>
       </Marker>
+      <Collapsible render={<section aria-label="Options" />}>
+        <CollapsibleTrigger render={<Button />}>Details</CollapsibleTrigger>
+        <CollapsibleContent render={<p />}>Help text</CollapsibleContent>
+      </Collapsible>
+      <TraceCollapsible render={<article />}>
+        <TraceCollapsibleTrigger render={<Button />}>Investigate</TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>Completed</TraceCollapsibleContent>
+      </TraceCollapsible>
+      <Collapsible>
+        <CollapsibleTrigger asChild><Button>Notes</Button></CollapsibleTrigger>
+        <CollapsibleContent asChild keepMounted>
+          <section><input aria-label="Draft" /></section>
+        </CollapsibleContent>
+      </Collapsible>
       <output>{log()}</output>
     </div>
   )
