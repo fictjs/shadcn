@@ -26,6 +26,7 @@ export { componentStyles, isComponentStyle } from './core/styles'
 export type { Design, DesignOptions } from '../packages/styles/src/design'
 export * from './core/types'
 export * from './registry'
+export * from './registry-compat'
 export {
   getRegistries, getRegistriesConfig, getRegistriesIndex, getRegistry,
   getRegistryItems, resolveRegistryItems, addRegistryItems, searchRegistries,

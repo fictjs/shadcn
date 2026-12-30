@@ -72,6 +72,15 @@ await addRegistryItems(['@fict/button'], {
 
 Remove `dryRun` to write files. With `skipInstall` the caller is responsible for installing dependencies. For a patch preview, use `fictcn add button --diff`.
 
+## Older clients
+
+The root entry `@fictjs/shadcn` also exposes three deprecated helpers for tools
+that use a single built-in index.
+
+- `resolveTree(index, names)` lists parents before dependencies, once per item. It skips unknown names.
+- `fetchTree(style, tree)` renders the requested built-in items offline in the selected Fict style. The legacy names `default`, `new-york` and `new-york-v4` select the default Fict style.
+- `getItemTargetPath(config, item, override)` returns an override or a default directory when one exists. A block can install files in several directories. Use `resolveRegistryItems` for its complete file list.
+
 ## Build from sources
 
 The smaller `@fictjs/shadcn-registry` package contains the local builder and validators. Use `loadRegistry` or `loadRegistryItem` for resolved source data. Import schemas from `@fictjs/shadcn/schema` or `@fictjs/shadcn-registry/schema`.
