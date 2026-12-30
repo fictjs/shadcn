@@ -1,3 +1,4 @@
+import { docAliases } from "./doc-aliases"
 import { docsOrigin } from "./doc-markdown"
 import type { ResolvedRoute } from "./types"
 
@@ -21,7 +22,7 @@ export function escapeMarkup(value: string) {
 
 export function canonicalPath(pathname: string) {
   if (pathname === "/charts") return "/charts/area"
-  return pathname === "/components" ? "/docs/components" : pathname
+  return pathname === "/components" ? "/docs/components" : docAliases.get(pathname) ?? pathname
 }
 
 export function documentHead(route: ResolvedRoute) {

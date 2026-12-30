@@ -1,3 +1,4 @@
+import { docAliases } from "./doc-aliases"
 import fs from "node:fs"
 import { THEMES } from "../registry/themes"
 import path from "node:path"
@@ -88,7 +89,8 @@ const registryItemCache = new Map<string, Array<{ path: string; content: string 
 
 export function resolveRoute(rawUrl: string): ResolvedRoute {
   const catalog = getSiteCatalog()
-  const pathname = normalizePathname(rawUrl)
+  const requested = normalizePathname(rawUrl)
+  const pathname = docAliases.get(requested) ?? requested
   const chartTypes = getChartTypes(catalog.charts)
   const blockCategories = getBlockCategories(catalog.blocks)
   const basePayload = {

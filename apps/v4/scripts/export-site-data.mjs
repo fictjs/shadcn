@@ -16,7 +16,7 @@ for (const [name, source] of files) {
   mkdirSync(path.dirname(file), { recursive: true })
   writeFileSync(file, source, "utf8")
 }
-console.log("Exported " + (files.size - 2) + " Fict Markdown guides and both llms indexes")
+console.log("Exported " + (files.size - 2) + " Markdown files including aliases and both llms indexes")
 const api = path.join(root, "dist/client/api")
 mkdirSync(api, { recursive: true })
 const entries = getSearchIndex()

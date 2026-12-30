@@ -1,3 +1,4 @@
+import { docAliases } from "./doc-aliases"
 import { docsOrigin } from "./doc-markdown"
 import { canonicalPath, escapeMarkup } from "./document-head"
 import { resolveRoute } from "./server-data"
@@ -50,6 +51,7 @@ export function getStaticRoutes(): string[] {
     "/sera",
     "/docs",
     "/components",
+    ...docAliases.keys(),
     ...route.docs.map((doc) => (doc.slug ? `/docs/${doc.slug}` : "/docs")),
     "/examples",
     ...route.examplePages.map((example) => `/examples/${example.slug}`),

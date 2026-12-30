@@ -1,3 +1,4 @@
+import { docAliases } from "./doc-aliases"
 import { docMarkdown, docsOrigin } from "./doc-markdown"
 import { resolveRoute } from "./server-data"
 
@@ -37,5 +38,11 @@ export function getMarkdownFiles() {
   const reference = Array.from(files.values()).join("\n---\n\n")
   files.set("/llms-full.txt", reference)
   files.set("/llms.txt", index.join("\n") + "\n")
+  // Add aliases only after building the indexes. Each guide should appear once.
+  for (const [alias, target] of docAliases) {
+    const text = files.get(target + ".md")
+    if (!text || files.has(alias + ".md")) throw new Error("Invalid documentation alias " + alias)
+    files.set(alias + ".md", text)
+  }
   return files
 }
