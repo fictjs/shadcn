@@ -50,6 +50,9 @@ importers:
       semver:
         specifier: ^7.8.6
         version: 7.8.6
+      sucrase:
+        specifier: 3.35.1
+        version: 3.35.1
       tinyglobby:
         specifier: 0.2.17
         version: 0.2.17
@@ -483,6 +486,9 @@ importers:
       semver:
         specifier: ^7.8.6
         version: 7.8.6
+      sucrase:
+        specifier: 3.35.1
+        version: 3.35.1
       zod:
         specifier: ^4.1.8
         version: 4.6.7

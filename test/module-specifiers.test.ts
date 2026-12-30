@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { DEFAULT_CONFIG } from '../src/core/constants'
 import { createTemplateContext, remapRegistryImports } from '../src/registry/context'
-import { rewriteModuleSpecifiers } from '../src/registry/module-specifiers'
+import { rewriteModuleSpecifiers } from '../packages/registry/src/module-specifiers'
 
 it('remaps static, dynamic and type imports without changing sample code', () => {
   const context = createTemplateContext({ ...DEFAULT_CONFIG, aliases: { base: '~' } })

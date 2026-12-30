@@ -1,6 +1,6 @@
 import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getComponentsRoot, getExamplesDir, getThemesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
-import { rewriteModuleSpecifiers } from './module-specifiers'
+import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
 import type { TemplateContext } from './types'
 
 export function createTemplateContext(config: FictcnConfig): TemplateContext {

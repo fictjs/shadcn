@@ -9,7 +9,7 @@ import type { StyleMap } from '../packages/styles/src'
 export { transformRender } from './core/render-transform'
 export { transformIcons } from './core/icon-transform'
 export type { StyleMap } from '../packages/styles/src'
-export { transformRegistryImports, applyRtlMapping, transformDirection } from '../packages/registry/src/transform'
+export { transformJsx, transformRegistryImports, applyRtlMapping, transformDirection } from '../packages/registry/src/transform'
 
 /** Collect direct @apply rules for the last cn-* class in each selector. */
 export function createStyleMap(input: string): Record<`cn-${string}`, string> {

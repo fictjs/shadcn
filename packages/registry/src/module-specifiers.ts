@@ -1,4 +1,4 @@
-import { editSource, parseSource, walk, type Edit } from '../../packages/registry/src/syntax'
+import { editSource, parseSource, walk, type Edit } from './syntax'
 
 // Rewrite module strings, never text inside JSX, comments, code samples or
 // CSS files. Retain the original quote style and surrounding import syntax.

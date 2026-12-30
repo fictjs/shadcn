@@ -9,7 +9,7 @@ import { loadConfig, loadLock } from '../core/config'
 import { exists, readJsonFile, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { packageImports } from '../registry/package-imports'
-import { rewriteModuleSpecifiers } from '../registry/module-specifiers'
+import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
 import { publicRegistry } from '../registry/addresses'
 import { findProjectRoot } from '../core/project'
 

@@ -4,7 +4,7 @@ import { resolvePathWithinRoot } from '../core/io'
 import type { FictcnConfig, FictcnLock } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from './context'
 import { packageImports } from './package-imports'
-import { rewriteModuleSpecifiers } from './module-specifiers'
+import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
 import type { TargetEntry } from './targets'
 
 const moduleName = (file: string) => file.replace(/\.[cm]?[jt]sx?$/, '')

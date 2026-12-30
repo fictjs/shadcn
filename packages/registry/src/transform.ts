@@ -1,5 +1,7 @@
 import { walk, parseSource } from './syntax'
 
+export { transformJsx, javascriptPath } from './javascript'
+
 export type ImportMigration = 'cn' | 'radix'
 export interface MigrationIssue {
   line: number
