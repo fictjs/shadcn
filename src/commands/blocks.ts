@@ -15,5 +15,5 @@ export async function runBlocksInstall(options: BlockInstallOptions): Promise<Ad
   }
 
   const { blocks, ...rest } = options
-  return installEntries({ ...rest, components: blocks }, true)
+  return installEntries({ ...rest, components: blocks }, 'blocks')
 }

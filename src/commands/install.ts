@@ -1,43 +1,17 @@
 import colors from 'picocolors'
 
-import { ensureConfigFile, loadConfig, loadLock, saveLock } from '../core/config'
-import { readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { ensureConfigFile, saveLock } from '../core/config'
+import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
-import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
+import { detectPackageManager, runPackageManagerInstall } from '../core/project'
 import type { AddResult } from '../core/types'
-import { getInstallDependencies, renderRegistryEntryFiles } from '../registry/render'
-import { loadRegistryCatalog, loadRegistryDataset } from '../registry/source'
-import { resolveTargetEntries } from '../registry/targets'
+import { getInstallDependencies } from '../registry/render'
 import type { AddOptions } from './add'
-import { runThemeApply } from './theme'
+import { planInstallation, type InstallMode } from './plan'
 
-// Resolve all inputs before writing, so a mixed command installs each shared
-// dependency once and records components and blocks in their original lock sections.
-export async function installEntries(options: AddOptions, blocksOnly = false): Promise<AddResult> {
-  const cwd = options.cwd ?? process.cwd()
-  const projectRoot = await findProjectRoot(cwd)
-  const config = await loadConfig(projectRoot)
+export async function installEntries(options: AddOptions, mode: InstallMode = 'all'): Promise<AddResult> {
+  const { projectRoot, config, lock, registry, groups, stylesheet } = await planInstallation(options, mode)
   const dryRun = Boolean(options.dryRun)
-
-  const names = [...options.components]
-  if (options.all) {
-    const catalog = await loadRegistryCatalog({ cwd: projectRoot, registry: config.registry })
-    names.push(...catalog.filter(item => item.kind === 'component').map(item => item.name))
-  }
-  if (!names.length) throw new Error('Please provide at least one component name.')
-  const registry = await loadRegistryDataset({
-    cwd: projectRoot,
-    registry: config.registry,
-    requireFiles: true,
-    names,
-  })
-  const lock = await loadLock(projectRoot)
-  if (blocksOnly) {
-    for (const name of names) {
-      if (!Object.hasOwn(registry.blocks, name)) throw new Error(`Unknown registry block: ${name}`)
-    }
-  }
-  const targets = resolveTargetEntries(lock, names, registry)
   if (!dryRun) await ensureConfigFile(projectRoot, config)
   let lockChanged = false
 
@@ -46,30 +20,13 @@ export async function installEntries(options: AddOptions, blocksOnly = false): P
   const updated: string[] = []
   const skipped: string[] = []
 
-  const themes: string[] = []
-  for (const { kind, entry } of targets) {
-    if (kind === 'theme') {
-      themes.push(entry.name)
-      continue
-    }
-    const installed = kind === 'block' ? lock.blocks : lock.components
-    const report = !blocksOnly || kind === 'block'
-    const plannedFiles = renderRegistryEntryFiles(entry, config)
-    const conflictPaths: string[] = []
-    if (!options.overwrite) {
-      for (const file of plannedFiles) {
-        const absolutePath = resolvePathWithinRoot(projectRoot, file.relativePath)
-        const existing = await readTextIfExists(absolutePath)
-        if (existing !== null && existing !== file.content) {
-          conflictPaths.push(file.relativePath)
-        }
-      }
-    }
-
-    if (conflictPaths.length > 0) {
+  for (const { kind, entry, files, conflicts } of groups) {
+    const installed = kind === 'block' ? lock.blocks : kind === 'theme' ? lock.themes : lock.components
+    const report = mode !== 'blocks' || kind === 'block'
+    if (conflicts.length > 0) {
       if (report) skipped.push(entry.name)
       console.log(colors.yellow(`Skipped ${entry.name}; conflicting files:`))
-      for (const conflictPath of conflictPaths) {
+      for (const conflictPath of conflicts) {
         console.log(colors.yellow(`  - ${conflictPath}`))
       }
       continue
@@ -78,7 +35,7 @@ export async function installEntries(options: AddOptions, blocksOnly = false): P
     getInstallDependencies(entry, config).forEach(dependency => dependencySet.add(dependency))
 
     const fileHashes: Record<string, string> = {}
-    for (const file of plannedFiles) {
+    for (const file of files) {
       if (!dryRun) {
         await upsertTextFile(projectRoot, file.relativePath, file.content)
       }
@@ -95,6 +52,9 @@ export async function installEntries(options: AddOptions, blocksOnly = false): P
     }
   }
 
+  if (!dryRun && stylesheet && stylesheet.content !== stylesheet.current) {
+    await upsertTextFile(projectRoot, stylesheet.relativePath, stylesheet.content)
+  }
   if (!dryRun && lockChanged) {
     await saveLock(projectRoot, lock)
   }
@@ -119,11 +79,5 @@ export async function installEntries(options: AddOptions, blocksOnly = false): P
     console.log(colors.yellow(`${dryRun ? 'Would skip' : 'Skipped'}: ${skipped.join(', ')}`))
   }
 
-  if (themes.length) {
-    const result = await runThemeApply({ cwd: projectRoot, themes, overwrite: options.overwrite, dryRun })
-    added.push(...result.added)
-    updated.push(...result.updated)
-    skipped.push(...result.skipped)
-  }
   return { added, updated, skipped }
 }
