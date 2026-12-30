@@ -53,7 +53,8 @@
     "badge-rtl",
     "badge-secondary",
     "badge-outline",
-    "badge-destructive"
+    "badge-destructive",
+    "badge-example"
   ],
   "breadcrumb": [
     "breadcrumb-demo",
@@ -77,7 +78,8 @@
     "button-group-dropdown",
     "button-group-select",
     "button-group-popover",
-    "button-group-rtl"
+    "button-group-rtl",
+    "button-group-example"
   ],
   "button": [
     "button-demo",
@@ -97,7 +99,8 @@
     "button-rtl",
     "button-as-child",
     "button-render",
-    "button-loading"
+    "button-loading",
+    "button-example"
   ],
   "calendar": [
     "calendar-demo",
@@ -601,7 +604,8 @@
     "toggle-group-rtl",
     "toggle-group-sm",
     "toggle-group-lg",
-    "toggle-group-single"
+    "toggle-group-single",
+    "toggle-group-example"
   ],
   "toggle": [
     "toggle-demo",
@@ -612,7 +616,8 @@
     "toggle-rtl",
     "toggle-sm",
     "toggle-lg",
-    "toggle-with-text"
+    "toggle-with-text",
+    "toggle-example"
   ],
   "tooltip": [
     "tooltip-demo",

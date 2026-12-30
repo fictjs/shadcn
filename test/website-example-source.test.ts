@@ -196,6 +196,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('provides curated Fict source for every Button preview', () => {
     expectCuratedFamily('button')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'button', previewName: 'button-example' })).toContain("ButtonInvalidStates")
 
     const sizeSource = loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,
@@ -265,6 +266,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Badge source aligned with its rendered preview', () => {
     expectCuratedFamily('badge')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'badge', previewName: 'badge-example' })).toContain("Custom Colors")
 
     const docs = fs.readFileSync(
       path.join(process.cwd(), 'apps/v4/content/docs/components/fict/badge.mdx'),
@@ -701,6 +703,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Toggle Group source aligned with its rendered preview', () => {
     expectCuratedFamily('toggle-group')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toggle-group', previewName: 'toggle-group-example' })).toContain("font-{fontWeight}")
     const loadToggleGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toggle-group', previewName })!
     expect(loadToggleGroup('toggle-group-demo')).toContain('variant="outline" type="multiple"')
     expect(loadToggleGroup('toggle-group-demo')).toContain('<FormatIcon kind="underline" />')
@@ -939,6 +942,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Button Group source aligned with its rendered preview', () => {
     expectCuratedFamily('button-group')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'button-group', previewName: 'button-group-example' })).toContain("ButtonGroupNested")
     const loadButtonGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'button-group', previewName })!
     expect(loadButtonGroup('button-group-nested')).toContain('<TooltipProvider>')
     expect(loadButtonGroup('button-group-nested')).toContain('<InputGroupButton aria-label="Voice Mode">')

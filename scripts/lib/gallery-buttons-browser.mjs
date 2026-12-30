@@ -1,0 +1,17 @@
+import { expect } from '@playwright/test'
+
+export async function checkGalleryButtons(page, mount) {
+  await mount('button-group-example')
+  const voice = page.getByRole('button', { name: 'Voice mode' })
+  const input = page.getByRole('textbox', { name: 'Message draft' })
+  await input.scrollIntoViewIfNeeded()
+  await input.focus()
+  await input.press('Tab')
+  await expect(voice).toBeFocused()
+  await expect(page.getByRole('tooltip')).toHaveText('Voice Mode')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('tooltip')).toHaveCount(0)
+  await mount('toggle-group-example')
+  await page.getByLabel('Medium', { exact: true }).click()
+  await expect(page.getByText('font-medium', { exact: true })).toBeVisible()
+}
