@@ -153,7 +153,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
       message: ['<MessageAvatar>', '<Bubble align="end"', '<MessageFooter>Delivered'],
       'message-scroller': ['<MessageScrollerProvider autoScroll', '<MessageScrollerButton direction="start"', '<MessageScrollerButton />'],
       questionnaire: ['<QuestionnaireProgress', '<QuestionnaireItem name="goal"', '<QuestionnaireSubmit'],
-      trace: ['<TraceCollapsibleContent>', '<TraceLine status="running"', '<TraceLine status="pending"'],
+      trace: ['<TraceCollapsibleContent>', "part.state === 'output-error'", 'part.toolCallId', "part.type === 'source-url'"],
     }
     for (const [family, markers] of Object.entries(demos)) {
       const source = loadFictExampleSource({

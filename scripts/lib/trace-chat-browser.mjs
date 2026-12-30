@@ -2,6 +2,17 @@ import { expect } from '@playwright/test'
 
 export async function checkTraceChat(page, mount) {
   const button = name => page.getByRole('button', { name })
+  await mount('trace-demo')
+  await expect(page.getByText(/1 file changed/)).toBeVisible()
+  await button('Replay').click()
+  await expect(page.locator('[aria-busy=true][data-slot=trace-line]').first()).toBeVisible()
+  await expect(button('Replay')).toBeEnabled({ timeout: 8000 })
+  await button('Failed to run pnpm install').click()
+  await expect(page.getByText(/ERR_PNPM_OUTDATED_LOCKFILE/)).toBeVisible()
+  await button('Used 2 sources').press('Enter')
+  await expect(page.getByRole('link')).toHaveCount(2)
+  await button('Thought').click()
+  await expect(page.getByText(/Compare the manifest/)).toBeVisible()
   await mount('trace-thinking')
   await button('Send message').click()
   await expect(page.getByText('Yes. The documentation checks passed.')).toBeVisible()
