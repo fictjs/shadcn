@@ -48,7 +48,7 @@ export default function MessagePatternExample() {
           ) : (
             <Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble>
           )}
-          <MessageFooter>
+          <MessageFooter class="flex-wrap">
             <Button variant="ghost" size="xs" onClick={() => { editing = !editing }}>{editing ? 'Cancel' : 'Edit'}</Button>
           </MessageFooter>
         </MessageContent>
@@ -58,7 +58,7 @@ export default function MessagePatternExample() {
         <MessageContent>
           <MessageHeader>Assistant</MessageHeader>
           <p class="text-sm">{answer}</p>
-          <MessageFooter>
+          <MessageFooter class="flex-wrap">
             <Button size="xs" variant="ghost" onClick={copy}>{copied ? 'Copied' : 'Copy'}</Button>
             <Button size="xs" variant="ghost" aria-pressed={feedback === 1} onClick={() => vote(1)}>Helpful</Button>
             <Button size="xs" variant="ghost" aria-pressed={feedback === -1} onClick={() => vote(-1)}>Unhelpful</Button>

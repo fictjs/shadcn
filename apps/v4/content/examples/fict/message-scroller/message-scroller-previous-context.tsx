@@ -21,7 +21,7 @@ export default function MessageScrollerPreviousContextExample() {
   }
   return (
     <MessageScrollerProvider scrollMargin={24} scrollPreviousItemPeek={peek}>
-      <div class="grid w-full max-w-md gap-3">
+      <div class="grid w-full max-w-md grid-cols-1 gap-3">
         <MessageScroller class="h-60 rounded-xl border">
           <MessageScrollerViewport style={{ height: '240px', overflowY: 'auto' }}>
             <MessageScrollerContent class="gap-2 p-3">
@@ -37,7 +37,7 @@ export default function MessageScrollerPreviousContextExample() {
           <MessageScrollerButton direction="start" />
           <MessageScrollerButton direction="end" />
         </MessageScroller>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <input type="range" min="0" max="96" value={peek} aria-label="Previous context peek" onInput={event => { peek = event.currentTarget.valueAsNumber }} />
           <output>{peek} px</output>
           <Button size="sm" onClick={next}>Add question</Button>
