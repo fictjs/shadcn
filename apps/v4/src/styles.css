@@ -6450,8 +6450,9 @@ a.doc-badge:focus-visible {
 }
 
 .home-mobile-preview-card {
-  width: min(160vw, 100% + 8rem);
-  margin-left: -1rem;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .home-examples-root {
