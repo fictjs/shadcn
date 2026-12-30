@@ -31,7 +31,10 @@ export function createRegistryCatalog(registry: Registry): Registry {
 
 export function createRegistryIndex(registry: Registry) {
   return registry.items.map(item => ({
-    name: item.name, type: item.type, version: item.version, title: item.title, description: item.description,
+    name: item.name, type: item.type,
+    ...(item.version !== undefined && { version: item.version }),
+    ...(item.title !== undefined && { title: item.title }),
+    ...(item.description !== undefined && { description: item.description }),
     ...(item.type === 'registry:font' && { font: item.font }),
     ...(item.registryDependencies?.length && { registryDependencies: item.registryDependencies }),
     manifest: item.name + '.json',

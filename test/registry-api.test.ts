@@ -49,6 +49,17 @@ it('reads local, public and registered catalogs without writing or contacting th
   expect(catalog.items.length).toBeGreaterThan(1000)
   const sorted = (item: typeof catalog) => item.items.map(entry => entry.name + ':' + entry.type).sort()
   expect(sorted(catalog)).toEqual(sorted(remote))
+  // The lightweight directory index omits npm dependencies and file targets.
+  // Consumers asking for a catalog need those fields for offline planning.
+  const local = new Map(catalog.items.map(item => [item.name, item]))
+  expect(local.get('navigation-menu')?.dependencies).toContain('@fictjs/floating-ui-dom')
+  for (const item of remote.items) {
+    expect(local.get(item.name)).toMatchObject(item)
+    expect(local.get(item.name)?.files?.every(file => !Object.hasOwn(file, 'content'))).toBe(true)
+  }
+  local.get('navigation-menu')!.dependencies!.length = 0
+  const next = await getRegistry('@fict', { cwd })
+  expect(next.items.find(item => item.name === 'navigation-menu')?.dependencies).toContain('@fictjs/floating-ui-dom')
   expect((await searchRegistries([], { cwd, query: 'btton', types: ['ui'], limit: 1 })).items[0])
     .toMatchObject({ registry: '@custom', name: 'button', addCommandArgument: '@custom/button' })
   const source = pathToFileURL(path.resolve('apps/v4/public/r/index.json')).href

@@ -4,7 +4,7 @@ import {
   RegistryItemNotFoundError, RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError,
   RegistryNotFoundError, RegistryParseError, RegistryUnauthorizedError, RegistryValidationError, RegistriesIndexParseError,
   gitHubItemAddress, parseGitHubRegistry, isBuiltinNamespace, isRegistryNamespace, isRegistryItemName, registriesSchema, registryDirectory, registryItemSchema,
-  registryResolvedItemsTreeSchema, registrySchema, searchResultsSchema, siteUrl,
+  registryResolvedItemsTreeSchema, registrySchema, searchResultsSchema,
   type Registry, type RegistryItem, type RegistryItemFile,
 } from '../packages/registry/src'
 import type * as cli from './index'
@@ -13,10 +13,13 @@ import { developmentOnly } from './core/dependency'
 import type { FictcnConfig } from './core/types'
 import { publicRegistry, validateItemAddress } from './registry/addresses'
 import type { RegistrySearchParams } from './registry/source'
-import { getShadcnRegistryIndex } from './registry-metadata'
+import { readBuiltinCatalog } from './registry-metadata'
 
 export * from '../packages/registry/src'
-export * from './registry-metadata'
+export {
+  getShadcnRegistryIndex, getRegistryBaseColors, getRegistryBaseColor,
+  getRegistryIcons, getRegistryStyles, getPresets, getPreset,
+} from './registry-metadata'
 export type { RegistrySearchParams }
 
 export interface RegistryApiOptions {
@@ -96,8 +99,9 @@ export async function getRegistry(name: string, options: RegistryApiOptions & { 
     // Search records deliberately omit dependencies and font configuration.
     // Catalog clients need the full item metadata, including for offline queries.
     if (registry === 'builtin' || isBuiltinNamespace(registry)) {
-      const items = await getShadcnRegistryIndex()
-      return { name: '@fict', homepage: siteUrl, items: items.sort((a, b) => a.name.localeCompare(b.name)) }
+      const catalog = await readBuiltinCatalog()
+      const items = catalog.items.map(item => ({ ...item, manifest: 'fict/' + item.name + '.json' }))
+      return { ...catalog, items: items.sort((a, b) => a.name.localeCompare(b.name)) }
     }
     const [page] = await client.loadRegistryPages({ ...project, registry }, options.searchParams)
     const address = registry.startsWith('@') ? registry : publicRegistry(registry)

@@ -27,7 +27,7 @@ export async function copyRegistryMetadata(projectRoot) {
   const colors = (await readdir(path.join(source, 'colors')))
     .filter(file => file !== 'index.json' && /^[a-z]+\.json$/.test(file))
     .map(file => 'colors/' + file)
-  for (const file of ['config.json', 'index.json', 'icons/index.json', ...colors]) {
+  for (const file of ['config.json', 'fict/registry.json', 'icons/index.json', ...colors]) {
     const dest = path.join(output, file)
     await mkdir(path.dirname(dest), { recursive: true })
     await copyFile(path.join(source, file), dest)

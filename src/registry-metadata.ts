@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { createRegistryIndex } from '../packages/registry/src/build'
 import { RegistryItemNotFoundError } from '../packages/registry/src/errors'
 import {
-  configJsonSchema, iconsSchema, registryBaseColorSchema, registryIndexSchema, stylesSchema,
+  configJsonSchema, iconsSchema, registryBaseColorSchema, registryIndexSchema, registrySchema, stylesSchema,
   type Preset, type RegistryItem,
 } from '../packages/registry/src/schema'
 import styles from '../packages/styles/src/catalog.json'
@@ -17,8 +18,15 @@ async function metadata(name: string): Promise<unknown> {
   return JSON.parse(await readFile(path.join(directory, name + '.json'), 'utf8'))
 }
 
+// Ship one source-free catalog. Derive the compact discovery index with the
+// same projection used by the website instead of shipping both JSON files.
+export async function readBuiltinCatalog() {
+  return registrySchema.parse(await metadata('fict/registry'))
+}
+
 export async function getShadcnRegistryIndex(): Promise<RegistryItem[]> {
-  return registryIndexSchema.parse(await metadata('index'))
+  const index = createRegistryIndex(await readBuiltinCatalog())
+  return registryIndexSchema.parse(index.map(item => ({ ...item, manifest: 'fict/' + item.manifest })))
 }
 
 export async function getRegistryStyles() {

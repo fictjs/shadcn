@@ -12,7 +12,7 @@ async function published(file: string) {
 }
 
 it('returns the public registry, styles and icon sets without a network dependency', async () => {
-  expect(await getShadcnRegistryIndex()).toEqual(await published('index'))
+  expect(await getShadcnRegistryIndex()).toStrictEqual(await published('index'))
   expect(await getRegistryStyles()).toEqual(await published('styles/index'))
   expect(await getRegistryIcons()).toEqual(await published('icons/index'))
 })
