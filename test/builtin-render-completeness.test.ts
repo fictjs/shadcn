@@ -148,7 +148,9 @@ describe('builtin registry render completeness', () => {
 
     expect(source).toContain('secondaryValue?: number')
     expect(source).toContain('showGrid?: boolean')
-    expect(source).toContain('showAxis?: boolean')
+    expect(source).toContain("showAxis?: ChartPlotProps['axes']")
+    expect(source).toContain("axes?: boolean | 'x' | 'y'")
+    expect(source).toContain('axes={props.showAxis ?? false}')
     expect(source).toContain('showTooltip?: boolean')
     expect(source).toContain("data-slot='bar-sparkline'")
     expect(source).toContain('export function ChartTooltipContent')
