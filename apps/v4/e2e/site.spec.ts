@@ -1479,6 +1479,23 @@ test.describe("Fict shadcn website", () => {
     }
   })
 
+  test("chart docs keep tooltips inside a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.goto("/docs/components/fict/chart")
+    await waitForClientReady(page)
+    const graph = page.locator('[data-doc-preview-name="chart-example-legend"]')
+    for (const month of ["January", "June"]) {
+      await graph.locator(`[data-label="${month}"] rect`).first().hover()
+      const tip = graph.getByRole("tooltip")
+      await expect(tip).toContainText(month)
+      const box = (await tip.boundingBox())!
+      expect(box.x).toBeGreaterThanOrEqual(8)
+      expect(box.y).toBeGreaterThanOrEqual(8)
+      expect(box.x + box.width).toBeLessThanOrEqual(312)
+      expect(box.y + box.height).toBeLessThanOrEqual(712)
+    }
+  })
+
   test("combobox docs match Fict controls, filtering, selection, keyboard, popup, and RTL", async ({ page }) => {
     await page.goto("/docs/components/fict/combobox")
     await waitForClientReady(page)

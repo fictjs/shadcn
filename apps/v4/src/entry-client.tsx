@@ -1899,9 +1899,12 @@ function wireDocCharts(): void {
     if (active !== "mobile") addRow("Desktop", desktop)
     if (active !== "desktop") addRow("Mobile", mobile)
     const rect = bar.getBoundingClientRect()
-    tooltip.style.left = `${Math.round(rect.left + rect.width / 2 + 10)}px`
-    tooltip.style.top = `${Math.round(rect.top + 10)}px`
     tooltip.hidden = false
+    const margin = 8
+    const left = rect.left + rect.width / 2 + 10
+    const top = rect.top + 10
+    tooltip.style.left = `${Math.max(margin, Math.min(left, window.innerWidth - tooltip.offsetWidth - margin))}px`
+    tooltip.style.top = `${Math.max(margin, Math.min(top, window.innerHeight - tooltip.offsetHeight - margin))}px`
   })
 
   document.addEventListener("pointerout", (event) => {
