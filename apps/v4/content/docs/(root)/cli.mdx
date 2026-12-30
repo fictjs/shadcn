@@ -1,19 +1,69 @@
 ---
 title: CLI
-description: Add, update, inspect, and remove Fict shadcn source files.
+description: Inspect, install, customize and maintain Fict shadcn sources.
 ---
 
+Use `fictcn` from an installed CLI or the [local build](/docs/installation). Pass `--cwd` to select a different project. Run `fictcn <command> --help` for the options supported by your build.
+
+## Initialize
+
 ```bash
-npx @fictjs/shadcn@latest init
-npx @fictjs/shadcn@latest list
-npx @fictjs/shadcn@latest search dialog
-npx @fictjs/shadcn@latest add dialog
-npx @fictjs/shadcn@latest diff dialog
-npx @fictjs/shadcn@latest update dialog
-npx @fictjs/shadcn@latest remove dialog
-npx @fictjs/shadcn@latest doctor
+fictcn init --template kit --name studio --preset nova dashboard-01
+fictcn --cwd studio info --json
 ```
 
-The CLI records installed entries and content hashes in `fictcn.lock.json`, allowing updates to detect local edits before replacing source files.
+Inside an existing Fict app, run `fictcn init` without a template or project name. You can include a preset and a list of items. The [monorepo option](/docs/monorepo) creates separate app and UI packages. Use `--skip-install` when you want to manage dependencies yourself.
 
-Use `fictcn diff auth/login-form` to preview a block and all the components it needs. Check `fictcn update auth/login-form --dry-run` before writing the files. Reinstalling unchanged entries preserves their timestamps in the lock file.
+## Discover components
+
+```bash
+fictcn list --type blocks
+fictcn search @fict --query calendar --type ui,example --limit 5 --offset 0 --json
+fictcn docs calendar date-picker
+fictcn view button-group-example --dependencies
+```
+
+`list` and `search` accept [registry namespaces](/docs/registry) and sources. `docs` shows the guide, source and examples. `view` returns item manifests as JSON with paths and imports resolved for this project.
+
+## Add source files
+
+```bash
+fictcn add button-group-example --view button.tsx
+fictcn add button-group-example --diff
+fictcn add button-group-example
+fictcn blocks add auth/login-form
+fictcn theme apply theme-zinc
+```
+
+`--dry-run` previews changes. `--view` and `--diff` optionally accept a file to inspect. Use `--path` for a custom directory or a single primary file. `--all` installs all components, hooks and supporting libraries. It leaves the example and block catalogs available on demand.
+
+## Customize
+
+```bash
+fictcn preset list
+fictcn preset decode mira
+fictcn preset url mira
+fictcn preset resolve --json
+fictcn apply mira --dry-run
+fictcn apply mira --only theme
+fictcn migrate --list
+```
+
+Use [Theming](/docs/theming) to adjust an existing design. `migrate` supports the Fict primitive imports, class utility, icons, base color and [RTL](/docs/rtl). Check `fictcn eject --dry-run` to see whether a project imports the CLI's Tailwind CSS. Ejecting inlines that stylesheet and can remove the CLI dependency. Use `--keep-dependency` if another script or import still needs the package.
+
+## Maintain installed code
+
+```bash
+fictcn diff auth/login-form
+fictcn update auth/login-form --dry-run
+fictcn update auth/login-form
+fictcn init --reinstall
+fictcn remove auth/login-form --dry-run
+fictcn doctor
+```
+
+`fictcn.lock.json` records the source, installed paths and file hashes. An update includes dependencies and skips locally edited entries. Use `--force` only after reviewing those changes. Reinstall restores missing files for tracked components, examples, blocks and themes. Reinstalling an unchanged item preserves its installation timestamp. Use `remove` or `uninstall` to delete a tracked item.
+
+## Build and integrate
+
+Use [Registry](/docs/registry) to validate and build a custom catalog. Connect [MCP](/docs/mcp) to expose read-only registry tools to an editor.
