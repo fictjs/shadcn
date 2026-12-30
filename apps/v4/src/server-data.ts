@@ -123,6 +123,10 @@ export function resolveRoute(rawUrl: string): ResolvedRoute {
     }
   }
 
+  if (pathname === "/typeset") {
+    return { kind: "typeset", status: 200, pathname, pageTitle: withSiteTitle("Typeset"), ...basePayload }
+  }
+
   if (pathname === "/create") {
     return {
       kind: "create",

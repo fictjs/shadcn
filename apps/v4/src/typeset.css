@@ -1,0 +1,122 @@
+.site-shell:has(.rhythm) .site-footer { display: none; }
+.rhythm {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--header-height));
+  min-height: 34rem;
+  padding: 0 1.5rem 1.5rem;
+  background: var(--surface);
+}
+.rhythm-toolbar, .rhythm-actions, .rhythm-history, .rhythm-tools,
+.rhythm-code-head, .rhythm-code-row { display: flex; align-items: center; gap: .5rem; }
+.rhythm-toolbar { min-height: 4.25rem; }
+.rhythm-toolbar h1 { margin: 0 .6rem 0 0; font: 600 1.13rem/1.4 var(--font-sans); letter-spacing: -.04em; }
+.rhythm-actions { margin-left: auto; }
+.rhythm-history { gap: .12rem; margin-left: .4rem; border-left: 1px solid var(--border); padding-left: .65rem; }
+.rhythm .button:disabled { opacity: .4; cursor: default; }
+.rhythm :is(.rhythm-history .button, .rhythm-picker .button, .rhythm-code-head .button) {
+  padding: 0;
+  width: 2rem;
+}
+.rhythm .button[data-copied] { font-size: 0; gap: 0; }
+.rhythm .button[data-copied]::after { content: "Copied"; font-size: .875rem; }
+.rhythm .button[data-rhythm-toggle] { display: none; }
+.rhythm select {
+  min-width: 0;
+  height: 2.15rem;
+  padding: 0 .5rem;
+  font: 500 .835rem var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.rhythm-toolbar > select { width: 8rem; }
+.rhythm :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.rhythm-layout {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
+  gap: 1.5rem;
+}
+.rhythm-layout iframe {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--background);
+  box-shadow: 0 1px 2px #00000006;
+  grid-area: 1 / 1;
+}
+.rhythm-settings { min-width: 0; overflow: auto; padding: .3rem; }
+.rhythm-tools { justify-content: space-between; gap: .25rem; }
+.rhythm-tools .button:first-child { flex: 1; }
+.rhythm-settings fieldset { display: grid; gap: .68rem; min-width: 0; border: 0; padding: 0; margin: 1rem 0 0; }
+.rhythm-settings legend { font-size: .85rem; font-weight: 600; margin-bottom: .85rem; padding: 0; }
+.rhythm-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: .3rem .25rem;
+  min-width: 0;
+}
+.rhythm-picker label { grid-column: 1 / -1; font-size: .78rem; font-weight: 500; color: var(--muted-foreground); }
+.rhythm-picker [aria-pressed=false] [data-lock=on], .rhythm-picker [aria-pressed=true] [data-lock=off] { display: none; }
+.rhythm-picker [aria-pressed=false] { color: var(--muted-foreground); }
+.rhythm-picker [aria-pressed=true] { background: var(--secondary); box-shadow: inset 0 0 0 1px var(--border); }
+.rhythm-code {
+  margin: auto;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: 90dvh;
+  padding: 1.4rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: .875rem;
+  box-shadow: 0 22px 80px #0003;
+}
+.rhythm-code::backdrop { background: rgb(0 0 0 / .46); }
+.rhythm-code-head,.rhythm-code-row { justify-content: space-between; }
+.rhythm-code h2 { font-size: 1.2rem; letter-spacing: -.04em; }
+.rhythm-code h3 { font-size: .86rem; font-weight: 600; }
+.rhythm-code p { margin: .75rem 0; line-height: 1.5; color: var(--muted-foreground); }
+.rhythm-code a { color: var(--foreground); text-decoration: underline; text-underline-offset: .2em; }
+.rhythm-code section { margin-top: 1rem; }
+.rhythm-code pre {
+  margin: .25rem 0;
+  padding: .85rem;
+  background: var(--muted);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .77rem/1.7 var(--font-mono);
+}
+
+@media (max-width: 48rem) {
+  .rhythm { padding: 0 .7rem .65rem; }
+  .rhythm-toolbar { flex-wrap: wrap; gap: .2rem; min-height: 3.65rem; }
+  .rhythm-toolbar h1 { display: none; }
+  .rhythm-toolbar > select { width: 6.5rem; }
+  .rhythm-history { padding: 0; margin: 0; border: none; }
+  .rhythm-actions { gap: .2rem; }
+  .rhythm-toolbar .button { font-size: .8125rem; padding: 0 .55rem; }
+  .rhythm-layout { display: flex; flex-direction: column-reverse; gap: .5rem; }
+  .rhythm-layout iframe { height: 0; flex: 1; }
+  .rhythm-settings { overflow: auto; max-height: 48dvh; }
+  .rhythm .button[data-rhythm-toggle] { display: flex; }
+  .rhythm :is(.button,select) { height: 2.45rem; }
+  .rhythm-tools .button:first-child { flex: none; margin-right: auto; }
+  .rhythm:not([data-settings]) #rhythm-fields { display: none; }
+  #rhythm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .rhythm-settings fieldset { margin-top: .9rem; gap: .5rem; }
+  .rhythm-picker { gap: .1rem; grid-template-columns: minmax(0, 1fr) 2.5rem; }
+  .rhythm .rhythm-picker .button { width: 2.5rem; height: 2.75rem; }
+  .rhythm-settings legend { display: none; }
+}
+@media (max-width: 22.5rem) {
+  .rhythm-toolbar > select { width: 5rem; }
+  .rhythm-actions .button { padding: 0 .3rem; }
+}

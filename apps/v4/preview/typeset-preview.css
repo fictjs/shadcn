@@ -1,0 +1,41 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/preflight.css" layer(base);
+@import "../../../packages/typeset/typeset.css";
+
+html {
+  color-scheme: light;
+  color: #171717;
+  background: #fff;
+  --radius: .6rem;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #656565;
+  --color-border: #e5e5e5;
+  scrollbar-gutter: stable;
+  font-family: system-ui, sans-serif;
+}
+html.dark {
+  color-scheme: dark;
+  color: #fafafa;
+  background: #0b0b0c;
+  --color-muted: #222;
+  --color-muted-foreground: #aaa;
+  --color-border: #353535;
+}
+body { padding: clamp(1.35rem, 5vw, 4rem) clamp(1.2rem, 6vw, 5rem); }
+#specimen { margin-inline: auto; }
+#specimen > :first-child { margin-block-start: 0; }
+.specimen-message {
+  font: 500 0.925em/1.55 var(--typeset-font-body);
+  width: fit-content;
+  max-width: 88%;
+  background: var(--color-muted);
+  border-radius: 1.2rem;
+  padding: .6rem 1rem;
+  margin-inline-start: auto;
+  margin-block: 1.75em var(--typeset-flow);
+}
+.specimen-date {
+  color: var(--color-muted-foreground);
+  font: 400 .84em var(--typeset-font-mono);
+}
+#specimen :focus-visible { outline: 2px solid; outline-offset: 3px; }

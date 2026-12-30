@@ -115,6 +115,7 @@ export interface DocNavSection {
 export type RouteKind =
   | "home"
   | "create"
+  | "typeset"
   | "docs-index"
   | "docs-detail"
   | "components"

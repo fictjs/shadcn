@@ -96,6 +96,8 @@ function initResumableClient(): void {
 
   wireThemeExperience()
   wireCreateRoute()
+  const typeset = document.querySelector<HTMLElement>(".rhythm")
+  if (typeset) void import("./typeset-client").then(module => module.wireTypeset(typeset))
   wireClientFilters()
   document.documentElement.dataset.clientReady = "true"
 }

@@ -15,6 +15,7 @@ import type {
 import { LiveExamplePage } from "./example-pages"
 import { withSiteBasePath } from "./site-path"
 import { highlightCode } from "./highlight-code"
+import { TypesetPage } from "./typeset-page"
 import { CreatePresetControls } from "./create-customizer"
 import { writeClipboardText } from "./clipboard"
 import {
@@ -672,6 +673,13 @@ function buildSiteSearchEntries(route: ResolvedRoute): SiteSearchEntry[] {
     keywords: "colors palette tailwind oklch hsl rgb hex",
   })
   pushEntry({
+    href: "/typeset",
+    title: "Typeset",
+    kind: "Page",
+    description: "Pick fonts and spacing for Markdown and streaming messages.",
+    keywords: "typeset typography fonts settings rhythm leading size markdown chat",
+  })
+  pushEntry({
     href: "/create",
     title: "New Project",
     kind: "Page",
@@ -747,6 +755,7 @@ export function App(props: AppProps) {
     { href: "/blocks", label: "Blocks" },
     { href: "/charts/area", label: "Charts" },
     { href: "/docs/registry", label: "Registry" },
+    { href: "/typeset", label: "Typeset" },
     { href: "/create", label: "Create" },
   ]
   let isMobileNavOpen = $state(false)
@@ -891,6 +900,7 @@ export function App(props: AppProps) {
           {route.kind === "blocks" ? <BlocksPage route={route} /> : null}
           {route.kind === "themes" ? <ThemesPage themes={route.themes} activeThemeName={activeThemeName} onThemeChange={handleThemeChange} /> : null}
           {route.kind === "colors" ? <ColorsPage /> : null}
+          {route.kind === "typeset" ? <TypesetPage /> : null}
           {route.kind === "not-found" ? <NotFoundPage pathname={route.pathname} /> : null}
         </main>
 

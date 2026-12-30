@@ -22,6 +22,12 @@ for (const outputPath of [clientEntry, serverEntry, manifestPath, previewEntry])
 const previewHtml = readFileSync(previewEntry, 'utf8')
 assert.ok(previewHtml.includes(`src="${siteBasePath}/preview/assets/`), 'Live examples must use the configured site base path')
 
+const typesetPreview = readFileSync(path.join(clientRoot, 'preview/typeset.html'), 'utf8')
+assert.ok(typesetPreview.includes(`src="${siteBasePath}/preview/assets/`), 'Typeset preview must use the configured site base path')
+assert.equal(readFileSync(path.join(clientRoot, 'typeset.css'), 'utf8'),
+  readFileSync(path.resolve(appRoot, '../../packages/typeset/typeset.css'), 'utf8'),
+  'The downloadable stylesheet must match the installed version')
+
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 const manifestEntries = Object.entries(manifest)
 

@@ -254,6 +254,7 @@ test.describe("Fict shadcn website", () => {
       "Blocks",
       "Charts",
       "Registry",
+      "Typeset",
       "Create",
     ])
 

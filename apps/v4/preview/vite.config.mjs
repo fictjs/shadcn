@@ -48,6 +48,9 @@ export default defineConfig(() => {
     resolve: { alias: { "@": path.join(generated, "src"), "@preview": root } },
     build: {
       outDir: path.resolve(root, "../dist/client/preview"),
+      rollupOptions: {
+        input: { index: path.join(root, "index.html"), typeset: path.join(root, "typeset.html") },
+      },
       emptyOutDir: true,
       reportCompressedSize: false,
     },
