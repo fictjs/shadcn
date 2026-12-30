@@ -1,0 +1,26 @@
+---
+title: Changelog
+description: Release notes and upgrade guidance for the Fict shadcn CLI, component sources and website.
+---
+
+# Changelog
+
+Use the notes for your installed CLI version. Generated files belong to your project. Review local edits before updating a component, including changes to its dependencies.
+
+## Unreleased
+
+The next version adds a [design editor](/create) with portable presets, a [Typeset playground](/typeset), an [editorial workspace](/sera), and runnable [component examples](/examples). The matching registry, CLI and standalone packages are in the source tree. The published 0.6.0 CLI does not include those additions.
+
+Try the local CLI from a built checkout when following the [CLI](/docs/cli), [monorepo](/docs/monorepo) or [MCP](/docs/mcp) guides. The [registry guide](/docs/registry) covers creating, inspecting and distributing your own sources.
+
+## 0.6.0 (2026-12-29)
+
+This version updates the generated application to Fict 0.40.0. Doctor checks the Node.js version required by the native compiler. Create, charts and blocks provide install commands for the selected item.
+
+Run `fictcn doctor` before building. Check which files changed with `fictcn diff` and review the [installation guide](/docs/installation) for the framework setup.
+
+## 0.5.0 (2026-12-27)
+
+This version targets Fict 0.39 and updates the starter stylesheet for Tailwind CSS 4. The initializer recognizes the unmodified 0.4.2 stylesheet and keeps its theme. Doctor reports old Tailwind directives in a customized stylesheet.
+
+If your project has custom variables, compare the generated rules with your own [theme tokens](/docs/theming) before replacing styles.

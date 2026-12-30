@@ -15,6 +15,7 @@
     "forms",
     "rtl",
     "registry",
-    "directory"
+    "directory",
+    "changelog"
   ]
 }
