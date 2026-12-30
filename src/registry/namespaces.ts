@@ -14,13 +14,16 @@ function builtin(name: string) {
 }
 
 export async function fetchNamespace(
-  config: FictcnConfig, namespace: string, name: string, timeout: number,
+  config: FictcnConfig, namespace: string, name: string, timeout: number, search?: URLSearchParams,
 ) {
   if (!isRegistryNamespace(namespace) || !config.registries?.[namespace]) {
     throw new Error('Unconfigured registry ' + namespace + '. Use fictcn registry add @namespace=url.')
   }
   const request = resolveRegistryRequest(config.registries[namespace], name, config.style)
   const url = new URL(request.url)
+  if (url.protocol !== 'file:') {
+    for (const [key, value] of search ?? []) url.searchParams.set(key, value)
+  }
   const label = namespace + '/' + name
   const failed = (detail: string) => new Error('Failed to load ' + label + ' (' + detail + ').')
   let text: string

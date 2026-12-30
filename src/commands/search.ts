@@ -9,7 +9,7 @@ import {
   listBuiltinThemeNames,
 } from '../registry'
 import { builtinExamples } from '../registry/examples'
-import { loadRegistryCatalog, type RegistryCatalogOptions } from '../registry/source'
+import { loadRegistryPages, type RegistryCatalogOptions, type RegistryCatalogRecord } from '../registry/source'
 
 export function runSearch(query: string): string {
   const normalized = query.trim().toLowerCase()
@@ -60,19 +60,29 @@ export async function searchRegistry(query: string, options: RegistrySearchOptio
   for (const type of types) {
     if (!validTypes.has(type)) throw new Error(`Unknown registry type: ${type}`)
   }
-  const records = await loadRegistryCatalog(options)
-  const filtered = records.flatMap(record => {
+  const pages = await loadRegistryPages(options, {
+    query, types: [...types].map(type => 'registry:' + type), limit, offset,
+  })
+  const typed = (record: RegistryCatalogRecord) => {
     const kind = record.kind === 'component' ? record.subtype ?? 'ui' : record.kind
     const type = record.type ?? ('registry:' + (kind === 'theme' ? 'style' : kind))
-    if (types.size && !types.has(type.slice(9)) &&
-        !(record.kind === 'theme' && (types.has('theme') || types.has('style')))) return []
-    return [{ ...record, type }]
-  })
-  const matches = searchRegistryItems(filtered, query)
-  return {
-    pagination: { total: matches.length, offset, limit, hasMore: offset + limit < matches.length },
-    items: matches.slice(offset, offset + limit),
+    return { ...record, type }
   }
+  const local = pages.filter(page => !page.pagination).flatMap(page => page.records.map(typed))
+  const filtered = local.filter(record => !types.size || types.has(record.type.slice(9)) ||
+    (record.kind === 'theme' && (types.has('theme') || types.has('style'))))
+  const matches = searchRegistryItems(filtered, query)
+  const ranked = pages.filter(page => page.pagination)
+  if (ranked.length === 1 && !ranked[0].multiple) {
+    // Dynamic providers may match tags or synonyms that aren't in a public record.
+    return { pagination: ranked[0].pagination!, items: ranked[0].records.map(typed) }
+  }
+  const merged = [...ranked.flatMap(page => page.records.map(typed)), ...matches]
+  const total = ranked.reduce((sum, page) => sum + page.pagination!.total, matches.length)
+  const end = offset + limit
+  // A capped provider that did not fill the over-fetch cannot supply a deeper page.
+  const hasMore = end < merged.length || ranked.some(page => page.pagination!.hasMore && page.records.length >= end)
+  return { pagination: { total, offset, limit, hasMore }, items: merged.slice(offset, end) }
 }
 
 export async function runSearchFromRegistry(query: string, options: RegistrySearchOptions = {}): Promise<string> {

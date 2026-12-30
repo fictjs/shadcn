@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { registryItemTypeSchema } from '../../packages/registry/src/schema'
+import { registryItemTypeSchema, registryPaginationSchema, type Registry } from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { renderRegistryFont } from '../../packages/registry/src/font'
 import { renderRegistryCss } from '../../packages/registry/src/css'
@@ -38,10 +38,12 @@ export interface RegistrySourceOptions {
   cwd?: string
   registry?: string
   config?: FictcnConfig
+  useCache?: boolean
 }
 
 export interface RegistryDataset {
   source: string
+  catalog?: RemoteCatalog
   requestedNames?: string[]
   addresses?: Map<string, string>
   components: Record<string, RegistryEntry>
@@ -60,7 +62,7 @@ const remoteRegistryCache = new Map<
   string,
   {
     expiresAt: number
-    entries: RemoteRegistryEntry[]
+    catalog: RemoteCatalog
   }
 >()
 
@@ -96,6 +98,12 @@ interface RemoteRegistryEntry {
   css?: unknown
 }
 
+interface RemoteCatalog {
+  entries: RemoteRegistryEntry[]
+  pagination?: Registry['pagination']
+  raw: unknown
+}
+
 interface RemoteRegistryContainer {
   $schema?: unknown
   entries?: unknown
@@ -113,7 +121,26 @@ export interface RegistryCatalogOptions extends RegistrySourceOptions {
   onUnavailable?: (source: string) => void
 }
 
+export interface RegistrySearchParams {
+  query?: string
+  types?: string[]
+  limit?: number
+  offset?: number
+}
+
+export interface RegistryPage {
+  source: string
+  multiple?: boolean
+  records: RegistryCatalogRecord[]
+  pagination?: Registry['pagination']
+  raw?: unknown
+}
+
 export async function loadRegistryCatalog(options: RegistryCatalogOptions = {}): Promise<RegistryCatalogRecord[]> {
+  return (await loadRegistryPages(options)).flatMap(page => page.records)
+}
+
+export async function loadRegistryPages(options: RegistryCatalogOptions = {}, search?: RegistrySearchParams): Promise<RegistryPage[]> {
   const config = options.config ?? await registryConfig(options)
   const sources = new Set<string>(options.registries)
   if (options.registry) sources.add(options.registry)
@@ -121,36 +148,51 @@ export async function loadRegistryCatalog(options: RegistryCatalogOptions = {}):
     sources.add(config.registry)
     for (const name of Object.keys(config.registries ?? {})) sources.add(name)
   }
-  // Paginate across the merged set, while preserving source priority.
-  const catalogs = await mapWithConcurrency([...sources], REMOTE_REGISTRY_FETCH_CONCURRENCY,
+  const params = new URLSearchParams()
+  if (search?.query) params.set('q', search.query)
+  if (search?.types?.length) params.set('type', search.types.join(','))
+  if (search?.limit !== undefined) {
+    const limit = search.limit + (sources.size > 1 ? search.offset ?? 0 : 0)
+    params.set('limit', String(Math.min(Number.MAX_SAFE_INTEGER, limit)))
+  }
+  if (search?.offset !== undefined && sources.size === 1) params.set('offset', String(search.offset))
+
+  // Query dynamic endpoints concurrently. Paginate a combined result once, preserving source order.
+  const pages = await mapWithConcurrency([...sources], Math.min(8, REMOTE_REGISTRY_FETCH_CONCURRENCY),
     async registry => {
       try {
-        return await catalogForSource({ ...options, config, registry })
+        const page = await catalogForSource({ ...options, config, registry, search: params, requireFiles: false })
+        page.multiple = sources.size > 1
+        return page
       } catch (error) {
         if (!options.onUnavailable) throw error
         options.onUnavailable(registry)
-        return []
+        return null
       }
     })
-  return catalogs.flat()
+  return pages.filter((page): page is RegistryPage => page !== null)
 }
 
-async function catalogForSource(options: RegistrySourceOptions): Promise<RegistryCatalogRecord[]> {
-  const dataset = await loadRegistryDataset({
-    ...options,
-    requireFiles: false,
-  })
-
+async function catalogForSource(options: RegistryDatasetOptions): Promise<RegistryPage> {
+  const dataset = await loadRegistryDataset(options)
   const records: RegistryCatalogRecord[] = []
   records.push(...toCatalogRecords(Object.values(dataset.components), 'component'))
   records.push(...toCatalogRecords(Object.values(dataset.blocks), 'block'))
   records.push(...toCatalogRecords(Object.values(dataset.themes), 'theme'))
-
-  return records.sort((left, right) => left.name.localeCompare(right.name))
+  const { pagination, raw } = dataset.catalog ?? {}
+  if (pagination && dataset.catalog) {
+    const prefix = dataset.source.startsWith('@') ? dataset.source + '/' : ''
+    const order = new Map(dataset.catalog.entries.map((item, index) => [prefix + item.name, index]))
+    records.sort((a, b) => order.get(a.name)! - order.get(b.name)!)
+  } else {
+    records.sort((left, right) => left.name.localeCompare(right.name))
+  }
+  return { records, source: dataset.source, pagination, raw }
 }
 
 interface RegistryDatasetOptions extends RegistrySourceOptions {
   requireFiles: boolean
+  search?: URLSearchParams
   namedOnly?: boolean
   names?: readonly string[]
 }
@@ -177,7 +219,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
       continue
     }
     const { address, url } = itemAddress(addressInput, options.cwd ?? process.cwd())
-    const payload = await fetchRemoteRegistryEntriesWithRetry(url)
+    const { entries: payload } = await fetchRemoteRegistryEntriesWithRetry(url)
     const name = normalizeString(payload[0]?.name)
     if (payload.length !== 1 || !name || !isRegistryItemName(name) || (!explicit && name !== input)) {
       throw new Error('Expected a single registry manifest with a matching name.')
@@ -201,10 +243,12 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
       else throw new Error('Unknown registry dependency in ' + item.name + '.')
     }
   }
+  let catalog: RemoteCatalog | undefined
   let entries: RegistryEntry[] = []
   if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
-    const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS)
-    const items = await normalizeRemoteEntries(unwrapRemoteEntries(payload), { requireFiles: false, registryUrl: url })
+    const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS, options.search)
+    catalog = parseCatalog(payload)
+    const items = await normalizeRemoteEntries(catalog.entries, { requireFiles: false, registryUrl: url })
     entries = items.map(item => ({ ...item, name: source + '/' + item.name }))
   } else if (source === 'builtin' || isBuiltinNamespace(source)) {
     entries = [...builtinComponents, ...builtinExamples(options.requireFiles, options.names ? plain : undefined), ...builtinBlocks, ...builtinThemes, ...builtinFonts]
@@ -212,7 +256,9 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
       entries = entries.map(item => ({ ...item, name: source + '/' + item.name }))
     }
   } else if (plain.length || !options.names || !options.names.length) {
-    entries = await fetchRemoteRegistryEntries(source, { ...options, names: options.names ? plain : undefined })
+    const result = await fetchRemoteRegistryEntries(source, { ...options, names: options.names ? plain : undefined })
+    entries = result.normalized
+    catalog = result.catalog
     if (options.requireFiles) {
       for (const item of entries) {
         if (item.files.length || item.bundle) qualified.push(...item.registryDependencies.filter(name => name.startsWith('@')))
@@ -233,6 +279,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   }
   return {
     source,
+    ...(catalog && { catalog }),
     ...(direct.size && { requestedNames, addresses }),
     components: toRegistryMap(entries.filter(entry => entry.type === 'ui-component')),
     blocks: toRegistryMap(entries.filter(entry => entry.type === 'block')),
@@ -271,7 +318,7 @@ async function registryConfig(options: RegistrySourceOptions): Promise<FictcnCon
   return root ? loadConfig(root) : DEFAULT_CONFIG
 }
 
-async function fetchRemoteRegistryEntries(source: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
+async function fetchRemoteRegistryEntries(source: string, options: RegistryDatasetOptions) {
   const candidates = resolveRegistryUrls(source)
   let lastError: RegistryFetchError | null = null
 
@@ -300,33 +347,33 @@ async function fetchRemoteRegistryEntries(source: string, options: RegistryDatas
   )
 }
 
-async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
+async function fetchRemoteRegistryEntriesFromUrl(url: string, options: RegistryDatasetOptions) {
+  const endpoint = new URL(url)
+  // Directory indexes and index.json are static legacy Fict sources. Never
+  // append a user's query to a signed URL or alter its cache key.
+  if (options.search && endpoint.protocol !== 'file:' && !endpoint.search && endpoint.pathname.endsWith('/registry.json')) {
+    endpoint.search = options.search.toString()
+    url = endpoint.href
+  }
   const now = Date.now()
-  const cached = url.startsWith('file:') ? undefined : remoteRegistryCache.get(url)
-  const rawEntries =
-    cached && cached.expiresAt > now ? cached.entries : await fetchAndCacheRemoteRegistryEntries(url)
-
+  const cacheable = options.useCache !== false && !url.startsWith('file:') && !endpoint.search
+  const cached = cacheable ? remoteRegistryCache.get(url) : undefined
+  let catalog: RemoteCatalog
+  if (cached && cached.expiresAt > now) catalog = cached.catalog
+  else {
+    catalog = await fetchRemoteRegistryEntriesWithRetry(url)
+    if (cacheable) remoteRegistryCache.set(url, { catalog, expiresAt: now + REMOTE_REGISTRY_CACHE_TTL_MS })
+  }
   const normalized = options.requireFiles
-    ? await loadRemoteItems(rawEntries, url, options.names)
-    : await normalizeRemoteEntries(rawEntries, { requireFiles: false, registryUrl: url })
-
-  if (normalized.length === 0) {
+    ? await loadRemoteItems(catalog.entries, url, options.names)
+    : await normalizeRemoteEntries(catalog.entries, { requireFiles: false, registryUrl: url })
+  if (!normalized.length && (catalog.entries.length || options.requireFiles || Array.isArray(catalog.raw))) {
     throw new RegistryFetchError('Remote registry payload did not contain valid entries.')
   }
-
-  return normalized
+  return { normalized, catalog }
 }
 
-async function fetchAndCacheRemoteRegistryEntries(url: string): Promise<RemoteRegistryEntry[]> {
-  const entries = await fetchRemoteRegistryEntriesWithRetry(url)
-  if (!url.startsWith('file:')) remoteRegistryCache.set(url, {
-    entries,
-    expiresAt: Date.now() + REMOTE_REGISTRY_CACHE_TTL_MS,
-  })
-  return entries
-}
-
-async function fetchRemoteRegistryEntriesWithRetry(url: string): Promise<RemoteRegistryEntry[]> {
+async function fetchRemoteRegistryEntriesWithRetry(url: string): Promise<RemoteCatalog> {
   let attempt = 0
   let lastError: RegistryFetchError | null = null
 
@@ -353,7 +400,7 @@ async function fetchRemoteRegistryEntriesWithRetry(url: string): Promise<RemoteR
   })
 }
 
-async function fetchRemoteRegistryEntriesOnce(url: string): Promise<RemoteRegistryEntry[]> {
+async function fetchRemoteRegistryEntriesOnce(url: string): Promise<RemoteCatalog> {
   const rawPayload = await fetchRemoteTextOnce(url, 'application/json')
   let payload: unknown
   try {
@@ -362,7 +409,16 @@ async function fetchRemoteRegistryEntriesOnce(url: string): Promise<RemoteRegist
     throw new SyntaxError(`Registry response from ${publicRegistry(url)} is not valid JSON.`)
   }
 
-  return unwrapRemoteEntries(payload)
+  return parseCatalog(payload)
+}
+
+function parseCatalog(raw: unknown): RemoteCatalog {
+  const data = record(raw)
+  if (Array.isArray(data?.include) && data.include.length) {
+    throw new Error('A registry endpoint must serve a flattened catalog. Build the registry before serving it.')
+  }
+  const pagination = data?.pagination === undefined ? undefined : registryPaginationSchema.parse(data.pagination)
+  return { entries: unwrapRemoteEntries(raw), pagination, raw }
 }
 
 function resolveRegistryUrls(source: string): string[] {
