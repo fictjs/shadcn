@@ -9,9 +9,13 @@ import { charts } from './fixtures/react-registry.json'
 describe('chart block recipes', () => {
   it.each(charts)('installs %s as an independent plot', name => {
     const entry = getBuiltinBlock(name)!
-    expect(entry.registryDependencies).toEqual(['card', 'chart'])
     const [{ content }] = renderRegistryEntryFiles(entry, DEFAULT_CONFIG)
     const card = cards[name as keyof typeof cards]
+    const icons = Object.values(card.config).flatMap(series => 'icon' in series ? [series.icon] : [])
+    expect(entry.registryDependencies).toEqual(icons.length ? ['card', 'chart', 'example-icons'] : ['card', 'chart'])
+    for (const icon of icons) expect(content).toContain(`<${icon}Icon `)
+    expect(content.includes('<ChartLegend')).toBe('legend' in card)
+    for (const key of card.series) expect(content).toContain(`${key}: { label:`)
     expect(entry.description).toBe(card.description)
     expect(content).toContain(`<CardTitle>${card.title}</CardTitle>`)
     expect(content).toContain(`<CardDescription>${card.subtitle}</CardDescription>`)

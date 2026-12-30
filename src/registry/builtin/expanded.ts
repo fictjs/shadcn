@@ -16,6 +16,7 @@ import calendarPrimitive from '../../../packages/primitives/src/calendar.ts?raw'
 import calendarSource from '../../../templates/calendar.tsx?raw'
 import { renderChartBlock } from './chart-blocks'
 import { cards as chartCards } from './chart-content.json'
+import { chartIcons } from './chart-data'
 import chartsSource from '../../../packages/charts/src/index.ts?raw'
 import chartLayout from '../../../packages/charts/src/layout.ts?raw'
 import chartSource from '../../../templates/chart.tsx?raw'
@@ -711,7 +712,7 @@ export const expandedBlockRegistry: RegistryEntry[] = Object.entries(chartCards)
   type: 'block',
   description: card.description,
   dependencies: [],
-  registryDependencies: ['card', 'chart'],
+  registryDependencies: ['card', 'chart', ...chartIcons(card).length ? ['example-icons'] : []],
   files: [{
     path: `{{blocksDir}}/${name}.tsx`,
     content: context => renderChartBlock(name, context, toPascalCase(name) + 'Block'),

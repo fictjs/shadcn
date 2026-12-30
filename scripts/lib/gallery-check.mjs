@@ -10,6 +10,34 @@ const demos = new Set([
   ...[...catalog.block, ...catalog.chart].map(name => 'block-' + name.replaceAll('/', '-')),
 ])
 
+const chartCatalog = JSON.parse(readFileSync(new URL('../../src/registry/builtin/chart-content.json', import.meta.url), 'utf8'))
+
+async function checkChartCard(page, name) {
+  const card = chartCatalog.cards[name]
+  const plot = page.locator('#app [data-chart-type]')
+  await expect(plot, name).toHaveAccessibleName(card.title)
+  const legend = page.locator('#app [data-slot=chart-legend-content]')
+  await expect(legend, name).toHaveCount(card.legend ? 1 : 0)
+  if (card.legend) {
+    const iconCount = Object.values(card.config).filter(entry => entry.icon).length
+    await expect(legend.locator('svg[data-icon-name]'), name).toHaveCount(iconCount)
+  }
+  const points = plot.locator('[data-chart-point]')
+  if (card.data === 'daily') {
+    await expect(points, name).toHaveCount(91)
+    return
+  }
+  // Pie series are drawn from the outer ring inwards. The reference
+  // declares its inner desktop ring first.
+  const order = name === 'chart-pie-stacked' ? [...card.series].reverse() : card.series
+  const labels = chartCatalog.data[card.data].map(row => {
+    const category = row.month ?? row.browser ?? row.date
+    const title = category[0].toUpperCase() + category.slice(1)
+    return [title, ...order.map(key => card.config[key].label + ' ' + row[key])].join(', ')
+  })
+  expect(await points.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), name).toEqual(labels)
+}
+
 async function checkAccessibleControls(page, name) {
   const root = page.locator('#app')
   await expect(root.getByRole('button', { name: '', exact: true }), name).toHaveCount(0)
@@ -53,6 +81,7 @@ export async function checkMountedGallery(page, name) {
     const cards = page.locator('[data-slot=home-cards] [data-preview]')
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.preview).sort())).toEqual(homeCards)
   }
+  if (name.startsWith('block-chart-')) await checkChartCard(page, name.slice('block-'.length))
   if (!galleries[name]) return
   const titles = await page.locator('#app [data-slot=example]').evaluateAll(nodes =>
     nodes.map(node => node.firstElementChild?.textContent.trim()))

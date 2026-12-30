@@ -22,11 +22,12 @@ export async function checkChartBlocks(page, mount, example) {
   }
   const firstBar = plot('bar').first().locator('[data-chart-point]').first()
   const bar = firstBar.locator('rect[data-series]')
-  await expect(bar).toHaveCSS('fill', 'rgb(37, 99, 235)')
+  // The reference uses chart-2 for desktop bars and chart-1 for desktop lines.
+  await expect(bar).toHaveCSS('fill', 'rgb(13, 148, 136)')
   const theme = page.locator('html')
   try {
     await theme.evaluate(root => root.classList.add('dark'))
-    await expect(bar).toHaveCSS('fill', 'rgb(96, 165, 250)')
+    await expect(bar).toHaveCSS('fill', 'rgb(45, 212, 191)')
   } finally {
     await theme.evaluate(root => root.classList.remove('dark'))
   }
@@ -42,6 +43,7 @@ export async function checkChartBlocks(page, mount, example) {
     await expect(points.first()).toHaveAccessibleName('Apr 1, 2024, Desktop 222')
     await mobile.click()
     await expect(mobile).toHaveAttribute('aria-pressed', 'true')
+    if (kind === 'bar') await expect(bar).toHaveCSS('fill', 'rgb(37, 99, 235)')
     await expect(points.first()).toHaveAccessibleName('Apr 1, 2024, Mobile 150')
     await points.last().focus()
     await expect(page.getByRole('tooltip')).toContainText('Jun 30, 2024')
@@ -76,6 +78,6 @@ export async function checkChartBlocks(page, mount, example) {
   }
   await expect(plot('line').locator('rect[rx="1"]')).toHaveCount(6)
   await plot('bar').last().locator('[data-chart-point]').first().focus()
-  await expect(page.getByRole('tooltip')).toContainText('Jan · 266 visits')
-  await expect(page.getByRole('tooltip')).toContainText('Mobile 80 visits')
+  await expect(page.getByRole('tooltip')).toContainText('2024-07-15 · 750 visits')
+  await expect(page.getByRole('tooltip')).toContainText('Swimming 300 visits')
 }

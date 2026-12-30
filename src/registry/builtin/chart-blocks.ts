@@ -1,13 +1,12 @@
-import { visitorChartData } from '../../../templates/blocks/dashboard-01-data'
 import type { TemplateContext } from '../types'
-import { chartConfig, chartRows, recipes } from './chart-data'
+import { chartConfig, chartIcons, chartRows, recipes } from './chart-data'
 
 // Each installed block is a standalone example. Keep unused variants, imports,
 // data and controls out of the generated consumer code.
 const plots: Record<string, Record<string, string>> = {
   area: {
     axes: 'axes dots', default: 'axes={false} curve="smooth"', gradient: 'gradient',
-    icons: 'gradient stacked', interactive: 'axes="x" gradient stacked series={[{ key: "mobile" }, { key: "desktop" }]}', legend: 'stacked',
+    icons: 'gradient stacked', interactive: 'axes="x" gradient stacked', legend: 'stacked',
     linear: 'curve="linear"', 'stacked-expand': 'stacked="expand"', stacked: 'stacked', step: 'curve="step"',
   },
   bar: {
@@ -59,39 +58,6 @@ const tooltips: Record<string, string> = {
   'label-none': 'hideLabel',
 }
 
-// Each recipe can be installed alone. Emit stable day labels so the same
-// April–June series renders identically across server and browser time zones.
-function daily(includeYear: boolean) {
-  const formatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: includeYear ? 'numeric' : undefined, timeZone: 'UTC' })
-  const rows = visitorChartData.map(({ date, desktop, mobile }) =>
-    `  { label: '${formatter.format(new Date(date))}', desktop: ${desktop}, mobile: ${mobile} },`)
-  return '[\n' + rows.join('\n') + '\n]'
-}
-
-const monthly = `[
-  { label: 'Jan', desktop: 186, mobile: 80 },
-  { label: 'Feb', desktop: 305, mobile: 200 },
-  { label: 'Mar', desktop: 237, mobile: 120 },
-  { label: 'Apr', desktop: 73, mobile: 190 },
-  { label: 'May', desktop: 209, mobile: 130 },
-  { label: 'Jun', desktop: 214, mobile: 140 },
-]`
-const browsers = `[
-  { label: 'Chrome', desktop: 275, mobile: 140, fill: 'var(--chart-1)' },
-  { label: 'Safari', desktop: 200, mobile: 165, fill: 'var(--chart-2)' },
-  { label: 'Firefox', desktop: 187, mobile: 72, fill: 'var(--chart-3)' },
-  { label: 'Edge', desktop: 173, mobile: 91, fill: 'var(--chart-4)' },
-  { label: 'Other', desktop: 90, mobile: 53, fill: 'var(--chart-5)' },
-]`
-const signed = `[
-  { label: 'Jan', desktop: 186, fill: 'var(--chart-1)' },
-  { label: 'Feb', desktop: 305, fill: 'var(--chart-1)' },
-  { label: 'Mar', desktop: -237, fill: 'var(--chart-2)' },
-  { label: 'Apr', desktop: 73, fill: 'var(--chart-1)' },
-  { label: 'May', desktop: -209, fill: 'var(--chart-2)' },
-  { label: 'Jun', desktop: 214, fill: 'var(--chart-1)' },
-]`
-
 function controls(kind: string) {
   if (kind === 'pie') return {
     state: `  const selected = createSignal(0)
@@ -135,23 +101,22 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   if (options === undefined) throw new Error('Unknown chart block ' + name)
   const hint = kind === 'tooltip'
   const plot = hint ? 'bar' : kind
-  const icons = variant === 'icons'
   const interactive = variant === 'interactive'
   const byDevice = interactive && ['bar', 'line'].includes(kind)
   const byPeriod = interactive && kind === 'area'
   const donuts = kind === 'pie'
-  const polar = donuts || kind === 'radial'
-  const byBrowser = variant === 'mixed' || variant === 'active' || variant === 'dots-colors'
-  const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
   const recipe = recipes[name]
-  const legend = polar ? recipe.legend : !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
-  const data = polar ? chartRows(recipe, false) : byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
-  const { title, subtitle } = recipe
+  const { title, subtitle, legend } = recipe
+  const icons = chartIcons(recipe)
+  const data = chartRows(recipe, byDevice)
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
   if (legend) imports.push('ChartLegend')
+  const monthlyAxis = !byPeriod && !byDevice && ['area', 'bar', 'line'].includes(kind) &&
+    !['mixed', 'active', 'dots-colors', 'label-custom'].includes(variant)
   if (byDevice) helpers.push("const formatDay = (label: string) => label.split(',')[0]")
+  if (monthlyAxis) helpers.push('const formatMonth = (label: string) => label.slice(0, 3)')
   if (options.includes('formatLabel')) {
     imports.push('type ChartDatum')
     const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
@@ -172,19 +137,18 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   return <span key={name} class="flex justify-between gap-4">{name} <strong>{value} visits</strong></span>
 }`)
   }
-  const mobile = dual ? `
-  mobile: { label: 'Mobile', color: 'var(--chart-2)'${icons ? ', icon: () => <span aria-hidden="true">▯</span>' : ''} },` : ''
-  const config = polar ? chartConfig(recipe) : `  desktop: { label: '${dual ? 'Desktop' : 'Visitors'}', color: 'var(--chart-1)'${icons ? ', icon: () => <span aria-hidden="true">▣</span>' : ''} },${mobile}`
   const details = hint ? `
           <ChartTooltip content={<ChartTooltipContent${tooltipProps ? ' ' + tooltipProps : ''} />} />` : ''
-  const legendItems = donuts && !dual ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
-  const series = byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}' : ''
+  const legendItems = donuts ? ' items={data.map(row => ({ label: row.label, color: row.fill }))}' : ''
+  const series = byDevice ? ' series={[{ key: metric() }]} tickFormatter={formatDay}'
+    : monthlyAxis ? ' tickFormatter={formatMonth}' : ''
   return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { ${imports.join(', ')} } from '${context.uiImport('chart')}'
+import { ${imports.join(', ')} } from '${context.uiImport('chart')}'${icons.length ? `
+import { ${icons.join(', ')} } from '${context.aliasFor(context.config.libDir + '/example-icons')}'` : ''}
 
 const data = ${data}
 const config = {
-${config}
+${chartConfig(recipe)}
 } satisfies ChartConfig
 ${helpers.length ? '\n' + helpers.join('\n\n') + '\n' : ''}
 export function ${functionName}() {

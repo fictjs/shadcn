@@ -41,9 +41,16 @@ export function chartRows(recipe: ChartRecipe, year: boolean) {
   return '[\n' + entries.join('\n') + '\n]'
 }
 
+export function chartIcons(recipe: ChartRecipe) {
+  const icons = new Set<string>()
+  for (const entry of Object.values(recipe.config)) if (entry.icon) icons.add(entry.icon + 'Icon')
+  return [...icons]
+}
+
 export function chartConfig(recipe: ChartRecipe) {
   return recipe.series.map((key, index) => {
-    const { label, color } = recipe.config[key]
-    return `  ${key}: { label: '${label}', color: '${color ?? 'var(--chart-' + (index + 1) + ')'}' },`
+    const { label, color, icon } = recipe.config[key]
+    const glyph = icon ? `, icon: () => <${icon}Icon class="size-3.5" />` : ''
+    return `  ${key}: { label: '${label}', color: '${color ?? 'var(--chart-' + (index + 1) + ')'}'${glyph} },`
   }).join('\n')
 }
