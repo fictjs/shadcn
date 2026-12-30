@@ -5,12 +5,13 @@
   "description": "Expandable activity traces with running, pending and error states example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/trace-group.tsx",
-      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceGroupExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched for sidebar usage</TraceTitle></TraceLine>\n      <TraceLine><TraceIcon>▤</TraceIcon><TraceTitle>Read 4 files</TraceTitle></TraceLine>\n      <TraceLine><TraceIcon>›_</TraceIcon><TraceTitle>Ran the build</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
+      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\nimport { FileTextIcon, SearchIcon, TerminalIcon } from '@/lib/example-icons'\n\nexport default function TraceGroupExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <SearchIcon />\n        </TraceIcon>\n        <TraceTitle>Searched for sidebar usage</TraceTitle>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <FileTextIcon />\n        </TraceIcon>\n        <TraceTitle>Read 4 files</TraceTitle>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Ran the build</TraceTitle>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/trace-group.tsx"
     }

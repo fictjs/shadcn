@@ -5,12 +5,13 @@
   "description": "Expandable activity traces with running, pending and error states example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/trace-description.tsx",
-      "content": "import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceDescriptionExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>⌕</TraceIcon><TraceTitle>Searched workspace</TraceTitle><TraceDescription>16 results</TraceDescription></TraceLine>\n      <TraceLine><TraceIcon>✎</TraceIcon><TraceTitle>Edited config.ts</TraceTitle><TraceDescription>+1 −1</TraceDescription></TraceLine>\n      <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Built project</TraceTitle><TraceDescription>2.1s</TraceDescription></TraceLine>\n    </Trace>\n  )\n}\n",
+      "content": "import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\nimport { FilePenIcon, SearchIcon, TerminalIcon } from '@/lib/example-icons'\n\nexport default function TraceDescriptionExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <SearchIcon />\n        </TraceIcon>\n        <TraceTitle>Searched workspace</TraceTitle>\n        <TraceDescription>16 results</TraceDescription>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <FilePenIcon />\n        </TraceIcon>\n        <TraceTitle>Edited config.ts</TraceTitle>\n        <TraceDescription>+1 −1</TraceDescription>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Built project</TraceTitle>\n        <TraceDescription>2.1s</TraceDescription>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/trace-description.tsx"
     }

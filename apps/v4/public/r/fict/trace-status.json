@@ -5,13 +5,13 @@
   "description": "Expandable activity traces with running, pending and error states example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "spinner",
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/trace-status.tsx",
-      "content": "import { Spinner } from '@/components/ui/spinner'\nimport { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TraceStatusExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine><TraceIcon>✓</TraceIcon><TraceTitle>Installed dependencies</TraceTitle></TraceLine>\n      <TraceLine status=\"running\"><TraceIcon><Spinner /></TraceIcon><TraceTitle>Checking types</TraceTitle></TraceLine>\n      <TraceLine status=\"pending\"><TraceIcon>○</TraceIcon><TraceTitle>Browser tests</TraceTitle></TraceLine>\n      <TraceLine status=\"error\"><TraceIcon>!</TraceIcon><TraceTitle>Publish failed</TraceTitle></TraceLine>\n    </Trace>\n  )\n}\n",
+      "content": "import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\nimport { Circle, CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon } from '@/lib/example-icons'\n\nexport default function TraceStatusExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <CircleCheckIcon />\n        </TraceIcon>\n        <TraceTitle>Installed dependencies</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"running\">\n        <TraceIcon>\n          <LoaderCircleIcon class=\"motion-safe:animate-spin\" />\n        </TraceIcon>\n        <TraceTitle>Checking types</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"pending\">\n        <TraceIcon>\n          <Circle />\n        </TraceIcon>\n        <TraceTitle>Browser tests</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"error\">\n        <TraceIcon>\n          <CircleAlertIcon />\n        </TraceIcon>\n        <TraceTitle>Publish failed</TraceTitle>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/trace-status.tsx"
     }
