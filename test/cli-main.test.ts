@@ -26,6 +26,7 @@ vi.mock('../src/commands/search', () => ({ runSearchFromRegistry: mocked.runSear
 vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksInstall }))
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
+import reference from './fixtures/react-registry.json'
 import { buildCreateInstallCommand, createCatalog, createFontOptions, installThemes } from '../apps/v4/src/create-catalog'
 import { namedPresets, readCreateDesign } from '../apps/v4/src/create-design'
 import { getBuiltinExample } from '../src/registry/examples'
@@ -109,9 +110,17 @@ describe('CLI main command routing', () => {
     })
   })
 
+  it('maps each featured React example route to an installable Fict application', () => {
+    for (const slug of reference.showcases) {
+      const target = createCatalog.example.find(item => item.id === slug)
+      expect(target, slug).toMatchObject({ key: 'example:' + slug, block: slug + '-01' })
+      expect(getBuiltinBlock(slug + '-01'), slug).toBeTruthy()
+    }
+  })
+
   it('accepts every Create page command with a real builtin theme and target', async () => {
     const items = Object.values(createCatalog).flat()
-    expect(items).toHaveLength(90 + 789 + 5 + 166)
+    expect(items).toHaveLength(90 + 789 + reference.showcases.length + 166)
     expect(new Set(items.map(item => item.key))).toHaveProperty('size', items.length)
     expect(installThemes).toHaveLength(32)
     for (const [index, item] of items.entries()) {

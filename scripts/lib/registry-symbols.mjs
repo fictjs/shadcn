@@ -65,6 +65,10 @@ export function galleryTitles(file, code) {
 // and the alternatives of statically named conditional slots. A CSS selector
 // referencing another component's slot is not evidence that a part exists.
 export function registrySlots(file, code) {
+  return literalAttributes(file, code, 'data-slot')
+}
+
+export function literalAttributes(file, code, attribute) {
   const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
   const slots = new Set()
   function collect(node) {
@@ -77,7 +81,7 @@ export function registrySlots(file, code) {
     }
   }
   function visit(node) {
-    if ((ts.isJsxAttribute(node) || ts.isPropertyAssignment(node)) && node.name.text === 'data-slot') {
+    if ((ts.isJsxAttribute(node) || ts.isPropertyAssignment(node)) && node.name.text === attribute) {
       collect(node.initializer)
     }
     ts.forEachChild(node, visit)

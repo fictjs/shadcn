@@ -1370,6 +1370,31 @@
       "SimpleChat"
     ]
   },
+  "showcases": [
+    "authentication",
+    "dashboard",
+    "playground",
+    "rtl",
+    "tasks"
+  ],
+  "rtlGallery": [
+    "appearance-settings",
+    "button-group-demo",
+    "button-group-input-group",
+    "button-group-nested",
+    "button-group-popover",
+    "empty-avatar-group",
+    "field-checkbox",
+    "field-demo",
+    "field-hear",
+    "field-slider",
+    "input-group-button",
+    "input-group-demo",
+    "item-demo",
+    "notion-prompt-form",
+    "spinner-badge",
+    "spinner-empty"
+  ],
   "galleries": {
     "accordion-example": [
       "Basic",

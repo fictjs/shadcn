@@ -98,6 +98,15 @@ for (const base of bases.filter(name => name.startsWith('bases/'))) {
 const paletteSource = readFileSync(path.join(registry, 'themes.ts'), 'utf8')
 const palettes = [...paletteSource.matchAll(/^ {4}name: "([a-z-]+)",$/gm)].map(match => match[1]).sort()
 if (!palettes.length) throw new Error('Missing v4 palettes')
+// The featured /examples routes sit outside the registries and are installed
+// as complete applications. The RTL page is itself a gallery of components.
+const routes = path.join(root, 'apps/v4/app/(app)/examples')
+const showcases = readdirSync(routes).filter(name => existsSync(path.join(routes, name, 'page.tsx'))).sort()
+const rtlGallery = readdirSync(path.join(routes, 'rtl/components'))
+  .filter(file => file !== 'index.tsx' && file.endsWith('.tsx'))
+  .map(file => path.parse(file).name)
+  .sort()
+if (!showcases.length || !rtlGallery.length) throw new Error('Missing featured example routes or RTL components')
 const snapshot = {
   charts,
   revision,
@@ -109,6 +118,8 @@ const snapshot = {
   themes: [...themes].sort(),
   palettes,
   previews,
+  showcases,
+  rtlGallery,
   galleries: Object.fromEntries([...galleries.keys()].sort().map(key => [key, galleries.get(key)])),
   registryExamples,
   docsExamples: [...examples].sort(),
