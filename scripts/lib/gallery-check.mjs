@@ -29,6 +29,15 @@ async function checkChartCard(page, name) {
     const iconCount = Object.values(card.config).filter(entry => entry.icon).length
     await expect(legend.locator('svg[data-icon-name]'), name).toHaveCount(iconCount)
   }
+  if (card.curve) {
+    const paths = plot.locator('path[data-series]')
+    const selected = name === 'chart-line-interactive' ? 1 : card.series.length
+    const pathCount = selected * (name.startsWith('chart-area-') ? 2 : 1)
+    await expect(paths, name).toHaveCount(pathCount)
+    await expect(plot.locator('linearGradient'), name).toHaveCount(card.gradient ? card.series.length : 0)
+    const path = await paths.last().getAttribute('d')
+    expect(path, name).toMatch(card.curve === 'step' ? /H.*V/ : card.curve === 'linear' ? /L/ : /C/)
+  }
   const points = plot.locator('[data-chart-point]')
   if (name.startsWith('chart-tooltip-')) {
     const tip = page.locator('#app [role=tooltip]')

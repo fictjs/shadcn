@@ -23,6 +23,11 @@ describe('chart block recipes', () => {
     expect(content).toContain(`<CardDescription>${card.subtitle}</CardDescription>`)
     const [, kind] = name.split('-')
     expect(content).toContain(`<ChartPlot type="${kind === 'tooltip' ? 'bar' : kind}"`)
+    if ('curve' in card) {
+      expect(content).toContain(`curve="${card.curve}"`)
+      expect(content.includes(' gradient')).toBe('gradient' in card)
+      expect(content.includes(' stacked')).toBe('stacked' in card)
+    }
     if (kind === 'tooltip') expect(content).toContain('<ChartTooltip content=')
     if (name.endsWith('-interactive')) expect(content).toContain('createSignal')
     if (name.includes('stacked')) expect(content).toContain(' stacked')

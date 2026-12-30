@@ -59,8 +59,17 @@ function readChart(name) {
     }
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText()
+      const attribute = key => node.attributes.properties.find(p => p.name?.text === key)?.initializer
+      if (tag === 'linearGradient') card.gradient = true
+      if (tag === 'AreaChart' && attribute('stackOffset')?.text === 'expand') card.stacked = 'expand'
+      if (tag === 'Line' || tag === 'Area') {
+        const curve = attribute('type')?.text
+        if (!curve || (card.curve && card.curve !== curve)) throw new Error('Unexpected curve on ' + name)
+        card.curve = curve
+        if (attribute('stackId') && !card.stacked) card.stacked = true
+      }
       if (seriesTags.includes(tag)) {
-        const key = node.attributes.properties.find(p => p.name?.text === 'dataKey')?.initializer
+        const key = attribute('dataKey')
         if (key && ts.isStringLiteral(key)) series.push(key.text)
         else if (key?.getText() === '{activeChart}') series.push('desktop', 'mobile')
         else throw new Error('Unknown data key on ' + name)

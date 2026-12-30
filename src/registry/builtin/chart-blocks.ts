@@ -4,20 +4,14 @@ import { chartConfig, chartIcons, chartRows, recipes } from './chart-data'
 // Each installed block is a standalone example. Keep unused variants, imports,
 // data and controls out of the generated consumer code.
 const plots: Record<string, Record<string, string>> = {
-  area: {
-    axes: 'axes dots', default: 'axes={false} curve="smooth"', gradient: 'gradient',
-    icons: 'gradient stacked', interactive: 'axes="x" gradient stacked', legend: 'stacked',
-    linear: 'curve="linear"', 'stacked-expand': 'stacked="expand"', stacked: 'stacked', step: 'curve="step"',
-  },
   bar: {
     active: 'activeIndex={2} colorByDatum', default: 'rounded={6}', horizontal: 'horizontal',
     interactive: 'axes="x" rounded={0}', 'label-custom': 'horizontal axes={false} labels={formatLabel}',
     label: 'labels', mixed: 'horizontal colorByDatum', multiple: '', negative: 'colorByDatum labels', stacked: 'stacked',
   },
   line: {
-    default: 'curve="smooth"', 'dots-colors': 'dots="color"', 'dots-custom': 'dots="square"',
-    dots: 'dots', interactive: 'axes="x"', 'label-custom': 'dots labels={formatLabel}',
-    label: 'dots labels', linear: 'curve="linear"', multiple: '', step: 'curve="step"',
+    'dots-colors': 'dots="color"', 'dots-custom': 'dots="square"', dots: 'dots',
+    interactive: 'axes="x"', 'label-custom': 'dots labels={formatLabel}', label: 'dots labels',
   },
   pie: {
     'donut-active': 'innerRadius={62} activeIndex={0}',
@@ -98,15 +92,21 @@ function controls(kind: string) {
 export function renderChartBlock(name: string, context: TemplateContext, functionName: string) {
   const [, kind, ...parts] = name.split('-')
   const variant = parts.join('-')
-  const options = plots[kind]?.[variant]
-  if (options === undefined) throw new Error('Unknown chart block ' + name)
+  const recipe = recipes[name]
+  if (!recipe) throw new Error('Unknown chart block ' + name)
+  const options = [
+    plots[kind]?.[variant],
+    kind === 'area' && variant !== 'axes' && 'axes="x"',
+    recipe.curve && `curve="${recipe.curve}"`,
+    recipe.gradient && 'gradient',
+    recipe.stacked === 'expand' ? 'stacked="expand"' : recipe.stacked && 'stacked',
+  ].filter(Boolean).join(' ')
   const hint = kind === 'tooltip'
   const plot = hint ? 'bar' : kind
   const interactive = variant === 'interactive'
   const byDevice = interactive && ['bar', 'line'].includes(kind)
   const byPeriod = interactive && kind === 'area'
   const donuts = kind === 'pie'
-  const recipe = recipes[name]
   const { title, subtitle, legend, footer } = recipe
   const icons = chartIcons(recipe)
   const data = chartRows(recipe, byDevice)
