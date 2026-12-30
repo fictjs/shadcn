@@ -21,6 +21,19 @@ const cli = (...args) => run('node_modules/@fictjs/shadcn/dist/bin/fictcn.js', .
 const tsc = (...args) => run('node_modules/typescript/bin/tsc', '--strict', '--skipLibCheck', 'false', '--noEmit', '--types', 'node', ...args)
 const pin = name => name + '@' + read(path.join(root, 'node_modules', name, 'package.json')).version
 
+function readmeExamples(name, prefix = '') {
+  const examples = []
+  const readme = readFileSync(path.join(cwd, 'node_modules', name, 'README.md'), 'utf8')
+  const snippets = [...readme.matchAll(/^```(tsx?)\n([\s\S]*?)\n```$/gm)]
+  assert.ok(snippets.length, `Missing a standalone example for ${name}`)
+  for (const [, extension, source] of snippets) {
+    const file = `${prefix}readme-${path.basename(name)}-${examples.length}.${extension}`
+    write(file, source + '\n')
+    examples.push(file)
+  }
+  return examples
+}
+
 function pack(dir) {
   const result = execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', cwd, '--json'], {
     cwd: dir, encoding: 'utf8', env: options.env,
@@ -34,14 +47,15 @@ try {
   install(pack(root), ...['fict', '@fictjs/runtime', 'typescript', '@types/node'].map(pin))
   assert.ok(existsSync(path.join(cwd, 'node_modules/.bin/fictcn')))
   cli('init')
-  cli('add', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
+  cli('add', 'card', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
   cli('doctor')
   cli('diff')
+  const quickStart = readmeExamples('@fictjs/shadcn', 'src/')
   tsc('--verbatimModuleSyntax')
 
   // Exercise the packed CLI's lazy JS transform before installing the
   // standalone registry package. Workspace hoisting must not supply it.
-  cli('init', '--javascript', '--template', 'vite', '--name', 'javascript-app',
+  cli('create', '--javascript', '--template', 'vite', '--name', 'javascript-app',
     '--preset', 'nova', '--no-css-variables', '--skip-install', 'input-group-button')
   const js = path.join(cwd, 'javascript-app')
   const config = read(path.join(js, 'fictcn.json'))
@@ -135,19 +149,12 @@ try {
   const examples = []
   for (const dir of dirs) {
     const { name } = read(path.join(dir, 'package.json'))
-    const readme = readFileSync(path.join(cwd, 'node_modules', name, 'README.md'), 'utf8')
-    const snippets = [...readme.matchAll(/^```(tsx?)\n([\s\S]*?)\n```$/gm)]
-    assert.ok(snippets.length, `Missing a standalone example for ${name}`)
-    for (const [, extension, source] of snippets) {
-      const file = `readme-${path.basename(dir)}-${examples.length}.${extension}`
-      write(file, source + '\n')
-      examples.push(file)
-    }
+    examples.push(...readmeExamples(name))
   }
   install(...['@shadcn/helpers', '@tanstack/table-core', 'lucide', 'zod'].map(pin))
   tsc('--target', 'es2022', '--module', 'esnext', '--moduleResolution', 'bundler',
     '--jsx', 'react-jsx', '--jsxImportSource', 'fict', '--verbatimModuleSyntax', ...examples)
-  stdout.write(`Verified ${examples.length} installed README examples\n`)
+  stdout.write(`Verified ${quickStart.length + examples.length} installed README examples\n`)
   stdout.write(`Verified ${dirs.length + 1} tarballs, ${entries.length} public paths and ${modules.length} ESM/CJS pairs\n`)
 } finally {
   rmSync(cwd, { recursive: true, force: true })
