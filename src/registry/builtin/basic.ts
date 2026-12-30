@@ -208,15 +208,7 @@ export function CardFooter(props: DivProps) {
 
 import { cn } from '${context.imports.cn}'
 
-type SeparatorRootProps = Parameters<typeof SeparatorPrimitive.Root>[0]
-
-type SeparatorProps = {
-  class?: string
-  className?: string
-  orientation?: SeparatorRootProps['orientation']
-  decorative?: SeparatorRootProps['decorative']
-  [key: string]: unknown
-}
+type SeparatorProps = Parameters<typeof SeparatorPrimitive.Root>[0] & { asChild?: boolean }
 
 export function Separator(props: SeparatorProps) {
   const { class: classProp, className = classProp, orientation = 'horizontal', decorative = true, ...rest } = props

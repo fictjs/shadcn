@@ -6,6 +6,7 @@ import { AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Toggle } from '@/components/ui/toggle'
 import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
+import { Separator } from '@/components/ui/separator'
 
 export function Disclosure() {
   return (
@@ -65,3 +66,7 @@ export const users = (
 )
 // @ts-expect-error the image source belongs on AvatarImage
 export const invalidAvatar = <Avatar src="/avatar.png" />
+
+export const divider = <Separator orientation={() => 'vertical'} onFocus={event => event.currentTarget.focus()} />
+// @ts-expect-error href belongs on the anchor inside a slotted divider
+export const invalidDivider = <Separator href="/profile" />
