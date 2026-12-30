@@ -135,3 +135,4 @@ export default function ButtonExample() {
 - Choose `variant` from `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`.
 - `size` accepts `xs`, `sm`, `default`, `lg` and the corresponding icon sizes. Give an icon-only button an `aria-label`.
 - With `asChild`, supply one interactive child such as an anchor. Use `type="button"` for an action inside a form that should leave it open.
+- `render={<button />}` supplies a host for the button label. For a non-button host, use `nativeButton={false}` to add keyboard activation and disabled handling. Use `LinkButton` for a navigation link.

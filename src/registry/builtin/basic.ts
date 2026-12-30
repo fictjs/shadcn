@@ -1,4 +1,5 @@
 import type { RegistryEntry } from '../types'
+import { renderTarget } from './source-template'
 
 export const basicComponentRegistry: RegistryEntry[] = [
   {
@@ -16,6 +17,8 @@ import { Slot } from '@fictjs/radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
+
+${renderTarget}
 
 const buttonVariants = cva(
   ['group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0', 'cn-button gap-2 rounded-md text-sm font-medium transition-colors [&_svg:not([class*=size-])]:size-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'],
@@ -47,13 +50,56 @@ const buttonVariants = cva(
   },
 )
 
-export type ButtonProps = VariantProps<typeof buttonVariants> & (
+type DefaultButtonProps = VariantProps<typeof buttonVariants> & (
   | (JSX.IntrinsicElements['button'] & { asChild?: false })
   | (Parameters<typeof Slot.Root>[0] & { asChild: true })
 )
 
+type RenderButtonProps = VariantProps<typeof buttonVariants> & Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & {
+  asChild?: false
+  nativeButton?: boolean
+  disabled?: boolean
+  type?: JSX.IntrinsicElements['button']['type']
+}
+export type ButtonProps = DefaultButtonProps | RenderButtonProps
+
+function RenderButton(props: RenderButtonProps) {
+  const { render, nativeButton = true, asChild, class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
+  const styles = cn(buttonVariants({ variant, size }), className)
+  if (nativeButton) {
+    return <Slot.Root class={styles} data-slot='button' data-variant={variant} data-size={size} {...rest}>{renderChild(render, () => children)}</Slot.Root>
+  }
+  const { type, disabled, tabIndex, onKeyDown, onKeyUp, onClickCapture, ...host } = rest
+  return (
+    <Slot.Root
+      class={styles} data-slot='button' data-variant={variant} data-size={size}
+      role='button' tabIndex={disabled ? -1 : tabIndex ?? 0} aria-disabled={disabled || undefined}
+      {...host}
+      onClickCapture={event => {
+        if (disabled) {
+          event.preventDefault()
+          event.stopPropagation()
+        } else onClickCapture?.(event)
+      }}
+      onKeyDown={event => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented || disabled || event.target !== event.currentTarget) return
+        if (event.key === ' ') event.preventDefault()
+        if (event.key === 'Enter' && !event.currentTarget.matches('a[href], button')) {
+          event.preventDefault()
+          event.currentTarget.click()
+        }
+      }}
+      onKeyUp={event => {
+        onKeyUp?.(event)
+        if (event.key === ' ' && !event.defaultPrevented && !disabled && event.target === event.currentTarget) event.currentTarget.click()
+      }}
+    >{renderChild(render, () => children)}</Slot.Root>
+  )
+}
+
 // Keep each ref type paired with its rendering target after destructuring.
-function splitButtonProps(props: ButtonProps) {
+function splitButtonProps(props: DefaultButtonProps) {
   if (props.asChild) {
     const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
     return { asChild, className, variant, size, rest }
@@ -62,7 +108,11 @@ function splitButtonProps(props: ButtonProps) {
   return { asChild, className, variant, size, rest }
 }
 
+export function Button(props: DefaultButtonProps): JSX.Element
+export function Button(props: RenderButtonProps): JSX.Element
+export function Button(props: ButtonProps): JSX.Element
 export function Button(props: ButtonProps) {
+  if ('render' in props) return <RenderButton {...props} />
   const { asChild, className, variant, size, rest } = splitButtonProps(props)
   const classValue = cn(buttonVariants({ variant, size }), className)
   if (asChild) {

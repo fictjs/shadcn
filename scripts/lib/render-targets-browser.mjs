@@ -1,0 +1,27 @@
+import { expect } from '@playwright/test'
+
+export async function checkRenderTargets(page, mount, example) {
+  await mount(example)
+  const button = name => page.getByRole('button', { name })
+  const counter = button(/^Count/)
+  await expect(counter).toHaveClass(/original/)
+  await expect(counter).toHaveClass(/outer/)
+  await expect(counter).toHaveAttribute('tabindex', '0')
+  await counter.press('Enter')
+  await expect(counter).toHaveText('Count 1')
+  await expect(counter).toBeFocused()
+  await counter.press('Space')
+  await expect(counter).toHaveText('Count 2')
+  await expect(page.locator('output')).toHaveText('hostbuttonhostbutton')
+  await expect(button('Open 2')).toHaveAttribute('href', '#item-2')
+  await button('Disable').click()
+  await expect(counter).toHaveAttribute('aria-disabled', 'true')
+  await expect(counter).toHaveAttribute('tabindex', '-1')
+  await counter.evaluate(node => node.click())
+  await expect(counter).toHaveText('Count 2')
+  await expect(page.locator('output')).toHaveText('hostbuttonhostbutton')
+  await button('Enable').click()
+  await counter.click()
+  await expect(counter).toHaveText('Count 3')
+  await expect(page.locator('[nativebutton], [render], [aschild]')).toHaveCount(0)
+}
