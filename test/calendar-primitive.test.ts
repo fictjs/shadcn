@@ -33,6 +33,17 @@ describe('calendar date arithmetic', () => {
     expect(iso.weekNumber(date('2025-07-07'))).toBe(28)
   })
 
+  it('classifies local weekends independently of the first column and calendar', () => {
+    const friday = date('2024-03-22')
+    const sunday = date('2024-03-24')
+    const persian = calendarSystem('fa-IR-u-ca-persian', 0, true)
+    const us = calendarSystem('en-US', 6)
+    expect(persian.isWeekend(friday)).toBe(true)
+    expect(persian.isWeekend(sunday)).toBe(false)
+    expect(us.isWeekend(friday)).toBe(false)
+    expect(us.isWeekend(sunday)).toBe(true)
+  })
+
   it('uses Persian months for the grid, keyboard and dropdowns together', () => {
     const system = calendarSystem('fa-IR-u-ca-persian')
     const newYear = date('2024-03-20')

@@ -1,5 +1,5 @@
 import {
-  CalendarDate, createCalendar, getDayOfWeek, GregorianCalendar, startOfMonth, toCalendar, type CalendarIdentifier,
+  CalendarDate, createCalendar, getDayOfWeek, GregorianCalendar, isWeekend, startOfMonth, toCalendar, type CalendarIdentifier,
 } from '@internationalized/date'
 
 export type DateLike = Date | string | null | undefined
@@ -196,5 +196,8 @@ export function calendarSystem(locale = 'en-US', weekStartsOn?: number, iso = fa
     return Array.from({ length: calendar.getMonthsInYear(current) }, (_, index) => local(current.set({ month: index + 1 })))
   }
 
-  return { start, month, days, shift, move, weekNumber, monthsInYear, calendarDate }
+  return {
+    start, month, days, shift, move, weekNumber, monthsInYear, calendarDate,
+    isWeekend: (day: Date) => isWeekend(calendarDate(day), locale),
+  }
 }
