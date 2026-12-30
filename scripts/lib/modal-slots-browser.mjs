@@ -24,6 +24,7 @@ export async function checkModalSlots(page, mount, example) {
   const open = page.getByRole('button', { name: 'Open in owner' })
   await open.click()
   await expect(page.locator('#dialog-owner [data-slot="dialog-content"]')).toHaveCount(1)
+  await expect(page.locator('[data-slot="dialog-close"] [data-icon-name="XIcon"]')).toBeVisible()
   const nested = page.getByRole('button', { name: 'Open child' })
   await nested.click()
   await expect(page.getByRole('dialog', { name: 'Child' })).toBeVisible()
@@ -35,6 +36,7 @@ export async function checkModalSlots(page, mount, example) {
   await expect(open).toBeFocused()
   await page.getByRole('button', { name: 'Show panel' }).click()
   await expect(page.locator('#clipped [data-slot="sheet-content"]')).toBeVisible()
+  await expect(page.locator('[data-slot="sheet-close"] [data-icon-name="XIcon"]')).toBeVisible()
   await page.locator('[data-slot="sheet-close"]').click()
   await expect(page.locator('[data-slot="sheet-overlay"]')).toHaveCount(0)
 }

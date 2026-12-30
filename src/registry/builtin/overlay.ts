@@ -49,13 +49,14 @@ export const overlayComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dialog primitives with styled wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['button'],
+    registryDependencies: ['component-icons', 'button'],
     files: [
       {
         path: '{{componentsDir}}/dialog.tsx',
         content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
 
@@ -96,7 +97,7 @@ function DialogSurface(props: DialogContentProps) {
       >
         {children}
         {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-dialog-close')}>
-          <span aria-hidden='true'>×</span>
+          <XIcon class='size-4' />
         </DialogPrimitive.Close>}
       </DialogPrimitive.Content>
     </>
@@ -350,13 +351,14 @@ function HoverCardSurface(props: HoverCardContentProps) {
     type: 'ui-component',
     description: 'Drawer-style sheet based on dialog primitives',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
-    registryDependencies: ['dialog'],
+    registryDependencies: ['component-icons', 'dialog'],
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
         content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
+import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
@@ -411,7 +413,7 @@ function SheetSurface(props: SheetContentProps) {
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2', 'cn-sheet-close')}>
-            <span aria-hidden='true'>×</span>
+            <XIcon class='size-4' />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
