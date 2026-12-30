@@ -21,8 +21,28 @@ export interface RenderResult {
   title: string
 }
 
+// Fict serializes the props captured by resumable handlers. Keep the full catalog
+// on the server for the search index and static routes, and send only the lists
+// the current page uses. Never mutate the shared catalog or its entries.
+function renderPayload(route: ReturnType<typeof resolveRoute>): ReturnType<typeof resolveRoute> {
+  const { kind } = route
+  return {
+    ...route,
+    docs: kind === "docs-index" ? route.docs : [],
+    docNavigation: kind === "docs-detail" ? route.docNavigation : [],
+    components: kind === "components" ? route.components : [],
+    examplePages: kind === "home" || kind === "examples" ? route.examplePages : [],
+    examplesByDoc: kind === "examples" && !route.activeExample ? route.examplesByDoc : {},
+    charts: [],
+    chartTypes: kind === "charts" ? route.chartTypes : [],
+    chartItems: kind === "charts" ? route.chartItems : [],
+    blocks: kind === "blocks" ? route.blocks : [],
+    blockCategories: kind === "blocks" ? route.blockCategories : [],
+  }
+}
+
 export function render(url: string): RenderResult {
-  const route = resolveRoute(url)
+  const route = renderPayload(resolveRoute(url))
   let html = renderToString(() => <App route={route} />, {
     includeContainer: true,
     includeSnapshot: true,

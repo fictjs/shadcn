@@ -71,6 +71,16 @@ test("search retries a failed download, preserves queries and fits narrow viewpo
   await expect(page.locator("#login-01")).toBeInViewport()
 })
 
+test("unrelated routes keep catalog entries out of resumable page snapshots", async ({ request }) => {
+  for (const url of ["/docs/installation", "/create", "/typeset", "/charts/area", "/examples/tasks"]) {
+    const response = await request.get(url)
+    expect(response.ok()).toBe(true)
+    const html = await response.text()
+    expect(html).not.toContain("button-group-example")
+    expect(html).not.toContain("dashboard-01")
+  }
+})
+
 test("the Node search endpoint and Pages catalog serve the same example targets", async ({ request }) => {
   const entries = await (await request.get("/api/search.json")).json()
   const targets = (kind: string) => entries.filter((entry: { kind: string }) => entry.kind === kind)
