@@ -1,3 +1,4 @@
+import { checkMenuBranches } from './menu-branches-browser.mjs'
 import { checkModalSlots } from './modal-slots-browser.mjs'
 import { checkControlSlots } from './control-slots-browser.mjs'
 import { checkHighlightHook } from './highlight-hook-browser.mjs'
@@ -171,6 +172,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkMenuBranches(page, mount, 'registry-menu-branches')
     await checkModalSlots(page, mount, 'registry-modal-slots')
     await checkControlSlots(page, mount, 'registry-control-slots')
     await checkHighlightHook(page, mount)

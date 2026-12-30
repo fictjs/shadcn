@@ -34,20 +34,65 @@ function Layer(props: PortalOptions & { children?: FictNode }) {
   )
 }
 
-export function ${menu}Content(props: GenericProps & PortalOptions & { side?: SideProp }) {
+// A portalled descendant is outside the panel DOM, but still inside this menu.
+// Scope the exception to its own ancestors so unrelated menus can still dismiss.
+const Branches = createContext<readonly string[]>([])
+const RootMenu = createContext<{ close(): void } | null>(null)
+type Selection = { onSelect?: (event: Event) => void; closeOnSelect?: boolean }
+
+function useSelection() {
+  const parents = useContext(Branches)
+  const root = useContext(RootMenu)
+  return (props: Selection, event: Event) => {
+    props.onSelect?.(event)
+    if (parents.length < 2 || !root || props.closeOnSelect === false || event.defaultPrevented) return
+    // Let the primitive finish toggling checkbox/radio state before unmounting its ancestors.
+    queueMicrotask(() => { if (!event.defaultPrevented) root.close() })
+  }
+}
+type OutsideEvents = Pick<Parameters<typeof ${menu}Primitive.Content>[0],
+  'onInteractOutside' | 'onFocusOutside' | 'onPointerDownOutside'>
+
+function branchEvents(id: string, props: () => OutsideEvents): OutsideEvents {
+  function inside(event: { detail: { originalEvent: Event }; preventDefault(): void }) {
+    const target = event.detail.originalEvent.target
+    if (!(target instanceof Element)) return false
+    const parents = target.closest('[data-menu-ancestors]')?.getAttribute('data-menu-ancestors')
+    if (!parents?.split(' ').includes(id)) return false
+    event.preventDefault()
+    return true
+  }
+  return {
+    onInteractOutside(event) { if (!inside(event)) props().onInteractOutside?.(event) },
+    onFocusOutside(event) { if (!inside(event)) props().onFocusOutside?.(event) },
+    onPointerDownOutside(event) { if (!inside(event)) props().onPointerDownOutside?.(event) },
+  }
+}
+
+export function ${menu}Content(props: GenericProps & PortalOptions & OutsideEvents & { side?: SideProp }) {
+  const ancestors = useContext(Branches)
+  const id = useId()
+  const events = branchEvents(id(), () => props)
   const { portalled, container, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
-      <Surface {...rest} />
+      <Branches.Provider value={[...ancestors, id()]}>
+        <Surface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events} />
+      </Branches.Provider>
     </Layer>
   )
 }
 
-export function ${menu}SubContent(props: GenericProps & PortalOptions) {
+export function ${menu}SubContent(props: GenericProps & PortalOptions & OutsideEvents) {
+  const ancestors = useContext(Branches)
+  const id = useId()
+  const events = branchEvents(id(), () => props)
   const { portalled, container, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
-      <SubSurface {...rest} />
+      <Branches.Provider value={[...ancestors, id()]}>
+        <SubSurface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events} />
+      </Branches.Provider>
     </Layer>
   )
 }`
@@ -87,7 +132,7 @@ export const navigationComponentRegistry: RegistryEntry[] = [
     version: '0.7.0',
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
-    dependencies: ['@fictjs/radix-ui'],
+    dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
     registryDependencies: ['separator', 'direction'],
     files: [
       {
@@ -95,13 +140,27 @@ export const navigationComponentRegistry: RegistryEntry[] = [
         content:
           context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { useId } from '@fictjs/id'
+import { useControllableState } from '@fictjs/radix-ui/internal'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0]) {
-  return <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...props} />
+  const { open, defaultOpen, onOpenChange, ...rest } = props
+  const [current, change] = useControllableState<boolean>({
+    prop: () => typeof open === 'function' ? open() : open,
+    defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
+    onChange: next => onOpenChange?.(next),
+  })
+  return (
+    <RootMenu.Provider value={{ close: () => change(false) }}>
+      <Branches.Provider value={[]}>
+        <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} open={current()} onOpenChange={change} />
+      </Branches.Provider>
+    </RootMenu.Provider>
+  )
 }
 export const DropdownMenuRadio = DropdownMenuRadioGroup
 export function DropdownMenuRadioGroup(props: Parameters<typeof DropdownMenuPrimitive.RadioGroup>[0]) {
@@ -140,7 +199,8 @@ function Surface(props: GenericProps & { side?: SideProp }) {
   )
 }
 
-export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
   return (
     <DropdownMenuPrimitive.Item
@@ -155,17 +215,20 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
         className,
       )}
       {...rest}
+      onSelect={event => select(props, event)}
     />
   )
 }
 
-export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot='dropdown-menu-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
@@ -176,13 +239,15 @@ export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPr
   )
 }
 
-export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
+export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot='dropdown-menu-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
         ●
@@ -227,20 +292,34 @@ function SubSurface(props: GenericProps) {
     version: '0.7.0',
     type: 'ui-component',
     description: 'Context menu wrappers',
-    dependencies: ['@fictjs/radix-ui'],
+    dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
     registryDependencies: ['separator', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
         content: context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { useId } from '@fictjs/id'
+import { useControllableState } from '@fictjs/radix-ui/internal'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0]) {
-  return <ContextMenuPrimitive.Root data-slot='context-menu' {...props} />
+  const { open, defaultOpen, onOpenChange, ...rest } = props
+  const [current, change] = useControllableState<boolean>({
+    prop: () => typeof open === 'function' ? open() : open,
+    defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
+    onChange: next => onOpenChange?.(next),
+  })
+  return (
+    <RootMenu.Provider value={{ close: () => change(false) }}>
+      <Branches.Provider value={[]}>
+        <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} open={current()} onOpenChange={change} />
+      </Branches.Provider>
+    </RootMenu.Provider>
+  )
 }
 ${menuPortal('ContextMenu', 'context-menu')}
 export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
@@ -277,7 +356,8 @@ function Surface(props: GenericProps & { side?: SideProp }) {
   )
 }
 
-export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
   return (
     <ContextMenuPrimitive.Item
@@ -292,17 +372,20 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
         className,
       )}
       {...rest}
+      onSelect={event => select(props, event)}
     />
   )
 }
 
-export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-slot='context-menu-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
@@ -313,13 +396,15 @@ export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrim
   )
 }
 
-export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimitive.RadioItem>[0] & { inset?: boolean }) {
+export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot='context-menu-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
         ●
@@ -372,25 +457,30 @@ function SubSurface(props: GenericProps) {
         content: context => `import { createContext, onMount, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
+import { useControllableState } from '@fictjs/radix-ui/internal'
 import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} />
+  const { class: classProp, className = classProp, value, defaultValue, onValueChange, ...rest } = props
+  const [current, change] = useControllableState<string | null>({
+    prop: () => typeof value === 'function' ? value() : value,
+    defaultProp: () => (typeof defaultValue === 'function' ? defaultValue() : defaultValue) ?? null,
+    onChange: next => onValueChange?.(next),
+  })
+  return (
+    <RootMenu.Provider value={{ close: () => change(null) }}>
+      <Branches.Provider value={[]}>
+        <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} value={current()} onValueChange={change} />
+      </Branches.Provider>
+    </RootMenu.Provider>
+  )
 }
 ${menuPortal('Menubar', 'menubar')}
-const MenuOwner = createContext('')
-
 export function MenubarMenu(props: Parameters<typeof MenubarPrimitive.Menu>[0]) {
-  const id = useId()
-  return (
-    <MenuOwner.Provider value={id()}>
-      <MenubarPrimitive.Menu data-slot='menubar-menu' {...props} />
-    </MenuOwner.Provider>
-  )
+  return <MenubarPrimitive.Menu data-slot='menubar-menu' {...props} />
 }
 export function MenubarGroup(props: Parameters<typeof MenubarPrimitive.Group>[0]) {
   return <MenubarPrimitive.Group data-slot='menubar-group' {...props} />
@@ -407,7 +497,6 @@ type GenericProps = {
   className?: string
   inset?: boolean
   variant?: 'default' | 'destructive'
-  onInteractOutside?: Parameters<typeof MenubarPrimitive.Content>[0]['onInteractOutside']
   children?: FictNode
   [key: string]: unknown
 }
@@ -424,19 +513,9 @@ export function MenubarTrigger(props: GenericProps) {
 
 function Surface(props: GenericProps & { side?: SideProp }) {
   const direction = useDirection()
-  const owner = useContext(MenuOwner)
-  const { side, class: classProp, className = classProp, onInteractOutside, ...rest } = props
+  const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <MenubarPrimitive.Content
-      onInteractOutside={event => {
-        // Focus may have crossed a portal while staying inside this menu.
-        const target = event.detail.originalEvent.target
-        if (target instanceof Element && owner && target.closest('[data-menubar-owner]')?.getAttribute('data-menubar-owner') === owner) {
-          event.preventDefault()
-          return
-        }
-        onInteractOutside?.(event)
-      }}
       data-slot='menubar-content'
       side={resolveSide(side, direction())}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-menubar-content', className)}
@@ -445,7 +524,8 @@ function Surface(props: GenericProps & { side?: SideProp }) {
   )
 }
 
-export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] & Selection & { inset?: boolean; variant?: 'default' | 'destructive' }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, inset, variant = 'default', ...rest } = props
   return (
     <MenubarPrimitive.Item
@@ -460,17 +540,20 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
         className,
       )}
       {...rest}
+      onSelect={event => select(props, event)}
     />
   )
 }
 
-export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0] & { inset?: boolean }) {
+export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.CheckboxItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot='menubar-checkbox-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-checkbox-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
@@ -481,13 +564,15 @@ export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.Ch
   )
 }
 
-export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0] & { inset?: boolean }) {
+export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.RadioItem>[0] & Selection & { inset?: boolean }) {
+  const select = useSelection()
   const { class: classProp, className = classProp, children, inset, ...rest } = props
   return (
     <MenubarPrimitive.RadioItem
       data-slot='menubar-radio-item' data-inset={inset}
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
+      onSelect={event => select(props, event)}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-radio-item-indicator')}>
         ●
@@ -510,9 +595,8 @@ export function MenubarShortcut(props: GenericProps) {
 ${submenuTrigger('Menubar')}
 
 function SubSurface(props: GenericProps) {
-  const owner = useContext(MenuOwner)
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' data-menubar-owner={owner} class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-menubar-sub-content', className)} {...rest} />
+  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-menubar-sub-content', className)} {...rest} />
 }
 
 export function MenubarLabel(props: GenericProps) {
