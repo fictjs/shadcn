@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'
+import { Form, FormControl, FormField, FormItem, FormMessage, type FormRenderProps } from '@/components/ui/form'
 
 const schema = z.object({
   plan: z.string().refine(value => ['basic', 'pro'].includes(value), 'Choose a plan.'),
@@ -20,9 +20,9 @@ export default function FormRhfRadiogroupExample() {
   function renderPlan({ field }: FormRenderProps<Values['plan']>) {
     return (
       <FormItem>
-        <FormLabel>Plan</FormLabel>
+        <span class="text-sm font-medium" id={field.id + '-label'}>Plan</span>
         <FormControl>
-          <RadioGroup aria-label="Plan" value={field.value} onValueChange={field.onChange}>
+          <RadioGroup aria-labelledby={field.id + '-label'} value={field.value} onValueChange={field.onChange}>
             {['Basic', 'Pro'].map(plan => (
               <div key={plan} class="flex items-center gap-2">
                 <RadioGroupItem value={plan.toLowerCase()} id={field.id + plan} />

@@ -42,6 +42,7 @@ export async function checkSchemaForms(page, mount) {
     await confirm()
     await expect(picker).toHaveText('Choose an option')
     await open('radiogroup')
+    await expect(page.getByRole('radiogroup')).toHaveAccessibleName('Plan')
     await page.getByRole('radio', { name: 'Pro' }).click()
     await confirm()
     await open('checkbox')
@@ -74,6 +75,7 @@ export async function checkSchemaForms(page, mount) {
       await confirm()
     }
     await open('complex')
+    await expect(page.getByRole('radiogroup')).toHaveAccessibleName('Plan')
     await page.getByRole('radio', { name: 'Basic' }).click()
     await picker.click()
     await page.getByRole('option', { name: 'Monthly' }).click()

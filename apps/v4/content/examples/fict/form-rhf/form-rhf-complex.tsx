@@ -33,9 +33,9 @@ export default function FormRhfComplexExample() {
   function renderPlan({ field }: FormRenderProps<Values['plan']>) {
     return (
       <FormItem>
-        <FormLabel>Plan</FormLabel>
+        <span class="text-sm font-medium" id={field.id + '-label'}>Plan</span>
         <FormControl>
-          <RadioGroup aria-label="Plan" value={field.value} onValueChange={field.onChange}>
+          <RadioGroup aria-labelledby={field.id + '-label'} value={field.value} onValueChange={field.onChange}>
             {['Basic', 'Pro'].map(plan => (
               <div key={plan} class="flex items-center gap-2">
                 <RadioGroupItem value={plan.toLowerCase()} id={field.id + plan} />
