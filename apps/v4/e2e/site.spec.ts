@@ -1,6 +1,6 @@
 import { THEMES } from "../registry/themes"
 import previewCatalog from "../content/docs/components/fict/preview-catalog.json" with { type: "json" }
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page, type Route } from "@playwright/test"
 
 async function waitForClientReady(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-client-ready", "true")
@@ -7193,25 +7193,23 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/create")
     await waitForClientReady(page)
     const stage = page.locator(".create-preview-stage-shell")
-    const component = stage.locator(".create-preview-stage-component")
-    await expect(component).toBeVisible()
-    await page.evaluate(() => {
-      const fetch = window.fetch
-      window.fetch = (input, init) => {
-        if (String(input).includes("/examples/dashboard")) {
-          return new Promise<Response>((resolve) => {
-            window.addEventListener("fail-preview", () => resolve(new Response("", { status: 503 })), { once: true })
-          })
-        }
-        return fetch(input, init)
-      }
-    })
+    const component = stage.locator('.create-preview-stage-component iframe[data-registry-item="button"]')
+    await expect(component.contentFrame().locator("#preview")).toHaveAttribute("data-ready", "button")
 
+    // Hold the featured block's actual iframe navigation until Reset replaces it.
+    let pending: Route | undefined
+    await page.route(url => url.pathname.endsWith("/preview/index.html") && url.searchParams.get("item") === "dashboard-01",
+      route => { pending = route }, { times: 1 })
     await page.locator(".create-kind-pills").getByRole("button", { name: "Examples" }).click()
-    await expect(stage).toContainText("Loading preview...")
+    const dashboard = stage.locator('iframe[data-registry-item="dashboard-01"]')
+    await expect(dashboard).toBeAttached()
+    await expect.poll(() => Boolean(pending)).toBe(true)
     await page.getByRole("button", { name: "Reset", exact: true }).click()
-    await page.evaluate(() => window.dispatchEvent(new Event("fail-preview")))
-    await expect(component).toBeVisible()
+    await expect(dashboard).not.toBeAttached()
+    await pending!.fulfill({ status: 503, contentType: "text/plain", body: "Preview unavailable" })
+    await expect(component.contentFrame().locator("#preview")).toHaveAttribute("data-ready", "button")
+    await expect(stage.locator("iframe")).toHaveCount(1)
+    await expect(page.locator(".create-command-code code")).toContainText("fictcn add button")
   })
 
   test("Create previews the complete catalog and applies palettes without resetting state", async ({ page }) => {
