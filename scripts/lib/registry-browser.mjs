@@ -47,6 +47,7 @@ import { checkChat } from './chat-browser.mjs'
 import { checkSuggestion } from './suggestion-browser.mjs'
 import { checkPromptInput } from './prompt-input-browser.mjs'
 import { checkModelSelector } from './model-selector-browser.mjs'
+import { checkPaymentTable } from './payment-table-browser.mjs'
 import { checkFileTree } from './file-tree-browser.mjs'
 import { checkContext } from './context-browser.mjs'
 import { checkSubagent } from './subagent-browser.mjs'
@@ -227,6 +228,7 @@ export async function checkBrowserExamples(url, names) {
     await checkSuggestion(page, mount)
     await checkPromptInput(page, mount)
     await checkModelSelector(page, mount)
+    await checkPaymentTable(page, mount)
     await checkFileTree(page, mount)
     await checkContext(page, mount)
     await checkSubagent(page, mount)

@@ -1841,8 +1841,8 @@ test.describe("Fict shadcn website", () => {
     await expect(rtl.locator('th[data-doc-data-col="status"]')).toContainText("Status")
 
     const expectedSources = [
-      ["data-table-demo", "let selected = $state<string[]>([])", "DropdownMenuCheckboxItem", "Copy payment ID"],
-      ["data-table-rtl", "$state<keyof typeof translations>", "סנן אימיילים...", "dir={t.dir}", "DropdownMenuLabel>{t.actions}", "צפה בפרטי תשלום"],
+      ["data-table-demo", "table.getFilteredSelectedRowModel().rows.length", "DropdownMenuCheckboxItem", "Copy payment ID"],
+      ["data-table-rtl", "$state<keyof typeof translations>", "סנן אימיילים...", "dir={t().dir}", "DropdownMenuLabel>{props.text.actions}", "צפה בפרטי תשלום"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
       const sourcePreview = page.locator(`[data-doc-preview-name="${previewName}"]`)

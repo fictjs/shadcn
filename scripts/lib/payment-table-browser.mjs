@@ -1,0 +1,66 @@
+import { expect } from '@playwright/test'
+
+export async function checkPaymentTable(page, mount) {
+  await mount('data-table-demo')
+  const rows = page.locator('tbody tr')
+  const input = page.getByPlaceholder('Filter emails...')
+  const selectAll = page.getByRole('checkbox', { name: 'Select all', exact: true })
+  const sort = page.getByRole('button', { name: 'Email', exact: true })
+  const summary = page.locator('output')
+  await expect(rows).toHaveCount(5)
+  await expect(rows.first()).toContainText('ken99@example.com')
+  await sort.click()
+  await expect(rows.first()).toContainText('Abe45@example.com')
+  await expect(page.locator('th[aria-sort="ascending"]')).toHaveText('Email')
+  await sort.press('Enter')
+  await expect(rows.first()).toContainText('Silas22@example.com')
+  await expect(page.locator('th[aria-sort="descending"]')).toHaveText('Email')
+  await rows.first().getByRole('checkbox').click()
+  await expect(rows.first()).toHaveAttribute('data-state', 'selected')
+  await expect(selectAll).toHaveAttribute('aria-checked', 'mixed')
+  await input.fill('ken99')
+  await expect(summary).toHaveText('0 of 1 row(s) selected.')
+  await selectAll.click()
+  await expect(summary).toHaveText('1 of 1 row(s) selected.')
+  await input.fill('missing')
+  await expect(rows).toHaveText('No results.')
+  await expect(selectAll).toBeDisabled()
+  await expect(summary).toHaveText('0 of 0 row(s) selected.')
+  await input.clear()
+  await expect(summary).toHaveText('2 of 5 row(s) selected.')
+  await selectAll.click()
+  await expect(page.locator('tbody tr[data-state="selected"]')).toHaveCount(5)
+  await page.getByRole('button', { name: 'Columns' }).click()
+  const amount = page.getByRole('menuitemcheckbox', { name: 'Amount' })
+  await amount.click()
+  await expect(rows.first().locator('td')).toHaveCount(4)
+  await amount.click()
+  await expect(rows.first().locator('td')).toHaveCount(5)
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Open menu' }).first().click()
+  await expect(page.getByRole('menuitem')).toHaveText(['Copy payment ID', 'View customer', 'View payment details'])
+  try {
+    await page.evaluate(() => {
+      globalThis.navigator.clipboard.writeText = async value => { globalThis.lastPaymentId = value }
+    })
+    await page.getByRole('menuitem', { name: 'Copy payment ID' }).click()
+    await expect(page.getByText('Copied', { exact: true })).toBeAttached()
+    expect(await page.evaluate(() => globalThis.lastPaymentId)).toBe('5kma53ae')
+  } finally {
+    await page.evaluate(() => {
+      delete globalThis.navigator.clipboard.writeText
+      delete globalThis.lastPaymentId
+    })
+  }
+  await mount('data-table-rtl')
+  await expect(page.getByPlaceholder('تصفية البريد الإلكتروني...')).toBeVisible()
+  await page.getByRole('checkbox', { name: 'تحديد الكل' }).click()
+  await expect(summary).toContainText('5 من 5')
+  const language = page.getByLabel('Preview language')
+  await language.selectOption('he')
+  await expect(page.getByRole('columnheader', { name: 'סטטוס' })).toBeVisible()
+  await expect(page.getByRole('checkbox', { name: 'בחר הכל' })).toBeChecked()
+  await language.selectOption('en')
+  await expect(summary).toHaveText('5 of 5 row(s) selected.')
+  await expect(sort).toBeVisible()
+}
