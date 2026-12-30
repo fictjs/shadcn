@@ -233,6 +233,7 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('diff')
     .description('Show local file differences against the configured registry')
+    .option('-y, --yes', 'Run non-interactively (the default)')
     .argument('[entries...]', 'Optional registry entry names (components/blocks/themes)')
     .action(async (entries?: string[]) => {
       const result = await runDiff({ ...location(), components: entries })

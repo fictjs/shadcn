@@ -203,6 +203,18 @@ describe('CLI main command routing', () => {
     })
   })
 
+  it('accepts diff confirmation flags without changing the requested entries', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    try {
+      await main(['node', 'fictcn', 'diff', '--yes'])
+      await main(['node', 'fictcn', 'diff', 'button', '-y'])
+      expect(mocked.runDiff).toHaveBeenNthCalledWith(1, { components: [] })
+      expect(mocked.runDiff).toHaveBeenNthCalledWith(2, { components: ['button'] })
+    } finally {
+      log.mockRestore()
+    }
+  })
+
   it('prints empty diff hint when no patches are returned', async () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
 
