@@ -4,6 +4,10 @@ import { expect } from '@playwright/test'
 export async function checkShowcase(page, mount, example) {
   await mount(example)
   await checkGallery(page, 'preview')
+  const grid = page.getByRole('group', { name: 'Interface symbols' })
+  await expect(grid.locator('svg[data-icon-library=lucide]')).toHaveCount(16)
+  await expect(grid.locator('svg').first()).toHaveAttribute('data-icon-name', 'CopyIcon')
+  await expect(grid.locator('svg').last()).toHaveAttribute('data-icon-name', 'SettingsIcon')
   const button = name => page.getByRole('button', { name, exact: true })
   await page.getByLabel('Variable name').fill('SITE_URL')
   await button('Add').click()

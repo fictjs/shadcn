@@ -26,6 +26,12 @@ import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { TimePicker } from '@/components/ui/time-picker'
+import {
+  CheckIcon, ChevronDownIcon, ChevronRightIcon, CircleAlertIcon,
+  CopyIcon, ExampleArrowLeftIcon, ExampleArrowRightIcon2, ExamplePlusIcon,
+  ExampleSearchIcon, ExampleShareIcon, ExampleTrashIcon, Loader2Icon,
+  MinusIcon, MoreHorizontalIcon, SettingsIcon, ShoppingBagIcon,
+} from '@/lib/example-icons'
 
 function Tile(props: { name: string; title: string; children?: FictNode }) {
   return (
@@ -173,10 +179,29 @@ export function PreviewBlock() {
         <Button disabled={paid()} onClick={() => paid(true)}>{paid() ? 'Paid' : 'Mark as paid'}</Button>
       </Tile>
       <Tile name="IconPreviewGrid" title="Icon set">
-        <div aria-label="Interface symbols" class="grid grid-cols-5 gap-1 text-lg">
-          {['↗', '◎', '⌘', '◌', '⌂', '☆', '⊞', '✳', '✓', '✎'].map(icon => (
-            <span key={icon} class="grid aspect-square place-items-center rounded-md bg-muted">{icon}</span>
-          ))}
+        <div class="@container">
+          <div
+            role="group"
+            aria-label="Interface symbols"
+            class="grid grid-cols-4 place-items-center gap-3 @sm:grid-cols-8 [&>svg]:size-8 [&>svg]:rounded-md [&>svg]:p-2 [&>svg]:ring [&>svg]:ring-border style-sera:[&>svg]:rounded-none"
+          >
+            <CopyIcon />
+            <CircleAlertIcon />
+            <ExampleTrashIcon />
+            <ExampleShareIcon />
+            <ShoppingBagIcon />
+            <MoreHorizontalIcon />
+            <Loader2Icon />
+            <ExamplePlusIcon />
+            <MinusIcon />
+            <ExampleArrowLeftIcon />
+            <ExampleArrowRightIcon2 />
+            <CheckIcon />
+            <ChevronDownIcon />
+            <ChevronRightIcon />
+            <ExampleSearchIcon />
+            <SettingsIcon />
+          </div>
         </div>
       </Tile>
       <Metric name="ObservabilityCard" title="Response time" summary="86 ms" kind="line" samples={[72, 65, 85, 91, 75, 86]} />

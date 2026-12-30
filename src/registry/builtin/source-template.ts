@@ -41,7 +41,8 @@ export function componentSource(name: string, description: string, source: strin
 /** Built-in recipes use the same import paths as examples. Resolve aliases after
  * collecting their direct registry dependencies, including custom directories. */
 export function blockSource(name: string, description: string, source: string, dependencies: string[] = []): RegistryEntry {
-  const imported = [...source.matchAll(/\bfrom ['"]@\/(?:components\/ui|lib\/hooks)\/([\w-]+)['"]/g)].map(match => match[1])
+  const imported = [...source.matchAll(/\bfrom ['"]@\/(?:(?:components\/ui|lib\/hooks)\/([\w-]+)|lib\/((?:example|component)-icons))['"]/g)]
+    .map(([, component, icons]) => component ?? icons)
   return {
     name,
     type: 'block',

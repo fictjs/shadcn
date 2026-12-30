@@ -192,6 +192,11 @@ test("Create preview links resolve item kinds and keep the design across all lay
     await option.click()
     await expect(option).toHaveAttribute("aria-pressed", "true")
     await expect(preview).toHaveAttribute("data-ready", id)
+    if (id === "preview") {
+      const glyphs = preview.getByRole("group", { name: "Interface symbols" }).locator("svg")
+      await expect(glyphs).toHaveCount(16)
+      expect(await glyphs.evaluateAll(icons => icons.every(icon => icon.dataset.iconLibrary === "hugeicons"))).toBe(true)
+    }
     await expect(preset).toHaveValue("mira")
     await expect(page.locator(".create-command-code code")).toContainText("blocks add " + id)
     expect(new URL(page.url()).searchParams.get("item")).toBe(id)
