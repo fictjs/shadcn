@@ -152,5 +152,12 @@
     "phosphor": "ArrowUpIcon",
     "remixicon": "RiArrowUpLine",
     "hugeicons": "ArrowUpIcon"
+  },
+  "CalendarIcon": {
+    "lucide": "CalendarIcon",
+    "tabler": "IconCalendar",
+    "phosphor": "CalendarBlankIcon",
+    "remixicon": "RiCalendarLine",
+    "hugeicons": "CalendarIcon"
   }
 }

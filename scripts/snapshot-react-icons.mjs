@@ -73,12 +73,6 @@ for (const [name, input] of Object.entries(reference)) {
   additional.set(alias, row)
 }
 
-// The default Create view is the button demo. Its submit arrow should not
-// force a download of the entire example catalog.
-assert.ok(additional.has('ArrowUpIcon'))
-names.set('ArrowUpIcon', additional.get('ArrowUpIcon'))
-additional.delete('ArrowUpIcon')
-
 // The public registry is only one mapping per name. Galleries and blocks
 // also use specialized variants (e.g. a different arrow for a provider).
 // Preserve the existing public names, adding aliases for distinct tuples.
@@ -104,6 +98,14 @@ for (const key of [...variants.keys()].sort()) {
     name = 'Example' + row.lucide + (index === 1 ? '' : index)
   }
   additional.set(name, row)
+}
+
+// Keep the Create button demo and the Fict date input controls independent
+// of the larger example catalog.
+for (const key of ['ArrowUpIcon', 'CalendarIcon']) {
+  assert.ok(additional.has(key))
+  names.set(key, additional.get(key))
+  additional.delete(key)
 }
 
 // Cover direct imports too. These sources predate the IconPlaceholder

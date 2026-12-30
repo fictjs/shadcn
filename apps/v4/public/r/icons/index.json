@@ -153,6 +153,13 @@
     "remixicon": "RiArrowUpLine",
     "hugeicons": "ArrowUpIcon"
   },
+  "CalendarIcon": {
+    "lucide": "CalendarIcon",
+    "tabler": "IconCalendar",
+    "phosphor": "CalendarBlankIcon",
+    "remixicon": "RiCalendarLine",
+    "hugeicons": "CalendarIcon"
+  },
   "AlertCircle": {
     "lucide": "AlertCircle",
     "tabler": "IconAlertCircle",
@@ -1601,13 +1608,6 @@
     "phosphor": "CalculatorIcon",
     "remixicon": "RiCalculatorLine",
     "hugeicons": "CalculatorIcon"
-  },
-  "CalendarIcon": {
-    "lucide": "CalendarIcon",
-    "tabler": "IconCalendar",
-    "phosphor": "CalendarBlankIcon",
-    "remixicon": "RiCalendarLine",
-    "hugeicons": "CalendarIcon"
   },
   "ExampleCalendarIcon": {
     "lucide": "CalendarIcon",

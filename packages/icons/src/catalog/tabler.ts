@@ -233,7 +233,6 @@ export const ExampleBellIcon = HeartIcon
 export const ExampleBellIcon2 = HeartIcon
 export const BoldIcon = Bold
 export const CalculatorIcon = Calculator
-export const CalendarIcon = Calendar
 export const ExampleCalendarIcon = Calendar
 export const ExampleCalendarIcon2 = Calendar
 export const ExampleChartBarIcon = ChartBarIcon

@@ -1448,13 +1448,6 @@
     "remixicon": "RiCalculatorLine",
     "hugeicons": "CalculatorIcon"
   },
-  "CalendarIcon": {
-    "lucide": "CalendarIcon",
-    "tabler": "IconCalendar",
-    "phosphor": "CalendarBlankIcon",
-    "remixicon": "RiCalendarLine",
-    "hugeicons": "CalendarIcon"
-  },
   "ExampleCalendarIcon": {
     "lucide": "CalendarIcon",
     "tabler": "IconCalendar",
