@@ -108,3 +108,8 @@ export default function AiSdkHelperDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `createChat()` from `@shadcn/helpers/ai-sdk` builds a local script. Chain `user(text)` and `assistant(text)` to describe turns. `next(chat.messages())` finds the next scripted user message and returns `null` when the script ends.
+- Pass `script.transport({ delayMs })` to `useChat` as `transport`. The delay controls the pace of streamed text. Send a turn with `sendMessage({ text })`, then read `messages()` and `status()` as chunks arrive.

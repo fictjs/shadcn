@@ -77,3 +77,9 @@ export default function UseChatDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Call `useChat({ transport, messages })` inside a component. Read `messages()`, `lastMessage()`, `status()` and `error()` in the view. `getMessageText(message)` joins just the text parts.
+- `sendMessage({ text })` starts a turn. Use `stop()`, `regenerate()` or `resumeStream()` to control the stream and `setMessages(next)` to replace or update local history. Set `resume` to reconnect on mount if your transport supports it.
+- A hook-created client is disposed on unmount. To keep a stream across views, pass `{ chat }` with a shared `new Chat(options)` and call `chat.dispose()` when its owner closes.

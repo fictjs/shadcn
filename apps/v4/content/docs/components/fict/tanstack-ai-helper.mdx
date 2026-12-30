@@ -107,3 +107,8 @@ export default function TanstackAiHelperDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Build a script with `createChat().user(prompt).assistant(reply)`. The local adapter supplies `script.transport({ delayMs })` as the `connection` option to `useTanStackChat`.
+- Read `script.next(chat.messages())` to find the next user message, then send its text with `chat.sendMessage(text)`. Use `chat.stop()` to cancel a stream and `chat.clear()` to restart with empty history.

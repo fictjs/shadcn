@@ -76,3 +76,9 @@ export default function CreateTanstackChatDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `createChat({ messages })` starts from optional TanStack AI history. Chain `user`, `assistant`, `sleep` and `error` to describe the script. An assistant callback can write text, reasoning and tool output.
+- `get(count)` returns a copy of the first messages. Omit the count for the available transcript. `next(history)` finds the next scripted user turn without advancing the script.
+- Use `transport({ delayMs, fallback })` for a local connection. The fallback supplies a response after the configured assistant turns run out.

@@ -75,3 +75,9 @@ export default function MessagePartsDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `createMessageParts(message, options)` groups the original parts by kind and pairs tool calls with results. Read `all` for display order, `protocol` for arrival order, or `get(kind)` for one group.
+- `order` defaults to `role`. Pass `protocol`, an ordered list of kinds or a sorting callback. Supply an `adapter` for a custom message format.
+- Pass `parts` and `components` to `MessageParts`. Exact `types` take priority over named `tools` or `dataTypes`, then the kind renderer and `fallback`. Use `renderPart` to wrap a rendered item.

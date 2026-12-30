@@ -80,3 +80,9 @@ export default function UseTanstackChatDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Pass a TanStack AI `connection` and optional `tools` to `useTanStackChat`. Read `messages()`, `status()` and `error()` in the view. With `live` enabled, `isSubscribed()` and `connectionStatus()` track the subscription.
+- Use `sendMessage(text)` for a new turn, `reload()` to retry, `stop()` to interrupt or `clear()` to remove history. Pass results back with `addToolResult` or `addToolApprovalResponse`.
+- `outputSchema` describes the structured response type. Read `partial()` during streaming and `final()` after completion. The latter returns `null` until the current turn has a complete result. The hook disposes its client on unmount.
