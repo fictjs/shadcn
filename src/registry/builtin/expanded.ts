@@ -651,7 +651,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('sidebar', 'Controlled and responsive navigation with menus, keyboard shortcuts and mobile drawers', sidebarSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['button', 'input', 'separator', 'sheet', 'skeleton', 'tooltip', 'use-mobile'],
+    registryDependencies: ['component-icons', 'button', 'input', 'separator', 'sheet', 'skeleton', 'tooltip', 'use-mobile'],
   }),
   componentSource('sonner', 'A drop-in notification surface with typed toast methods and provider aliases', sonnerSource, {
     registryDependencies: ['toast'],

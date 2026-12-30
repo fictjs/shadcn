@@ -7,6 +7,7 @@ import { Separator } from '@/components/ui/separator'
 import { Sheet, SheetContent, SheetDescription, SheetPortal, SheetTitle } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { PanelLeftIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/lib/hooks/use-mobile'
 
@@ -206,9 +207,7 @@ export function SidebarTrigger(props: ButtonProps) {
       onClick={event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar() }}
       {...rest}>
       {children ?? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" />
-        </svg>
+        <PanelLeftIcon class="size-4 rtl:rotate-180" />
       )}
     </Button>
   )
