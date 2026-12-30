@@ -50,4 +50,24 @@ export async function checkSelectMultiple(page, mount, example) {
   await page.getByRole('button', { name: 'Clear' }).click()
   await expect(fruit).toHaveText('0 fruits')
   await expect.poll(() => values('fruits')).toEqual([])
+
+  // Navigate in the first microtask after initial focus. A second auto-focus
+  // on a timer used to send Space to the wrong option on a fast keyboard.
+  await mount(example)
+  await colors.focus()
+  await colors.evaluate(node => {
+    node.ownerDocument.addEventListener('focusin', event => {
+      const initial = event.target
+      globalThis.queueMicrotask(() => initial.dispatchEvent(new globalThis.KeyboardEvent('keydown', {
+        key: 'ArrowDown', bubbles: true, cancelable: true,
+      })))
+    }, { once: true })
+  })
+  await page.keyboard.press('Enter')
+  await page.evaluate(() => new Promise(resolve =>
+    globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(resolve))))
+  await expect(option('Indigo')).toBeFocused()
+  await page.keyboard.press('Space')
+  await page.keyboard.press('Escape')
+  await expect.poll(() => values('colors')).toEqual(['red', 'blue'])
 }

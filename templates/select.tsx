@@ -304,9 +304,15 @@ export function SelectPopover(props: ContentProps) {
           alignOffset={crossOffset ?? 0}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
-            if (!event.defaultPrevented && viewport.searchInput.current) {
+            if (event.defaultPrevented) return
+            // Menu repeats its default focus on a timer. Take ownership once
+            // so a fast arrow key cannot be undone by the delayed first item.
+            const options = viewport.options()
+            const target = viewport.searchInput.current ??
+              options.find(item => item.getAttribute('aria-selected') === 'true') ?? options[0]
+            if (target) {
               event.preventDefault()
-              viewport.searchInput.current.focus({ preventScroll: true })
+              target.focus({ preventScroll: target === viewport.searchInput.current })
             }
           }}
           {...rest}
