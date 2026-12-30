@@ -91,6 +91,8 @@ const registryIndex = JSON.parse(fs.readFileSync(path.join(registryRoot, 'index.
 const entryTypes = new Map(registryIndex.map(({ name, type }) => [name, type]))
 for (const file of walkFiles(docsRoot).filter(file => file.endsWith('.mdx'))) {
   const text = fs.readFileSync(file, 'utf8')
+  // The doc header already renders the frontmatter title.
+  assert.doesNotMatch(text.replace(/```[\s\S]*?```/g, ''), /^#\s/m, 'Duplicate top-level heading in ' + file)
   // Verify literal built-in arguments in CLI snippets. External namespaces,
   // local files, URLs and option values are tested by their own consumers.
   for (const [, command, args] of text.matchAll(/(?:^|`)(?:fictcn|(?:npx|pnpm dlx) @fictjs\/shadcn(?:@latest)?) (add|blocks add|theme apply) ([^\n`]+)/gm)) {
