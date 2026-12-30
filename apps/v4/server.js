@@ -30,6 +30,30 @@ async function createServer() {
   let render
   let serverAssets
 
+  app.get(["/init", "/init/md"], async (req, res) => {
+    const source = serverAssets ?? await vite.ssrLoadModule("/src/create-export.ts")
+    const markdown = /^\/init\/md\/?$/.test(req.path)
+    let design
+    try {
+      design = source.parseExportQuery(new URL(req.originalUrl, "http://localhost").searchParams)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Invalid preset"
+      if (markdown) return res.status(400).type("text/plain").send(message)
+      return res.status(400).json({ error: message })
+    }
+    if (markdown) return res.type("text/markdown").send(source.initMarkdown(design))
+    res.json(source.registryBase(design))
+  })
+
+  if (!isProduction) {
+    app.get("/r/presets/:file", async (req, res, next) => {
+      const source = await vite.ssrLoadModule("/src/create-export.ts")
+      const content = source.namedPresetFiles().get(req.params.file)
+      if (!content) return next()
+      res.type(req.params.file.endsWith(".md") ? "text/markdown" : "application/json").send(content)
+    })
+  }
+
   app.get(["/api/search", "/api/search.json"], async (req, res) => {
     const source = serverAssets ?? await vite.ssrLoadModule("/src/search-assets.ts")
     if (req.path.endsWith(".json")) return res.json(source.getSearchIndex())

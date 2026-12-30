@@ -1,0 +1,134 @@
+import { CN_PACKAGE, RUNTIME_DEPENDENCIES } from "../../../src/core/constants"
+import { isProjectTemplate } from "../../../src/core/starter"
+import { designSheet, parseDesignParts, type Design, type DesignPart } from "../../../packages/styles/src/design"
+import {
+  defaultPresets, encodePreset, isPresetBase, isPresetValue, presetValues, resolvePreset,
+  type PresetConfig, type PresetKey,
+} from "../../../packages/styles/src/preset"
+import { THEMES } from "../registry/themes"
+import { normalizeCreatePreset } from "./create-design"
+import { docsOrigin } from "./doc-markdown"
+
+export interface ExportDesign {
+  preset: PresetConfig
+  pointer: boolean
+  rtl: boolean
+  only?: DesignPart[]
+  template?: string
+}
+
+export function parseExportQuery(query: URLSearchParams): ExportDesign {
+  const read = (key: string) => {
+    if (query.getAll(key).length > 1) throw new Error("Duplicate " + key)
+    return query.get(key)
+  }
+  const flag = (key: string) => {
+    const value = read(key)
+    if (value !== null && value !== "false" && value !== "true") throw new Error("Invalid " + key)
+    return value === "true"
+  }
+  const base = read("base")
+  if (base !== null && base !== "fict" && !isPresetBase(base)) throw new Error("Invalid base")
+  const template = read("template")
+  if (template !== null && !isProjectTemplate(template)) throw new Error("Use the vite, kit or start template")
+  const code = read("preset")
+  const style = read("style")
+  if (code === null && !isPresetValue("style", style)) throw new Error("Provide a preset or style")
+  if (code !== null && !/^[a-z0-9]+$/i.test(code)) throw new Error("Invalid preset")
+  const preset = resolvePreset(code ?? style!)
+  for (const key of Object.keys(presetValues) as PresetKey[]) {
+    const value = key === "style" ? style : read(key)
+    if (value === null) continue
+    if (!isPresetValue(key, value)) throw new Error("Invalid " + key)
+    if (code === null || key === "fontHeading" || key === "chartColor") {
+      Object.assign(preset, { [key]: value })
+    }
+  }
+  return {
+    preset: normalizeCreatePreset(preset),
+    pointer: flag("pointer"), rtl: flag("rtl"), only: parseDesignParts(read("only")),
+    ...(template && { template }),
+  }
+}
+
+function command(design: ExportDesign, initial: boolean) {
+  const code = encodePreset(design.preset)
+  if (design.only) return "fictcn apply " + code + " --only " + design.only.join(",")
+  const template = design.template ? " --template " + design.template + " --name my-app" : ""
+  const start = initial ? "fictcn init" + template + " --preset " : "fictcn apply "
+  return start + code + (design.rtl ? " --rtl" : initial ? "" : " --no-rtl") +
+    (design.pointer ? " --pointer" : initial ? "" : " --no-pointer")
+}
+
+// The portable item installs tokens and local font faces. The CLI command
+// also changes class generation, icon choices and direction in fictcn.json.
+export function registryBase(input: ExportDesign) {
+  const { preset, only, pointer, rtl } = input
+  const theme = !only || only.includes("theme")
+  const font = !only || only.includes("font")
+  const { style, iconLibrary, menuAccent, menuColor, baseColor, fontHeading } = preset
+  const design: Design = {
+    ...(theme && { menuAccent, menuColor, baseColor, radius: preset.radius, theme: preset.theme, chartColor: preset.chartColor }),
+    ...(font && { font: preset.font, fontHeading }),
+    ...(!only && { pointer, rtl }),
+  }
+  const { light, dark, rules } = designSheet(design, THEMES)
+  const css: Record<string, Record<string, string>[]> = {}
+  for (const [selector, declarations] of rules) (css[selector] ??= []).push(declarations)
+  const registryDependencies = font ? ["font-" + preset.font] : []
+  if (font && fontHeading !== "inherit" && fontHeading !== preset.font) {
+    registryDependencies.push("font-heading-" + fontHeading)
+  }
+  return {
+    $schema: docsOrigin + "/schema/registry-item.json",
+    name: ["fict", style, ...(only ?? [])].join("-"),
+    extends: "none",
+    type: "registry:base",
+    ...(theme && {
+      config: { menuColor, menuAccent, tailwind: { baseColor }, ...(!only && { style, iconLibrary, rtl }) },
+    }),
+    ...(!only && { dependencies: RUNTIME_DEPENDENCIES.map(name => name === "cn" ? CN_PACKAGE : name) }),
+    registryDependencies,
+    cssVars: { light, ...(theme && { dark }) },
+    ...(rules.length && { css }),
+    meta: { preset: encodePreset(preset), ...(!only ? { pointer, rtl } : { only }) },
+    docs: command(input, false),
+  }
+}
+
+export function initMarkdown(input: ExportDesign) {
+  const code = encodePreset(input.preset)
+  const url = new URL(docsOrigin + "/create")
+  url.searchParams.set("preset", code)
+  if (input.rtl) url.searchParams.set("rtl", "true")
+  if (input.pointer) url.searchParams.set("pointer", "true")
+  if (input.template) url.searchParams.set("template", input.template)
+  const lines = [
+    "# Fict shadcn · " + defaultPresets[input.preset.style].title,
+    "",
+    "[Preview the preset](" + url.href + ") or check the [installation guide](" + docsOrigin + "/docs/installation).",
+    "",
+  ]
+  if (!input.only) lines.push(
+    input.template ? "## Create a new project" : "## Initialize a Fict project",
+    "", "```sh", command(input, true), "```", "",
+  )
+  lines.push(
+    "## Update an initialized project", "",
+    "Review the proposed file and package changes before applying them.",
+    "", "```sh", command(input, false) + " --dry-run", command(input, false), "fictcn doctor", "```", "",
+  )
+  if (input.only) lines.push("This applies only the selected settings (" + input.only.join(", ") + ").", "")
+  else if (input.rtl) lines.push("Follow the [RTL guide](" + docsOrigin + "/docs/rtl) for document direction and portals.", "")
+  return lines.join("\n")
+}
+
+export function namedPresetFiles() {
+  const files = new Map<string, string>()
+  for (const name of Object.keys(defaultPresets)) {
+    const design = parseExportQuery(new URLSearchParams({ preset: name }))
+    files.set(name + ".json", JSON.stringify(registryBase(design), null, 2) + "\n")
+    files.set(name + ".md", initMarkdown(design))
+  }
+  return files
+}

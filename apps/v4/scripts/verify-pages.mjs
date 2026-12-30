@@ -56,6 +56,16 @@ const feed = readFileSync(path.join(root, 'rss.xml'), 'utf8')
 assert.ok(feed.includes('Fict shadcn 0.6.0') && !feed.includes('Unreleased'))
 console.log(`Verified ${canonical.size} canonical pages and the RSS feed`)
 
+const presets = JSON.parse(readFileSync(path.join(root, 'r/config.json'), 'utf8')).presets
+for (const { name } of presets) {
+  const base = path.join(root, 'r/presets', name)
+  const item = JSON.parse(readFileSync(base + '.json', 'utf8'))
+  assert.equal(item.type, 'registry:base')
+  assert.equal(item.config.style, name)
+  assert.ok(readFileSync(base + '.md', 'utf8').includes('fictcn init --preset ' + item.meta.preset))
+  for (const dep of item.registryDependencies) checkTarget(site + '/r/fict/' + dep + '.json', name)
+}
+
 const guideIndex = readFileSync(path.join(root, 'llms.txt'), 'utf8')
 for (const [, target] of guideIndex.matchAll(/\]\(https:\/\/fictjs\.github\.io(\/shadcn\/[^)]+)\)/g)) {
   checkTarget(target, 'llms.txt')

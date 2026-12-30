@@ -7,6 +7,7 @@ import { resolveRoute } from "./server-data"
 import "./styles.css"
 
 export { getSearchIndex, searchPages } from "./search-assets"
+export { initMarkdown, namedPresetFiles, parseExportQuery, registryBase } from "./create-export"
 export { changelogRss, getStaticRoutes, sitemap, robots } from "./feeds"
 export { getMarkdownFiles } from "./markdown-assets"
 
