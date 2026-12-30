@@ -18,7 +18,7 @@ describe('Content and action slots', () => {
   it.each(['alert', 'button', 'button-group', 'item'] as const)('exposes the %s composition API', verifyModule)
 })
 describe('Menus, commands and navigation', () => {
-  it.each(['tabs', 'navigation-menu', 'menubar', 'context-menu', 'command'] as const)('exposes the %s composition API', verifyModule)
+  it.each(['tabs', 'breadcrumb', 'navigation-menu', 'menubar', 'context-menu', 'command'] as const)('exposes the %s composition API', verifyModule)
 })
 describe('Overlay composition', () => {
   it.each(['dialog', 'sheet', 'hover-card', 'popover', 'drawer', 'tooltip'] as const)('exposes the %s composition API', verifyModule)

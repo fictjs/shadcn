@@ -64,7 +64,8 @@
     "breadcrumb-ellipsis",
     "breadcrumb-link",
     "breadcrumb-rtl",
-    "breadcrumb-responsive"
+    "breadcrumb-responsive",
+    "breadcrumb-example"
   ],
   "button-group": [
     "button-group-demo",

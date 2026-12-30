@@ -1,3 +1,4 @@
+import { checkBreadcrumbSlots } from './breadcrumb-slots-browser.mjs'
 import { checkGalleryButtons } from './gallery-buttons-browser.mjs'
 import { checkIcons } from './icons-browser.mjs'
 import { checkSidebarGallery } from './sidebar-gallery-browser.mjs'
@@ -135,6 +136,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkBreadcrumbSlots(page, mount)
     await checkGalleryButtons(page, mount)
     await checkIcons(page, mount)
     await checkSidebarGallery(page, mount)

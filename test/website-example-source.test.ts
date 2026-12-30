@@ -378,6 +378,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Breadcrumb source aligned with its rendered preview', () => {
     expectCuratedFamily('breadcrumb')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'breadcrumb', previewName: 'breadcrumb-example' })).toContain("BreadcrumbLink asChild")
 
     const loadBreadcrumb = (previewName: string) => loadFictExampleSource({
       exampleRoot: repositoryExampleRoot,

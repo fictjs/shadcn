@@ -1,3 +1,4 @@
+import breadcrumbSource from '../../../templates/breadcrumb.tsx?raw'
 import scrollAreaSource from '../../../templates/scroll-area.tsx?raw'
 import drawerPrimitive from '../../../packages/primitives/src/drawer.ts?raw'
 import drawerSource from '../../../templates/drawer.tsx?raw'
@@ -99,59 +100,6 @@ export function AlertDescription(props: AlertDescriptionProps) {
 export function AlertAction(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-action' class={cn('absolute end-3 top-3 flex items-center gap-2', className)} {...rest} />
-}
-`
-
-const breadcrumbTemplate: TemplateFn = context => `import type { JSX } from 'fict'
-import { cn } from '${context.imports.cn}'
-
-type NavProps = JSX.IntrinsicElements['nav']
-type OlProps = JSX.IntrinsicElements['ol']
-type LiProps = JSX.IntrinsicElements['li']
-type AnchorProps = JSX.IntrinsicElements['a']
-type SpanProps = JSX.IntrinsicElements['span']
-
-export function Breadcrumb(props: NavProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <nav aria-label='breadcrumb' class={cn(className)} {...rest} />
-}
-
-export function BreadcrumbList(props: OlProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <ol class={cn('flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground sm:gap-2.5', className)} {...rest} />
-}
-
-export function BreadcrumbItem(props: LiProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <li class={cn('inline-flex items-center gap-1.5', className)} {...rest} />
-}
-
-export function BreadcrumbLink(props: AnchorProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <a class={cn('transition-colors hover:text-foreground', className)} {...rest} />
-}
-
-export function BreadcrumbPage(props: SpanProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <span aria-current='page' class={cn('font-normal text-foreground', className)} {...rest} />
-}
-
-export function BreadcrumbSeparator(props: SpanProps) {
-  const { class: classProp, className = classProp, children, ...rest } = props
-  return (
-    <span role='presentation' aria-hidden='true' class={cn('text-muted-foreground', className)} {...rest}>
-      {children ?? '/'}
-    </span>
-  )
-}
-
-export function BreadcrumbEllipsis(props: SpanProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return (
-    <span role='presentation' aria-hidden='true' class={cn('flex h-9 w-9 items-center justify-center', className)} {...rest}>
-      ...
-    </span>
-  )
 }
 `
 
@@ -647,11 +595,8 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     dependencies: ['class-variance-authority'],
     content: alertTemplate,
   }),
-  createComponentEntry({
-    name: 'breadcrumb',
-    version: '0.7.0',
-    description: 'Composable breadcrumb navigation primitives',
-    content: breadcrumbTemplate,
+  componentSource('breadcrumb', 'Composable breadcrumb navigation primitives', breadcrumbSource, {
+    dependencies: ['@fictjs/radix-ui'],
   }),
   createComponentEntry({
     name: 'button-group',
