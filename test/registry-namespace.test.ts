@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   parseRegistryName, registryConfigSchema, resolveRegistryRequest,
 } from '../packages/registry/src'
@@ -149,4 +149,24 @@ it('adds multiple registry templates to JSONC atomically and preserves existing 
   expect(await read('fictcn.json')).toBe(changed)
   await main([...args, replace, '--force'])
   expect(await read('fictcn.json')).toContain('two.example')
+})
+
+it('lists and searches across project namespaces before pagination, without fetching item files', async () => {
+  const url = pathToFileURL(cwd).href + '/{name}.json'
+  await put('fictcn.json', { registries: { '@shop': url, '@news': url } })
+  await put('registry.json', { items: [{ name: 'order-items', type: 'registry:ui' }] })
+  expect(await runSearchFromRegistry('order-items', { cwd })).toContain('@news/order-items')
+  const logger = vi.spyOn(console, 'log').mockImplementation(() => {})
+  try {
+    await main(['node', 'fictcn', 'search', '@shop', '@news', '@shop', '-q', 'order', '-l', '1', '--json', '-c', cwd])
+    expect(JSON.parse(logger.mock.calls.at(-1)![0])).toMatchObject({
+      items: [{ name: '@shop/order-items' }], pagination: { hasMore: true, total: 2 },
+    })
+    await main(['node', 'fictcn', '-c', cwd, 'list', '@news', '-q', 'order', '-t', 'ui', '--json'])
+    expect(JSON.parse(logger.mock.calls.at(-1)![0])).toMatchObject({
+      items: [{ name: '@news/order-items' }], pagination: { hasMore: false, total: 1 },
+    })
+  } finally {
+    logger.mockRestore()
+  }
 })

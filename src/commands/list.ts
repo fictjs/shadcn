@@ -26,6 +26,7 @@ export function runList(options: ListOptions = {}): string {
 export interface RegistryListOptions extends ListOptions {
   cwd?: string
   registry?: string
+  registries?: string[]
 }
 
 export async function runListFromRegistry(options: RegistryListOptions = {}): Promise<string> {
@@ -33,6 +34,7 @@ export async function runListFromRegistry(options: RegistryListOptions = {}): Pr
   const catalog = await loadRegistryCatalog({
     cwd: options.cwd,
     registry: options.registry,
+    registries: options.registries,
   })
   const records = filterRecordsByType(catalog, type)
 

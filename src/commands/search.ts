@@ -49,6 +49,7 @@ export function runSearch(query: string): string {
 export interface RegistrySearchOptions {
   cwd?: string
   registry?: string
+  registries?: string[]
   type?: string
   json?: boolean
   limit?: number
@@ -59,7 +60,7 @@ const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'com
 
 export async function runSearchFromRegistry(query: string, options: RegistrySearchOptions = {}): Promise<string> {
   const normalized = query.trim().toLowerCase()
-  if (!normalized && !options.json && !options.type && !options.limit && !options.offset) return ''
+  if (!normalized && !options.registries?.length && !options.json && !options.type && !options.limit && !options.offset) return ''
   const limit = options.limit ?? 100
   const offset = options.offset ?? 0
   if (!Number.isSafeInteger(limit) || limit <= 0) throw new Error('Limit must be a positive integer.')

@@ -217,15 +217,25 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('list')
     .description('List registry entries')
-    .addOption(
-      new Option('--type <type>', 'components | blocks | themes | examples | all')
-        .choices(['components', 'blocks', 'themes', 'examples', 'all'])
-        .default('all'),
-    )
-    .option('--registry <registry>', 'Registry source (`builtin` or URL to remote registry)')
+    .argument('[registries...]', 'Project namespaces or registry URLs')
+    .option('-t, --type <type>', 'components | blocks | themes | examples | all or a search type', 'all')
+    .option('-q, --query <query>', 'Filter by name or description')
+    .option('-l, --limit <number>', 'Page size', Number)
+    .option('-o, --offset <number>', 'Number of matches to skip', Number)
+    .option('--registry <registry>', 'Registry source (builtin, @namespace or URL)')
     .option('--json', 'Output as JSON')
-    .action(async options => {
+    .action(async (registries: string[], options) => {
+      const types: Record<string, string> = { components: 'component', blocks: 'block', themes: 'theme', examples: 'example', all: '' }
+      if (options.query !== undefined || options.limit !== undefined || options.offset !== undefined || !Object.hasOwn(types, options.type)) {
+        const type = Object.hasOwn(types, options.type) ? types[options.type] : options.type
+        const output = await runSearchFromRegistry(options.query ?? '', {
+          ...location(), ...options, type: type || undefined, registries, limit: options.limit ?? 100,
+        })
+        console.log(output)
+        return
+      }
       const output = await runListFromRegistry({
+        ...(registries.length && { registries }),
         ...location(),
         json: Boolean(options.json),
         type: options.type,
@@ -237,15 +247,19 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('search')
     .description('Search registry entries')
-    .argument('[query]', 'Search term')
+    .argument('[sources...]', 'Search terms, project namespaces or registry URLs')
     .option('-q, --query <query>', 'Search by item name or description')
     .option('-t, --type <types>', 'Filter by comma-separated ui, hook, lib, example, block or theme types')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
     .option('--json', 'Output search results and pagination as JSON')
-    .option('--registry <registry>', 'Registry source (`builtin` or URL to remote registry)')
-    .action(async (query, options) => {
+    .option('--registry <registry>', 'Registry source (builtin, @namespace or URL)')
+    .action(async (sources: string[], options) => {
+      const isAddress = (value: string) => /^@[\w-]+$|^(?:https?|file):\/\//.test(value)
+      const registries = sources.filter(isAddress)
+      const query = sources.filter(value => !isAddress(value)).join(' ') || undefined
       const output = await runSearchFromRegistry(options.query ?? query ?? '', {
+        ...(registries.length && { registries }),
         ...location(),
         registry: options.registry,
         ...(options.type !== undefined && { type: options.type }),

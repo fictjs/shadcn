@@ -85,7 +85,25 @@ interface NormalizeRemoteEntryOptions {
   registryUrl: string
 }
 
-export async function loadRegistryCatalog(options: RegistrySourceOptions = {}): Promise<RegistryCatalogRecord[]> {
+export interface RegistryCatalogOptions extends RegistrySourceOptions {
+  registries?: string[]
+}
+
+export async function loadRegistryCatalog(options: RegistryCatalogOptions = {}): Promise<RegistryCatalogRecord[]> {
+  const config = options.config ?? await registryConfig(options)
+  const sources = new Set<string>(options.registries)
+  if (options.registry) sources.add(options.registry)
+  if (!sources.size) {
+    sources.add(config.registry)
+    for (const name of Object.keys(config.registries ?? {})) sources.add(name)
+  }
+  // Paginate across the merged set, while preserving source priority.
+  const catalogs = await mapWithConcurrency([...sources], REMOTE_REGISTRY_FETCH_CONCURRENCY,
+    registry => catalogForSource({ ...options, config, registry }))
+  return catalogs.flat()
+}
+
+async function catalogForSource(options: RegistrySourceOptions): Promise<RegistryCatalogRecord[]> {
   const dataset = await loadRegistryDataset({
     ...options,
     requireFiles: false,
