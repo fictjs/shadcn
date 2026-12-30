@@ -46,8 +46,11 @@ it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under 
     expect(rules).toContain("files: ['src/lib/tanstack-client.d.ts']")
     expect(rules).toContain('...tseslint.configs.recommended')
   }
-  if (template === 'vite') expect(await read('vite.config.ts')).toContain('plugins: [fict()]')
-  else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
+  if (template === 'vite') {
+    const vite = await read('vite.config.ts')
+    expect(vite).toContain('plugins: [fict()]')
+    expect(vite).toContain("optimizeDeps: { exclude: ['@fictjs/hooks'] }")
+  } else expect(pkg.dependencies[template === 'kit' ? '@fictjs/adapter-node' : '@fictjs/adapter-static']).toBe('^0.2.0')
   expect((await runDiff({ cwd: root() })).changed).toEqual([])
   expect(await readdir(cwd)).toEqual(['demo', 'package.json'])
 })
@@ -105,6 +108,7 @@ it.each(['kit', 'start', 'vite'] as const)('builds a %s workspace around a share
   expect(web.dependencies['@workspace/ui']).toMatch(/^(workspace:)?\*$/)
   expect(web.dependencies['@fictjs/radix-ui']).toBeUndefined()
   expect(web.devDependencies['@tailwindcss/postcss']).toBeTruthy()
+  if (template === 'vite') expect(await read('apps/web/vite.config.ts')).toContain("exclude: ['@fictjs/hooks']")
   expect(await read('apps/web/index.html')).toContain('dir="rtl"')
   expect(await read('apps/web/src/' + (template === 'vite' ? 'main.tsx' : 'entry-client.ts'))).toContain("import '@workspace/ui/styles.css'")
   expect(await read('apps/web/src/' + (template === 'vite' ? 'App.tsx' : 'routes/index.tsx'))).toContain("from '@workspace/ui/examples/button-group-example'")

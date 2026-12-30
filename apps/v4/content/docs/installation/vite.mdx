@@ -13,7 +13,7 @@ cd studio
 pnpm dev
 ```
 
-Open the URL printed by Vite. The starter imports `src/styles/globals.css` in `src/main.tsx` and renders the example from `src/App.tsx`. Replace the app body with your own composition when ready.
+Open the URL printed by Vite. The Vite configuration excludes `@fictjs/hooks` from dependency pre-bundling so derived values keep updating after a dev server restart. The starter imports `src/styles/globals.css` in `src/main.tsx` and renders the example from `src/App.tsx`. Replace the app body with your own composition when ready.
 
 ## Add to an existing Vite project
 

@@ -58,6 +58,8 @@ import fict from '@fictjs/vite-plugin'
 
 export default defineConfig({
   plugins: [fict()],
+  // Preserve the signal metadata for hooks across development server restarts.
+  optimizeDeps: { exclude: ['@fictjs/hooks'] },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 })
 `)
