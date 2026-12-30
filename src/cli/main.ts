@@ -36,6 +36,25 @@ export async function main(argv: string[]): Promise<void> {
   registerPreset(program)
   registerRegistry(program)
 
+  program.command('migrate')
+    .description('Migrate Fict component imports or project design settings')
+    .argument('[migration]', 'Migration name')
+    .argument('[path]', 'Source file, directory or glob for cn and radix')
+    .option('-l, --list', 'List available migrations')
+    .option('-f, --from <name>', 'Check the current icon library or base color')
+    .option('-t, --to <name>', 'New icon library or base color')
+    .option('-y, --yes', 'Confirm the migration')
+    .option('--dry-run', 'Report changes without writing or installing dependencies')
+    .option('--skip-install', 'Skip package installation')
+    .action(async (migration, path, options) => {
+      const { migrations, runMigrate } = await import('../commands/migrate')
+      if (options.list || !migration) {
+        for (const [name, description] of Object.entries(migrations)) console.log(name.padEnd(14) + description)
+        return
+      }
+      await runMigrate({ ...location(), migration, path, ...options })
+    })
+
   program.command('eject')
     .description('Inline @fictjs/shadcn/tailwind.css and optionally remove the CLI')
     .option('-y, --yes', 'Confirm the changes')
