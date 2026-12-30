@@ -1,0 +1,192 @@
+{
+  "data": {
+    "area-axes": [
+      {"month":"January","desktop":186,"mobile":80},
+      {"month":"February","desktop":305,"mobile":200},
+      {"month":"March","desktop":237,"mobile":120},
+      {"month":"April","desktop":73,"mobile":190},
+      {"month":"May","desktop":209,"mobile":130},
+      {"month":"June","desktop":214,"mobile":140}
+    ],
+    "area-default": [
+      {"month":"January","desktop":186},
+      {"month":"February","desktop":305},
+      {"month":"March","desktop":237},
+      {"month":"April","desktop":73},
+      {"month":"May","desktop":209},
+      {"month":"June","desktop":214}
+    ],
+    "area-stacked-expand": [
+      {"month":"January","desktop":186,"mobile":80,"other":45},
+      {"month":"February","desktop":305,"mobile":200,"other":100},
+      {"month":"March","desktop":237,"mobile":120,"other":150},
+      {"month":"April","desktop":73,"mobile":190,"other":50},
+      {"month":"May","desktop":209,"mobile":130,"other":100},
+      {"month":"June","desktop":214,"mobile":140,"other":160}
+    ],
+    "bar-active": [
+      {"browser":"chrome","visitors":187,"fill":"var(--color-chrome)"},
+      {"browser":"safari","visitors":200,"fill":"var(--color-safari)"},
+      {"browser":"firefox","visitors":275,"fill":"var(--color-firefox)"},
+      {"browser":"edge","visitors":173,"fill":"var(--color-edge)"},
+      {"browser":"other","visitors":90,"fill":"var(--color-other)"}
+    ],
+    "bar-mixed": [
+      {"browser":"chrome","visitors":275,"fill":"var(--color-chrome)"},
+      {"browser":"safari","visitors":200,"fill":"var(--color-safari)"},
+      {"browser":"firefox","visitors":187,"fill":"var(--color-firefox)"},
+      {"browser":"edge","visitors":173,"fill":"var(--color-edge)"},
+      {"browser":"other","visitors":90,"fill":"var(--color-other)"}
+    ],
+    "bar-negative": [
+      {"month":"January","visitors":186},
+      {"month":"February","visitors":205},
+      {"month":"March","visitors":-207},
+      {"month":"April","visitors":173},
+      {"month":"May","visitors":-209},
+      {"month":"June","visitors":214}
+    ],
+    "pie-donut-text": [
+      {"browser":"chrome","visitors":275,"fill":"var(--color-chrome)"},
+      {"browser":"safari","visitors":200,"fill":"var(--color-safari)"},
+      {"browser":"firefox","visitors":287,"fill":"var(--color-firefox)"},
+      {"browser":"edge","visitors":173,"fill":"var(--color-edge)"},
+      {"browser":"other","visitors":190,"fill":"var(--color-other)"}
+    ],
+    "pie-interactive": [
+      {"month":"january","desktop":186,"fill":"var(--color-january)"},
+      {"month":"february","desktop":305,"fill":"var(--color-february)"},
+      {"month":"march","desktop":237,"fill":"var(--color-march)"},
+      {"month":"april","desktop":173,"fill":"var(--color-april)"},
+      {"month":"may","desktop":209,"fill":"var(--color-may)"}
+    ],
+    "pie-stacked": [
+      {"month":"january","desktop":186,"fill":"var(--color-january)","mobile":80},
+      {"month":"february","desktop":305,"fill":"var(--color-february)","mobile":200},
+      {"month":"march","desktop":237,"fill":"var(--color-march)","mobile":120},
+      {"month":"april","desktop":173,"fill":"var(--color-april)","mobile":190},
+      {"month":"may","desktop":209,"fill":"var(--color-may)","mobile":130}
+    ],
+    "radar-default": [
+      {"month":"January","desktop":186},
+      {"month":"February","desktop":305},
+      {"month":"March","desktop":237},
+      {"month":"April","desktop":273},
+      {"month":"May","desktop":209},
+      {"month":"June","desktop":214}
+    ],
+    "radar-grid-circle-fill": [
+      {"month":"January","desktop":186},
+      {"month":"February","desktop":285},
+      {"month":"March","desktop":237},
+      {"month":"April","desktop":203},
+      {"month":"May","desktop":209},
+      {"month":"June","desktop":264}
+    ],
+    "radar-grid-circle-no-lines": [
+      {"month":"January","desktop":186},
+      {"month":"February","desktop":305},
+      {"month":"March","desktop":237},
+      {"month":"April","desktop":203},
+      {"month":"May","desktop":209},
+      {"month":"June","desktop":214}
+    ],
+    "radar-lines-only": [
+      {"month":"January","desktop":186,"mobile":160},
+      {"month":"February","desktop":185,"mobile":170},
+      {"month":"March","desktop":207,"mobile":180},
+      {"month":"April","desktop":173,"mobile":160},
+      {"month":"May","desktop":160,"mobile":190},
+      {"month":"June","desktop":174,"mobile":204}
+    ],
+    "radial-shape": [
+      {"browser":"safari","visitors":1260,"fill":"var(--color-safari)"}
+    ],
+    "radial-stacked": [
+      {"month":"january","mobile":570,"desktop":1260}
+    ],
+    "radial-text": [
+      {"browser":"safari","visitors":200,"fill":"var(--color-safari)"}
+    ],
+    "tooltip-advanced": [
+      {"date":"2024-07-15","running":450,"swimming":300},
+      {"date":"2024-07-16","running":380,"swimming":420},
+      {"date":"2024-07-17","running":520,"swimming":120},
+      {"date":"2024-07-18","running":140,"swimming":550},
+      {"date":"2024-07-19","running":600,"swimming":350},
+      {"date":"2024-07-20","running":480,"swimming":400}
+    ]
+  },
+  "cards": {
+    "chart-area-axes": {"title":"Area Chart - Axes","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"An area chart with axes"},
+    "chart-area-default": {"title":"Area Chart","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A simple area chart"},
+    "chart-area-gradient": {"title":"Area Chart - Gradient","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"An area chart with gradient fill"},
+    "chart-area-icons": {"title":"Area Chart - Icons","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"legend":true,"footer":"January - June 2024","data":"area-axes","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)","icon":"TrendingUp"},"desktop":{"label":"Desktop","color":"var(--chart-1)","icon":"TrendingDown"}},"description":"An area chart with icons"},
+    "chart-area-interactive": {"title":"Area Chart - Interactive","subtitle":"Showing total visitors for the last 3 months","tooltip":true,"legend":true,"data":"daily","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"An interactive area chart"},
+    "chart-area-legend": {"title":"Area Chart - Legend","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"legend":true,"footer":"January - June 2024","data":"area-axes","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"An area chart with a legend"},
+    "chart-area-linear": {"title":"Area Chart - Linear","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A linear area chart"},
+    "chart-area-stacked": {"title":"Area Chart - Stacked","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A stacked area chart"},
+    "chart-area-stacked-expand": {"title":"Area Chart - Stacked Expanded","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-stacked-expand","series":["other","mobile","desktop"],"config":{"other":{"label":"Other","color":"var(--chart-3)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A stacked area chart with expand stacking"},
+    "chart-area-step": {"title":"Area Chart - Step","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)","icon":"Activity"}},"description":"A step area chart"},
+    "chart-bar-active": {"title":"Bar Chart - Active","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-active","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A bar chart with an active bar"},
+    "chart-bar-default": {"title":"Bar Chart","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A bar chart"},
+    "chart-bar-horizontal": {"title":"Bar Chart - Horizontal","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A horizontal bar chart"},
+    "chart-bar-interactive": {"title":"Bar Chart - Interactive","subtitle":"Showing total visitors for the last 3 months","tooltip":true,"data":"daily","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-2)"},"mobile":{"label":"Mobile","color":"var(--chart-1)"}},"description":"An interactive bar chart"},
+    "chart-bar-label": {"title":"Bar Chart - Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A bar chart with a label"},
+    "chart-bar-label-custom": {"title":"Bar Chart - Custom Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-2)"}},"description":"A bar chart with a custom label"},
+    "chart-bar-mixed": {"title":"Bar Chart - Mixed","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A mixed bar chart"},
+    "chart-bar-multiple": {"title":"Bar Chart - Multiple","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A multiple bar chart"},
+    "chart-bar-negative": {"title":"Bar Chart - Negative","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-negative","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A bar chart with negative values"},
+    "chart-bar-stacked": {"title":"Bar Chart - Stacked + Legend","subtitle":"January - June 2024","tooltip":true,"legend":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-line-default": {"title":"Line Chart","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A line chart"},
+    "chart-line-dots": {"title":"Line Chart - Dots","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A line chart with dots"},
+    "chart-line-dots-colors": {"title":"Line Chart - Dots Colors","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors","color":"var(--chart-2)"}},"description":"A line chart with dots and colors"},
+    "chart-line-dots-custom": {"title":"Line Chart - Custom Dots","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A line chart with custom dots"},
+    "chart-line-interactive": {"title":"Line Chart - Interactive","subtitle":"Showing total visitors for the last 3 months","tooltip":true,"data":"daily","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"An interactive line chart"},
+    "chart-line-label": {"title":"Line Chart - Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A line chart with a label"},
+    "chart-line-label-custom": {"title":"Line Chart - Custom Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors","color":"var(--chart-2)"}},"description":"A line chart with a custom label"},
+    "chart-line-linear": {"title":"Line Chart - Linear","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A linear line chart"},
+    "chart-line-multiple": {"title":"Line Chart - Multiple","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A multiple line chart"},
+    "chart-line-step": {"title":"Line Chart - Step","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"area-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A line chart with step"},
+    "chart-pie-donut": {"title":"Pie Chart - Donut","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A donut chart"},
+    "chart-pie-donut-active": {"title":"Pie Chart - Donut Active","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A donut chart with an active sector"},
+    "chart-pie-donut-text": {"title":"Pie Chart - Donut with Text","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"pie-donut-text","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A donut chart with text"},
+    "chart-pie-interactive": {"title":"Pie Chart - Interactive","subtitle":"January - June 2024","tooltip":true,"data":"pie-interactive","series":["desktop"],"config":{"desktop":{"label":"Desktop"}},"description":"An interactive pie chart"},
+    "chart-pie-label": {"title":"Pie Chart - Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A pie chart with a label"},
+    "chart-pie-label-custom": {"title":"Pie Chart - Custom Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A pie chart with a custom label"},
+    "chart-pie-label-list": {"title":"Pie Chart - Label List","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A pie chart with a label list"},
+    "chart-pie-legend": {"title":"Pie Chart - Legend","subtitle":"January - June 2024","legend":true,"data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A pie chart with a legend"},
+    "chart-pie-separator-none": {"title":"Pie Chart - Separator None","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A pie chart with no separator"},
+    "chart-pie-simple": {"title":"Pie Chart","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A simple pie chart"},
+    "chart-pie-stacked": {"title":"Pie Chart - Stacked","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"pie-stacked","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop"},"mobile":{"label":"Mobile"}},"description":"A pie chart with stacked sections"},
+    "chart-radar-default": {"title":"Radar Chart","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart"},
+    "chart-radar-dots": {"title":"Radar Chart - Dots","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with dots"},
+    "chart-radar-grid-circle": {"title":"Radar Chart - Grid Circle","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with a grid and circle"},
+    "chart-radar-grid-circle-fill": {"title":"Radar Chart - Grid Circle Filled","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-grid-circle-fill","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with a grid and circle fill"},
+    "chart-radar-grid-circle-no-lines": {"title":"Radar Chart - Grid Circle - No lines","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-grid-circle-no-lines","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with a grid and circle fill"},
+    "chart-radar-grid-custom": {"title":"Radar Chart - Grid Custom","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with a custom grid"},
+    "chart-radar-grid-fill": {"title":"Radar Chart - Grid Filled","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-grid-circle-fill","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with a grid filled"},
+    "chart-radar-grid-none": {"title":"Radar Chart - Grid None","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-default","series":["desktop"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radar chart with no grid"},
+    "chart-radar-icons": {"title":"Radar Chart - Icons","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"legend":true,"footer":"January - June 2024","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)","icon":"ArrowDownFromLine"},"mobile":{"label":"Mobile","color":"var(--chart-2)","icon":"ArrowUpFromLine"}},"description":"A radar chart with icons"},
+    "chart-radar-label-custom": {"title":"Radar Chart - Custom Label","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A radar chart with a custom label"},
+    "chart-radar-legend": {"title":"Radar Chart - Legend","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"legend":true,"footer":"January - June 2024","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A radar chart with a legend"},
+    "chart-radar-lines-only": {"title":"Radar Chart - Lines Only","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"radar-lines-only","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A radar chart with lines only"},
+    "chart-radar-multiple": {"title":"Radar Chart - Multiple","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A radar chart with multiple data"},
+    "chart-radar-radius": {"title":"Radar Chart - Radius Axis","subtitle":"Showing total visitors for the last 6 months","tooltip":true,"footer":"January - June 2024","data":"area-axes","series":["desktop","mobile"],"config":{"desktop":{"label":"Desktop","color":"var(--chart-1)"},"mobile":{"label":"Mobile","color":"var(--chart-2)"}},"description":"A radar chart with a radius axis"},
+    "chart-radial-grid": {"title":"Radial Chart - Grid","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A radial chart with a grid"},
+    "chart-radial-label": {"title":"Radial Chart - Label","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A radial chart with a label"},
+    "chart-radial-shape": {"title":"Radial Chart - Shape","subtitle":"January - June 2024","footer":"Showing total visitors for the last 6 months","data":"radial-shape","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A radial chart with a custom shape"},
+    "chart-radial-simple": {"title":"Radial Chart","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"bar-mixed","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A radial chart"},
+    "chart-radial-stacked": {"title":"Radial Chart - Stacked","subtitle":"January - June 2024","tooltip":true,"footer":"Showing total visitors for the last 6 months","data":"radial-stacked","series":["mobile","desktop"],"config":{"mobile":{"label":"Mobile","color":"var(--chart-2)"},"desktop":{"label":"Desktop","color":"var(--chart-1)"}},"description":"A radial chart with stacked sections"},
+    "chart-radial-text": {"title":"Radial Chart - Text","subtitle":"January - June 2024","footer":"Showing total visitors for the last 6 months","data":"radial-text","series":["visitors"],"config":{"visitors":{"label":"Visitors"}},"description":"A radial chart with text"},
+    "chart-tooltip-advanced": {"title":"Tooltip - Advanced","subtitle":"Tooltip with custom formatter and total.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-default": {"title":"Tooltip - Default","subtitle":"Default tooltip with ChartTooltipContent.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-formatter": {"title":"Tooltip - Formatter","subtitle":"Tooltip with custom formatter.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-icons": {"title":"Tooltip - Icons","subtitle":"Tooltip with icons.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)","icon":"Footprints"},"swimming":{"label":"Swimming","color":"var(--chart-2)","icon":"Waves"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-indicator-line": {"title":"Tooltip - Line Indicator","subtitle":"Tooltip with line indicator.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-indicator-none": {"title":"Tooltip - No Indicator","subtitle":"Tooltip with no indicator.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-label-custom": {"title":"Tooltip - Custom label","subtitle":"Tooltip with custom label from chartConfig.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-label-formatter": {"title":"Tooltip - Label Formatter","subtitle":"Tooltip with label formatter.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"},
+    "chart-tooltip-label-none": {"title":"Tooltip - No Label","subtitle":"Tooltip with no label.","tooltip":true,"data":"tooltip-advanced","series":["running","swimming"],"config":{"running":{"label":"Running","color":"var(--chart-1)"},"swimming":{"label":"Swimming","color":"var(--chart-2)"}},"description":"A stacked bar chart with a legend"}
+  }
+}

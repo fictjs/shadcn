@@ -800,421 +800,421 @@
     "name": "chart-area-axes",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-axes"
+    "description": "An area chart with axes"
   },
   {
     "name": "chart-area-default",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-default"
+    "description": "A simple area chart"
   },
   {
     "name": "chart-area-gradient",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-gradient"
+    "description": "An area chart with gradient fill"
   },
   {
     "name": "chart-area-icons",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-icons"
+    "description": "An area chart with icons"
   },
   {
     "name": "chart-area-interactive",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-interactive"
+    "description": "An interactive area chart"
   },
   {
     "name": "chart-area-legend",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-legend"
+    "description": "An area chart with a legend"
   },
   {
     "name": "chart-area-linear",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-linear"
+    "description": "A linear area chart"
   },
   {
     "name": "chart-area-stacked",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-stacked"
+    "description": "A stacked area chart"
   },
   {
     "name": "chart-area-stacked-expand",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-stacked-expand"
+    "description": "A stacked area chart with expand stacking"
   },
   {
     "name": "chart-area-step",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-area-step"
+    "description": "A step area chart"
   },
   {
     "name": "chart-bar-active",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-active"
+    "description": "A bar chart with an active bar"
   },
   {
     "name": "chart-bar-default",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-default"
+    "description": "A bar chart"
   },
   {
     "name": "chart-bar-horizontal",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-horizontal"
+    "description": "A horizontal bar chart"
   },
   {
     "name": "chart-bar-interactive",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-interactive"
+    "description": "An interactive bar chart"
   },
   {
     "name": "chart-bar-label",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-label"
+    "description": "A bar chart with a label"
   },
   {
     "name": "chart-bar-label-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-label-custom"
+    "description": "A bar chart with a custom label"
   },
   {
     "name": "chart-bar-mixed",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-mixed"
+    "description": "A mixed bar chart"
   },
   {
     "name": "chart-bar-multiple",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-multiple"
+    "description": "A multiple bar chart"
   },
   {
     "name": "chart-bar-negative",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-negative"
+    "description": "A bar chart with negative values"
   },
   {
     "name": "chart-bar-stacked",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-bar-stacked"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-line-default",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-default"
+    "description": "A line chart"
   },
   {
     "name": "chart-line-dots",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-dots"
+    "description": "A line chart with dots"
   },
   {
     "name": "chart-line-dots-colors",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-dots-colors"
+    "description": "A line chart with dots and colors"
   },
   {
     "name": "chart-line-dots-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-dots-custom"
+    "description": "A line chart with custom dots"
   },
   {
     "name": "chart-line-interactive",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-interactive"
+    "description": "An interactive line chart"
   },
   {
     "name": "chart-line-label",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-label"
+    "description": "A line chart with a label"
   },
   {
     "name": "chart-line-label-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-label-custom"
+    "description": "A line chart with a custom label"
   },
   {
     "name": "chart-line-linear",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-linear"
+    "description": "A linear line chart"
   },
   {
     "name": "chart-line-multiple",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-multiple"
+    "description": "A multiple line chart"
   },
   {
     "name": "chart-line-step",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-line-step"
+    "description": "A line chart with step"
   },
   {
     "name": "chart-pie-donut",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-donut"
+    "description": "A donut chart"
   },
   {
     "name": "chart-pie-donut-active",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-donut-active"
+    "description": "A donut chart with an active sector"
   },
   {
     "name": "chart-pie-donut-text",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-donut-text"
+    "description": "A donut chart with text"
   },
   {
     "name": "chart-pie-interactive",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-interactive"
+    "description": "An interactive pie chart"
   },
   {
     "name": "chart-pie-label",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-label"
+    "description": "A pie chart with a label"
   },
   {
     "name": "chart-pie-label-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-label-custom"
+    "description": "A pie chart with a custom label"
   },
   {
     "name": "chart-pie-label-list",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-label-list"
+    "description": "A pie chart with a label list"
   },
   {
     "name": "chart-pie-legend",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-legend"
+    "description": "A pie chart with a legend"
   },
   {
     "name": "chart-pie-separator-none",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-separator-none"
+    "description": "A pie chart with no separator"
   },
   {
     "name": "chart-pie-simple",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-simple"
+    "description": "A simple pie chart"
   },
   {
     "name": "chart-pie-stacked",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-pie-stacked"
+    "description": "A pie chart with stacked sections"
   },
   {
     "name": "chart-radar-default",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-default"
+    "description": "A radar chart"
   },
   {
     "name": "chart-radar-dots",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-dots"
+    "description": "A radar chart with dots"
   },
   {
     "name": "chart-radar-grid-circle",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-circle"
+    "description": "A radar chart with a grid and circle"
   },
   {
     "name": "chart-radar-grid-circle-fill",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-circle-fill"
+    "description": "A radar chart with a grid and circle fill"
   },
   {
     "name": "chart-radar-grid-circle-no-lines",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-circle-no-lines"
+    "description": "A radar chart with a grid and circle fill"
   },
   {
     "name": "chart-radar-grid-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-custom"
+    "description": "A radar chart with a custom grid"
   },
   {
     "name": "chart-radar-grid-fill",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-fill"
+    "description": "A radar chart with a grid filled"
   },
   {
     "name": "chart-radar-grid-none",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-grid-none"
+    "description": "A radar chart with no grid"
   },
   {
     "name": "chart-radar-icons",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-icons"
+    "description": "A radar chart with icons"
   },
   {
     "name": "chart-radar-label-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-label-custom"
+    "description": "A radar chart with a custom label"
   },
   {
     "name": "chart-radar-legend",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-legend"
+    "description": "A radar chart with a legend"
   },
   {
     "name": "chart-radar-lines-only",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-lines-only"
+    "description": "A radar chart with lines only"
   },
   {
     "name": "chart-radar-multiple",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-multiple"
+    "description": "A radar chart with multiple data"
   },
   {
     "name": "chart-radar-radius",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radar-radius"
+    "description": "A radar chart with a radius axis"
   },
   {
     "name": "chart-radial-grid",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-grid"
+    "description": "A radial chart with a grid"
   },
   {
     "name": "chart-radial-label",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-label"
+    "description": "A radial chart with a label"
   },
   {
     "name": "chart-radial-shape",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-shape"
+    "description": "A radial chart with a custom shape"
   },
   {
     "name": "chart-radial-simple",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-simple"
+    "description": "A radial chart"
   },
   {
     "name": "chart-radial-stacked",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-stacked"
+    "description": "A radial chart with stacked sections"
   },
   {
     "name": "chart-radial-text",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-radial-text"
+    "description": "A radial chart with text"
   },
   {
     "name": "chart-tooltip-advanced",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-advanced"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-default",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-default"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-formatter",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-formatter"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-icons",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-icons"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-indicator-line",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-indicator-line"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-indicator-none",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-indicator-none"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-label-custom",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-label-custom"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-label-formatter",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-label-formatter"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "chart-tooltip-label-none",
     "type": "block",
     "version": "0.7.0",
-    "description": "Expanded chart block template for chart-tooltip-label-none"
+    "description": "A stacked bar chart with a legend"
   },
   {
     "name": "dashboard-01",

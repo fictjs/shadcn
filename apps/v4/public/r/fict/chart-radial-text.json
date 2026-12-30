@@ -2,7 +2,7 @@
   "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
   "name": "chart-radial-text",
   "type": "registry:block",
-  "description": "Expanded chart block template for chart-radial-text",
+  "description": "A radial chart with text",
   "dependencies": [],
   "registryDependencies": [
     "card",
@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "src/components/blocks/chart-radial-text.tsx",
-      "content": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\nimport { ChartContainer, ChartPlot, type ChartConfig } from '@/components/ui/chart'\n\nconst data = [\n  { label: 'Chrome', desktop: 275, mobile: 140, fill: 'var(--chart-1)' },\n  { label: 'Safari', desktop: 200, mobile: 165, fill: 'var(--chart-2)' },\n  { label: 'Firefox', desktop: 187, mobile: 72, fill: 'var(--chart-3)' },\n  { label: 'Edge', desktop: 173, mobile: 91, fill: 'var(--chart-4)' },\n  { label: 'Other', desktop: 90, mobile: 53, fill: 'var(--chart-5)' },\n]\nconst config = {\n  desktop: { label: 'Visitors', color: 'var(--chart-1)' },\n} satisfies ChartConfig\n\nconst total = String(data.reduce((sum, row) => sum + row.desktop, 0))\n\nexport function ChartRadialTextBlock() {\n  return (\n    <Card class=\"w-full\">\n      <CardHeader>\n        <CardTitle>Radial Chart Text</CardTitle>\n        <CardDescription>Visitors by browser · January – June</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <ChartContainer config={config} class=\"border-0 p-0\">\n          <ChartPlot type=\"radial\" label=\"Radial Chart Text\" data={data} innerRadius={62} centerText={total} centerLabel=\"Visitors\" tooltip />\n        </ChartContainer>\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "content": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'\nimport { ChartContainer, ChartPlot, type ChartConfig } from '@/components/ui/chart'\n\nconst data = [\n  { label: 'Chrome', desktop: 275, mobile: 140, fill: 'var(--chart-1)' },\n  { label: 'Safari', desktop: 200, mobile: 165, fill: 'var(--chart-2)' },\n  { label: 'Firefox', desktop: 187, mobile: 72, fill: 'var(--chart-3)' },\n  { label: 'Edge', desktop: 173, mobile: 91, fill: 'var(--chart-4)' },\n  { label: 'Other', desktop: 90, mobile: 53, fill: 'var(--chart-5)' },\n]\nconst config = {\n  desktop: { label: 'Visitors', color: 'var(--chart-1)' },\n} satisfies ChartConfig\n\nconst total = String(data.reduce((sum, row) => sum + row.desktop, 0))\n\nexport function ChartRadialTextBlock() {\n  return (\n    <Card class=\"w-full\">\n      <CardHeader>\n        <CardTitle>Radial Chart - Text</CardTitle>\n        <CardDescription>January - June 2024</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <ChartContainer config={config} class=\"border-0 p-0\">\n          <ChartPlot type=\"radial\" label=\"Radial Chart - Text\" data={data} innerRadius={62} centerText={total} centerLabel=\"Visitors\" tooltip />\n        </ChartContainer>\n      </CardContent>\n    </Card>\n  )\n}\n",
       "type": "registry:component"
     }
   ]

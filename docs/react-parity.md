@@ -12,7 +12,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 98 documentation topics | Component, AI Elements, form, helper, React package and utility guides, grouped by section across bases. The tests resolve Fict aliases and check the guide navigation and preview catalog. |
 | 72 modules | 436 named exports, including types, and 405 `data-slot` names |
 | 931 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix, Base, Aria, UI SDK and New York v4 blocks, charts, examples and featured applications, including RTL imports |
-| 65 blocks and 70 charts | Current and legacy names, chart families and the cards in three preview layouts |
+| 65 blocks and 70 charts | Current and legacy names, chart titles, descriptions and the cards in three preview layouts |
 | 752 distinct examples | Installable manifests for the union of the source and documentation example directories |
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
 | 16 landing page cards | The Cards link on the Fict home page opens `/examples/cards`. It shares the installed `preview-02` cards and message scroller demo. Narrow layouts keep all the cards available. |
@@ -72,7 +72,7 @@ Use a clean, trusted reference checkout. Install the [website dependencies](../a
 ```bash
 UI=/path/to/shadcn-ui/ui
 git -C "$UI" rev-parse HEAD
-for part in registry presets typeset icons styles themes
+for part in registry presets typeset icons styles themes charts
 do
   node "scripts/snapshot-react-$part.mjs" "$UI" || exit 1
 done

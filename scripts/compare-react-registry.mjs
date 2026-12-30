@@ -57,6 +57,22 @@ for (const [id, names] of Object.entries(reference.slots)) {
   for (const name of names) if (!slots.get(id)?.has(name)) missing.push(`Missing slot ${id}[data-slot=${name}]`)
 }
 for (const name of [...reference.blocks, ...reference.legacyBlocks, ...reference.charts]) if (!blocks.has(name)) missing.push(`Missing block ${name}`)
+const { cards } = JSON.parse(readFileSync(new URL('../src/registry/builtin/chart-content.json', import.meta.url), 'utf8'))
+for (const name of reference.charts) {
+  const source = new URL(`../apps/v4/public/r/fict/${name}.json`, import.meta.url)
+  const card = cards[name]
+  if (!existsSync(source) || !card) {
+    missing.push(`Missing chart recipe ${name}`)
+    continue
+  }
+  const item = JSON.parse(readFileSync(source, 'utf8'))
+  const content = item.files?.find(file => file.path.endsWith('/' + name + '.tsx'))?.content
+  if (item.name !== name || item.type !== 'registry:block' || item.description !== card.description ||
+      !content?.includes(`<CardTitle>${card.title}</CardTitle>`) ||
+      !content.includes(`<CardDescription>${card.subtitle}</CardDescription>`)) {
+    missing.push(`Chart card differs for ${name}`)
+  }
+}
 const home = new URL('../apps/v4/preview/scaffold/src/home-cards.tsx', import.meta.url)
 const homeTags = jsxTags(home.pathname, readFileSync(home, 'utf8'))
 for (const name of reference.homeCards) {

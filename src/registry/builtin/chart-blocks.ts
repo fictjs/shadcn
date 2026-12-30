@@ -1,5 +1,6 @@
 import { visitorChartData } from '../../../templates/blocks/dashboard-01-data'
 import type { TemplateContext } from '../types'
+import { cards } from './chart-content.json'
 
 // Each installed block is a standalone example. Keep unused variants, imports,
 // data and controls out of the generated consumer code.
@@ -140,10 +141,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   const dual = hint || icons || variant.startsWith('stacked') || ['multiple', 'legend', 'lines-only'].includes(variant) && !donuts || byDevice || byPeriod
   const legend = !hint && (icons || ['legend', 'stacked', 'stacked-expand'].includes(variant) || byPeriod)
   const data = byPeriod || byDevice ? daily(byDevice) : variant === 'negative' ? signed : byBrowser ? browsers : monthly
-  const description = byPeriod || byDevice ? 'Showing total visitors for the last 3 months'
-    : (byBrowser ? 'Visitors by browser' : 'Monthly visitors') + ' · January – June'
-  const title = byPeriod || byDevice ? kind[0].toUpperCase() + kind.slice(1) + ' Chart - Interactive' : [kind, 'chart', ...parts].filter(word => word !== 'default' && !(word === 'chart' && hint))
-    .map(word => word[0].toUpperCase() + word.slice(1)).join(' ')
+  const { title, subtitle } = cards[name as keyof typeof cards]
   const { input, state } = interactive ? controls(kind) : { input: '', state: '' }
   const helpers = []
   const imports = ['ChartContainer', 'ChartPlot', 'type ChartConfig']
@@ -185,7 +183,7 @@ ${state}  return (
     <Card class="w-full">
       <CardHeader>
         <CardTitle>${title}</CardTitle>
-        <CardDescription>${description}</CardDescription>${input}
+        <CardDescription>${subtitle}</CardDescription>${input}
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} class="border-0 p-0">
