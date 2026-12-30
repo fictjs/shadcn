@@ -9,6 +9,7 @@ import { RadioGroup } from '@/components/ui/radio-group'
 import { Toggle } from '@/components/ui/toggle'
 import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
+import { Calendar, RangeCalendar } from '@/components/ui/calendar'
 import { DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog'
 import { AlertDialogAction, AlertDialogContent } from '@/components/ui/alert-dialog'
 import { SheetContent, SheetDescription } from '@/components/ui/sheet'
@@ -153,3 +154,11 @@ export const invalidAlign = <ContextMenuContent align="left" />
 export const invalidOffset = <DropdownMenuContent sideOffset="1rem" />
 // @ts-expect-error the escape callback receives a keyboard event
 export const invalidMenuEscape = <MenubarSubContent onEscapeKeyDown={(event: MouseEvent) => event.button} />
+
+export const singleDay = <Calendar onChange={date => date?.getMonth()} />
+export const manyDays = <Calendar selectionMode="multiple" onChange={dates => dates.map(date => date.getDate())} />
+export const rangeDays = <RangeCalendar onChange={range => range.from?.getDate()} />
+// @ts-expect-error single and multiple selections cannot be mixed
+export const mixedCalendar = <Calendar mode="single" selectionMode="multiple" />
+// @ts-expect-error multiple selection requires an array
+export const scalarCalendar = <Calendar selectionMode="multiple" value={new Date()} />

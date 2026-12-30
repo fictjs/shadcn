@@ -131,3 +131,4 @@ export default function CalendarExample() {
 - `mode` accepts `single`, `multiple` and `range`. Use `defaultSelected` for an initial selection or pass `selected` and `onSelect` for controlled state.
 - `month` and `onMonthChange` control navigation separately. Set `startMonth` and `endMonth` to limit the available months.
 - Use `disabled` for unselectable days and `hidden` for dates to omit from the grid.
+- `selectionMode="multiple"` is equivalent to `mode="multiple"`. With `value` and `onChange`, single dates clear to `null` and multiple selections clear to an empty array. `onValueChange` takes precedence if both callbacks are given.

@@ -71,6 +71,9 @@ describe('calendar selection rules', () => {
     expect(selectDay(initial, c, { mode: 'multiple', disabled: [c] })).toBe(initial)
     expect(selectDay(initial, a, { mode: 'multiple', min: 2 })).toBe(initial)
     expect(selectDay(initial, a, { mode: 'multiple' })).toEqual([b])
+    expect(selectDay(initial, a, { selectionMode: 'multiple' })).toEqual([b])
+    expect(selectDay(initial, c, { selectionMode: 'multiple', max: 2 })).toBe(initial)
+    expect(selectDay(initial, a, { mode: 'single', selectionMode: 'multiple' })).toEqual(a)
     expect(initial).toEqual([a, b])
   })
 

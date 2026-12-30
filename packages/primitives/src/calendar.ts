@@ -12,6 +12,7 @@ export type DateMatchers = DateMatcher | readonly DateMatcher[]
 
 export interface SelectionRules {
   mode?: CalendarMode
+  selectionMode?: 'single' | 'multiple'
   min?: number
   max?: number
   required?: boolean
@@ -101,7 +102,7 @@ export function selectDay(current: CalendarSelection, day: Date, options: Select
   const min = Math.max(options.min ?? 0, 0)
   const max = options.max && options.max > 0 ? options.max : Infinity
 
-  if (options.mode === 'multiple') {
+  if ((options.mode ?? options.selectionMode) === 'multiple') {
     const dates = Array.isArray(current) ? current : []
     if (dates.some(date => sameDay(date, next))) {
       if (dates.length <= min || (dates.length === 1 && options.required)) return current

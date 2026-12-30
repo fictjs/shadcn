@@ -29,7 +29,7 @@ type PickerOptions<T> = {
   'aria-label'?: string
   'aria-invalid'?: JSX.IntrinsicElements['button']['aria-invalid']
   'aria-describedby'?: string
-  calendarProps?: Omit<CalendarProps, 'mode' | 'value' | 'defaultValue' | 'onValueChange' | 'onSelect' | 'selected' | 'defaultSelected'>
+  calendarProps?: Omit<CalendarProps, 'mode' | 'selectionMode' | 'value' | 'defaultValue' | 'onValueChange' | 'onChange' | 'onSelect' | 'selected' | 'defaultSelected'>
 }
 
 export type DatePickerProps = PickerOptions<Date> & { mode?: 'single' }

@@ -1,0 +1,25 @@
+import { expect } from '@playwright/test'
+
+export async function checkCalendarSelection(page, mount, example) {
+  await mount(example)
+  const cell = (id, iso) => page.locator('#' + id + ' [data-date="' + iso + '"]:not([data-outside-month])')
+  await cell('single', '2024-02-14').click()
+  await expect(page.locator('#one')).toHaveText('clear')
+  await cell('single', '2024-02-29').click()
+  await expect(page.locator('#one')).toHaveText('29')
+  await expect(page.locator('#many [role=grid]')).toHaveAttribute('aria-multiselectable', 'true')
+  for (const date of [12, 13, 14]) await cell('many', '2024-02-' + date).click()
+  await expect(page.locator('#dates')).toHaveText('12,13')
+  await cell('many', '2024-02-12').press('Enter')
+  await expect(page.locator('#dates')).toHaveText('13')
+  await cell('many', '2024-02-13').press('Space')
+  await expect(page.locator('#dates')).toBeEmpty()
+  await cell('span', '2024-03-01').click()
+  await cell('span', '2024-02-28').click()
+  await expect(page.locator('#range')).toHaveText('28 - 1')
+  await expect(cell('span', '2024-02-29')).toHaveAttribute('data-range-middle', 'true')
+  await cell('controlled', '2024-02-11').click()
+  await expect(page.locator('#events')).toHaveText('1 / 0')
+  await expect(cell('controlled', '2024-02-11')).toHaveAttribute('aria-selected', 'false')
+  await expect(page.locator('[selectionmode]')).toHaveCount(0)
+}

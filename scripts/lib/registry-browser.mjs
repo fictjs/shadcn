@@ -25,6 +25,7 @@ import { checkDialogOptions } from './dialog-options-browser.mjs'
 import { checkOverlayDirection } from './overlay-direction-browser.mjs'
 import { checkTriggerDialog } from './trigger-dialog-browser.mjs'
 import { checkTriggerPanels } from './trigger-panels-browser.mjs'
+import { checkCalendarSelection } from './calendar-selection-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -246,6 +247,7 @@ export async function checkBrowserExamples(url, names) {
     await checkOverlayDirection(page, mount, 'registry-overlay-direction')
     await checkTriggerDialog(page, mount, 'registry-trigger-dialog')
     await checkTriggerPanels(page, mount, 'registry-trigger-panels')
+    await checkCalendarSelection(page, mount, 'registry-calendar-selection')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')

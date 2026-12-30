@@ -37,7 +37,7 @@ export type CalendarDayProps = Omit<ButtonProps, 'day' | 'onSelect'> & {
 }
 
 type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' | 'autoFocus' | 'value'> &
-  Omit<SelectionRules, 'mode'> & {
+  Omit<SelectionRules, 'mode' | 'selectionMode'> & {
     buttonVariant?: CalendarButtonProps['variant']
     weekdayFormat?: 'narrow' | 'short' | 'long'
     month?: MaybeAccessor<DateLike>
@@ -81,18 +81,23 @@ type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' |
     }
   }
 
-type SelectionProps<T, Input = T | undefined> = {
+type SelectionProps<T, Input = T | undefined, Change = T | null> = {
   selected?: MaybeAccessor<Input>
   defaultSelected?: Input
   onSelect?: (value: T | undefined, day: Date, modifiers: CalendarDayModifiers, event: MouseEvent) => void
   value?: MaybeAccessor<Input>
   defaultValue?: Input
   onValueChange?: (value: T | null) => void
+  onChange?: (value: Change) => void
 }
-export type RangeCalendarProps = CommonProps & SelectionProps<CalendarDateRange>
-export type CalendarProps = (CommonProps & { mode?: 'single' } & SelectionProps<Date, DateLike>)
-  | (RangeCalendarProps & { mode: 'range' })
-  | (CommonProps & { mode: 'multiple' } & SelectionProps<Date[], readonly Date[] | undefined>)
+export type RangeCalendarProps = CommonProps & SelectionProps<CalendarDateRange, CalendarDateRange | undefined | null, CalendarDateRange>
+type MultipleCalendarProps = CommonProps & SelectionProps<Date[], readonly Date[] | undefined, Date[]> & (
+  | { mode: 'multiple'; selectionMode?: 'multiple' }
+  | { mode?: 'multiple'; selectionMode: 'multiple' }
+)
+export type CalendarProps = (CommonProps & { mode?: 'single'; selectionMode?: 'single' } & SelectionProps<Date, DateLike>)
+  | (RangeCalendarProps & { mode: 'range'; selectionMode?: never })
+  | MultipleCalendarProps
 
 type CalendarGridProps = GenericProps & {
   showOutsideDays?: MaybeAccessor<boolean>
@@ -184,15 +189,18 @@ function createCalendarScope(props: CalendarProps) {
     if (props.mode === 'range') {
       const range = next as CalendarDateRange | undefined
       props.onSelect?.(range, day, modifiers, event)
-      props.onValueChange?.(range ?? null)
-    } else if (props.mode === 'multiple') {
+      if (props.onValueChange) props.onValueChange(range ?? null)
+      else if (range) props.onChange?.(range)
+    } else if (props.mode === 'multiple' || props.selectionMode === 'multiple') {
       const dates = next as Date[] | undefined
       props.onSelect?.(dates, day, modifiers, event)
-      props.onValueChange?.(dates ?? null)
+      if (props.onValueChange) props.onValueChange(dates ?? null)
+      else props.onChange?.(dates ?? [])
     } else {
       const date = next as Date | undefined
       props.onSelect?.(date, day, modifiers, event)
-      props.onValueChange?.(date ?? null)
+      const notify = props.onValueChange ?? props.onChange
+      notify?.(date ?? null)
     }
     reveal(day)
   }
@@ -243,7 +251,7 @@ export function RangeCalendar(props: RangeCalendarProps) {
 export function Calendar(props: CalendarProps) {
   const context = untrack(() => createCalendarScope(props))
   const {
-    class: classProp, className = classProp, children, mode, value, defaultValue, onValueChange, selected, defaultSelected, onSelect, month, defaultMonth,
+    class: classProp, className = classProp, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
@@ -508,7 +516,7 @@ export function CalendarGrid(props: CalendarGridProps) {
     )
   }
   return (
-    <div role="grid" data-slot="calendar-grid" aria-multiselectable={context.props.mode === 'range' || context.props.mode === 'multiple'}
+    <div role="grid" data-slot="calendar-grid" aria-multiselectable={context.props.mode === 'range' || context.props.mode === 'multiple' || context.props.selectionMode === 'multiple'}
       class={cn('grid gap-1', context.props.classNames?.month_grid, className)} {...rest}>
       {renderGrid()}
     </div>
