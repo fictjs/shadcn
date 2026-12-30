@@ -1,11 +1,14 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { once } from 'node:events'
+import { createServer } from 'node:http'
+import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   parseRegistryName, registryConfigSchema, resolveRegistryRequest,
 } from '../packages/registry/src'
-import { loadConfig, runInfo } from '../src'
+import { loadConfig, runAdd, runApply, runDiff, runInfo, runListFromRegistry, runRemove, runSearchFromRegistry, runUpdate, runView } from '../src'
 
 let cwd: string
 const read = (file: string) => readFile(path.join(cwd, file), 'utf8')
@@ -50,4 +53,76 @@ it('validates explicit registry templates without disclosing credentials', async
   }
   await put('fictcn.json', { registries: { '@fict': registries['@demo'] } })
   await expect(loadConfig(cwd)).rejects.toThrow('cannot override')
+})
+
+const manifest = (name: string, registryDependencies: string[] = [], edition = 1) => ({
+  name, type: 'registry:ui', registryDependencies,
+  files: [{ type: 'registry:ui', path: name + '.tsx', content: 'export const edition = ' + edition }],
+})
+
+it('resolves nested namespace and builtin items through view, install, diff, update and removal', async () => {
+  const url = pathToFileURL(cwd).href + '/{name}.json'
+  await put('fictcn.json', { registries: { '@shop': url, '@news': url } })
+  await put('order.json', manifest('order', ['@news/hero', 'button', 'total']))
+  await put('hero.json', manifest('hero', ['button']))
+  await put('total.json', manifest('total'))
+  await put('registry.json', { name: 'shop', items: [{ name: 'order', type: 'registry:ui' }] })
+  const items = ['@shop/order']
+  const news = '@news/hero'
+  expect(await runListFromRegistry({ cwd, registry: '@shop' })).toContain(items[0])
+  expect(await runSearchFromRegistry('order', { cwd, registry: '@shop' })).toContain(items[0])
+  expect((await runView({ cwd, registry: '@shop', items: ['order'] }))[0].name).toEqual(items[0])
+  const resolved = await runView({ cwd, items, dependencies: true })
+  expect(resolved.map(item => item.name)).toEqual(['button', news, '@shop/total', ...items])
+  const result = await runAdd({ cwd, components: [...items, 'badge'], skipInstall: true })
+  expect(result.added).toContain('badge')
+  expect(result.added).toContain(news)
+  expect(await read('src/components/ui/hero.tsx')).toContain('edition = 1')
+  expect(JSON.parse(await read('fictcn.lock.json')).components[news].source).toBe('@news')
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  await put('hero.json', manifest('hero', ['button'], 2))
+  expect((await runDiff({ cwd })).changed).toEqual([news])
+  await runUpdate({ cwd, skipInstall: true })
+  expect(await read('src/components/ui/hero.tsx')).toContain('edition = 2')
+  expect((await runRemove({ cwd, entries: items })).removed).toEqual(items)
+  await put('hero.json', manifest('hero', items))
+  await expect(runView({ cwd, items })).rejects.toThrow('Circular registry')
+  await expect(runView({ cwd, items: ['@missing/card'] })).rejects.toThrow('Unconfigured registry')
+  expect((await runView({ cwd, items: ['@shadcn/card'] }))[0].name).toBe('@shadcn/card')
+})
+
+it('keeps authenticated requests separate from the lock, errors, redirects and other clients', async () => {
+  const calls: string[] = []
+  const server = createServer((request, response) => {
+    calls.push(request.url! + ' ' + request.headers.authorization)
+    if (request.url!.startsWith('/to/')) {
+      response.writeHead(302, { Location: '/unsafe' })
+      return response.end()
+    }
+    response.end(JSON.stringify(manifest('news', [], request.url!.startsWith('/nova/') ? 2 : 1)))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error()
+    const base = 'http://127.0.0.1:' + address.port
+    const template = { url: base + '/{style}/{name}', headers: { authorization: 'Bearer A' }, params: { key: 'secret' } }
+    await put('fictcn.json', { registries: {
+      '@team': template, '@other': { ...template, headers: { authorization: 'Bearer B' } },
+      '@redirect': { ...template, url: base + '/to/{name}' },
+    } })
+    await runAdd({ cwd, components: ['@team/news'], skipInstall: true })
+    expect(await read('fictcn.lock.json')).not.toMatch(/Bearer|secret|127\.0\.0\.1/)
+    await runView({ cwd, items: ['@other/news'] })
+    expect(calls).toEqual(['/tailwind-css-vars/news?key=secret Bearer A', '/tailwind-css-vars/news?key=secret Bearer B'])
+    await expect(runView({ cwd, items: ['@redirect/news'] })).rejects.toThrow(/^Failed to load @redirect\/news \(network error\).$/)
+    expect(calls.length).toBe(3)
+    await runApply({ cwd, style: 'nova', skipInstall: true })
+    expect(await read('src/components/ui/news.tsx')).toContain('edition = 2')
+    expect((await runDiff({ cwd })).changed).toEqual([])
+  } finally {
+    server.close()
+    await once(server, 'close')
+  }
 })

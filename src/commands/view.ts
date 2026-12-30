@@ -15,11 +15,13 @@ export async function runView(options: ViewOptions) {
   const cwd = options.cwd ?? process.cwd()
   const project = await findProjectRoot(cwd).catch(() => cwd)
   const config = await loadConfig(project)
+  const source = options.registry ?? config.registry
+  const items = options.items.map(item => source.startsWith('@') && !item.startsWith('@') ? source + '/' + item : item)
   const registry = await loadRegistryDataset({
-    cwd: project, registry: options.registry ?? config.registry, requireFiles: true, names: options.items,
+    cwd: project, registry: source, config, requireFiles: true, names: items,
   })
-  const resolved = resolveTargetEntries(DEFAULT_LOCK, options.items, registry)
+  const resolved = resolveTargetEntries(DEFAULT_LOCK, items, registry)
   const targets = options.dependencies ? resolved
-    : [...new Set(options.items)].flatMap(name => resolved.filter(target => target.entry.name === name))
+    : [...new Set(items)].flatMap(name => resolved.filter(target => target.entry.name === name))
   return targets.map(({ entry }) => renderRegistryManifest(entry, config))
 }

@@ -36,7 +36,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
   const lock = await loadLock(projectRoot)
   const registry = await loadRegistryDataset({
     cwd: projectRoot,
-    registry: config.registry,
+    registry: config.registry, config,
     requireFiles: true,
     names: options.components?.length ? options.components : [
       ...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes),

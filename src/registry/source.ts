@@ -3,6 +3,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
+import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
+import type { FictcnConfig } from '../core/types'
+import { fetchNamespace, loadNamespacedEntries } from './namespaces'
 import { assertPackageSpec } from '../core/dependency'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
@@ -26,6 +29,7 @@ export interface RegistryCatalogRecord {
 export interface RegistrySourceOptions {
   cwd?: string
   registry?: string
+  config?: FictcnConfig
 }
 
 export interface RegistryDataset {
@@ -101,17 +105,37 @@ interface RegistryDatasetOptions extends RegistrySourceOptions {
 }
 
 export async function loadRegistryDataset(options: RegistryDatasetOptions): Promise<RegistryDataset> {
-  const source = await resolveRegistrySource(options)
-  if (source === 'builtin') {
-    return {
-      source,
-      components: toRegistryMap([...builtinComponents, ...builtinExamples(options.requireFiles, options.names)]),
-      blocks: toRegistryMap(builtinBlocks),
-      themes: toRegistryMap(builtinThemes),
+  const config = options.config ?? await registryConfig(options)
+  const source = options.registry?.trim() || config.registry
+  const qualified = options.names?.filter(name => name.startsWith('@')) ?? []
+  const plain = options.names?.filter(name => !name.startsWith('@'))
+  let entries: RegistryEntry[] = []
+  if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
+    const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS)
+    const items = await normalizeRemoteEntries(unwrapRemoteEntries(payload), { requireFiles: false, registryUrl: url })
+    entries = items.map(item => ({ ...item, name: source + '/' + item.name }))
+  } else if (source === 'builtin' || isBuiltinNamespace(source)) {
+    entries = [...builtinComponents, ...builtinExamples(options.requireFiles, plain), ...builtinBlocks, ...builtinThemes]
+    if (isBuiltinNamespace(source) && !options.requireFiles) {
+      entries = entries.map(item => ({ ...item, name: source + '/' + item.name }))
+    }
+  } else if (plain?.length || !qualified.length) {
+    entries = await fetchRemoteRegistryEntries(source, { ...options, names: plain })
+    if (options.requireFiles) {
+      for (const item of entries) {
+        if (item.files.length) qualified.push(...item.registryDependencies.filter(name => name.startsWith('@')))
+      }
     }
   }
 
-  const entries = await fetchRemoteRegistryEntries(source, options)
+  if (qualified.length) {
+    const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, async (payload, url) => {
+      return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, registryUrl: url })
+    })
+    // Explicit names always win over the fallback inherited by a namespace.
+    const defaults = new Set(extra.map(entry => entry.name))
+    entries = [...extra, ...entries.filter(item => item.files.length || !defaults.has(item.name))]
+  }
   return {
     source,
     components: toRegistryMap(entries.filter(entry => entry.type === 'ui-component')),
@@ -151,21 +175,9 @@ function moduleSubtype(file = '') {
   return undefined
 }
 
-async function resolveRegistrySource(options: RegistrySourceOptions): Promise<string> {
-  if (typeof options.registry === 'string' && options.registry.trim().length > 0) {
-    return options.registry.trim()
-  }
-
-  const cwd = options.cwd ?? process.cwd()
-  let projectRoot: string
-  try {
-    projectRoot = await findProjectRoot(cwd)
-  } catch {
-    return 'builtin'
-  }
-
-  const config = await loadConfig(projectRoot)
-  return config.registry
+async function registryConfig(options: RegistrySourceOptions): Promise<FictcnConfig> {
+  const root = await findProjectRoot(options.cwd ?? process.cwd()).catch(() => null)
+  return root ? loadConfig(root) : DEFAULT_CONFIG
 }
 
 function resolveGraph(
@@ -398,7 +410,7 @@ async function loadRemoteItems(
       const name = normalizeString(entry.name)!
       let item = entry
       if (entry.files === undefined) {
-        if (!/^[\w-]+(?:\.[\w-]+)*(?:\/[\w-]+(?:\.[\w-]+)*)*$/.test(name)) {
+        if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
         const raw = await readRemoteRegistryFile(`${name}.json`, registryUrl)
@@ -415,6 +427,7 @@ async function loadRemoteItems(
     for (const item of [...defaults, ...items]) {
       loaded.set(`${item.type}:${item.name}`, item)
       for (const dependency of item.registryDependencies) {
+        if (dependency.startsWith('@')) continue
         if (!byName.has(dependency) && !builtinRegistry[dependency]) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
         if (!seen.has(dependency)) requested.add(dependency)
       }

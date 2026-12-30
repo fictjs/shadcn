@@ -92,23 +92,29 @@ export async function runApply(options: ApplyOptions) {
   const entries = Object.entries(lock.components)
   const templatesChanged = previous.style !== next.style ||
     previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
-  const names = templatesChanged && previous.registry !== 'builtin'
-    ? entries.filter(([, entry]) => entry.source === previous.registry).map(([name]) => name)
-    : []
+  const names = templatesChanged ? entries.flatMap(([name, { source }]) => {
+    if (source === 'builtin' && !name.startsWith('@')) return []
+    if (source.startsWith('@') && name.startsWith(source + '/') && previous.registries?.[source]) return [name]
+    return source === previous.registry && !name.startsWith('@') ? [name] : []
+  }) : []
   const remote = names.length
-    ? await loadRegistryDataset({ cwd: root, registry: previous.registry, names, requireFiles: true })
+    ? await loadRegistryDataset({ cwd: root, config: previous, names, requireFiles: true })
+    : null
+  const themed = previous.style !== next.style && names.some(name => name.startsWith('@'))
+    ? await loadRegistryDataset({ cwd: root, config: next, names: names.filter(name => name.startsWith('@')), requireFiles: true })
     : null
 
   for (const [name, installed] of entries) {
-    const entry = installed.source === 'builtin' ? getBuiltinComponent(name)
-      : installed.source === remote?.source ? remote.components[name] : null
+    const entry = installed.source === 'builtin' ? getBuiltinComponent(name.replace(/^@(?:fict|shadcn)\//, ''))
+      : names.includes(name) ? remote?.components[name] : null
     if (!entry || entry.example) continue
+    const targetEntry = themed?.components[name] && name.startsWith('@') ? themed.components[name] : entry
     for (const spec of entry.designDependencies?.(next.design ?? {}) ?? []) {
       const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec
       packages.set(name, spec)
     }
     const before = renderRegistryEntryFiles(entry, previous)
-    const after = renderRegistryEntryFiles(entry, next)
+    const after = renderRegistryEntryFiles(targetEntry, next)
     const hashes = { ...installed.files }
     let changed = false
     for (const file of after) {
@@ -130,7 +136,7 @@ export async function runApply(options: ApplyOptions) {
       hashes[target] = file.hash
       changed = true
     }
-    if (changed && recordInstallation(lock.components, entry, installed.source, hashes)) save = true
+    if (changed && recordInstallation(lock.components, { name, version: targetEntry.version }, installed.source, hashes)) save = true
   }
   if (conflicts.size) {
     throw new Error(`Local changes or outdated templates. Update the components or use --force to replace:\n${[...conflicts].join('\n')}`)

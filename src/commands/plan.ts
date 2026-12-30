@@ -32,7 +32,7 @@ function registerTheme(css: string, from: string, to: string) {
 export async function planInstallation(options: AddOptions, mode: InstallMode = 'all', projectConfig?: FictcnConfig) {
   const projectRoot = await findProjectRoot(options.cwd ?? process.cwd())
   const config = projectConfig ?? await loadConfig(projectRoot)
-  const source = { cwd: projectRoot, registry: config.registry }
+  const source = { cwd: projectRoot, registry: config.registry, config }
   const names = [...options.components]
   if (options.all) {
     const catalog = await loadRegistryCatalog(source)
