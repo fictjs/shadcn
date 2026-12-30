@@ -48,6 +48,19 @@ for (const story of stories) {
       await expect(storyRoot.locator('[data-live-heading]')).toHaveText('live preview')
       await expect(storyRoot.locator('[data-live-preview] > *').first()).toBeAttached()
 
+      if (story.kind === 'font') {
+        const sample = storyRoot.locator('[data-font-specimen]')
+        await expect(sample).toBeVisible()
+        if (story.name.startsWith('font-heading-')) {
+          await expect(sample).toHaveAttribute('data-font-specimen', '--font-heading')
+        }
+        expect(await sample.evaluate(async element => {
+          const family = getComputedStyle(element).fontFamily.split(',')[0]
+          const faces = await document.fonts.load('24px ' + family, 'A print studio')
+          return faces.some(face => face.status === 'loaded')
+        })).toBe(true)
+      }
+
       for (const errorText of UNEXPECTED_UI_ERRORS) {
         await expect(storyRoot.getByText(errorText).first()).not.toBeVisible()
       }

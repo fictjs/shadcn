@@ -37,7 +37,9 @@ function renderRegistryEntryPreview(kind, { entry, Demo }) {
 
         <section class='overflow-hidden rounded-lg border bg-card'>
           <div class='border-b px-4 py-2 text-xs text-muted-foreground' data-live-heading>live preview</div>
-          <div class='p-4' data-live-preview={entry.name}>{kind === 'theme' ? renderThemePreview(entry.name) : <Demo />}</div>
+          <div class='p-4' data-live-preview={entry.name}>
+            {kind === 'font' ? renderFontPreview(entry) : kind === 'theme' ? renderThemePreview(entry.name) : <Demo />}
+          </div>
         </section>
 
         {files.map(file => (
@@ -51,6 +53,19 @@ function renderRegistryEntryPreview(kind, { entry, Demo }) {
       </div>
     </div>
   ))
+}
+
+function renderFontPreview({ font }) {
+  return (
+    <article class='grid gap-3'>
+      <code class='text-xs text-muted-foreground'>{font.variable} · {font.family}</code>
+      <div data-font-specimen={font.variable} style={{ fontFamily: font.family }}>
+        <h2 class='text-4xl'>A print studio in the city</h2>
+        <p class='mt-3 max-w-prose text-lg'>The quiet hours before the presses start are the best time to compare a pair of proofs.</p>
+        <p class='mt-3 text-2xl'>Aa Bb Cc Gg Jj Qq Rr Ss · 0123456789</p>
+      </div>
+    </article>
+  )
 }
 
 function renderThemePreview(name) {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { storyNameFromExport, toId } from 'storybook/internal/csf'
 
-export type RegistryStoryKind = 'component' | 'block' | 'theme'
+export type RegistryStoryKind = 'component' | 'block' | 'theme' | 'font'
 
 export interface RegistryStory {
   exportName: string
@@ -17,7 +17,7 @@ const STORYBOOK_TITLE_ID = 'fict-shadcn-builtin-registry'
 
 export function listRegistryStories(kind?: RegistryStoryKind): RegistryStory[] {
   const source = readFileSync(getRegistryStoryFilePath(), 'utf8')
-  const pattern = /export const (\w+) = createRegistryStory\('(component|block|theme)', '([^']+)'\)/g
+  const pattern = /export const (\w+) = createRegistryStory\('(component|block|theme|font)', '([^']+)'\)/g
   const stories: RegistryStory[] = []
 
   for (const match of source.matchAll(pattern)) {

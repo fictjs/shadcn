@@ -45,6 +45,7 @@ function toIdentifier(prefix, name, used) {
 }
 
 const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'apps/v4/content/docs/components/fict/preview-catalog.json'), 'utf8'))
+const fonts = registryModule.builtinRegistryFonts
 const examples = registryModule.listBuiltinExampleNames()
 const entries = new Map()
 
@@ -62,6 +63,7 @@ function add(entry) {
 for (const name of componentNames) add(registryModule.getBuiltinComponent(name))
 for (const name of blockNames) add(registryModule.getBuiltinBlock(name))
 for (const name of themeNames) add(registryModule.getBuiltinTheme(name))
+for (const font of fonts) add(font)
 for (const name of examples) add(registryModule.getBuiltinExample(name))
 
 fs.rmSync(runtimeRoot, { recursive: true, force: true })
@@ -78,7 +80,11 @@ for (const item of entries.values()) {
   const modulePath = path.join(runtimeRoot, 'items', item.name + '.js')
   const specifier = path.relative(path.dirname(modulePath), path.join(runtimeRoot, target?.path ?? item.files[0].path))
     .replaceAll('\\', '/')
-  const statement = target
+  // Loading the registry CSS directly would overwrite :root on every story
+  // change. Import the face and scope the family to this story's specimen.
+  const statement = item.type === 'registry:font'
+    ? `import '${item.font.dependency}'`
+    : target
     ? `export { ${target.component} as Demo } from '${specifier}'`
     : `import '${specifier}'`
   writeFile(modulePath, `${statement}\nexport const entry = ${JSON.stringify(item)}\n`)
@@ -101,7 +107,7 @@ function stories(title, groups, relativePath) {
   return lines.join('\n') + '\n'
 }
 
-writeFile(outputPath, stories('Builtin Registry', { component: componentNames, block: blockNames, theme: themeNames }, './'))
+writeFile(outputPath, stories('Builtin Registry', { component: componentNames, block: blockNames, theme: themeNames, font: fonts.map(font => font.name) }, './'))
 
 const groups = path.join(runtimeRoot, 'groups')
 const covered = new Set()
