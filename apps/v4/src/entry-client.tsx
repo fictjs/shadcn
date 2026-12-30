@@ -10,7 +10,7 @@ import {
 } from "./create-design"
 import { wireProjectControls } from "./create-project"
 import { wireDesignActions } from "./create-design-actions"
-import { writeClipboardText } from "./clipboard"
+import { wireMarkdownCopy, writeClipboardText } from "./clipboard"
 import {
   createCatalog,
   createDefaults,
@@ -32,6 +32,7 @@ function initResumableClient(): void {
   wireSiteChrome()
   wireDocTabsFallback()
   wireDocPreviewCode()
+  wireMarkdownCopy()
   wireDocAccordions()
   wireDocCollapsibles()
   wireDocComboboxes()

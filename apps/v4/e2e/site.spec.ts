@@ -7271,3 +7271,40 @@ test("manual installation exposes the component, supporting dependencies and eve
   await page.getByRole("button", { name: "Manual" }).click()
   await expect(manual.locator(".doc-component-card-source")).toHaveCount(2)
 })
+
+test("Copy Page, Markdown endpoints and the reference index expose the same Fict source", async ({ page }) => {
+  const clipboard = await captureClipboard(page)
+  const slug = "/components/fict/calendar"
+  const response = await page.request.get("/docs" + slug + ".md")
+  expect(response.headers()["content-type"]).toContain("text/markdown")
+  const text = await response.text()
+  expect(text).toContain("# Calendar\n")
+  expect(text).toContain("Source `src/lib/primitives/calendar.ts`")
+  expect(text).toContain("Example `src/examples/calendar-demo.tsx`")
+  expect(text).not.toContain(":::")
+  expect(await (await page.request.get("/llm" + slug)).text()).toEqual(text)
+  expect((await page.request.get("/llm/missing")).status()).toBe(404)
+  const index = await (await page.request.get("/llms.txt")).text()
+  expect(index).toContain("https://fictjs.github.io/shadcn/docs" + slug + ".md")
+  expect(index).not.toContain("https://ui.shadcn.com")
+  await page.goto("/docs" + slug)
+  await page.getByRole("button", { name: "Copy Page" }).click()
+  await expect.poll(async () => (await clipboard())?.[0] === text).toBe(true)
+})
+
+test("document copy uses the native clipboard and falls back to a direct link on denial", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.goto("/docs/installation")
+  const expected = await (await page.request.get("/docs/installation.md")).text()
+  const copy = page.getByRole("button", { name: "Copy Page" })
+  await copy.click()
+  await expect(copy).toHaveAttribute("data-copied", "true")
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected)
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async () => { throw new Error("Denied") } },
+  }))
+  await copy.click()
+  const fallback = page.getByRole("link", { name: "Open Markdown" })
+  await expect(fallback).toHaveAttribute("href", "/docs/installation.md")
+  await expect(fallback).toBeFocused()
+})

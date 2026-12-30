@@ -38,6 +38,12 @@ for (const file of files) {
   documents.set(file, ids)
 }
 
+const guideIndex = readFileSync(path.join(root, 'llms.txt'), 'utf8')
+for (const [, target] of guideIndex.matchAll(/\]\(https:\/\/fictjs\.github\.io(\/shadcn\/[^)]+)\)/g)) {
+  checkTarget(target, 'llms.txt')
+}
+assert.ok(files.has('llms-full.txt'), 'Missing complete Markdown reference')
+
 const server = express().use(site, express.static(root)).listen(0, '127.0.0.1')
 await once(server, 'listening')
 const origin = `http://127.0.0.1:${server.address().port}`

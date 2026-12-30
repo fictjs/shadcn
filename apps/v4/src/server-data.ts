@@ -830,7 +830,6 @@ function loadDocs(): DocPage[] {
       title,
       description,
       section,
-      body: normalizedBody,
       headings,
       blocks,
       sourcePath: relativePath,

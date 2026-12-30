@@ -76,7 +76,6 @@ export interface DocContentBlock {
 }
 
 export interface DocPage extends DocSummary {
-  body: string
   headings: DocHeading[]
   blocks: DocContentBlock[]
   sourcePath: string

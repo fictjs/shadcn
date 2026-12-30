@@ -5,6 +5,8 @@ import { localizeRtlMarkup } from "./rtl-localization"
 import { resolveRoute } from "./server-data"
 import "./styles.css"
 
+export { getMarkdownFiles } from "./markdown-assets"
+
 // SSR and static export both load the build manifest before importing this module.
 // Keep the loader ready for the first click without waiting for another request.
 const manifest = (globalThis as Record<string, unknown>).__FICT_MANIFEST__

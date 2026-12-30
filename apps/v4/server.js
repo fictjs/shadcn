@@ -29,6 +29,19 @@ async function createServer() {
   let template
   let render
 
+  // Both deployment modes serve canonical .md documents. Also accept
+  // the extensionless /llm route when running the Node server.
+  app.use(async (req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next()
+    const alias = /^\/llm((?:\/[\w-]+)*)\/?$/.exec(req.path)
+    if (alias) req.url = "/docs" + alias[1] + ".md"
+    if (isProduction || !/^\/(?:docs(?:\/[\w-]+)*\.md|llms(?:-full)?\.txt)$/.test(req.path)) return next()
+    const source = await vite.ssrLoadModule("/src/markdown-assets.ts")
+    const content = source.getMarkdownFiles().get(req.path)
+    if (!content) return next()
+    res.type(req.path.endsWith(".md") ? "text/markdown" : "text/plain").send(content)
+  })
+
   if (isProduction) {
     app.use(express.static(path.resolve(__dirname, "dist/client"), { index: false, redirect: false }))
     template = fs.readFileSync(path.resolve(__dirname, "dist/client/index.html"), "utf8")

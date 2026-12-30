@@ -3200,14 +3200,7 @@ function DocDetailPage(props: { route: ResolvedRoute }) {
               <button
                 type="button"
                 class="button button-outline doc-copy-page"
-                onClick$={(event: MouseEvent) => {
-                  if (typeof navigator === "undefined" || !navigator.clipboard || !props.route.doc) {
-                    return
-                  }
-
-                  const bodySnapshot = untrack(() => props.route.doc?.body ?? "")
-                  writeClipboardText(bodySnapshot, event.currentTarget)
-                }}
+                data-copy-markdown={withSiteBasePath(doc.slug ? `/docs/${doc.slug}.md` : "/docs.md")}
               >
                 <CopyIcon class="copy-icon-idle" />
                 <CheckIcon class="copy-icon-done" />

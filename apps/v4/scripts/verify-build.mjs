@@ -28,6 +28,27 @@ assert.equal(readFileSync(path.join(clientRoot, 'typeset.css'), 'utf8'),
   readFileSync(path.resolve(appRoot, '../../packages/typeset/typeset.css'), 'utf8'),
   'The downloadable stylesheet must match the installed version')
 
+const markdown = name => readFileSync(path.join(clientRoot, name), 'utf8')
+const catalog = JSON.parse(readFileSync(path.join(appRoot, 'content/docs/components/fict/preview-catalog.json'), 'utf8'))
+const reference = markdown('llms-full.txt')
+const index = markdown('llms.txt')
+assert.match(index, /^# Fict shadcn\n/)
+assert.doesNotMatch(index, /ui\.shadcn\.com/)
+assert.doesNotMatch(reference, /^:::(?:component|tab|step)/m)
+for (const [family, examples] of Object.entries(catalog)) {
+  const file = 'docs/components/fict/' + family + '.md'
+  const guide = markdown(file)
+  assert.ok(index.includes('/' + file + ')') && reference.includes(guide), 'Missing Markdown guide for ' + family)
+  const component = 'r/fict/' + family + '.json'
+  const sources = existsSync(path.join(clientRoot, component)) ? [family, ...examples] : examples
+  for (const name of sources) {
+    const item = JSON.parse(markdown('r/fict/' + name + '.json'))
+    for (const source of item.files) {
+      assert.ok(guide.includes(source.content.trimEnd()), 'Missing ' + source.path + ' from ' + file)
+    }
+  }
+}
+
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 const manifestEntries = Object.entries(manifest)
 
