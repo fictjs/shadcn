@@ -174,3 +174,4 @@ export default function CodeBlockDemo() {
 - `CodeBlock` supports `size="sm"` and `variant="destructive"`. Compose the header from `CodeBlockHeader`, `CodeBlockTitle` and `CodeBlockActions`.
 - Pass a string or accessor as `value` and `language` to `CodeBlockContent`. Enable `wrap` and `lineNumbers` separately. `startLine` defaults to 1.
 - For custom children, mark each `CodeBlockLine` as `added`, `removed` or `highlighted`. `CodeBlockCopyButton` takes its own `value` and confirms successful clipboard writes for two seconds.
+- Use `isDisabled` on `CodeBlockCopyButton` to prevent copying while the code is unavailable.

@@ -50,12 +50,17 @@ const buttonVariants = cva(
   },
 )
 
+type PressProps<T extends 'button' | 'div'> = {
+  isDisabled?: boolean
+  onPress?: JSX.IntrinsicElements[T]['onClick']
+}
+
 type DefaultButtonProps = VariantProps<typeof buttonVariants> & (
-  | (JSX.IntrinsicElements['button'] & { asChild?: false })
-  | (Parameters<typeof Slot.Root>[0] & { asChild: true })
+  | (JSX.IntrinsicElements['button'] & PressProps<'button'> & { asChild?: false })
+  | (Parameters<typeof Slot.Root>[0] & PressProps<'div'> & { asChild: true; disabled?: boolean })
 )
 
-type RenderButtonProps = VariantProps<typeof buttonVariants> & Parameters<typeof Slot.Root>[0] & Required<RenderTarget> & {
+type RenderButtonProps = VariantProps<typeof buttonVariants> & Parameters<typeof Slot.Root>[0] & PressProps<'div'> & Required<RenderTarget> & {
   asChild?: false
   nativeButton?: boolean
   disabled?: boolean
@@ -63,24 +68,41 @@ type RenderButtonProps = VariantProps<typeof buttonVariants> & Parameters<typeof
 }
 export type ButtonProps = DefaultButtonProps | RenderButtonProps
 
+function pressHandler<E extends Event>(click?: (event: E) => void, press?: (event: E) => void) {
+  if (!press) return click
+  return (event: E) => {
+    click?.(event)
+    if (!event.defaultPrevented) press(event)
+  }
+}
+
+function preventPress(event: Event) {
+  event.preventDefault()
+  event.stopPropagation()
+}
+
 function RenderButton(props: RenderButtonProps) {
-  const { render, nativeButton = true, asChild, class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
+  const {
+    render, nativeButton = true, asChild, class: classProp, className = classProp, variant = 'default', size = 'default',
+    children, onPress, onClick, isDisabled, disabled = isDisabled, tabIndex, onClickCapture, ...rest
+  } = props
   const styles = cn(buttonVariants({ variant, size }), className)
   if (nativeButton || render == null) {
-    return <Slot.Root class={styles} data-slot='button' data-variant={variant} data-size={size} {...rest}>{renderChild(render ?? <button />, () => children)}</Slot.Root>
+    return (
+      <Slot.Root class={styles} data-slot='button' data-variant={variant} data-size={size} {...rest}
+        {...{ disabled }} tabIndex={disabled ? -1 : tabIndex} aria-disabled={disabled || undefined}
+        onClickCapture={disabled ? preventPress : onClickCapture} onClick={pressHandler(onClick, onPress)}
+      >{renderChild(render ?? <button />, () => children)}</Slot.Root>
+    )
   }
-  const { type, disabled, tabIndex, onKeyDown, onKeyUp, onClickCapture, ...host } = rest
+  const { type, onKeyDown, onKeyUp, ...host } = rest
   return (
     <Slot.Root
       class={styles} data-slot='button' data-variant={variant} data-size={size}
       role='button' tabIndex={disabled ? -1 : tabIndex ?? 0} aria-disabled={disabled || undefined}
       {...host}
-      onClickCapture={event => {
-        if (disabled) {
-          event.preventDefault()
-          event.stopPropagation()
-        } else onClickCapture?.(event)
-      }}
+      onClick={pressHandler(onClick, onPress)}
+      onClickCapture={disabled ? preventPress : onClickCapture}
       onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented || disabled || event.target !== event.currentTarget) return
@@ -101,13 +123,18 @@ function RenderButton(props: RenderButtonProps) {
 // Choose a host without reading the forwarded attributes. Branching on
 // a rest spread would remount the focused node on each aria-expanded change.
 function NativeButton(props: Extract<DefaultButtonProps, { asChild?: false }>) {
-  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-  return <button class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size} {...rest} />
+  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default',
+    onPress, onClick, disabled, isDisabled, ...rest } = props
+  return <button class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size}
+    disabled={disabled ?? isDisabled} onClick={pressHandler(onClick, onPress)} {...rest} />
 }
 
 function SlottedButton(props: Extract<DefaultButtonProps, { asChild: true }>) {
-  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-  return <Slot.Root class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size} {...rest} />
+  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default',
+    onPress, onClick, onClickCapture, isDisabled, disabled = isDisabled, tabIndex, ...rest } = props
+  return <Slot.Root class={cn(buttonVariants({ variant, size }), className)} data-slot='button' data-variant={variant} data-size={size}
+    {...{ disabled }} tabIndex={disabled ? -1 : tabIndex} aria-disabled={disabled || undefined}
+    onClickCapture={disabled ? preventPress : onClickCapture} onClick={pressHandler(onClick, onPress)} {...rest} />
 }
 
 export function Button(props: DefaultButtonProps): JSX.Element

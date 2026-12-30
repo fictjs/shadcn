@@ -47,7 +47,7 @@ export function CodeBlockActions(props: JSX.IntrinsicElements['div']) {
 }
 
 type CopyProps = Omit<JSX.IntrinsicElements['button'], 'value'> &
-  Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'size' | 'variant'> & { value: Source }
+  Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'size' | 'variant'> & { value: Source; isDisabled?: boolean }
 
 export function CodeBlockCopyButton(props: CopyProps) {
   const { value, class: classProp, className = classProp, variant = 'ghost', size = 'icon-xs', children, onClick, ...rest } = props
