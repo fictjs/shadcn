@@ -854,7 +854,7 @@ export function App(props: AppProps) {
                 <span class="header-search-short">Search...</span>
               </button>
               <span class="header-divider header-divider-search" aria-hidden="true"></span>
-              <a class="header-icon-link header-github-link" href="https://github.com/fictjs/shadcn" target="_blank" rel="noreferrer">
+              <a class="header-icon-link header-github-link" aria-label="GitHub" href="https://github.com/fictjs/shadcn" target="_blank" rel="noreferrer">
                 <GitHubIcon />
                 <span class="header-github-count">GitHub</span>
               </a>

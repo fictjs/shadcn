@@ -7238,3 +7238,19 @@ test.describe("Fict shadcn website", () => {
     await expect(code).toContainText("blocks add dashboard-01")
   })
 })
+
+test("navigation links remain clickable across header breakpoints", async ({ page }) => {
+  await page.goto("/typeset")
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 390, 768, 860, 861, 912, 1023, 1024, 1100, 1139, 1140, 1280]) {
+    await page.setViewportSize({ width, height: 760 })
+    const hidden = await page.locator(".site-header :is(a,button):visible").evaluateAll(controls =>
+      controls.flatMap(control => {
+        const box = control.getBoundingClientRect()
+        const target = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        return box.x >= 8 && box.right <= innerWidth - 8 && control.contains(target) &&
+          control.scrollHeight <= control.clientHeight + 2 ? [] : [control.getAttribute("aria-label") || control.textContent]
+      }))
+    expect(hidden, "blocked controls at " + width).toEqual([])
+  }
+})
