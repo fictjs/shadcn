@@ -308,7 +308,7 @@ export async function main(argv: string[]): Promise<void> {
     .description('Search registry entries')
     .argument('[sources...]', 'Search terms, project namespaces or registry URLs')
     .option('-q, --query <query>', 'Search by item name or description')
-    .option('-t, --type <types>', 'Filter by comma-separated ui, component, hook, lib, item, file, page, example, block, style, font or theme types')
+    .option('-t, --type <types>', 'Filter by comma-separated ui, component, hook, lib, item, file, page, example, block, base, style, font or theme types')
     .option('-l, --limit <number>', 'Page size', Number)
     .option('-o, --offset <number>', 'Number of matches to skip', Number)
     .option('--json', 'Output search results and pagination as JSON')

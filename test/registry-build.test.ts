@@ -128,3 +128,39 @@ it('resolves dependency-only bundles across item types, including new block and 
   expect(lock.blocks.checkout).toBeDefined()
   expect(lock.themes.brand).toBeDefined()
 })
+
+it('resolves private dependencies and base fonts while only listing public entries', async () => {
+  const base = {
+    name: 'journal', type: 'registry:base', config: { style: 'radix-nova', rtl: true }, extends: 'none',
+    cssVars: { light: { 'brand': '#010101' } }, registryDependencies: ['font-inter', 'shared'],
+    author: 'Studio', categories: ['brand'], docs: 'Use with a heading.', meta: { feature: true },
+  }
+  await put('registry.json', { ...root, items: [base, {
+    name: 'shared', type: 'registry:internal',
+    files: [{ path: 'lib.ts', type: 'registry:lib', content: 'export const brand = true' }],
+  }, {
+    name: 'type-only', type: 'registry:base', registryDependencies: ['font-heading-lora'],
+  }] })
+  await buildRegistry({ cwd })
+  const registry = pathToFileURL(path.join(cwd, 'public/r/index.json')).href
+  await put('package.json', {})
+  await put('fictcn.json', { registry, style: 'vega' })
+  for (const type of ['registry:base', undefined]) {
+    const { items } = await searchRegistry('', { cwd, type })
+    expect(items.map(item => item.name)).toEqual(['journal', 'type-only'])
+  }
+  const items = ['journal', 'type-only']
+  const result = await runView({ cwd, items, dependencies: true })
+  expect(result.map(item => item.type)).toEqual(['registry:font', 'registry:internal', 'registry:base', 'registry:font', 'registry:base'])
+  const { cssVars, ...metadata } = base
+  expect(result[2]).toMatchObject(metadata)
+  expect(result[2].files[0].content).toContain(cssVars.light.brand)
+  expect(result[4].files).toEqual([])
+  await runAdd({ cwd, components: items, skipInstall: true })
+  expect(await read('src/lib/lib.ts')).toContain('brand = true')
+  expect(await read('src/styles/globals.css')).toContain('font-inter.css')
+  expect(await read('src/styles/globals.css')).toContain('font-heading-lora.css')
+  // Base config is descriptive. Consuming it must not change the project's aliases or selected preset.
+  expect(JSON.parse(await read('fictcn.json'))).toEqual({ registry, style: 'vega' })
+  expect((await runDiff({ cwd })).changed).toEqual([])
+})

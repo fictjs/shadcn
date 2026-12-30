@@ -31,6 +31,8 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
     type: entry.registryType ?? (entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
       : entry.type === 'block' ? 'registry:block'
         : entry.type === 'theme' ? 'registry:style' : files[0].type),
+    ...entry.metadata,
+    ...(entry.baseConfig && { config: entry.baseConfig }),
     ...(entry.font && { font: entry.font }),
     ...(entry.title && { title: entry.title }),
     description: entry.description,

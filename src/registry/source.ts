@@ -26,7 +26,7 @@ export { registryFileTarget }
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
-  kind: RegistryCatalogKind | 'example' | 'font'
+  kind: RegistryCatalogKind | 'example' | 'font' | 'base'
   type?: RegistryItemType
   subtype?: 'hook' | 'lib'
   name: string
@@ -85,6 +85,12 @@ interface RemoteRegistryEntry {
   devDependencies?: unknown
   registryDependencies?: unknown
   files?: unknown
+  author?: unknown
+  docs?: unknown
+  categories?: unknown
+  extends?: unknown
+  meta?: unknown
+  config?: unknown
   font?: unknown
   cssVars?: unknown
   css?: unknown
@@ -243,8 +249,9 @@ export function resolveEntryKinds(dataset: RegistryDataset, name: string): Regis
 }
 
 function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): RegistryCatalogRecord[] {
-  return entries.map(entry => ({
-    kind: entry.example ? 'example' : entry.registryType === 'registry:font' ? 'font' : kind,
+  return entries.filter(entry => entry.registryType !== 'registry:internal').map(entry => ({
+    kind: entry.example ? 'example' : entry.registryType === 'registry:font' ? 'font'
+      : entry.registryType === 'registry:base' ? 'base' : kind,
     ...(entry.registryType && { type: entry.registryType }),
     subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
@@ -416,8 +423,12 @@ function portableType(type: unknown): RegistryItemType | undefined {
   return registryItemTypeSchema.safeParse(type.toLowerCase()).data
 }
 
+function record(value: unknown): Record<string, unknown> | undefined {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value as Record<string, unknown>
+}
+
 function isBundle(entry: RemoteRegistryEntry) {
-  return entry.type === 'registry:item' && mergeStringArrays(
+  return (entry.type === 'registry:item' || entry.type === 'registry:base' || entry.type === 'registry:internal') && mergeStringArrays(
     entry.registryDependencies, entry.dependencies, entry.devDependencies,
   ).length > 0
 }
@@ -554,7 +565,15 @@ async function normalizeRemoteEntry(
     type,
     registryType: portableType(entry.type),
     font: font?.font,
-    ...(entry.type === 'registry:item' ? { bundle: true as const } : {}),
+    baseConfig: entry.type === 'registry:base' ? record(entry.config) : undefined,
+    metadata: {
+      ...(typeof entry.author === 'string' && { author: entry.author }),
+      ...(typeof entry.docs === 'string' && { docs: entry.docs }),
+      ...(typeof entry.extends === 'string' && { extends: entry.extends }),
+      ...(Array.isArray(entry.categories) && { categories: normalizeStringArray(entry.categories) }),
+      ...(record(entry.meta) && { meta: record(entry.meta) }),
+    },
+    ...(entry.type === 'registry:item' || isBundle(entry) ? { bundle: true as const } : {}),
     ...(entry.type === 'registry:example' ? { example: true as const } : {}),
     subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
       : entry.type === 'registry:lib' || entry.type === 'lib' || entry.subtype === 'lib' ? 'lib' : undefined,
@@ -781,6 +800,7 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
   if (
     normalized === 'ui-component' ||
     normalized === 'component' ||
+    normalized === 'registry:internal' ||
     normalized === 'registry:example' ||
     normalized === 'registry:component' ||
     normalized === 'registry:item' ||
@@ -797,7 +817,7 @@ function normalizeRemoteEntryType(value: unknown): RegistryEntryType | null {
   if (normalized === 'block' || normalized === 'registry:block') {
     return 'block'
   }
-  if (normalized === 'registry:font' || normalized === 'theme' || normalized === 'registry:theme' || normalized === 'style' || normalized === 'registry:style') {
+  if (normalized === 'registry:base' || normalized === 'registry:font' || normalized === 'theme' || normalized === 'registry:theme' || normalized === 'style' || normalized === 'registry:style') {
     return 'theme'
   }
 

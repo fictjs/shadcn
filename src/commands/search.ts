@@ -49,7 +49,7 @@ export interface RegistrySearchOptions extends RegistryCatalogOptions {
   offset?: number
 }
 
-const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example', 'file', 'page', 'item', 'font'])
+const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example', 'file', 'page', 'item', 'font', 'base'])
 
 export async function searchRegistry(query: string, options: RegistrySearchOptions = {}) {
   const limit = options.limit ?? 100
