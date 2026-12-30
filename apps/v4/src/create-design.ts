@@ -31,18 +31,39 @@ const title = (value: string) => titles.get(value) ?? value.replace(/-/g, " ").r
 export const designFields = (Object.keys(labels) as PresetKey[]).map(key => ({
   key,
   label: labels[key],
-  options: presetValues[key].map(value => ({ value, title: title(value) })),
+  options: presetValues[key].filter(value => value !== "gray").map(value => ({ value, title: title(value) })),
 }))
 
 export const namedPresets = Object.entries(defaultPresets).map(([name, preset]) => ({
   name, title: preset.title, description: preset.description, code: encodePreset(preset),
 }))
 
+export function validChoice(preset: PresetConfig, key: PresetKey, value: string): boolean {
+  if (key === "theme" || key === "chartColor") {
+    return value === preset.baseColor || !isPresetValue("baseColor", value)
+  }
+  if (key === "menuAccent" && value === "bold") return !preset.menuColor.endsWith("translucent")
+  if (key === "fontHeading") return value !== preset.font
+  return true
+}
+
+// Keep the wire codec lossless while limiting the editor to supported v4
+// palette combinations and an explicit "same as body" heading choice.
+export function normalizeCreatePreset(input: PresetConfig): PresetConfig {
+  const next = { ...input }
+  if (next.baseColor === "gray") next.baseColor = "neutral"
+  if (!validChoice(next, "theme", next.theme)) next.theme = next.baseColor
+  if (!validChoice(next, "chartColor", next.chartColor)) next.chartColor = next.baseColor
+  if (!validChoice(next, "menuAccent", next.menuAccent)) next.menuAccent = "subtle"
+  if (!validChoice(next, "fontHeading", next.fontHeading)) next.fontHeading = "inherit"
+  return next
+}
+
 export function readCreateDesign(query: URLSearchParams): CreateDesign {
   const code = query.get("preset")
   if (code) {
     try {
-      const preset = resolvePreset(code)
+      const preset = normalizeCreatePreset(resolvePreset("https://fictjs.github.io/shadcn/create?" + query))
       return { preset, rtl: query.get("rtl") === "true", pointer: query.get("pointer") === "true" }
     } catch {
       // Ignore malformed shared settings and keep the original Fict defaults.
@@ -52,6 +73,8 @@ export function readCreateDesign(query: URLSearchParams): CreateDesign {
 }
 
 export function writeCreateDesign(query: URLSearchParams, design: CreateDesign) {
+  query.delete("fontHeading")
+  query.delete("chartColor")
   if (design.preset) {
     query.set("preset", encodePreset(design.preset))
     query.delete("font")
@@ -74,7 +97,7 @@ export function changesFromControl(current: CreateDesign, target: EventTarget | 
     }
     const field = designFields.find(item => item.key === target.dataset.designKey)
     if (field && current.preset && isPresetValue(field.key, target.value)) {
-      return { ...current, preset: { ...current.preset, [field.key]: target.value } }
+      return { ...current, preset: normalizeCreatePreset({ ...current.preset, [field.key]: target.value }) }
     }
   }
   if (target instanceof HTMLInputElement && current.preset) {
@@ -100,7 +123,9 @@ export function showCreateDesign(panel: HTMLElement, design: CreateDesign) {
   if (!design.preset) return
   for (const { key } of designFields) {
     const control = controls.querySelector<HTMLSelectElement>(`[data-design-key="${key}"]`)
-    if (control) control.value = design.preset[key]
+    if (!control) continue
+    for (const option of Array.from(control.options)) option.disabled = !validChoice(design.preset, key, option.value)
+    control.value = design.preset[key]
   }
   for (const key of ["rtl", "pointer"] as const) {
     const input = controls.querySelector<HTMLInputElement>(`[data-design-flag="${key}"]`)
