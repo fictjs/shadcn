@@ -703,8 +703,7 @@ export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) 
     files: [
       {
         path: '{{componentsDir}}/accordion.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
 import { ChevronDownIcon, ChevronUpIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
@@ -714,19 +713,14 @@ export function Accordion(props: Parameters<typeof AccordionPrimitive.Root>[0]) 
   return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type SlotProps = { asChild?: boolean }
 
 export function AccordionItem(props: Parameters<typeof AccordionPrimitive.Item>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <AccordionPrimitive.Item data-slot='accordion-item' class={cn('border-b', 'cn-accordion-item', className)} {...rest} />
 }
 
-export function AccordionTrigger(props: GenericProps) {
+export function AccordionTrigger(props: Parameters<typeof AccordionPrimitive.Trigger>[0] & SlotProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   const styles = cn('group/accordion-trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start font-medium transition-all hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-accordion-trigger', className)
   return (
@@ -744,7 +738,7 @@ export function AccordionTrigger(props: GenericProps) {
   )
 }
 
-export function AccordionContent(props: GenericProps) {
+export function AccordionContent(props: Parameters<typeof AccordionPrimitive.Content>[0] & SlotProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   if (props.asChild) {
     return <AccordionPrimitive.Content data-slot='accordion-content' class={cn('overflow-hidden text-sm', 'cn-accordion-content', className)} {...rest}>{children}</AccordionPrimitive.Content>

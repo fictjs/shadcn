@@ -2,6 +2,7 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
+import { AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
 export function Disclosure() {
   return (
@@ -37,3 +38,8 @@ export const tabsClass = tabsListVariants({ variant: 'line', className: 'max-w-s
 export const tabs = <TabsList variant="line" loop={() => false} onKeyDown={event => event.currentTarget.focus()} />
 // @ts-expect-error loop controls wrapping and takes a boolean or accessor
 export const invalidLoop = <TabsList loop="yes" />
+
+export const question = <AccordionTrigger onClick={event => event.currentTarget.focus()}>When?</AccordionTrigger>
+export const details = <AccordionContent forceMount={() => true} onFocus={event => event.currentTarget.scrollIntoView()} />
+// @ts-expect-error AccordionContent cannot mount conditionally on a string
+export const invalidPanel = <AccordionContent forceMount="always" />
