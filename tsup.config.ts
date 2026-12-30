@@ -32,6 +32,9 @@ export default defineConfig([
         // component sources only when a command needs the Fict project resolver.
         build.onResolve({ filter: /^\.\/index$/ }, args =>
           args.importer.endsWith('registry-api.ts') ? { path: '@fictjs/shadcn', external: true } : undefined)
+        // Use the same registry instance for both public import paths, including
+        // error classes, caches and the project resolver loaded on demand.
+        build.onResolve({ filter: /^\.\/registry-api$/ }, () => ({ path: '@fictjs/shadcn/registry', external: true }))
         // Keep the MCP SDK and its second registry bundle off the ordinary CLI startup path.
         build.onResolve({ filter: /^\.\.\/mcp$/ }, () => ({ path: '@fictjs/shadcn/mcp', external: true }))
         build.onLoad({ filter: /\.(?:tsx?|js|txt)$/ }, async args => {

@@ -74,6 +74,14 @@ try {
     import { existsSync } from 'node:fs'
     import { createRequire } from 'node:module'
     const require = createRequire(import.meta.url)
+    for (const load of [name => import(name), require]) {
+      const root = await load('@fictjs/shadcn')
+      const registry = await load('@fictjs/shadcn/registry')
+      assert.equal(root.getRegistry, registry.getRegistry)
+      const [button] = await root.getRegistryItems(['button'])
+      assert.equal(button.name, 'button')
+      await assert.rejects(root.getRegistryItems(['no-such-item']), registry.RegistryItemNotFoundError)
+    }
     for (const name of ['@fictjs/shadcn/utils', '@fictjs/shadcn-registry/transform']) {
       const tsx = 'export const Demo = (x: string) => <p>{x}</p>'
       const jsx = 'export const Demo = (x) => <p>{x}</p>'

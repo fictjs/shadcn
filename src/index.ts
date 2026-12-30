@@ -26,6 +26,11 @@ export { componentStyles, isComponentStyle } from './core/styles'
 export type { Design, DesignOptions } from '../packages/styles/src/design'
 export * from './core/types'
 export * from './registry'
+export {
+  getRegistries, getRegistriesConfig, getRegistriesIndex, getRegistry,
+  getRegistryItems, resolveRegistryItems, addRegistryItems, searchRegistries,
+  type RegistryApiOptions, type SearchRegistriesOptions,
+} from './registry-api'
 export { getBuiltinExample, listBuiltinExampleNames } from './registry/examples'
 export * from './registry/render'
 export * from './registry/manifest'

@@ -12,6 +12,17 @@ import {
   RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError,
 } from '../src/registry-api'
 import { runDiff, runView } from '../src'
+import * as cli from '../src'
+
+it('exposes the same public queries and installation operations at the CLI root', () => {
+  const methods = {
+    getRegistries, getRegistriesConfig, getRegistriesIndex, getRegistry,
+    getRegistryItems, resolveRegistryItems, addRegistryItems, searchRegistries,
+  }
+  for (const name of Object.keys(methods) as Array<keyof typeof methods>) {
+    expect(cli[name]).toBe(methods[name])
+  }
+})
 
 let cwd: string
 const read = (file: string) => readFile(path.join(cwd, file), 'utf8')
