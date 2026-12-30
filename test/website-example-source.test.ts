@@ -805,7 +805,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadCarousel('carousel-spacing')).toContain('class="-ml-1 gap-0"')
     expect(loadCarousel('carousel-spacing')).toContain('class="basis-1/2 pl-1 lg:basis-1/3"')
     expect(loadCarousel('carousel-orientation')).toContain('orientation="vertical"')
-    expect(loadCarousel('carousel-orientation')).toContain('<CarouselPrevious>↑</CarouselPrevious>')
+    expect(loadCarousel('carousel-orientation')).toContain('<CarouselPrevious />')
     expect(loadCarousel('carousel-api')).toContain('type CarouselApi')
     expect(loadCarousel('carousel-api')).toContain("next.on('select', selected =>")
     expect(loadCarousel('carousel-api')).toContain('Slide {current} of {count}')

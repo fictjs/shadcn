@@ -1363,7 +1363,7 @@ test.describe("Fict shadcn website", () => {
       ["carousel-demo", "Array.from({ length: 5 }", '<CardContent class="flex aspect-square'],
       ["carousel-size", 'class="basis-1/2 lg:basis-1/3"'],
       ["carousel-spacing", 'class="-ml-1 gap-0"', 'class="basis-1/2 pl-1 lg:basis-1/3"'],
-      ["carousel-orientation", 'orientation="vertical"', "<CarouselPrevious>↑</CarouselPrevious>"],
+      ["carousel-orientation", 'orientation="vertical"', "<CarouselPrevious />"],
       ["carousel-api", "type CarouselApi", "next.on('select'", "Slide {current} of {count}"],
       ["carousel-plugin", "autoplayMs={2000} stopOnInteraction"],
       ["carousel-rtl", "$state<keyof typeof languages>", "opts={{ direction: settings().dir }}"],
