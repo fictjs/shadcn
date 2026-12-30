@@ -35,7 +35,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: apps/v4/pnpm-lock.yaml
       - name: Install dependencies
-        run: pnpm --dir apps/v4 install --frozen-lockfile
+        run: pnpm --dir apps/v4 install --ignore-workspace --frozen-lockfile
       - name: Build static website
         run: pnpm --dir apps/v4 build:pages
       - name: Upload GitHub Pages artifact

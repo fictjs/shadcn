@@ -16,6 +16,10 @@ const publishedPackages = [
   { name: '@fictjs/ssr', section: 'dependencies' },
   { name: '@fictjs/compiler', section: 'devDependencies' },
   { name: '@fictjs/hooks', section: 'devDependencies' },
+  { name: '@fictjs/radix-ui', section: 'dependencies' },
+  { name: '@fictjs/slot', section: 'dependencies' },
+  { name: '@fictjs/id', section: 'dependencies' },
+  { name: '@fictjs/floating-ui-dom', section: 'dependencies' },
   { name: '@fictjs/vite-plugin', section: 'devDependencies' },
 ]
 
