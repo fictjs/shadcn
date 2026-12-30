@@ -884,7 +884,7 @@ test.describe("Fict shadcn website", () => {
     const expectedSource = [
       ['badge-demo', ['variant="secondary"', 'variant="destructive"', 'variant="outline"']],
       ['badge-variants', ['variant="ghost"', '>Ghost</Badge>']],
-      ['badge-icon', ['<VerifiedIcon />Verified', 'Bookmark<BookmarkIcon />']],
+      ['badge-icon', ['<BadgeCheckIcon data-icon="inline-start" />Verified', 'Bookmark<BookmarkIcon data-icon="inline-end" />']],
       ['badge-spinner', ['<Spinner data-icon="inline-start" />Deleting', 'Generating<Spinner data-icon="inline-end" />']],
       ['badge-link', ['<Badge asChild>', '<a href="#link">']],
       ['badge-colors', ['bg-blue-50 text-blue-700', 'bg-red-50 text-red-700']],
@@ -1761,7 +1761,7 @@ test.describe("Fict shadcn website", () => {
       ["context-menu-radio", "let person = $state('pedro')"],
       ["context-menu-destructive", 'variant="destructive"'],
       ["context-menu-sides", 'side="right"'],
-      ["context-menu-rtl", "$state<keyof typeof translations>", "ניווט", "ContextMenuCheckboxItem checked", "Colm Tuite"],
+      ["context-menu-rtl", "$state<keyof typeof translations>", "ניווט", "checked={bookmarks}", "Colm Tuite"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
       const preview = page.locator(`[data-doc-preview-name="${previewName}"]`)
@@ -2750,7 +2750,7 @@ test.describe("Fict shadcn website", () => {
       ["input-group-block-start", 'align="block-start"'],
       ["input-group-block-end", 'align="block-end"'],
       ["input-group-text", "120 characters left"],
-      ["input-group-button", "let copied = $state(false)", "Your connection is not secure."],
+      ["input-group-button", "useClipboard({ copiedDuring: 2000 })", "clipboard.copied()", "Your connection is not secure."],
       ["input-group-kbd", "⌘K"],
       ["input-group-spinner", "<Spinner"],
       ["input-group-textarea", "script.js"],
@@ -3219,12 +3219,12 @@ test.describe("Fict shadcn website", () => {
     await expect(rtl.locator("[data-doc-menubar-trigger]")).toHaveText(["File", "Edit", "View", "Profiles"])
 
     const expectedSources = [
-      ["menubar-demo", "<MenubarCheckboxItem checked>Full URLs", '<MenubarRadioGroup value="benoit">', "Search the web", "Hide Sidebar"],
+      ["menubar-demo", "checked={urls}", "Full URLs", "<MenubarRadioGroup", "value={person}", "Search the web", "Hide Sidebar"],
       ["menubar-checkbox", "Always Show Bookmarks Bar", "Force Reload"],
       ["menubar-radio", "$state('benoit')", 'value="system"'],
       ["menubar-submenu", "<MenubarSubTrigger>Share</MenubarSubTrigger>", "Find Previous"],
-      ["menubar-icons", 'variant="destructive"', '<Icon name="Trash" />'],
-      ["menubar-rtl", "$state<keyof typeof translations>", "כרטיסייה חדשה", "البحث على الويب", "MenubarCheckboxItem checked"],
+      ["menubar-icons", 'variant="destructive"', '<TrashIcon size={16} />'],
+      ["menubar-rtl", "$state<keyof typeof translations>", "כרטיסייה חדשה", "البحث على الويب", "checked={urls}"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
       const preview = page.locator(`[data-doc-preview-name="${previewName}"]`)
@@ -4722,7 +4722,7 @@ test.describe("Fict shadcn website", () => {
       ["tabs-line", 'variant="line"'],
       ["tabs-vertical", 'orientation="vertical"', 'value="notifications"'],
       ["tabs-disabled", 'value="settings" disabled'],
-      ["tabs-icons", "<AppWindowIcon />Preview", "<CodeIcon />Code"],
+      ["tabs-icons", "<AppWindowIcon size={16} />Preview", "<CodeIcon size={16} />Code"],
       ["tabs-rtl", "$state<keyof typeof translations>", "צפיות בדף עלו ב-25%"],
     ] as const
     for (const [previewName, ...markers] of expectedSources) {
