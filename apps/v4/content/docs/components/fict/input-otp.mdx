@@ -54,7 +54,7 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
 
 // id identifies the first input for the label. containerId identifies the entire group.
-export function VerificationCode() {
+export default function VerificationCode() {
   return (
     <div>
       <label id="pin-label" for="pin">Verification code</label>
@@ -115,3 +115,9 @@ export function VerificationCode() {
 ### Example
 
 <ComponentPreview name="input-otp-example" />
+
+## API Reference
+
+- Set `maxLength` to the number of slots. Index them from zero, including slots after a separator.
+- `id` targets the first input so a label can focus it. Use `containerId` for the group and `name` for the form value.
+- Use `value` with `onChange` for controlled input. `onComplete` receives the full code. `pasteTransformer` runs before validation with `pattern`.

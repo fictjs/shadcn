@@ -38,10 +38,11 @@ const components = registryIndex
 for (const entry of components) {
   const title = humanize(entry.name)
   const targetPath = path.join(outputRoot, `${entry.name}.mdx`)
-  // Usage imports are curated. Keep their chosen exports and formatting on regeneration.
+  // Keep hand-written usage modules and API notes when refreshing generated installation and preview sections.
   const existing = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : ''
   const usage = existing.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
     ?? `import * as ${toIdentifier(title)} from "@/components/ui/${entry.name}"`
+  const reference = existing.match(/^## API Reference\n[\s\S]*/m)?.[0].trimEnd()
   const previews = Array.from(new Set(
     previewCatalog[entry.name]?.length
       ? previewCatalog[entry.name]
@@ -129,7 +130,8 @@ ${usage}
 
 ${examplesSection}
 `
-  fs.writeFileSync(targetPath, source.replace(/\n{2,}$/, '\n'), 'utf8')
+  const sections = [source.trimEnd(), reference].filter(Boolean)
+  fs.writeFileSync(targetPath, sections.join('\n\n') + '\n', 'utf8')
 }
 
 fs.writeFileSync(
