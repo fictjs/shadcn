@@ -10,7 +10,7 @@ import {
   createCatalog,
   createDefaults,
   createKindLabels,
-  installThemes,
+  createKindOrder,
   type CreateCatalogItem,
   type CreateCatalogKind,
 } from "./create-catalog"
@@ -6066,6 +6066,36 @@ function wireCreateRoute(): void {
   }
 
   const state = { ...createDefaults }
+  const settings = ["base", "theme", "font", "template"] as const
+  const params = new URLSearchParams(window.location.search)
+  const kind = createKindOrder.find(candidate => candidate === params.get("kind"))
+  if (kind) state.kind = kind
+  const items = createCatalog[state.kind]
+  state.itemId = items.find(item => item.id === params.get("item"))?.id || items[0].id
+
+  // Only accept values rendered by the server. Never interpolate a shared query
+  // into selectors, the preview source, or CLI commands.
+  for (const setting of settings) {
+    const options = routeShell.querySelectorAll<HTMLButtonElement>(`[data-setting="${setting}"] [data-value]`)
+    const value = params.get(setting)
+    if (value && Array.from(options).some(option => option.dataset.value === value)) state[setting] = value
+  }
+
+  const share = routeShell.querySelector<HTMLButtonElement>("[data-create-share]")
+  share?.addEventListener("click", () => writeClipboardText(window.location.href, share))
+  const syncLocation = () => {
+    const url = new URL(window.location.href)
+    for (const key of ["kind", "itemId", ...settings] as const) {
+      const param = key === "itemId" ? "item" : key
+      if (state[key] === createDefaults[key]) url.searchParams.delete(param)
+      else url.searchParams.set(param, state[key])
+    }
+    if (url.href !== window.location.href) {
+      if (share) share.dataset.copied = "false"
+      history.replaceState(history.state, "", url)
+    }
+  }
+
   const copy = routeShell.querySelector<HTMLButtonElement>("[data-create-copy]")
   copy?.addEventListener("click", () => {
     const command = commandCode.textContent?.trim()
@@ -6097,6 +6127,7 @@ function wireCreateRoute(): void {
   }
 
   const renderPreview = async () => {
+    syncLocation()
     const activeItem = getActiveItem()
     previewTitle.textContent = activeItem.title
     previewDescription.textContent = activeItem.description
@@ -6164,18 +6195,10 @@ function wireCreateRoute(): void {
       select(button, button.dataset.kind === state.kind)
     })
 
-    routeShell.querySelectorAll<HTMLButtonElement>(".create-option-group").forEach((group) => {
-      const heading = group.querySelector("h3")?.textContent?.trim()
-      const activeValue = heading === "Base"
-        ? state.base
-        : heading === "Theme"
-          ? state.theme
-          : heading === "Font"
-            ? state.font
-            : heading === "Template"
-              ? state.template
-              : ""
-
+    routeShell.querySelectorAll<HTMLElement>(".create-option-group").forEach((group) => {
+      const key = settings.find(setting => setting === group.dataset.setting)
+      if (!key) return
+      const activeValue = state[key]
       group.querySelectorAll<HTMLButtonElement>(".create-option-card").forEach((button) => {
         select(button, button.dataset.value === activeValue)
       })
@@ -6204,11 +6227,7 @@ function wireCreateRoute(): void {
     const kindButton = target.closest(".create-kind-pill")
     if (kindButton instanceof HTMLButtonElement) {
       const nextKind = kindButton.dataset.kind as CreateCatalogKind | undefined
-      if (!nextKind) {
-        return
-      }
-
-      if (!Object.prototype.hasOwnProperty.call(createCatalog, nextKind)) return
+      if (!nextKind || !createKindOrder.includes(nextKind)) return
       filterInput.value = ""
       list.scrollTop = 0
       state.kind = nextKind
@@ -6241,17 +6260,10 @@ function wireCreateRoute(): void {
         return
       }
 
-      const groupHeading = optionButton.closest(".create-option-group")?.querySelector("h3")?.textContent?.trim()
-      if (groupHeading === "Base") {
-        state.base = nextValue
-      } else if (groupHeading === "Theme" && installThemes.some(({ name }) => name === nextValue)) {
-        state.theme = nextValue
-      } else if (groupHeading === "Font") {
-        state.font = nextValue
-      } else if (groupHeading === "Template") {
-        state.template = nextValue
-      }
-
+      const group = optionButton.closest<HTMLElement>("[data-setting]")
+      const key = settings.find(setting => setting === group?.dataset.setting)
+      if (!key) return
+      state[key] = nextValue
       renderControls()
       void renderPreview()
     }
@@ -6262,6 +6274,8 @@ function wireCreateRoute(): void {
   })
 
   void render()
+  const current = list.querySelector<HTMLElement>(".is-active")
+  if (current) list.scrollTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top
 }
 
 function resolveInitialThemeName(): string {

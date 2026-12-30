@@ -1092,7 +1092,6 @@ function CreatePage() {
   const activeItems = createCatalog[activeKind]
   const activeItem = activeItems[0]
   const createInstallCommand = buildCreateInstallCommand(activeItem, theme)
-  let copiedLabel = $state("Share")
 
   return (
     <div class="create-route-shell">
@@ -1118,19 +1117,9 @@ function CreatePage() {
             <button type="button" class="button button-ghost" data-create-reset>
               Reset
             </button>
-            <button
-              type="button"
-              class="button button-ghost"
-              onClick$={() => {
-                if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.clipboard) {
-                  return
-                }
-
-                writeClipboardText(window.location.href)
-                copiedLabel = "Copied"
-              }}
-            >
-              {copiedLabel}
+            <button type="button" class="button button-ghost" data-create-share>
+              <span class="copy-icon-idle">Share</span>
+              <span class="copy-icon-done">Copied</span>
             </button>
             <a class="button" href={withSiteBasePath("/docs/installation")}>
               Install
@@ -1246,7 +1235,7 @@ function CreatePage() {
               </p>
             </div>
 
-            <section class="create-option-group">
+            <section class="create-option-group" data-setting="base">
               <div class="create-option-group-head">
                 <h3>Base</h3>
               </div>
@@ -1265,7 +1254,7 @@ function CreatePage() {
               </div>
             </section>
 
-            <section class="create-option-group">
+            <section class="create-option-group" data-setting="theme">
               <div class="create-option-group-head">
                 <h3>Theme</h3>
               </div>
@@ -1284,7 +1273,7 @@ function CreatePage() {
               </div>
             </section>
 
-            <section class="create-option-group">
+            <section class="create-option-group" data-setting="font">
               <div class="create-option-group-head">
                 <h3>Font</h3>
               </div>
@@ -1303,7 +1292,7 @@ function CreatePage() {
               </div>
             </section>
 
-            <section class="create-option-group">
+            <section class="create-option-group" data-setting="template">
               <div class="create-option-group-head">
                 <h3>Template</h3>
               </div>
