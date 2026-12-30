@@ -226,7 +226,8 @@ describe('builtin registry render completeness', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('tabs')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
     expect(source).toContain("variant?: 'default' | 'line'")
     expect(source).toContain("data-variant={variant}")
-    expect(source).toContain("variant === 'default' ? 'rounded-lg bg-muted p-1'")
+    expect(source).toContain("variant === 'default' ? 'cn-tabs-list-variant-default rounded-lg bg-muted p-1'")
+    expect(source).toContain(" : 'cn-tabs-list-variant-line gap-4 border-b bg-transparent p-0")
     expect(source).toContain('[[data-variant=line]_&][data-state=active]:border-foreground')
   })
 
