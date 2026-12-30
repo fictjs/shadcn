@@ -125,13 +125,13 @@ function TabsIconOnly() {
     <Example title="Icon Only">
       <Tabs defaultValue="home">
         <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
-          <TabsTrigger value="home">
+          <TabsTrigger value="home" aria-label="Home">
             <HomeIcon />
           </TabsTrigger>
-          <TabsTrigger value="search">
+          <TabsTrigger value="search" aria-label="Search">
             <SearchIcon />
           </TabsTrigger>
-          <TabsTrigger value="settings">
+          <TabsTrigger value="settings" aria-label="Settings">
             <ExampleSettingsIcon />
           </TabsTrigger>
         </TabsList>

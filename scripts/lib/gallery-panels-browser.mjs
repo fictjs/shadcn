@@ -15,4 +15,10 @@ export async function checkGalleryPanels(page, mount) {
   await home.press('ArrowRight')
   await expect(firstTabs.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'true')
   await expect(home).toHaveAttribute('aria-selected', 'false')
+  const icons = page.locator('[data-slot=example]').filter({ hasText: 'Icon Only' })
+  for (const name of ['Home', 'Search', 'Settings']) {
+    await expect(icons.getByRole('tab', { name, exact: true })).toBeVisible()
+  }
+  await icons.getByRole('tab', { name: 'Search' }).press('ArrowRight')
+  await expect(icons.getByRole('tab', { name: 'Settings' })).toBeFocused()
 }
