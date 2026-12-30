@@ -99,6 +99,7 @@ interface NormalizeRemoteEntryOptions {
 
 export interface RegistryCatalogOptions extends RegistrySourceOptions {
   registries?: string[]
+  onUnavailable?: (source: string) => void
 }
 
 export async function loadRegistryCatalog(options: RegistryCatalogOptions = {}): Promise<RegistryCatalogRecord[]> {
@@ -111,7 +112,15 @@ export async function loadRegistryCatalog(options: RegistryCatalogOptions = {}):
   }
   // Paginate across the merged set, while preserving source priority.
   const catalogs = await mapWithConcurrency([...sources], REMOTE_REGISTRY_FETCH_CONCURRENCY,
-    registry => catalogForSource({ ...options, config, registry }))
+    async registry => {
+      try {
+        return await catalogForSource({ ...options, config, registry })
+      } catch (error) {
+        if (!options.onUnavailable) throw error
+        options.onUnavailable(registry)
+        return []
+      }
+    })
   return catalogs.flat()
 }
 

@@ -36,6 +36,17 @@ export async function main(argv: string[]): Promise<void> {
   registerPreset(program)
   registerRegistry(program)
 
+  program.command('mcp')
+    .description('Serve read-only Fict registry tools over MCP stdio')
+    .action(async () => {
+      const [{ serveStdio }, { createServer }] = await Promise.all([
+        import('@modelcontextprotocol/server/stdio'), import('../mcp'),
+      ])
+      serveStdio(() => createServer(location()), {
+        onerror: () => console.error('MCP transport error.'),
+      })
+    })
+
   program.command('migrate')
     .description('Migrate Fict component imports or project design settings')
     .argument('[migration]', 'Migration name')

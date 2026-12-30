@@ -18,6 +18,7 @@ import {
   runBlocksInstall,
   runInit,
 } from '../dist/index.js'
+import { checkMcp } from './lib/mcp-stdio.mjs'
 import { checkBrowserExamples } from './lib/registry-browser.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -31,6 +32,8 @@ const options = { cwd, skipInstall: true }
 function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
+    import mcp = require('@fictjs/shadcn/mcp')
+    mcp.createServer({ cwd: '.' })
     const components: string[] = cli.listBuiltinComponentNames()
     const previews: string[] = cli.listBuiltinExampleNames()
     const view = cli.getBuiltinExample(previews[0])
@@ -162,6 +165,7 @@ async function prepareConsumer() {
     assert.equal(mod.registryItemSchema.parse({ name: 'news', type: 'registry:ui' }).name, 'news')
   }
   await runInit(options)
+  await checkMcp(cwd)
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })
   // A strict consumer must not pick up the AI peer's unrelated media declarations.

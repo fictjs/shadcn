@@ -6,6 +6,7 @@ export default defineConfig([
   {
     entry: {
       index: 'src/index.ts',
+      mcp: 'src/mcp/index.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {
@@ -21,6 +22,8 @@ export default defineConfig([
     esbuildPlugins: [{
       name: 'registry-source',
       setup(build) {
+        // Keep the MCP SDK and its second registry bundle off the ordinary CLI startup path.
+        build.onResolve({ filter: /^\.\.\/mcp$/ }, () => ({ path: '@fictjs/shadcn/mcp', external: true }))
         build.onLoad({ filter: /\.(?:tsx?|js|txt)$/ }, async args => {
           if (args.suffix !== '?raw') return
           return { contents: await readFile(args.path), loader: 'text' }

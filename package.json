@@ -26,6 +26,10 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./mcp": {
+      "import": { "types": "./dist/mcp.d.ts", "default": "./dist/mcp.js" },
+      "require": { "types": "./dist/mcp.d.cts", "default": "./dist/mcp.cjs" }
+    },
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },
@@ -78,6 +82,7 @@
   },
   "dependencies": {
     "@babel/parser": "7.29.15",
+    "@modelcontextprotocol/server": "2.4.0",
     "commander": "^14.0.3",
     "cross-spawn": "^7.1.2",
     "diff": "^8.0.4",

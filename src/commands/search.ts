@@ -8,7 +8,7 @@ import {
   listBuiltinThemeNames,
 } from '../registry'
 import { builtinExamples } from '../registry/examples'
-import { loadRegistryCatalog } from '../registry/source'
+import { loadRegistryCatalog, type RegistryCatalogOptions } from '../registry/source'
 
 export function runSearch(query: string): string {
   const normalized = query.trim().toLowerCase()
@@ -40,10 +40,7 @@ export function runSearch(query: string): string {
     .join('\n')
 }
 
-export interface RegistrySearchOptions {
-  cwd?: string
-  registry?: string
-  registries?: string[]
+export interface RegistrySearchOptions extends RegistryCatalogOptions {
   type?: string
   json?: boolean
   limit?: number
