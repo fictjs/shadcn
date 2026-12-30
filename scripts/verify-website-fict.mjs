@@ -56,6 +56,7 @@ for (const page of pages) {
 for (const [family, familyPreviewNames] of Object.entries(previewCatalog)) {
   assert.ok(pages.includes(family), `Missing navigation entry for ${family}`)
   assert.ok(Array.isArray(familyPreviewNames), `Invalid preview catalog entry for ${family}`)
+  assert.equal(new Set(familyPreviewNames).size, familyPreviewNames.length, 'Duplicate preview in ' + family)
   for (const previewName of familyPreviewNames) {
     previewNames.add(previewName)
     const registryPath = path.join(registryRoot, `${previewName}.json`)
