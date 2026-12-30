@@ -34,7 +34,7 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 <Step>Install the runtime dependencies.</Step>
 
 ```bash
-npm install @fictjs/radix-ui
+npm install @fictjs/radix-ui @fictjs/floating-ui-dom
 ```
 
 <Step>Add the supporting files.</Step>
@@ -93,5 +93,5 @@ export default function NavigationMenuExample() {
 - Put `NavigationMenuItem` entries in `NavigationMenuList`. For a direct destination, use a `NavigationMenuLink` without a trigger.
 - Pair `NavigationMenuTrigger` with `NavigationMenuContent` in the same item to show a panel of links.
 - Use `align="start"`, `"center"` or `"end"` on `NavigationMenu` to align the shared viewport with the menu. Start and end follow the writing direction. `side` also accepts `"top"`, `"bottom"`, `"left"`, `"right"`, `"inline-start"` and `"inline-end"`.
-- Set `sideOffset` and `alignOffset` in pixels. A positive alignment offset moves the panel inward from the selected edge. Allow room on the chosen side.
+- Set `sideOffset` and `alignOffset` in pixels. A positive alignment offset moves the panel inward from the selected edge. Top and bottom panels shift horizontally to keep their links on screen. Allow room on the chosen side.
 - Use `viewport={false}` for panels under individual items. To position the shared viewport yourself, disable the automatic viewport and add one `NavigationMenuPositioner` after the list.

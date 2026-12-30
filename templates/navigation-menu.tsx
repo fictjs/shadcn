@@ -1,4 +1,5 @@
-import type { JSX } from 'fict'
+import { onDestroy, type JSX } from 'fict'
+import { autoUpdate } from '@fictjs/floating-ui-dom'
 import { NavigationMenu as Primitive } from '@fictjs/radix-ui'
 import { ChevronDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
@@ -57,13 +58,55 @@ export function NavigationMenuTrigger(props: PrimitiveProps<'Trigger'>) {
   )
 }
 
+// The primitive moves content from its item into the shared viewport.
+// Watch only the visible layer and leave the trigger's layout unchanged.
+function panelRef(ref: PrimitiveProps<'Content'>['ref'], viewport: boolean) {
+  let disconnect: (() => void) | undefined
+  onDestroy(() => disconnect?.())
+  return (node: HTMLDivElement | null) => {
+    disconnect?.()
+    disconnect = undefined
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+    if (!node || typeof window === 'undefined') return
+    let active = true
+    disconnect = () => { active = false }
+    queueMicrotask(() => {
+      if (!active || !node.isConnected) return
+      const panel = viewport ? node.parentElement : node
+      const anchor = panel?.parentElement
+      if (!panel || !anchor) return
+      if (viewport ? !['top', 'bottom'].includes(panel.dataset.side ?? '') : anchor.dataset.slot !== 'navigation-menu-item') return
+      let shift = 0
+      const stop = autoUpdate(anchor, panel, () => {
+        const rect = panel.getBoundingClientRect()
+        const left = rect.left - shift
+        const room = Math.max(0, panel.ownerDocument.documentElement.clientWidth - rect.width)
+        const inset = Math.min(8, room / 2)
+        const next = Math.max(inset, Math.min(left, room - inset)) - left
+        if (next === shift) return
+        shift = next
+        panel.style.setProperty('--nav-shift', shift + 'px')
+      })
+      disconnect = () => {
+        stop()
+        panel.style.removeProperty('--nav-shift')
+      }
+    })
+  }
+}
+
 export function NavigationMenuContent(props: PrimitiveProps<'Content'>) {
-  const { class: classProp, className = classProp, ...rest } = props
+  const { class: classProp, className = classProp, ref, ...rest } = props
+  const bind = panelRef(ref, false)
   return (
     <Primitive.Content
       data-slot="navigation-menu-content"
+      ref={bind}
       class={cn(
         'start-0 top-0 w-full p-2 md:absolute md:w-auto',
+        '[[data-slot=navigation-menu-item]>&]:w-max [[data-slot=navigation-menu-item]>&]:max-w-[calc(100vw-1rem)] [[data-slot=navigation-menu-item]>&]:overflow-x-auto',
+        '[[data-slot=navigation-menu-item]>&]:ml-[var(--nav-shift,0px)] [[data-slot=navigation-menu-item]>&]:-mr-[var(--nav-shift,0px)]',
         '[[data-slot=navigation-menu-item]>&]:absolute [[data-slot=navigation-menu-item]>&]:top-full [[data-slot=navigation-menu-item]>&]:z-50 [[data-slot=navigation-menu-item]>&]:mt-1.5 [[data-slot=navigation-menu-item]>&]:rounded-lg [[data-slot=navigation-menu-item]>&]:border [[data-slot=navigation-menu-item]>&]:bg-popover [[data-slot=navigation-menu-item]>&]:text-popover-foreground [[data-slot=navigation-menu-item]>&]:shadow-md',
         'cn-navigation-menu-content',
         className,
@@ -94,8 +137,8 @@ export function NavigationMenuIndicator(props: PrimitiveProps<'Indicator'>) {
 }
 
 const sides = {
-  bottom: 'top-full mt-[var(--nav-gap)]',
-  top: 'bottom-full mb-[var(--nav-gap)]',
+  bottom: 'top-full mt-[var(--nav-gap)] ml-[var(--nav-shift,0px)] -mr-[var(--nav-shift,0px)]',
+  top: 'bottom-full mb-[var(--nav-gap)] ml-[var(--nav-shift,0px)] -mr-[var(--nav-shift,0px)]',
   left: 'right-full mr-[var(--nav-gap)]',
   right: 'left-full ml-[var(--nav-gap)]',
   'inline-start': 'end-full me-[var(--nav-gap)]',
@@ -138,11 +181,13 @@ export function NavigationMenuPositioner(props: JSX.IntrinsicElements['div'] & M
 }
 
 function ViewportSurface(props: PrimitiveProps<'Viewport'>) {
-  const { class: classProp, className = classProp, ...rest } = props
+  const { class: classProp, className = classProp, ref, ...rest } = props
+  const bind = panelRef(ref, true)
   return (
     <Primitive.Viewport
       data-slot="navigation-menu-viewport"
-      class={cn('relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow md:w-[var(--radix-navigation-menu-viewport-width)]', 'cn-navigation-menu-viewport', className)}
+      ref={bind}
+      class={cn('relative h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-[calc(100vw-1rem)] overflow-x-auto overflow-y-hidden rounded-md border bg-popover text-popover-foreground shadow md:w-[var(--radix-navigation-menu-viewport-width)]', 'cn-navigation-menu-viewport', className)}
       {...rest}
     />
   )

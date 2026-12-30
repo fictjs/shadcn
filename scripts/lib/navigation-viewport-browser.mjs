@@ -48,6 +48,43 @@ export async function checkNavigationViewport(page, mount) {
   await expect(inline.getByRole('link', { name: /Changelog/ })).toHaveAttribute('href', '/docs/changelog')
   await expect(inline.locator('[data-slot=navigation-menu-positioner]')).toHaveCount(0)
 
+  await page.keyboard.press('Escape')
+  const originalSize = page.viewportSize()
+  try {
+    for (const [root, name] of [[menu, 'Components'], [inline, 'List']]) {
+      const button = root.getByRole('button', { name, exact: true })
+      await button.press('Enter')
+      const content = root.locator('[data-slot=navigation-menu-content]')
+      await expect(content).toBeVisible()
+      // Keep the same panel open across grid breakpoints. A one-time clamp
+      // can fix a narrow window and still leave the panel shifted on desktop.
+      for (const width of [768, 320, 1280]) {
+        await page.setViewportSize({ width, height: 840 })
+        await expect.poll(() => content.evaluate(node => {
+          const doc = node.ownerDocument.documentElement
+          const panel = node.getBoundingClientRect()
+          if (doc.scrollWidth > doc.clientWidth || node.scrollWidth > node.clientWidth) return false
+          const links = [...node.querySelectorAll('a')]
+          return links.length > 0 && links.every(link => {
+            const box = link.getBoundingClientRect()
+            return box.width > 0 && box.left >= Math.max(0, panel.left) && box.right <= Math.min(doc.clientWidth, panel.right)
+          })
+        })).toBe(true)
+      }
+      const anchor = root === inline ? button : root
+      const layer = root === inline ? content : panel
+      await expect.poll(async () => {
+        const menuRect = await anchor.boundingBox()
+        const layerRect = await layer.boundingBox()
+        return menuRect && layerRect && Math.round(layerRect.x - menuRect.x)
+      }).toBe(0)
+      await page.keyboard.press('Escape')
+      await expect(button).toBeFocused()
+    }
+  } finally {
+    await page.setViewportSize(originalSize)
+  }
+
   await mount('registry-navigation-position')
   for (const [name, side, align, gap, offset] of [
     ['End', 'bottom', 'end', 12, 8],

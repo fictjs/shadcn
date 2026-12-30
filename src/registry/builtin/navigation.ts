@@ -816,6 +816,6 @@ export function CollapsibleContent(props: Parameters<typeof CollapsiblePrimitive
   },
   componentSource('navigation-menu', 'Navigation links with an optional shared content viewport', navigationMenuSource, {
     registryDependencies: ['component-icons'],
-    dependencies: ['@fictjs/radix-ui'],
+    dependencies: ['@fictjs/radix-ui', '@fictjs/floating-ui-dom'],
   }),
 ]
