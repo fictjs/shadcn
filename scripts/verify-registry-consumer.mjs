@@ -38,6 +38,8 @@ function checkPackageTypes() {
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
     import registry = require('@fictjs/shadcn-registry')
     import schema = require('@fictjs/shadcn-registry/schema')
+    import transforms = require('@fictjs/shadcn-registry/transform')
+    const logical: string = transforms.applyRtlMapping('pl-4')
     const entry: schema.RegistryItem = registry.registryItemSchema.parse({ name: 'kit', type: 'registry:item' })
     const endpoint: string = registry.resolveRegistryRequest('https://example.org/{name}', entry.name, 'nova').url
     const validate: (options?: registry.RegistrySourceOptions) => Promise<registry.RegistryValidationReport> = registry.validateRegistry
@@ -76,6 +78,8 @@ function checkPackageTypes() {
     const blocks: string[] = listBuiltinBlockNames()
     import { buildRegistry, registrySchema, resolveRegistryRequest } from '@fictjs/shadcn-registry'
     import type { Registry, RegistryConfig } from '@fictjs/shadcn-registry/schema'
+    import { transformDirection } from '@fictjs/shadcn-registry/transform'
+    const source: string = transformDirection('<div class="ml-2" />')
     const catalog: Registry = registrySchema.parse({ name: 'demo', homepage: 'https://example.org', items: [] })
     const sources: RegistryConfig = { '@team': 'https://example.org/{name}' }
     const headers: Record<string, string> = resolveRegistryRequest(sources['@team'], catalog.name, 'lyra').headers
@@ -144,6 +148,11 @@ async function prepareConsumer() {
       const svg = renderToString(() => mod.CheckIcon({}))
       assert.ok(svg.includes('<path') && svg.includes('data-icon-library="' + library + '"'))
     }
+  }
+  const transformEntry = '@fictjs/shadcn-registry/transform'
+  for (const mod of [require(transformEntry), await import(transformEntry)]) {
+    assert.equal(mod.transformDirection('<div class="ml-2" />'), '<div class="ms-2" />')
+    assert.equal(mod.transformRegistryImports("import c from 'clsx'", 'cn').changes, 1)
   }
   for (const mod of [require('@fictjs/shadcn-registry'), await import('@fictjs/shadcn-registry')]) {
     const request = mod.resolveRegistryRequest('https://example.org/{style}/{name}', 'card', 'nova')

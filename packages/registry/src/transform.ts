@@ -115,3 +115,5 @@ export function transformRegistryImports(source: string, migration: ImportMigrat
   for (const { start, end, text } of edits.reverse()) content = content.slice(0, start) + text + content.slice(end)
   return { content, changes: edits.length, unsupported }
 }
+
+export { applyRtlMapping, transformDirection } from './rtl'

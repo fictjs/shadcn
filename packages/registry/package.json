@@ -39,6 +39,7 @@
     "zod": "^4.1.8"
   },
   "devDependencies": {
+    "@babel/types": "7.29.20",
     "@types/node": "^25.9.13",
     "@types/semver": "^7.8.0",
     "tsup": "^8.5.1",

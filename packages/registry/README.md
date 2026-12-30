@@ -20,3 +20,17 @@ const item = registryItemSchema.parse(source.items[0])
 The schemas describe the shadcn wire format. Validate local files, includes,
 install targets and dependency references before distributing a registry.
 The MIT notices for shadcn/ui are in `LICENSE.shadcn`.
+
+Use `@fictjs/shadcn-registry/transform` to migrate import declarations or RTL classes in memory.
+
+```ts
+import { transformDirection, transformRegistryImports } from '@fictjs/shadcn-registry/transform'
+
+const { content, unsupported } = transformRegistryImports(source, 'radix', 'panel.tsx')
+const logical = transformDirection(content, true, 'panel.tsx')
+```
+
+`transformDirection` edits literal classes and supported menu sides. It preserves
+comments, quoted text and dynamic templates. `applyRtlMapping` exposes the
+reference utility mappings. For TSX the transform uses native Tailwind classes
+and explicit RTL variants when logical aliases need an extra plugin.
