@@ -810,7 +810,15 @@ export function Accordion(props: SelectionProps) {
   const mode = selection(props)
   const { class: classProp, className = classProp, type, multiple, value, defaultValue, onValueChange,
     allowsMultipleExpanded, expandedKeys, defaultExpandedKeys, onExpandedChange, disabled, isDisabled, ...rest } = props
-  return <AccordionPrimitive.Root data-slot='accordion' disabled={disabled ?? isDisabled} class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} dir={direction()} />
+  // Accordion consumes dir for arrow keys. Bind the HTML attribute separately
+  // so text, logical spacing and keyboard movement agree in SSR and the browser.
+  return (
+    <AccordionPrimitive.Root
+      data-slot='accordion' disabled={disabled ?? isDisabled}
+      class={cn('flex w-full flex-col', 'cn-accordion', className)}
+      {...rest} {...mode} dir={direction()} {...{ 'attr:dir': direction() }}
+    />
+  )
 }
 
 type SlotProps = { asChild?: boolean }
