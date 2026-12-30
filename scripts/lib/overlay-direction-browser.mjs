@@ -44,6 +44,18 @@ export async function checkOverlayDirection(page, mount, example) {
       const dialog = page.getByRole('dialog')
       await expect(dialog).toHaveCSS('direction', dir)
       await expect(dialog).toHaveAttribute('lang', lang)
+      if (slot === 'drawer') {
+        const name = { ar: 'النشاط الأخير', en: 'Recent activity', he: 'פעילות אחרונה' }[lang]
+        const chart = dialog.getByRole('group', { name, exact: true })
+        const bars = chart.locator('rect[data-series]')
+        await expect(bars).toHaveCount(13)
+        const tick = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : lang).format(400)
+        await expect(chart.locator('text').first()).toHaveText(tick)
+        const first = await bars.first().boundingBox()
+        const last = await bars.last().boundingBox()
+        expect(first.x > last.x).toBe(dir === 'rtl')
+        expect(first.height).toBeGreaterThan(last.height)
+      }
       await page.keyboard.press('Escape')
       await expect(dialog).toBeHidden()
       await expect(trigger).toBeFocused()
