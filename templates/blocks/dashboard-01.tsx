@@ -6,13 +6,20 @@ import {
 import { useId } from '@fictjs/id'
 import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartPlot } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerPortal, DrawerTitle } from '@/components/ui/drawer'
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import {
+  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal,
+  DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -38,9 +45,11 @@ import {
   ChevronsLeftIcon,
   ChevronsRightIcon,
   Columns3Icon,
+  EllipsisVerticalIcon,
   GripVerticalIcon,
   LoaderIcon,
   PlusIcon,
+  StarIcon,
   TrendingDownIcon,
   TrendingUpIcon,
 } from '@/lib/example-icons'
@@ -121,7 +130,7 @@ function Analytics() {
 }
 
 const initial = dashboardTableRows.map(row => ({
-  ...row, id: String(row.id), target: Number(row.target), limit: Number(row.limit),
+  ...row, id: String(row.id), favorite: false, target: Number(row.target), limit: Number(row.limit),
 }))
 type Report = (typeof initial)[number]
 const sectionTypes = [...new Set([...initial.map(row => row.type), 'Executive Summary', 'Technical Approach', 'Design', 'Capabilities', 'Focus Documents'])]
@@ -165,7 +174,12 @@ function reportColumns(edit: (report: Report) => void, update: UpdateReport) {
       header: 'Header', sortFn: 'text', filterFn: 'includesString', enableHiding: false,
       cell: context => {
         const header = context.getValue()
-        return <Button variant="link" class="h-auto p-0" data-section-link={context.row.id} onClick={() => edit(context.row.original)}>{header}</Button>
+        return (
+          <Button variant="link" class="h-auto p-0" data-section-link={context.row.id} onClick={() => edit(context.row.original)}>
+            {context.row.original.favorite && <StarIcon aria-hidden="true" class="size-3 fill-current" />}
+            {header}
+          </Button>
+        )
       },
     }),
     column.accessor('type', {
@@ -205,6 +219,40 @@ function reportColumns(edit: (report: Report) => void, update: UpdateReport) {
       },
     }),
   ])
+}
+
+type ReportActions = {
+  show: (report: Report, remove: boolean) => void
+  duplicate: (report: Report) => void
+  favorite: (report: Report, favorite: boolean) => void
+}
+
+function SectionActions(props: { report: Report; actions: ReportActions }) {
+  let openingDialog = false
+  function show(remove: boolean) {
+    openingDialog = true
+    props.actions.show(props.report, remove)
+  }
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon-sm" data-section-action={props.report.id} aria-label={'Actions for ' + props.report.header}>
+          <EllipsisVerticalIcon class="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" onCloseAutoFocus={event => {
+        if (openingDialog) event.preventDefault()
+        openingDialog = false
+      }}>
+        <DropdownMenuItem onSelect={() => show(false)}>Edit</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => props.actions.duplicate(props.report)}>Make a copy</DropdownMenuItem>
+        <DropdownMenuCheckboxItem checked={props.report.favorite}
+          onCheckedChange={value => props.actions.favorite(props.report, value === true)}>Favorite</DropdownMenuCheckboxItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={() => show(true)}>Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 }
 
 const monthlyVisits = [
@@ -279,7 +327,9 @@ function Reports() {
   const data = createSignal(initial)
   const view = createSignal('outline')
   const editing = createSignal<Report | null>(null)
+  const deleting = createSignal<Report | null>(null)
   const open = () => editing() !== null
+  const confirming = () => deleting() !== null
   const { toast } = useSonner()
   const update: UpdateReport = (id, field, value) => {
     const current = data().find(row => row.id === id)
@@ -290,18 +340,40 @@ function Reports() {
   let serial = 0
   const nextId = () => 'local-' + ++serial
   let root: HTMLElement | null = null
-  let origin: { id: string; index: number } | undefined
+  let origin: { id: string; index: number; action?: boolean } | undefined
   function add() {
     origin = { id: '', index: 0 }
-    editing({ id: '', header: '', type: 'Narrative', status: 'Not Started', target: 1, limit: 0, reviewer: 'Assign reviewer' })
+    editing({ id: '', header: '', favorite: false, type: 'Narrative', status: 'Not Started', target: 1, limit: 0, reviewer: 'Assign reviewer' })
   }
   function edit(report: Report) {
     origin = { id: report.id, index: rows().findIndex(row => row.id === report.id) }
     editing(report)
   }
+  const actions: ReportActions = {
+    show(report, remove) {
+      origin = { id: report.id, index: rows().findIndex(row => row.id === report.id), action: true }
+      if (remove) deleting(report)
+      else editing(report)
+    },
+    duplicate(report) {
+      const copy = { ...report, id: nextId(), header: report.header + ' (copy)', favorite: false }
+      data(data().flatMap(row => row.id === report.id ? [row, copy] : [row]))
+      toast.success('Copied ' + report.header)
+    },
+    favorite(report, favorite) {
+      data(data().map(row => row.id === report.id ? { ...row, favorite } : row))
+    },
+  }
+  function remove() {
+    const report = deleting()
+    if (!report) return
+    table.getRow(report.id).toggleSelected(false)
+    data(data().filter(row => row.id !== report.id))
+    deleting(null)
+  }
   function restoreFocus(event: Event) {
-    if (!origin || !root?.isConnected || open()) return
-    const { id, index } = origin
+    if (!origin || !root?.isConnected || open() || confirming()) return
+    const { id, index, action } = origin
     origin = undefined
     if (!id) {
       event.preventDefault()
@@ -309,8 +381,9 @@ function Reports() {
       return
     }
     // Sorting and filtering can move the edited row or remove it from this page.
-    const links = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-section-link]'))
-    const target = links.find(link => link.dataset.sectionLink === id)
+    const attribute = action ? 'data-section-action' : 'data-section-link'
+    const links = Array.from(root.querySelectorAll<HTMLButtonElement>('[' + attribute + ']'))
+    const target = links.find(link => link.getAttribute(attribute) === id)
       ?? links[Math.min(index, links.length - 1)]
       ?? root.querySelector<HTMLInputElement>('input[type="search"]')
     if (target) {
@@ -423,6 +496,7 @@ function Reports() {
                       </Button>
                     </TableHead>
                   ))}
+                  <TableHead class="w-10"><span class="sr-only">Actions</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody renderEmptyState={noReports}>
@@ -443,6 +517,7 @@ function Reports() {
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}><FlexRender cell={cell} /></TableCell>
                       ))}
+                      <TableCell><SectionActions report={row.original} actions={actions} /></TableCell>
                     </TableRow>
                   )
                 })}
@@ -478,6 +553,18 @@ function Reports() {
           </TabsContent>
         ))}
       </Tabs>
+      <AlertDialog open={confirming} onOpenChange={next => { if (!next) deleting(null) }}>
+        <AlertDialogContent onCloseAutoFocus={restoreFocus} size="sm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete section?</AlertDialogTitle>
+            <AlertDialogDescription>Remove “{deleting()?.header}” from this outline.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={remove}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <Drawer direction={mobile() ? 'bottom' : 'right'} open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
         <DrawerPortal>
           <DrawerContent onCloseAutoFocus={restoreFocus}>
