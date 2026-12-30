@@ -16,6 +16,18 @@ export async function checkControlSlots(page, mount, example) {
     await expect(button).toHaveAttribute('data-variant', 'default')
     await expect(button).toHaveAttribute('data-size', 'default')
   }
+  const send = page.getByRole('button', { name: 'Send' })
+  const help = page.getByRole('link', { name: 'Help' })
+  await send.click()
+  await expect(send).toBeDisabled()
+  await expect(send).toHaveAttribute('data-variant', 'outline')
+  await expect(send).toHaveAttribute('data-size', 'sm')
+  await expect(send).toHaveClass(/border-input/)
+  await expect(help).toHaveAttribute('data-variant', 'link')
+  await expect(help).toHaveAttribute('href', '#help')
+  for (const button of [send, help]) {
+    await expect(button).not.toHaveAttribute('asChild')
+  }
   await slot('label').click()
   await expect(slot('input')).toBeFocused()
   await slot('checkbox').press('Space')

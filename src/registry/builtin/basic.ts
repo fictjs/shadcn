@@ -52,15 +52,22 @@ export type ButtonProps = VariantProps<typeof buttonVariants> & (
   | (Parameters<typeof Slot.Root>[0] & { asChild: true })
 )
 
-export function Button(props: ButtonProps) {
+// Keep each ref type paired with its rendering target after destructuring.
+function splitButtonProps(props: ButtonProps) {
   if (props.asChild) {
     const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-    const classValue = cn(buttonVariants({ variant, size }), className)
+    return { asChild, className, variant, size, rest }
+  }
+  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
+  return { asChild, className, variant, size, rest }
+}
+
+export function Button(props: ButtonProps) {
+  const { asChild, className, variant, size, rest } = splitButtonProps(props)
+  const classValue = cn(buttonVariants({ variant, size }), className)
+  if (asChild) {
     return <Slot.Root class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
   }
-
-  const { asChild, class: classProp, className = classProp, variant = 'default', size = 'default', ...rest } = props
-  const classValue = cn(buttonVariants({ variant, size }), className)
   return <button class={classValue} data-slot='button' data-variant={variant} data-size={size} {...rest} />
 }
 

@@ -1,3 +1,4 @@
+import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -12,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Toggle } from '@/components/ui/toggle'
 
 export default function Controls() {
+  let changed = $state(false)
   return (
     <div>
       <Label htmlFor="query">Query</Label>
@@ -25,8 +27,13 @@ export default function Controls() {
       <Switch aria-label="WiFi" />
       <Switch size="sm" aria-label="Bluetooth" />
       <Toggle>Mute</Toggle>
-      <Button>Send</Button>
-      <Button asChild><a href="#help">Help</a></Button>
+      <Button
+        variant={changed ? 'outline' : 'default'}
+        size={changed ? 'sm' : 'default'}
+        disabled={changed}
+        onClick={() => { changed = true }}
+      >Send</Button>
+      <Button asChild variant={changed ? 'link' : 'default'}><a href="#help">Help</a></Button>
       <Spinner />
     </div>
   )
