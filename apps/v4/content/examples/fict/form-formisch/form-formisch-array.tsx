@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
+import { MinusIcon } from '@/lib/component-icons'
 
 const schema = object({
   emails: pipe(array(object({ address: pipe(string(), email('Enter a valid email address.')) })), minLength(1, 'Add an address.'), maxLength(5, 'Use up to five addresses.')),
@@ -37,7 +38,7 @@ export default function FormFormischArrayExample() {
                       onInput={event => form.setValue(`emails[${index}].address`, event.currentTarget.value)} />
                     <Button type="button" variant="outline" aria-label={'Remove email ' + (index + 1)}
                       disabled={form.value('emails').length === 1}
-                      onClick={() => form.setValue('emails', previous => previous.filter((_, i) => i !== index))}>−</Button>
+                      onClick={() => form.setValue('emails', previous => previous.filter((_, i) => i !== index))}><MinusIcon class="size-4" /></Button>
                   </div>
                   <FieldError id={'form-formisch-array-emails-error-' + index} errors={form.issues(`emails[${index}].address`)} />
                 </Field>

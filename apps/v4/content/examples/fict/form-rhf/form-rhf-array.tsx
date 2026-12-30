@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, type FormRenderProps } from '@/components/ui/form'
+import { MinusIcon } from '@/lib/component-icons'
 
 const schema = z.object({
   emails: z.array(z.object({ address: z.email('Enter a valid email address.') })).min(1, 'Add an address.').max(5, 'Use up to five addresses.'),
@@ -42,7 +43,7 @@ export default function FormRhfArrayExample() {
               <FormField class="grow" control={form.control(`emails[${index}].address`)} render={renderEmails} />
               <Button type="button" variant="outline" class="mt-5" aria-label={'Remove email ' + (index + 1)}
                 disabled={form.value('emails').length === 1}
-                onClick={() => form.setValue('emails', current => current.filter((_, i) => i !== index))}>−</Button>
+                onClick={() => form.setValue('emails', current => current.filter((_, i) => i !== index))}><MinusIcon class="size-4" /></Button>
             </div>
           ))}
           <Button type="button" variant="outline" disabled={form.value('emails').length >= 5}
