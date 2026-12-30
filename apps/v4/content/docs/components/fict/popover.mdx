@@ -106,3 +106,4 @@ export default function PopoverExample() {
 - `open` and `onOpenChange` control visibility. Use `defaultOpen` for the initial state.
 - Set `side` and `align` on `PopoverContent`. Add a `PopoverAnchor` when the panel should align with a different element.
 - `PopoverTrigger` and `PopoverClose` accept `render`. Set `nativeButton={false}` when the trigger is a non-button element that needs keyboard activation.
+- Pass `placement`, `offset`, `crossOffset` and classes to the root to position the panel across portals. The content can override these defaults with `side`, `align`, `sideOffset` or `alignOffset`.

@@ -5,7 +5,7 @@ import type { RegistryEntry } from '../types'
 const tooltipSource = `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
-import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
 ${renderTarget}
@@ -22,17 +22,21 @@ ${slottedControl('TooltipTrigger', 'TooltipPrimitive.Trigger', 'tooltip-trigger'
 type TooltipContentProps = Omit<Parameters<typeof TooltipPrimitive.Content>[0], 'side'> & { side?: SideProp }
 function TooltipSurface(props: TooltipContentProps) {
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, sideOffset = 0, asChild, children, ...rest } = props
+  const { side, class: classProp, className = classProp, asChild, children, ...rest } = props
+  const options = useContext(PortalScope).root
+  const position = overlayPosition(options, side, direction(), options?.placement ? 4 : 0)
   const classes = cn(
     'z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background',
     'cn-tooltip-content rounded-md px-3 py-1.5 text-xs',
-    className,
+    options?.className ?? options?.class, className,
   )
   if (asChild) {
-    return <TooltipPrimitive.Content asChild data-slot="tooltip-content" side={resolveSide(side, direction())} sideOffset={sideOffset} class={classes} {...rest}>{children}</TooltipPrimitive.Content>
+    return <TooltipPrimitive.Content asChild data-slot="tooltip-content" side={position.side} align={position.align} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest}>{children}</TooltipPrimitive.Content>
   }
   return (
-    <TooltipPrimitive.Content data-slot="tooltip-content" side={resolveSide(side, direction())} sideOffset={sideOffset} class={classes} {...rest}>
+    <TooltipPrimitive.Content data-slot="tooltip-content" side={position.side} align={position.align} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset} class={classes} {...rest}>
       {children}
       <TooltipPrimitive.Arrow data-slot="tooltip-arrow" class={cn('z-50 fill-foreground', 'cn-tooltip-arrow')} />
     </TooltipPrimitive.Content>
@@ -275,7 +279,7 @@ export function AlertDialogCancel(props: AlertDialogActionProps) {
 import { createSignal } from 'fict/advanced'
 import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
-import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
@@ -324,16 +328,18 @@ type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 
 
 function PopoverSurface(props: PopoverContentProps) {
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, sideOffset = 4, ...rest } = props
+  const { side, class: classProp, className = classProp, ...rest } = props
+  const options = useContext(PortalScope).root
+  const position = overlayPosition(options, side, direction(), 4)
   return (
     <PopoverPrimitive.Content
       data-slot='popover-content'
-      side={resolveSide(side, direction())}
-      sideOffset={sideOffset}
+      side={position.side} align={position.align} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset}
       class={cn(
         'z-50 w-72 max-h-[var(--radix-popover-content-available-height)] max-w-[var(--radix-popover-content-available-width)] overflow-auto overscroll-contain',
         'rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none',
-        'cn-popover-content', className,
+        'cn-popover-content', options?.className ?? options?.class, className,
       )}
       {...rest}
     />
@@ -376,14 +382,14 @@ export function PopoverDescription(props: JSX.IntrinsicElements['p']) {
 import { createSignal } from 'fict/advanced'
 import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
-import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 ${renderTarget}
 
 ${portalComponents('HoverCard', 'hover-card', 'HoverCard', 'HoverCardRoot')}
 
-type RootProps = Parameters<typeof HoverCardPrimitive.Root>[0]
+type RootProps = PortalRootProps
 type TriggerProps = Parameters<typeof HoverCardPrimitive.Trigger>[0] & RenderTarget & {
   delay?: RootProps['openDelay']
   closeDelay?: RootProps['closeDelay']
@@ -434,14 +440,15 @@ type HoverCardContentProps = Omit<Parameters<typeof HoverCardPrimitive.Content>[
 
 function HoverCardSurface(props: HoverCardContentProps) {
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, align = 'center', sideOffset = 4, ...rest } = props
+  const { side, class: classProp, className = classProp, ...rest } = props
+  const options = useContext(PortalScope).root
+  const position = overlayPosition(options, side, direction(), 4)
   return (
     <HoverCardPrimitive.Content
       data-slot='hover-card-content'
-      side={resolveSide(side, direction())}
-      align={align}
-      sideOffset={sideOffset}
-      class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', className)}
+      side={position.side} align={position.align ?? 'center'} dir={position.dir}
+      sideOffset={position.sideOffset} alignOffset={position.alignOffset}
+      class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', 'cn-hover-card-content', options?.className ?? options?.class, className)}
       {...rest}
     />
   )

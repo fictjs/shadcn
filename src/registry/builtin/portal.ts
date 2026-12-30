@@ -1,27 +1,32 @@
 // Each installed module owns a scope. An explicit portal controls its content,
 // while nested roots start a fresh scope, even for two dialogs of the same kind.
 export function portalComponents(name: string, slot: string, primitive = name, privateRoot?: string) {
-  return `const PortalScope = createContext({ open: (): boolean => true, portalled: false })
+  const floating = ['Popover', 'Tooltip', 'HoverCard'].includes(name)
+  const settings = floating ? ' & PlacementProps' : ''
+  const omitted = floating ? 'placement, offset, crossOffset, class: classProp, className' : ''
+  return `type PortalRootProps = Parameters<typeof ${primitive}Primitive.Root>[0]${settings}
+type PortalState = { open: () => boolean; portalled: boolean; root?: PortalRootProps }
+const PortalScope = createContext<PortalState>({ open: () => true, portalled: false })
 
 function readOpen(value?: boolean | (() => boolean | undefined)) {
   return typeof value === 'function' ? value() : value
 }
 
-function createScope(props: Parameters<typeof ${primitive}Primitive.Root>[0]) {
+function createScope(props: PortalRootProps) {
   const local = createSignal(readOpen(props.defaultOpen) ?? false)
   const open = () => readOpen(props.open) ?? local()
   function change(next: boolean) {
     if (readOpen(props.open) === undefined) local(next)
     props.onOpenChange?.(next)
   }
-  return { open, change, portalled: false }
+  return { open, change, portalled: false, root: props }
 }
 
-${privateRoot ? 'function ' + privateRoot : 'export function ' + name}(props: Parameters<typeof ${primitive}Primitive.Root>[0]) {
-  const scope = untrack(() => createScope(props))
+${privateRoot ? 'function ' + privateRoot : 'export function ' + name}(props: PortalRootProps) {
+  const scope = untrack(() => createScope(props))${omitted ? `\n  const { ${omitted}, ...root } = props` : ''}
   return (
     <PortalScope.Provider value={scope}>
-      <${primitive}Primitive.Root data-slot='${slot}' {...props} open={scope.open} onOpenChange={scope.change} />
+      <${primitive}Primitive.Root data-slot='${slot}' {...${omitted ? 'root' : 'props'}} open={scope.open} onOpenChange={scope.change} />
     </PortalScope.Provider>
   )
 }
@@ -40,7 +45,7 @@ export function ${name}Portal(props: Parameters<typeof ${primitive}Primitive.Por
   // by the parent's aria-hidden pass for the lifetime of the modal.
   return scope.open() || readOpen(props.forceMount) ? (
     <${primitive}Primitive.Portal data-slot='${slot}-portal' {...rest}>
-      <PortalScope.Provider value={{ open: scope.open, portalled: true }}>
+      <PortalScope.Provider value={{ open: scope.open, portalled: true, root: scope.root }}>
         <MountedContent>{children}</MountedContent>
       </PortalScope.Provider>
     </${primitive}Primitive.Portal>

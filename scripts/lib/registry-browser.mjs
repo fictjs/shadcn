@@ -18,6 +18,7 @@ import { checkComboboxKeys } from './combobox-keys-browser.mjs'
 import { checkComboboxChips } from './combobox-chips-browser.mjs'
 import { checkLogicalPlacement } from './logical-placement-browser.mjs'
 import { checkMenuPlacement } from './menu-placement-browser.mjs'
+import { checkOverlayPlacement } from './overlay-placement-browser.mjs'
 import { checkRenderSidebar } from './render-sidebar-browser.mjs'
 import { checkRenderNavigation } from './render-navigation-browser.mjs'
 import { checkRenderOverlays } from './render-overlays-browser.mjs'
@@ -232,6 +233,7 @@ export async function checkBrowserExamples(url, names) {
     await checkComboboxChips(page, mount, 'registry-combobox-chips')
     await checkLogicalPlacement(page, mount, 'registry-logical-placement')
     await checkMenuPlacement(page, mount, 'registry-menu-placement')
+    await checkOverlayPlacement(page, mount, 'registry-overlay-placement')
     await checkRenderSidebar(page, mount, 'registry-render-sidebar')
     await checkRenderNavigation(page, mount, 'registry-render-navigation')
     await checkRenderOverlays(page, mount, 'registry-render-overlays')
