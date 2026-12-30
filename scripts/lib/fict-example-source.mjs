@@ -27,6 +27,7 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 
 // Only these exact external entry points are distributed in example source.
 const packages = new Map([
+  ['@tanstack/table-core', '@tanstack/table-core@9.0.0'],
   ['@fictjs/id', '@fictjs/id@^0.5.0'],
   ['@shadcn/helpers/ai-sdk', '@shadcn/helpers@0.3.0'],
   ['ai/ui', 'ai@7.1.22'],
@@ -43,11 +44,17 @@ export function extractFictPackageDependencies(content) {
   return [...new Set(imports(content).map(id => packages.get(id)).filter(Boolean))].sort()
 }
 
+function publicEntry(id) {
+  if (id === '@/lib/utils') return 'utils'
+  if (id === '@/lib/primitives/render-element') return 'render-element'
+  return /^@\/(?:components\/ui|lib\/hooks)\/([a-z0-9-]+)$/.exec(id)?.[1]
+}
+
 export function extractFictRegistryDependencies(content) {
   const dependencies = new Set()
   for (const id of imports(content)) {
-    const match = /^@\/(?:components\/ui|lib\/hooks)\/([a-z0-9-]+)$/.exec(id)
-    if (match) dependencies.add(match[1])
+    const name = publicEntry(id)
+    if (name) dependencies.add(name)
   }
   return [...dependencies].sort()
 }
@@ -67,8 +74,10 @@ export function extractFictRegistryExports(content) {
 }
 
 export function validateFictRegistryImports(content, registryExports, sourcePath = 'Fict example source') {
-  for (const match of content.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["']@\/(?:components\/ui|lib\/hooks)\/([^"']+)["']/g)) {
-    const [, specifiers, componentName] = match
+  for (const match of content.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["'](@\/[^"']+)["']/g)) {
+    const [, specifiers, id] = match
+    const componentName = publicEntry(id)
+    if (!componentName) continue
     const availableExports = registryExports.get(componentName)
     if (!availableExports) {
       throw new Error(`${sourcePath} imports unknown registry component: ${componentName}`)
@@ -108,7 +117,7 @@ export function validateFictExampleSource(content, sourcePath = 'Fict example so
     }
   }
   for (const id of imports(content)) {
-    if (id === 'fict' || packages.has(id) || /^@\/(?:components\/ui|lib\/hooks)\/[a-z0-9-]+$/.test(id)) continue
+    if (id === 'fict' || packages.has(id) || publicEntry(id)) continue
     if (id.startsWith('./') || id.startsWith('../')) continue
     throw new Error(`${sourcePath} contains a non-registry package import (${id}); examples must use Fict syntax.`)
   }

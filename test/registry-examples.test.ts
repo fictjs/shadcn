@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import previews from '../apps/v4/content/docs/components/fict/preview-catalog.json'
 import {
   getBuiltinExample, listBuiltinExampleNames, loadLock, runAdd, runDiff, runInit, runList, runListFromRegistry,
   runRemove, runUpdate,
@@ -11,7 +12,8 @@ import {
 describe('installable Fict examples', () => {
   it('lists examples separately from framework components', () => {
     const names = listBuiltinExampleNames()
-    expect(names.length).toBe(774)
+    expect(names).toEqual([...new Set(Object.values(previews).flat())].sort((a, b) => a.localeCompare(b, 'en')))
+    expect(names.length).toBeGreaterThanOrEqual(774)
     expect(JSON.parse(runList({ type: 'examples', json: true })).map((entry: { name: string }) => entry.name)).toEqual(names)
     expect(runList({ type: 'components' })).not.toContain('button-group-example')
     expect(getBuiltinExample('../button')).toBeNull()

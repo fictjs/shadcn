@@ -67,11 +67,14 @@ describe('Fict website example sources', () => {
   it('derives registry dependencies from curated UI imports', () => {
     const source = `import { Button } from '@/components/ui/button'
 import { ButtonGroup } from "@/components/ui/button-group"
-import { format } from '@/lib/utils'
+import { formatNumber } from '@/lib/utils'
 
-export default function Demo() { return <ButtonGroup><Button>{format('Save')}</Button></ButtonGroup> }`
+export default function Demo() { return <ButtonGroup><Button>{formatNumber(2800)}</Button></ButtonGroup> }`
 
-    expect(extractFictRegistryDependencies(source)).toEqual(['button', 'button-group'])
+    expect(extractFictRegistryDependencies(source)).toEqual(['button', 'button-group', 'utils'])
+    expect(extractFictRegistryDependencies("import { renderElement } from '@/lib/primitives/render-element'")).toEqual(['render-element'])
+    expect(extractFictPackageDependencies("import { createColumnHelper } from '@tanstack/table-core'")).toEqual(['@tanstack/table-core@9.0.0'])
+    expect(() => validateFictRegistryImports(source, new Map([['button', new Set(['Button'])], ['button-group', new Set(['ButtonGroup'])], ['utils', new Set(['clamp'])]]))).toThrow('utils.formatNumber')
   })
 
   it('records validator package versions from actual imports and rejects private paths', () => {
