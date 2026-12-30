@@ -1395,6 +1395,413 @@
     "spinner-badge",
     "spinner-empty"
   ],
+  "galleryIcons": {
+    "accordion-example": [
+      "ArrowUpRightIcon/IconArrowUpRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowUpRight01Icon"
+    ],
+    "alert-dialog-example": [
+      "BluetoothIcon/IconBluetooth/BluetoothIcon/RiBluetoothLine/BluetoothIcon",
+      "Trash2Icon/IconTrash/TrashIcon/RiDeleteBinLine/Delete02Icon"
+    ],
+    "alert-example": [
+      "CircleAlertIcon/IconExclamationCircle/WarningCircleIcon/RiErrorWarningLine/AlertCircleIcon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/Folder01Icon"
+    ],
+    "attachment-example": [
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ClockIcon/IconClock/ClockIcon/RiTimeLine/Clock01Icon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/Copy01Icon",
+      "DownloadIcon/IconDownload/DownloadIcon/RiDownloadLine/Download01Icon",
+      "FileArchiveIcon/IconFileZip/FileZipIcon/RiFileZipLine/File01Icon",
+      "FileCodeIcon/IconFileCode/FileCodeIcon/RiFileCodeLine/File01Icon",
+      "FileSearchIcon/IconFileSearch/FileSearchIcon/RiFileSearchLine/FileSearchIcon",
+      "FileTextIcon/IconFileText/FileTextIcon/RiFileTextLine/FileIcon",
+      "FileWarningIcon/IconFileAlert/FileXIcon/RiFileWarningLine/FileCorruptIcon",
+      "PresentationIcon/IconPresentation/PresentationIcon/RiSlideshowLine/Presentation01Icon",
+      "RefreshCwIcon/IconRefresh/ArrowClockwiseIcon/RiRefreshLine/RefreshIcon",
+      "TableIcon/IconTable/TableIcon/RiTableLine/TableIcon",
+      "XIcon/IconX/XIcon/RiCloseLine/Cancel01Icon"
+    ],
+    "avatar-example": [
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon"
+    ],
+    "badge-example": [
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight02Icon",
+      "ArrowUpRightIcon/IconArrowRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowRight02Icon",
+      "ArrowUpRightIcon/IconArrowUpRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowRight02Icon",
+      "ArrowUpRightIcon/IconArrowUpRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowUpRightIcon",
+      "BadgeCheck/IconRosetteDiscountCheck/CheckCircleIcon/RiCheckboxCircleLine/CheckmarkBadge02Icon"
+    ],
+    "bubble-example": [
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDown01Icon",
+      "ThumbsDownIcon/IconThumbDown/ThumbsDownIcon/RiThumbDownLine/ThumbsDownIcon",
+      "ThumbsUpIcon/IconThumbUp/ThumbsUpIcon/RiThumbUpLine/ThumbsUpIcon"
+    ],
+    "button-example": [
+      "ArrowLeftCircleIcon/IconCircleArrowLeft/ArrowCircleLeftIcon/RiArrowLeftCircleLine/CircleArrowLeft02Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight02Icon"
+    ],
+    "button-group-example": [
+      "AlertTriangleIcon/IconAlertTriangle/WarningIcon/RiErrorWarningLine/AlertCircleIcon",
+      "ArrowLeftIcon/IconArrowLeft/ArrowLeftIcon/RiArrowLeftLine/ArrowLeft01Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight01Icon",
+      "AudioLinesIcon/IconHeadphones/MicrophoneIcon/RiMicLine/AudioWave01Icon",
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDown01Icon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/Copy01Icon",
+      "FlipHorizontalIcon/IconFlipHorizontal/ArrowsHorizontalIcon/RiArrowLeftRightLine/FlipHorizontalIcon",
+      "FlipVerticalIcon/IconFlipVertical/ArrowsVerticalIcon/RiArrowUpDownLine/FlipVerticalIcon",
+      "HeartIcon/IconBell/HeartIcon/RiHeartLine/Notification02Icon",
+      "MinusIcon/IconMinus/MinusIcon/RiSubtractLine/MinusSignIcon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon",
+      "RotateCwIcon/IconRotateClockwise2/ArrowClockwiseIcon/RiRefreshLine/Rotate01Icon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/Search01Icon",
+      "ShareIcon/IconShare/ShareIcon/RiShareLine/Share03Icon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/Delete02Icon",
+      "UserRoundXIcon/IconUserX/UserMinusIcon/RiUserUnfollowLine/UserRemove01Icon",
+      "VolumeOffIcon/IconVolume/SpeakerSlashIcon/RiVolumeMuteLine/VolumeOffIcon"
+    ],
+    "calendar-example": [
+      "CalendarIcon/IconCalendar/CalendarBlankIcon/RiCalendarLine/CalendarIcon",
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDownIcon",
+      "Clock2Icon/IconClockHour2/ClockIcon/RiTimeLine/Clock03Icon"
+    ],
+    "card-example": [
+      "CaptionsIcon/IconTextCaption/TextTIcon/RiTextWrap/TextCheckIcon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/Add01Icon"
+    ],
+    "chart-example": [
+      "TrendingUpIcon/IconTrendingUp/TrendUpIcon/RiLineChartLine/ChartUpIcon"
+    ],
+    "code-block-example": [
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDown01Icon",
+      "DownloadIcon/IconDownload/DownloadSimpleIcon/RiDownloadLine/Download01Icon",
+      "FileCodeIcon/IconFileCode/FileCodeIcon/RiFileCodeLine/CodeIcon",
+      "TerminalIcon/IconTerminal/TerminalIcon/RiTerminalBoxLine/ComputerTerminal01Icon",
+      "WrapTextIcon/IconTextWrap/ArrowUDownLeftIcon/RiTextWrap/TextWrapIcon"
+    ],
+    "collapsible-example": [
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "FileIcon/IconFile/FileIcon/RiFileLine/File01Icon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/Folder01Icon",
+      "MaximizeIcon/IconMaximize/PlusIcon/RiAddLine/PlusSignIcon",
+      "MinimizeIcon/IconMinimize/MinusIcon/RiSubtractLine/MinusSignIcon"
+    ],
+    "combobox-example": [
+      "ChevronDownIcon/IconSelector/CaretDownIcon/RiArrowDownSLine/UnfoldMoreIcon",
+      "GlobeIcon/IconGlobe/GlobeIcon/RiGlobeLine/Globe02Icon"
+    ],
+    "command-example": [
+      "BellIcon/IconBell/BellIcon/RiNotificationLine/NotificationIcon",
+      "CalculatorIcon/IconCalculator/CalculatorIcon/RiCalculatorLine/CalculatorIcon",
+      "CalendarIcon/IconCalendar/CalendarBlankIcon/RiCalendarLine/CalendarIcon",
+      "ClipboardPasteIcon/IconClipboard/ClipboardIcon/RiClipboardLine/ClipboardIcon",
+      "CodeIcon/IconCode/CodeIcon/RiCodeLine/CodeIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/CopyIcon",
+      "CreditCardIcon/IconCreditCard/CreditCardIcon/RiBankCardLine/CreditCardIcon",
+      "FileTextIcon/IconFileText/FileTextIcon/RiFileTextLine/File02Icon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/FolderIcon",
+      "FolderPlusIcon/IconFolderPlus/FolderPlusIcon/RiFolderAddLine/FolderAddIcon",
+      "HelpCircleIcon/IconHelpCircle/QuestionIcon/RiQuestionLine/HelpCircleIcon",
+      "HomeIcon/IconHome/HouseIcon/RiHomeLine/HomeIcon",
+      "ImageIcon/IconPhoto/ImageIcon/RiImageLine/ImageIcon",
+      "InboxIcon/IconInbox/TrayIcon/RiInboxLine/InboxIcon",
+      "LayoutGridIcon/IconLayoutGrid/GridFourIcon/RiGridLine/GridIcon",
+      "ListIcon/IconList/ListIcon/RiListUnordered/Menu05Icon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon",
+      "ScissorsIcon/IconCut/ScissorsIcon/RiScissorsLine/ScissorIcon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/SettingsIcon",
+      "SmileIcon/IconMoodSmile/SmileyIcon/RiEmotionLine/SmileIcon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/DeleteIcon",
+      "UserIcon/IconUser/UserIcon/RiUserLine/UserIcon",
+      "ZoomInIcon/IconZoomIn/MagnifyingGlassMinusIcon/RiSearchEyeLine/ZoomInAreaIcon",
+      "ZoomOutIcon/IconZoomOut/MagnifyingGlassPlusIcon/RiZoomInLine/ZoomOutAreaIcon"
+    ],
+    "component-example": [
+      "BellIcon/IconBell/BellIcon/RiNotificationLine/NotificationIcon",
+      "BluetoothIcon/IconBluetooth/BluetoothIcon/RiBluetoothLine/BluetoothIcon",
+      "CreditCardIcon/IconCreditCard/CreditCardIcon/RiBankCardLine/CreditCardIcon",
+      "DownloadIcon/IconDownload/DownloadIcon/RiDownloadLine/DownloadIcon",
+      "EyeIcon/IconEye/EyeIcon/RiEyeLine/EyeIcon",
+      "FileCodeIcon/IconFileCode/CodeIcon/RiCodeLine/CodeIcon",
+      "FileIcon/IconFile/FileIcon/RiFileLine/FileIcon",
+      "FileTextIcon/IconFileText/FileTextIcon/RiFileTextLine/File01Icon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/FolderIcon",
+      "FolderOpenIcon/IconFolderOpen/FolderOpenIcon/RiFolderOpenLine/FolderOpenIcon",
+      "FolderSearchIcon/IconFolderSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon",
+      "HelpCircleIcon/IconHelpCircle/QuestionIcon/RiQuestionLine/HelpCircleIcon",
+      "KeyboardIcon/IconKeyboard/KeyboardIcon/RiKeyboardLine/KeyboardIcon",
+      "LanguagesIcon/IconLanguage/TranslateIcon/RiTranslate/LanguageCircleIcon",
+      "LayoutIcon/IconLayout/LayoutIcon/RiLayoutLine/LayoutIcon",
+      "LogOutIcon/IconLogout/SignOutIcon/RiLogoutBoxLine/LogoutIcon",
+      "MailIcon/IconMail/EnvelopeIcon/RiMailLine/MailIcon",
+      "MonitorIcon/IconDeviceDesktop/MonitorIcon/RiComputerLine/ComputerIcon",
+      "MoonIcon/IconMoon/MoonIcon/RiMoonLine/MoonIcon",
+      "MoreHorizontalIcon/IconDots/DotsThreeOutlineIcon/RiMoreLine/MoreHorizontalCircle01Icon",
+      "MoreVerticalIcon/IconDotsVertical/DotsThreeVerticalIcon/RiMore2Line/MoreVerticalCircle01Icon",
+      "PaletteIcon/IconPalette/PaletteIcon/RiPaletteLine/PaintBoardIcon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon",
+      "SaveIcon/IconDeviceFloppy/FloppyDiskIcon/RiSaveLine/FloppyDiskIcon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/SettingsIcon",
+      "ShieldIcon/IconShield/ShieldIcon/RiShieldLine/ShieldIcon",
+      "SunIcon/IconSun/SunIcon/RiSunLine/SunIcon",
+      "UserIcon/IconUser/UserIcon/RiUserLine/UserIcon"
+    ],
+    "context-menu-example": [
+      "ArchiveIcon/IconArchive/ArchiveIcon/RiArchiveLine/Archive02Icon",
+      "ClipboardPasteIcon/IconClipboard/ClipboardIcon/RiClipboardLine/ClipboardIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/CopyIcon",
+      "PencilIcon/IconPencil/PencilIcon/RiPencilLine/EditIcon",
+      "ScissorsIcon/IconCut/ScissorsIcon/RiScissorsLine/ScissorIcon",
+      "ShareIcon/IconShare/ShareIcon/RiShareLine/ShareIcon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/DeleteIcon"
+    ],
+    "demo": [
+      "ArrowLeftIcon/IconArrowLeft/ArrowLeftIcon/RiArrowLeftLine/ArrowLeft02Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight02Icon",
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDown01Icon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "ChevronUpIcon/IconChevronUp/CaretUpIcon/RiArrowUpSLine/ArrowUp01Icon",
+      "CircleAlertIcon/IconExclamationCircle/WarningCircleIcon/RiErrorWarningLine/AlertCircleIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/Copy01Icon",
+      "Loader2Icon/IconLoader/SpinnerIcon/RiLoaderLine/Loading03Icon",
+      "MinusIcon/IconMinus/MinusIcon/RiSubtractLine/MinusSignIcon",
+      "MoreHorizontalIcon/IconDots/DotsThreeIcon/RiMoreLine/MoreHorizontalCircle01Icon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/Search01Icon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/Settings01Icon",
+      "ShareIcon/IconShare/ShareIcon/RiShareLine/Share03Icon",
+      "ShoppingBagIcon/IconShoppingBag/BagIcon/RiShoppingBagLine/ShoppingBag01Icon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/Delete02Icon"
+    ],
+    "dialog-example": [
+      "InfoIcon/IconInfoCircle/InfoIcon/RiInformationLine/AlertCircleIcon"
+    ],
+    "dropdown-menu-example": [
+      "ActivityIcon/IconActivity/ActivityIcon/RiPulseLine/ActivityIcon",
+      "ArchiveIcon/IconArchive/ArchiveIcon/RiArchiveLine/Archive02Icon",
+      "ArrowDownIcon/IconArrowDown/ArrowDownIcon/RiArrowDownLine/ArrowDown01Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight01Icon",
+      "ArrowUpIcon/IconArrowUp/ArrowUpIcon/RiArrowUpLine/ArrowUp01Icon",
+      "BadgeCheckIcon/IconRosetteDiscountCheck/CheckCircleIcon/RiCheckboxCircleLine/CheckmarkBadgeIcon",
+      "BellIcon/IconBell/BellIcon/RiNotificationLine/NotificationIcon",
+      "Building2Icon/IconBuildingBank/BankIcon/RiBankLine/BankIcon",
+      "ChevronsUpDownIcon/IconSelector/CaretUpDownIcon/RiArrowUpDownLine/UnfoldMoreIcon",
+      "ClipboardPasteIcon/IconClipboard/ClipboardIcon/RiClipboardLine/ClipboardIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/CopyIcon",
+      "CreditCardIcon/IconCreditCard/CreditCardIcon/RiBankCardLine/CreditCardIcon",
+      "HelpCircleIcon/IconHelpCircle/QuestionIcon/RiQuestionLine/HelpCircleIcon",
+      "LayoutIcon/IconLayout/LayoutIcon/RiLayoutLine/LayoutIcon",
+      "LogOutIcon/IconLogout/SignOutIcon/RiLogoutBoxLine/LogoutIcon",
+      "MailIcon/IconMail/EnvelopeIcon/RiMailLine/MailIcon",
+      "MessageSquareIcon/IconMessage/ChatCircleIcon/RiChat1Line/MessageIcon",
+      "PanelLeftIcon/IconLayoutSidebar/SidebarIcon/RiSideBarLine/LayoutLeftIcon",
+      "PencilIcon/IconPencil/PencilIcon/RiPencilLine/EditIcon",
+      "PlusCircleIcon/IconCirclePlus/PlusCircleIcon/RiAddCircleLine/AddCircleIcon",
+      "ScissorsIcon/IconCut/ScissorsIcon/RiScissorsLine/ScissorIcon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/SettingsIcon",
+      "ShareIcon/IconShare/ShareIcon/RiShareLine/ShareIcon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/DeleteIcon",
+      "UserIcon/IconUser/UserIcon/RiUserLine/UserIcon",
+      "UsersIcon/IconUsers/UsersIcon/RiTeamLine/UserGroupIcon",
+      "WalletIcon/IconWallet/WalletIcon/RiWalletLine/WalletIcon"
+    ],
+    "empty-example": [
+      "ArrowUpRightIcon/IconArrowUpRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowUpRight01Icon",
+      "CircleDashedIcon/IconCircleDashed/CircleDashedIcon/RiLoaderLine/DashedLineCircleIcon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/Folder01Icon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon"
+    ],
+    "input-group-example": [
+      "ArrowUpIcon/IconArrowUp/ArrowUpIcon/RiArrowUpLine/ArrowUpIcon",
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDownIcon",
+      "CodeIcon/IconBrandJavascript/CodeIcon/RiCodeLine/CodeIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/CopyIcon",
+      "ExternalLinkIcon/IconExternalLink/ArrowSquareOutIcon/RiExternalLinkLine/LinkSquare02Icon",
+      "EyeOffIcon/IconEyeClosed/EyeSlashIcon/RiEyeOffLine/ViewOffIcon",
+      "InfoIcon/IconInfoCircle/InfoIcon/RiInformationLine/AlertCircleIcon",
+      "MailIcon/IconMail/EnvelopeIcon/RiMailLine/MailIcon",
+      "MicIcon/IconMicrophone/MicrophoneIcon/RiMicLine/VoiceIcon",
+      "RadioIcon/IconPlayerRecordFilled/RecordIcon/RiRecordCircleLine/RecordIcon",
+      "RefreshCwIcon/IconRefresh/ArrowClockwiseIcon/RiRefreshLine/RefreshIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon",
+      "SparklesIcon/IconServerSpark/SparkleIcon/RiSparklingLine/SparklesIcon",
+      "StarIcon/IconStar/StarIcon/RiStarLine/StarIcon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/DeleteIcon"
+    ],
+    "input-otp-example": [
+      "RefreshCwIcon/IconRefresh/ArrowClockwiseIcon/RiRefreshLine/RefreshIcon"
+    ],
+    "item-example": [
+      "FileIcon/IconFile/FileIcon/RiFileLine/File01Icon",
+      "FileSearchIcon/IconFileSearch/FileSearchIcon/RiFileSearchLine/FileSearchIcon",
+      "InboxIcon/IconArchive/ArchiveIcon/RiArchiveLine/Archive02Icon",
+      "InboxIcon/IconArchive/TrayIcon/RiInboxLine/Archive02Icon"
+    ],
+    "kbd-example": [
+      "ArrowLeftIcon/IconArrowLeft/ArrowLeftIcon/RiArrowLeftLine/ArrowLeft01Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight01Icon",
+      "CircleDashedIcon/IconCircleDashed/CircleDashedIcon/RiLoaderLine/DashedLineCircleIcon",
+      "SaveIcon/IconDeviceFloppy/FloppyDiskIcon/RiSaveLine/FloppyDiskIcon"
+    ],
+    "marker-example": [
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "CircleUserIcon/IconUserCircle/UserCircleIcon/RiUserSmileLine/UserCircleIcon",
+      "ClockIcon/IconClock/ClockIcon/RiTimeLine/Clock01Icon",
+      "FileTextIcon/IconFileDescription/FileTextIcon/RiFileTextLine/File01Icon",
+      "GitBranchIcon/IconGitBranch/GitBranchIcon/RiGitBranchLine/GitBranchIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/Search01Icon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon"
+    ],
+    "menubar-example": [
+      "BoldIcon/IconBold/TextBIcon/RiBold/TextBoldIcon",
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "CircleDashedIcon/IconCircleDashed/CircleDashedIcon/RiLoaderLine/DashedLineCircleIcon",
+      "ClipboardPasteIcon/IconClipboard/ClipboardIcon/RiClipboardLine/ClipboardIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/CopyIcon",
+      "FileIcon/IconFile/FileIcon/RiFileLine/FileIcon",
+      "FolderIcon/IconFolder/FolderIcon/RiFolderLine/FolderIcon",
+      "ImageIcon/IconPhoto/ImageIcon/RiImageLine/ImageIcon",
+      "ItalicIcon/IconItalic/TextItalicIcon/RiItalic/TextItalicIcon",
+      "LinkIcon/IconLink/LinkIcon/RiLinksLine/LinkIcon",
+      "LogOutIcon/IconLogout/SignOutIcon/RiLogoutBoxLine/LogoutIcon",
+      "SaveIcon/IconDeviceFloppy/FloppyDiskIcon/RiSaveLine/FloppyDiskIcon",
+      "ScissorsIcon/IconCut/ScissorsIcon/RiScissorsLine/ScissorIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/SettingsIcon",
+      "TableIcon/IconTable/TableIcon/RiTableLine/TableIcon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/DeleteIcon",
+      "UnderlineIcon/IconUnderline/TextUnderlineIcon/RiUnderline/TextUnderlineIcon",
+      "UserIcon/IconUser/UserIcon/RiUserLine/UserIcon"
+    ],
+    "message-example": [
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/Copy01Icon",
+      "DownloadIcon/IconDownload/DownloadIcon/RiDownloadLine/Download01Icon",
+      "FileArchiveIcon/IconFileZip/FileZipIcon/RiFileZipLine/File01Icon",
+      "FileTextIcon/IconFileText/FileTextIcon/RiFileTextLine/FileIcon",
+      "PresentationIcon/IconPresentation/PresentationIcon/RiSlideshowLine/Presentation01Icon",
+      "RefreshCcwIcon/IconRefresh/ArrowClockwiseIcon/RiRefreshLine/ReloadIcon",
+      "ThumbsDownIcon/IconThumbDown/ThumbsDownIcon/RiThumbDownLine/ThumbsDownIcon",
+      "ThumbsUpIcon/IconThumbUp/ThumbsUpIcon/RiThumbUpLine/ThumbsUpIcon"
+    ],
+    "message-scroller-example": [
+      "ArrowUpIcon/IconArrowUp/ArrowUpIcon/RiArrowUpLine/ArrowUp02Icon",
+      "StopCircleIcon/IconPlayerStop/StopCircleIcon/RiStopCircleLine/StopCircleIcon"
+    ],
+    "navigation-menu-example": [
+      "CircleAlertIcon/IconExclamationCircle/WarningCircleIcon/RiErrorWarningLine/AlertCircleIcon"
+    ],
+    "progress-example": [
+      "FileIcon/IconFile/FileIcon/RiFileLine/FileIcon"
+    ],
+    "select-example": [
+      "ChartBarIcon/IconChartBar/ChartBarIcon/RiBarChartLine/Chart03Icon",
+      "ChartLineIcon/IconChartLine/ChartBarIcon/RiBarChartLine/Chart03Icon",
+      "ChartLineIcon/IconChartLine/ChartLineIcon/RiLineChartLine/Chart03Icon",
+      "ChartPieIcon/IconChartPie/ChartPieIcon/RiPieChartLine/Chart03Icon"
+    ],
+    "sidebar-example": [
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronsUpDownIcon/IconSelector/CaretUpDownIcon/RiArrowUpDownLine/UnfoldMoreIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon"
+    ],
+    "sidebar-floating-example": [
+      "MoreHorizontalIcon/IconDots/DotsThreeOutlineIcon/RiMoreLine/MoreHorizontalCircle01Icon"
+    ],
+    "sidebar-icon-example": [
+      "BookOpen/IconBook/BookOpenIcon/RiBookOpenLine/BookOpen02Icon",
+      "BotIcon/IconRobot/RobotIcon/RiRobotLine/RoboticIcon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "ChevronsUpDownIcon/IconSelector/CaretUpDownIcon/RiArrowUpDownLine/UnfoldMoreIcon",
+      "FrameIcon/IconFrame/CropIcon/RiCropLine/CropIcon",
+      "MapIcon/IconMap/MapTrifoldIcon/RiMapLine/MapsIcon",
+      "PieChartIcon/IconChartPie/ChartPieIcon/RiPieChartLine/PieChartIcon",
+      "Settings2Icon/IconSettings/GearIcon/RiSettingsLine/Settings05Icon",
+      "TerminalSquareIcon/IconTerminal2/TerminalIcon/RiTerminalBoxLine/ComputerTerminalIcon"
+    ],
+    "sidebar-inset-example": [
+      "ChartLineIcon/IconChartLine/ChartLineIcon/RiLineChartLine/ChartIcon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "FileIcon/IconFile/FileIcon/RiFileLine/File01Icon",
+      "HomeIcon/IconHome/HouseIcon/RiHomeLine/Home01Icon",
+      "LifeBuoy/IconLifebuoy/LifebuoyIcon/RiLifebuoyLine/ChartRingIcon",
+      "Send/IconSend/PaperPlaneTiltIcon/RiSendPlaneLine/SentIcon",
+      "Settings2Icon/IconSettings/GearIcon/RiSettingsLine/Settings05Icon",
+      "ShoppingBagIcon/IconShoppingBag/BagIcon/RiShoppingBagLine/ShoppingBag01Icon",
+      "ShoppingCartIcon/IconShoppingCart/ShoppingCartIcon/RiShoppingCartLine/ShoppingCart01Icon",
+      "UserIcon/IconUser/UserIcon/RiUserLine/UserIcon"
+    ],
+    "spinner-example": [
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight02Icon"
+    ],
+    "table-example": [
+      "MoreHorizontalIcon/IconDots/DotsThreeOutlineIcon/RiMoreLine/MoreHorizontalCircle01Icon"
+    ],
+    "tabs-example": [
+      "AppWindowIcon/IconAppWindow/AppWindowIcon/RiWindowLine/CursorInWindowIcon",
+      "CodeIcon/IconCode/CodeIcon/RiCodeLine/CodeIcon",
+      "HomeIcon/IconHome/HouseIcon/RiHomeLine/HomeIcon",
+      "MoreHorizontalIcon/IconDots/DotsThreeIcon/RiMoreLine/MoreHorizontalCircle01Icon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/SearchIcon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/SettingsIcon"
+    ],
+    "toggle-example": [
+      "BoldIcon/IconBold/TextBIcon/RiBold/TextBoldIcon",
+      "BookmarkIcon/IconBookmark/BookmarkIcon/RiBookmarkLine/BookmarkIcon",
+      "ItalicIcon/IconItalic/TextItalicIcon/RiItalic/TextItalicIcon",
+      "UnderlineIcon/IconUnderline/TextUnderlineIcon/RiUnderline/TextUnderlineIcon"
+    ],
+    "toggle-group-example": [
+      "ArrowDownIcon/IconArrowDown/ArrowDownIcon/RiArrowDownLine/ArrowDownIcon",
+      "ArrowUpIcon/IconArrowUp/ArrowUpIcon/RiArrowUpLine/ArrowUpIcon",
+      "BoldIcon/IconBold/TextBIcon/RiBold/TextBoldIcon",
+      "BookmarkIcon/IconBookmark/BookmarkIcon/RiBookmarkLine/BookmarkIcon",
+      "HeartIcon/IconHeart/HeartIcon/RiHeartLine/FavouriteIcon",
+      "ItalicIcon/IconItalic/TextItalicIcon/RiItalic/TextItalicIcon",
+      "StarIcon/IconStar/StarIcon/RiStarLine/StarIcon",
+      "TrendingUpIcon/IconTrendingUp/TrendUpIcon/RiLineChartLine/TradeUpIcon",
+      "UnderlineIcon/IconUnderline/TextUnderlineIcon/RiUnderline/TextUnderlineIcon"
+    ],
+    "tooltip-example": [
+      "InfoIcon/IconInfoCircle/InfoIcon/RiInformationLine/AlertCircleIcon",
+      "SaveIcon/IconDeviceFloppy/FloppyDiskIcon/RiSaveLine/FloppyDiskIcon"
+    ],
+    "trace-example": [
+      "ArrowUpRightIcon/IconArrowUpRight/ArrowUpRightIcon/RiArrowRightUpLine/ArrowUpRight01Icon",
+      "BookOpenIcon/IconBook/BookOpenIcon/RiBookOpenLine/BookOpen02Icon",
+      "BrainIcon/IconBrain/BrainIcon/RiBrainLine/AiBrainIcon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "FileSearchIcon/IconFileSearch/FileSearchIcon/RiFileSearchLine/FileSearchIcon",
+      "FileTextIcon/IconFileText/FileTextIcon/RiFileTextLine/File02Icon",
+      "GlobeIcon/IconGlobe/GlobeIcon/RiGlobeLine/Globe02Icon",
+      "LinkIcon/IconLink/LinkIcon/RiLinksLine/LinkIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/Search01Icon",
+      "SunIcon/IconSun/SunIcon/RiSunLine/Sun03Icon",
+      "TerminalIcon/IconTerminal/TerminalIcon/RiTerminalBoxLine/ComputerTerminal01Icon"
+    ],
+    "preview": [
+      "ArrowLeftIcon/IconArrowLeft/ArrowLeftIcon/RiArrowLeftLine/ArrowLeft02Icon",
+      "ArrowRightIcon/IconArrowRight/ArrowRightIcon/RiArrowRightLine/ArrowRight02Icon",
+      "CheckIcon/IconCheck/CheckIcon/RiCheckLine/Tick02Icon",
+      "ChevronDownIcon/IconChevronDown/CaretDownIcon/RiArrowDownSLine/ArrowDown01Icon",
+      "ChevronRightIcon/IconChevronRight/CaretRightIcon/RiArrowRightSLine/ArrowRight01Icon",
+      "CircleAlertIcon/IconExclamationCircle/WarningCircleIcon/RiErrorWarningLine/AlertCircleIcon",
+      "CopyIcon/IconCopy/CopyIcon/RiFileCopyLine/Copy01Icon",
+      "Loader2Icon/IconLoader/SpinnerIcon/RiLoaderLine/Loading03Icon",
+      "MinusIcon/IconMinus/MinusIcon/RiSubtractLine/MinusSignIcon",
+      "MoreHorizontalIcon/IconDots/DotsThreeIcon/RiMoreLine/MoreHorizontalCircle01Icon",
+      "PlusIcon/IconPlus/PlusIcon/RiAddLine/PlusSignIcon",
+      "SearchIcon/IconSearch/MagnifyingGlassIcon/RiSearchLine/Search01Icon",
+      "SettingsIcon/IconSettings/GearIcon/RiSettingsLine/Settings01Icon",
+      "ShareIcon/IconShare/ShareIcon/RiShareLine/Share03Icon",
+      "ShoppingBagIcon/IconShoppingBag/BagIcon/RiShoppingBagLine/ShoppingBag01Icon",
+      "TrashIcon/IconTrash/TrashIcon/RiDeleteBinLine/Delete02Icon"
+    ]
+  },
   "galleries": {
     "accordion-example": [
       "Basic",

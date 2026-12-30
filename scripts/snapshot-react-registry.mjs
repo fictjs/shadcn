@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
+import { iconKey, referenceIconRows } from './lib/gallery-icons.mjs'
 import { galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
@@ -107,6 +108,17 @@ const rtlGallery = readdirSync(path.join(routes, 'rtl/components'))
   .map(file => path.parse(file).name)
   .sort()
 if (!showcases.length || !rtlGallery.length) throw new Error('Missing featured example routes or RTL components')
+// Use Radix (the Fict component base) for the exact icon combinations.
+const galleryIcons = {}
+const radix = path.join(registry, 'bases/radix')
+function recordIcons(name, filename) {
+  const rows = referenceIconRows(filename, readFileSync(path.join(radix, filename), 'utf8'))
+  if (rows.length) galleryIcons[name] = [...new Set(rows.map(iconKey))].sort()
+}
+for (const file of readdirSync(path.join(radix, 'examples')).sort()) {
+  if (file.endsWith('.tsx') && !file.startsWith('_')) recordIcons(path.parse(file).name, 'examples/' + file)
+}
+recordIcons('preview', 'blocks/preview/cards/icon-preview-grid.tsx')
 const snapshot = {
   charts,
   revision,
@@ -120,6 +132,7 @@ const snapshot = {
   previews,
   showcases,
   rtlGallery,
+  galleryIcons,
   galleries: Object.fromEntries([...galleries.keys()].sort().map(key => [key, galleries.get(key)])),
   registryExamples,
   docsExamples: [...examples].sort(),

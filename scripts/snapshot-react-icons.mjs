@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { iconKey, referenceIconRows } from './lib/gallery-icons.mjs'
 
 if (!argv[2]) throw new Error('Pass the local shadcn-ui/ui checkout.')
 const app = path.resolve(argv[2], 'apps/v4')
@@ -74,30 +75,16 @@ for (const [name, input] of Object.entries(reference)) {
 // The public registry is only one mapping per name. Galleries and blocks
 // also use specialized variants (e.g. a different arrow for a provider).
 // Preserve the existing public names, adding aliases for distinct tuples.
-const providers = Object.keys(libraries)
-const keyOf = row => providers.map(key => row[key]).join('/')
-const mapped = new Set([...names.values(), ...additional.values()].map(keyOf))
+const mapped = new Set([...names.values(), ...additional.values()].map(iconKey))
 const variants = new Map()
-function collect(tag, file) {
-  const row = Object.fromEntries(providers.map(library => {
-    const id = tag.match(new RegExp('\\b' + library + '(?:=|:\\s*)"([A-Za-z]\\w*)"'))?.[1]
-    if (!id) throw new Error(`Missing ${library} gallery icon in ${file}`)
-    return [library, id]
-  }))
-  const key = keyOf(row)
-  if (!mapped.has(key)) variants.set(key, row)
-}
 
 for (const base of ['radix', 'base', 'aria', 'ui-sdk']) {
   const dir = path.join(app, 'registry/bases', base)
   for (const file of readdirSync(dir, { recursive: true }).filter(name => name.endsWith('.tsx'))) {
     const source = readFileSync(path.join(dir, file), 'utf8')
-    for (const [tag] of source.matchAll(/<IconPlaceholder\b[\s\S]*?\/>/g)) {
-      if (tag.includes('lucide={icon.lucide}')) {
-        const grid = source.match(/const PREVIEW_ICONS = \[([\s\S]*?)\n\]/)?.[1]
-        assert.ok(grid, 'Expected the preview icon table in ' + file)
-        for (const [item] of grid.matchAll(/\{[^{}]+\}/g)) collect(item, file)
-      } else collect(tag, file)
+    for (const row of referenceIconRows(file, source)) {
+      const key = iconKey(row)
+      if (!mapped.has(key)) variants.set(key, row)
     }
   }
 }

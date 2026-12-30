@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
+import { renderedIconKeys } from './lib/gallery-icons.mjs'
 import { galleryTitles, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
@@ -63,9 +64,16 @@ for (const name of examples) {
     }
   }
 }
+const catalog = JSON.parse(readFileSync(new URL('../apps/v4/public/r/icons/index.json', import.meta.url), 'utf8'))
+for (const [name, keys] of Object.entries(reference.galleryIcons)) {
+  const source = new URL(`../apps/v4/public/r/fict/${name}.json`, import.meta.url)
+  const item = JSON.parse(readFileSync(source, 'utf8'))
+  const used = renderedIconKeys(name + '.tsx', item.files[0].content, catalog)
+  for (const key of keys) if (!used.has(key)) missing.push(`Missing icon in ${name}: ${key}`)
+}
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${reference.showcases.length} featured apps and ${reference.rtlGallery.length} RTL cases\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} icon mappings, ${reference.showcases.length} featured apps and ${reference.rtlGallery.length} RTL cases\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)
