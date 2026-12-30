@@ -7,12 +7,13 @@
   "registryDependencies": [
     "bubble",
     "button",
+    "component-icons",
     "popover"
   ],
   "files": [
     {
       "path": "src/examples/bubble-popover.tsx",
-      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function BubblePopoverExample() {\n  return (\n    <Bubble variant=\"destructive\" class=\"mb-6\">\n      <BubbleContent>The build failed.</BubbleContent>\n      <BubbleReactions>\n        <Popover>\n          <PopoverTrigger asChild><Button size=\"xs\" variant=\"ghost\">Details</Button></PopoverTrigger>\n          <PopoverContent>\n            <PopoverHeader>\n              <PopoverTitle>Missing dependency</PopoverTitle>\n              <PopoverDescription>Run pnpm install before retrying the build.</PopoverDescription>\n            </PopoverHeader>\n          </PopoverContent>\n        </Popover>\n      </BubbleReactions>\n    </Bubble>\n  )\n}\n",
+      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/components/ui/popover'\nimport { InfoIcon } from '@/lib/component-icons'\n\nexport default function BubblePopoverExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <Bubble align=\"end\" variant=\"muted\">\n        <BubbleContent>Run the build script.</BubbleContent>\n      </Bubble>\n      <Bubble variant=\"destructive\" class=\"mb-6\">\n        <BubbleContent>The build failed.</BubbleContent>\n        <BubbleReactions>\n          <Popover>\n            <PopoverTrigger asChild>\n              <Button size=\"xs\" variant=\"ghost\">\n                <InfoIcon />\n                Details\n              </Button>\n            </PopoverTrigger>\n            <PopoverContent>\n              <PopoverHeader>\n                <PopoverTitle>Missing dependency</PopoverTitle>\n                <PopoverDescription>\n                  The build exited with code 1. Run pnpm install before retrying the build.\n                </PopoverDescription>\n              </PopoverHeader>\n            </PopoverContent>\n          </Popover>\n        </BubbleReactions>\n      </Bubble>\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/bubble-popover.tsx"
     }

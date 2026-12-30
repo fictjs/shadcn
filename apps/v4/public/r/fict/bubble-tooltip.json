@@ -7,12 +7,13 @@
   "registryDependencies": [
     "bubble",
     "button",
+    "component-icons",
     "tooltip"
   ],
   "files": [
     {
       "path": "src/examples/bubble-tooltip.tsx",
-      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport default function BubbleTooltipExample() {\n  return (\n    <TooltipProvider>\n      <Bubble align=\"end\" class=\"mb-5\">\n        <BubbleContent>Everything is ready for tomorrow.</BubbleContent>\n        <BubbleReactions>\n          <Tooltip>\n            <TooltipTrigger asChild>\n              <Button aria-label=\"Read receipt\" size=\"icon-xs\" variant=\"ghost\">✓</Button>\n            </TooltipTrigger>\n            <TooltipContent>Read today at 4:32 PM</TooltipContent>\n          </Tooltip>\n        </BubbleReactions>\n      </Bubble>\n    </TooltipProvider>\n  )\n}\n",
+      "content": "import { Bubble, BubbleContent, BubbleReactions } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\nimport { CheckIcon } from '@/lib/component-icons'\n\nexport default function BubbleTooltipExample() {\n  return (\n    <TooltipProvider delayDuration={0}>\n      <div class=\"grid w-full max-w-sm gap-4\">\n        <Bubble variant=\"muted\">\n          <BubbleContent>Are we ready for the review?</BubbleContent>\n        </Bubble>\n        <Bubble align=\"end\" class=\"mb-5\">\n          <BubbleContent>Everything is ready for tomorrow.</BubbleContent>\n          <BubbleReactions>\n            <Tooltip>\n              <TooltipTrigger asChild>\n                <Button aria-label=\"Read receipt\" size=\"icon-xs\" variant=\"ghost\">\n                  <CheckIcon />\n                </Button>\n              </TooltipTrigger>\n              <TooltipContent>Read today at 4:32 PM</TooltipContent>\n            </Tooltip>\n          </BubbleReactions>\n        </Bubble>\n      </div>\n    </TooltipProvider>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/bubble-tooltip.tsx"
     }

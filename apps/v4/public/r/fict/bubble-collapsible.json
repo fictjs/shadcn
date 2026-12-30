@@ -7,12 +7,13 @@
   "registryDependencies": [
     "bubble",
     "button",
-    "collapsible"
+    "collapsible",
+    "component-icons"
   ],
   "files": [
     {
       "path": "src/examples/bubble-collapsible.tsx",
-      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'\n\nexport default function BubbleCollapsibleExample() {\n  return (\n    <Bubble variant=\"muted\" class=\"max-w-sm\">\n      <BubbleContent>\n        <Collapsible>\n          <p>The release is ready for review.</p>\n          <CollapsibleContent>Type checks, build and browser tests all passed.</CollapsibleContent>\n          <CollapsibleTrigger asChild>\n            <Button variant=\"link\" class=\"px-0\" size=\"sm\">Toggle details</Button>\n          </CollapsibleTrigger>\n        </Collapsible>\n      </BubbleContent>\n    </Bubble>\n  )\n}\n",
+      "content": "import { Bubble, BubbleContent } from '@/components/ui/bubble'\nimport { Button } from '@/components/ui/button'\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'\nimport { ChevronDownIcon } from '@/lib/component-icons'\n\nexport default function BubbleCollapsibleExample() {\n  return (\n    <div class=\"grid w-full max-w-sm gap-4\">\n      <Bubble variant=\"muted\">\n        <BubbleContent>How did the accessibility review go?</BubbleContent>\n      </Bubble>\n      <Bubble align=\"end\" variant=\"muted\">\n        <BubbleContent>\n          <Collapsible>\n            <p>We updated the keyboard focus indicators for dark mode.</p>\n            <CollapsibleContent>\n              Type checks, build and browser tests all passed. The release is ready for a second review.\n            </CollapsibleContent>\n            <CollapsibleTrigger asChild>\n              <Button variant=\"link\" class=\"group px-0\" size=\"sm\">\n                Toggle details\n                <ChevronDownIcon class=\"transition-transform group-aria-expanded:rotate-180\" />\n              </Button>\n            </CollapsibleTrigger>\n          </Collapsible>\n        </BubbleContent>\n      </Bubble>\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/bubble-collapsible.tsx"
     }
