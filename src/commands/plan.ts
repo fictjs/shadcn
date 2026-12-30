@@ -1,7 +1,7 @@
 import path from 'node:path'
 
 import { loadConfig, loadLock } from '../core/config'
-import { readTextIfExists, resolvePathWithinRoot } from '../core/io'
+import { hashContent, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
 import type { FictcnConfig } from '../core/types'
 import { ensureTrailingNewline } from '../core/text'
@@ -29,7 +29,7 @@ function registerTheme(css: string, from: string, to: string) {
 
 // Resolve the complete dependency graph, target paths and conflicts before
 // touching a project, including the global imports required by themes.
-export async function planInstallation(options: AddOptions, mode: InstallMode = 'all', projectConfig?: FictcnConfig) {
+export async function planInstallation(options: AddOptions, mode: InstallMode | 'update' = 'all', projectConfig?: FictcnConfig) {
   const projectRoot = await findProjectRoot(options.cwd ?? process.cwd())
   const config = projectConfig ?? await loadConfig(projectRoot)
   const source = { cwd: projectRoot, registry: config.registry, config }
@@ -38,9 +38,12 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
     const catalog = await loadRegistryCatalog(source)
     names.push(...catalog.filter(item => item.kind === 'component').map(item => item.name))
   }
-  if (!names.length) throw new Error('Please provide at least one component name.')
-  const registry = await loadRegistryDataset({ ...source, requireFiles: true, names })
+  if (mode !== 'update' && !names.length) throw new Error('Please provide at least one component name.')
   const lock = await loadLock(projectRoot)
+  const requested = names.length ? names : [
+    ...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes),
+  ]
+  const registry = await loadRegistryDataset({ ...source, requireFiles: true, names: requested })
   if (mode === 'blocks') {
     for (const name of names) {
       if (!Object.hasOwn(registry.blocks, name)) throw new Error(`Unknown registry block: ${name}`)
@@ -60,7 +63,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[] })[] = []
   const dependencies = new Set<string>()
-  const imports: string[] = []
+  const imports = new Map<string, string>()
   for (const target of targets) {
     const files: PlannedFile[] = []
     const conflicts: string[] = []
@@ -71,22 +74,33 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
       const planned = previous ?? { ...file, current: await readTextIfExists(location) }
       seen.set(location, planned)
       if (!options.overwrite && planned.current !== null && planned.current !== file.content) {
-        conflicts.push(file.relativePath)
+        const locked = lock[`${target.kind}s`][target.entry.name]?.files[file.relativePath]
+        if (mode !== 'update' || !locked || hashContent(planned.current) !== locked) conflicts.push(file.relativePath)
       }
       files.push(planned)
     }
     groups.push({ ...target, files, conflicts })
     if (conflicts.length) continue
     for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
-    if (target.kind === 'theme') imports.push(...files.map(file => file.relativePath))
+    if (target.kind === 'theme') {
+      for (const file of files) {
+        if (file.relativePath.endsWith('.css')) imports.set(file.relativePath, target.entry.name)
+      }
+    }
   }
   const readStylesheet = async () => {
-    if (!imports.length) return
+    if (!imports.size) return
     const css = resolvePathWithinRoot(projectRoot, config.css)
     if (seen.has(css)) throw new Error(`Theme would overwrite its own stylesheet: ${config.css}`)
     const current = await readTextIfExists(css)
-    const content = imports.reduce((source, file) => registerTheme(source, config.css, file), current ?? '')
-    return { relativePath: config.css, current, content }
+    let content = current ?? ''
+    const changed = new Set<string>()
+    for (const [file, owner] of imports) {
+      const next = registerTheme(content, config.css, file)
+      if (content !== next) changed.add(owner)
+      content = next
+    }
+    return { relativePath: config.css, current, content, changed }
   }
   const stylesheet = await readStylesheet()
   return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet, readStylesheet, dependencies }

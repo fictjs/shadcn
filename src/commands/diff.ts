@@ -1,11 +1,7 @@
 import { createPatch } from 'diff'
 
-import { loadConfig, loadLock } from '../core/config'
-import { readTextIfExists, resolvePathWithinRoot } from '../core/io'
-import { findProjectRoot } from '../core/project'
-import { loadRegistryDataset } from '../registry/source'
-import { renderRegistryEntryFiles } from '../registry/render'
-import { resolveTargetEntries, type TargetEntry } from '../registry/targets'
+import type { TargetEntry } from '../registry/targets'
+import { planInstallation } from './plan'
 
 export interface DiffOptions {
   components?: string[]
@@ -18,34 +14,15 @@ export interface DiffResult {
 }
 
 export async function runDiff(options: DiffOptions = {}): Promise<DiffResult> {
-  const cwd = options.cwd ?? process.cwd()
-  const projectRoot = await findProjectRoot(cwd)
-  const config = await loadConfig(projectRoot)
-  const lock = await loadLock(projectRoot)
-  const registry = await loadRegistryDataset({
-    cwd: projectRoot,
-    registry: config.registry, config,
-    requireFiles: true,
-    names: options.components?.length ? options.components : [
-      ...Object.keys(lock.components), ...Object.keys(lock.blocks), ...Object.keys(lock.themes),
-    ],
-  })
-
-  const targets = resolveTargetEntries(lock, options.components, registry)
-
-  if (targets.length === 0) {
-    return { changed: [], patches: [] }
-  }
-
+  const { groups, stylesheet } = await planInstallation({
+    ...options, components: options.components ?? [], overwrite: true,
+  }, 'update')
   const patches: string[] = []
   const changed = new Set<string>()
 
-  for (const target of targets) {
-    const renderedFiles = renderRegistryEntryFiles(target.entry, config)
-
-    for (const rendered of renderedFiles) {
-      const absolutePath = resolvePathWithinRoot(projectRoot, rendered.relativePath)
-      const current = (await readTextIfExists(absolutePath)) ?? ''
+  for (const target of groups) {
+    for (const rendered of target.files) {
+      const current = rendered.current ?? ''
       if (current === rendered.content) continue
 
       changed.add(target.entry.name)
@@ -59,6 +36,11 @@ export async function runDiff(options: DiffOptions = {}): Promise<DiffResult> {
         ),
       )
     }
+  }
+
+  if (stylesheet?.changed.size) {
+    for (const name of stylesheet.changed) changed.add(name)
+    patches.push(createPatch(stylesheet.relativePath, stylesheet.current ?? '', stylesheet.content, 'local', 'registry imports'))
   }
 
   return {

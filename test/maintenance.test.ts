@@ -561,3 +561,22 @@ async function fileExists(targetPath: string): Promise<boolean> {
     return false
   }
 }
+
+it('previews and restores missing theme imports during both initial and repeated updates', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-theme-imports-'))
+  await writeFile(path.join(cwd, 'package.json'), '{}')
+  await runInit({ cwd, skipInstall: true })
+  const options = { cwd, components: ['theme-slate'], skipInstall: true }
+  const globals = path.join(cwd, 'src/styles/globals.css')
+  const original = await readFile(globals, 'utf8')
+  expect((await runDiff(options)).patches.join('\n')).toContain('+@import "./themes/theme-slate.css";')
+  await runUpdate({ ...options, dryRun: true })
+  expect(await readFile(globals, 'utf8')).toBe(original)
+  await runUpdate(options)
+  expect(await readFile(globals, 'utf8')).toContain('@import "./themes/theme-slate.css";')
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  await writeFile(globals, '/* other rules */\n')
+  expect((await runDiff({ cwd })).changed).toEqual(['theme-slate'])
+  await runUpdate({ cwd, skipInstall: true })
+  expect(await readFile(globals, 'utf8')).toBe('@import "./themes/theme-slate.css";\n/* other rules */\n')
+})
