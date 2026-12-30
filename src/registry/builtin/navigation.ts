@@ -207,7 +207,7 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'relative flex cursor-default items-center select-none outline-none', 'cn-dropdown-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
+        'group/dropdown-menu-item relative flex cursor-default items-center select-none outline-none', 'cn-dropdown-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
@@ -365,7 +365,7 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'relative flex cursor-default items-center select-none outline-none', 'cn-context-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
+        'group/context-menu-item relative flex cursor-default items-center select-none outline-none', 'cn-context-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
@@ -534,7 +534,7 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'relative flex cursor-default items-center select-none outline-none', 'cn-menubar-item gap-2 rounded-sm px-2 py-1.5 text-sm',
+        'group/menubar-item relative flex cursor-default items-center select-none outline-none', 'cn-menubar-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',

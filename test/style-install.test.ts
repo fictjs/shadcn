@@ -4,7 +4,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import schema from '../schemas/fictcn.schema.json'
 import { getStyleMap, styles } from '../packages/styles/src'
-import { DEFAULT_CONFIG, loadConfig, renderComponentFiles, runAdd, runDiff, runInit } from '../src'
+import { DEFAULT_CONFIG, listBuiltinComponentNames, loadConfig, renderComponentFiles, runAdd, runDiff, runInit } from '../src'
 import { renderStyleGroups } from '../src/core/styles'
 
 describe('component style installation', () => {
@@ -26,6 +26,16 @@ describe('component style installation', () => {
     expect(source).not.toContain('cn-button')
     expect(renderComponentFiles('card', config)[0].content).toContain('group/card flex min-w-0 flex-col')
     expect(renderComponentFiles('input', config)[0].content).toContain(getStyleMap(name)['cn-input'])
+  })
+
+  it.each(styles)('connects named group selectors to parents in the installed $name components', ({ name }) => {
+    const source = listBuiltinComponentNames().flatMap(component =>
+      renderComponentFiles(component, { ...DEFAULT_CONFIG, style: name }).map(file => file.content),
+    ).join('\n')
+    const groups = new Set([...source.matchAll(/(?:[\s"'])group\/([\w-]+)/g)].map(match => match[1]))
+    const needed = new Set([...source.matchAll(/\bgroup-[^\s:/]+\/([\w-]+):/g)].map(match => match[1]))
+    expect(needed.size).toBeGreaterThan(20)
+    expect([...needed].filter(group => !groups.has(group))).toEqual([])
   })
 
   it('persists a validated style without changing initialized projects on re-init', async () => {

@@ -54,6 +54,8 @@ function generate() {
     for (const part of ['Button', 'Input', 'Card', 'Switch']) {
       imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
     }
+    imports.push(`import { Alert as ${title}Alert, AlertTitle as ${title}Title } from '@/components/${folder}/alert'`)
+    imports.push(`import { Avatar as ${title}Avatar, AvatarGroup as ${title}Avatars, AvatarGroupCount as ${title}Count } from '@/components/${folder}/avatar'`)
     const combo = ['Combobox', 'ComboboxInput', 'ComboboxContent', 'ComboboxEmpty', 'ComboboxList', 'ComboboxItem']
     imports.push(`import { ${combo.map(part => part + ' as ' + title + part).join(', ')} } from '@/components/${folder}/combobox'`)
     imports.push(`import { NativeSelect as ${title}Native } from '@/components/${folder}/native-select'`)
@@ -61,6 +63,11 @@ function generate() {
     imports.push(`import { Progress as ${title}Progress, ProgressLabel as ${title}Label, ProgressTrack as ${title}Track } from '@/components/${folder}/progress'`)
     demos.push(`<section id="${name}">
       <${title}Card>
+        <${title}Alert><svg width="16" height="16" /><${title}Title>Alert</${title}Title></${title}Alert>
+        <${title}Avatars>
+          <${title}Avatar size="lg" />
+          <${title}Count>+5</${title}Count>
+        </${title}Avatars>
         <${title}Button>Send</${title}Button>
         <${title}Button size="icon" aria-label="Plus">+</${title}Button>
         <${title}Button asChild class="h-12"><a href="#${name}">Help</a></${title}Button>
@@ -140,6 +147,8 @@ async function check(url) {
       const card = section.locator('[data-slot=card]')
       await expect(card).toHaveCSS('display', 'flex')
       await expect(card).toHaveCSS('flex-direction', 'column')
+      await expect(section.locator('[data-slot=alert-title]')).toHaveCSS('grid-column-start', '2')
+      await expect(section.locator('[data-slot=avatar-group-count]')).toHaveCSS('width', '40px')
       await expect(section.getByRole('button', { name: 'Send' })).toHaveCSS('height', height)
       await expect(section.getByRole('button', { name: 'Plus' })).toHaveCSS('width', height)
       await expect(section.getByRole('link')).toHaveCSS('height', '48px')

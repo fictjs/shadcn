@@ -67,7 +67,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '${context.imports.cn}'
 
-const alertVariants = cva('relative w-full rounded-lg border p-4 text-sm has-[[data-slot=alert-action]]:pe-16 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-2px]', {
+const alertVariants = cva('group/alert relative w-full', {
   variants: {
     variant: {
       default: 'cn-alert-variant-default bg-background text-foreground',
@@ -86,17 +86,17 @@ type AlertDescriptionProps = JSX.IntrinsicElements['div']
 
 export function Alert(props: AlertProps) {
   const { class: classProp, className = classProp, variant, ...rest } = props
-  return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), 'cn-alert', className)} {...rest} />
+  return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), 'cn-alert grid gap-1 rounded-lg border p-4 text-sm has-[[data-slot=alert-action]]:pe-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 [&>svg]:row-span-2', className)} {...rest} />
 }
 
 export function AlertTitle(props: AlertTitleProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h5 data-slot='alert-title' class={cn('mb-1 font-medium leading-none tracking-tight', 'cn-alert-title', className)} {...rest} />
+  return <h5 data-slot='alert-title' class={cn('cn-alert-title font-medium leading-none tracking-tight group-has-[>svg]/alert:col-start-2', className)} {...rest} />
 }
 
 export function AlertDescription(props: AlertDescriptionProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-description' class={cn('text-sm [&_p]:leading-relaxed', 'cn-alert-description', className)} {...rest} />
+  return <div data-slot='alert-description' class={cn('cn-alert-description text-sm group-has-[>svg]/alert:col-start-2 [&_p]:leading-relaxed', className)} {...rest} />
 }
 
 export function AlertAction(props: JSX.IntrinsicElements['div']) {
@@ -274,7 +274,7 @@ type LegendProps = JSX.IntrinsicElements['legend']
 
 export function Field(props: DivProps & { orientation?: 'vertical' | 'horizontal' | 'responsive' }) {
   const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
-  return <div data-slot='field' data-orientation={orientation} class={cn('grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', 'cn-field', className)} {...rest} />
+  return <div data-slot='field' data-orientation={orientation} class={cn('group/field grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', 'cn-field', className)} {...rest} />
 }
 
 export function FieldLabel(props: JSX.IntrinsicElements['label']) {
@@ -324,7 +324,7 @@ export function FieldLegend(props: LegendProps & { variant?: 'legend' | 'label' 
 
 export function FieldGroup(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='field-group' class={cn('grid gap-4', 'cn-field-group', className)} {...rest} />
+  return <div data-slot='field-group' class={cn('group/field-group grid gap-4', 'cn-field-group', className)} {...rest} />
 }
 
 export function FieldContent(props: DivProps) {

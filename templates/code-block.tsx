@@ -20,7 +20,7 @@ export function CodeBlock(props: CodeBlockProps) {
       data-size={size}
       data-variant={variant}
       class={cn(
-        'relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-muted/40 text-sm',
+        'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-muted/40 text-sm',
         'data-[size=sm]:text-xs data-[variant=destructive]:border-destructive/40 data-[variant=destructive]:bg-destructive/5',
         'cn-code-block',
         variant === 'destructive' ? 'cn-code-block-variant-destructive' : 'cn-code-block-variant-default',
