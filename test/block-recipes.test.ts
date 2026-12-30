@@ -125,9 +125,8 @@ describe('preview gallery', () => {
   it('includes every card mounted by the reference page', () => {
     const source = recipe('preview')
     expect(source).toContain('from "~/lib/example-icons"')
-    for (const card of reference.previews['preview']) {
-      expect(source, card).toContain('name="' + card + '"')
-    }
+    const cards = Array.from(source.matchAll(/<(?:Tile|Metric|Card)\b[^>]*?\b(?:name|data-preview)="([^"]+)"/g), match => match[1])
+    expect(cards.sort()).toEqual(reference.previews.preview)
   })
 })
 
