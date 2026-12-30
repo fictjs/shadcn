@@ -60,6 +60,9 @@ for (const page of pages) {
   const source = fs.readFileSync(path.join(familyRoot, page + '.mdx'), 'utf8')
   const usage = source.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
   assert.doesNotMatch(source, /\n## Examples\n\s*(?:## |$)/, `Empty examples section in ${page}`)
+  const [, reference, duplicate] = source.split(/^## API Reference$/m)
+  assert.ok(reference?.split(/^## /m)[0].trim(), `Missing API reference in ${page}`)
+  assert.equal(duplicate, undefined, `Duplicate API reference in ${page}`)
   assert.ok(usage, `Missing usage example in ${page}`)
   validateFictExampleSource(usage, page)
   // Manual installation is an alternative. It must not hide dependencies
