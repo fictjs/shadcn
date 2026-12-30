@@ -67,7 +67,24 @@ export async function checkScrollSamples(page, mount) {
   await expect(page.getByText(/before sharing the link/)).toBeVisible()
   await expect.poll(() => box.evaluate(node => node.scrollHeight - node.clientHeight - node.scrollTop)).toBeLessThan(2)
   await mount('message-scroller-animation')
-  await page.getByLabel('Animation preset').selectOption('pop')
-  await button('Send next message').click()
+  const preset = page.getByLabel('Animation preset')
+  await expect(preset.locator('option')).toHaveCount(7)
+  await preset.selectOption('pop')
+  const send = button('Send next message')
+  await send.click()
+  const user = box.locator('[data-message-motion=pop]').first()
+  await expect(user).toBeVisible()
+  expect(await user.evaluate(el => el.getAnimations().some(animation => animation.effect.getKeyframes().length > 10))).toBe(true)
+  for (let i = 1; i < 7; i++) await send.click()
   await expect(box.locator('[data-message-id]')).toHaveCount(7)
+  await button('Reset animated messages').click()
+  await expect(box.getByText('No messages yet')).toBeVisible()
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await send.click()
+    await expect(user).toBeVisible()
+    expect(await user.evaluate(el => el.getAnimations().length)).toBe(0)
+  } finally {
+    await page.emulateMedia({ reducedMotion: null })
+  }
 }
