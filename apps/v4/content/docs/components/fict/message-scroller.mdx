@@ -125,3 +125,10 @@ export default function MessageScrollerDemo() {
 ### Example
 
 <ComponentPreview name="message-scroller-example" />
+
+## API Reference
+
+- Give `MessageScrollerViewport` a bounded height inside `MessageScrollerProvider`. Each `MessageScrollerItem` needs a stable `messageId`. Mark the first item in a turn with `scrollAnchor`.
+- `defaultScrollPosition` accepts `start`, `end` (the default) or `last-anchor`. Enable `autoScroll` to follow a reply until the reader scrolls away. `scrollMargin`, `scrollPreviousItemPeek` and `scrollEdgeThreshold` are in CSS pixels.
+- `useMessageScroller()` exposes `scrollToMessage(id, options)`, `scrollToStart()` and `scrollToEnd()`. Read the edge and visibility hooks under the same provider. A `MessageScrollerButton` jumps to the end by default.
+- Call `animateMessage(element, preset)` on an inner element so animation leaves the measured row in place. Use `MESSAGE_ANIMATIONS` to list presets. Playback respects reduced motion.

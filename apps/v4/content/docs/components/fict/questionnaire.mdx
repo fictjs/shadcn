@@ -161,3 +161,9 @@ export default function QuestionnaireDemo() {
 ### Example
 
 <ComponentPreview name="questionnaire-example" />
+
+## API Reference
+
+- Give each `QuestionnaireItem` a unique `name` and a title. Pass the matching ordered definitions as `items` for server-rendered progress and shortcuts. Select the first step with `defaultItem` or control it with `item` and `onItemChange`.
+- Use `shortcuts="letters"` or `shortcuts="numbers"` for choices. Set `multiple` on the item for checkboxes. `QuestionnaireInput` accepts a free-form answer.
+- `required` prevents skipping an unanswered item. `onStatusChange` reports `unanswered`, `answered` or `skipped`. On submit, read selected enabled answers from `FormData` and use `getAll(name)` for multiple values.
