@@ -34,3 +34,11 @@ Pass a function to `tooltip` for custom content. Pointer hover or focus activate
 a datum. The arrow keys change points, Escape dismisses the tooltip, and Enter
 or Space calls `onSelect` when supplied. Use `buildPlot(options)` for standalone
 geometry with the same viewBox dimensions as the renderer.
+
+To coordinate a separate tooltip with a plot, create a controller with
+`createChartInteraction()` inside the component. Call
+`controller.tooltip({ defaultIndex: 1 })` to start at the second row and pass
+`interaction={controller}` to `ChartPlot`. Read `controller.active()` for the
+current datum. For bars, lines and areas, the controller also draws a guide
+unless you set `cursor: false`. Missing or unplotted indices select nothing.
+The local shadcn `ChartContainer` and `ChartTooltip` handle this setup for you.

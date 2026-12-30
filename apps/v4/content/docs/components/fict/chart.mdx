@@ -135,3 +135,4 @@ export default function ChartExample() {
 
 - `BarSparkline` accepts an array or an accessor returning points with `label` and `value`. Set `showAxis`, `showGrid` and `showTooltip` independently.
 - Use `ChartContainer` to share series configuration between a plot, legend and tooltip. See [charts](/charts) for complete datasets and layouts.
+- Place `ChartTooltip` next to a `ChartPlot` inside the container to customize the tooltip. Use `defaultIndex={2}` for the third data row and `cursor={false}` to hide the bar or line guide. Hover or focus another point to change the selection. Escape dismisses it.

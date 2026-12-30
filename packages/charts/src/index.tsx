@@ -1,4 +1,4 @@
-import { createEffect, createMemo, untrack, type FictNode, type JSX } from 'fict'
+import { createEffect, createMemo, onDestroy, untrack, type FictNode, type JSX } from 'fict'
 import { createSignal, reactive } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { useId } from '@fictjs/id'
@@ -15,12 +15,60 @@ export type ChartPlotProps = Omit<LayoutOptions, 'data'> & {
   label?: string
   empty?: FictNode
   tooltip?: boolean | ((datum: ChartDatum) => FictNode)
+  interaction?: ReturnType<typeof createChartInteraction>
   onActiveChange?: (datum: ChartDatum | null) => void
   onSelect?: (datum: ChartDatum) => void
 }
 
 type Group = Plot['groups'][number]
 type Mark = Plot['background'][number]
+
+type LayoutReader = () => Plot
+type Selection = { plot: LayoutReader; group: Group }
+type TooltipOptions = { defaultIndex?: number; cursor?: boolean; active?: boolean }
+
+// A container and its sibling tooltip share the exact plotted groups. In
+// particular pie charts can omit zero-weight rows, so array offsets alone
+// cannot identify the initial datum.
+export function createChartInteraction() {
+  const plots = createSignal<LayoutReader[]>([])
+  const options = createSignal<TooltipOptions | null>(null)
+  // undefined means untouched. null means explicitly dismissed.
+  const selected = createSignal<Selection | null | undefined>(undefined)
+  const current = createMemo(() => {
+    const choice = selected()
+    if (choice !== undefined) return choice
+    const index = options()?.defaultIndex
+    if (index === undefined || !Number.isSafeInteger(index) || index < 0) return null
+    const plot = plots()[0]
+    const group = plot?.().groups.find(item => item.datum.index === index)
+    return group ? { plot, group } : null
+  })
+  return {
+    connect(plot: LayoutReader) {
+      plots([...untrack(plots), plot])
+      return () => {
+        if (untrack(selected)?.plot === plot) selected(null)
+        plots(untrack(plots).filter(read => read !== plot))
+      }
+    },
+    tooltip(next: TooltipOptions) {
+      options(next)
+      return () => { if (untrack(options) === next) options(null) }
+    },
+    select(plot: LayoutReader, group: Group | null) {
+      if (group) selected({ plot, group })
+      else if (untrack(selected)?.plot === plot) selected(null)
+    },
+    active: () => current()?.group.datum,
+    cursor(plot: LayoutReader) {
+      const config = options()
+      if (!config || config.active === false || config.cursor === false) return null
+      const choice = current()
+      return choice?.plot === plot ? choice.group : null
+    },
+  }
+}
 
 function draw(mark: Mark, index: number, id: string) {
   const gradient = mark.attrs['data-gradient']
@@ -34,11 +82,17 @@ function description(datum: ChartDatum) {
 
 function makeChart(props: ChartPlotProps, id: string) {
   const rows = createMemo(() => typeof props.data === 'function' ? props.data() : props.data)
+  // The default selection can also be read before the SVG mounts. Pointer
+  // and keyboard changes reuse the groups that were drawn in the SVG.
+  const layout = () => buildPlot({ ...props, data: rows() })
   const active = createSignal<Group | null>(null)
+  const interaction = untrack(() => props.interaction)
+  if (interaction) onDestroy(interaction.connect(layout))
 
   function highlight(group: Group | null) {
     if (untrack(active) === group) return
     active(group)
+    interaction?.select(layout, group)
     props.onActiveChange?.(group?.datum ?? null)
   }
 
@@ -50,9 +104,19 @@ function makeChart(props: ChartPlotProps, id: string) {
     if (group && data[group.datum.index] !== group.datum.row) untrack(() => highlight(null))
   })
 
+  function cursor() {
+    const group = interaction?.cursor(layout)
+    if (!group || (props.type !== 'bar' && props.type !== 'line' && props.type !== 'area')) return null
+    const { x, y, width, height } = group.marks[0].attrs
+    const attrs = { 'data-slot': 'chart-cursor', 'aria-hidden': 'true', 'pointer-events': 'none' }
+    return props.type === 'bar'
+      ? jsx('rect', { ...attrs, x, y, width, height, fill: 'var(--muted, #94a3b8)', 'fill-opacity': 0.55 })
+      : jsx('path', { ...attrs, d: 'M' + group.x + ' ' + y + 'v' + height, stroke: 'var(--border, #94a3b8)' })
+  }
+
   function graphic() {
     const data = rows()
-    const plot = buildPlot({ ...props, data })
+    const plot = layout()
     const marks = (values: Mark[]) => values.map((mark, index) => draw(mark, index, id))
     const label = props.label ?? props.type + ' chart'
     if (!data.length) return jsx('div', { role: 'status', children: props.empty ?? 'No data' })
@@ -70,12 +134,12 @@ function makeChart(props: ChartPlotProps, id: string) {
       width: '100%', role: 'group', 'aria-label': label, 'data-chart-type': props.type,
       style: { display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' },
       children: [
-        title, definitions, ...marks(plot.background), ...marks(plot.series),
+        title, definitions, ...marks(plot.background), interaction ? reactive(cursor) : null, ...marks(plot.series),
         ...plot.groups.map((group, index) => jsx('g', {
           key: group.datum.index, 'data-chart-point': group.datum.index,
           'aria-label': description(group.datum),
           role: props.onSelect ? 'button' : 'img',
-          tabIndex: props.tooltip || props.onSelect || props.onActiveChange ? 0 : undefined,
+          tabIndex: interaction || props.tooltip || props.onSelect || props.onActiveChange ? 0 : undefined,
           onPointerEnter: () => highlight(group),
           onPointerLeave: () => highlight(null),
           onFocus: () => highlight(group),

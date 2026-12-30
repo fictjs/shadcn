@@ -1,7 +1,6 @@
-import { createContext, untrack, useContext, type FictNode, type JSX } from 'fict'
-import { createSignal } from 'fict/advanced'
+import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { useId } from '@fictjs/id'
-import { ChartPlot as Plot, type ChartDatum, type ChartPlotProps, type ChartSeries } from '@/lib/charts'
+import { ChartPlot as Plot, createChartInteraction, type ChartDatum, type ChartPlotProps, type ChartSeries } from '@/lib/charts'
 import { cn } from '@/lib/cn'
 
 export type { ChartDatum, ChartKind, ChartPlotProps, ChartSeries } from '@/lib/charts'
@@ -43,9 +42,10 @@ type PayloadItem = {
 }
 
 function createChart(props: ContainerProps) {
-  const active = createSignal<ChartDatum | null>(null)
+  const interaction = createChartInteraction()
   return {
-    active,
+    interaction,
+    active: interaction.active,
     config: () => props.config ?? {},
     width: () => props.initialDimension?.width,
     height: () => props.initialDimension?.height,
@@ -129,11 +129,7 @@ function toPayload(datum: ChartDatum | null | undefined): PayloadItem[] {
 
 export function ChartPlot(props: ChartPlotProps) {
   const context = useContext(ChartContext)
-  const { onActiveChange, series, tooltip, width, height, ...rest } = props
-  const active = (datum: ChartDatum | null) => {
-    context?.active(datum)
-    onActiveChange?.(datum)
-  }
+  const { interaction, series, tooltip, width, height, ...rest } = props
   const details = (datum: ChartDatum) => <ChartTooltipContent label={datum.label} payload={toPayload(datum)} />
   return (
     <Plot
@@ -141,7 +137,7 @@ export function ChartPlot(props: ChartPlotProps) {
       width={width ?? context?.width()}
       height={height ?? context?.height()}
       series={configuredSeries(series, context?.config() ?? {})}
-      onActiveChange={active}
+      interaction={interaction ?? context?.interaction}
       tooltip={tooltip === true ? details : tooltip}
     />
   )
@@ -279,9 +275,14 @@ export function ChartTooltipContent(props: TooltipProps) {
   ) : null
 }
 
-export function ChartTooltip(props: TooltipProps & { content?: FictNode | ((props: TooltipProps) => FictNode) }) {
+export function ChartTooltip(props: TooltipProps & {
+  cursor?: boolean
+  defaultIndex?: number
+  content?: FictNode | ((props: TooltipProps) => FictNode)
+}) {
   const context = useContext(ChartContext)
-  const { content, ...rest } = props
+  const { content, cursor, defaultIndex, ...rest } = props
+  if (context) onDestroy(untrack(() => context.interaction.tooltip(props)))
   const current = () => context?.active()
   const visible = () => props.active ?? !!(current() || props.payload?.length || props.items?.length)
   const options = () => ({ ...rest, active: visible(), label: props.label ?? current()?.label, payload: props.payload ?? toPayload(current()) })
