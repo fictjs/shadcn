@@ -27,7 +27,8 @@ export default function FormTanstackSwitchExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('twoFactor')}>
               <div class="flex items-center gap-3">
-                <Switch id="form-tanstack-switch-twoFactor" name="twoFactor" aria-invalid={!!form.error('twoFactor')} aria-describedby="form-tanstack-switch-twoFactor-error" checked={form.value('twoFactor')}
+                <Switch id="form-tanstack-switch-twoFactor" name="twoFactor" aria-invalid={!!form.error('twoFactor')}
+                  aria-describedby={form.error('twoFactor') ? 'form-tanstack-switch-twoFactor-error' : undefined} checked={form.value('twoFactor')}
                   onCheckedChange={next => form.setValue('twoFactor', next === true)} />
                 <FieldLabel for="form-tanstack-switch-twoFactor">Two-factor authentication</FieldLabel>
               </div>

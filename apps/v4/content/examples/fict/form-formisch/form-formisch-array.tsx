@@ -26,7 +26,8 @@ export default function FormFormischArrayExample() {
         onReset={event => { event.preventDefault(); form.reset() }}>
         <CardContent>
           <FieldGroup>
-            <FieldSet data-invalid={!!form.error('emails')}>
+            <FieldSet data-invalid={!!form.error('emails')}
+              aria-describedby={form.error('emails') ? 'form-formisch-array-emails-error' : undefined}>
               <FieldLegend variant="label">Email addresses</FieldLegend>
               {form.value('emails').map((row, index) => (
                 <Field key={index} data-invalid={!!form.error(`emails[${index}].address`)}>
@@ -34,7 +35,7 @@ export default function FormFormischArrayExample() {
                   <div class="flex items-center gap-2">
                     <Input type="email" id={'form-formisch-array-emails-' + index} value={row.address} autoComplete="email"
                       aria-invalid={!!form.error(`emails[${index}].address`)}
-                      aria-describedby={'form-formisch-array-emails-error-' + index}
+                      aria-describedby={form.error(`emails[${index}].address`) ? 'form-formisch-array-emails-error-' + index : undefined}
                       onInput={event => form.setValue(`emails[${index}].address`, event.currentTarget.value)} />
                     <Button type="button" variant="outline" aria-label={'Remove email ' + (index + 1)}
                       disabled={form.value('emails').length === 1}

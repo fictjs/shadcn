@@ -27,7 +27,8 @@ export default function FormFormischTextareaExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('about')}>
               <FieldLabel for="form-formisch-textarea-about">About you</FieldLabel>
-              <Textarea id="form-formisch-textarea-about" name="about" aria-invalid={!!form.error('about')} aria-describedby="form-formisch-textarea-about-error"
+              <Textarea id="form-formisch-textarea-about" name="about" aria-invalid={!!form.error('about')}
+                aria-describedby={form.error('about') ? 'form-formisch-textarea-about-error' : undefined}
                 rows={4} placeholder="What are you working on?" value={form.value('about')}
                 onInput={event => form.setValue('about', event.currentTarget.value)} />
               <FieldDescription>{form.value('about').length} / 200</FieldDescription>

@@ -28,13 +28,15 @@ export default function FormFormischCheckboxExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('responses')}>
               <div class="flex items-center gap-3">
-                <Checkbox id="form-formisch-checkbox-responses" name="responses" aria-invalid={!!form.error('responses')} aria-describedby="form-formisch-checkbox-responses-error" checked={form.value('responses')}
+                <Checkbox id="form-formisch-checkbox-responses" name="responses" aria-invalid={!!form.error('responses')}
+                  aria-describedby={form.error('responses') ? 'form-formisch-checkbox-responses-error' : undefined} checked={form.value('responses')}
                   onCheckedChange={next => form.setValue('responses', next === true)} />
                 <FieldLabel for="form-formisch-checkbox-responses">Responses to my posts</FieldLabel>
               </div>
               <FieldError id="form-formisch-checkbox-responses-error" errors={form.issues('responses')} />
             </Field>
-            <FieldSet data-invalid={!!form.error('tasks')} aria-describedby="form-formisch-checkbox-tasks-error">
+            <FieldSet data-invalid={!!form.error('tasks')}
+              aria-describedby={form.error('tasks') ? 'form-formisch-checkbox-tasks-error' : undefined}>
               <FieldLegend variant="label">Task notifications</FieldLegend>
               {([{ id: 'assigned', label: 'Assigned to me' }, { id: 'completed', label: 'Completed' }, { id: 'due', label: 'Due soon' }] as const).map(option => (
                 <Field key={option.id} orientation="horizontal">

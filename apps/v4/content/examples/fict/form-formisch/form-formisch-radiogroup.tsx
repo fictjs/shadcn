@@ -27,7 +27,8 @@ export default function FormFormischRadiogroupExample() {
           <FieldGroup>
             <FieldSet data-invalid={!!form.error('plan')}>
               <FieldLegend variant="label">Plan</FieldLegend>
-              <RadioGroup id="form-formisch-radiogroup-plan" name="plan" aria-invalid={!!form.error('plan')} aria-describedby="form-formisch-radiogroup-plan-error" aria-label="Plan" value={form.value('plan')}
+              <RadioGroup id="form-formisch-radiogroup-plan" name="plan" aria-invalid={!!form.error('plan')}
+                aria-describedby={form.error('plan') ? 'form-formisch-radiogroup-plan-error' : undefined} aria-label="Plan" value={form.value('plan')}
                 onValueChange={(next: string) => form.setValue('plan', next)}>
                 <Field orientation="horizontal">
                   <RadioGroupItem id="form-formisch-radiogroup-plan-basic" value="basic" />

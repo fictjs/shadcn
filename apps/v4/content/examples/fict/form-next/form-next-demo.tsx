@@ -38,12 +38,14 @@ export default function FormNextDemoExample() {
           <FieldGroup>
             <Field data-invalid={!!errors().title}>
               <FieldLabel for="issue-title">Bug title</FieldLabel>
-              <Input name="title" id="issue-title" aria-invalid={!!errors().title} aria-describedby="title-error" />
+              <Input name="title" id="issue-title" aria-invalid={!!errors().title}
+                aria-describedby={errors().title ? 'title-error' : undefined} />
               <FieldError id="title-error">{errors().title?.[0]}</FieldError>
             </Field>
             <Field data-invalid={!!errors().description}>
               <FieldLabel for="issue-description">Description</FieldLabel>
-              <Textarea name="description" id="issue-description" rows={4} aria-invalid={!!errors().description} aria-describedby="description-error" />
+              <Textarea name="description" id="issue-description" rows={4} aria-invalid={!!errors().description}
+                aria-describedby={errors().description ? 'description-error' : undefined} />
               <FieldError id="description-error">{errors().description?.[0]}</FieldError>
             </Field>
           </FieldGroup>

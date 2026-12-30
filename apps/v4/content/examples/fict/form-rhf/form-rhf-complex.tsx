@@ -68,7 +68,8 @@ export default function FormRhfComplexExample() {
   function renderAddons({ field, fieldState }: FormRenderProps<Values['addons']>) {
     return (
       <FormItem>
-        <fieldset class="grid gap-3" aria-invalid={!!field.error} aria-describedby={fieldState.formMessageId}>
+        <fieldset class="grid gap-3" aria-invalid={!!field.error}
+          aria-describedby={field.error ? fieldState.formMessageId : undefined}>
           <legend class="mb-2 text-sm font-medium">Add-ons</legend>
           {choices.map(choice => (
             <div key={choice.id} class="flex items-center gap-2">

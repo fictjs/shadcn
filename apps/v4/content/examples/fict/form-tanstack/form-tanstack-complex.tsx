@@ -33,7 +33,8 @@ export default function FormTanstackComplexExample() {
           <FieldGroup>
             <FieldSet data-invalid={!!form.error('plan')}>
               <FieldLegend variant="label">Plan</FieldLegend>
-              <RadioGroup id="form-tanstack-complex-plan" name="plan" aria-invalid={!!form.error('plan')} aria-describedby="form-tanstack-complex-plan-error" aria-label="Plan" value={form.value('plan')}
+              <RadioGroup id="form-tanstack-complex-plan" name="plan" aria-invalid={!!form.error('plan')}
+                aria-describedby={form.error('plan') ? 'form-tanstack-complex-plan-error' : undefined} aria-label="Plan" value={form.value('plan')}
                 onValueChange={(next: string) => form.setValue('plan', next)}>
                 <Field orientation="horizontal">
                   <RadioGroupItem id="form-tanstack-complex-plan-basic" value="basic" />
@@ -49,7 +50,8 @@ export default function FormTanstackComplexExample() {
             <Field data-invalid={!!form.error('billingPeriod')}>
               <FieldLabel for="form-tanstack-complex-billingPeriod">Billing period</FieldLabel>
               <Select name="billingPeriod" value={form.value('billingPeriod')} onValueChange={next => form.setValue('billingPeriod', next)}>
-                <SelectTrigger id="form-tanstack-complex-billingPeriod" aria-invalid={!!form.error('billingPeriod')} aria-describedby="form-tanstack-complex-billingPeriod-error"><SelectValue placeholder="Choose an option" /></SelectTrigger>
+                <SelectTrigger id="form-tanstack-complex-billingPeriod" aria-invalid={!!form.error('billingPeriod')}
+                  aria-describedby={form.error('billingPeriod') ? 'form-tanstack-complex-billingPeriod-error' : undefined}><SelectValue placeholder="Choose an option" /></SelectTrigger>
                 <SelectContent position="popper">
                   <SelectItem value="month">Monthly</SelectItem>
                   <SelectItem value="year">Yearly</SelectItem>
@@ -57,7 +59,8 @@ export default function FormTanstackComplexExample() {
               </Select>
               <FieldError id="form-tanstack-complex-billingPeriod-error" errors={form.issues('billingPeriod')} />
             </Field>
-            <FieldSet data-invalid={!!form.error('addons')} aria-describedby="form-tanstack-complex-addons-error">
+            <FieldSet data-invalid={!!form.error('addons')}
+              aria-describedby={form.error('addons') ? 'form-tanstack-complex-addons-error' : undefined}>
               <FieldLegend variant="label">Add-ons</FieldLegend>
               {([{ id: 'storage', label: 'Extra storage' }, { id: 'support', label: 'Priority support' }, { id: 'reports', label: 'Advanced reports' }, { id: 'history', label: 'Version history' }] as const).map(option => (
                 <Field key={option.id} orientation="horizontal">
@@ -73,7 +76,8 @@ export default function FormTanstackComplexExample() {
             </FieldSet>
             <Field data-invalid={!!form.error('emailNotifications')}>
               <div class="flex items-center gap-3">
-                <Switch id="form-tanstack-complex-emailNotifications" name="emailNotifications" aria-invalid={!!form.error('emailNotifications')} aria-describedby="form-tanstack-complex-emailNotifications-error" checked={form.value('emailNotifications')}
+                <Switch id="form-tanstack-complex-emailNotifications" name="emailNotifications" aria-invalid={!!form.error('emailNotifications')}
+                  aria-describedby={form.error('emailNotifications') ? 'form-tanstack-complex-emailNotifications-error' : undefined} checked={form.value('emailNotifications')}
                   onCheckedChange={next => form.setValue('emailNotifications', next === true)} />
                 <FieldLabel for="form-tanstack-complex-emailNotifications">Email receipts</FieldLabel>
               </div>

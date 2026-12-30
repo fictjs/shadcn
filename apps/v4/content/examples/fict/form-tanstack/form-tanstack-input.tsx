@@ -27,7 +27,8 @@ export default function FormTanstackInputExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('username')}>
               <FieldLabel for="form-tanstack-input-username">Username</FieldLabel>
-              <Input id="form-tanstack-input-username" name="username" aria-invalid={!!form.error('username')} aria-describedby="form-tanstack-input-username-error"
+              <Input id="form-tanstack-input-username" name="username" aria-invalid={!!form.error('username')}
+                aria-describedby={form.error('username') ? 'form-tanstack-input-username-error' : undefined}
                 autoComplete="username" placeholder="alex_7" value={form.value('username')}
                 onInput={event => form.setValue('username', event.currentTarget.value)} />
               <FieldError id="form-tanstack-input-username-error" errors={form.issues('username')} />

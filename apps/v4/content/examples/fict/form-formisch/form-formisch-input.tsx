@@ -27,7 +27,8 @@ export default function FormFormischInputExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('username')}>
               <FieldLabel for="form-formisch-input-username">Username</FieldLabel>
-              <Input id="form-formisch-input-username" name="username" aria-invalid={!!form.error('username')} aria-describedby="form-formisch-input-username-error"
+              <Input id="form-formisch-input-username" name="username" aria-invalid={!!form.error('username')}
+                aria-describedby={form.error('username') ? 'form-formisch-input-username-error' : undefined}
                 autoComplete="username" placeholder="alex_7" value={form.value('username')}
                 onInput={event => form.setValue('username', event.currentTarget.value)} />
               <FieldError id="form-formisch-input-username-error" errors={form.issues('username')} />

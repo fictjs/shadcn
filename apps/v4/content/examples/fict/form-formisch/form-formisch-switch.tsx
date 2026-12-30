@@ -27,7 +27,8 @@ export default function FormFormischSwitchExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('twoFactor')}>
               <div class="flex items-center gap-3">
-                <Switch id="form-formisch-switch-twoFactor" name="twoFactor" aria-invalid={!!form.error('twoFactor')} aria-describedby="form-formisch-switch-twoFactor-error" checked={form.value('twoFactor')}
+                <Switch id="form-formisch-switch-twoFactor" name="twoFactor" aria-invalid={!!form.error('twoFactor')}
+                  aria-describedby={form.error('twoFactor') ? 'form-formisch-switch-twoFactor-error' : undefined} checked={form.value('twoFactor')}
                   onCheckedChange={next => form.setValue('twoFactor', next === true)} />
                 <FieldLabel for="form-formisch-switch-twoFactor">Two-factor authentication</FieldLabel>
               </div>

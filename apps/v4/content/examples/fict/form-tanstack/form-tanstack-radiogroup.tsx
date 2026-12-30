@@ -27,7 +27,8 @@ export default function FormTanstackRadiogroupExample() {
           <FieldGroup>
             <FieldSet data-invalid={!!form.error('plan')}>
               <FieldLegend variant="label">Plan</FieldLegend>
-              <RadioGroup id="form-tanstack-radiogroup-plan" name="plan" aria-invalid={!!form.error('plan')} aria-describedby="form-tanstack-radiogroup-plan-error" aria-label="Plan" value={form.value('plan')}
+              <RadioGroup id="form-tanstack-radiogroup-plan" name="plan" aria-invalid={!!form.error('plan')}
+                aria-describedby={form.error('plan') ? 'form-tanstack-radiogroup-plan-error' : undefined} aria-label="Plan" value={form.value('plan')}
                 onValueChange={(next: string) => form.setValue('plan', next)}>
                 <Field orientation="horizontal">
                   <RadioGroupItem id="form-tanstack-radiogroup-plan-basic" value="basic" />

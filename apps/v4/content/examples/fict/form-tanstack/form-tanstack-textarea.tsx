@@ -27,7 +27,8 @@ export default function FormTanstackTextareaExample() {
           <FieldGroup>
             <Field data-invalid={!!form.error('about')}>
               <FieldLabel for="form-tanstack-textarea-about">About you</FieldLabel>
-              <Textarea id="form-tanstack-textarea-about" name="about" aria-invalid={!!form.error('about')} aria-describedby="form-tanstack-textarea-about-error"
+              <Textarea id="form-tanstack-textarea-about" name="about" aria-invalid={!!form.error('about')}
+                aria-describedby={form.error('about') ? 'form-tanstack-textarea-about-error' : undefined}
                 rows={4} placeholder="What are you working on?" value={form.value('about')}
                 onInput={event => form.setValue('about', event.currentTarget.value)} />
               <FieldDescription>{form.value('about').length} / 200</FieldDescription>

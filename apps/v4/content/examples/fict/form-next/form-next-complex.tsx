@@ -45,7 +45,8 @@ export default function FormNextComplexExample() {
       <form noValidate class="grid gap-5" onSubmit={event => { void action.submit(event) }} onReset={action.reset}>
         <CardContent>
           <FieldGroup>
-            <FieldSet data-invalid={!!errors().plan} aria-describedby="plan-error">
+            <FieldSet data-invalid={!!errors().plan}
+              aria-describedby={errors().plan ? 'plan-error' : undefined}>
               <FieldLegend>Subscription plan</FieldLegend>
               <RadioGroup name="plan" aria-label="Plan">
                 {['Basic', 'Pro'].map(plan => (
@@ -60,7 +61,8 @@ export default function FormNextComplexExample() {
             <Field data-invalid={!!errors().billingPeriod}>
               <FieldLabel for="action-period">Billing period</FieldLabel>
               <Select name="billingPeriod">
-                <SelectTrigger id="action-period" aria-invalid={!!errors().billingPeriod} aria-describedby="period-error">
+                <SelectTrigger id="action-period" aria-invalid={!!errors().billingPeriod}
+                  aria-describedby={errors().billingPeriod ? 'period-error' : undefined}>
                   <SelectValue placeholder="Choose a period" />
                 </SelectTrigger>
                 <SelectContent>
@@ -70,7 +72,8 @@ export default function FormNextComplexExample() {
               </Select>
               <FieldError id="period-error">{errors().billingPeriod?.[0]}</FieldError>
             </Field>
-            <FieldSet data-invalid={!!errors().addons} aria-describedby="addon-error">
+            <FieldSet data-invalid={!!errors().addons}
+              aria-describedby={errors().addons ? 'addon-error' : undefined}>
               <FieldLegend>Add-ons</FieldLegend>
               {['Storage', 'Support', 'Reports', 'History'].map(addon => (
                 <Field key={addon} orientation="horizontal">

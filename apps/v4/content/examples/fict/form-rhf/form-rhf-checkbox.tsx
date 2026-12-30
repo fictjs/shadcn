@@ -39,7 +39,8 @@ export default function FormRhfCheckboxExample() {
   function renderTasks({ field, fieldState }: FormRenderProps<Values['tasks']>) {
     return (
       <FormItem>
-        <fieldset class="grid gap-3" aria-invalid={!!field.error} aria-describedby={fieldState.formMessageId}>
+        <fieldset class="grid gap-3" aria-invalid={!!field.error}
+          aria-describedby={field.error ? fieldState.formMessageId : undefined}>
           <legend class="mb-2 text-sm font-medium">Task notifications</legend>
           {choices.map(choice => (
             <div key={choice.id} class="flex items-center gap-2">

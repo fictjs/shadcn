@@ -28,7 +28,8 @@ export default function FormTanstackSelectExample() {
             <Field data-invalid={!!form.error('language')}>
               <FieldLabel for="form-tanstack-select-language">Language</FieldLabel>
               <Select name="language" value={form.value('language')} onValueChange={next => form.setValue('language', next)}>
-                <SelectTrigger id="form-tanstack-select-language" aria-invalid={!!form.error('language')} aria-describedby="form-tanstack-select-language-error"><SelectValue placeholder="Choose an option" /></SelectTrigger>
+                <SelectTrigger id="form-tanstack-select-language" aria-invalid={!!form.error('language')}
+                  aria-describedby={form.error('language') ? 'form-tanstack-select-language-error' : undefined}><SelectValue placeholder="Choose an option" /></SelectTrigger>
                 <SelectContent position="popper">
                   <SelectItem value="auto">Auto-detect</SelectItem>
                   <SelectItem value="en">English</SelectItem>
