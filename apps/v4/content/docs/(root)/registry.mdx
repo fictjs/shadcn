@@ -3,6 +3,8 @@ title: Registry
 description: Install Fict items from a registry or distribute your own components and blocks.
 ---
 
+Start with [your first registry](/docs/registry/getting-started) or [a complete example](/docs/registry/examples). The [catalog format](/docs/registry/registry-json) and [item format](/docs/registry/registry-item-json) describe what you can publish.
+
 ## Inspect an item
 
 The `builtin` registry ships with the CLI. Components and examples are Fict source files. Registry dependencies describe other items to install. Runtime and development dependencies are added separately to the owning package.
@@ -23,7 +25,7 @@ fictcn view @studio/team-action
 fictcn add @studio/team-action
 ```
 
-Define private endpoints in `fictcn.json` or the owning `package.json`. A project definition wins over the inherited entry with the same name. Use the literal environment reference in the config. Supply the token to the CLI process.
+Define private endpoints in `fictcn.json` or the owning `package.json`. A project definition wins over the inherited entry with the same name. Use the literal environment reference in the config. Supply the token to the CLI process or in a local [environment file](/docs/registry/authentication).
 
 ```json
 {

@@ -1,0 +1,19 @@
+{
+  "title": "Registry",
+  "pages": [
+    "getting-started",
+    "registry-index",
+    "registry-json",
+    "registry-item-json",
+    "namespace",
+    "authentication",
+    "github",
+    "dynamic-search",
+    "api-reference",
+    "health",
+    "examples",
+    "mcp",
+    "open-in-fict",
+    "faq"
+  ]
+}

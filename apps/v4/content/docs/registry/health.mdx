@@ -1,0 +1,31 @@
+---
+title: Registry health
+description: Check source integrity, generated JSON, dependencies and the installed result before sharing a registry.
+---
+
+## Check source files
+
+Run these checks on every change to the registry.
+
+```bash
+fictcn registry validate registry.json --json
+fictcn build registry.json --dry-run
+```
+
+A validation report gives the registry file count, item count and diagnostics. Start with the first failing file. Look for a missing source, duplicate name, include cycle, invalid package specifier or a destination outside the project. Use the [API](/docs/registry/api-reference) for structured diagnostics in CI.
+
+## Check the published endpoint
+
+After building, fetch the catalog and a known item. Confirm each request returns parseable JSON with the expected names and types. Verify file contents appear in the item response. A successful status code with a hosting provider's HTML fallback is a deployment error.
+
+```bash
+fictcn list @studio --json
+fictcn view @studio/status-pill
+fictcn add @studio/status-pill --diff
+```
+
+## Check an application
+
+Install the item in a disposable project, run the project's typecheck and production build, then run `fictcn diff` and `fictcn doctor`. Exercise keyboard input and hydration for interactive components. Build validation alone cannot tell whether a project supports the copied code.
+
+These are checks you can run at a particular revision. The Fict directory does not report a hosted uptime score or a popularity rank.

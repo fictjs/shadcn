@@ -1,0 +1,48 @@
+---
+title: Registry examples
+description: Compose a team item from built-in controls and a Fict signal, or ship a file-free bundle.
+---
+
+## Compose controls
+
+A composite component can depend on the built-in Button. This counter uses the default project aliases and keeps its state local to the component.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { createSignal } from 'fict/advanced'
+
+export function Counter() {
+  const count = createSignal(0)
+  return (
+    <Button onClick={() => count(count() + 1)}>
+      Count is {count()}
+    </Button>
+  )
+}
+```
+
+Save this module as `counter.tsx` and add this item to a [registry file](/docs/registry/registry-json).
+
+```json
+{
+  "name": "counter",
+  "type": "registry:component",
+  "registryDependencies": ["@fict/button"],
+  "files": [{ "path": "counter.tsx", "type": "registry:component" }]
+}
+```
+
+## Group related items
+
+A file-free bundle can give several items a single install command. It can also declare an empty application setting. Keep the registry itself free of credentials.
+
+```json
+{
+  "name": "toolbar",
+  "type": "registry:item",
+  "registryDependencies": ["counter", "@fict/button-group", "@fict/tooltip"],
+  "envVars": { "STUDIO_ACCOUNT": "" }
+}
+```
+
+If you publish these items under `@studio`, use `@studio/toolbar` to install the group. Inspect the dependency graph with [the registry API](/docs/registry/api-reference). For styles see [registry item defaults](/docs/registry/registry-item-json).

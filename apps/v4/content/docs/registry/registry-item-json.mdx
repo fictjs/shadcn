@@ -1,0 +1,37 @@
+---
+title: registry-item.json
+description: Choose dependencies, file targets, CSS and environment defaults for a portable registry item.
+---
+
+## Item fields
+
+Read the [item schema](/schema/registry-item.json) or inspect the [Button manifest](/r/fict/button.json). Every item has a unique `name` and `type`. A `title` and `description` help readers find the right item. `docs` provides project-specific usage notes.
+
+- `registryDependencies` names other items. Use `@fict/button` to select the built-in item explicitly.
+- `dependencies` and `devDependencies` hold package names with optional versions. Runtime dependencies take precedence when a name occurs in both.
+- `files` lists source paths, types and optional destinations. The builder reads source text when `content` is absent.
+
+## Choose a destination
+
+A `registry:ui` file goes to the configured UI directory. `registry:component` and `registry:block` files use the component root. Fict's `src/components/blocks/` paths preserve the blocks directory. `registry:hook` uses the library's hooks directory and `registry:lib` uses the library itself.
+
+`registry:page` and `registry:file` require a `target`. Use `@ui/`, `@components/`, `@lib/` and `@hooks/` to follow project aliases. A target starting with `~/` is relative to the project root. Avoid absolute paths and parent-directory segments.
+
+## Supply defaults
+
+```json
+{
+  "name": "studio-preferences",
+  "type": "registry:item",
+  "envVars": { "STUDIO_LABEL": "Demo", "STUDIO_TOKEN": "" },
+  "cssVars": {
+    "light": { "studio": "oklch(0.48 0.17 250)" },
+    "dark": { "studio": "oklch(0.79 0.10 250)" }
+  },
+  "css": { ".studio": { "color": "var(--studio)" } }
+}
+```
+
+Use public, single-line literal values. Never distribute secrets. The installer adds missing keys to an existing development environment file or creates `.env.local`. Existing assignments survive forced updates. Removal leaves environment files in place. [Authentication](/docs/registry/authentication) explains how a project supplies credentials.
+
+The CLI imports a generated stylesheet for `css` and `cssVars`. A Tailwind 4 project uses those fields for styles. The [registry API](/docs/registry/api-reference) retains legacy `tailwind.config` metadata without executing plugin strings or editing project JavaScript.

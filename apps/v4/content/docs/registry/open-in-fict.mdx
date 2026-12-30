@@ -1,0 +1,24 @@
+---
+title: Open a registry item in Fict
+description: Share an interactive preview or a complete starter command with your team.
+---
+
+## Link to a live example
+
+Use [Create](/create) to choose an installed Fict example or block and adjust its preset. Copy the resulting URL. The chosen design and item travel in the query string.
+
+- [Open the Button Group example](/create?item=button-group-example)
+- [Open the dashboard](/create?item=dashboard-01&kind=block)
+- [Inspect the Button Group source](/r/fict/button-group-example.json)
+
+## Start a project
+
+```bash
+fictcn init --name studio --template vite --preset nova button-group-example
+cd studio
+pnpm dev
+```
+
+The starter uses the first selected built-in example or block as its home page. You can download registry JSON and a setup guide from Create. A [custom registry](/docs/registry/getting-started) can also distribute Fict source through a namespace.
+
+The hosted preview only renders the built-in catalog. To try a private item, inspect its manifest, install it locally and import it into your own app. Avoid putting secrets or private source in shared preview URLs.

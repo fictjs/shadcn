@@ -1,0 +1,22 @@
+---
+title: Registry indexes
+description: Choose the right JSON document for discovery, listing, and installation.
+---
+
+## Follow the public links
+
+The [directory](/r/registries.json) maps registry names to URL templates. Its [compact form](/r/registries-legacy.json) maps each name directly to a URL. Use the [catalog](/r/fict/registry.json) to discover items and their file descriptions without transferring the source of every item.
+
+- The [index](/r/fict/index.json) gives the CLI a small list of names, versions and descriptions.
+- Each item has a manifest, such as [Button](/r/fict/button.json). It includes the actual file contents.
+- The [top-level index](/r/index.json) also includes relative manifest paths. Keep them relative to the directory that serves this index.
+
+## Host a team registry
+
+`fictcn build` writes `registry.json`, `index.json` and one `<name>.json` file per item. Nested names produce nested directories. If your URL template is `https://studio.example/r/{name}.json`, a request for `registry` must return the catalog. An item named `orders/summary` must resolve at `/r/orders/summary.json`.
+
+Publish a complete build. When staging files separately, upload item files before the catalog that advertises them. Return an HTTP error for missing JSON paths instead of the application's HTML shell.
+
+## Inspect the data
+
+Use [the registry API](/docs/registry/api-reference) to distinguish a list of items from the resolved files needed to install them. For very large catalogs see [dynamic search](/docs/registry/dynamic-search).

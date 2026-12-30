@@ -1,0 +1,38 @@
+---
+title: Registry authentication
+description: Send private headers from a project or process environment without storing tokens in the registry.
+---
+
+## Configure a private registry
+
+Keep the placeholder literally in `fictcn.json`. Give each registry a distinct token with the access that registry needs.
+
+```json
+{
+  "registries": {
+    "@staff": {
+      "url": "https://studio.example/r/{style}/{name}.json",
+      "headers": { "Authorization": "Bearer ${STUDIO_READ_TOKEN}" },
+      "params": { "team": "design" }
+    }
+  }
+}
+```
+
+Use a process environment variable in CI. For local development, set `STUDIO_READ_TOKEN` in an ignored `.env.local` in the owning project. A value in the process takes precedence. Missing placeholders are looked up in `.env.local`, `.env.development.local`, `.env.development` and `.env` in that order.
+
+## Check access
+
+```bash
+fictcn list @staff
+fictcn view @staff/status-pill
+fictcn add @staff/status-pill --dry-run
+```
+
+The CLI reports a missing variable by name. Credentials belong in headers. URLs can reach access logs. Configure a direct endpoint because authenticated namespace requests reject redirects. [GitHub registries](/docs/registry/github) have their own authentication flow.
+
+## Declare application variables
+
+The `envVars` field on a [registry item](/docs/registry/registry-item-json) distributes public defaults. Use an empty string for a value the developer will supply. Never put an actual token in a manifest.
+
+The installer prefers an existing `.env.local`, then `.env`, `.env.development.local` or `.env.development`. It checks all four for existing keys. If none exists, it creates `.env.local`. An explicit environment file target is merged at that path. Preview patches show missing names with values redacted. Removing an item leaves the application environment intact.

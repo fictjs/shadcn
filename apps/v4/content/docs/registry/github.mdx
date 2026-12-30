@@ -1,0 +1,25 @@
+---
+title: GitHub registries
+description: Read and install registry source directly from a repository at a branch, tag or commit.
+---
+
+## Choose a revision
+
+The repository needs a root [registry.json](/docs/registry/registry-json), the included fragments and their source files. This route reads repository source. It does not require hosted JSON build artifacts.
+
+Replace `owner/repository` with a repository you trust and `status-pill` with the item you reviewed.
+
+```bash
+fictcn registry validate 'owner/repository#main'
+fictcn search 'owner/repository#main' --query status
+fictcn view 'owner/repository/status-pill#main'
+fictcn add 'owner/repository/status-pill#main' --diff
+```
+
+The command resolves the revision once for a consistent view of the catalog and its files. A branch can move on the next run. Use a full commit SHA to pin a reviewed version. Keep the ref after the item name. Quote the address when using a shell.
+
+## Private repositories
+
+Provide `GH_TOKEN` or `GITHUB_TOKEN` to the CLI process, or use an authenticated GitHub CLI. Check that the credential can read repository contents and the selected revision. Avoid embedding a token in a command argument.
+
+If you already host [built registry JSON](/docs/registry/getting-started), a [namespace](/docs/registry/namespace) can serve the same project without GitHub access.

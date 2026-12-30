@@ -1,0 +1,18 @@
+---
+title: Registry tools for MCP
+description: Let an assistant search project registries and prepare an installation command.
+---
+
+## Configure the project
+
+Register your [namespace](/docs/registry/namespace) in the owning project, then follow the [MCP setup guide](/docs/mcp) for your client. Restart the server after updating its environment. Keep private credentials in the project or process environment.
+
+## Try a read-only workflow
+
+1. Use `get_project_registries` to see the available namespaces.
+2. Use `list_items_in_registries` or `search_items_in_registries` to find a component.
+3. Read the item with `view_items_in_registries` and inspect its files and dependencies.
+4. Use `get_item_examples_from_registries` to see complete Fict usage.
+5. Use `get_add_command_for_items` to prepare a CLI command and `get_audit_checklist` to review the result.
+
+The MCP tools return information and a command. They do not install the component or run its source. Inspect untrusted registry content as third-party code. Run `fictcn add @studio/status-pill --diff` in the intended project before writing files.

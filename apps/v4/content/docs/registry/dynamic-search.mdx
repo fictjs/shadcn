@@ -1,0 +1,32 @@
+---
+title: Dynamic search
+description: Return ranked, paginated registry results while keeping static JSON catalogs usable.
+---
+
+## Accept a search request
+
+Use the same catalog URL for discovery and search. For example, a configured `@studio` accepts the following command.
+
+```bash
+fictcn search @studio --query status --type ui,block --limit 2 --offset 0 --json
+```
+
+The CLI sends `q=status`, `type=registry:ui,registry:block`, `limit=2` and `offset=0` as URL query parameters. Existing static query parameters survive. Apply your own access checks and filters before computing the total.
+
+## Return a page
+
+```json
+{
+  "name": "studio",
+  "homepage": "https://studio.example",
+  "items": [
+    { "name": "status-pill", "type": "registry:ui", "title": "Status Pill" },
+    { "name": "status-panel", "type": "registry:block", "title": "Status Panel" }
+  ],
+  "pagination": { "total": 3, "offset": 0, "limit": 2, "hasMore": true }
+}
+```
+
+Use local item names in the response. Keep ordering deterministic across requests, including items with equal scores. Count matching items before slicing, start offsets at zero and use a positive limit. Return an empty items array when the query has no matches.
+
+A server page preserves its order for a single registry search. A [static catalog](/docs/registry/registry-index) can omit `pagination` and return the whole list for client filtering. The [registry API](/docs/registry/api-reference) can also combine sources.

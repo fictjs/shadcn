@@ -1,0 +1,27 @@
+---
+title: Registry namespaces
+description: Keep team items distinct from public components and give the CLI a stable location.
+---
+
+## Register an endpoint
+
+A registry namespace begins with `@`. Choose a name such as `@studio` and a URL template containing `{name}`. Quote it in your shell. The CLI can preview the config change first.
+
+```bash
+fictcn registry add '@studio=https://studio.example/r/{name}.json' --dry-run
+fictcn registry add '@studio=https://studio.example/r/{name}.json'
+fictcn list @studio
+fictcn search @studio --query status
+fictcn view @studio/status-pill
+fictcn add @studio/status-pill --diff
+```
+
+When the CLI lists a registry it substitutes `registry` for `{name}`. An item request substitutes its local name, including any nested path. `{style}` can select a directory for the active component style. See [registry indexes](/docs/registry/registry-index).
+
+## Resolve dependencies
+
+Use `@studio/summary` for an explicit team dependency and `@fict/button` for a built-in one. For unqualified dependencies of namespaced items the CLI looks for a built-in item first and then a sibling in that namespace. Qualify a team name that overlaps a built-in name.
+
+## Share a definition
+
+Use `registries` in the owning `package.json` to share a default. A definition in [fictcn.json](/docs/fictcn-json) takes precedence. Keep credentials in [environment variables](/docs/registry/authentication).

@@ -1,0 +1,64 @@
+---
+title: Build your first registry
+description: Turn one Fict component into a portable manifest and install it from a local build.
+---
+
+## Write a component
+
+Create a directory named `studio-registry` outside your application and save this module as `status-pill.tsx`. It uses Fict JSX and has no framework adapter or peer component to configure.
+
+```tsx
+export function StatusPill(props: { label: string }) {
+  return (
+    <span class="rounded-full bg-secondary px-2 py-1 text-xs text-secondary-foreground">
+      {props.label}
+    </span>
+  )
+}
+```
+
+## Describe it
+
+Save this as `registry.json` beside the module. Use the public URL of your site in `homepage` when you distribute the registry.
+
+```json
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry.json",
+  "name": "studio",
+  "homepage": "https://studio.example",
+  "items": [
+    {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "Status Pill",
+      "description": "Show a short status label.",
+      "files": [{ "type": "registry:ui", "path": "status-pill.tsx" }]
+    }
+  ]
+}
+```
+
+## Check the result
+
+Run the source build of the CLI from the registry directory. The first two commands check input and output paths without writing the public registry.
+
+```bash
+fictcn registry validate
+fictcn build --dry-run
+fictcn build --output public/r
+```
+
+You should see a [catalog and index](/docs/registry/registry-index) and `public/r/status-pill.json`. Keep the generated directory together when publishing it on a static host.
+
+## Try it locally
+
+From an initialized Fict app beside `studio-registry`, inspect the exact files and install them. Keep the registry directory available for future updates.
+
+```bash
+fictcn view ../studio-registry/public/r/status-pill.json
+fictcn add ../studio-registry/public/r/status-pill.json --diff
+fictcn add ../studio-registry/public/r/status-pill.json
+fictcn diff
+```
+
+Import `StatusPill` from `@/components/ui/status-pill` with the default layout. To give the item a stable name across machines, [configure a namespace](/docs/registry/namespace) when the registry is online.

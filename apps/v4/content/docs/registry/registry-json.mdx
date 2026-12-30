@@ -1,0 +1,53 @@
+---
+title: registry.json
+description: Organize a Fict registry with a root file and reusable include fragments.
+---
+
+## Root document
+
+Use the [registry schema](/schema/registry.json). The root has a `name`, a public `homepage` and items, includes, or both. Use relative paths so that someone else can check out and build the registry.
+
+```json
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry.json",
+  "name": "studio",
+  "homepage": "https://studio.example",
+  "include": ["forms/registry.json", "reports/registry.json"],
+  "items": [
+    {
+      "name": "workspace",
+      "type": "registry:item",
+      "registryDependencies": ["contact-form", "report-summary"]
+    }
+  ]
+}
+```
+
+## Fragments
+
+Store the next file as `forms/registry.json`. Its paths are relative to the declaring directory. Define `report-summary` in `reports/registry.json` using the same pattern.
+
+```json
+{
+  "items": [
+    {
+      "name": "contact-form",
+      "type": "registry:component",
+      "files": [
+        { "path": "contact-form.tsx", "type": "registry:component" }
+      ]
+    }
+  ]
+}
+```
+
+An included file can contribute more items and includes. Every included document must be named `registry.json`. Item names share one namespace across the assembled registry. Keep source files inside the registry project and avoid include or dependency cycles.
+
+## Validate before building
+
+```bash
+fictcn registry validate registry.json --json
+fictcn build registry.json --output public/r --verbose
+```
+
+See [item fields](/docs/registry/registry-item-json) for file types and package metadata, and [registry health](/docs/registry/health) for a release checklist.

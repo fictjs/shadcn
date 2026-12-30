@@ -1,0 +1,65 @@
+---
+title: Registry API
+description: Read a catalog, resolve a dependency graph, or build a registry from TypeScript.
+---
+
+## Read a registry
+
+Import the project-aware client from `@fictjs/shadcn/registry` in a Node process. Pass `cwd` for the project that owns the config. `config` can override project settings for one call. The client defaults to fresh requests. Set `useCache` when repeated public lookups can share a response.
+
+```ts
+import {
+  getRegistry,
+  getRegistryItems,
+  resolveRegistryItems,
+  searchRegistries,
+} from '@fictjs/shadcn/registry'
+
+const cwd = process.cwd()
+const catalog = await getRegistry('@fict', { cwd })
+const page = await searchRegistries(['@fict'], {
+  cwd, query: 'button', types: ['ui'], limit: 5,
+})
+const [button] = await getRegistryItems(['@fict/button'], { cwd })
+const graph = await resolveRegistryItems(['@fict/button-group'], { cwd })
+
+console.log(catalog.items.length, page.items, button.name, graph.files?.length)
+```
+
+- `getRegistries` returns the public directory. `getRegistriesIndex` returns URL templates keyed by namespace.
+- `getRegistriesConfig` reads project definitions. Avoid logging its result because a local config can contain private headers.
+- `getRegistryItems` returns individual manifests. `resolveRegistryItems` follows dependencies, checks for conflicting destinations and merges CSS, variables, package lists and documentation.
+- `searchRegistries` can continue across unavailable sources with `continueOnError`. Inspect the returned `errors` before interpreting a partial result.
+
+## Install with a preview
+
+```ts
+import { addRegistryItems } from '@fictjs/shadcn/registry'
+
+await addRegistryItems(['@fict/button'], {
+  cwd: process.cwd(),
+  dryRun: true,
+  skipInstall: true,
+})
+```
+
+Remove `dryRun` to write files. With `skipInstall` the caller is responsible for installing dependencies. For a patch preview, use `fictcn add button --diff`.
+
+## Build from sources
+
+The smaller `@fictjs/shadcn-registry` package contains the local builder and validators. Use `loadRegistry` or `loadRegistryItem` for resolved source data. Import schemas from `@fictjs/shadcn/schema` or `@fictjs/shadcn-registry/schema`.
+
+```ts
+import { buildRegistry, validateRegistry } from '@fictjs/shadcn-registry'
+
+const options = { cwd: process.cwd(), registryFile: 'registry.json' }
+const report = await validateRegistry(options)
+if (report.valid) {
+  const plan = await buildRegistry({ ...options, dryRun: true })
+  console.log(plan.files)
+} else {
+  console.error(report.diagnostics)
+}
+```
+
+See [Build your first registry](/docs/registry/getting-started) for the input files and output layout.

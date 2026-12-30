@@ -1,0 +1,20 @@
+---
+title: Registry FAQ
+description: Diagnose common installation, lookup and update issues.
+---
+
+## Why does listing work while installation fails?
+
+The catalog contains summaries. Check the individual item URL and any dependencies with `fictcn view`. If an endpoint returns HTML or an item without file contents, rebuild and deploy the complete [registry output](/docs/registry/registry-index).
+
+## How do I keep a local edit?
+
+Inspect `fictcn diff` before updating. The CLI compares local files to hashes in `fictcn.lock.json`. Review skipped entries before choosing a forced update. Environment files have a separate append-only policy.
+
+## Can I share one registry across projects?
+
+Yes. Use the same [namespace](/docs/registry/namespace) in each project. Use typed file paths and target aliases to follow each project's layout. Keep the source compatible with Fict JSX and the dependencies of the application.
+
+## Can I install an arbitrary React component?
+
+The manifest format describes files and packages. A React implementation still needs a Fict port. Use `@fict` for the built-in components and test custom items with the Fict compiler. [Registry health](/docs/registry/health) describes a complete smoke test.
