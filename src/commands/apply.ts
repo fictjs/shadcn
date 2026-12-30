@@ -11,11 +11,14 @@ import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnConfig } from '../core/types'
 import { registryDestinations } from '../registry/destinations'
-import { getBuiltinComponent } from '../registry'
+import { getBuiltinBlock, getBuiltinComponent } from '../registry'
+import { getBuiltinExample } from '../registry/examples'
+import { inlinePalette } from '../core/inline-colors'
 import { renderRegistryEntryFiles } from '../registry/render'
 import { loadRegistryDataset } from '../registry/source'
 
 export interface ApplyOptions extends DesignOptions {
+  cssVariables?: boolean
   cwd?: string
   only?: string
   dryRun?: boolean
@@ -27,7 +30,8 @@ export interface ApplyOptions extends DesignOptions {
 function nextConfig(previous: FictcnConfig, options: ApplyOptions): FictcnConfig {
   const preset = configureDesign(previous, options)
   const parts = parseDesignParts(options.only)
-  if (!parts) return { ...previous, ...preset }
+  if (!parts) return { ...previous, ...preset, ...(options.cssVariables !== undefined && { cssVariables: options.cssVariables }) }
+  if (options.cssVariables !== undefined) throw new Error('Apply --css-variables or --no-css-variables without --only.')
   const design = { ...previous.design }
   for (const key of designKeys) {
     const value = preset.design?.[key]
@@ -43,6 +47,7 @@ function patchConfig(text: string, previous: FictcnConfig, next: FictcnConfig) {
   const patch = (keys: string[], value: unknown) => {
     text = patchJsonc(text, keys, value)
   }
+  if (previous.cssVariables !== next.cssVariables) patch(['cssVariables'], next.cssVariables)
   if (previous.style !== next.style) patch(['style'], next.style)
   if (!previous.design && next.design) patch(['design'], next.design)
   else {
@@ -55,7 +60,7 @@ function patchConfig(text: string, previous: FictcnConfig, next: FictcnConfig) {
 
 /** Prepare every affected file and check local changes before installing dependencies or writing. */
 export async function runApply(options: ApplyOptions) {
-  if (options.preset === undefined && options.style === undefined &&
+  if (options.preset === undefined && options.style === undefined && options.cssVariables === undefined &&
       ![...designKeys, ...designFlags].some(key => options[key] !== undefined)) {
     throw new Error('Specify a preset or at least one design option.')
   }
@@ -82,10 +87,15 @@ export async function runApply(options: ApplyOptions) {
   // Never follow an arbitrary URL from the lockfile. CSS-only changes do
   // not need to contact the registry at all.
   const destinations = await registryDestinations(previous, lock, { root })
-  const entries = Object.entries(lock.components)
-  const templatesChanged = previous.style !== next.style ||
+  const inline = (config: FictcnConfig) => config.cssVariables === false ? inlinePalette(config.design) : null
+  const colorsChanged = !isDeepStrictEqual(inline(previous), inline(next))
+  const entries = [
+    ...Object.entries(lock.components).map(([name, installed]) => ({ name, installed, kind: 'components' as const })),
+    ...colorsChanged ? Object.entries(lock.blocks).map(([name, installed]) => ({ name, installed, kind: 'blocks' as const })) : [],
+  ]
+  const templatesChanged = colorsChanged || previous.style !== next.style ||
     previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
-  const names = templatesChanged ? entries.flatMap(([name, { source }]) => {
+  const names = templatesChanged ? entries.flatMap(({ name, installed: { source } }) => {
     if (source === 'builtin' && !name.startsWith('@')) return []
     if (previous.registryItems?.[name] === source) return [name]
     if (source.startsWith('@') && name.startsWith(source + '/') && previous.registries?.[source]) return [name]
@@ -98,11 +108,13 @@ export async function runApply(options: ApplyOptions) {
     ? await loadRegistryDataset({ cwd: root, config: next, names: names.filter(name => name.startsWith('@')), requireFiles: true })
     : null
 
-  for (const [name, installed] of entries) {
-    const entry = installed.source === 'builtin' ? getBuiltinComponent(name.replace(/^@(?:fict|shadcn)\//, ''))
-      : names.includes(name) ? remote?.components[name] : null
-    if (!entry || entry.example) continue
-    const targetEntry = themed?.components[name] && name.startsWith('@') ? themed.components[name] : entry
+  for (const { name, installed, kind } of entries) {
+    const plain = name.replace(/^@(?:fict|shadcn)\//, '')
+    const entry = installed.source === 'builtin'
+      ? kind === 'blocks' ? getBuiltinBlock(plain) : getBuiltinComponent(plain) ?? (colorsChanged ? getBuiltinExample(plain) : null)
+      : names.includes(name) ? remote?.[kind][name] : null
+    if (!entry || (entry.example && !colorsChanged)) continue
+    const targetEntry = themed?.[kind][name] && name.startsWith('@') ? themed[kind][name] : entry
     for (const spec of entry.designDependencies?.(next.design ?? {}) ?? []) {
       const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec
       packages.set(name, spec)
@@ -130,7 +142,7 @@ export async function runApply(options: ApplyOptions) {
       hashes[target] = file.hash
       changed = true
     }
-    if (changed && recordInstallation(lock.components, { name, version: targetEntry.version }, installed.source, hashes, installed.targets)) save = true
+    if (changed && recordInstallation(lock[kind], { name, version: targetEntry.version }, installed.source, hashes, installed.targets)) save = true
   }
   if (conflicts.size) {
     throw new Error(`Local changes or outdated templates. Update the components or use --force to replace:\n${[...conflicts].join('\n')}`)

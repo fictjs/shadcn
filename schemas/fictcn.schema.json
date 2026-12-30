@@ -24,6 +24,11 @@
       "type": "string",
       "enum": ["tailwind-css-vars", "vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
     },
+    "cssVariables": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use semantic Tailwind color utilities. Set false for inline light and dark color classes."
+    },
     "design": {
       "type": "object",
       "additionalProperties": false,

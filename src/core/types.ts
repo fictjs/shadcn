@@ -9,6 +9,7 @@ export interface FictcnConfig {
   version: 1
   style: FictcnStyle
   design?: Design
+  cssVariables?: boolean
   componentsDir: string
   libDir: string
   css: string
@@ -40,6 +41,7 @@ export interface FictcnLock {
 }
 
 export interface InitOptions extends DesignOptions {
+  cssVariables?: boolean
   template?: 'kit' | 'vite' | 'start'
   monorepo?: boolean
   name?: string

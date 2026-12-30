@@ -24,13 +24,17 @@ export function designOptions(command: Command) {
     command.addOption(new Option(`--${flag} <value>`, descriptions[key]).choices([...presetValues[key]]))
   }
   return command
+    .option('--css-variables', 'Keep semantic color classes (default)')
+    .option('--no-css-variables', 'Inline light and dark colors in component classes')
     .option('--rtl', 'Use right-to-left direction')
     .option('--no-rtl', 'Use left-to-right direction')
     .option('--pointer', 'Show a pointer over buttons')
     .option('--no-pointer', 'Use the default cursor')
 }
 
-export function selectedDesign(options: DesignOptions): DesignOptions {
-  const keys = ['preset', 'style', ...designKeys, ...designFlags] as const
+type CliDesign = DesignOptions & { cssVariables?: boolean }
+
+export function selectedDesign(options: CliDesign): CliDesign {
+  const keys = ['preset', 'style', 'cssVariables', ...designKeys, ...designFlags] as const
   return Object.fromEntries(keys.filter(key => options[key] !== undefined).map(key => [key, options[key]]))
 }

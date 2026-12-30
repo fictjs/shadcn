@@ -45,6 +45,9 @@ async function initialize(options: InitOptions) {
   if (kit) previous.aliases = { ...previous.aliases, base: '~' }
   if (kit?.upgradeTailwind) previous.css = 'src/styles.css'
   const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
+  if (options.cssVariables !== undefined && (previous.cssVariables ?? true) !== options.cssVariables) {
+    config.cssVariables = options.cssVariables
+  }
   if (initialized && !isDeepStrictEqual(config, previous)) {
     throw new Error('Use fictcn apply to change the design of an initialized project.')
   }
