@@ -35,6 +35,9 @@ function checkPackageTypes() {
     const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
+    import styles = require('@fictjs/shadcn-styles')
+    const mira: styles.StyleMap = styles.getStyleMap('mira')
+    styles.resolveStyleClasses('cn-button', mira)
     import icons = require('@fictjs/shadcn-icons')
     import lucide = require('lucide')
     const Download = icons.createIcon(lucide.Download)
@@ -63,6 +66,8 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { styles, resolveStyleClasses } from '@fictjs/shadcn-styles'
+    styles.map(item => resolveStyleClasses('cn-input', item.name))
     import { createMessageParts, type MessagePartOf } from '@fictjs/shadcn-message-parts'
     const message = { role: 'user', parts: [{ type: 'text', text: 'hi' }] }
     const part: MessagePartOf<typeof message> = createMessageParts(message).texts[0].part

@@ -148,7 +148,7 @@ export function DropdownMenuItem(props: Parameters<typeof DropdownMenuPrimitive.
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'cn-dropdown-menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'relative flex cursor-default items-center select-none outline-none', 'cn-dropdown-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
@@ -164,7 +164,7 @@ export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPr
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot='dropdown-menu-checkbox-item' data-inset={inset}
-      class={cn('cn-dropdown-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
@@ -181,7 +181,7 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot='dropdown-menu-radio-item' data-inset={inset}
-      class={cn('cn-dropdown-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
@@ -285,7 +285,7 @@ export function ContextMenuItem(props: Parameters<typeof ContextMenuPrimitive.It
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'cn-context-menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'relative flex cursor-default items-center select-none outline-none', 'cn-context-menu-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
@@ -301,7 +301,7 @@ export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrim
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-slot='context-menu-checkbox-item' data-inset={inset}
-      class={cn('cn-context-menu-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
@@ -318,7 +318,7 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot='context-menu-radio-item' data-inset={inset}
-      class={cn('cn-context-menu-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
@@ -453,7 +453,7 @@ export function MenubarItem(props: Parameters<typeof MenubarPrimitive.Item>[0] &
       data-inset={inset}
       data-variant={variant}
       class={cn(
-        'cn-menubar-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none',
+        'relative flex cursor-default items-center select-none outline-none', 'cn-menubar-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         inset && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
@@ -469,7 +469,7 @@ export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.Ch
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot='menubar-checkbox-item' data-inset={inset}
-      class={cn('cn-menubar-checkbox-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
@@ -486,7 +486,7 @@ export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.Radio
   return (
     <MenubarPrimitive.RadioItem
       data-slot='menubar-radio-item' data-inset={inset}
-      class={cn('cn-menubar-radio-item group/choice relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm select-none outline-none focus:bg-accent data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50', inset && 'ps-12', className)}
+      class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
       <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>

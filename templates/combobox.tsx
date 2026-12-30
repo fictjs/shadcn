@@ -222,7 +222,7 @@ export function ComboboxClear(props: ButtonProps) {
 }
 
 function ComboboxChevron() {
-  return <svg data-slot="combobox-trigger-icon" aria-hidden="true" class="cn-combobox-trigger-icon pointer-events-none size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg>
+  return <svg data-slot="combobox-trigger-icon" aria-hidden="true" class={cn('pointer-events-none', 'cn-combobox-trigger-icon size-4')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg>
 }
 
 export function ComboboxInput(props: InputProps & { showClear?: boolean; showTrigger?: boolean }) {
@@ -479,7 +479,7 @@ export function ComboboxTrigger(props: TriggerProps) {
     'aria-activedescendant': prop(model.activeId),
     'data-slot': 'combobox-trigger',
     disabled: prop(unavailable),
-    class: cn('cn-combobox-trigger flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className),
+    class: cn('flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', 'cn-combobox-trigger', className),
     onClick: click,
     onKeyDown: handleKey,
     ...rest,

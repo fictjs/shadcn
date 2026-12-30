@@ -1,6 +1,7 @@
 import { Command, Option } from 'commander'
 import packageJson from '../../package.json'
 
+import { componentStyles } from '../core/styles'
 import { runAdd } from '../commands/add'
 import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
@@ -31,12 +32,15 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('init')
     .description('Initialize the current project for fictcn')
+    .addOption(new Option('--style <style>', 'Component style')
+      .choices(['tailwind-css-vars', ...componentStyles.map(style => style.name)]))
     .option('--force', 'Overwrite existing scaffold files')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
     .action(async options => {
       await runInit({
         ...location(),
+        ...(options.style ? { style: options.style } : {}),
         force: Boolean(options.force),
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),

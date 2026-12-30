@@ -20,8 +20,8 @@ function TooltipSurface(props: TooltipContentProps) {
   const direction = useDirection()
   const { side, class: classProp, className = classProp, sideOffset = 0, asChild, children, ...rest } = props
   const classes = cn(
-    'cn-tooltip-content z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin)',
-    'rounded-md bg-foreground px-3 py-1.5 text-xs text-background',
+    'z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background',
+    'cn-tooltip-content rounded-md px-3 py-1.5 text-xs',
     className,
   )
   if (asChild) {
@@ -30,7 +30,7 @@ function TooltipSurface(props: TooltipContentProps) {
   return (
     <TooltipPrimitive.Content data-slot="tooltip-content" side={resolveSide(side, direction())} sideOffset={sideOffset} class={classes} {...rest}>
       {children}
-      <TooltipPrimitive.Arrow data-slot="tooltip-arrow" class="cn-tooltip-arrow z-50 fill-foreground" />
+      <TooltipPrimitive.Arrow data-slot="tooltip-arrow" class={cn('z-50 fill-foreground', 'cn-tooltip-arrow')} />
     </TooltipPrimitive.Content>
   )
 }

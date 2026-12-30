@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "src/components/ui/input.tsx",
-      "content": "import type { JSX } from 'fict'\nimport { cn } from '@/lib/cn'\n\ntype InputProps = JSX.IntrinsicElements['input']\n\nexport function Input(props: InputProps) {\n  const { class: classProp, className = classProp, type = 'text', ...rest } = props\n  return (\n    <input data-slot='input'\n      type={type}\n      class={cn(\n        'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',\n        className,\n      )}\n      {...rest}\n    />\n  )\n}\n",
+      "content": "import type { JSX } from 'fict'\nimport { cn } from '@/lib/cn'\n\ntype InputProps = JSX.IntrinsicElements['input']\n\nexport function Input(props: InputProps) {\n  const { class: classProp, className = classProp, type = 'text', ...rest } = props\n  return (\n    <input data-slot='input'\n      type={type}\n      class={cn(\n        'w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50', 'cn-input flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:text-sm file:font-medium md:text-sm',\n        className,\n      )}\n      {...rest}\n    />\n  )\n}\n",
       "type": "registry:ui"
     }
   ]

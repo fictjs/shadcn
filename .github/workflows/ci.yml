@@ -71,6 +71,8 @@ jobs:
         run: pnpm test:e2e:install
       - name: Check generated TypeScript, SSR and browser interactions
         run: pnpm verify:registry
+      - name: Check component styles with Tailwind and Chromium
+        run: node scripts/verify-component-styles.mjs
 
   quality:
     runs-on: ubuntu-latest

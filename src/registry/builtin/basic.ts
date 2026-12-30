@@ -18,26 +18,26 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '${context.imports.cn}'
 
 const buttonVariants = cva(
-  'group/button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+  ['group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0', 'cn-button gap-2 rounded-md text-sm font-medium transition-colors [&_svg:not([class*=size-])]:size-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'],
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow hover:bg-primary/90',
-        destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
-        outline: 'border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground',
-        secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
+        default: 'cn-button-variant-default bg-primary text-primary-foreground shadow hover:bg-primary/90',
+        destructive: 'cn-button-variant-destructive bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
+        outline: 'cn-button-variant-outline border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground',
+        secondary: 'cn-button-variant-secondary bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
+        ghost: 'cn-button-variant-ghost hover:bg-accent hover:text-accent-foreground',
+        link: 'cn-button-variant-link text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-9 px-4 py-2',
-        xs: 'h-6 rounded-md px-2 text-xs',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        lg: 'h-10 rounded-md px-8',
-        icon: 'h-9 w-9',
-        'icon-xs': 'h-6 w-6 rounded-md',
-        'icon-sm': 'h-8 w-8 rounded-md',
-        'icon-lg': 'h-10 w-10 rounded-md',
+        default: 'cn-button-size-default h-9 px-4 py-2',
+        xs: 'cn-button-size-xs h-6 rounded-md px-2 text-xs',
+        sm: 'cn-button-size-sm h-8 rounded-md px-3 text-xs',
+        lg: 'cn-button-size-lg h-10 rounded-md px-8',
+        icon: 'cn-button-size-icon h-9 w-9',
+        'icon-xs': 'cn-button-size-icon-xs h-6 w-6 rounded-md',
+        'icon-sm': 'cn-button-size-icon-sm h-8 w-8 rounded-md',
+        'icon-lg': 'cn-button-size-icon-lg h-10 w-10 rounded-md',
       },
     },
     defaultVariants: {
@@ -91,16 +91,16 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '${context.imports.cn}'
 
 const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3',
+  ['group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none', 'cn-badge gap-1 rounded-md border px-2 py-0.5 text-xs font-medium transition-[color,box-shadow] [&>svg]:size-3'],
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        destructive: 'border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
-        outline: 'text-foreground',
-        ghost: 'border-transparent hover:bg-accent hover:text-accent-foreground',
-        link: 'border-transparent text-primary underline-offset-4 hover:underline',
+        default: 'cn-badge-variant-default border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
+        secondary: 'cn-badge-variant-secondary border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
+        destructive: 'cn-badge-variant-destructive border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
+        outline: 'cn-badge-variant-outline text-foreground',
+        ghost: 'cn-badge-variant-ghost border-transparent hover:bg-accent hover:text-accent-foreground',
+        link: 'cn-badge-variant-link border-transparent text-primary underline-offset-4 hover:underline',
       },
     },
     defaultVariants: {
@@ -151,17 +151,17 @@ type CardProps = DivProps & { size?: 'default' | 'sm' }
 
 export function Card(props: CardProps) {
   const { class: classProp, className = classProp, size = 'default', ...rest } = props
-  return <div data-slot='card' data-size={size} class={cn('cn-card group/card flex min-w-0 flex-col gap-(--card-spacing) rounded-xl border bg-card py-(--card-spacing) text-sm text-card-foreground shadow-sm has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0', size === 'sm' ? '[--card-spacing:--spacing(3)]' : '[--card-spacing:--spacing(4)]', className)} {...rest} />
+  return <div data-slot='card' data-size={size} class={cn('group/card flex min-w-0 flex-col has-data-[slot=card-footer]:pb-0', 'cn-card gap-(--card-spacing) rounded-xl border bg-card py-(--card-spacing) text-sm text-card-foreground shadow-sm has-[>img:first-child]:pt-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(3)]', className)} {...rest} />
 }
 
 export function CardHeader(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='card-header' class={cn('cn-card-header group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)', className)} {...rest} />
+  return <div data-slot='card-header' class={cn('group/card-header @container/card-header grid auto-rows-min items-start has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]', 'cn-card-header gap-1 rounded-t-xl px-(--card-spacing) [.border-b]:pb-(--card-spacing)', className)} {...rest} />
 }
 
 export function CardTitle(props: HeadingProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h3 data-slot='card-title' class={cn('cn-card-title cn-font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm', className)} {...rest} />
+  return <h3 data-slot='card-title' class={cn('cn-font-heading', 'cn-card-title text-base leading-snug font-medium group-data-[size=sm]/card:text-sm', className)} {...rest} />
 }
 
 export function CardDescription(props: ParagraphProps) {
@@ -181,7 +181,7 @@ export function CardContent(props: DivProps) {
 
 export function CardFooter(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='card-footer' class={cn('cn-card-footer flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)', className)} {...rest} />
+  return <div data-slot='card-footer' class={cn('flex items-center', 'cn-card-footer rounded-b-xl border-t bg-muted/50 p-(--card-spacing)', className)} {...rest} />
 }
 `,
       },
@@ -364,7 +364,7 @@ type LabelProps = Parameters<typeof LabelPrimitive.Root>[0]
 
 export function Label(props: LabelProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <LabelPrimitive.Root data-slot='label' class={cn('text-sm font-medium leading-none', className)} {...rest} />
+  return <LabelPrimitive.Root data-slot='label' class={cn('flex items-center gap-2 leading-none select-none peer-disabled:opacity-50 peer-disabled:cursor-not-allowed', 'cn-label text-sm font-medium', className)} {...rest} />
 }
 `,
       },
@@ -391,7 +391,7 @@ export function Input(props: InputProps) {
     <input data-slot='input'
       type={type}
       class={cn(
-        'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+        'w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50', 'cn-input flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:text-sm file:font-medium md:text-sm',
         className,
       )}
       {...rest}
@@ -422,7 +422,7 @@ export function Textarea(props: TextareaProps) {
   return (
     <textarea data-slot='textarea'
       class={cn(
-        'min-h-20 flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+        'flex w-full min-w-0 outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', 'cn-textarea min-h-20 rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm',
         className,
       )}
       {...rest}

@@ -259,7 +259,7 @@ export function Calendar(props: CalendarProps) {
 
   return (
     <CalendarContext.Provider value={context}>
-      <div data-slot="calendar" ref={attach} class={cn('cn-calendar w-fit rounded-lg border bg-background p-3 [--cell-size:2.25rem]', classNames?.root, className)} {...rest}>
+      <div data-slot="calendar" ref={attach} class={cn('group/calendar w-fit bg-background [--cell-size:2.25rem]', 'cn-calendar rounded-lg border p-3', classNames?.root, className)} {...rest}>
         {children ?? (
           <div data-slot="calendar-months" class={cn('flex flex-col gap-5 md:flex-row', classNames?.months)}>
             {Array.from({ length: context.count() }, (_, monthOffset) => (

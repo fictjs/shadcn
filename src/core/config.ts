@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import { isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
 import { exists, readJsonFile, readJsoncFile, sortRecord, writeJsonFile } from './io'
 import type { FictcnConfig, FictcnLock } from './types'
@@ -116,7 +117,9 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
     allowEmpty: false,
   })
   validateLiteralField(value, 'version', 1, errors, mode === 'full')
-  validateLiteralField(value, 'style', 'tailwind-css-vars', errors, mode === 'full')
+  if ((mode === 'full' || value.style !== undefined) && !isComponentStyle(value.style)) {
+    errors.push('Field "style" must be a known component style.')
+  }
   validateStringField(value, 'componentsDir', errors, { required: mode === 'full', allowEmpty: false })
   validateStringField(value, 'libDir', errors, { required: mode === 'full', allowEmpty: false })
   validateStringField(value, 'css', errors, { required: mode === 'full', allowEmpty: false })

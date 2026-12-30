@@ -64,6 +64,7 @@
     "storybook:smoke": "pnpm storybook:prepare && pnpm exec storybook dev --ci --smoke-test",
     "website:registry": "pnpm build && node scripts/generate-website-registry.mjs",
     "website:docs": "node apps/v4/scripts/generate-fict-docs.mjs",
+    "verify:styles": "pnpm build && node scripts/verify-component-styles.mjs",
     "verify:registry": "pnpm build:packages && pnpm build && node scripts/verify-registry-consumer.mjs",
     "verify:parity": "node scripts/compare-react-registry.mjs --check",
     "verify:website": "pnpm website:registry && pnpm website:docs && node scripts/verify-website-fict.mjs",

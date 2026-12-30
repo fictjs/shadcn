@@ -63,8 +63,8 @@ describe('builtin registry render completeness', () => {
       .join('\n')
 
     expect(source).toContain("import { Slot } from '@fictjs/radix-ui'")
-    expect(source).toContain("ghost: 'border-transparent")
-    expect(source).toContain("link: 'border-transparent")
+    expect(source).toContain("ghost: 'cn-badge-variant-ghost border-transparent")
+    expect(source).toContain("link: 'cn-badge-variant-link border-transparent")
     expect(source).toContain('asChild?: false')
     expect(source).toContain('asChild: true')
     expect(source).toContain("return <span class={classValue} data-slot='badge'")

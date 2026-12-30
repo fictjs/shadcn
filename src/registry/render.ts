@@ -1,4 +1,5 @@
 import type { FictcnConfig } from '../core/types'
+import { renderStyleGroups } from '../core/styles'
 import { hashContent } from '../core/io'
 import { ensureTrailingNewline } from '../core/text'
 import { createTemplateContext, resolveTemplatePath } from './context'
@@ -26,7 +27,11 @@ export function renderRegistryEntryFiles(entry: RegistryEntry, config: FictcnCon
 
   return entry.files.map(file => {
     const relativePath = resolveTemplatePath(file.path, config)
-    const content = ensureTrailingNewline(file.content(context))
+    const source = file.content(context)
+    const content = ensureTrailingNewline(
+      file.path.startsWith('{{componentsDir}}/') && relativePath.endsWith('.tsx') && entry.type === 'ui-component' && !entry.example
+        ? renderStyleGroups(source, config.style) : source,
+    )
     return {
       component: entry.name,
       relativePath,

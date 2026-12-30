@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'tsup'
 
 export default defineConfig([
@@ -9,6 +9,12 @@ export default defineConfig([
     },
     async onSuccess() {
       await copyFile('templates/tailwind.css.txt', 'dist/tailwind.css')
+      await mkdir('dist/styles', { recursive: true })
+      const styles = JSON.parse(await readFile('packages/styles/src/classes.json', 'utf8'))
+      for (const [name, map] of Object.entries(styles)) {
+        await writeFile(`dist/styles/${name}.json`, JSON.stringify(map))
+      }
+      await copyFile('packages/styles/LICENSE.shadcn', 'dist/styles/LICENSE.shadcn')
       // Keep the examples outside the CLI bundles. Read an item's source only
       // when adding or inspecting it, including in a completely offline project.
       const root = 'apps/v4/public/r/fict'

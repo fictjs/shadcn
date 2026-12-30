@@ -15,7 +15,7 @@ export function Pagination(props: NavProps) {
 
 export function PaginationContent(props: UlProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <ul data-slot='pagination-content' class={cn('cn-pagination-content flex flex-row items-center gap-1', className)} {...rest} />
+  return <ul data-slot='pagination-content' class={cn('flex flex-row items-center', 'cn-pagination-content gap-1', className)} {...rest} />
 }
 
 export function PaginationItem(props: LiProps) {
@@ -73,7 +73,7 @@ export function PaginationNext(props: DirectionProps) {
 export function PaginationEllipsis(props: SpanProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
-    <span aria-hidden="true" data-slot="pagination-ellipsis" class={cn('cn-pagination-ellipsis flex size-9 items-center justify-center text-muted-foreground', className)} {...rest}>
+    <span aria-hidden="true" data-slot="pagination-ellipsis" class={cn('flex items-center justify-center', 'cn-pagination-ellipsis size-9 text-muted-foreground', className)} {...rest}>
       {children ?? <><span>…</span><span class="sr-only">More pages</span></>}
     </span>
   )

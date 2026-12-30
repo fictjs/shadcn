@@ -22,7 +22,7 @@
     },
     "style": {
       "type": "string",
-      "enum": ["tailwind-css-vars"]
+      "enum": ["tailwind-css-vars", "vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
     },
     "componentsDir": {
       "type": "string",

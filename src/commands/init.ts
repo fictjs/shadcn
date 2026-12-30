@@ -3,7 +3,8 @@ import path from 'node:path'
 import colors from 'picocolors'
 import semver from 'semver'
 
-import { DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
+import { isComponentStyle } from '../core/styles'
+import { CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig } from '../core/config'
 import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
@@ -24,6 +25,13 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
   const config = await loadConfig(projectRoot)
+  if (options.style !== undefined && options.style !== config.style) {
+    if (!isComponentStyle(options.style)) throw new Error(`Unknown component style: ${options.style}`)
+    if (await exists(path.join(projectRoot, CONFIG_FILE))) {
+      throw new Error('Use fictcn apply to change the style of an initialized project.')
+    }
+    config.style = options.style
+  }
   const dryRun = Boolean(options.dryRun)
   const force = Boolean(options.force)
 

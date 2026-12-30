@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { chdir, cwd, execPath, stdout } from 'node:process'
+import { pathToFileURL } from 'node:url'
+import { chromium, expect } from '@playwright/test'
+import fict from '@fictjs/vite-plugin'
+import { build, preview } from 'vite'
+
+import {
+  componentStyles, DEFAULT_CONFIG, listBuiltinComponentNames, renderComponentFiles, runDiff,
+} from '../dist/index.js'
+
+const repo = path.resolve(import.meta.dirname, '..')
+const original = cwd()
+const root = mkdtempSync(path.join(repo, 'fictcn-styles-'))
+const write = (file, content) => {
+  mkdirSync(path.dirname(file), { recursive: true })
+  writeFileSync(file, content)
+}
+const cli = (...args) => execFileSync(execPath, [path.join(repo, 'dist/bin/fictcn.js'), ...args], { stdio: 'pipe' })
+const heights = { vega: 36, nova: 32, maia: 36, lyra: 32, mira: 28, luma: 36, sera: 40, rhea: 32 }
+
+function generate() {
+  write('package.json', JSON.stringify({ type: 'module', name: 'styles-consumer', private: true }))
+  cli('init', '--style', 'mira', '--skip-install')
+  cli('add', '--all', '--skip-install')
+  const imports = []
+  const demos = []
+  for (const { name } of componentStyles) {
+    // Use the CLI-installed files for Mira. Install the others side by side
+    // in their own component directories with the same scaffold and aliases.
+    const folder = name === 'mira' ? 'ui' : name
+    const config = { ...DEFAULT_CONFIG, componentsDir: 'src/components/' + folder, style: name }
+    if (folder !== 'ui') {
+      for (const id of listBuiltinComponentNames()) {
+        for (const file of renderComponentFiles(id, config)) {
+          if (file.relativePath.startsWith(config.componentsDir + '/')) write(file.relativePath, file.content)
+        }
+      }
+    }
+    const title = name[0].toUpperCase() + name.slice(1)
+    for (const part of ['Button', 'Input', 'Card']) {
+      imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
+    }
+    demos.push(`<section id="${name}">
+      <${title}Card>
+        <${title}Button>Send</${title}Button>
+        <${title}Button size="icon" aria-label="Plus">+</${title}Button>
+        <${title}Button asChild class="h-12"><a href="#${name}">Help</a></${title}Button>
+        <${title}Input aria-label="Message" />
+      </${title}Card>
+    </section>`)
+  }
+  write('Demo.tsx', imports.join('\n') + '\nexport function Demo() { return <main>' + demos.join('\n') + '</main> }\n')
+  write('server.tsx', `import { renderToString } from '@fictjs/ssr'
+    import { Demo } from './Demo'
+    export const html = renderToString(() => <Demo />)`)
+  write('index.html', '<!doctype html><div id="app"></div><script type="module" src="/client.tsx"></script>')
+  write('client.tsx', `import { render } from 'fict'
+    import './src/styles/globals.css'
+    import { Demo } from './Demo'
+    render(() => <Demo />, document.getElementById('app')!)`)
+}
+
+function config() {
+  return {
+    root, configFile: false, plugins: [fict()], logLevel: 'error',
+    resolve: { alias: { '@': path.join(root, 'src') } },
+  }
+}
+
+async function check(url) {
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage()
+    const errors = []
+    page.on('pageerror', error => errors.push(error))
+    await page.goto(url)
+    for (const { name } of componentStyles) {
+      const section = page.locator('#' + name)
+      const height = heights[name] + 'px'
+      const card = section.locator('[data-slot=card]')
+      await expect(card).toHaveCSS('display', 'flex')
+      await expect(card).toHaveCSS('flex-direction', 'column')
+      await expect(section.getByRole('button', { name: 'Send' })).toHaveCSS('height', height)
+      await expect(section.getByRole('button', { name: 'Plus' })).toHaveCSS('width', height)
+      await expect(section.getByRole('link')).toHaveCSS('height', '48px')
+      const input = section.getByRole('textbox')
+      await expect(input).toHaveCSS('height', height)
+      await input.fill(name)
+      await expect(input).toHaveValue(name)
+    }
+    assert.deepEqual(errors, [])
+  } finally {
+    await browser.close()
+  }
+}
+
+try {
+  chdir(root)
+  generate()
+  assert.deepEqual((await runDiff({ cwd: root })).changed, [])
+  await build({ ...config(), build: { ssr: path.join(root, 'server.tsx'), outDir: 'dist-ssr' } })
+  const { html } = await import(pathToFileURL(path.join(root, 'dist-ssr/server.js')).href)
+  for (const { name } of componentStyles) assert.ok(html.includes(`id="${name}"`))
+  await build(config())
+  const server = await preview({ root, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+  try {
+    await check(server.resolvedUrls.local[0])
+    stdout.write(`Verified ${componentStyles.length} installed component styles in SSR and Chromium.\n`)
+  } finally {
+    await server.close()
+  }
+} finally {
+  chdir(original)
+  rmSync(root, { recursive: true, force: true })
+}
