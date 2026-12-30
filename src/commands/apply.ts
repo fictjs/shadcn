@@ -1,0 +1,139 @@
+import { isDeepStrictEqual } from 'node:util'
+import { applyEdits, modify } from 'jsonc-parser'
+
+import {
+  configureDesign, designFlags, designFonts, designKeys, type DesignOptions,
+} from '../../packages/styles/src/design'
+import { loadConfig, loadLock, saveLock } from '../core/config'
+import { CONFIG_FILE, LOCK_FILE } from '../core/constants'
+import { rewriteDesignCss } from '../core/design-css'
+import { hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { recordInstallation } from '../core/lock'
+import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
+import type { FictcnConfig } from '../core/types'
+import { getBuiltinComponent } from '../registry'
+import { renderRegistryEntryFiles } from '../registry/render'
+
+export interface ApplyOptions extends DesignOptions {
+  cwd?: string
+  only?: string
+  dryRun?: boolean
+  skipInstall?: boolean
+  force?: boolean
+  silent?: boolean
+}
+
+function nextConfig(previous: FictcnConfig, options: ApplyOptions): FictcnConfig {
+  const preset = configureDesign(previous, options)
+  if (options.only === undefined) return { ...previous, ...preset }
+  const parts = options.only.split(',').map(value => value.trim().toLowerCase().replace(/^fonts$/, 'font'))
+  if (parts.some(part => part !== 'theme' && part !== 'font')) {
+    throw new Error('Use --only theme, --only font or --only theme,font.')
+  }
+  const design = { ...previous.design }
+  for (const key of designKeys) {
+    const value = preset.design?.[key]
+    if (value === undefined || key === 'iconLibrary' || key === 'menuColor') continue
+    if (parts.includes(key === 'font' || key === 'fontHeading' ? 'font' : 'theme')) {
+      Object.assign(design, { [key]: value })
+    }
+  }
+  return Object.keys(design).length ? { ...previous, design } : previous
+}
+
+function patchConfig(text: string, previous: FictcnConfig, next: FictcnConfig) {
+  const formattingOptions = {
+    insertSpaces: !/^\t+"/m.test(text),
+    tabSize: text.match(/^( +)"/m)?.[1].length || 2,
+    eol: text.includes('\r\n') ? '\r\n' : '\n',
+  }
+  const patch = (keys: string[], value: unknown) => {
+    text = applyEdits(text, modify(text, keys, value, { formattingOptions }))
+  }
+  if (previous.style !== next.style) patch(['style'], next.style)
+  if (!previous.design && next.design) patch(['design'], next.design)
+  else {
+    for (const key of [...designKeys, ...designFlags]) {
+      if (previous.design?.[key] !== next.design?.[key]) patch(['design', key], next.design?.[key])
+    }
+  }
+  return text
+}
+
+/** Prepare every affected file and check local changes before installing dependencies or writing. */
+export async function runApply(options: ApplyOptions) {
+  if (options.preset === undefined && options.style === undefined &&
+      ![...designKeys, ...designFlags].some(key => options[key] !== undefined)) {
+    throw new Error('Specify a preset or at least one design option.')
+  }
+  const root = await findProjectRoot(options.cwd ?? process.cwd())
+  const read = (name: string) => readTextIfExists(resolvePathWithinRoot(root, name))
+  const source = await read(CONFIG_FILE)
+  if (source === null) throw new Error('Run fictcn init before applying a preset.')
+  const previous = await loadConfig(root)
+  const next = nextConfig(previous, options)
+  const lock = await loadLock(root)
+  const writes = new Map<string, string>()
+  const conflicts = new Set<string>()
+  let save = false
+  const configText = patchConfig(source, previous, next)
+  if (source !== configText) writes.set(CONFIG_FILE, configText)
+  if (!isDeepStrictEqual(previous.design, next.design)) {
+    const css = await read(next.css)
+    if (css === null) throw new Error(`Missing stylesheet ${next.css}. Run fictcn init first.`)
+    const content = rewriteDesignCss(css, previous.design, next.design, { force: options.force })
+    if (css !== content) writes.set(next.css, content)
+  }
+
+  for (const [name, installed] of Object.entries(lock.components)) {
+    if (installed.source !== 'builtin') continue
+    const entry = getBuiltinComponent(name)
+    if (!entry || entry.example) continue
+    const before = renderRegistryEntryFiles(entry, previous)
+    const after = renderRegistryEntryFiles(entry, next)
+    const hashes = { ...installed.files }
+    let changed = false
+    for (const file of after) {
+      const target = file.relativePath
+      const old = before.find(item => item.relativePath === target)
+      if (old?.hash === file.hash) continue
+      if (!Object.hasOwn(hashes, target)) {
+        throw new Error(`Untracked target ${target}. Update the installed ${name} component before applying a style.`)
+      }
+      const current = await read(target)
+      if (current !== file.content) {
+        if (!options.force && (current === null || hashContent(current) !== hashes[target] || hashes[target] !== old?.hash)) {
+          conflicts.add(target)
+          continue
+        }
+        if (writes.has(target)) throw new Error(`Duplicate preset target: ${target}`)
+        writes.set(target, file.content)
+      }
+      hashes[target] = file.hash
+      changed = true
+    }
+    if (changed && recordInstallation(lock.components, entry, installed.source, hashes)) save = true
+  }
+  if (conflicts.size) {
+    throw new Error(`Local changes or outdated templates. Update the components or use --force to replace:\n${[...conflicts].join('\n')}`)
+  }
+
+  const manifest = await readJsonFile<{ dependencies?: Record<string, string>; devDependencies?: Record<string, string> }>(
+    resolvePathWithinRoot(root, 'package.json'),
+  )
+  const dependencies = designFonts(next.design ?? {}).map(font => font.dependency)
+    .filter(name => !manifest.dependencies?.[name] && !manifest.devDependencies?.[name])
+  const files = [...writes.keys(), ...(save ? [LOCK_FILE] : [])]
+  if (!options.dryRun) {
+    if (dependencies.length && !options.skipInstall) {
+      await runPackageManagerInstall(await detectPackageManager(root), root, dependencies)
+    }
+    for (const [file, content] of writes) await upsertTextFile(root, file, content)
+    if (save) await saveLock(root, lock)
+  }
+  if (!options.silent) {
+    if (dependencies.length && options.skipInstall) console.log(`Required font packages: ${dependencies.join(', ')}`)
+    console.log(files.length ? `${options.dryRun ? 'Would update' : 'Updated'}: ${files.join(', ')}` : 'Preset already applied.')
+  }
+  return { files, dependencies }
+}

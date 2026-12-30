@@ -1,0 +1,109 @@
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+
+import { main } from '../src/cli/main'
+import { runAdd, runApply, runDiff, runInit, loadConfig, loadLock } from '../src'
+import { hashContent } from '../src/core/io'
+
+const roots: string[] = []
+const config = 'fictcn.json'
+const lock = 'fictcn.lock.json'
+const globals = 'src/styles/globals.css'
+const button = 'src/components/ui/button.tsx'
+const input = 'src/components/ui/input.tsx'
+const read = (root: string, name: string) => readFile(path.join(root, name), 'utf8')
+const write = (root: string, name: string, content: string) => writeFile(path.join(root, name), content)
+
+async function createProject() {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-apply-'))
+  roots.push(cwd)
+  await write(cwd, 'package.json', '{"name":"fixture"}')
+  return cwd
+}
+
+async function install() {
+  const cwd = await createProject()
+  await runInit({ cwd, skipInstall: true })
+  await runAdd({ cwd, components: ['button', 'input', 'button-demo'], skipInstall: true })
+  const original = await read(cwd, config)
+  await write(cwd, config, original.replace('"style":', '// My buttons\n  "style":'))
+  await write(cwd, globals, (await read(cwd, globals)) + '.local { color: peru; }\n')
+  return cwd
+}
+afterEach(async () => {
+  await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true })))
+})
+
+describe('apply design settings', () => {
+  it('previews every change and keeps example sources, config comments and CSS outside managed areas intact', async () => {
+    const cwd = await install()
+    const before = await loadLock(cwd)
+    const snapshot = () => Promise.all([config, globals, button, input, lock].map(file => read(cwd, file)))
+    const original = await snapshot()
+    const options = { cwd, preset: 'mira', skipInstall: true }
+    const plan = await runApply({ ...options, dryRun: true })
+    expect(plan.files.sort()).toEqual([config, globals, button, input, lock].sort())
+    expect(await snapshot()).toEqual(original)
+    await main(['node', 'fictcn', 'apply', 'mira', '--cwd', cwd, '--skip-install'])
+    const installed = await snapshot()
+    expect(installed[0]).toContain('// My buttons')
+    expect(installed[1]).toContain('.local { color: peru; }')
+    expect(installed[2]).toContain('h-7')
+    expect((await loadConfig(cwd)).style).toBe('mira')
+    const current = await loadLock(cwd)
+    expect(current.components['button-demo']).toEqual(before.components['button-demo'])
+    expect(current.components.button.files[button]).toBe(hashContent(installed[2]))
+    expect((await runApply(options)).files).toEqual([])
+    expect(await snapshot()).toEqual(installed)
+    expect((await runDiff({ cwd })).changed).toEqual([])
+  })
+
+  it('refuses a partial write when one or more templates or CSS sections have local edits', async () => {
+    const cwd = await install()
+    await write(cwd, input, '// customized')
+    const original = await Promise.all([config, globals, button, lock].map(file => read(cwd, file)))
+    const apply = { cwd, preset: 'lyra', skipInstall: true }
+    await expect(runApply(apply)).rejects.toThrow(input)
+    expect(await Promise.all([config, globals, button, lock].map(file => read(cwd, file)))).toEqual(original)
+    await runApply({ ...apply, force: true })
+    expect(await read(cwd, input)).not.toContain('// customized')
+    const applied = await read(cwd, config)
+    await write(cwd, globals, (await read(cwd, globals)).replace('--font-sans:', '--custom:'))
+    await expect(runApply({ ...apply, preset: 'nova' })).rejects.toThrow(/Local changes/)
+    expect(await read(cwd, config)).toEqual(applied)
+  })
+
+  it('applies font and theme independently and preserves comments on nested JSONC settings', async () => {
+    const cwd = await install()
+    const options = { cwd, skipInstall: true, silent: true }
+    await runApply({ ...options, font: 'inter', iconLibrary: 'lucide', rtl: true })
+    const current = (await read(cwd, config)).replace('"font":', '// Team font\n    "font":')
+    await write(cwd, config, current)
+    const result = await runApply({ ...options, preset: 'sera', only: 'fonts' })
+    expect(result.files).toEqual([config, globals])
+    expect(result.dependencies.sort()).toEqual(['@fontsource-variable/noto-sans', '@fontsource-variable/playfair-display'])
+    expect(await read(cwd, config)).toContain('// Team font')
+    const first = await loadConfig(cwd)
+    expect(first.style).toBe('tailwind-css-vars')
+    expect(first.design).toEqual({ rtl: true, iconLibrary: 'lucide', font: 'noto-sans', fontHeading: 'playfair-display' })
+    await runApply({ ...options, preset: 'mira', theme: 'orange', only: 'theme' })
+    const second = await loadConfig(cwd)
+    expect(second.design).toMatchObject({ ...first.design, theme: 'orange' })
+    expect(second.design?.menuColor).toBeUndefined()
+    const css = await read(cwd, globals)
+    expect(css.match(/@fictcn fonts:start/g)).toHaveLength(1)
+    expect(css).not.toContain('@fontsource-variable/inter')
+    expect(css).toContain('@fontsource-variable/playfair-display')
+  })
+
+  it('rejects ambiguous or missing input before modifying a project', async () => {
+    const cwd = await createProject()
+    await expect(runApply({ cwd, preset: 'lyra' })).rejects.toThrow(/init/)
+    await runInit({ cwd, skipInstall: true })
+    await expect(runApply({ cwd })).rejects.toThrow(/at least one/)
+    await expect(runApply({ cwd, preset: 'sera', only: 'style' })).rejects.toThrow(/--only/)
+    await expect(main(['node', 'fictcn', '-c', cwd, 'apply', 'nova', '--preset', 'mira'])).rejects.toThrow(/one preset/)
+  })
+})

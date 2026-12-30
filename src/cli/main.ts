@@ -2,6 +2,7 @@ import { Command, Option } from 'commander'
 import packageJson from '../../package.json'
 
 import { designOptions, selectedDesign } from './design'
+import { runApply } from '../commands/apply'
 import { runAdd } from '../commands/add'
 import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
@@ -41,6 +42,29 @@ export async function main(argv: string[]): Promise<void> {
         force: Boolean(options.force),
         skipInstall: Boolean(options.skipInstall),
         dryRun: Boolean(options.dryRun),
+      })
+    })
+
+  designOptions(program.command('apply')
+    .description('Apply a preset to an initialized project')
+    .argument('[preset]', 'Preset name, share code or Create URL'))
+    .option('--only <parts>', 'Apply only theme, font or theme,font')
+    .option('--force', 'Replace locally changed component files or managed CSS')
+    .option('--skip-install', 'Skip dependency installation')
+    .option('--dry-run', 'Preview changes without writing files')
+    .option('-s, --silent', 'Suppress the summary')
+    .option('-y, --yes', 'Run non-interactively (the default)')
+    .action(async (preset: string | undefined, options) => {
+      if (preset && options.preset) throw new Error('Specify one preset, by name or with --preset.')
+      await runApply({
+        ...location(),
+        ...selectedDesign(options),
+        ...(preset ? { preset } : {}),
+        only: options.only,
+        force: Boolean(options.force),
+        skipInstall: Boolean(options.skipInstall),
+        dryRun: Boolean(options.dryRun),
+        silent: Boolean(options.silent),
       })
     })
 

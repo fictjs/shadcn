@@ -1,6 +1,7 @@
 export const SHADCN_PACKAGE_NAME = '@fictjs/shadcn'
 
 export * from './commands/add'
+export * from './commands/apply'
 export * from './commands/blocks'
 export * from './commands/diff'
 export * from './commands/doctor'
