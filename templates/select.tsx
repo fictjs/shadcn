@@ -7,7 +7,12 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/c
 import { cn } from '@/lib/cn'
 
 type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
-type ItemData = { value: string | null; label: FictNode }
+type ItemData = { value: string | null; label: FictNode; textValue?: string }
+export type SelectValueState<T extends ItemData = ItemData> = string[] & {
+  readonly selectedItems: T[]
+  readonly selectedText: string
+  readonly defaultChildren: FictNode
+}
 type ControlProps = Pick<JSX.IntrinsicElements['button'], 'class' | 'className' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'> & {
   isDisabled?: RootProps['disabled']
   isInvalid?: boolean
@@ -45,24 +50,28 @@ function read<T>(input: T | (() => T)): T {
 
 // The primitive's static scan cannot see keyed JSX maps before the portal
 // mounts. Read marked accessors only, never invoke arbitrary child callbacks.
-function itemLabel(node: unknown, value: string, objects?: ObjectSelection, depth = 0): FictNode | undefined {
+function findItem(node: unknown, value: string, objects?: ObjectSelection, depth = 0): ItemData | undefined {
   if (depth > 32 || !node) return
-  if (isReactive(node)) return itemLabel(node(), value, objects, depth + 1)
+  if (isReactive(node)) return findItem(node(), value, objects, depth + 1)
   if (Array.isArray(node)) {
     for (const child of node) {
-      const label = itemLabel(child, value, objects, depth + 1)
-      if (label !== undefined) return label
+      const item = findItem(child, value, objects, depth + 1)
+      if (item !== undefined) return item
     }
   } else if (typeof node === 'object' && 'type' in node && 'props' in node) {
-    const attrs = node.props as { id?: string; value?: unknown; children?: unknown; textValue?: string } | undefined
+    const attrs = node.props as { id?: string; value?: unknown; children?: unknown; textValue?: string; items?: readonly ItemData[] } | undefined
+    if (node.type === SelectGroup && attrs?.items) {
+      const entries = isReactive(attrs.items) ? attrs.items() as readonly ItemData[] : attrs.items
+      return entries.find(entry => entry.value === value)
+    }
     if (node.type === SelectItem || node.type === SelectPrimitive.Item) {
       const candidate = isReactive(attrs?.value) ? attrs.value() : attrs?.value ?? attrs?.id
       if ((objects && candidate && typeof candidate === 'object' ? objects.key(candidate) : candidate) === value) {
         const children = attrs?.children
-        return (isReactive(children) ? children() : children) as FictNode
+        return { value, textValue: attrs?.textValue, label: (isReactive(children) ? children() : children) as FictNode }
       }
     } else if (node.type !== SelectTrigger) {
-      return itemLabel(attrs?.children, value, objects, depth + 1)
+      return findItem(attrs?.children, value, objects, depth + 1)
     }
   }
 }
@@ -76,6 +85,8 @@ type ObjectSelection = {
 
 type SelectDisplay = {
   control: ControlProps
+  keys: () => string[]
+  item: (value: string) => ItemData | undefined
   objects?: ObjectSelection
   multiple?: {
     values: () => string[]
@@ -166,11 +177,16 @@ function SingleSelect(props: SelectProps & { objects?: ObjectSelection }) {
     return current === null ? '' : current
   }
   const current = () => key() ?? local()
+  const item = (value: string) => items?.find(entry => entry.value === value) ?? findItem(props.children, value, objects)
   const display: SelectDisplay = {
-    control: props, objects,
+    control: props, objects, item,
+    keys() {
+      const selected = current()
+      return selected ? [selected] : []
+    },
     label(placeholder) {
       const value = current()
-      return value ? items?.find(item => item.value === value)?.label ?? objects?.label(value) ?? itemLabel(props.children, value, objects)
+      return value ? objects?.label(value) ?? item(value)?.label
         : placeholder ?? read(props.placeholder) ?? items?.find(item => item.value === null)?.label
     },
     empty: () => !current(),
@@ -221,8 +237,9 @@ function createMultiple(props: MultipleProps) {
       control.dispatchEvent(new Event('change', { bubbles: true }))
     })
   }
+  const item = (value: string) => props.items?.find(entry => entry.value === value) ?? findItem(props.children, value)
   const display: SelectDisplay = {
-    control: props,
+    control: props, item, keys: values,
     multiple: { values, toggle, trigger },
     empty: () => values().length === 0,
     required: () => !!read(props.required),
@@ -230,7 +247,7 @@ function createMultiple(props: MultipleProps) {
       const entries = values()
       if (!entries.length) return placeholder ?? read(props.placeholder) ?? props.items?.find(item => item.value === null)?.label
       return entries.flatMap((value, index) => {
-        const label = props.items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
+        const label = item(value)?.label
         return index ? [', ', label ?? value] : [label ?? value]
       })
     },
@@ -311,12 +328,26 @@ type ValueProps<T> = Omit<Parameters<typeof SelectPrimitive.Value>[0], 'placehol
   placeholder?: FictNode | (() => FictNode)
 }
 
-export function SelectValue<T = string[]>(props: ValueProps<T>) {
+// Keep the key-array callback compatible with existing consumers. Resolve
+// metadata lazily and never decorate the caller's array or a reactive source.
+function valueState(display: SelectDisplay, placeholder: ValueProps<unknown>['placeholder']): SelectValueState {
+  const keys = [...display.keys()]
+  const selectedItems = () => keys.map(value => display.item(value) ?? { value, label: value })
+  return Object.defineProperties(keys, {
+    selectedItems: { get: selectedItems },
+    selectedText: { get: () => selectedItems().map(item =>
+      item.textValue ?? (typeof item.label === 'string' || typeof item.label === 'number' ? item.label : item.value),
+    ).join(', ') },
+    defaultChildren: { get: () => display.label(read(placeholder)) },
+  }) as SelectValueState
+}
+
+export function SelectValue<T = SelectValueState>(props: ValueProps<T>) {
   const display = useContext(DisplayContext)
   const { class: classProp, className = classProp, children, placeholder, ...rest } = props
   function content() {
     if (typeof children === 'function') {
-      const value = display?.objects ? display.objects.current() : display?.multiple?.values() ?? []
+      const value = display?.objects ? display.objects.current() : display ? valueState(display, placeholder) : []
       if (value !== null) return children(value as T)
     } else if (children != null) return children
     return display?.label(read(placeholder)) ?? <SelectPrimitive.Value />
@@ -571,13 +602,26 @@ export function SelectScrollDownButton(props: ScrollProps) {
   return <ScrollButton direction={1} {...props} />
 }
 
-export function SelectGroup(props: Parameters<typeof SelectPrimitive.Group>[0]) {
+type NativeGroupProps = Parameters<typeof SelectPrimitive.Group>[0]
+type GroupProps<T extends ItemData> = (NativeGroupProps & { items?: never }) | (Omit<NativeGroupProps, 'children'> & {
+  items: readonly T[]
+  children: (item: T, index: number) => FictNode
+})
+
+export function SelectGroup<T extends ItemData = ItemData>(props: GroupProps<T>) {
   const viewport = useContext(ViewportContext)
   const group = createFilters()
-  const { hidden, class: classProp, className = classProp, ...rest } = props
+  const { hidden, class: classProp, className = classProp, children, items, ...rest } = props
+  function content() {
+    if (typeof children !== 'function') return children
+    if (isReactive(children)) return children() as FictNode
+    return items?.map((item, index) => children(item, index))
+  }
   return (
     <GroupFilters.Provider value={group}>
-      <SelectPrimitive.Group data-slot='select-group' class={cn('cn-select-group', className)} hidden={hidden || (!!viewport?.search() && group.empty())} {...rest} />
+      <SelectPrimitive.Group data-slot='select-group' class={cn('cn-select-group', className)} hidden={hidden || (!!viewport?.search() && group.empty())} {...rest}>
+        {content()}
+      </SelectPrimitive.Group>
     </GroupFilters.Provider>
   )
 }
