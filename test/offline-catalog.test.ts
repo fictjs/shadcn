@@ -18,6 +18,11 @@ it('refreshes offline examples after registry changes without needing another CL
       expect((await readdir(output)).sort()).toEqual(['index.json', name + '.json'].sort())
       expect(JSON.parse(await readFile(path.join(output, 'index.json'), 'utf8'))).toEqual(items)
     }
+    const lastIndex = await readFile(path.join(output, 'index.json'), 'utf8')
+    await writeFile(path.join(source, 'index.json'), '[{"name":"missing","type":"registry:example"}]')
+    await expect(copyExamples(root)).rejects.toMatchObject({ code: 'ENOENT' })
+    expect(await readFile(path.join(output, 'index.json'), 'utf8')).toEqual(lastIndex)
+    expect(await readdir(output)).toContain('new-demo.json')
     await writeFile(path.join(source, 'index.json'), '[{"name":"../x","type":"registry:example"}]')
     await expect(copyExamples(root)).rejects.toThrow(/Invalid example/)
     expect(await readdir(output)).toContain('new-demo.json')

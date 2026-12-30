@@ -1,4 +1,5 @@
-import { copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
+import { publishFiles } from './catalog-output.mjs'
 import path from 'node:path'
 
 // The offline CLI catalog is consumed by Storybook and the package build.
@@ -6,17 +7,18 @@ import path from 'node:path'
 export async function copyExamples(projectRoot) {
   const source = path.join(projectRoot, 'apps/v4/public/r/fict')
   const output = path.join(projectRoot, 'dist/examples')
-  const index = JSON.parse(await readFile(path.join(source, 'index.json'), 'utf8'))
+  const catalog = await readFile(path.join(source, 'index.json'), 'utf8')
+  const index = JSON.parse(catalog)
   const examples = index.filter(entry => entry.type === 'registry:example')
   for (const { name } of examples) {
     if (typeof name !== 'string' || !/^[a-z0-9-]+$/.test(name)) throw new Error(`Invalid example name: ${name}`)
   }
-  await rm(output, { recursive: true, force: true })
-  await mkdir(output, { recursive: true })
+  const files = new Map()
   for (const { name } of examples) {
-    await copyFile(path.join(source, name + '.json'), path.join(output, name + '.json'))
+    files.set(path.join(output, name + '.json'), await readFile(path.join(source, name + '.json'), 'utf8'))
   }
-  await copyFile(path.join(source, 'index.json'), path.join(output, 'index.json'))
+  files.set(path.join(output, 'index.json'), catalog)
+  publishFiles(files, output)
 }
 
 // The Node metadata API reads only the requested file. Keep large icon and
@@ -27,9 +29,10 @@ export async function copyRegistryMetadata(projectRoot) {
   const colors = (await readdir(path.join(source, 'colors')))
     .filter(file => file !== 'index.json' && /^[a-z]+\.json$/.test(file))
     .map(file => 'colors/' + file)
-  for (const file of ['config.json', 'fict/registry.json', 'icons/index.json', ...colors]) {
+  const files = new Map()
+  for (const file of ['config.json', 'icons/index.json', ...colors, 'fict/registry.json']) {
     const dest = path.join(output, file)
-    await mkdir(path.dirname(dest), { recursive: true })
-    await copyFile(path.join(source, file), dest)
+    files.set(dest, await readFile(path.join(source, file), 'utf8'))
   }
+  publishFiles(files)
 }

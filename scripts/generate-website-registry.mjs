@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import fs from 'node:fs'
+import { publishFiles } from './lib/catalog-output.mjs'
 import { copyExamples, copyRegistryMetadata } from './lib/copy-examples.mjs'
 import path from 'node:path'
 import { tmpdir } from 'node:os'
@@ -54,15 +55,14 @@ const registryExports = new Map(
     ]),
 )
 
-fs.rmSync(outputRoot, { recursive: true, force: true })
+const files = new Map()
 
 const manifests = new Map()
 for (const entry of entries) {
   const payload = registry.renderRegistryManifest(entry, config)
   manifests.set(entry.name, payload)
   const outputPath = path.join(outputRoot, `${entry.name}.json`)
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true })
-  fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+  files.set(outputPath, `${JSON.stringify(payload, null, 2)}\n`)
 }
 
 // The site installs dependencies in isolation. Keep a deterministic copy
@@ -73,8 +73,7 @@ try {
   await registry.runInit({ cwd: scaffold, skipInstall: true })
   for (const name of ['src/lib/cn.ts', 'src/lib/variants.ts', config.css, config.tailwindConfig]) {
     const filename = path.join(rootDir, 'apps/v4/preview/scaffold', name)
-    fs.mkdirSync(path.dirname(filename), { recursive: true })
-    fs.copyFileSync(path.join(scaffold, name), filename)
+    files.set(filename, fs.readFileSync(path.join(scaffold, name), 'utf8'))
   }
 } finally {
   fs.rmSync(scaffold, { recursive: true, force: true })
@@ -112,7 +111,7 @@ for (const [previewName, componentName] of previews) {
     if (entriesByName.has(previewName)) throw new Error(`Duplicate registry name: ${previewName}`)
     manifests.set(previewName, payload)
     exampleIndex.push({ name: previewName, type: payload.type, version: '0.7.0', description: payload.description })
-    fs.writeFileSync(path.join(outputRoot, `${previewName}.json`), `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+    files.set(path.join(outputRoot, `${previewName}.json`), `${JSON.stringify(payload, null, 2)}\n`)
 }
 
 const index = entries.map(entry => ({
@@ -124,7 +123,7 @@ const index = entries.map(entry => ({
   description: entry.description,
 }))
 index.push(...exampleIndex.sort((a, b) => a.name.localeCompare(b.name, 'en')))
-fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
+files.set(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`)
 
 // The generic directory and the CLI-specific index address identical files.
 // Keep one copy of each source and use the standard, source-free catalog for
@@ -136,16 +135,16 @@ const catalog = api.createRegistryCatalog(registrySchema.parse({
 }))
 const compact = items => '[\n' + items.map(item => '  ' + JSON.stringify(item)).join(',\n') + '\n]'
 const { items, ...metadata } = catalog
-fs.writeFileSync(path.join(outputRoot, 'registry.json'),
+files.set(path.join(outputRoot, 'registry.json'),
   JSON.stringify(metadata, null, 2).slice(0, -2) + ',\n  "items": ' + compact(items) + '\n}\n')
 const directoryIndex = api.createRegistryIndex(catalog).map(item => ({
   ...item, manifest: 'fict/' + item.manifest,
 }))
 registryIndexSchema.parse(directoryIndex)
-fs.writeFileSync(path.join(outputRoot, '../index.json'), compact(directoryIndex) + '\n')
+files.set(path.join(outputRoot, '../index.json'), compact(directoryIndex) + '\n')
 const directory = registriesSchema.parse(api.registryDirectory)
 const writeJson = (name, data) =>
-  fs.writeFileSync(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
+  files.set(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
 writeJson('registries', directory)
 writeJson('styles/index', await registry.getRegistryStyles())
 writeJson('registries-legacy', Object.fromEntries(directory.map(({ name, url }) => [name, url])))
@@ -166,7 +165,7 @@ writeJson('../schema/registry', {
   anyOf: [{ required: ['items'] }, { required: ['include'] }],
 })
 for (const [file, url] of [['fictcn', 'schema.json'], ['fictcn-lock', 'schema/fictcn-lock.json']]) {
-  fs.copyFileSync(path.join(rootDir, 'schemas', file + '.schema.json'), path.join(rootDir, 'apps/v4/public', url))
+  files.set(path.join(rootDir, 'apps/v4/public', url), fs.readFileSync(path.join(rootDir, 'schemas', file + '.schema.json'), 'utf8'))
 }
 
 // The browser only needs identifiers to render the Create picker. Keep source
@@ -178,8 +177,9 @@ for (const { name, type } of index) {
   if (type === 'block') picker[name.startsWith('chart-') ? 'chart' : 'block'].push(name)
   if (type === 'theme' && name !== 'init') picker.theme.push(name)
 }
-fs.writeFileSync(path.join(rootDir, 'apps/v4/registry/create-items.json'), `${JSON.stringify(picker, null, 2)}\n`, 'utf8')
+files.set(path.join(rootDir, 'apps/v4/registry/create-items.json'), `${JSON.stringify(picker, null, 2)}\n`)
 
+publishFiles(files, outputRoot)
 await Promise.all([copyExamples(rootDir), copyRegistryMetadata(rootDir)])
 
 stdout.write(`Generated ${entries.length} registry entries and ${previews.size} Fict examples in ${path.relative(rootDir, outputRoot)}\n`)
