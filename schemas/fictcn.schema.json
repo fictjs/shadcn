@@ -24,6 +24,23 @@
       "type": "string",
       "enum": ["tailwind-css-vars", "vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
     },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "menuColor": {"type": "string", "enum": ["default", "inverted", "default-translucent", "inverted-translucent"]},
+        "menuAccent": {"type": "string", "enum": ["subtle", "bold"]},
+        "radius": {"type": "string", "enum": ["default", "none", "small", "medium", "large"]},
+        "font": {"type": "string", "enum": ["inter", "noto-sans", "nunito-sans", "figtree", "roboto", "raleway", "dm-sans", "public-sans", "outfit", "jetbrains-mono", "geist", "geist-mono", "lora", "merriweather", "playfair-display", "noto-serif", "roboto-slab", "oxanium", "manrope", "space-grotesk", "montserrat", "ibm-plex-sans", "source-sans-3", "instrument-sans", "eb-garamond", "instrument-serif"]},
+        "iconLibrary": {"type": "string", "enum": ["lucide", "hugeicons", "tabler", "phosphor", "remixicon"]},
+        "theme": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "amber", "blue", "cyan", "emerald", "fuchsia", "green", "indigo", "lime", "orange", "pink", "purple", "red", "rose", "sky", "teal", "violet", "yellow", "mauve", "olive", "mist", "taupe"]},
+        "baseColor": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "mauve", "olive", "mist", "taupe"]},
+        "chartColor": {"type": "string", "enum": ["neutral", "stone", "zinc", "gray", "amber", "blue", "cyan", "emerald", "fuchsia", "green", "indigo", "lime", "orange", "pink", "purple", "red", "rose", "sky", "teal", "violet", "yellow", "mauve", "olive", "mist", "taupe"]},
+        "fontHeading": {"type": "string", "enum": ["inherit", "inter", "noto-sans", "nunito-sans", "figtree", "roboto", "raleway", "dm-sans", "public-sans", "outfit", "jetbrains-mono", "geist", "geist-mono", "lora", "merriweather", "playfair-display", "noto-serif", "roboto-slab", "oxanium", "manrope", "space-grotesk", "montserrat", "ibm-plex-sans", "source-sans-3", "instrument-sans", "eb-garamond", "instrument-serif"]},
+        "rtl": {"type": "boolean"},
+        "pointer": {"type": "boolean"}
+      }
+    },
     "componentsDir": {
       "type": "string",
       "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+"

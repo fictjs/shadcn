@@ -1,3 +1,4 @@
+import { validateDesign } from '../../packages/styles/src/design'
 import { isComponentStyle } from './styles'
 import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constants'
 import { exists, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
@@ -96,6 +97,7 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
     '$schema',
     'version',
     'style',
+    'design',
     'componentsDir',
     'libDir',
     'css',
@@ -117,6 +119,13 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
   validateLiteralField(value, 'version', 1, errors, mode === 'full')
   if ((mode === 'full' || value.style !== undefined) && !isComponentStyle(value.style)) {
     errors.push('Field "style" must be a known component style.')
+  }
+  if (value.design !== undefined) {
+    try {
+      validateDesign(value.design)
+    } catch (error) {
+      errors.push(`Field "design": ${(error as Error).message}`)
+    }
   }
   validateStringField(value, 'componentsDir', errors, { required: mode === 'full', allowEmpty: false })
   validateStringField(value, 'libDir', errors, { required: mode === 'full', allowEmpty: false })

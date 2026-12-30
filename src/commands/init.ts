@@ -1,9 +1,11 @@
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 
 import colors from 'picocolors'
 import semver from 'semver'
 
-import { isComponentStyle } from '../core/styles'
+import { configureDesign, designFonts } from '../../packages/styles/src/design'
+import { rewriteDesignCss } from '../core/design-css'
 import { CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig } from '../core/config'
 import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
@@ -24,28 +26,32 @@ import type { FictcnConfig, InitOptions } from '../core/types'
 export async function runInit(options: InitOptions = {}): Promise<void> {
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
-  const config = await loadConfig(projectRoot)
-  if (options.style !== undefined && options.style !== config.style) {
-    if (!isComponentStyle(options.style)) throw new Error(`Unknown component style: ${options.style}`)
-    if (await exists(path.join(projectRoot, CONFIG_FILE))) {
-      throw new Error('Use fictcn apply to change the style of an initialized project.')
-    }
-    config.style = options.style
+  const previous = await loadConfig(projectRoot)
+  const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
+  if (!isDeepStrictEqual(config, previous) && await exists(resolvePathWithinRoot(projectRoot, CONFIG_FILE))) {
+    throw new Error('Use fictcn apply to change the design of an initialized project.')
   }
   const dryRun = Boolean(options.dryRun)
   const force = Boolean(options.force)
-
-  if (!dryRun) {
-    await ensureConfigFile(projectRoot, config)
+  const relativeConfig = path.posix.relative(path.posix.dirname(config.css), config.tailwindConfig)
+  const configImport = relativeConfig.startsWith('../') ? relativeConfig : `./${relativeConfig}`
+  const css = createGlobalsCss(configImport)
+  let styledCss = css
+  if (config.design) {
+    const existing = await readTextIfExists(resolvePathWithinRoot(projectRoot, config.css))
+    const base = existing === null || force ? css : (await upgradeLegacyStylesheet(projectRoot, existing, css)) ?? existing
+    styledCss = rewriteDesignCss(base, previous.design, config.design, { force, allowMissing: true })
   }
 
   if (!dryRun) {
-    const relativeConfig = path.posix.relative(path.posix.dirname(config.css), config.tailwindConfig)
-    const configImport = relativeConfig.startsWith('../') ? relativeConfig : `./${relativeConfig}`
-    const css = createGlobalsCss(configImport)
-    await writeScaffoldFile(projectRoot, config.css, css, force, current =>
-      upgradeLegacyStylesheet(projectRoot, current, css),
-    )
+    await ensureConfigFile(projectRoot, config)
+    if (config.design) {
+      await upsertTextFile(projectRoot, config.css, styledCss)
+    } else {
+      await writeScaffoldFile(projectRoot, config.css, css, force, current =>
+        upgradeLegacyStylesheet(projectRoot, current, css),
+      )
+    }
     await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force)
     await writeScaffoldFile(
       projectRoot,
@@ -63,7 +69,8 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
     const packageManager = await detectPackageManager(projectRoot)
 
     console.log(colors.cyan(`Installing dependencies via ${packageManager}...`))
-    await runPackageManagerInstall(packageManager, projectRoot, RUNTIME_DEPENDENCIES, false)
+    const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
+    await runPackageManagerInstall(packageManager, projectRoot, [...RUNTIME_DEPENDENCIES, ...fonts], false)
     await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true)
   }
 

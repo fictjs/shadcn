@@ -1,3 +1,4 @@
+import type { Design, DesignOptions } from '../../packages/styles/src/design'
 import type { StyleName } from '../../packages/styles/src'
 
 export type FictcnStyle = 'tailwind-css-vars' | StyleName
@@ -6,6 +7,7 @@ export interface FictcnConfig {
   $schema?: string
   version: 1
   style: FictcnStyle
+  design?: Design
   componentsDir: string
   libDir: string
   css: string
@@ -33,8 +35,7 @@ export interface FictcnLock {
   themes: Record<string, LockEntry>
 }
 
-export interface InitOptions {
-  style?: FictcnStyle
+export interface InitOptions extends DesignOptions {
   cwd?: string
   force?: boolean
   skipInstall?: boolean
