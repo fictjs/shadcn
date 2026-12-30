@@ -25,7 +25,8 @@ async function start() {
   const load = items["./generated/src/entries/" + name + ".ts"]
   if (!load) throw new Error("Unknown Fict example")
   document.title = name + " · Fict shadcn"
-  root.dataset.layout = search.get("layout") === "block" ? "block" : "demo"
+  const layout = search.get("layout")
+  root.dataset.layout = layout === "chart" || layout === "block" ? layout : "demo"
   const { default: Demo } = await load()
   syncAppearance()
   const observer = new MutationObserver(syncAppearance)
@@ -35,11 +36,21 @@ async function start() {
   }
   preferred.addEventListener("change", syncAppearance)
   const dispose = render(() => <Demo />, root)
+  const frame = window.frameElement
+  let resize: ResizeObserver | undefined
+  if (layout === "chart" && frame && frame.getAttribute("data-registry-item") === name) {
+    resize = new ResizeObserver(() => {
+      const height = Math.ceil(root.getBoundingClientRect().height)
+      if (height > 0) frame.setAttribute("style", `height: ${height}px`)
+    })
+    resize.observe(root)
+  }
   root.dataset.ready = name
   root.removeAttribute("aria-busy")
   window.addEventListener("pagehide", event => {
     if (event.persisted) return
     observer.disconnect()
+    resize?.disconnect()
     preferred.removeEventListener("change", syncAppearance)
     dispose()
   })

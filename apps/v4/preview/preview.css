@@ -27,3 +27,15 @@ body {
 #preview:not([data-ready]) {
   padding: 1rem;
 }
+
+#preview[data-layout="chart"] {
+  display: flow-root;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2px;
+}
+
+#preview[data-layout="chart"] [data-slot="chart-plot"] {
+  max-width: 46rem;
+  margin-inline: auto;
+}
