@@ -39,8 +39,9 @@ type FormFieldProps<T> = Omit<Parameters<typeof FormPrimitive.Field>[0], 'name'>
 })
 
 function fieldState(id: string, props: FieldOptions) {
-  const descriptions = createSignal<string[]>([])
-  const messages = createSignal<string[]>([])
+  type Reference = { id: string; present: () => boolean }
+  const descriptions = createSignal<Reference[]>([])
+  const messages = createSignal<Reference[]>([])
   const invalid = createSignal(false)
   const controlId = createSignal<string | undefined>(undefined)
   const error = () => typeof props.error === 'string' ? { message: props.error } : props.error
@@ -52,17 +53,20 @@ function fieldState(id: string, props: FieldOptions) {
     get formMessageId() { return id + '-form-item-message' },
     get error() { return error() },
     get invalid() { return !!(error() || props.serverInvalid || invalid()) },
-    get describedBy() { return [...descriptions(), ...messages()].join(' ') || undefined },
+    get describedBy() {
+      return [...descriptions(), ...messages()].filter(entry => entry.present()).map(entry => entry.id).join(' ') || undefined
+    },
     setControlId(value?: string) { controlId(value) },
     setInvalid(value: boolean) { invalid(value) },
-    register(message: boolean, preferred: string | undefined, fallback: string) {
+    register(message: boolean, preferred: string | undefined, fallback: string, present = () => true) {
       const ids = message ? messages : descriptions
       const current = untrack(ids)
       const base = message ? this.formMessageId : this.formDescriptionId
-      const next = preferred ?? (current.includes(base) ? fallback : base)
-      ids([...current, next])
-      onDestroy(() => ids(untrack(ids).filter(value => value !== next)))
-      return next
+      const id = preferred ?? (current.some(entry => entry.id === base) ? fallback : base)
+      const reference = { id, present }
+      ids([...current, reference])
+      onDestroy(() => ids(untrack(ids).filter(entry => entry !== reference)))
+      return id
     },
   }
 }
@@ -185,9 +189,11 @@ export function FormMessage(props: Parameters<typeof FormPrimitive.Message>[0]) 
   const state = useFormField()
   const generated = useId()
   const { class: classProp, className = classProp, children, id, ...rest } = props
-  const messageId = untrack(() => state.register(true, id, generated()))
   const message = () => state.error?.message || children
-  return message() || props.match ? (
+  // Reserve the ID across validation cycles, but only reference mounted content.
+  const present = () => !!(message() || props.match)
+  const messageId = untrack(() => state.register(true, id, generated(), present))
+  return present() ? (
     <FormPrimitive.Message data-slot='form-message' id={messageId} class={cn('block text-sm font-medium text-destructive', className)} {...rest}>
       {message()}
     </FormPrimitive.Message>
