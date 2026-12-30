@@ -23,7 +23,7 @@ export function previewGlyph(name: string) {
 }
 
 function option(name: string) {
-  return frame?.getAttribute("data-" + name) ?? search.get(name)
+  return document.getElementById("preview")?.getAttribute("data-" + name) ?? frame?.getAttribute("data-" + name) ?? search.get(name)
 }
 
 function project() {

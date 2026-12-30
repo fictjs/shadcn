@@ -30,6 +30,19 @@ async function createServer() {
   let render
   let serverAssets
 
+  const previewRoot = path.resolve(__dirname, "dist/client/preview")
+  const loadPreviews = () => ({
+    registry: fs.readFileSync(path.join(previewRoot, "index.html"), "utf8"),
+    typeset: fs.readFileSync(path.join(previewRoot, "typeset.html"), "utf8"),
+  })
+  const previews = isProduction ? loadPreviews() : null
+  app.get(/^\/(?:view\/fict(?:-[\w-]+)?|preview\/(?:fict|typeset)|examples\/fict)\//, async (req, res, next) => {
+    const source = serverAssets ?? await vite.ssrLoadModule("/src/preview-routes.ts")
+    const html = source.previewDocument(req.path, previews ?? loadPreviews())
+    if (!html) return next()
+    res.type("html").send(html)
+  })
+
   app.get(["/init", "/init/md"], async (req, res) => {
     const source = serverAssets ?? await vite.ssrLoadModule("/src/create-export.ts")
     const markdown = /^\/init\/md\/?$/.test(req.path)

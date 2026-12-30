@@ -21,7 +21,7 @@ const template = readFileSync(clientEntry, 'utf8')
 assert.ok(template.includes('__APP_HEAD__'), 'Client template is missing __APP_HEAD__')
 assert.ok(template.includes('__APP_HTML__'), 'Client template is missing __APP_HTML__')
 
-const { getStaticRoutes, render } = await import(pathToFileURL(serverEntry).href)
+const { getStaticRoutes, render, previewPaths, previewDocument } = await import(pathToFileURL(serverEntry).href)
 const routes = getStaticRoutes()
 
 rmSync(staticRoot, { recursive: true, force: true })
@@ -32,6 +32,19 @@ for (const route of routes) {
   assert.equal(result.status, 200, `Static route did not render successfully: ${route}`)
   writeRoute(route, renderDocument(result))
 }
+
+const templates = {
+  registry: readFileSync(path.join(clientRoot, 'preview/index.html'), 'utf8'),
+  typeset: readFileSync(path.join(clientRoot, 'preview/typeset.html'), 'utf8'),
+}
+let previewCount = 0
+for (const route of previewPaths()) {
+  const html = previewDocument(route, templates)
+  assert.ok(html?.includes('data-preview-item='), 'Missing standalone preview ' + route)
+  writeRoute(route, html)
+  previewCount++
+}
+console.log(`Exported ${previewCount} standalone Fict previews`)
 
 const notFound = render('/404')
 assert.equal(notFound.status, 404, 'The static 404 route must return a 404 result')

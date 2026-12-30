@@ -42,6 +42,10 @@ const canonical = new Set()
 for (const file of files) {
   if (!file.endsWith('/index.html') && file !== 'index.html' || file.startsWith('preview/')) continue
   const page = readFileSync(path.join(root, file), 'utf8')
+  if (page.includes('data-preview-item=')) {
+    assert.ok(page.includes('<meta name="robots" content="noindex">'), file)
+    continue
+  }
   const url = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
   assert.ok(url, 'Missing canonical link in ' + file)
   assert.equal(new URL(url).origin, 'https://fictjs.github.io')
@@ -177,6 +181,18 @@ try {
   await expect(specimen).toHaveCSS('font-family', /Inter Variable/)
   await page.getByRole('button', { name: 'Get code' }).click()
   await expect(page.locator('[download="typeset.css"]')).toHaveAttribute('href', site + '/typeset.css')
+  await checkPaths()
+  for (const [route, item] of [
+    ['examples/fict/button-group-example', 'button-group-example'],
+    ['view/fict-mira/button', 'button'],
+    ['preview/fict/tables/users-table', 'tables/users-table'],
+  ]) {
+    await page.goto(origin + site + '/' + route + '/')
+    await expect(page.locator('#preview')).toHaveAttribute('data-ready', item)
+    await checkPaths()
+  }
+  await page.goto(origin + site + '/preview/typeset/chat/?body=inter')
+  await expect(page.locator('#specimen')).toHaveClass('typeset typeset-chat')
   await checkPaths()
   console.log(`Verified ${results.length} search results and ${previews.size} component preview links`)
   assert.deepEqual(errors, [])

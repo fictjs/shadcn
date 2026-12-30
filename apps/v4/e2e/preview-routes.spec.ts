@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test"
+
+test("standalone preview routes load the chosen Fict source without the site shell", async ({ page, request }) => {
+  const errors: string[] = []
+  page.on("pageerror", error => errors.push(error.message))
+  await page.goto("/examples/fict/button-group-example/?item=other&layout=block")
+  const root = page.locator("#preview")
+  await expect(root).toHaveAttribute("data-ready", "button-group-example")
+  await expect(root).toHaveAttribute("data-layout", "demo")
+  const input = page.getByRole("textbox", { name: "Message draft" })
+  await input.scrollIntoViewIfNeeded()
+  await input.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
+  await input.focus()
+  await input.press("Tab")
+  await expect(page.getByRole("button", { name: "Voice mode" })).toBeFocused()
+  await expect(page.getByRole("tooltip")).toHaveText("Voice Mode")
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("tooltip")).toHaveCount(0)
+  await page.goto("/preview/fict/tables/users-table?rtl=true")
+  await expect(root).toHaveAttribute("data-ready", "tables/users-table")
+  await expect(root).toHaveAttribute("data-layout", "block")
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  await page.goto("/view/fict/chart-line-interactive")
+  await expect(root).toHaveAttribute("data-ready", "chart-line-interactive")
+  await expect(root).toHaveAttribute("data-layout", "chart")
+  await page.goto("/preview/typeset/notes?item=docs&body=inter")
+  await expect(page.locator("#specimen")).toHaveClass("typeset typeset-notes")
+  await expect(page.locator("#specimen")).toHaveCSS("font-family", /Inter Variable/)
+  expect(errors).toEqual([])
+  for (const url of ["/preview/fict/no-such-item", "/preview/typeset/x", "/view/fict-unknown/button", "/examples/fict/constructor"]) {
+    expect((await request.get(url)).status(), url).toBe(404)
+  }
+})
+
+test("standalone view routes select all shipped styles", async ({ page, request }) => {
+  const { presets } = await (await request.get("/r/config.json")).json()
+  const classes = new Set()
+  for (const { name } of presets) {
+    await page.goto("/view/fict-" + name + "/button?item=input")
+    const root = page.locator("#preview")
+    await expect(root).toHaveAttribute("data-ready", "button")
+    await expect(root).toHaveAttribute("data-preset", name)
+    const button = page.locator('[data-slot="button"]').first()
+    await expect(button).toBeVisible()
+    classes.add(await button.getAttribute("class"))
+  }
+  expect(classes.size).toBeGreaterThan(1)
+})

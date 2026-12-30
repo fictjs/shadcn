@@ -6,7 +6,7 @@ const items = import.meta.glob<{ default: () => FictNode }>("./generated/src/ent
 const palettes = import.meta.glob("./generated/src/styles/themes/theme-*.css", { eager: true })
 const root = document.getElementById("preview")!
 const search = new URLSearchParams(location.search)
-const name = search.get("item") || ""
+const name = root.dataset.previewItem || search.get("item") || ""
 const frame = window.frameElement
 const host = frame?.ownerDocument
 const preferred = window.matchMedia("(prefers-color-scheme: dark)")
@@ -17,7 +17,7 @@ function syncAppearance() {
   const dark = host ? host.documentElement.classList.contains("dark")
     : (localStorage.getItem("shadcn-v4-color-mode") || (preferred.matches ? "dark" : "light")) === "dark"
   document.documentElement.classList.toggle("dark", dark)
-  const override = frame?.getAttribute("data-theme")
+  const override = frame?.getAttribute("data-theme") ?? search.get("theme")
   if (activePalette) document.documentElement.classList.remove(activePalette)
   void syncDesign()
   if (hasPreset()) {
@@ -44,7 +44,7 @@ async function start() {
   const load = items["./generated/src/entries/" + name + ".ts"]
   if (!load) throw new Error("Unknown Fict example")
   document.title = name + " · Fict shadcn"
-  const layout = search.get("layout")
+  const layout = root.dataset.layout || search.get("layout")
   root.dataset.layout = layout === "chart" || layout === "block" ? layout : "demo"
   await prepareDesign()
   const { default: Demo } = await load()

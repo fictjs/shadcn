@@ -18,7 +18,9 @@ function syncTheme() {
 
 async function update() {
   const version = ++revision
-  const params = parseTypeset(frame?.getAttribute("data-typeset") ?? location.search)
+  const query = new URLSearchParams(frame?.getAttribute("data-typeset") ?? location.search)
+  if (root.dataset.previewItem) query.set("item", root.dataset.previewItem)
+  const params = parseTypeset(query)
   const preset = createTypeset(params)
   const selected = new Set([params.body, params.heading, params.mono])
   root.setAttribute("aria-busy", "true")

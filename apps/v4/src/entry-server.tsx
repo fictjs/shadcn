@@ -6,6 +6,7 @@ import { localizeRtlMarkup } from "./rtl-localization"
 import { resolveRoute } from "./server-data"
 import "./styles.css"
 
+export { previewPaths, previewDocument } from "./preview-routes"
 export { getSearchIndex, searchPages } from "./search-assets"
 export { initMarkdown, namedPresetFiles, parseExportQuery, registryBase } from "./create-export"
 export { changelogRss, getStaticRoutes, sitemap, robots } from "./feeds"
