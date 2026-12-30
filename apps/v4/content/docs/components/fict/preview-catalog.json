@@ -404,7 +404,8 @@
     "kbd-button",
     "kbd-tooltip",
     "kbd-input-group",
-    "kbd-rtl"
+    "kbd-rtl",
+    "kbd-example"
   ],
   "label": [
     "label-demo",
@@ -644,7 +645,8 @@
     "tooltip-sides",
     "tooltip-keyboard",
     "tooltip-disabled",
-    "tooltip-rtl"
+    "tooltip-rtl",
+    "tooltip-example"
   ],
   "typography": [
     "typography-demo",

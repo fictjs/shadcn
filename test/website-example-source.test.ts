@@ -442,6 +442,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Kbd source aligned with its rendered preview', () => {
     expectCuratedFamily('kbd')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'kbd', previewName: 'kbd-example' })).toContain("Save Changes")
     const loadKbd = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'kbd', previewName })!
     expect(loadKbd('kbd-demo').match(/<Kbd(?:\s|>)/g)).toHaveLength(6)
     expect(loadKbd('kbd-group')).toContain('to open the command palette')
@@ -576,6 +577,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Tooltip source aligned with its rendered preview', () => {
     expectCuratedFamily('tooltip')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tooltip', previewName: 'tooltip-example' })).toContain("TooltipLongContent")
     const loadTooltip = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'tooltip', previewName })!
     expect(loadTooltip('tooltip-demo')).toContain('<p>Add to library</p>')
     expect(loadTooltip('tooltip-sides')).toContain("const sides = ['left', 'top', 'bottom', 'right'] as const")

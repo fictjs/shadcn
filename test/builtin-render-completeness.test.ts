@@ -232,7 +232,11 @@ describe('builtin registry render completeness', () => {
 
   it('renders the Tooltip API used by website examples', () => {
     const source = renderRegistryEntryFiles(getBuiltinComponent('tooltip')!, DEFAULT_CONFIG).map(file => file.content).join('\n')
-    expect(source).toContain('export const TooltipTrigger = TooltipPrimitive.Trigger')
+    expect(source).toContain('export function TooltipTrigger(')
+    expect(source).toContain('delayDuration = 0')
+    expect(source).toContain('data-slot="tooltip-trigger"')
+    expect(source).toContain('<TooltipPortal container={container}>')
+    expect(source).toContain('<TooltipPrimitive.Arrow data-slot="tooltip-arrow"')
     expect(source).toContain('export const TooltipTriggerEl = TooltipPrimitive.Trigger')
   })
 

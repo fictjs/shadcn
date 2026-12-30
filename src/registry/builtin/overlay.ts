@@ -1,3 +1,5 @@
+import tooltipSource from '../../../templates/tooltip.tsx?raw'
+import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
 export const overlayComponentRegistry: RegistryEntry[] = [
@@ -234,42 +236,9 @@ export function PopoverDescription(props: PopoverContentProps) {
       },
     ],
   },
-  {
-    name: 'tooltip',
-    version: '0.7.0',
-    type: 'ui-component',
-    description: 'Tooltip primitive wrappers',
+  componentSource('tooltip', 'Tooltip primitive wrappers', tooltipSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
-    files: [
-      {
-        path: '{{componentsDir}}/tooltip.tsx',
-        content: context => `import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
-
-import { cn } from '${context.imports.cn}'
-
-export const TooltipPortal = TooltipPrimitive.Portal
-export const TooltipProvider = TooltipPrimitive.Provider
-export const Tooltip = TooltipPrimitive.Root
-export const TooltipTrigger = TooltipPrimitive.Trigger
-export const TooltipTriggerEl = TooltipPrimitive.Trigger
-
-type TooltipContentProps = Parameters<typeof TooltipPrimitive.Content>[0]
-
-export function TooltipContent(props: TooltipContentProps) {
-  const { class: classProp, className = classProp, sideOffset = 4, ...rest } = props
-  return (
-    <TooltipPrimitive.Content
-      sideOffset={sideOffset}
-      class={cn('z-50 overflow-hidden rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground', className)}
-      {...rest}
-    />
-  )
-}
-`,
-      },
-    ],
-  },
+  }),
   {
     name: 'hover-card',
     version: '0.7.0',
