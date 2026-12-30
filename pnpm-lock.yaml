@@ -29,6 +29,9 @@ importers:
       semver:
         specifier: ^7.8.6
         version: 7.8.6
+      zod:
+        specifier: ^4.1.8
+        version: 4.3.6
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -225,9 +228,6 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@25.9.13)(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
-      zod:
-        specifier: ^4.1.8
-        version: 4.3.6
 
   packages/charts:
     dependencies:

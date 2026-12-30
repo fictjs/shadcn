@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { assertPackageSpec } from '../core/dependency'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
@@ -12,6 +13,7 @@ import { builtinExamples } from './examples'
 import { builtinBlocks, builtinComponents, builtinThemes, toRegistryMap } from './builtin'
 import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
 
+export { registryFileTarget }
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
@@ -39,7 +41,6 @@ const REMOTE_REGISTRY_RETRY_DELAY_MS = readPositiveIntEnv('FICTCN_REGISTRY_RETRY
 const REMOTE_REGISTRY_CACHE_TTL_MS = readPositiveIntEnv('FICTCN_REGISTRY_CACHE_TTL_MS', 10_000)
 const REMOTE_REGISTRY_FETCH_CONCURRENCY = readPositiveIntEnv('FICTCN_REGISTRY_FETCH_CONCURRENCY', 16)
 const ALLOWED_REMOTE_PROTOCOLS = new Set(['http:', 'https:', 'file:'])
-const ALLOWED_TEMPLATE_PATH_TOKENS = new Set(['componentsDir', 'componentRoot', 'blocksDir', 'examplesDir', 'themesDir', 'libDir'])
 
 const remoteRegistryCache = new Map<
   string,
@@ -517,25 +518,6 @@ async function normalizeRemoteFile(
   }
 }
 
-const targetDirectories: Record<string, string> = {
-  '@components': '{{componentRoot}}',
-  '@ui': '{{componentsDir}}',
-  '@hooks': '{{libDir}}/hooks',
-  '@lib': '{{libDir}}',
-}
-
-export function registryFileTarget(target: unknown): string {
-  if (typeof target !== 'string' || !target.trim() || Array.from(target).some(char => char.charCodeAt(0) < 32) ||
-      /^[a-z][a-z0-9+.-]*:/i.test(target.trim())) {
-    throw new Error('Invalid registry file target.')
-  }
-  const normalized = target.trim().replaceAll('\\', '/')
-  const [alias, ...rest] = normalized.split('/')
-  if (!alias.startsWith('@')) return sanitizeRemoteTemplatePath(normalized)
-  if (!Object.hasOwn(targetDirectories, alias) || !rest.join('/')) throw new Error(`Invalid registry target alias: ${alias}`)
-  return sanitizeRemoteTemplatePath([targetDirectories[alias], ...rest].join('/'))
-}
-
 const typeDirectories: Record<string, string> = {
   'registry:ui': '{{componentsDir}}',
   'registry:component': '{{componentRoot}}',
@@ -883,37 +865,6 @@ function readBooleanEnv(name: string, fallback: boolean): boolean {
   }
 
   return fallback
-}
-
-function sanitizeRemoteTemplatePath(templatePath: string): string {
-  const normalized = templatePath.replaceAll('\\', '/').replace(/^\.\/+/, '')
-  if (normalized.length === 0) {
-    throw new Error('Remote registry file path cannot be empty.')
-  }
-
-  const tokenMatches = normalized.matchAll(/\{\{([^{}]+)\}\}/g)
-  let renderedPath = normalized
-  for (const match of tokenMatches) {
-    const token = match[1]
-    if (!ALLOWED_TEMPLATE_PATH_TOKENS.has(token)) {
-      throw new Error(`Unsupported template token "${token}" in remote file path "${templatePath}".`)
-    }
-    renderedPath = renderedPath.replace(match[0], `__${token}__`)
-  }
-
-  if (renderedPath.includes('{{') || renderedPath.includes('}}')) {
-    throw new Error(`Malformed template token in remote file path "${templatePath}".`)
-  }
-  if (renderedPath.startsWith('/') || /^[A-Za-z]:\//.test(renderedPath)) {
-    throw new Error(`Remote file path must be project-relative: "${templatePath}".`)
-  }
-
-  const segments = renderedPath.split('/').filter(Boolean)
-  if (segments.includes('..')) {
-    throw new Error(`Remote file path cannot traverse parent directories: "${templatePath}".`)
-  }
-
-  return normalized
 }
 
 function toRemotePathForMapping(sourcePath: string): string {
