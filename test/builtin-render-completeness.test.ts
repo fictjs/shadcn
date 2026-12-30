@@ -135,9 +135,9 @@ describe('builtin registry render completeness', () => {
       .join('\n')
 
     expect(source).toContain("type DrawerDirection = 'top' | 'right' | 'bottom' | 'left'")
-    expect(source).toContain("const DrawerDirectionContext = createContext<DrawerDirection>('bottom')")
-    expect(source).toContain("<SheetContent\n      side={direction}")
-    expect(source).toContain("data-drawer-direction={direction}")
+    expect(source).toContain("function direction(): DrawerDirection")
+    expect(source).toContain("<SheetContent\n      side={direction()}")
+    expect(source).toContain("data-drawer-direction={direction()}")
     expect(source).not.toContain('Sheet as Drawer')
   })
 
