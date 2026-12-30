@@ -39,7 +39,7 @@ npm install @fictjs/radix-ui @fictjs/id
 
 <Step>Add the supporting files.</Step>
 
-Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [separator](/docs/components/fict/separator), [direction](/docs/components/fict/direction).
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [separator](/docs/components/fict/separator), [direction](/docs/components/fict/direction), [aria-selection](/docs/components/fict/aria-selection).
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -121,3 +121,4 @@ export default function ContextMenuExample() {
 - `ContextMenuCheckboxItem` accepts `defaultChecked` for an initial check mark or `"indeterminate"` for a mixed state. Use `closeOnSelect={false}` to toggle several choices. Use `checked` and `onCheckedChange` to retain choices when the panel unmounts.
 - Menu items, checkboxes and radio items accept `closeOnClick` for pointer and keyboard selection. An explicit `closeOnSelect` takes precedence.
 - `ContextMenuItem` accepts `href` for a link and `onAction` for activation. Set `disabled` or `isDisabled` to block both. Calling `preventDefault()` in `onSelect` cancels the action, navigation and automatic dismissal.
+- Set `selectionMode="single"` or `"multiple"` on `ContextMenu`, a group or submenu content. Give each item a unique string `id`. Use `selectedKeys` with `onSelectionChange` to preserve choices when groups remount. Multiple selections keep the menu open unless `closeOnSelect` is set.

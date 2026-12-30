@@ -1,5 +1,6 @@
 import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
 import { componentSource, renderTarget, slottedControl } from './source-template'
+import { choiceKeys, menuChoices, menuChoiceGroup, menuChoiceSurface } from './menu-selection'
 import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
@@ -88,7 +89,9 @@ function useSelection(read: () => Selection) {
   }
 }
 type ContentProps = Omit<Parameters<typeof ${menu}Primitive.Content>[0], 'side'> & { side?: SideProp }
-type SubContentProps = Parameters<typeof ${menu}Primitive.SubContent>[0]
+type SubContentProps = ${menu === 'Menubar'
+    ? 'Parameters<typeof MenubarPrimitive.SubContent>[0]'
+    : `Omit<Parameters<typeof ${menu}Primitive.SubContent>[0], 'onSelectionChange'> & MenuChoices`}
 const SubInput = createContext<{ keyboard: boolean; panel: WeakRef<HTMLElement> | null } | null>(null)
 export function ${menu}Sub(props: Parameters<typeof ${menu}Primitive.Sub>[0]) {
   const input = { keyboard: false, panel: null }
@@ -186,24 +189,31 @@ function actionItem(menu: 'DropdownMenu' | 'ContextMenu', slot: string) {
   target?: string
   rel?: string
 }) {
-  const selection = useSelection(() => props)
+  const choice = useChoice(() => props)
+  const selection = useSelection(() => ({
+    onSelect: props.onSelect,
+    closeOnSelect: props.closeOnSelect,
+    closeOnClick: props.closeOnClick ?? (choice.mode() === 'multiple' ? false : undefined),
+  }))
   const {
     render, asChild, children, class: classProp, className = classProp, inset, variant = 'default',
     closeOnClick, isDisabled, disabled, onAction, href, target, rel, ...rest
   } = props
-  const unavailable = () => isDisabled || (typeof disabled === 'function' ? disabled() : disabled)
   const link = !asChild && href != null && render == null
   return (
     <${menu}Primitive.Item
       data-slot='${slot}-item'
       asChild={asChild || render != null || link}
-      disabled={unavailable}
+      disabled={choice.disabled}
+      role={choice.role()}
+      aria-checked={choice.checked()}
+      data-state={choice.checked() == null ? undefined : choice.checked() ? 'checked' : 'unchecked'}
       data-inset={inset}
       data-variant={variant}
       class={cn(
         'group/${slot}-item relative flex cursor-default items-center select-none outline-none', 'cn-${slot}-item gap-2 rounded-sm px-2 py-1.5 text-sm',
         'focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-        inset && 'ps-8',
+        (inset || choice.mode() !== 'none') && 'ps-8',
         variant === 'destructive' && 'text-destructive focus:bg-destructive/10 focus:text-destructive data-[highlighted]:bg-destructive/10',
         className,
       )}
@@ -211,10 +221,19 @@ function actionItem(menu: 'DropdownMenu' | 'ContextMenu', slot: string) {
       {...selection}
       onSelect={event => {
         selection.onSelect(event)
-        if (!event.defaultPrevented) onAction?.()
+        if (event.defaultPrevented) return
+        choice.toggle()
+        onAction?.()
       }}
     >
-      {renderChild(link ? <a href={unavailable() ? undefined : href} target={target} rel={rel} /> : render, () => children)}
+      {renderChild(link ? <a href={choice.disabled() ? undefined : href} target={target} rel={rel} /> : render, () =>
+        asChild || choice.mode() === 'none' ? children : (
+          <>
+            {choice.checked() && <CheckIcon aria-hidden="true" class="absolute start-2 size-4" />}
+            {children}
+          </>
+        )
+      )}
     </${menu}Primitive.Item>
   )
 }`
@@ -273,12 +292,12 @@ export const navigationComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['component-icons', 'separator', 'direction'],
+    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection'],
     files: [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
         content:
-          context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
+          context => `import { createContext, onDestroy, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { useControllableState } from '@fictjs/radix-ui/internal'
@@ -287,11 +306,15 @@ import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(conte
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
+import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
+
+${menuChoices}
 
 ${renderTarget}
 
-export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0]) {
-  const { open, defaultOpen, onOpenChange, ...rest } = props
+export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root>[0] & MenuChoices) {
+  const choices = useChoices(() => props)
+  const { open, defaultOpen, onOpenChange, ${choiceKeys}, ...rest } = props
   const [current, change] = useControllableState<boolean>({
     prop: () => typeof open === 'function' ? open() : open,
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
@@ -301,7 +324,9 @@ export function DropdownMenu(props: Parameters<typeof DropdownMenuPrimitive.Root
   return (
     <RootMenu.Provider value={{ direction, close: () => change(false) }}>
       <Branches.Provider value={[]}>
-        <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
+        <Choices.Provider value={choices}>
+          <DropdownMenuPrimitive.Root data-slot='dropdown-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
+        </Choices.Provider>
       </Branches.Provider>
     </RootMenu.Provider>
   )
@@ -310,9 +335,7 @@ export const DropdownMenuRadio = DropdownMenuRadioGroup
 export function DropdownMenuRadioGroup(props: Parameters<typeof DropdownMenuPrimitive.RadioGroup>[0]) {
   return <DropdownMenuPrimitive.RadioGroup data-slot='dropdown-menu-radio-group' {...props} />
 }
-export function DropdownMenuGroup(props: Parameters<typeof DropdownMenuPrimitive.Group>[0]) {
-  return <DropdownMenuPrimitive.Group data-slot='dropdown-menu-group' {...props} />
-}
+${menuChoiceGroup('DropdownMenu', 'dropdown-menu')}
 ${menuPortal('DropdownMenu', 'dropdown-menu')}
 
 ${slottedControl('DropdownMenuTrigger', 'DropdownMenuPrimitive.Trigger', 'dropdown-menu-trigger')}
@@ -389,15 +412,7 @@ export function DropdownMenuShortcut(props: JSX.IntrinsicElements['span']) {
 
 ${submenuTrigger('DropdownMenu')}
 
-function SubSurface(props: SubContentProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return (
-    <DropdownMenuPrimitive.SubContent data-slot='dropdown-menu-sub-content'
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-dropdown-menu-sub-content', className)}
-      {...rest}
-    />
-  )
-}
+${menuChoiceSurface('DropdownMenu', 'dropdown-menu')}
 `,
       },
     ],
@@ -408,11 +423,11 @@ function SubSurface(props: SubContentProps) {
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['component-icons', 'separator', 'direction'],
+    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection'],
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
-        content: context => `import { createContext, onMount, useContext, type FictNode, type JSX } from 'fict'
+        content: context => `import { createContext, onDestroy, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { useId } from '@fictjs/id'
 import { useControllableState } from '@fictjs/radix-ui/internal'
@@ -421,11 +436,15 @@ import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(conte
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
+import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
+
+${menuChoices}
 
 ${renderTarget}
 
-export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0]) {
-  const { open, defaultOpen, onOpenChange, ...rest } = props
+export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[0] & MenuChoices) {
+  const choices = useChoices(() => props)
+  const { open, defaultOpen, onOpenChange, ${choiceKeys}, ...rest } = props
   const [current, change] = useControllableState<boolean>({
     prop: () => typeof open === 'function' ? open() : open,
     defaultProp: () => (typeof defaultOpen === 'function' ? defaultOpen() : defaultOpen) ?? false,
@@ -435,7 +454,9 @@ export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[
   return (
     <RootMenu.Provider value={{ direction, close: () => change(false) }}>
       <Branches.Provider value={[]}>
-        <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
+        <Choices.Provider value={choices}>
+          <ContextMenuPrimitive.Root data-slot='context-menu' {...rest} dir={direction()} open={current()} onOpenChange={change} />
+        </Choices.Provider>
       </Branches.Provider>
     </RootMenu.Provider>
   )
@@ -444,9 +465,7 @@ ${menuPortal('ContextMenu', 'context-menu')}
 export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
   return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' {...props} />
 }
-export function ContextMenuGroup(props: Parameters<typeof ContextMenuPrimitive.Group>[0]) {
-  return <ContextMenuPrimitive.Group data-slot='context-menu-group' {...props} />
-}
+${menuChoiceGroup('ContextMenu', 'context-menu')}
 export function ContextMenuRadioGroup(props: Parameters<typeof ContextMenuPrimitive.RadioGroup>[0]) {
   return <ContextMenuPrimitive.RadioGroup data-slot='context-menu-radio-group' {...props} />
 }
@@ -523,15 +542,7 @@ export function ContextMenuShortcut(props: JSX.IntrinsicElements['span']) {
 
 ${submenuTrigger('ContextMenu')}
 
-function SubSurface(props: SubContentProps) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return (
-    <ContextMenuPrimitive.SubContent data-slot='context-menu-sub-content'
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-context-menu-sub-content', className)}
-      {...rest}
-    />
-  )
-}
+${menuChoiceSurface('ContextMenu', 'context-menu')}
 `,
       },
     ],

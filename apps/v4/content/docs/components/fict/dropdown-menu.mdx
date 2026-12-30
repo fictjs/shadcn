@@ -39,7 +39,7 @@ npm install @fictjs/radix-ui @fictjs/id
 
 <Step>Add the supporting files.</Step>
 
-Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [separator](/docs/components/fict/separator), [direction](/docs/components/fict/direction).
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [separator](/docs/components/fict/separator), [direction](/docs/components/fict/direction), [aria-selection](/docs/components/fict/aria-selection).
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -142,3 +142,4 @@ export default function DropdownMenuExample() {
 - Menu items, checkboxes and radio items accept `closeOnClick` for pointer and keyboard selection. An explicit `closeOnSelect` takes precedence.
 - `DropdownMenuTrigger` and `DropdownMenuItem` accept `render`. Supply a button or a link and keep menu selection, focus handling and keyboard navigation on the same element.
 - `DropdownMenuItem` accepts `href` for a link and `onAction` for activation. Set `disabled` or `isDisabled` to block both. Calling `preventDefault()` in `onSelect` cancels the action, navigation and automatic dismissal.
+- Set `selectionMode="single"` or `"multiple"` on `DropdownMenu`, a group or submenu content. Give each item a unique string `id`. Use `selectedKeys` with `onSelectionChange` to preserve choices when groups remount. Multiple selections keep the menu open unless `closeOnSelect` is set.
