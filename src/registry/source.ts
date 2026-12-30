@@ -7,7 +7,7 @@ import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
 import { remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
-import { builtinBlocks, builtinComponents, builtinThemes } from './builtin'
+import { builtinBlocks, builtinComponents, builtinThemes, toRegistryMap } from './builtin'
 import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
 
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
@@ -145,10 +145,6 @@ function moduleSubtype(file = '') {
   if (/^(?:src\/lib|\{\{libDir\}\})\/hooks\//.test(file)) return 'hook' as const
   if (/^(?:src\/lib|\{\{libDir\}\})\//.test(file)) return 'lib' as const
   return undefined
-}
-
-function toRegistryMap(entries: RegistryEntry[]): Record<string, RegistryEntry> {
-  return Object.assign(Object.create(null), Object.fromEntries(entries.map(entry => [entry.name, entry])))
 }
 
 async function resolveRegistrySource(options: RegistrySourceOptions): Promise<string> {

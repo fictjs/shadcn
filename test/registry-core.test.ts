@@ -18,6 +18,14 @@ import { renderComponentFiles, renderRegistryEntryFiles } from '../src/registry/
 import type { RegistryEntry } from '../src/registry/types'
 
 describe('registry core helpers', () => {
+  it.each(['constructor', 'toString', '__proto__'])('rejects inherited names like %s', name => {
+    expect(getBuiltinComponent(name)).toBeNull()
+    expect(getBuiltinBlock(name)).toBeNull()
+    expect(getBuiltinTheme(name)).toBeNull()
+    expect(() => resolveBuiltinComponentGraph([name])).toThrow('Unknown registry component')
+    expect(() => resolveBuiltinBlockGraph([name])).toThrow('Unknown registry block')
+  })
+
   it('lists and resolves builtin components with dependency ordering', () => {
     const names = listBuiltinComponentNames()
     expect(names.length).toBeGreaterThan(0)

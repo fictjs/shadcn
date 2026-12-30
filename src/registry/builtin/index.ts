@@ -32,14 +32,10 @@ export const builtinComponents: RegistryEntry[] = [
   ...compositions,
 ]
 
-export const builtinRegistry: Record<string, RegistryEntry> = Object.fromEntries(
-  builtinComponents.map(entry => [entry.name, entry]),
-)
+export function toRegistryMap(entries: RegistryEntry[]): Record<string, RegistryEntry> {
+  return Object.assign(Object.create(null), Object.fromEntries(entries.map(entry => [entry.name, entry])))
+}
 
-export const builtinBlockRegistry: Record<string, RegistryEntry> = Object.fromEntries(
-  builtinBlocks.map(entry => [entry.name, entry]),
-)
-
-export const builtinThemeRegistry: Record<string, RegistryEntry> = Object.fromEntries(
-  builtinThemes.map(entry => [entry.name, entry]),
-)
+export const builtinRegistry = toRegistryMap(builtinComponents)
+export const builtinBlockRegistry = toRegistryMap(builtinBlocks)
+export const builtinThemeRegistry = toRegistryMap(builtinThemes)
