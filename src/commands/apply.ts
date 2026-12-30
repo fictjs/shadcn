@@ -13,6 +13,7 @@ import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from 
 import type { FictcnConfig } from '../core/types'
 import { getBuiltinComponent } from '../registry'
 import { renderRegistryEntryFiles } from '../registry/render'
+import { loadRegistryDataset } from '../registry/source'
 
 export interface ApplyOptions extends DesignOptions {
   cwd?: string
@@ -86,9 +87,21 @@ export async function runApply(options: ApplyOptions) {
     if (css !== content) writes.set(next.css, content)
   }
 
-  for (const [name, installed] of Object.entries(lock.components)) {
-    if (installed.source !== 'builtin') continue
-    const entry = getBuiltinComponent(name)
+  // Never follow an arbitrary URL from the lockfile. CSS-only changes do
+  // not need to contact the registry at all.
+  const entries = Object.entries(lock.components)
+  const templatesChanged = previous.style !== next.style ||
+    previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
+  const names = templatesChanged && previous.registry !== 'builtin'
+    ? entries.filter(([, entry]) => entry.source === previous.registry).map(([name]) => name)
+    : []
+  const remote = names.length
+    ? await loadRegistryDataset({ cwd: root, registry: previous.registry, names, requireFiles: true })
+    : null
+
+  for (const [name, installed] of entries) {
+    const entry = installed.source === 'builtin' ? getBuiltinComponent(name)
+      : installed.source === remote?.source ? remote.components[name] : null
     if (!entry || entry.example) continue
     for (const spec of entry.designDependencies?.(next.design ?? {}) ?? []) {
       const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec

@@ -1,6 +1,7 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { main } from '../src/cli/main'
@@ -96,6 +97,28 @@ describe('apply design settings', () => {
     expect(css.match(/@fictcn fonts:start/g)).toHaveLength(1)
     expect(css).not.toContain('@fontsource-variable/inter')
     expect(css).toContain('@fontsource-variable/playfair-display')
+  })
+
+  it('reapplies website templates with the installed source and refuses to replace local edits', async () => {
+    const cwd = await createProject()
+    const options = { cwd, skipInstall: true }
+    const registry = pathToFileURL(path.resolve('apps/v4/public/r/fict/index.json')).href
+    await write(cwd, config, JSON.stringify({ registry }))
+    await runInit(options)
+    await runAdd({ ...options, components: ['button', 'select'] })
+    const icons = 'src/lib/component-icons.ts'
+    const plan = { ...options, style: 'mira', iconLibrary: 'hugeicons', rtl: true } as const
+    const result = await runApply(plan)
+    expect(result.dependencies).toEqual(['@hugeicons/core-free-icons@1.2.1'])
+    expect(await read(cwd, button)).toContain('h-7')
+    expect(await read(cwd, icons)).toContain("from '@hugeicons/core-free-icons'")
+    expect(await read(cwd, 'src/components/ui/direction.tsx')).toContain("TextDirection = 'rtl'")
+    expect((await loadLock(cwd)).components.button.source).toBe(registry)
+    expect((await runDiff({ cwd })).changed).toEqual([])
+    await write(cwd, button, '// mine')
+    await expect(runApply({ ...options, style: 'nova' })).rejects.toThrow(button)
+    expect((await loadConfig(cwd)).style).toBe('mira')
+    expect(await read(cwd, button)).toBe('// mine')
   })
 
   it('rejects ambiguous or missing input before modifying a project', async () => {
