@@ -10,6 +10,7 @@ export default defineConfig([
       registry: 'packages/registry/src/index.ts',
       schema: 'packages/registry/src/schema.ts',
       preset: 'packages/styles/src/preset.ts',
+      icons: 'packages/icons/src/templates.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {

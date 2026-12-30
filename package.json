@@ -42,6 +42,10 @@
       "import": { "types": "./dist/preset.d.ts", "default": "./dist/preset.js" },
       "require": { "types": "./dist/preset.d.cts", "default": "./dist/preset.cjs" }
     },
+    "./icons": {
+      "import": { "types": "./dist/icons.d.ts", "default": "./dist/icons.js" },
+      "require": { "types": "./dist/icons.d.cts", "default": "./dist/icons.cjs" }
+    },
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },

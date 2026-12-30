@@ -39,6 +39,8 @@ function checkPackageTypes() {
     const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
+    import templates = require('@fictjs/shadcn/icons')
+    const tabler: templates.IconLibrary = templates.iconLibraries.tabler
     import presets = require('@fictjs/shadcn/preset')
     const code: string = presets.encodePreset(presets.DEFAULT_PRESET_CONFIG)
     import api = require('@fictjs/shadcn/registry')
@@ -84,6 +86,10 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { iconLibraries, getIconModuleSpecifier } from '@fictjs/shadcn/icons'
+    import type { IconLibraryName } from '@fictjs/shadcn-icons/templates'
+    const libraryName: IconLibraryName = 'lucide'
+    const iconModule = getIconModuleSpecifier(iconLibraries[libraryName].import)
     import { generateRandomConfig, type PresetConfig } from '@fictjs/shadcn/preset'
     const design: PresetConfig = generateRandomConfig()
     import { searchRegistryItems } from '@fictjs/shadcn/registry'
@@ -156,8 +162,11 @@ function checkPackageTypes() {
 
 async function prepareConsumer() {
   write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
-  for (const library of ['lucide', 'tabler', 'phosphor', 'remixicon', 'hugeicons']) {
-    const entry = '@fictjs/shadcn-icons/' + library
+  const icons = await import('@fictjs/shadcn/icons')
+  assert.deepEqual(icons.iconLibraries, require('@fictjs/shadcn-icons/templates').iconLibraries)
+  for (const { name: library, import: template } of Object.values(icons.iconLibraries)) {
+    const entry = require('@fictjs/shadcn/icons').getIconModuleSpecifier(template)
+    assert.equal(entry, '@fictjs/shadcn-icons/' + library)
     for (const mod of [require(entry), await import(entry)]) {
       const svg = renderToString(() => mod.CheckIcon({}))
       assert.ok(svg.includes('<path') && svg.includes('data-icon-library="' + library + '"'))
