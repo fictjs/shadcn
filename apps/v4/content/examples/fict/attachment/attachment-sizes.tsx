@@ -1,4 +1,11 @@
-import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from '@/components/ui/attachment'
+import {
+  Attachment,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from '@/components/ui/attachment'
+import { FileTextIcon } from '@/lib/example-icons'
 
 export default function AttachmentSizesExample() {
   const sizes = ['default', 'sm', 'xs'] as const
@@ -6,10 +13,14 @@ export default function AttachmentSizesExample() {
     <div class="grid w-full max-w-sm gap-3">
       {sizes.map(size => (
         <Attachment key={size} size={size}>
-          <AttachmentMedia>PDF</AttachmentMedia>
+          <AttachmentMedia>
+            <FileTextIcon />
+          </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>Report.pdf</AttachmentTitle>
-            <AttachmentDescription>{size} · 2.4 MB</AttachmentDescription>
+            <AttachmentTitle>
+              {size === 'default' ? 'Default' : size === 'sm' ? 'Small' : 'Extra small'} attachment
+            </AttachmentTitle>
+            <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
           </AttachmentContent>
         </Attachment>
       ))}
