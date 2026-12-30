@@ -1,5 +1,6 @@
 import { createContext, createEffect, onDestroy, onMount, untrack, useContext, type JSX } from 'fict'
-import { createSignal } from 'fict/advanced'
+import { createSignal, reactive } from 'fict/advanced'
+import { jsx } from 'fict/jsx-runtime'
 import { Slot } from '@fictjs/radix-ui'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -246,11 +247,14 @@ export function SidebarSeparator(props: Parameters<typeof Separator>[0]) {
   return <Separator data-slot="sidebar-separator" data-sidebar="separator" class={cn('mx-2 w-auto bg-sidebar-border', 'cn-sidebar-separator', className)} {...rest} />
 }
 
-export function SidebarGroupLabel(props: DivProps & RenderTarget & { asChild?: boolean }) {
-  const { class: classProp, className = classProp, asChild, render, ...rest } = props
+type LabelElement = keyof JSX.IntrinsicElements | ((props: Pick<DivProps, 'children' | 'class'>) => JSX.Element)
+
+export function SidebarGroupLabel(props: DivProps & RenderTarget & { asChild?: boolean; elementType?: LabelElement }) {
+  const { class: classProp, className = classProp, asChild, render, elementType, ...rest } = props
+  const target = render ?? (elementType && !asChild ? jsx(elementType, {}) : undefined)
   const classes = cn('flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0', 'cn-sidebar-group-label', className)
-  return asChild || render != null
-    ? <Slot.Root data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
+  return asChild || target != null
+    ? <Slot.Root data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest}>{renderChild(target, () => props.children)}</Slot.Root>
     : <div data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest} />
 }
 
@@ -365,16 +369,21 @@ export function SidebarLink(props: AnchorProps) {
 }
 
 type Tip = string | Parameters<typeof TooltipContent>[0]
-type MenuButtonProps = SlottedButton & {
+type MenuButtonProps = ((SlottedButton & { href?: never }) | (
+  AnchorProps & { href: string; asChild?: false; render?: never }
+)) & {
   variant?: 'default' | 'outline'
   size?: 'sm' | 'default' | 'lg'
   isActive?: boolean
   tooltip?: Tip
 }
 
+export function SidebarMenuButton(props: Extract<MenuButtonProps, { href: string }>): JSX.Element
+export function SidebarMenuButton(props: Extract<MenuButtonProps, { asChild?: false; href?: never; render?: never }>): JSX.Element
+export function SidebarMenuButton(props: MenuButtonProps): JSX.Element
 export function SidebarMenuButton(props: MenuButtonProps) {
   const context = useContext(SidebarContext)
-  const { asChild, render, class: classProp, className = classProp, variant, size = 'default', isActive = false, tooltip, ...rest } = props
+  const { asChild, render, href, class: classProp, className = classProp, variant, size = 'default', isActive = false, tooltip, ...rest } = props
   const classes = cn(
     'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pe-8 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
     'cn-sidebar-menu-button',
@@ -384,7 +393,12 @@ export function SidebarMenuButton(props: MenuButtonProps) {
   )
   const slotted = rest as SlotProps
   const button = rest as ButtonProps
-  const custom = asChild || render != null
+  // A slot needs a vnode so it can supply children. Bind the attributes
+  // independently so a URL change keeps the same focused link.
+  const target = untrack(() => props.href !== undefined)
+    ? jsx('a', { href: reactive(() => props.href), 'aria-current': reactive(() => props.isActive ? 'page' : undefined) })
+    : render
+  const custom = asChild || target != null
   const attributes = {
     'data-slot': 'sidebar-menu-button',
     'data-sidebar': 'menu-button',
@@ -400,7 +414,7 @@ export function SidebarMenuButton(props: MenuButtonProps) {
   }
   const settings = typeof tooltip === 'string' ? { children: tooltip } : tooltip ?? {}
   if (!tooltip || !context) {
-    if (custom) return <Slot.Root {...attributes} {...slotted}>{renderChild(render, () => props.children)}</Slot.Root>
+    if (custom) return <Slot.Root {...attributes} {...slotted}>{renderChild(target, () => props.children)}</Slot.Root>
     return <button type="button" {...attributes} {...button} />
   }
   // Let the trigger own the host. Passing a native spread through a second
@@ -408,7 +422,7 @@ export function SidebarMenuButton(props: MenuButtonProps) {
   return (
     <Tooltip open={isOpen} onOpenChange={change}>
       <TooltipTrigger asChild={custom} type={custom ? undefined : 'button'} {...attributes} {...button}>
-        {renderChild(render, () => props.children)}
+        {renderChild(target, () => props.children)}
       </TooltipTrigger>
       <TooltipContent side="right" align="center" {...settings} />
     </Tooltip>
