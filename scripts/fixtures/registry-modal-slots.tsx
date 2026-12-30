@@ -1,6 +1,6 @@
 import { createRef, onCleanup } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { Dialog, DialogContent, DialogDescription, DialogPortal, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogPortal, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -50,6 +50,7 @@ export default function ModalSlots() {
                 <DialogDescription>Default container</DialogDescription>
               </DialogContent>
             </Dialog>
+            <DialogFooter showCloseButton closeLabel="Finish" />
           </DialogContent>
         </DialogPortal>
       </Dialog>

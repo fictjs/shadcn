@@ -57,6 +57,7 @@ export const overlayComponentRegistry: RegistryEntry[] = [
 import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
+import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
@@ -95,7 +96,9 @@ function DialogSurface(props: DialogContentProps) {
         {ref && <ContentRef target={ref} />}
         {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
         {asChild ? jsx(Slot.Slottable, { children }) : children}
-        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-dialog-close')}>
+        {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close'
+          data-variant='ghost' data-size='icon-sm'
+          class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-dialog-close')}>
           <XIcon class='size-4' />
         </DialogPrimitive.Close>}
       </DialogPrimitive.Content>
@@ -113,7 +116,10 @@ export function DialogFooter(props: JSX.IntrinsicElements['div'] & { showCloseBu
   return (
     <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', 'cn-dialog-footer', className)} {...rest}>
       {children}
-      {showCloseButton && <DialogPrimitive.Close class='rounded-md border px-3 py-2 text-sm'>{closeLabel}</DialogPrimitive.Close>}
+      {showCloseButton && (
+        <DialogPrimitive.Close data-slot='dialog-close' data-variant='outline' data-size='default'
+          class={buttonVariants({ variant: 'outline' })}>{closeLabel}</DialogPrimitive.Close>
+      )}
     </div>
   )
 }
@@ -376,7 +382,7 @@ function HoverCardSurface(props: HoverCardContentProps) {
     type: 'ui-component',
     description: 'Drawer-style sheet based on dialog primitives',
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
-    registryDependencies: ['component-icons', 'dialog'],
+    registryDependencies: ['component-icons', 'button'],
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
@@ -384,6 +390,7 @@ function HoverCardSurface(props: HoverCardContentProps) {
 import { createSignal } from 'fict/advanced'
 import { jsx } from 'fict/jsx-runtime'
 import { Dialog as DialogPrimitive, Slot } from '@fictjs/radix-ui'
+import { buttonVariants } from '${context.uiImport('button')}'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -435,7 +442,9 @@ function SheetSurface(props: SheetContentProps) {
         {/* Slottable reads the child vnode before Fict evaluates lazy JSX props. */}
         {asChild ? jsx(Slot.Slottable, { children }) : children}
         {showCloseButton && (
-          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2', 'cn-sheet-close')}>
+          <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close'
+            data-variant='ghost' data-size='icon-sm'
+            class={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute end-4 top-4', 'cn-sheet-close')}>
             <XIcon class='size-4' />
           </DialogPrimitive.Close>
         )}
