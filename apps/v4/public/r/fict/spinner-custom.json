@@ -5,12 +5,12 @@
   "description": "Animated spinner indicator with size variants example for Fict",
   "dependencies": [],
   "registryDependencies": [
-    "spinner"
+    "example-icons"
   ],
   "files": [
     {
       "path": "src/examples/spinner-custom.tsx",
-      "content": "import { Spinner } from '@/components/ui/spinner'\n\nexport default function SpinnerCustomExample() { return <Spinner aria-label=\"Loading\" /> }\n",
+      "content": "import { LoaderIcon } from '@/lib/example-icons'\n\nexport default function SpinnerCustomExample() {\n  return (\n    <div class=\"flex items-center gap-4\">\n      <LoaderIcon role=\"status\" aria-label=\"Loading\" class=\"size-4 animate-spin\" />\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/spinner-custom.tsx"
     }

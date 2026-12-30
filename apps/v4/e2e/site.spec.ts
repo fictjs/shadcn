@@ -4478,7 +4478,7 @@ test.describe("Fict shadcn website", () => {
       ["spinner-size", 'size="sm"', 'size="lg"', 'class="size-8"'],
       ["spinner-button", "Loading...", "Please wait", "Processing"],
       ["spinner-badge", '<Badge variant="secondary">', '<Badge variant="outline">'],
-      ["spinner-input-group", "<textarea", "Validating..."],
+      ["spinner-input-group", "<InputGroupTextarea", "<ArrowUpIcon />", "Validating..."],
       ["spinner-empty", "Do not refresh the page."],
       ["spinner-rtl", "$state<keyof typeof translations>", "מעבד תשלום..."],
     ] as const

@@ -5,13 +5,14 @@
   "description": "Animated spinner indicator with size variants example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "component-icons",
     "input-group",
     "spinner"
   ],
   "files": [
     {
       "path": "src/examples/spinner-input-group.tsx",
-      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Spinner } from '@/components/ui/spinner'\n\nexport default function SpinnerInputGroupExample() { return <div class=\"grid w-80 gap-3\"><InputGroup><InputGroupInput placeholder=\"Send a message...\" disabled /><InputGroupAddon><Spinner /></InputGroupAddon></InputGroup><InputGroup class=\"items-end\"><textarea class=\"min-h-20 flex-1 resize-none bg-transparent p-3\" placeholder=\"Send a message...\" disabled /><InputGroupAddon><Spinner />Validating...</InputGroupAddon></InputGroup></div> }\n",
+      "content": "import {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n  InputGroupTextarea,\n} from '@/components/ui/input-group'\nimport { Spinner } from '@/components/ui/spinner'\nimport { ArrowUpIcon } from '@/lib/component-icons'\n\nexport default function SpinnerInputGroupExample() {\n  return (\n    <div class=\"grid w-full max-w-md gap-4\">\n      <InputGroup>\n        <InputGroupInput placeholder=\"Send a message...\" disabled />\n        <InputGroupAddon align=\"inline-end\">\n          <Spinner />\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupTextarea placeholder=\"Send a message...\" disabled />\n        <InputGroupAddon align=\"block-end\">\n          <Spinner />\n          Validating...\n          <InputGroupButton variant=\"default\" size=\"icon-sm\" class=\"ms-auto\" aria-label=\"Send\" disabled>\n            <ArrowUpIcon />\n          </InputGroupButton>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/spinner-input-group.tsx"
     }
