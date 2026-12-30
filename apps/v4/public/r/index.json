@@ -11,7 +11,7 @@
   {"name":"bubble","type":"registry:ui","version":"0.7.0","description":"Message bubbles with alignment, reactions and slotted interactive content","manifest":"fict/bubble.json"},
   {"name":"button","type":"registry:ui","version":"0.7.0","description":"Accessible button with variants","manifest":"fict/button.json"},
   {"name":"button-group","type":"registry:ui","version":"0.7.0","description":"Button grouping container with orientation support","manifest":"fict/button-group.json"},
-  {"name":"calendar","type":"registry:ui","version":"0.7.0","description":"Localized date grid with single, multiple and range selection","registryDependencies":["component-icons","button"],"manifest":"fict/calendar.json"},
+  {"name":"calendar","type":"registry:ui","version":"0.7.0","description":"Localized date grid with single, multiple and range selection","registryDependencies":["component-icons","button","direction"],"manifest":"fict/calendar.json"},
   {"name":"card","type":"registry:ui","version":"0.7.0","description":"Card layout primitives","manifest":"fict/card.json"},
   {"name":"carousel","type":"registry:ui","version":"0.7.0","description":"Draggable carousel with responsive slides, external controls and autoplay","registryDependencies":["component-icons","direction"],"manifest":"fict/carousel.json"},
   {"name":"chart","type":"registry:ui","version":"0.7.0","description":"Themed SVG charts with accessible legends, series and tooltips","manifest":"fict/chart.json"},

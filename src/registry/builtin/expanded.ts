@@ -585,8 +585,8 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     content: buttonGroupTemplate,
   }),
   componentSource('calendar', 'Localized date grid with single, multiple and range selection', calendarSource, {
-    dependencies: ['@internationalized/date@3.12.3'],
-    registryDependencies: ['component-icons', 'button'],
+    dependencies: ['@internationalized/date@3.12.3', '@fictjs/radix-ui'],
+    registryDependencies: ['component-icons', 'button', 'direction'],
     files: [sourceFile('{{libDir}}/primitives/calendar.ts', calendarPrimitive)],
   }),
   componentSource('carousel', 'Draggable carousel with responsive slides, external controls and autoplay', carouselSource, {

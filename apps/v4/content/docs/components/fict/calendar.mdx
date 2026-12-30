@@ -34,12 +34,12 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 <Step>Install the runtime dependencies.</Step>
 
 ```bash
-npm install @internationalized/date@3.12.3
+npm install @internationalized/date@3.12.3 @fictjs/radix-ui
 ```
 
 <Step>Add the supporting files.</Step>
 
-Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [button](/docs/components/fict/button).
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons), [button](/docs/components/fict/button), [direction](/docs/components/fict/direction).
 
 <Step>Copy the Fict shadcn component into your project.</Step>
 
@@ -136,3 +136,4 @@ export default function CalendarExample() {
 - Use `weeksInMonth={6}` for a stable grid or request a smaller minimum. The grid always shows the entire month. `fixedWeeks` takes precedence. `headerFormat` accepts `Intl.DateTimeFormat` options and applies month and year styles to dropdowns.
 - `renderCell` receives the local `date`, `formattedDate`, `defaultChildren`, selection and availability flags. Use `isOutsideMonth` to omit prices on adjacent days. Increase `[--cell-size:3rem]` for a second line.
 - Set `focusedValue` and `onFocusChange` to move the keyboard cursor independently of selection. `defaultFocusedValue` sets its initial day. A controlled `month` still determines which months are visible.
+- `I18nProvider` supplies the locale for month names, weekdays and calendar arithmetic. Set `locale` or `dir` on an individual calendar to override its provider.

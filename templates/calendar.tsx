@@ -1,5 +1,6 @@
 import { createContext, createEffect, createMemo, mergeProps, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
+import { Direction } from '@fictjs/radix-ui'
 import {
   addDays, asSelection, calendarSystem, dateKey, dayState, firstSelected, matchesDate, sameDay,
   selectDay, toLocalDate, type CalendarDateRange, type CalendarSelection, type DateLike,
@@ -8,6 +9,7 @@ import {
 
 import { buttonVariants, type ButtonProps as CalendarButtonProps } from '@/components/ui/button'
 import { CalendarChevronDownIcon, CalendarChevronLeftIcon, CalendarChevronRightIcon } from '@/lib/component-icons'
+import { useLocale } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
 export type { CalendarDateRange, CalendarSelection, DateMatcher }
@@ -131,8 +133,8 @@ function read<T>(value: MaybeAccessor<T>): T {
   return typeof value === 'function' ? (value as () => T)() : value
 }
 
-function createCalendarScope(props: CalendarProps) {
-  const locale = () => read(props.locale) ?? 'en-US'
+function createCalendarScope(props: CalendarProps, inherited: ReturnType<typeof useLocale>) {
+  const locale = () => read(props.locale) ?? inherited.locale
   const count = () => Math.max(1, Math.min(12, Math.trunc(props.numberOfMonths ?? 1) || 1))
   const today = () => toLocalDate(props.today) ?? toLocalDate(new Date())!
   const internalSelection = createSignal<CalendarSelection>(asSelection(props.defaultSelected ?? props.defaultValue))
@@ -314,12 +316,14 @@ export function RangeCalendar(props: RangeCalendarProps) {
 }
 
 export function Calendar(props: CalendarProps) {
-  const context = untrack(() => createCalendarScope(props))
+  const inherited = useLocale()
+  const direction = useContext(Direction.DirectionContext)
+  const context = untrack(() => createCalendarScope(props, inherited))
   // Keep the DOM spread independent of cursor changes. Reading focusedValue
   // while collecting rest would recreate every grid row on pointer focus.
   const dom = mergeProps(props, { focusedValue: null })
   const {
-    class: classProp, className = classProp, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
+    class: classProp, className = classProp, dir, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
     onMonthChange, focusedValue, defaultFocusedValue, onFocusChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, isDateUnavailable, allowsNonContiguousRanges, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, renderCell, formatters,
@@ -341,7 +345,7 @@ export function Calendar(props: CalendarProps) {
 
   return (
     <CalendarContext.Provider value={context}>
-      <div data-slot="calendar" ref={attach} class={cn('group/calendar w-fit bg-background [--cell-size:2.25rem]', 'cn-calendar rounded-lg border p-3', classNames?.root, className)} {...rest}>
+      <div data-slot="calendar" dir={dir ?? direction} ref={attach} class={cn('group/calendar w-fit bg-background [--cell-size:2.25rem]', 'cn-calendar rounded-lg border p-3', classNames?.root, className)} {...rest}>
         {children ?? (
           <div data-slot="calendar-months" class={cn('flex flex-col gap-5 md:flex-row', classNames?.months)}>
             {Array.from({ length: context.count() }, (_, monthOffset) => (
