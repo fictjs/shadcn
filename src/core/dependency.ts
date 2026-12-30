@@ -1,6 +1,6 @@
 export { assertPackageSpec } from '../../packages/registry/src/dependency'
 
-function packageName(spec: string) {
+export function packageName(spec: string) {
   const version = spec.indexOf('@', 1)
   return version < 0 ? spec : spec.slice(0, version)
 }

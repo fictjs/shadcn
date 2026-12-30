@@ -16,7 +16,8 @@ import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/
 import type { FictcnConfig } from '../core/types'
 import { isItemAddress, itemAddress, publicRegistry } from './addresses'
 import { fetchNamespace, loadNamespacedEntries, namespaceEnvironment } from './namespaces'
-import { assertPackageSpec } from '../core/dependency'
+import { transformIcons } from '../core/icon-transform'
+import { assertPackageSpec, packageName } from '../core/dependency'
 import { resolvePathWithinRoot } from '../core/io'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
@@ -667,6 +668,12 @@ async function normalizeRemoteEntry(
   if (options.requireFiles) [...dependencies, ...devDependencies].forEach(assertPackageSpec)
 
   let designDependencies: RegistryEntry['designDependencies']
+  if (files.some(file => file.iconPlaceholders)) {
+    designDependencies = design => [
+      '@fictjs/shadcn-icons',
+      ...design.iconLibrary === 'hugeicons' ? ['@hugeicons/core-free-icons@1.2.1'] : [],
+    ].filter(spec => !dependencies.some(dep => packageName(dep) === packageName(spec)))
+  }
   // A JSON manifest contains the rendered default glyphs. Only restore the
   // selector for an exact copy, never for a third-party library by name alone.
   if (name === componentIcons.name && entry.type === 'registry:lib' && files.length === 1 &&
@@ -762,6 +769,20 @@ async function normalizeRemoteFile(
   const content =
     typeof file.content === 'string' ? file.content : await readRemoteRegistryFile(sourcePath, registryUrl, useCache)
 
+  // Only opt in through the dedicated placeholder import. An application
+  // component with the same local name should never be silently replaced.
+  if (/\.[jt]sx$/.test(targetPath) && content.includes('IconPlaceholder')) {
+    const lucide = transformIcons(content, { iconLibrary: 'lucide', file: targetPath, dedicatedImport: true })
+    if (lucide !== content) return {
+      path: targetPath, registryType, iconPlaceholders: true,
+      ...(file.target !== undefined && { explicitTarget: true as const }),
+      content: context => {
+        const iconLibrary = context.config.design?.iconLibrary ?? 'lucide'
+        const rendered = iconLibrary === 'lucide' ? lucide : transformIcons(content, { iconLibrary, file: targetPath, dedicatedImport: true })
+        return remapRegistryImports(rendered, context, targetPath)
+      },
+    }
+  }
   return {
     path: targetPath,
     registryType,

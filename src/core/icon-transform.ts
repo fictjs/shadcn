@@ -6,13 +6,15 @@ import { parseSource, walk, editSource, type Edit } from '../../packages/registr
 const glyphs = Object.entries({ ...names, ...catalog })
 
 /** Resolve static registry placeholders to the same named Fict glyphs as the installer. */
-export function transformIcons(source: string, { iconLibrary, file = 'source.tsx' }: {
+export function transformIcons(source: string, { iconLibrary, file = 'source.tsx', dedicatedImport }: {
   iconLibrary: IconLibraryName
   file?: string
+  dedicatedImport?: boolean
 }): string {
   if (!source.includes('IconPlaceholder') || !Object.hasOwn(iconLibraries, iconLibrary)) return source
   const { program } = parseSource(source, file)
   const imported = program.body.find(node => node.type === 'ImportDeclaration' &&
+    (!dedicatedImport || node.source.value.endsWith('/icon-placeholder')) &&
     node.specifiers.some(spec => spec.type === 'ImportSpecifier' && spec.imported.type === 'Identifier' &&
       spec.imported.name === 'IconPlaceholder'))
   if (imported?.type !== 'ImportDeclaration' || imported.specifiers.length !== 1) return source

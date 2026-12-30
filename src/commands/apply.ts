@@ -89,12 +89,12 @@ export async function runApply(options: ApplyOptions) {
   const destinations = await registryDestinations(previous, lock, { root })
   const inline = (config: FictcnConfig) => config.cssVariables === false ? inlinePalette(config.design) : null
   const colorsChanged = !isDeepStrictEqual(inline(previous), inline(next))
+  const sourcesChanged = colorsChanged || (previous.design?.iconLibrary ?? 'lucide') !== (next.design?.iconLibrary ?? 'lucide')
   const entries = [
     ...Object.entries(lock.components).map(([name, installed]) => ({ name, installed, kind: 'components' as const })),
-    ...colorsChanged ? Object.entries(lock.blocks).map(([name, installed]) => ({ name, installed, kind: 'blocks' as const })) : [],
+    ...sourcesChanged ? Object.entries(lock.blocks).map(([name, installed]) => ({ name, installed, kind: 'blocks' as const })) : [],
   ]
-  const templatesChanged = colorsChanged || previous.style !== next.style ||
-    previous.design?.rtl !== next.design?.rtl || previous.design?.iconLibrary !== next.design?.iconLibrary
+  const templatesChanged = sourcesChanged || previous.style !== next.style || previous.design?.rtl !== next.design?.rtl
   const names = templatesChanged ? entries.flatMap(({ name, installed: { source } }) => {
     if (source === 'builtin' && !name.startsWith('@')) return []
     if (previous.registryItems?.[name] === source) return [name]
@@ -113,7 +113,7 @@ export async function runApply(options: ApplyOptions) {
     const entry = installed.source === 'builtin'
       ? kind === 'blocks' ? getBuiltinBlock(plain) : getBuiltinComponent(plain) ?? (colorsChanged ? getBuiltinExample(plain) : null)
       : names.includes(name) ? remote?.[kind][name] : null
-    if (!entry || (entry.example && !colorsChanged)) continue
+    if (!entry || (entry.example && !sourcesChanged)) continue
     const targetEntry = themed?.[kind][name] && name.startsWith('@') ? themed[kind][name] : entry
     for (const spec of entry.designDependencies?.(next.design ?? {}) ?? []) {
       const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec

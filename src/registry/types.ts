@@ -18,6 +18,7 @@ export interface RegistryTemplateFile {
   path: string
   registryType?: RegistryItemType
   explicitTarget?: true
+  iconPlaceholders?: true
   content: (context: TemplateContext) => string
 }
 
