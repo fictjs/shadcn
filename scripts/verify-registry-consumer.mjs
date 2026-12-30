@@ -98,6 +98,9 @@ function checkPackageTypes() {
     import charts = require('@fictjs/shadcn-charts')
     import calendar = require('@fictjs/shadcn-primitives/calendar')
     calendar.calendarSystem().days(new Date())
+    import motion = require('@fictjs/shadcn-primitives/message-animations')
+    const preset: motion.MessageAnimationPreset = motion.MESSAGE_ANIMATIONS['slide-up']
+    motion.animateMessage(null, preset.id)
     import carousel = require('@fictjs/shadcn-primitives/carousel')
     charts.buildPlot({ type: 'bar', data: [] })
     carousel.createCarouselController().next()
@@ -174,6 +177,9 @@ function checkPackageTypes() {
     import { createToaster } from '@fictjs/shadcn-primitives/toast'
     const notice: string = createToaster().success('Done')
     import { createCombobox } from '@fictjs/shadcn-primitives/combobox'
+    import { animateMessage, type MessageAnimationId } from '@fictjs/shadcn-primitives/message-animations'
+    const animation: MessageAnimationId = 'blur-fade'
+    animateMessage(null, animation)
     import { MessageScroller } from '@fictjs/shadcn-primitives/message-scroller'
     import { Questionnaire } from '@fictjs/shadcn-primitives/questionnaire'
     const parts = [QRCode, FlexRender, useTable, ChartPlot, createCombobox, MessageScroller, Questionnaire]

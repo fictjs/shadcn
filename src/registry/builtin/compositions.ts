@@ -27,6 +27,7 @@ import highlighterSource from '../../../templates/highlighter.ts?raw'
 import questionnaireSource from '../../../templates/questionnaire.tsx?raw'
 import questionnairePrimitive from '../../../packages/primitives/src/questionnaire.tsx?raw'
 import messageScrollerSource from '../../../templates/message-scroller.tsx?raw'
+import messageAnimations from '../../../packages/primitives/src/message-animations.ts?raw'
 import scrollerPrimitive from '../../../packages/primitives/src/message-scroller.tsx?raw'
 import traceSource from '../../../templates/trace.tsx?raw'
 import markerSource from '../../../templates/marker.tsx?raw'
@@ -103,7 +104,10 @@ export const compositions = [
   }),
   componentSource('message-scroller', 'Anchored transcript with history preservation and optional automatic following', messageScrollerSource, {
     registryDependencies: ['component-icons', 'button', 'render-element'],
-    files: [sourceFile('{{libDir}}/primitives/message-scroller.tsx', scrollerPrimitive)],
+    files: [
+      sourceFile('{{libDir}}/primitives/message-scroller.tsx', scrollerPrimitive),
+      sourceFile('{{libDir}}/primitives/message-animations.ts', messageAnimations),
+    ],
   }),
   componentSource('questionnaire', 'Step-by-step form with shortcuts, freeform answers, skip and validation', questionnaireSource, {
     dependencies: ['@fictjs/id'],

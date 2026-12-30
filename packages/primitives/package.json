@@ -13,6 +13,10 @@
   "publishConfig": { "access": "public" },
   "files": ["dist"],
   "exports": {
+    "./message-animations": {
+      "import": { "types": "./dist/message-animations.d.ts", "default": "./dist/message-animations.js" },
+      "require": { "types": "./dist/message-animations.d.cts", "default": "./dist/message-animations.cjs" }
+    },
     "./message-scroller": {
       "import": { "types": "./dist/message-scroller.d.ts", "default": "./dist/message-scroller.js" },
       "require": { "types": "./dist/message-scroller.d.cts", "default": "./dist/message-scroller.cjs" }

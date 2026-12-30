@@ -3,6 +3,9 @@ import { buttonVariants } from '@/components/ui/button'
 import { ArrowDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
+export { animateMessage, MESSAGE_ANIMATIONS } from '@fictjs/shadcn-primitives/message-animations'
+export type { MessageAnimationId, MessageAnimationPreset } from '@fictjs/shadcn-primitives/message-animations'
+
 export {
   useMessageScroller,
   useMessageScrollerScrollable,

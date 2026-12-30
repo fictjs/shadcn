@@ -24,6 +24,18 @@ queued and return false. Read the properties of `useMessageScrollerScrollable()`
 and `useMessageScrollerVisibility()` inside bindings to subscribe to edge and
 visibility changes. Each provider owns its listeners and observers.
 
+### Message animations
+
+The `@fictjs/shadcn-primitives/message-animations` entry exports
+`MESSAGE_ANIMATIONS`, `MessageAnimationId`, `MessageAnimationPreset` and
+`animateMessage`. The installed `message-scroller` re-exports the same API.
+Apply `animateMessage(element, 'spring-bounce')` to an inner element from
+a mount ref. Keep the measured item outside the animation. The seven presets
+use the Web Animations API, including sampled spring curves for Pop and
+Spring Bounce. Use the third argument `'exit'` to play the outgoing transition
+before removing content. The result is a native `Animation` or `undefined`
+when the target is missing, motion is reduced or playback is unsupported.
+
 ## Questionnaire
 
 Import `Questionnaire` from `@fictjs/shadcn-primitives/questionnaire` and render
