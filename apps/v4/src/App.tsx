@@ -74,10 +74,6 @@ interface ExampleRootColumn {
 }
 
 const colorPalettes = buildColorPalettes()
-const defaultThemeSwatches = ["#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1"]
-const themeSwatchLookup = buildThemeSwatchLookup()
-const routeThemeStyleLookup = buildRouteThemeStyleLookup()
-const hiddenThemeNames = new Set(["slate", "stone", "gray", "zinc"])
 const examplesRootColumns: ExampleRootColumn[] = [
   {
     entries: ["field-demo"],
@@ -214,27 +210,6 @@ const createTemplateOptions: CreateOption[] = [
   { name: "start", title: "Starter", description: "Minimal baseline with fewer assumptions up front." },
 ]
 
-const createVisibleThemes: ThemeEntry[] = [
-  { name: "amber", title: "Amber" },
-  { name: "blue", title: "Blue" },
-  { name: "cyan", title: "Cyan" },
-  { name: "emerald", title: "Emerald" },
-  { name: "fuchsia", title: "Fuchsia" },
-  { name: "green", title: "Green" },
-  { name: "indigo", title: "Indigo" },
-  { name: "lime", title: "Lime" },
-  { name: "neutral", title: "Neutral" },
-  { name: "orange", title: "Orange" },
-  { name: "pink", title: "Pink" },
-  { name: "purple", title: "Purple" },
-  { name: "red", title: "Red" },
-  { name: "rose", title: "Rose" },
-  { name: "sky", title: "Sky" },
-  { name: "teal", title: "Teal" },
-  { name: "violet", title: "Violet" },
-  { name: "yellow", title: "Yellow" },
-]
-
 const colorModeStorageKey = "shadcn-v4-color-mode"
 const colorModeEventName = "shadcn-v4-color-mode-change"
 const routeThemeStorageKey = "shadcn-v4-active-theme"
@@ -315,10 +290,6 @@ function toggleDocumentColorMode(): "light" | "dark" {
   return nextMode
 }
 
-function getVisibleThemes(themes: ThemeEntry[]): ThemeEntry[] {
-  return themes.filter((theme) => !hiddenThemeNames.has(theme.name))
-}
-
 function resolveStoredRouteTheme(themes: ThemeEntry[]): string | null {
   if (typeof window === "undefined") {
     return null
@@ -329,33 +300,7 @@ function resolveStoredRouteTheme(themes: ThemeEntry[]): string | null {
     return null
   }
 
-  return getVisibleThemes(themes).some((theme) => theme.name === storedTheme) ? storedTheme : null
-}
-
-function buildRouteThemeStyleValue(swatches: string[]): string {
-  const accentStrong = swatches[0] || defaultThemeSwatches[0]
-  const accent = swatches[1] || accentStrong
-  const accentSoft = swatches[2] || accent
-  const accentMuted = swatches[3] || accentSoft
-  const muted = swatches[4] || defaultThemeSwatches[4]
-
-  return [
-    `--route-theme-accent-strong:${accentStrong}`,
-    `--route-theme-accent:${accent}`,
-    `--route-theme-accent-soft:${accentSoft}`,
-    `--route-theme-accent-muted:${accentMuted}`,
-    `--route-theme-muted:${muted}`,
-    `--theme-accent-strong:${accentStrong}`,
-    `--theme-accent:${accent}`,
-    `--theme-accent-soft:${accentSoft}`,
-    `--theme-accent-muted:${accentMuted}`,
-    `--theme-muted:${muted}`,
-    `--primary:${accent}`,
-    `--primary-foreground:#ffffff`,
-    `--ring:${accent}`,
-    `--accent:${accentSoft}`,
-    `--accent-foreground:${accentStrong}`,
-  ].join("; ")
+  return themes.some((theme) => theme.name === storedTheme) ? storedTheme : null
 }
 
 function resolveStoredLayout(): SiteLayoutMode | null {
@@ -395,9 +340,7 @@ function toggleDocumentLayout(): SiteLayoutMode {
 }
 
 function resolveInitialActiveTheme(themes: ThemeEntry[], storedTheme: string | null | undefined): string {
-  const visibleThemeNames = themes
-    .filter((theme) => !hiddenThemeNames.has(theme.name))
-    .map((theme) => theme.name)
+  const visibleThemeNames = themes.map((theme) => theme.name)
 
   if (storedTheme && visibleThemeNames.includes(storedTheme)) {
     return storedTheme
@@ -1318,7 +1261,6 @@ function CreatePage() {
 }
 
 function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThemeChange: (themeName: string) => void }) {
-  const routeThemeStyle = routeThemeStyleLookup[props.activeThemeName] ?? ""
 
   return (
     <section class="stack-gap">
@@ -1354,7 +1296,7 @@ function HomePage(props: { route: ResolvedRoute; activeThemeName: string; onThem
         <ThemeSelectorControl themes={props.route.themes} activeThemeName={props.activeThemeName} onThemeSelect={props.onThemeChange} />
       </div>
 
-      <div class="home-preview-shell section-soft route-theme-container" data-theme-name={props.activeThemeName} style={routeThemeStyle}>
+      <div class="home-preview-shell section-soft route-theme-container" data-theme-name={props.activeThemeName}>
         <div class="container home-preview-container">
           <section class="home-mobile-preview">
             <figure class="example-preview-card home-mobile-preview-card">
@@ -2937,7 +2879,7 @@ function ThemeSelectorControl(props: { themes: ThemeEntry[]; activeThemeName: st
         groupLabel="Theme"
         shellClass="theme-selector-field"
         triggerClass="theme-selector-trigger"
-        options={createVisibleThemes.map((theme) => ({ value: theme.name, label: theme.title }))}
+        options={props.themes.map((theme) => ({ value: theme.name, label: theme.title }))}
         onSelect={(themeName: string) => props.onThemeSelect(themeName)}
       />
       <ThemeCodeControl
@@ -2952,6 +2894,7 @@ function ThemeSelectorControl(props: { themes: ThemeEntry[]; activeThemeName: st
 function ThemeCodeControl(props: { themeName: string; triggerClass: string; iconOnly?: boolean }) {
   let isOpen = $state(false)
   let activeFormat = $state<ThemeCodeFormat>("v4-oklch")
+  let selectedTheme = $state(props.themeName)
 
   const closeDialog = () => {
     const trigger = typeof document === "undefined"
@@ -2975,6 +2918,7 @@ function ThemeCodeControl(props: { themeName: string; triggerClass: string; icon
         data-theme-code-trigger
         data-theme-name={props.themeName}
         onClick$={() => {
+          selectedTheme = document.body.dataset.activeTheme || props.themeName
           activeFormat = "v4-oklch"
           isOpen = true
           if (typeof document !== "undefined") {
@@ -3020,7 +2964,7 @@ function ThemeCodeControl(props: { themeName: string; triggerClass: string; icon
             </button>
 
             <header class="theme-code-header">
-              <h2 id="theme-code-title">{props.themeName === "default" ? "Neutral" : props.themeName}</h2>
+              <h2 id="theme-code-title">{selectedTheme === "default" ? "Neutral" : selectedTheme}</h2>
               <p id="theme-code-description">Copy and paste the following code into your CSS file.</p>
             </header>
 
@@ -3071,11 +3015,8 @@ function ThemeCodeControl(props: { themeName: string; triggerClass: string; icon
                   class="theme-code-copy"
                   aria-label="Copy"
                   onClick$={(event: MouseEvent) => {
-                    const target = event.currentTarget
-                    if (!(target instanceof HTMLButtonElement)) {
-                      return
-                    }
-
+                    const target = event.target instanceof Element ? event.target.closest(".theme-code-copy") : null
+                    if (!(target instanceof HTMLButtonElement)) return
                     const code = target.parentElement?.querySelector("code")?.textContent
                     if (code) {
                       writeClipboardText(code, target)
@@ -3085,7 +3026,7 @@ function ThemeCodeControl(props: { themeName: string; triggerClass: string; icon
                   <CopyIcon class="copy-icon-idle" />
                   <CheckIcon class="copy-icon-done" />
                 </button>
-                <ThemeCodeSource themeName={props.themeName} format={activeFormat} />
+                <ThemeCodeSource themeName={selectedTheme} format={activeFormat} />
               </div>
             </figure>
           </section>
@@ -7085,7 +7026,6 @@ function ComponentsPage(props: { components: string[] }) {
 function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; onThemeChange: (themeName: string) => void }) {
   const routeSnapshot = untrack(() => props.route)
   const activeShowcase = routeSnapshot.activeExample
-  const routeThemeStyle = routeThemeStyleLookup[props.activeThemeName] ?? ""
   let query = $state("")
   const exampleLinks = untrack(() => docExampleLinks(props.route))
   const exampleNames = Object.keys(exampleLinks).sort()
@@ -7152,7 +7092,7 @@ function ExamplesPage(props: { route: ResolvedRoute; activeThemeName: string; on
       </div>
 
       <div class="section-soft example-preview-section">
-      <div class="container route-theme-container" data-theme-name={props.activeThemeName} style={routeThemeStyle}>
+      <div class="container route-theme-container" data-theme-name={props.activeThemeName}>
       {activeShowcase ? (
         <article class="example-detail-card">
           <div class="example-showcase-surface">
@@ -7258,7 +7198,6 @@ function ChartPreviewSurface(props: { chartId: string }) {
 function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onThemeChange: (themeName: string) => void }) {
   const chartTypes = props.route.chartTypes
   const activeType = props.route.activeChartType
-  const routeThemeStyle = routeThemeStyleLookup[props.activeThemeName] ?? ""
   const visibleCharts = untrack(() => {
     const orderedCharts: Array<{ id: string; fullWidth: boolean }> = []
     const seenChartIds = new Set<string>()
@@ -7322,7 +7261,7 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
         <ThemeSelectorControl themes={props.route.themes} activeThemeName={props.activeThemeName} onThemeSelect={props.onThemeChange} />
       </div>
 
-      <div class="route-theme-container" data-theme-name={props.activeThemeName} style={routeThemeStyle}>
+      <div class="route-theme-container" data-theme-name={props.activeThemeName}>
       <div class="charts-grid" id="charts">
         {visibleCharts.map((chart) => (
           <article class="chart-display-card" data-full-width={chart.fullWidth ? "true" : "false"} key={chart.id}>
@@ -7644,16 +7583,13 @@ function ThemeCardsDemo(props: { themeName: string }) {
 }
 
 function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onThemeChange: (themeName: string) => void }) {
-  const activeSwatches = themeSwatchLookup[props.activeThemeName] || defaultThemeSwatches
-
   return (
     <section class="stack-gap container themes-route">
       <div class="route-page-header">
         <AnnouncementBadge />
         <h1>Pick a Color. Make it yours.</h1>
         <p class="lead">
-          Try our hand-picked themes. Copy and paste them into your project. New theme editor coming
-          soon.
+          Preview each palette in light or dark mode, then copy its tokens into your stylesheet.
         </p>
         <div class="cta-row">
           <a class="button" href="#themes">
@@ -7669,7 +7605,7 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
           <div class="theme-customizer-bar">
             <div class="theme-customizer-scroll" aria-label="Theme customizer">
               <div class="theme-customizer-scroll-inner">
-                {createVisibleThemes.map((theme) => (
+                {props.themes.map((theme) => (
                   <button
                     type="button"
                     key={theme.name}
@@ -7687,7 +7623,7 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
                         return
                       }
 
-                      const nextTheme = createVisibleThemes.find((entry) => entry.name === themeName)
+                      const nextTheme = props.themes.find((entry) => entry.name === themeName)
                       if (!nextTheme) {
                         return
                       }
@@ -7709,7 +7645,7 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
                 prefix="Theme:"
                 groupLabel="Theme"
                 triggerClass="theme-route-trigger"
-                options={createVisibleThemes.map((theme) => ({
+                options={props.themes.map((theme) => ({
                   value: theme.name,
                   label: theme.name === "neutral" ? "Default" : theme.name,
                 }))}
@@ -7729,7 +7665,6 @@ function ThemesPage(props: { themes: ThemeEntry[]; activeThemeName: string; onTh
           <div
             class="theme-preview-stage"
             data-theme-name={props.activeThemeName}
-            style={`--theme-accent-strong:${activeSwatches[0] || "#0f172a"}; --theme-accent:${activeSwatches[1] || activeSwatches[0] || "#334155"}; --theme-accent-soft:${activeSwatches[2] || activeSwatches[1] || "#64748b"}; --theme-accent-muted:${activeSwatches[3] || activeSwatches[2] || "#94a3b8"}; --theme-muted:${activeSwatches[4] || activeSwatches[0] || "#e2e8f0"}`}
           >
             <ThemeCardsDemo themeName={props.activeThemeName} />
           </div>
@@ -7826,7 +7761,7 @@ function buildThemeCode(themeName: string, format: ThemeCodeFormat): string {
     return buildThemeVariableCode(hslTheme, radius, (value) => `hsl(${value})`)
   }
 
-  return buildTailwindV3ThemeCode(hslTheme)
+  return buildTailwindV3ThemeCode(hslTheme, radius)
 }
 
 function resolveThemeCodeFormat(value: string | undefined): ThemeCodeFormat | null {
@@ -7854,14 +7789,14 @@ function buildThemeVariableCode(
   return `${formatSection(":root", palette.light)}\n\n${formatSection(".dark", palette.dark)}\n`
 }
 
-function buildTailwindV3ThemeCode(palette: ThemeCodePalette): string {
+function buildTailwindV3ThemeCode(palette: ThemeCodePalette, radius: string): string {
   const formatSection = (selector: string, values: Record<string, string>, includeRadius: boolean) => {
     const lines = Object.entries(values)
       .filter(([key]) => key !== "radius")
       .map(([key, value]) => `    --${key}: ${value};`)
 
     if (includeRadius) {
-      lines.push("    --radius: 0.5rem;")
+      lines.push(`    --radius: ${radius};`)
     }
 
     return `  ${selector} {\n${lines.join("\n")}\n  }`
@@ -7906,42 +7841,6 @@ function NotFoundPage(props: { pathname: string }) {
       </div>
     </section>
   )
-}
-
-function buildThemeSwatchLookup(): Record<string, string[]> {
-  const lookup: Record<string, string[]> = {}
-  const preferredScales = [950, 700, 500, 300, 100]
-
-  for (const palette of colorPalettes) {
-    const swatches: string[] = []
-    for (const scale of preferredScales) {
-      const match = palette.scales.find((entry) => entry.scale === scale)
-      if (match) {
-        swatches.push(match.hex)
-      }
-    }
-
-    lookup[palette.name] = swatches.length > 0 ? swatches : palette.scales.slice(0, 5).map((entry) => entry.hex)
-  }
-
-  if (!lookup.neutral) {
-    lookup.neutral = defaultThemeSwatches
-  }
-
-  return lookup
-}
-
-function buildRouteThemeStyleLookup(): Record<string, string> {
-  const lookup: Record<string, string> = {}
-
-  for (const [themeName, swatches] of Object.entries(themeSwatchLookup)) {
-    lookup[themeName] = buildRouteThemeStyleValue(swatches)
-  }
-
-  lookup.neutral = ""
-  lookup.default = ""
-
-  return lookup
 }
 
 function buildColorPalettes(): ColorPalette[] {

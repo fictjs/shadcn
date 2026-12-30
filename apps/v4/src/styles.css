@@ -1,5 +1,16 @@
 @import "@fontsource-variable/noto-sans-arabic";
 @import "@fontsource-variable/noto-sans-hebrew";
+@import "./theme-palettes.css";
+
+.route-theme-container,
+.theme-preview-stage {
+  --route-theme-accent: var(--primary);
+  --theme-accent: var(--primary);
+  --theme-accent-strong: var(--chart-5, var(--primary));
+  --theme-accent-soft: var(--chart-2);
+  --theme-accent-muted: var(--chart-1);
+  --theme-muted: var(--muted);
+}
 
 @font-face {
   font-family: "Geist";

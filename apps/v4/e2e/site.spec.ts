@@ -1,3 +1,4 @@
+import { THEMES } from "../registry/themes"
 import previewCatalog from "../content/docs/components/fict/preview-catalog.json" with { type: "json" }
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
@@ -6285,6 +6286,38 @@ test.describe("Fict shadcn website", () => {
     await expect(page.locator(".theme-cards-demo")).toBeVisible()
     await page.locator(".theme-customizer-scroll .theme-customizer-pill", { hasText: "Blue" }).click()
     await expect(page.locator(".theme-preview-stage")).toHaveAttribute("data-theme-name", "blue")
+  })
+
+  test("the theme preview and copied code use the selected registry palette", async ({ page }) => {
+    const clipboard = await captureClipboard(page)
+    await page.goto("/themes")
+    await waitForClientReady(page)
+    const pills = page.locator(".theme-customizer-scroll .theme-customizer-pill")
+    await expect(pills).toHaveCount(24)
+    const stage = page.locator(".theme-preview-stage")
+    for (const { name, cssVars } of THEMES) {
+      await page.locator(`.theme-customizer-pill[data-theme-name="${name}"]`).click()
+      await expect(stage).toHaveAttribute("data-theme-name", name)
+      for (const mode of ["light", "dark"] as const) {
+        await page.locator("html").evaluate((html, dark) => html.classList.toggle("dark", dark), mode === "dark")
+        expect(await stage.evaluate(el => getComputedStyle(el).getPropertyValue("--primary").trim()), name).toBe(cssVars[mode].primary)
+      }
+    }
+    await page.locator('.theme-customizer-pill[data-theme-name="stone"]').click()
+    await page.getByRole("button", { name: "Copy Code" }).click()
+    const dialog = page.getByRole("dialog", { name: "stone" })
+    await expect(dialog).toBeVisible()
+    const css = await dialog.locator("code").textContent()
+    const stone = THEMES.find(theme => theme.name === "stone")!
+    expect(css).toContain(`--primary: ${stone.cssVars.light.primary};`)
+    expect(css).toContain(`--primary: ${stone.cssVars.dark.primary};`)
+    await dialog.getByRole("button", { name: "Copy", exact: true }).click()
+    await expect.poll(clipboard).toEqual([css])
+    await page.goto("/")
+    await waitForClientReady(page)
+    await expect(page.locator("#theme-selector")).toHaveValue("stone")
+    await page.getByRole("button", { name: "Copy Code" }).click()
+    await expect(page.getByRole("dialog", { name: "stone" }).locator("code")).toHaveText(css!)
   })
 
   test("theme copy controls open the Fict code dialog", async ({ page }) => {

@@ -1,6 +1,7 @@
 import { installResumableLoader } from "@fictjs/runtime/experimental/loader"
 
 import "./App"
+import { THEMES } from "../registry/themes"
 import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
@@ -6280,15 +6281,16 @@ function wireCreateRoute(): void {
 
 function resolveInitialThemeName(): string {
   const storageTheme = window.localStorage.getItem(routeThemeStorageKey)
-  if (storageTheme) {
+  if (storageTheme && THEMES.some(theme => theme.name === storageTheme)) {
     return storageTheme
   }
 
   const themedElement = document.querySelector<HTMLElement>(".theme-preview-stage, .route-theme-container, .home-preview-shell")
-  return themedElement?.dataset.themeName || "amber"
+  return themedElement?.dataset.themeName || "neutral"
 }
 
 function applyActiveTheme(themeName: string, persist: boolean): void {
+  if (!THEMES.some(theme => theme.name === themeName)) return
   document.body.dataset.activeTheme = themeName
   if (persist) {
     window.localStorage.setItem(routeThemeStorageKey, themeName)
