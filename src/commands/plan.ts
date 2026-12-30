@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import { environmentFile, isEnvironmentFile, planEnvironment, type EnvironmentSource } from '../core/environment'
 import { developmentOnly } from '../core/dependency'
 import { loadConfig, loadLock, mergeProjectConfig } from '../core/config'
 import { getThemesDir } from '../core/layout'
@@ -70,12 +71,18 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[]; targets?: Record<string, string> })[] = []
   const dependencies = new Set<string>()
   const tools = new Set<string>()
+  const defaults: EnvironmentSource[] = []
   const imports = new Map<string, string>()
   for (const target of targets) {
     const files: PlannedFile[] = []
+    const environmentFiles: EnvironmentSource[] = []
     const conflicts: string[] = []
     for (const file of renderRegistryEntryFiles(target.entry, config, destinations)) {
       const location = resolvePathWithinRoot(projectRoot, file.relativePath)
+      if (isEnvironmentFile(location)) {
+        environmentFiles.push(environmentFile(target.entry.name, path.relative(projectRoot, location), file.content))
+        continue
+      }
       const previous = seen.get(location)
       if (previous && previous.hash !== file.hash) throw new Error(`Conflicting registry targets: ${file.relativePath}`)
       const planned = previous ?? { ...file, current: await readTextIfExists(location) }
@@ -89,6 +96,8 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
     const moved = files.flatMap(file => file.originalPath ? [[file.originalPath, file.relativePath]] : [])
     groups.push({ ...target, files, conflicts, targets: moved.length ? Object.fromEntries(moved) : undefined })
     if (conflicts.length) continue
+    defaults.push(...environmentFiles)
+    if (target.entry.metadata?.envVars) defaults.push({ owner: target.entry.name, defaults: target.entry.metadata.envVars })
     for (const dependency of target.entry.devDependencies ?? []) tools.add(dependency)
     for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
     for (const { originalPath, relativePath } of files) {
@@ -100,6 +109,7 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
   const readStylesheet = async () => {
     if (!imports.size) return
     const css = resolvePathWithinRoot(projectRoot, config.css)
+    if (isEnvironmentFile(css)) throw new Error('An environment file cannot be used as the project stylesheet.')
     if (seen.has(css)) throw new Error(`Theme would overwrite its own stylesheet: ${config.css}`)
     const current = await readTextIfExists(css)
     let content = current ?? ''
@@ -111,10 +121,11 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
     }
     return { relativePath: config.css, current, content, changed }
   }
+  const environment = await planEnvironment(projectRoot, defaults)
   const stylesheet = await readStylesheet()
   const existing = tools.size
     ? await readJsonFile<{ dependencies?: Record<string, string> }>(resolvePathWithinRoot(projectRoot, 'package.json'))
     : {}
   const devDependencies = developmentOnly([...dependencies, ...Object.keys(existing.dependencies ?? {})], tools)
-  return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet, readStylesheet, dependencies, devDependencies }
+  return { projectRoot, config, lock, registry, groups, environment, files: [...seen.values()], stylesheet, readStylesheet, dependencies, devDependencies }
 }

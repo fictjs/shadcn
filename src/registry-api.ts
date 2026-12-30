@@ -143,7 +143,7 @@ export async function resolveRegistryItems(items: string[], options: RegistryApi
   const metadata: Record<string, unknown> = {}
   const files = new Map<string, RegistryItemFile>()
   for (const item of manifests) {
-    for (const field of ['css', 'cssVars', 'tailwind'] as const) {
+    for (const field of ['css', 'cssVars', 'tailwind', 'envVars'] as const) {
       if (item[field]) metadata[field] = mergeMetadata(metadata[field], item[field])
     }
     for (const file of item.files ?? []) {

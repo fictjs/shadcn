@@ -8,6 +8,7 @@ import {
   registryItemCssSchema, registryItemCssVarsSchema, registryItemTailwindSchema,
   registryItemTypeSchema, registryPaginationSchema, type Registry,
 } from '../../packages/registry/src/schema'
+import { registryEnvVars } from '../../packages/registry/src/environment'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { renderRegistryFont } from '../../packages/registry/src/font'
 import { renderRegistryCss } from '../../packages/registry/src/css'
@@ -101,6 +102,7 @@ interface RemoteRegistryEntry {
   meta?: unknown
   config?: unknown
   font?: unknown
+  envVars?: unknown
   tailwind?: unknown
   cssVars?: unknown
   css?: unknown
@@ -540,7 +542,7 @@ function record(value: unknown): Record<string, unknown> | undefined {
 
 function isBundle(entry: RemoteRegistryEntry) {
   return (entry.type === 'registry:item' || entry.type === 'registry:base' || entry.type === 'registry:internal') &&
-    (Boolean(record(entry.tailwind)?.config) || mergeStringArrays(
+    (Boolean(record(entry.tailwind)?.config) || Object.keys(record(entry.envVars) ?? {}).length > 0 || mergeStringArrays(
       entry.registryDependencies, entry.dependencies, entry.devDependencies,
     ).length > 0)
 }
@@ -683,6 +685,7 @@ async function normalizeRemoteEntry(
     font: font?.font,
     baseConfig: entry.type === 'registry:base' ? record(entry.config) : undefined,
     metadata: {
+      ...(entry.envVars !== undefined && { envVars: registryEnvVars(entry.envVars) }),
       ...(entry.css !== undefined && { css: registryItemCssSchema.parse(entry.css) }),
       ...(entry.cssVars !== undefined && { cssVars: registryItemCssVarsSchema.parse(entry.cssVars) }),
       ...(entry.tailwind !== undefined && { tailwind: registryItemTailwindSchema.parse(entry.tailwind) }),

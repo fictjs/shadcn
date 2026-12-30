@@ -1,6 +1,7 @@
 import colors from 'picocolors'
 
 import { ensureConfigFile, saveLock, saveRegistryItems } from '../core/config'
+import { applyEnvironment } from '../core/environment'
 import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, runPackageManagerInstall } from '../core/project'
@@ -17,7 +18,7 @@ export async function installPlan(
   options: AddOptions,
   mode: InstallMode = 'all',
 ): Promise<AddResult> {
-  const { projectRoot, config, lock, registry, groups, stylesheet } = plan
+  const { projectRoot, config, lock, registry, groups, stylesheet, environment } = plan
   const log = (message: string) => { if (!options.silent) console.log(message) }
   const dryRun = Boolean(options.dryRun)
   if (!dryRun) await ensureConfigFile(projectRoot, config)
@@ -56,6 +57,7 @@ export async function installPlan(
     }
   }
 
+  await applyEnvironment(environment, dryRun, log)
   if (!dryRun && stylesheet && stylesheet.content !== stylesheet.current) {
     await upsertTextFile(projectRoot, stylesheet.relativePath, stylesheet.content)
   }

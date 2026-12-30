@@ -1,6 +1,7 @@
 import colors from 'picocolors'
 
 import { saveLock, saveRegistryItems } from '../core/config'
+import { applyEnvironment } from '../core/environment'
 import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, runPackageManagerInstall } from '../core/project'
@@ -27,7 +28,7 @@ interface ConflictDetail {
 }
 
 export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResult> {
-  const { projectRoot, config, registry, lock, groups, dependencies, devDependencies, stylesheet } = await planInstallation({
+  const { projectRoot, config, registry, lock, groups, dependencies, devDependencies, stylesheet, environment } = await planInstallation({
     ...options, components: options.components ?? [], overwrite: options.force,
   }, 'update')
   const dryRun = Boolean(options.dryRun)
@@ -67,6 +68,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
     updated.add(target.entry.name)
   }
 
+  await applyEnvironment(environment, dryRun, console.log)
   if (!dryRun && stylesheet?.changed.size) {
     await upsertTextFile(projectRoot, stylesheet.relativePath, stylesheet.content)
   }

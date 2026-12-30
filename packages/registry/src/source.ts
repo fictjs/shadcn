@@ -11,6 +11,7 @@ import { renderRegistryCss } from './css'
 import { assertPackageSpec } from './dependency'
 import { resolvePathWithinRoot } from './paths'
 import { registryItemSchema, type Registry, type RegistryItem } from './schema'
+import { registryEnvVars } from './environment'
 import { registryFileTarget } from './target'
 
 export interface RegistrySourceOptions {
@@ -118,6 +119,13 @@ async function inspectSources(
         continue
       }
       const item = parsed.data
+      if (value.envVars !== undefined) {
+        try {
+          registryEnvVars(value.envVars)
+        } catch (error) {
+          problem(message(error), item.name)
+        }
+      }
       if (!isRegistryItemName(item.name) || item.name.toLowerCase() === 'registry') {
         problem('Invalid or reserved registry item name.', item.name)
         continue
