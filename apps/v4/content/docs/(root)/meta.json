@@ -8,6 +8,7 @@
     "package-imports",
     "theming",
     "cli",
+    "mcp",
     "blocks",
     "rtl",
     "registry"

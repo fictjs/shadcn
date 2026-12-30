@@ -1,0 +1,42 @@
+---
+title: MCP
+description: Connect a coding assistant to the Fict registry through a read-only MCP server.
+---
+
+## Start from this checkout
+
+The server uses stdio. Build the CLI as described in [Installation](/docs/installation) and configure your editor to start Node with the built file. Replace both paths in this example. This works before the new CLI is published.
+
+```json
+{
+  "mcpServers": {
+    "fictcn": {
+      "command": "node",
+      "args": ["/path/to/shadcn/dist/bin/fictcn.js", "--cwd", "/path/to/app", "mcp"]
+    }
+  }
+}
+```
+
+## Configure a client
+
+Once this CLI is installed in your app, use the initializer to preview and apply the project settings. With no local installation, the initializer requests the npm latest version. Check its version before using new features.
+
+```bash
+fictcn mcp init --client cursor --dry-run
+fictcn mcp init --client cursor
+```
+
+- `claude` writes `.mcp.json`.
+- `cursor` writes `.cursor/mcp.json`.
+- `vscode` writes the `servers` entry in `.vscode/mcp.json`.
+- `opencode` configures a local command in `opencode.json`.
+- `codex` prints a TOML section for your configuration. Your global file stays untouched.
+
+The initializer preserves unrelated entries and JSON comments. Review a conflicting `fictcn` entry before using `--force`. With `--skip-install` and no local CLI, the generated command uses npx to load the latest package at launch.
+
+## Use the registry tools
+
+Ask your assistant to find an accessible date picker, list its dependencies and show the Fict examples. It can inspect a project, list or search registry items, view sources, retrieve examples, prepare an add command and return an audit checklist. Run the proposed CLI command separately after reviewing the files.
+
+The tools use the built-in registry and [configured namespaces](/docs/registry). Give the server process any environment variables required by a private registry. Review third-party item source and dependency changes before installing. For a custom MCP transport, import `createServer` from `@fictjs/shadcn/mcp` and create a server per connection.
