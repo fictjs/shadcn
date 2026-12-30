@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { env, execPath, stdout } from 'node:process'
+
+// Stay outside every workspace node_modules. Hoisted devDependencies can hide
+// missing runtime dependencies and declarations from the generated TSX.
+const root = path.resolve(import.meta.dirname, '..')
+const cwd = mkdtempSync(path.join(tmpdir(), 'fictcn-packed-'))
+const options = {
+  cwd, stdio: 'inherit',
+  env: { ...env, npm_config_audit: 'false', npm_config_fund: 'false', npm_config_ignore_scripts: 'true' },
+}
+const read = file => JSON.parse(readFileSync(file, 'utf8'))
+const write = (name, source) => writeFileSync(path.join(cwd, name), source)
+const run = (...args) => execFileSync(execPath, args, options)
+const install = (...args) => execFileSync('npm', ['install', '--ignore-scripts', ...args], options)
+const cli = (...args) => run('node_modules/@fictjs/shadcn/dist/bin/fictcn.js', ...args)
+const tsc = (...args) => run('node_modules/typescript/bin/tsc', '--strict', '--skipLibCheck', 'false', '--noEmit', '--types', 'node', ...args)
+const pin = name => name + '@' + read(path.join(root, 'node_modules', name, 'package.json')).version
+
+function pack(dir) {
+  const result = execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', cwd, '--json'], {
+    cwd: dir, encoding: 'utf8', env: options.env,
+  })
+  const [{ filename }] = JSON.parse(result)
+  return './' + filename
+}
+
+try {
+  write('package.json', JSON.stringify({ name: 'fictcn-packed-consumer', type: 'module', private: true }))
+  install(pack(root), ...['fict', '@fictjs/runtime', 'typescript', '@types/node'].map(pin))
+  assert.ok(existsSync(path.join(cwd, 'node_modules/.bin/fictcn')))
+  cli('init')
+  cli('add', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
+  cli('doctor')
+  cli('diff')
+  tsc('--verbatimModuleSyntax')
+
+  // Check standalone packages separately from the copied application.
+  const dirs = readdirSync(path.join(root, 'packages')).map(name => path.join(root, 'packages', name))
+    .filter(dir => existsSync(path.join(dir, 'package.json')) && !read(path.join(dir, 'package.json')).private)
+  install(...dirs.map(pack), pin('@hugeicons/core-free-icons'))
+  const entries = [root, ...dirs].flatMap(dir => {
+    const { name } = read(path.join(dir, 'package.json'))
+    const pkg = read(path.join(cwd, 'node_modules', name, 'package.json'))
+    return Object.keys(pkg.exports).map(key => name + key.slice(1))
+  })
+  const modules = entries.filter(name => !/\.(css|json)$/.test(name))
+  const declarations = modules.map((name, index) => `export * as entry${index} from '${name}'`).join('\n')
+  for (const ext of ['mts', 'cts']) write('consumer.' + ext, declarations)
+  tsc('--target', 'es2022', '--module', 'node16', 'consumer.mts', 'consumer.cts')
+
+  write('check.mjs', `
+    import assert from 'node:assert/strict'
+    import { existsSync } from 'node:fs'
+    import { createRequire } from 'node:module'
+    const require = createRequire(import.meta.url)
+    for (const name of ${JSON.stringify(entries)}) assert.ok(existsSync(require.resolve(name)), name)
+    const keys = mod => Object.keys(mod).filter(key => !['default', '__esModule'].includes(key)).sort()
+    for (const name of ${JSON.stringify(modules)}) {
+      const esm = await import(name)
+      const cjs = require(name)
+      assert.deepEqual(keys(esm), keys(cjs), name)
+      for (const key of keys(esm)) assert.equal(typeof esm[key], typeof cjs[key], name + '.' + key)
+    }
+  `)
+  run('check.mjs')
+  stdout.write(`Verified ${dirs.length + 1} tarballs, ${entries.length} public paths and ${modules.length} ESM/CJS pairs\n`)
+} finally {
+  rmSync(cwd, { recursive: true, force: true })
+}
