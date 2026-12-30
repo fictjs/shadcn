@@ -90,6 +90,25 @@ try {
     }
   `)
   run('check.mjs')
+
+  // Check the examples delivered with each tarball, including optional
+  // imports, only after testing the public declarations in isolation.
+  const examples = []
+  for (const dir of dirs) {
+    const { name } = read(path.join(dir, 'package.json'))
+    const readme = readFileSync(path.join(cwd, 'node_modules', name, 'README.md'), 'utf8')
+    const snippets = [...readme.matchAll(/^```(tsx?)\n([\s\S]*?)\n```$/gm)]
+    assert.ok(snippets.length, `Missing a standalone example for ${name}`)
+    for (const [, extension, source] of snippets) {
+      const file = `readme-${path.basename(dir)}-${examples.length}.${extension}`
+      write(file, source + '\n')
+      examples.push(file)
+    }
+  }
+  install(...['@shadcn/helpers', '@tanstack/table-core', 'lucide', 'zod'].map(pin))
+  tsc('--target', 'es2022', '--module', 'esnext', '--moduleResolution', 'bundler',
+    '--jsx', 'react-jsx', '--jsxImportSource', 'fict', '--verbatimModuleSyntax', ...examples)
+  stdout.write(`Verified ${examples.length} installed README examples\n`)
   stdout.write(`Verified ${dirs.length + 1} tarballs, ${entries.length} public paths and ${modules.length} ESM/CJS pairs\n`)
 } finally {
   rmSync(cwd, { recursive: true, force: true })
