@@ -101,7 +101,7 @@ function ToggleGroupSizes() {
   return (
     <Example title="Sizes">
       <div class="flex flex-col gap-4">
-        <ToggleGroup type="single" size="sm" defaultValue="top" variant="outline">
+        <ToggleGroup class="max-sm:*:px-2" type="single" size="sm" defaultValue="top" variant="outline">
           <ToggleGroupItem value="top" aria-label="Toggle top">
             Top
           </ToggleGroupItem>
@@ -115,7 +115,7 @@ function ToggleGroupSizes() {
             Right
           </ToggleGroupItem>
         </ToggleGroup>
-        <ToggleGroup type="single" defaultValue="top" variant="outline">
+        <ToggleGroup class="max-sm:*:px-2" type="single" defaultValue="top" variant="outline">
           <ToggleGroupItem value="top" aria-label="Toggle top">
             Top
           </ToggleGroupItem>
@@ -137,7 +137,7 @@ function ToggleGroupSizes() {
 function ToggleGroupSpacing() {
   return (
     <Example title="With Spacing">
-      <ToggleGroup type="single" size="sm" defaultValue="top" spacing={2}>
+      <ToggleGroup class="max-sm:*:px-2" type="single" size="sm" defaultValue="top" spacing={2}>
         <ToggleGroupItem value="top" aria-label="Toggle top">
           Top
         </ToggleGroupItem>
@@ -158,7 +158,7 @@ function ToggleGroupSpacing() {
 function ToggleGroupWithIcons() {
   return (
     <Example title="With Icons">
-      <ToggleGroup type="multiple" variant="outline" spacing={1} size="sm">
+      <ToggleGroup class="max-sm:flex-wrap max-sm:*:px-2" type="multiple" variant="outline" spacing={1} size="sm">
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
@@ -191,7 +191,7 @@ function ToggleGroupWithIcons() {
 function ToggleGroupFilter() {
   return (
     <Example title="Filter">
-      <ToggleGroup type="single" defaultValue="all" variant="outline" size="sm">
+      <ToggleGroup class="max-sm:flex-wrap max-sm:*:px-2" type="single" defaultValue="all" variant="outline" size="sm">
         <ToggleGroupItem value="all" aria-label="All">
           All
         </ToggleGroupItem>
@@ -212,7 +212,7 @@ function ToggleGroupFilter() {
 function ToggleGroupDateRange() {
   return (
     <Example title="Date Range">
-      <ToggleGroup type="single" defaultValue="today" variant="outline" size="sm" spacing={2}>
+      <ToggleGroup class="max-sm:flex-wrap max-sm:*:px-2" type="single" defaultValue="today" variant="outline" size="sm" spacing={2}>
         <ToggleGroupItem value="today" aria-label="Today">
           Today
         </ToggleGroupItem>
@@ -233,7 +233,7 @@ function ToggleGroupDateRange() {
 function ToggleGroupSort() {
   return (
     <Example title="Sort">
-      <ToggleGroup type="single" defaultValue="newest" variant="outline" size="sm">
+      <ToggleGroup class="max-sm:flex-wrap max-sm:*:px-2" type="single" defaultValue="newest" variant="outline" size="sm">
         <ToggleGroupItem value="newest" aria-label="Newest">
           <Icon icon={ArrowDownIcon} data-icon="inline-start" />
           Newest
@@ -349,6 +349,7 @@ function ToggleGroupFontWeightSelector() {
         <FieldLabel>Font Weight</FieldLabel>
         <ToggleGroup
           type="single"
+          class="max-sm:flex-wrap"
           value={fontWeight}
           onValueChange={(value) => setFontWeight(value)}
           variant="outline"

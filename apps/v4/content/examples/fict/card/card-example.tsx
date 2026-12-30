@@ -116,7 +116,7 @@ function CardCustomSpacing() {
           }}
           variant="outline"
           size="sm"
-          class="justify-center"
+          class="justify-center max-sm:*:px-2"
         >
           {spacingOptions.map((option) => (
             <ToggleGroupItem key={option.value} value={option.value}>
