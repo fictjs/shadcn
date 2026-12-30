@@ -5,18 +5,24 @@ import { upsertTextFile } from '../core/io'
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, runPackageManagerInstall } from '../core/project'
 import type { AddResult } from '../core/types'
-import { getInstallDependencies } from '../registry/render'
 import type { AddOptions } from './add'
 import { planInstallation, type InstallMode } from './plan'
 
 export async function installEntries(options: AddOptions, mode: InstallMode = 'all'): Promise<AddResult> {
-  const { projectRoot, config, lock, registry, groups, stylesheet } = await planInstallation(options, mode)
+  return installPlan(await planInstallation(options, mode), options, mode)
+}
+
+export async function installPlan(
+  plan: Awaited<ReturnType<typeof planInstallation>>,
+  options: AddOptions,
+  mode: InstallMode = 'all',
+): Promise<AddResult> {
+  const { projectRoot, config, lock, registry, groups, stylesheet } = plan
   const log = (message: string) => { if (!options.silent) console.log(message) }
   const dryRun = Boolean(options.dryRun)
   if (!dryRun) await ensureConfigFile(projectRoot, config)
   let lockChanged = false
 
-  const dependencySet = new Set<string>()
   const added: string[] = []
   const updated: string[] = []
   const skipped: string[] = []
@@ -32,8 +38,6 @@ export async function installEntries(options: AddOptions, mode: InstallMode = 'a
       }
       continue
     }
-
-    getInstallDependencies(entry, config).forEach(dependency => dependencySet.add(dependency))
 
     const fileHashes: Record<string, string> = {}
     for (const file of files) {
@@ -61,7 +65,7 @@ export async function installEntries(options: AddOptions, mode: InstallMode = 'a
   }
 
   if (!options.skipInstall && !dryRun) {
-    const dependencies = Array.from(dependencySet).sort((left, right) => left.localeCompare(right))
+    const dependencies = Array.from(plan.dependencies).sort((left, right) => left.localeCompare(right))
 
     if (dependencies.length > 0) {
       const packageManager = await detectPackageManager(projectRoot)

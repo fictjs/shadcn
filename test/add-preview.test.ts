@@ -46,7 +46,7 @@ it('views transitive components and theme imports even before init without creat
 
 it('shows the installed design and compares local edits without overriding them or the lock', async () => {
   const options = { cwd, skipInstall: true, components: ['select'] }
-  await runInit({ ...options, style: 'mira', iconLibrary: 'tabler' })
+  await runInit({ cwd, skipInstall: true, style: 'mira', iconLibrary: 'tabler' })
   expect(await runAddPreview({ ...options, diff: 'component-icons' })).toContain("+export const")
   const view = await runAddPreview({ ...options, view: 'component-icons' })
   expect(view).toContain("createGlyph('tabler'")

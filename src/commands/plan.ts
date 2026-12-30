@@ -3,8 +3,9 @@ import path from 'node:path'
 import { loadConfig, loadLock } from '../core/config'
 import { readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
+import type { FictcnConfig } from '../core/types'
 import { ensureTrailingNewline } from '../core/text'
-import { renderRegistryEntryFiles, type RenderedRegistryFile } from '../registry/render'
+import { getInstallDependencies, renderRegistryEntryFiles, type RenderedRegistryFile } from '../registry/render'
 import { loadRegistryCatalog, loadRegistryDataset } from '../registry/source'
 import { resolveTargetEntries, type TargetEntry } from '../registry/targets'
 import type { AddOptions } from './add'
@@ -28,9 +29,9 @@ function registerTheme(css: string, from: string, to: string) {
 
 // Resolve the complete dependency graph, target paths and conflicts before
 // touching a project, including the global imports required by themes.
-export async function planInstallation(options: AddOptions, mode: InstallMode = 'all') {
+export async function planInstallation(options: AddOptions, mode: InstallMode = 'all', projectConfig?: FictcnConfig) {
   const projectRoot = await findProjectRoot(options.cwd ?? process.cwd())
-  const config = await loadConfig(projectRoot)
+  const config = projectConfig ?? await loadConfig(projectRoot)
   const source = { cwd: projectRoot, registry: config.registry }
   const names = [...options.components]
   if (options.all) {
@@ -58,7 +59,8 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
 
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[] })[] = []
-  let stylesheet: { relativePath: string; current: string | null; content: string } | undefined
+  const dependencies = new Set<string>()
+  const imports: string[] = []
   for (const target of targets) {
     const files: PlannedFile[] = []
     const conflicts: string[] = []
@@ -74,16 +76,18 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
       files.push(planned)
     }
     groups.push({ ...target, files, conflicts })
-    if (target.kind !== 'theme' || conflicts.length) continue
+    if (conflicts.length) continue
+    for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
+    if (target.kind === 'theme') imports.push(...files.map(file => file.relativePath))
+  }
+  const readStylesheet = async () => {
+    if (!imports.length) return
     const css = resolvePathWithinRoot(projectRoot, config.css)
     if (seen.has(css)) throw new Error(`Theme would overwrite its own stylesheet: ${config.css}`)
-    if (!stylesheet) {
-      const current = await readTextIfExists(css)
-      stylesheet = { relativePath: config.css, current, content: current ?? '' }
-    }
-    for (const file of files) {
-      stylesheet.content = registerTheme(stylesheet.content, config.css, file.relativePath)
-    }
+    const current = await readTextIfExists(css)
+    const content = imports.reduce((source, file) => registerTheme(source, config.css, file), current ?? '')
+    return { relativePath: config.css, current, content }
   }
-  return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet }
+  const stylesheet = await readStylesheet()
+  return { projectRoot, config, lock, registry, groups, files: [...seen.values()], stylesheet, readStylesheet, dependencies }
 }

@@ -35,15 +35,23 @@ export async function main(argv: string[]): Promise<void> {
   registerPreset(program)
 
   designOptions(program.command('init')
-    .description('Initialize the current project for fictcn'))
+    .description('Initialize the current project for fictcn')
+    .argument('[components...]', 'Optional registry items to install'))
+    .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
+    .addOption(new Option('-b, --base <name>', 'Fict component primitives').choices(['radix']))
+    .option('--reinstall', 'Restore components recorded in the lockfile without replacing local edits')
+    .option('--no-reinstall', 'Skip restoring installed components')
     .option('-y, --yes', 'Run non-interactively (the default)')
     .option('-s, --silent', 'Suppress installation output')
     .option('-f, --force', 'Overwrite existing scaffold files')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
-    .action(async options => {
+    .action(async (components: string[], options) => {
       await runInit({
         ...location(),
+        ...(components.length ? { components } : {}),
+        ...(options.defaults ? { preset: 'nova' } : {}),
+        ...(options.reinstall ? { reinstall: true } : {}),
         ...(options.silent ? { silent: true } : {}),
         ...selectedDesign(options),
         force: Boolean(options.force),

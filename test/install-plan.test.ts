@@ -43,3 +43,28 @@ it('shares stylesheet registration between add and theme apply and preserves cha
     '@charset "UTF-8";\r\n@import "./themes/theme-slate.css";\r\n@import "tailwindcss";\r\n',
   )
 })
+
+it('resolves initial components before scaffolding and retains generated tokens when applying a theme', async () => {
+  const { main } = await import('../src/cli/main')
+  const init = (...args: string[]) => main(['node', 'fictcn', '-c', cwd, 'init', '-ys', '--skip-install', ...args])
+  await expect(init('button', 'missing')).rejects.toThrow('missing')
+  expect(await readdir(cwd)).toEqual(['package.json'])
+  const names = ['select', 'button-demo', 'login-01', 'theme-slate']
+  await init('-d', ...names, '--dry-run')
+  expect(await readdir(cwd)).toEqual(['package.json'])
+  await init('-b', 'radix', '-d', ...names)
+  expect(JSON.parse(await readFile(path.join(cwd, 'fictcn.json'), 'utf8')).style).toBe('nova')
+  const globals = await readFile(path.join(cwd, 'src/styles/globals.css'), 'utf8')
+  expect(globals).toContain('@import "tailwindcss"')
+  expect(globals).toContain('theme-slate.css')
+  expect(globals).toContain('@fictcn design:start')
+  const file = path.join(cwd, 'src/components/ui/button.tsx')
+  await writeFile(file, '// my button')
+  const select = path.join(cwd, 'src/components/ui/select.tsx')
+  await rm(select)
+  await init('--no-reinstall')
+  await expect(readFile(select)).rejects.toMatchObject({ code: 'ENOENT' })
+  await init('--reinstall')
+  expect(await readFile(select, 'utf8')).toContain('export function Select(')
+  expect(await readFile(file, 'utf8')).toBe('// my button')
+})

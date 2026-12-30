@@ -7,7 +7,7 @@ import semver from 'semver'
 import { configureDesign, designFonts } from '../../packages/styles/src/design'
 import { rewriteDesignCss } from '../core/design-css'
 import { CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
-import { ensureConfigFile, loadConfig } from '../core/config'
+import { ensureConfigFile, loadConfig, loadLock } from '../core/config'
 import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
@@ -21,6 +21,8 @@ import {
   createVariantsUtility,
   patchTailwindConfig,
 } from '../core/templates'
+import { installPlan } from './install'
+import { planInstallation } from './plan'
 import type { FictcnConfig, InitOptions } from '../core/types'
 
 export async function runInit(options: InitOptions = {}): Promise<void> {
@@ -34,6 +36,13 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   }
   const dryRun = Boolean(options.dryRun)
   const force = Boolean(options.force)
+  const components = [...(options.components ?? [])]
+  if (options.reinstall) {
+    const lock = await loadLock(projectRoot)
+    components.push(...Object.keys(lock.components))
+  }
+  const add = { cwd: projectRoot, components, dryRun, silent: options.silent, skipInstall: options.skipInstall }
+  const plan = components.length ? await planInstallation(add, 'all', config) : null
   const relativeConfig = path.posix.relative(path.posix.dirname(config.css), config.tailwindConfig)
   const configImport = relativeConfig.startsWith('../') ? relativeConfig : `./${relativeConfig}`
   const css = createGlobalsCss(configImport)
@@ -72,8 +81,16 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
 
     log(colors.cyan(`Installing dependencies via ${packageManager}...`))
     const fonts = designFonts(config.design ?? {}).map(font => font.dependency)
-    await runPackageManagerInstall(packageManager, projectRoot, [...RUNTIME_DEPENDENCIES, ...fonts], false, options.silent)
+    const runtime = new Set([...RUNTIME_DEPENDENCIES, ...fonts, ...(plan?.dependencies ?? [])])
+    await runPackageManagerInstall(packageManager, projectRoot, [...runtime], false, options.silent)
     await runPackageManagerInstall(packageManager, projectRoot, DEV_DEPENDENCIES, true, options.silent)
+  }
+
+  if (plan) {
+    // The preflight ran before the globals file was created or upgraded. Add
+    // theme imports to its final contents without discarding the scaffold.
+    if (plan.stylesheet && !dryRun) plan.stylesheet = await plan.readStylesheet()
+    await installPlan(plan, { ...add, skipInstall: true })
   }
 
   if (dryRun) {
