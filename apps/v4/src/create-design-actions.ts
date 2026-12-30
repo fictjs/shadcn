@@ -1,3 +1,4 @@
+import type { ExportDesign } from "./create-export"
 import { writeClipboardText } from "./clipboard"
 import { changesFromControl, readCreateDesign, shuffleDesign, type CreateDesign } from "./create-design"
 
@@ -11,7 +12,10 @@ function parseInput(text: string) {
   }
 }
 
-export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, update: (value: CreateDesign) => void) {
+export function wireDesignActions(
+  panel: HTMLElement, get: () => CreateDesign, update: (value: CreateDesign) => void,
+  guideSettings: () => Pick<ExportDesign, "project" | "template" | "monorepo" | "item">,
+) {
   const locks = new Set<string>()
   const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-design-lock]")
   for (const button of Array.from(buttons)) {
@@ -74,11 +78,12 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
         if (!preset) return
         const only = scope.value
         const json = button.dataset.downloadPreset === "json"
+        const project = !json && only === "all" ? guideSettings() : undefined
         downloadError.hidden = true
         button.disabled = true
         try {
           const { downloadPreset } = await import("./create-export")
-          downloadPreset({ preset, rtl, pointer }, only, json)
+          downloadPreset({ preset, rtl, pointer, ...project }, only, json)
         } catch {
           downloadError.hidden = false
         } finally {

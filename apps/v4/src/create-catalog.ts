@@ -162,13 +162,25 @@ export const createDefaults = {
   template: "vite",
 }
 
+export function findCreateItem(id: string) {
+  for (const key of createKindOrder) {
+    const item = createCatalog[key].find(candidate => candidate.id === id)
+    if (item) return item
+  }
+}
+
+export function itemCommand(item: CreateCatalogItem) {
+  return item.kind === "component" || (item.kind === "example" && !item.block)
+    ? `add ${item.id}`
+    : `blocks add ${item.block ?? item.id}`
+}
+
 export function buildCreateInstallCommand(
   item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign,
   project?: { name: string; template: string; monorepo?: boolean },
 ): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
-  const direct = item.kind === "component" || (item.kind === "example" && !item.block)
-  const install = direct ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
+  const install = itemCommand(item)
   const flags = [design?.rtl && "--rtl", design?.pointer && "--pointer"].filter(Boolean)
   if (project) {
     if (!isProjectTemplate(project.template) || !isProjectName(project.name)) return ""

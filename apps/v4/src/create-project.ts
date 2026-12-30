@@ -30,7 +30,11 @@ export function wireProjectControls(
     change()
   })
 
+  const settings = () => enabled
+    ? { project: input.value, template: state.template, monorepo: layout.value === "monorepo" }
+    : undefined
   return {
+    settings,
     reset() {
       enabled = false
       input.value = "my-app"
@@ -54,8 +58,11 @@ export function wireProjectControls(
       error.hidden = !invalid
       copy.disabled = invalid
       copy.dataset.copied = "false"
+      const guide = root.querySelector<HTMLButtonElement>('[data-download-preset="md"]')
+      if (guide) guide.disabled = invalid
+      const project = settings()
       return buildCreateInstallCommand(item, state.theme, state.font, design,
-        enabled ? { name: input.value, template: state.template, monorepo: layout.value === "monorepo" } : undefined)
+        project && { ...project, name: project.project })
     },
   }
 }

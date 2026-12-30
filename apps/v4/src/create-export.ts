@@ -1,11 +1,12 @@
 import { CN_PACKAGE, RUNTIME_DEPENDENCIES } from "../../../src/core/constants"
-import { isProjectTemplate } from "../../../src/core/starter"
+import { isProjectName, isProjectTemplate } from "../../../src/core/starter"
 import { designSheet, parseDesignParts, type Design, type DesignPart } from "../../../packages/styles/src/design"
 import {
   defaultPresets, encodePreset, isPresetBase, isPresetValue, presetValues, resolvePreset,
   type PresetConfig, type PresetKey,
 } from "../../../packages/styles/src/preset"
 import { THEMES } from "../registry/themes"
+import { findCreateItem, itemCommand, type CreateCatalogItem } from "./create-catalog"
 import { normalizeCreatePreset } from "./create-design"
 import { docsOrigin } from "./doc-markdown"
 
@@ -15,6 +16,9 @@ export interface ExportDesign {
   rtl: boolean
   only?: DesignPart[]
   template?: string
+  project?: string
+  monorepo?: boolean
+  item?: CreateCatalogItem
 }
 
 export function parseExportQuery(query: URLSearchParams): ExportDesign {
@@ -29,7 +33,13 @@ export function parseExportQuery(query: URLSearchParams): ExportDesign {
   }
   const base = read("base")
   if (base !== null && base !== "fict" && !isPresetBase(base)) throw new Error("Invalid base")
-  const template = read("template")
+  const project = read("project")
+  if (project !== null && !isProjectName(project)) throw new Error("Invalid project")
+  const monorepo = flag("monorepo")
+  const name = read("item")
+  const item = name !== null ? findCreateItem(name) : undefined
+  if (name !== null && !item) throw new Error("Invalid item")
+  const template = read("template") ?? (project || monorepo ? "vite" : null)
   if (template !== null && !isProjectTemplate(template)) throw new Error("Use the vite, kit or start template")
   const code = read("preset")
   const style = read("style")
@@ -48,16 +58,20 @@ export function parseExportQuery(query: URLSearchParams): ExportDesign {
     preset: normalizeCreatePreset(preset),
     pointer: flag("pointer"), rtl: flag("rtl"), only: parseDesignParts(read("only")),
     ...(template && { template }),
+    ...(project && { project }), monorepo, item,
   }
 }
 
 function command(design: ExportDesign, initial: boolean) {
   const code = encodePreset(design.preset)
   if (design.only) return "fictcn apply " + code + " --only " + design.only.join(",")
-  const template = design.template ? " --template " + design.template + " --name my-app" : ""
+  const template = design.template
+    ? " --template " + design.template + " --name " + (design.project ?? "my-app") + (design.monorepo ? " --monorepo" : "")
+    : ""
   const start = initial ? "fictcn init" + template + " --preset " : "fictcn apply "
   return start + code + (design.rtl ? " --rtl" : initial ? "" : " --no-rtl") +
-    (design.pointer ? " --pointer" : initial ? "" : " --no-pointer")
+    (design.pointer ? " --pointer" : initial ? "" : " --no-pointer") +
+    (initial && design.item ? " " + (design.item.block ?? design.item.id) : "")
 }
 
 // The portable item installs tokens and local font faces. The CLI command
@@ -103,6 +117,9 @@ export function initMarkdown(input: ExportDesign) {
   if (input.rtl) url.searchParams.set("rtl", "true")
   if (input.pointer) url.searchParams.set("pointer", "true")
   if (input.template) url.searchParams.set("template", input.template)
+  if (input.project) url.searchParams.set("project", input.project)
+  if (input.monorepo) url.searchParams.set("monorepo", "true")
+  if (input.item) url.searchParams.set("item", input.item.id)
   const lines = [
     "# Fict shadcn · " + defaultPresets[input.preset.style].title,
     "",
@@ -111,12 +128,16 @@ export function initMarkdown(input: ExportDesign) {
   ]
   if (!input.only) lines.push(
     input.template ? "## Create a new project" : "## Initialize a Fict project",
-    "", "```sh", command(input, true), "```", "",
+    "", "```sh", command(input, true),
+    ...(input.template ? ["cd " + (input.project ?? "my-app"), "pnpm dev"] : []),
+    "```", "",
   )
   lines.push(
     "## Update an initialized project", "",
     "Review the proposed file and package changes before applying them.",
-    "", "```sh", command(input, false) + " --dry-run", command(input, false), "fictcn doctor", "```", "",
+    "", "```sh", command(input, false) + " --dry-run", command(input, false),
+    ...(!input.only && input.item ? ["fictcn " + itemCommand(input.item)] : []),
+    "fictcn doctor", "```", "",
   )
   if (input.only) lines.push("This applies only the selected settings (" + input.only.join(", ") + ").", "")
   else if (input.rtl) lines.push("Follow the [RTL guide](" + docsOrigin + "/docs/rtl) for document direction and portals.", "")

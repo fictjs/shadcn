@@ -70,3 +70,27 @@ test("custom preset downloads stay in sync without contacting the init server", 
       node.getBoundingClientRect().height >= 44 && node.getBoundingClientRect().right <= innerWidth)).toBe(true)
   }
 })
+
+test("setup guide downloads preserve the project and selected item", async ({ page, request }) => {
+  const query = "?preset=sera&project=field-kit&template=kit&monorepo=true&item=button-group-example&rtl=true"
+  await page.goto("/create" + query)
+  const guide = page.getByRole("button", { name: "Setup guide" })
+  const name = page.getByRole("textbox", { name: "Project name" })
+  await expect(name).toHaveValue("field-kit")
+  await name.fill("wrong;name")
+  await expect(guide).toBeDisabled()
+  await name.fill("field-kit")
+  const pending = page.waitForEvent("download")
+  await guide.click()
+  const text = await readFile(await (await pending).path(), "utf8")
+  expect(text).toEqual(await (await request.get("/init/md" + query)).text())
+  expect(text).toContain("fictcn init --template kit --name field-kit --monorepo --preset b4xFeBLg4O --rtl button-group-example\ncd field-kit\npnpm dev")
+  expect(text).toContain("fictcn add button-group-example\nfictcn doctor")
+  expect(text).toContain("project=field-kit&monorepo=true&item=button-group-example")
+  const block = await (await request.get("/init/md?preset=sera&item=dashboard&project=sample")).text()
+  expect(block).toContain("--template vite --name sample --preset b4xFeBLg4O dashboard-01")
+  expect(block).toContain("fictcn blocks add dashboard-01")
+  for (const extra of ["project=bad%3Bname", "project=--help", "item=--dry-run", "monorepo=1", "item=button&item=input"]) {
+    expect((await request.get("/init/md?preset=sera&" + extra)).status()).toBe(400)
+  }
+})

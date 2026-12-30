@@ -6203,7 +6203,7 @@ function wireCreateRoute(): void {
     renderControls()
     void renderPreview()
   }
-  wireDesignActions(routeShell, () => design, changeDesign)
+  wireDesignActions(routeShell, () => design, changeDesign, () => ({ ...project.settings(), item: getActiveItem() }))
 
   routeShell.addEventListener("click", (event) => {
     const target = event.target
