@@ -4,6 +4,7 @@ import packageJson from '../../package.json'
 import { registerPreset } from './preset'
 import { designOptions, selectedDesign } from './design'
 import { runApply } from '../commands/apply'
+import { runAddPreview } from '../commands/add-preview'
 import { runAdd } from '../commands/add'
 import { runBlocksInstall } from '../commands/blocks'
 import { runDiff } from '../commands/diff'
@@ -79,7 +80,16 @@ export async function main(argv: string[]): Promise<void> {
     .option('-o, --overwrite', 'Overwrite existing conflicting files')
     .option('--skip-install', 'Skip dependency installation')
     .option('--dry-run', 'Preview changes without writing files')
+    .option('--view [path]', 'Print resolved file contents without installing')
+    .option('--diff [path]', 'Show proposed changes without installing')
     .action(async (components: string[], options) => {
+      if (options.view || options.diff) {
+        const output = await runAddPreview({
+          ...location(), components, all: options.all, view: options.view, diff: options.diff,
+        })
+        console.log(output)
+        return
+      }
       await runAdd({
         ...location(),
         components,
