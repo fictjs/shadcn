@@ -41,12 +41,19 @@ export function remapRegistryImports(source: string, context: TemplateContext, f
   if (!source.includes('@/')) return source
   const directories: Record<string, string> = {
     'components/ui': context.uiImport(''),
+    components: context.aliasFor(getComponentsRoot(context.config) + '/'),
+    hooks: context.aliasFor(context.config.libDir + '/hooks/'),
+    examples: context.aliasFor(getExamplesDir(context.config) + '/'),
     'components/blocks': context.aliasFor(getBlocksDir(context.config) + '/'),
     lib: context.aliasFor(context.config.libDir + '/'),
   }
-  if (Object.entries(directories).every(([dir, target]) => target === '@/' + dir + '/')) return source
+  const moves = Object.entries(directories).filter(([dir, target]) => target !== '@/' + dir + '/')
+  if (!moves.some(([dir]) => source.includes('@/' + dir + '/'))) return source
   return rewriteModuleSpecifiers(source, file, id => {
-    const match = /^@\/(components\/ui|components\/blocks|lib)\/([\w./-]+)$/.exec(id)
-    if (match) return directories[match[1]!] + match[2]!
+    const match = /^@\/(components\/ui|components\/blocks|components|hooks|examples|lib)\/([\w./-]+)$/.exec(id)
+    if (match) {
+      const destination = directories[match[1]!]
+      if (!id.startsWith(destination)) return destination + match[2]!
+    }
   })
 }

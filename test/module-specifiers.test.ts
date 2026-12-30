@@ -39,3 +39,23 @@ import "team's/b"
 import x = require('team\\'s/c')
 `)
 })
+
+it('routes component, example, and hook imports to the same directories as typed registry files', () => {
+  const context = createTemplateContext({
+    ...DEFAULT_CONFIG, componentsDir: 'src/components/studio/ui', libDir: 'src/tools',
+  })
+  const source = [
+    "import { Panel } from '@/components/dashboard/panel'",
+    "import { Button } from '@/components/ui/button'",
+    "export * from '@/hooks/forms/use-errors'",
+    "const sample = import('@/examples/checkout')",
+    "const text = '@/hooks/forms/use-errors'",
+  ].join('\n')
+  const actual = remapRegistryImports(source, context)
+  expect(actual).toContain("from '@/components/studio/dashboard/panel'")
+  expect(actual).toContain("from '@/components/studio/ui/button'")
+  expect(actual).toContain("from '@/tools/hooks/forms/use-errors'")
+  expect(actual).toContain("import('@/components/studio/examples/checkout')")
+  expect(actual).toContain("const text = '@/hooks/forms/use-errors'")
+  expect(remapRegistryImports(actual, context)).toBe(actual)
+})
