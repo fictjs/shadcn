@@ -31,3 +31,21 @@ it('changes static Fict classes and variants without touching text, imports, dyn
   expect(output).toContain("active && 'border-gray-950 dark:border-gray-50', `bg-${shade}`")
   expect(transformCssVars(output, colors)).toBe(output)
 })
+
+it('handles chart display props and separated class fragments without interpreting labels and partial tokens', () => {
+  const source = [
+    '<ChartLegend items={[{ label: "bg-primary", colorClass: "bg-primary/50" }]} />',
+    '<ChartTooltipContent labelClass="text-primary" />',
+    '<h1 class={headline + " text-primary"} />',
+    '<aside class={"bg-primary " + side} />',
+    '<span class={"bg-primary" + opacity} />',
+    '<Other items={[{ colorClass: "bg-primary" }]} />',
+  ].join('\n')
+  const output = transformCssVars('<>' + source + '</>', colors)
+  expect(output).toContain('label: "bg-primary", colorClass: "bg-gray-950/50 dark:bg-gray-50/50"')
+  expect(output).toContain('labelClass="text-gray-950 dark:text-gray-50"')
+  expect(output).toContain('headline + " text-gray-950 dark:text-gray-50"')
+  expect(output).toContain('"bg-gray-950 dark:bg-gray-50 " + side')
+  expect(output).toContain('"bg-primary" + opacity')
+  expect(output).toContain('<Other items={[{ colorClass: "bg-primary" }]} />')
+})

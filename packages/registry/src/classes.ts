@@ -73,6 +73,14 @@ export function rewriteClassLiterals(
       case 'TSAsExpression':
       case 'TSSatisfiesExpression': classes(node.expression); break
       case 'ArrayExpression': node.elements.forEach(classes); break
+      case 'BinaryExpression':
+        if (node.operator === '+') {
+          // A whitespace boundary ensures the other expression cannot
+          // complete this token (for example 'bg-primary' + '/50').
+          if (node.left.type === 'StringLiteral' && /\s$/.test(node.left.value)) literal(node.left)
+          if (node.right.type === 'StringLiteral' && /^\s/.test(node.right.value)) literal(node.right)
+        }
+        break
       case 'ConditionalExpression': classes(node.consequent); classes(node.alternate); break
       case 'LogicalExpression':
         if (node.operator !== '&&') classes(node.left)
@@ -95,16 +103,22 @@ export function rewriteClassLiterals(
       }
     }
     if (node.type === 'JSXOpeningElement') {
-      const logicalSide = node.name.type === 'JSXIdentifier' && menuSides.has(node.name.name)
+      const tag = node.name.type === 'JSXIdentifier' ? node.name.name : ''
+      const logicalSide = menuSides.has(tag)
       for (const attr of node.attributes) {
         if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue
         const name = attr.name.name
         const value = attr.value?.type === 'JSXExpressionContainer' ? attr.value.expression : attr.value
-        if (classProps.has(name)) {
+        if (classProps.has(name) || (tag === 'ChartTooltipContent' && (name === 'labelClass' || name === 'labelClassName'))) {
           if (attr.value?.type === 'StringLiteral') literal(attr.value, false, true)
           else classes(value)
         }
         if (name === 'render') for (const prop of properties(value)) if (classProps.has(propertyName(prop))) classes(prop.value)
+        if ((tag === 'ChartLegend' || tag === 'ChartTooltipContent') && name === 'items' && value?.type === 'ArrayExpression') {
+          for (const item of value.elements) {
+            for (const prop of properties(item)) if (propertyName(prop) === 'colorClass') classes(prop.value)
+          }
+        }
         if (name === 'classNames') for (const entry of properties(value)) classes(entry.value)
         if (logicalSide && name === 'side' && value?.type === 'StringLiteral') literal(value, true)
       }
