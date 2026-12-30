@@ -47,7 +47,17 @@ npm install @fictjs/radix-ui class-variance-authority
 ## Usage
 
 ```tsx
+import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
+
+export default function ButtonGroupExample() {
+  return (
+    <ButtonGroup aria-label="Page navigation">
+      <Button type="button" variant="outline">Previous</Button>
+      <Button type="button" variant="outline">Next</Button>
+    </ButtonGroup>
+  )
+}
 ```
 
 ## Examples
@@ -99,3 +109,8 @@ import { ButtonGroup } from "@/components/ui/button-group"
 ### Example
 
 <ComponentPreview name="button-group-example" />
+
+## API Reference
+
+- `orientation` defaults to `horizontal`. Choose `vertical` for a stack.
+- Set `attached={false}` to separate the controls. `ButtonGroupText` adds a prefix or suffix, and `ButtonGroupSeparator` divides actions.

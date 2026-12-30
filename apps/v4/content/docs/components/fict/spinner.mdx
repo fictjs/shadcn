@@ -52,6 +52,10 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
+
+export default function SpinnerExample() {
+  return <Spinner size="sm" aria-label="Saving changes" />
+}
 ```
 
 ## Examples
@@ -99,3 +103,8 @@ import { Spinner } from "@/components/ui/spinner"
 ### Example
 
 <ComponentPreview name="spinner-example" />
+
+## API Reference
+
+- `size` selects `sm`, `default` or `lg`.
+- The spinner has `role="status"` and a default name of `Loading`. Provide a localized `aria-label` or use `aria-hidden` when adjacent text already announces the action.

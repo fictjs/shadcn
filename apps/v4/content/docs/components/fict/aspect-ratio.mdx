@@ -48,6 +48,14 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+
+export default function AspectRatioExample() {
+  return (
+    <AspectRatio ratio={16 / 9}>
+      <div class="grid h-full place-items-center rounded-lg bg-muted">Preview</div>
+    </AspectRatio>
+  )
+}
 ```
 
 ## Examples
@@ -67,3 +75,8 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
 ### Example
 
 <ComponentPreview name="aspect-ratio-example" />
+
+## API Reference
+
+- `ratio` is the width divided by the height. Set `ratio={1}` for a square.
+- The parent controls width. For photos, size the image to fill the box and use `object-cover` to crop it.

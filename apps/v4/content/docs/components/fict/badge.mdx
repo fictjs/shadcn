@@ -48,6 +48,10 @@ npm install @fictjs/radix-ui class-variance-authority
 
 ```tsx
 import { Badge } from "@/components/ui/badge"
+
+export default function BadgeExample() {
+  return <Badge variant="secondary">In review</Badge>
+}
 ```
 
 ## Examples
@@ -91,3 +95,8 @@ import { Badge } from "@/components/ui/badge"
 ### Example
 
 <ComponentPreview name="badge-example" />
+
+## API Reference
+
+- `Badge` renders a span. Use `asChild` with an anchor to make a linked badge.
+- `variant` accepts `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`. Use text to communicate status independently of color.

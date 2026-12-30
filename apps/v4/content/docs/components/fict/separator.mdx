@@ -48,6 +48,16 @@ npm install @fictjs/radix-ui
 
 ```tsx
 import { Separator } from "@/components/ui/separator"
+
+export default function SeparatorExample() {
+  return (
+    <div class="grid gap-3">
+      <p>Project settings</p>
+      <Separator decorative={false} />
+      <p>Personal settings</p>
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -71,3 +81,8 @@ import { Separator } from "@/components/ui/separator"
 ### Example
 
 <ComponentPreview name="separator-example" />
+
+## API Reference
+
+- `orientation` defaults to `horizontal`. A vertical separator needs a parent with height.
+- `decorative` defaults to `true`. Set it to `false` when the division conveys structure to assistive technology.

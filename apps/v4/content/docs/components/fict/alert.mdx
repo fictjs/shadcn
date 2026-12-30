@@ -47,7 +47,16 @@ npm install class-variance-authority
 ## Usage
 
 ```tsx
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
+
+export default function AlertExample() {
+  return (
+    <Alert variant="destructive">
+      <AlertTitle>Upload failed</AlertTitle>
+      <AlertDescription>Choose a file smaller than 10 MB and try again.</AlertDescription>
+    </Alert>
+  )
+}
 ```
 
 ## Examples
@@ -75,3 +84,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 ### Example
 
 <ComponentPreview name="alert-example" />
+
+## API Reference
+
+- `Alert` uses `role="alert"`. Use it for important updates, and keep the primary message in `AlertTitle`.
+- `variant` supports `default`, `destructive` and `success`. `AlertDescription` can contain text or actions.

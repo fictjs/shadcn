@@ -48,6 +48,10 @@ npm install @fictjs/radix-ui class-variance-authority
 
 ```tsx
 import { Button } from "@/components/ui/button"
+
+export default function ButtonExample() {
+  return <Button type="button" variant="outline" size="sm">Save draft</Button>
+}
 ```
 
 ## Examples
@@ -123,3 +127,9 @@ import { Button } from "@/components/ui/button"
 ### Example
 
 <ComponentPreview name="button-example" />
+
+## API Reference
+
+- Choose `variant` from `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`.
+- `size` accepts `xs`, `sm`, `default`, `lg` and the corresponding icon sizes. Give an icon-only button an `aria-label`.
+- With `asChild`, supply one interactive child such as an anchor. Use `type="button"` for an action inside a form that should leave it open.

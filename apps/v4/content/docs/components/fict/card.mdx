@@ -41,7 +41,19 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 ## Usage
 
 ```tsx
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
+
+export default function CardExample() {
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle>Build complete</CardTitle>
+        <CardDescription>Production assets are ready.</CardDescription>
+      </CardHeader>
+      <CardContent>All 28 checks passed.</CardContent>
+    </Card>
+  )
+}
 ```
 
 ## Examples
@@ -73,3 +85,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 ### Example
 
 <ComponentPreview name="card-example" />
+
+## API Reference
+
+- `Card` uses the default spacing unless `size="sm"` is set.
+- Put `CardAction` inside `CardHeader` beside the title. Use `CardFooter` after `CardContent` for a row of actions.

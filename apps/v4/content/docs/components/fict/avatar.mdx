@@ -47,7 +47,16 @@ npm install @fictjs/radix-ui
 ## Usage
 
 ```tsx
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+
+export default function AvatarExample() {
+  return (
+    <Avatar size="lg">
+      <AvatarImage alt="Jordan Lee" />
+      <AvatarFallback>JL</AvatarFallback>
+    </Avatar>
+  )
+}
 ```
 
 ## Examples
@@ -91,3 +100,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 ### Example
 
 <ComponentPreview name="avatar-example" />
+
+## API Reference
+
+- `size` accepts `sm`, `default` and `lg`. Put `AvatarBadge` inside the root to show status.
+- Set `src` on `AvatarImage` when a photo is available. The fallback appears while loading and on failure. Set `delayMs` on `AvatarFallback` to avoid a flash on fast loads.
+- Use `AvatarGroup` for a stack of profiles and `AvatarGroupCount` for the remaining count.

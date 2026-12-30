@@ -42,6 +42,15 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
+
+export default function SkeletonExample() {
+  return (
+    <div role="status" aria-label="Loading profile" class="flex items-center gap-3">
+      <Skeleton class="size-10 rounded-full" />
+      <Skeleton class="h-4 w-32" />
+    </div>
+  )
+}
 ```
 
 ## Examples
@@ -73,3 +82,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 ### Example
 
 <ComponentPreview name="skeleton-example" />
+
+## API Reference
+
+- `Skeleton` accepts div attributes. Set the height, width and border radius with `class` to match the content that will replace it.
+- Announce loading once on the parent and remove the placeholders when the content is ready.
