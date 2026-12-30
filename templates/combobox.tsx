@@ -380,24 +380,43 @@ type ContentProps = DivProps & {
 function placementFor(props: ContentProps, direction: 'ltr' | 'rtl'): Placement {
   const fallback = resolvePlacement(props.placement, direction)
   const side = resolveSide(props.side, direction) ?? fallback.side ?? 'bottom'
-  const align = props.align ?? fallback.align ?? 'start'
+  const centered = !props.side && (props.offset != null || props.crossOffset != null)
+  const align = props.align ?? fallback.align ?? (centered ? 'center' : 'start')
   return (align === 'center' ? side : side + '-' + align) as Placement
 }
 
 export function ComboboxContent(props: ContentProps) {
-  const { model, root, visible } = useCombobox()
+  const { model, root, visible, control } = useCombobox()
   const {
     class: classProp, className = classProp, children, forceMount, anchor, side, align, sideOffset, alignOffset,
     placement, offset: distance, crossOffset, avoidCollisions, ref, ...rest
   } = props
-  const direction = useDirection()
+  const inherited = useDirection()
+  const direction = () => {
+    const dir = props.dir ?? control.dir
+    return dir === 'rtl' || dir === 'ltr' ? dir : inherited()
+  }
+  function panelOffset() {
+    // Read distances while building the middleware. Floating UI invokes the
+    // placement callback outside the reactive scope when a panel flips.
+    const mainAxis = sideOffset ?? distance ?? 4
+    const shift = crossOffset ?? 0
+    const override = alignOffset
+    const rtl = direction() === 'rtl'
+    return offset(({ placement: edge }) => {
+      // Aria's crossOffset is physical. Floating UI mirrors horizontal
+      // offsets in RTL. An explicit alignOffset uses Floating UI coordinates.
+      const mirrored = rtl && (edge.startsWith('top') || edge.startsWith('bottom'))
+      return { mainAxis, crossAxis: override ?? (mirrored ? -shift : shift) }
+    })
+  }
   const floating = useFloating({
     placement: () => placementFor(props, direction()),
     open: () => model.open(),
     transform: false,
     whileElementsMounted: autoUpdate,
     middleware: () => [
-      offset({ mainAxis: sideOffset ?? distance ?? 4, crossAxis: alignOffset ?? crossOffset ?? 0 }),
+      panelOffset(),
       ...(avoidCollisions === false ? [] : [flip({ padding: 4 }), shift({ padding: 4 })]),
       size({
         apply({ rects, elements, availableHeight, availableWidth }) {
@@ -419,7 +438,7 @@ export function ComboboxContent(props: ContentProps) {
   return model.open() || forceMount ? (
     <div
       data-slot='combobox-content'
-      dir={placement ? direction() : undefined}
+      dir={placement || crossOffset != null || distance != null ? direction() : undefined}
       hidden={!visible()}
       data-empty={model.hasMatches() ? undefined : ''}
       data-side={floating.placement().split('-')[0]}

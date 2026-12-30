@@ -861,6 +861,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadCombobox('combobox-popup')).toContain('aria-label="Search countries"')
     expect(loadCombobox('combobox-popup')).toContain("['new-zealand', 'New Zealand']")
     expect(loadCombobox('combobox-input-group')).toContain('<GlobeIcon />')
+    expect(loadCombobox('combobox-input-group')).toContain('crossOffset={-28}')
     expect(loadCombobox('combobox-input-group')).toContain("'(GMT-5) Toronto'")
     expect(loadCombobox('combobox-rtl')).toContain("let language = $state<keyof typeof translations>('ar')")
     expect(loadCombobox('combobox-rtl')).toContain('dir={text().dir}')

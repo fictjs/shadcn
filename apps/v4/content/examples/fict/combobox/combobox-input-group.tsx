@@ -37,7 +37,7 @@ export default function ComboboxInputGroupExample() {
       <ComboboxInput placeholder="Select a timezone">
         <GlobeIcon />
       </ComboboxInput>
-      <ComboboxContent class="w-60">
+      <ComboboxContent class="w-60" crossOffset={-28}>
         <ComboboxList>
           {timezones.map(([group, items]) => (
             <ComboboxGroup key={group}>

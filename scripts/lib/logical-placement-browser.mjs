@@ -29,7 +29,8 @@ export async function checkLogicalPlacement(page, mount, example) {
     await expect(button).toBeFocused()
   }
   const input = page.getByRole('combobox', { name: 'Destination' })
-  const root = page.locator('[data-slot="combobox"]')
+  const container = input => page.locator('[data-slot="combobox"]').filter({ has: input })
+  const root = container(input)
   const content = page.locator('[data-slot="combobox-content"]')
   await input.click()
   await expect(content).toHaveAttribute('data-side', 'left')
@@ -40,4 +41,25 @@ export async function checkLogicalPlacement(page, mount, example) {
     return Math.abs(host.x - box.x - box.width - 9) + Math.abs(box.y + box.height - host.y - host.height)
   }).toBeLessThan(2)
   await input.press('Escape')
+  for (const [name, align, dir, offset] of [['Timezone', 'center', 'rtl', -28], ['Region', 'end', 'ltr', -10]]) {
+    const field = page.getByRole('combobox', { name })
+    await field.click()
+    await expect(content).toHaveAttribute('data-align', align)
+    await expect(content).toHaveCSS('direction', dir)
+    const shift = async () => {
+      const panel = await content.boundingBox()
+      const host = await container(field).boundingBox()
+      const edge = align === 'center' ? 0.5 : 1
+      return Math.round(panel.x - host.x + (panel.width - host.width) * edge)
+    }
+    await expect.poll(shift).toBe(offset)
+    if (name === 'Timezone') {
+      // Finish the initial ResizeObserver and autoUpdate callbacks first.
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))))
+      await field.press('F2')
+      await expect.poll(shift).toBe(16)
+      await expect(field).toBeFocused()
+    }
+    await field.press('Escape')
+  }
 }
