@@ -291,12 +291,18 @@ async function prepareConsumer() {
     writeFileSync(path.join(examples, `installed-${fixture}.tsx`), source.replaceAll('@fictjs/shadcn-primitives/', '@/lib/primitives/'))
   }
   const docs = path.join(root, 'apps/v4/content/docs/components/fict')
+  const installedExamples = new Set(readdirSync(examples))
   const { pages } = JSON.parse(readFileSync(path.join(docs, 'meta.json'), 'utf8'))
   for (const name of pages) {
     const guide = readFileSync(path.join(docs, `${name}.mdx`), 'utf8')
     const usage = guide.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
     assert.ok(usage, `No Usage example for ${name}`)
-    write(`usage-${name}.tsx`, usage)
+    // Exercise the public copy-and-paste snippet in the same SSR and client
+    // passes as installed examples. tsc alone misses provider and portal errors.
+    assert.match(usage, /^export default /m, `Missing default Usage component for ${name}`)
+    const filename = `usage-${name}.tsx`
+    assert.ok(!installedExamples.has(filename), `Duplicate usage fixture: ${name}`)
+    write(`src/examples/${filename}`, usage)
   }
   const snippets = materializeGuideSnippets(cwd)
   stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
