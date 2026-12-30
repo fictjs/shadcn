@@ -82,7 +82,12 @@ async function checkChartCard(page, name) {
 
 async function checkAccessibleControls(page, name) {
   const root = page.locator('#app')
-  await expect(root.getByRole('button', { name: '', exact: true }), name).toHaveCount(0)
+  // A button used as a tab, option picker or switch has a different computed
+  // role. Check its exposed name even when the control displays a value.
+  const roles = ['button', 'link', 'tab', 'switch', 'checkbox', 'radio', 'radiogroup', 'combobox', 'listbox', 'slider']
+  const unnamed = roles.map(role => root.getByRole(role, { name: '', exact: true }))
+    .reduce((found, candidates) => found.or(candidates))
+  await expect(unnamed, name).toHaveCount(0)
   const issues = await root.evaluate(element => {
     const ids = Array.from(element.querySelectorAll('[id]'), node => node.id)
     const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index)
