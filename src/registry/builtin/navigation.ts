@@ -786,15 +786,19 @@ ${groupSelection('Accordion')}
 
 export function Accordion(props: SelectionProps) {
   const mode = selection(props)
-  const { class: classProp, className = classProp, type, multiple, value, defaultValue, onValueChange, ...rest } = props
-  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} />
+  const { class: classProp, className = classProp, type, multiple, value, defaultValue, onValueChange,
+    allowsMultipleExpanded, expandedKeys, defaultExpandedKeys, onExpandedChange, disabled, isDisabled, ...rest } = props
+  return <AccordionPrimitive.Root data-slot='accordion' disabled={disabled ?? isDisabled} class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} />
 }
 
 type SlotProps = { asChild?: boolean }
 
-export function AccordionItem(props: Parameters<typeof AccordionPrimitive.Item>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Item data-slot='accordion-item' class={cn('border-b', 'cn-accordion-item', className)} {...rest} />
+type ItemProps = Omit<Parameters<typeof AccordionPrimitive.Item>[0], 'value' | 'id'> & KeyedItem & {
+  isDisabled?: NativeProps['disabled']
+}
+export function AccordionItem(props: ItemProps) {
+  const { class: classProp, className = classProp, value, disabled, isDisabled, ...rest } = props
+  return <AccordionPrimitive.Item value={value ?? props.id!} disabled={disabled ?? isDisabled} data-slot='accordion-item' class={cn('border-b', 'cn-accordion-item', className)} {...rest} />
 }
 
 export function AccordionTrigger(props: Parameters<typeof AccordionPrimitive.Trigger>[0] & SlotProps) {

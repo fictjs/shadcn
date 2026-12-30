@@ -6,6 +6,9 @@ export default function GroupSelection() {
   const values = createSignal<string[]>(['one'])
   const ordered = createSignal<string[]>([])
   const selected = createSignal('left')
+  const expanded = createSignal(new Set(['north']))
+  const keyed = createSignal(new Set(['south']))
+  const single = createSignal(new Set(['south']))
   return (
     <div>
       <Accordion multiple defaultValue={['one']} onValueChange={next => ordered(next)}>
@@ -30,6 +33,24 @@ export default function GroupSelection() {
         <ToggleGroupItem value="left">Left</ToggleGroupItem>
         <ToggleGroupItem value="right">Right</ToggleGroupItem>
       </ToggleGroup>
+      <Accordion allowsMultipleExpanded defaultExpandedKeys={['north']} onExpandedChange={keys => expanded(keys)}>
+        <AccordionItem id="north"><AccordionTrigger>North</AccordionTrigger><AccordionContent>N</AccordionContent></AccordionItem>
+        <AccordionItem id="south"><AccordionTrigger>South</AccordionTrigger><AccordionContent>S</AccordionContent></AccordionItem>
+        <AccordionItem id="west" isDisabled><AccordionTrigger>West</AccordionTrigger><AccordionContent>W</AccordionContent></AccordionItem>
+      </Accordion>
+      <output id="expanded">{Array.from(expanded()).join(',')}</output>
+      <ToggleGroup selectionMode="multiple" selectedKeys={keyed} onSelectionChange={keys => keyed(keys)}>
+        <ToggleGroupItem id="bold">B</ToggleGroupItem>
+        <ToggleGroupItem id="italic" isDisabled>I</ToggleGroupItem>
+        <ToggleGroupItem value="south">S</ToggleGroupItem>
+      </ToggleGroup>
+      <output id="keyed">{Array.from(keyed()).join(',')}</output>
+      <ToggleGroup defaultSelectedKeys={['south']} onSelectionChange={keys => single(keys)}>
+        <ToggleGroupItem id="horizontal">Horizontal</ToggleGroupItem>
+        <ToggleGroupItem value="south">Vertical</ToggleGroupItem>
+      </ToggleGroup>
+      <output id="single">{Array.from(single()).join(',')}</output>
+      <ToggleGroup isDisabled><ToggleGroupItem id="blocked">Blocked</ToggleGroupItem></ToggleGroup>
       <button onClick={() => selected('left')}>Reset</button>
     </div>
   )

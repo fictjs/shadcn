@@ -117,3 +117,4 @@ export default function ToggleGroupExample() {
 - `type="single"` selects one value. `type="multiple"` uses an array of values.
 - `orientation` controls layout and keyboard movement. Set `spacing` to zero to join neighboring items.
 - For the array-based API, omit `type` and pass `defaultValue={["first"]}` or `value` with `onValueChange`. The default allows one selection or an empty array. Add `multiple` to select more than one item.
+- Use `selectionMode="multiple"` to select several keys. Pass `defaultSelectedKeys` or control `selectedKeys` with `onSelectionChange`, which receives a new `Set<string>`. Each item needs an `id` or `value`. The group and individual items support `isDisabled`.

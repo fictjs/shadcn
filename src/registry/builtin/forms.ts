@@ -310,7 +310,8 @@ type GroupProps = SelectionProps & {
   style?: Record<string, string | number>
 }
 
-type ItemProps = Parameters<typeof ToggleGroupPrimitive.Item>[0] & {
+type ItemProps = Omit<Parameters<typeof ToggleGroupPrimitive.Item>[0], 'value' | 'id'> & KeyedItem & {
+  isDisabled?: NativeProps['disabled']
   class?: string
   className?: string
   variant?: 'default' | 'outline'
@@ -331,12 +332,14 @@ export function ToggleGroup(props: GroupProps) {
     spacing = 2,
     orientation = 'horizontal',
     type, multiple, value, defaultValue, onValueChange,
+    selectionMode, selectedKeys, defaultSelectedKeys, onSelectionChange, disabled, isDisabled,
     style,
     ...rest
   } = props
   return (
     <ToggleGroupPrimitive.Root
       data-slot='toggle-group'
+      disabled={disabled ?? isDisabled}
       data-orientation={orientation}
       orientation={orientation}
       data-variant={variant}
@@ -359,13 +362,15 @@ export function ToggleGroup(props: GroupProps) {
 }
 
 export function ToggleGroupItem(props: ItemProps) {
-  const { class: classProp, className = classProp, variant = 'default', size = 'default', children, ...rest } = props
+  const { class: classProp, className = classProp, variant = 'default', size = 'default', children, value, disabled, isDisabled, ...rest } = props
   const context = useContext(ToggleGroupContext)
   const resolvedVariant = context.variant ?? variant
   const resolvedSize = context.size ?? size
   return (
     <ToggleGroupPrimitive.Item
       data-slot='toggle-group-item'
+      value={value ?? props.id!}
+      disabled={disabled ?? isDisabled}
       data-variant={resolvedVariant}
       data-size={resolvedSize}
       data-spacing={context.spacing ?? 0}

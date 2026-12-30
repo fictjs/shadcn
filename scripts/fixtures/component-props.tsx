@@ -17,6 +17,10 @@ import {
 import { ContextMenuContent, ContextMenuSeparator, ContextMenuLabel } from '@/components/ui/context-menu'
 import { MenubarTrigger, MenubarSubContent, MenubarShortcut } from '@/components/ui/menubar'
 
+export const keyedAccordion = <Accordion expandedKeys={new Set(['a'])} onExpandedChange={keys => keys.has('a')} />
+export const keyedToggle = <ToggleGroup selectedKeys={['a']} onSelectionChange={keys => keys.has('a')} />
+// @ts-expect-error Separate the string/array contracts from the key contract.
+export const ambiguousKeys = <ToggleGroup selectedKeys={['a']} value={['b']} />
 export const singleAccordion = <Accordion type="single" onValueChange={next => next.toUpperCase()} />
 export const multipleAccordion = <Accordion multiple defaultValue={['a']} onValueChange={next => next.join(',')} />
 export const clearableToggle = <ToggleGroup defaultValue={['top']} onValueChange={next => next.join(',')} />
