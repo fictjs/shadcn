@@ -3,7 +3,7 @@ import { ButtonGroup } from '@/components/ui/button-group'
 
 export default function ButtonGroupSizeExample() {
   return (
-    <div class="flex flex-col items-start gap-8">
+    <div class="flex max-w-full flex-col items-start gap-8 max-sm:**:data-[slot=button]:px-2">
       <ButtonGroup>
         <Button variant="outline" size="sm">
           Small

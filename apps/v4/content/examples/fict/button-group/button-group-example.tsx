@@ -75,7 +75,7 @@ function ButtonGroupBasic() {
   return (
     <Example title="Basic">
       <div class="flex flex-col gap-4">
-        <ButtonGroup>
+        <ButtonGroup class="max-sm:*:px-2">
           <Button variant="outline">Button</Button>
           <Button variant="outline">Another Button</Button>
         </ButtonGroup>
@@ -352,10 +352,10 @@ function ButtonGroupNested() {
 function ButtonGroupPagination() {
   return (
     <Example title="Pagination">
-      <ButtonGroup>
+      <ButtonGroup class="max-sm:*:px-2">
         <Button variant="outline" size="sm">
           <Icon icon={ArrowLeftIcon} data-icon="inline-start" />
-          Previous
+          <span class="max-sm:sr-only">Previous</span>
         </Button>
         <Button variant="outline" size="sm">
           1
@@ -373,7 +373,7 @@ function ButtonGroupPagination() {
           5
         </Button>
         <Button variant="outline" size="sm">
-          Next
+          <span class="max-sm:sr-only">Next</span>
           <Icon icon={ArrowRightIcon} data-icon="inline-end" />
         </Button>
       </ButtonGroup>
@@ -384,7 +384,7 @@ function ButtonGroupPagination() {
 function ButtonGroupPaginationSplit() {
   return (
     <Example title="Pagination Split">
-      <ButtonGroup>
+      <ButtonGroup class="max-sm:**:data-[slot=button]:px-2">
         <ButtonGroup>
           <Button variant="outline" size="sm">
             1
@@ -403,10 +403,10 @@ function ButtonGroupPaginationSplit() {
           </Button>
         </ButtonGroup>
         <ButtonGroup>
-          <Button variant="outline" size="icon-xs">
+          <Button variant="outline" size="icon-xs" aria-label="Previous page">
             <Icon icon={ArrowLeftIcon} />
           </Button>
-          <Button variant="outline" size="icon-xs">
+          <Button variant="outline" size="icon-xs" aria-label="Next page">
             <Icon icon={ArrowRightIcon} />
           </Button>
         </ButtonGroup>
@@ -442,7 +442,7 @@ function ButtonGroupTextAlignment() {
     <Example title="Text Alignment">
       <Field>
         <Label id="alignment-label">Text Alignment</Label>
-        <ButtonGroup aria-labelledby="alignment-label">
+        <ButtonGroup aria-labelledby="alignment-label" class="max-sm:*:px-2">
           <Button variant="outline" size="sm">
             Left
           </Button>
