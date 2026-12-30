@@ -4213,6 +4213,12 @@
     "description": "Styled text input example for Fict"
   },
   {
+    "name": "is-mobile-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Viewport mobile helpers and subscription utility example for Fict"
+  },
+  {
     "name": "item-avatar",
     "type": "registry:example",
     "version": "0.7.0",
@@ -4985,6 +4991,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "reasoning example for Fict"
+  },
+  {
+    "name": "render-element-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Compose native Fict elements and callbacks with live primitive state example for Fict"
   },
   {
     "name": "resizable-demo",
@@ -6353,5 +6365,17 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "typography example for Fict"
+  },
+  {
+    "name": "use-mobile-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Lifecycle-aware viewport breakpoint accessor example for Fict"
+  },
+  {
+    "name": "utils-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Shared utility helpers for classes and formatting example for Fict"
   }
 ]

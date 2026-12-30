@@ -50,6 +50,7 @@
     "input",
     "input-group",
     "input-otp",
+    "is-mobile",
     "item",
     "kbd",
     "label",
@@ -73,6 +74,7 @@
     "radio-group",
     "range-calendar",
     "reasoning",
+    "render-element",
     "resizable",
     "scroll-area",
     "scroll-fade",
@@ -105,6 +107,8 @@
     "tool",
     "tooltip",
     "trace",
-    "typography"
+    "typography",
+    "use-mobile",
+    "utils"
   ]
 }

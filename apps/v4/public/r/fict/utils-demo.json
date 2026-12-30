@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils-demo",
+  "type": "registry:example",
+  "description": "Shared utility helpers for classes and formatting example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/examples/utils-demo.tsx",
+      "content": "import { cn, clamp, formatNumber } from '@/lib/utils'\nimport { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\n\nexport default function UtilsDemoExample() {\n  let limit = $state(7500)\n  return (\n    <div class=\"grid justify-items-start gap-3\">\n      <output class={cn('font-mono text-sm', limit === 10000 && 'text-destructive')}>\n        {formatNumber(limit)} of {formatNumber(10000)} requests\n      </output>\n      <div class=\"flex gap-2\">\n        <Button variant=\"outline\" onClick={() => limit = clamp(limit - 2500, 0, 10000)}>Subtract</Button>\n        <Button onClick={() => limit = clamp(limit + 2500, 0, 10000)}>Add</Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

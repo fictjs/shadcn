@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "is-mobile-demo",
+  "type": "registry:example",
+  "description": "Viewport mobile helpers and subscription utility example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "is-mobile"
+  ],
+  "files": [
+    {
+      "path": "src/examples/is-mobile-demo.tsx",
+      "content": "import { $state, onMount, onDestroy } from 'fict'\nimport { isMobile, subscribeIsMobile } from '@/lib/hooks/is-mobile'\nimport { Button } from '@/components/ui/button'\n\nexport default function IsMobileDemoExample() {\n  let compact = $state(false)\n  let snapshot = $state('None')\n  const query = '(max-width: 768px)'\n  let unsubscribe: (() => void) | undefined\n  onMount(() => {\n    unsubscribe = subscribeIsMobile(value => { compact = value }, query)\n  })\n  onDestroy(() => unsubscribe?.())\n  return (\n    <div class=\"flex flex-wrap items-center gap-3\">\n      <Button variant=\"outline\" onClick={() => snapshot = isMobile(query) ? 'Compact' : 'Wide'}>Measure</Button>\n      <output>Now: {compact ? 'Compact' : 'Wide'} · Last measurement: {snapshot}</output>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

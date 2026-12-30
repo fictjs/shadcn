@@ -986,5 +986,17 @@
   ],
   "message-parts": [
     "message-parts-demo"
+  ],
+  "is-mobile": [
+    "is-mobile-demo"
+  ],
+  "use-mobile": [
+    "use-mobile-demo"
+  ],
+  "render-element": [
+    "render-element-demo"
+  ],
+  "utils": [
+    "utils-demo"
   ]
 }

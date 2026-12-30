@@ -1524,3 +1524,23 @@ it('uses the message-parts building blocks in the live examples', () => {
   expectCuratedFamily('message-parts')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'message-parts', previewName: 'message-parts-demo' })).toContain("createMessageParts(message")
 })
+
+it('uses the is-mobile building blocks in the live examples', () => {
+  expectCuratedFamily('is-mobile')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'is-mobile', previewName: 'is-mobile-demo' })).toContain("subscribeIsMobile(value")
+})
+
+it('uses the use-mobile building blocks in the live examples', () => {
+  expectCuratedFamily('use-mobile')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-mobile', previewName: 'use-mobile-demo' })).toContain("useIsMobile('")
+})
+
+it('uses the render-element building blocks in the live examples', () => {
+  expectCuratedFamily('render-element')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'render-element', previewName: 'render-element-demo' })).toContain("renderElement('button'")
+})
+
+it('uses the utils building blocks in the live examples', () => {
+  expectCuratedFamily('utils')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'utils', previewName: 'utils-demo' })).toContain("formatNumber(limit)")
+})
