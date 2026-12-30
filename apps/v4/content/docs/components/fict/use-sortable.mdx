@@ -71,3 +71,9 @@ export default function UseSortableDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Provide `ids()` in visible order and commit changes in `onMove(from, to)`. Mark the container with `data-sortable-list` and every row with a unique `data-sortable-id`. Spread `handle(id)` on a focusable button with `touch-action: none`.
+- Press Space or Enter to pick up and drop. Move with Up, Down, Home or End. Escape cancels. Announce `status()` in a live region and use `active()` and `over()` to style the source and target.
+- `moveItem(items, id, from, to, visible)` returns a new array. Pass the visible IDs when filtering or paging so hidden rows stay at their original positions.

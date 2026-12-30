@@ -61,3 +61,8 @@ export default function UseToastDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Mount `Toaster` once and call `useToast()` inside a component. Read the reactive `toasts` property in the view to follow the shared queue.
+- `toast(options)` returns a handle with `id`, `update(next)` and `dismiss()`. You can also call the hook’s `dismiss(id)`. The legacy `destructive` variant maps to `error`.

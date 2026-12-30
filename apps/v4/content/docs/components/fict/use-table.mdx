@@ -90,3 +90,8 @@ export default function UseTableDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Call `useTable(options)` once inside a Fict component or root. Pass an accessor such as `() => ({ data, columns, features })` when the rows or controlled state can change. The initial feature set and atoms stay fixed.
+- Read `table.state` in the view for reactive pagination, sorting and filtering. Render cells with `<FlexRender cell={cell} />` and key the cell containers by `cell.id` to keep their contents current when rows change.
