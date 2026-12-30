@@ -1,10 +1,13 @@
 import { readFile } from 'node:fs/promises'
+import { parseEnv } from 'node:util'
 import { fileURLToPath } from 'node:url'
 
 import {
   isBuiltinNamespace, isRegistryNamespace, parseRegistryName, resolveRegistryRequest,
 } from '../../packages/registry/src/namespace'
-import { RegistryNotConfiguredError } from '../../packages/registry/src/errors'
+import { readTextIfExists, resolvePathWithinRoot } from '../core/io'
+import { findProjectRoot } from '../core/project'
+import { RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError } from '../../packages/registry/src/errors'
 import type { FictcnConfig } from '../core/types'
 import { builtinLibrary } from './builtin'
 import { getBuiltinExample } from './examples'
@@ -14,13 +17,40 @@ function builtin(name: string) {
   return builtinLibrary[name] ?? getBuiltinExample(name)
 }
 
+// Only read project files for placeholders missing from the calling process.
+// Cache for one dependency traversal, never globally or in process.env.
+export function namespaceEnvironment(cwd = process.cwd()) {
+  async function load() {
+    const root = await findProjectRoot(cwd).catch(() => cwd)
+    const values = new Map<string, string>()
+    for (const file of ['.env.local', '.env.development.local', '.env.development', '.env']) {
+      const source = await readTextIfExists(resolvePathWithinRoot(root, file))
+      if (!source) continue
+      for (const [name, value] of Object.entries(parseEnv(source))) {
+        if (value !== undefined && !values.has(name)) values.set(name, value)
+      }
+    }
+    return { ...Object.fromEntries(values), ...process.env }
+  }
+  let current: ReturnType<typeof load> | undefined
+  return () => current ??= load()
+}
+
 export async function fetchNamespace(
-  config: FictcnConfig, namespace: string, name: string, timeout: number, search?: URLSearchParams,
+  config: FictcnConfig, namespace: string, name: string, timeout: number, environment: ReturnType<typeof namespaceEnvironment>,
+  search?: URLSearchParams,
 ) {
   if (!isRegistryNamespace(namespace) || !config.registries?.[namespace]) {
     throw new RegistryNotConfiguredError(namespace)
   }
-  const request = resolveRegistryRequest(config.registries[namespace], name, config.style, process.env, namespace)
+  const entry = config.registries[namespace]
+  let request
+  try {
+    request = resolveRegistryRequest(entry, name, config.style, process.env, namespace)
+  } catch (error) {
+    if (!(error instanceof RegistryMissingEnvironmentVariablesError)) throw error
+    request = resolveRegistryRequest(entry, name, config.style, await environment(), namespace)
+  }
   const url = new URL(request.url)
   if (url.protocol !== 'file:') {
     for (const [key, value] of search ?? []) url.searchParams.set(key, value)
@@ -55,7 +85,7 @@ export async function fetchNamespace(
 // or siblings for application-specific names. Repeated visits are deduplicated
 // here and cycles are reported by the installation graph resolver.
 export async function loadNamespacedEntries(
-  config: FictcnConfig, names: Iterable<string>, timeout: number,
+  config: FictcnConfig, names: Iterable<string>, timeout: number, environment: ReturnType<typeof namespaceEnvironment>,
   normalize: (payload: unknown, url: string, reference: string) => Promise<RegistryEntry | null>,
 ) {
   const entries = new Map<string, RegistryEntry>()
@@ -71,7 +101,7 @@ export async function loadNamespacedEntries(
     }
 
     const { namespace, name } = parsed
-    const { payload, url } = await fetchNamespace(config, namespace, name, timeout)
+    const { payload, url } = await fetchNamespace(config, namespace, name, timeout, environment)
     const item = await normalize(payload, url, reference)
     if (!item || item.name !== name) throw new Error('Expected a matching registry manifest for ' + reference)
     const registryDependencies = item.registryDependencies.map(child => {

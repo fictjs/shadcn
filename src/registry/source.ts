@@ -15,7 +15,7 @@ import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
 import { isItemAddress, itemAddress, publicRegistry } from './addresses'
-import { fetchNamespace, loadNamespacedEntries } from './namespaces'
+import { fetchNamespace, loadNamespacedEntries, namespaceEnvironment } from './namespaces'
 import { assertPackageSpec } from '../core/dependency'
 import { resolvePathWithinRoot } from '../core/io'
 import { loadConfig } from '../core/config'
@@ -211,6 +211,7 @@ interface RegistryDatasetOptions extends RegistrySourceOptions {
 export async function loadRegistryDataset(options: RegistryDatasetOptions): Promise<RegistryDataset> {
   const config = options.config ?? await registryConfig(options)
   const source = options.registry?.trim() || config.registry
+  const environment = namespaceEnvironment(options.cwd)
   const direct = new Map<string, RegistryEntry>()
   const addresses = new Map<string, string>()
   const requestedNames: string[] = []
@@ -293,7 +294,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
       requireFiles: false, registryUrl: 'https://raw.githubusercontent.com/',
     })
   } else if (source.startsWith('@') && !options.requireFiles && !isBuiltinNamespace(source)) {
-    const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS, options.search)
+    const { payload, url } = await fetchNamespace(config, source, 'registry', REMOTE_REGISTRY_TIMEOUT_MS, environment, options.search)
     catalog = parseCatalog(payload)
     const items = await normalizeRemoteEntries(catalog.entries, { requireFiles: false, registryUrl: url })
     entries = items.map(item => ({ ...item, name: source + '/' + item.name }))
@@ -314,7 +315,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   }
 
   if (qualified.length) {
-    const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, async (payload, url, reference) => {
+    const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, environment, async (payload, url, reference) => {
       return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, useCache: options.useCache, registryUrl: url, reference })
     })
     // Explicit names always win over the fallback inherited by a namespace.

@@ -211,3 +211,42 @@ it('writes only newly registered endpoints when a package registry already exist
   expect(JSON.parse(await read('fictcn.json')).registries).toEqual({ '@new': 'https://example.org/{name}' })
   expect(Object.keys((await loadConfig(cwd)).registries!).sort()).toEqual(['@existing', '@new'])
 })
+
+it('loads namespaced credentials per project with process precedence and no cross-request state', async () => {
+  const calls: string[] = []
+  const server = createServer((request, response) => {
+    calls.push(request.url! + ' ' + request.headers.authorization)
+    response.end(JSON.stringify(request.url?.startsWith('/registry') ? [manifest('news', [])] : manifest('news', [])))
+  })
+  const second = await mkdtemp(path.join(tmpdir(), 'fictcn-next-project-'))
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error()
+    const config = { registries: { '@private': {
+      url: 'http://127.0.0.1:' + address.port + '/{name}',
+      headers: { Authorization: 'Bearer ${FICTCN_TEST_PRIVATE_KEY}' }, params: { site: '${FICTCN_TEST_SITE}' },
+    } } }
+    await put('fictcn.json', config)
+    await put('.env', 'FICTCN_TEST_PRIVATE_KEY=base\nFICTCN_TEST_SITE=base')
+    await put('.env.development', 'FICTCN_TEST_SITE=dev')
+    await put('.env.development.local', 'FICTCN_TEST_SITE="dev 2"\nFICTCN_TEST_PRIVATE_KEY=dev')
+    await put('.env.local', 'FICTCN_TEST_PRIVATE_KEY=first')
+    await writeFile(path.join(second, 'package.json'), '{}')
+    await writeFile(path.join(second, 'fictcn.json'), JSON.stringify(config))
+    await writeFile(path.join(second, '.env'), 'FICTCN_TEST_PRIVATE_KEY=second\nFICTCN_TEST_SITE=next')
+    await runAdd({ cwd, components: ['@private/news'], skipInstall: true })
+    await runView({ cwd: second, items: ['@private/news'] })
+    expect(process.env.FICTCN_TEST_PRIVATE_KEY).toBeUndefined()
+    vi.stubEnv('FICTCN_TEST_PRIVATE_KEY', 'shell')
+    await runListFromRegistry({ cwd, registry: '@private' })
+    expect(calls).toEqual(['/news?site=dev+2 Bearer first', '/news?site=next Bearer second', '/registry?site=dev+2 Bearer shell'])
+    expect(await read('fictcn.lock.json')).not.toMatch(/first|second|dev\+2|Bearer/)
+  } finally {
+    vi.unstubAllEnvs()
+    server.close()
+    await once(server, 'close')
+    await rm(second, { recursive: true, force: true })
+  }
+})
