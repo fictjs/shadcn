@@ -6,6 +6,7 @@ import postcss from 'postcss'
 import { expect, it } from 'vitest'
 import { buildRegistry, renderRegistryCss } from '../packages/registry/src'
 import { runAdd, runDiff, runRemove, runUpdate, runView } from '../src'
+import { resolveRegistryItems } from '../src/registry-api'
 import palettes from '../src/registry/builtin/palettes.json'
 
 it('preserves paired fallback channels and exact Fict colors in either key order', () => {
@@ -80,6 +81,45 @@ it('installs, updates and removes both standalone and attached styles without di
     await runRemove({ cwd, entries: components })
     expect(await read('app.css')).toBe('/* custom */\n')
     await expect(read(file)).rejects.toMatchObject({ code: 'ENOENT' })
+  } finally {
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
+
+it('resolves structured style metadata in dependency order without re-emitting rendered sheets', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-style-metadata-'))
+  const put = (file: string, data: object) => writeFile(path.join(cwd, file), JSON.stringify(data))
+  try {
+    const shared = {
+      name: 'shared', type: 'registry:style',
+      cssVars: { light: { accent: '#123', border: '#456' } },
+      css: { '.tag': { color: 'red', display: ['inline'] } },
+      tailwind: { config: { theme: { extend: { colors: { brand: '#123' } } }, plugins: ['one'] } },
+    }
+    const site = {
+      name: 'site', type: 'registry:item', registryDependencies: ['shared'],
+      cssVars: { light: { accent: '#abc' }, dark: { accent: '#fff' } },
+      css: { '.tag': { background: 'white', display: ['inline-flex'] } },
+      tailwind: { config: { theme: { extend: { spacing: { 9: '2.25rem' } } }, plugins: ['two'] } },
+    }
+    const url = pathToFileURL(path.join(cwd, 'registry.json')).href
+    await put('package.json', {})
+    await put('fictcn.json', { registry: url })
+    await put('registry.json', [shared, site])
+    const manifests = await runView({ cwd, items: ['site'], dependencies: true })
+    expect(manifests).toMatchObject([shared, site])
+    await put('roundtrip.json', manifests)
+    const tree = await resolveRegistryItems(['site'], {
+      cwd, config: { registry: pathToFileURL(path.join(cwd, 'roundtrip.json')).href },
+    })
+    expect(tree).toMatchObject({
+      cssVars: { light: { accent: '#abc', border: '#456' }, dark: { accent: '#fff' } },
+      css: { '.tag': { color: 'red', background: 'white', display: ['inline', 'inline-flex'] } },
+      tailwind: { config: {
+        theme: { extend: { colors: { brand: '#123' }, spacing: { 9: '2.25rem' } } }, plugins: ['one', 'two'],
+      } },
+    })
+    expect(tree.files).toHaveLength(2)
   } finally {
     await rm(cwd, { recursive: true, force: true })
   }

@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url'
 
 import { gitHubItemAddress, githubRegistrySession, parseGitHubItem, parseGitHubRegistry } from '../../packages/registry/src/github'
 import { registrySchemaUrl } from '../../packages/registry/src/urls'
-import { registryItemTypeSchema, registryPaginationSchema, type Registry } from '../../packages/registry/src/schema'
+import {
+  registryItemCssSchema, registryItemCssVarsSchema, registryItemTailwindSchema,
+  registryItemTypeSchema, registryPaginationSchema, type Registry,
+} from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { renderRegistryFont } from '../../packages/registry/src/font'
 import { renderRegistryCss } from '../../packages/registry/src/css'
@@ -98,6 +101,7 @@ interface RemoteRegistryEntry {
   meta?: unknown
   config?: unknown
   font?: unknown
+  tailwind?: unknown
   cssVars?: unknown
   css?: unknown
 }
@@ -535,9 +539,10 @@ function record(value: unknown): Record<string, unknown> | undefined {
 }
 
 function isBundle(entry: RemoteRegistryEntry) {
-  return (entry.type === 'registry:item' || entry.type === 'registry:base' || entry.type === 'registry:internal') && mergeStringArrays(
-    entry.registryDependencies, entry.dependencies, entry.devDependencies,
-  ).length > 0
+  return (entry.type === 'registry:item' || entry.type === 'registry:base' || entry.type === 'registry:internal') &&
+    (Boolean(record(entry.tailwind)?.config) || mergeStringArrays(
+      entry.registryDependencies, entry.dependencies, entry.devDependencies,
+    ).length > 0)
 }
 
 // A public index can contain just { name, type, description }. Fetch sibling
@@ -642,7 +647,7 @@ async function normalizeRemoteEntry(
     if (!isRegistryItemName(name)) throw new Error('Invalid registry style name.')
     const content = [font?.css, renderRegistryCss(entry)].filter(Boolean).join('\n\n')
     // A previously rendered manifest already carries the generated sheet.
-    const rendered = font && files.some(file => file.path.endsWith('.css') &&
+    const rendered = files.some(file => file.path.endsWith('.css') &&
       file.content(createTemplateContext(DEFAULT_CONFIG)).trim() === content)
     if (content && !rendered) files.push({
       path: '{{themesDir}}/registry/' + (options.reference ?? name) + '.css',
@@ -678,6 +683,9 @@ async function normalizeRemoteEntry(
     font: font?.font,
     baseConfig: entry.type === 'registry:base' ? record(entry.config) : undefined,
     metadata: {
+      ...(entry.css !== undefined && { css: registryItemCssSchema.parse(entry.css) }),
+      ...(entry.cssVars !== undefined && { cssVars: registryItemCssVarsSchema.parse(entry.cssVars) }),
+      ...(entry.tailwind !== undefined && { tailwind: registryItemTailwindSchema.parse(entry.tailwind) }),
       ...(typeof entry.author === 'string' && { author: entry.author }),
       ...(typeof entry.docs === 'string' && { docs: entry.docs }),
       ...(typeof entry.extends === 'string' && { extends: entry.extends }),

@@ -128,10 +128,24 @@ export function getRegistryItems(items: string[], options: RegistryApiOptions = 
   return view(items, options, false)
 }
 
+// Combine portable metadata in dependency order. Never follow inherited keys
+// or assign a registry-supplied property via an object prototype setter.
+function mergeMetadata(base: unknown, value: unknown): unknown {
+  if (Array.isArray(value)) return Array.isArray(base) ? [...base, ...value] : value
+  if (!value || typeof value !== 'object') return value
+  const result = new Map(base && typeof base === 'object' && !Array.isArray(base) ? Object.entries(base) : [])
+  for (const [name, child] of Object.entries(value)) result.set(name, mergeMetadata(result.get(name), child))
+  return Object.fromEntries(result)
+}
+
 export async function resolveRegistryItems(items: string[], options: RegistryApiOptions = {}) {
   const manifests = await view(items, options, true)
+  const metadata: Record<string, unknown> = {}
   const files = new Map<string, RegistryItemFile>()
   for (const item of manifests) {
+    for (const field of ['css', 'cssVars', 'tailwind'] as const) {
+      if (item[field]) metadata[field] = mergeMetadata(metadata[field], item[field])
+    }
     for (const file of item.files ?? []) {
       const destination = file.target ?? file.path
       const previous = files.get(destination)
@@ -145,6 +159,7 @@ export async function resolveRegistryItems(items: string[], options: RegistryApi
   const tools = manifests.flatMap(item => item.devDependencies ?? [])
   const docs = manifests.flatMap(item => item.docs ? [item.docs] : [])
   return registryResolvedItemsTreeSchema.parse({
+    ...metadata,
     dependencies: [...dependencies], devDependencies: developmentOnly(dependencies, tools),
     files: [...files.values()], fonts: manifests.filter(item => item.type === 'registry:font'),
     ...(docs.length && { docs: docs.join('\n\n') }),
