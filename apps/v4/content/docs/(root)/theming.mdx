@@ -20,3 +20,25 @@ Fict shadcn components use semantic CSS variables such as `--background`, `--for
 ```
 
 Apply a maintained theme with `npx @fictjs/shadcn@latest theme apply theme-zinc`.
+
+## Apply a complete design
+
+Use the [project designer](/create) to compare styles, palettes, radius, menu settings, fonts and icons. The same design can be shared by name, code or Create URL. Preview a change before writing to a project with existing components.
+
+```bash
+fictcn preset list
+fictcn apply mira --dry-run
+fictcn apply mira --only font
+fictcn apply --base-color neutral --theme blue --chart-color blue
+fictcn apply --icon-library tabler --pointer
+```
+
+The style determines the component classes. A preset also supplies design tokens and font packages. `--only font` leaves the project palette in place. Locally edited files require review when changing styles. To see the current design, run `fictcn preset resolve`.
+
+## Scope a palette
+
+`fictcn theme apply theme-v4-blue` installs the CSS and registers its import. Activate it by putting `class="theme-v4-blue"` or `data-theme="blue"` on the document or a subtree. Use the document element when menus open in a portal elsewhere on the page. The [Themes gallery](/themes) lets you compare palettes. Add a [dark mode control](/docs/dark-mode) to let users choose their preference.
+
+## Typography
+
+Use `--font` and `--font-heading` for app-wide choices. Install a font by name with `fictcn add font-inter font-heading-instrument-serif`. For articles and rendered Markdown, the [Typeset designer](/typeset) controls line length, size and paragraph spacing independently.

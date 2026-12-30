@@ -1,0 +1,50 @@
+---
+title: Dark Mode
+description: Match system appearance, remember a choice and select a mode before first paint.
+---
+
+## Add the provider
+
+Install `fictcn add theme-provider button` or try the [full mode toggle](/docs/components/fict/theme-provider) with `fictcn add mode-toggle`. Place one provider around your application shell. A child reads the preference with `useTheme` and can select `light`, `dark` or `system`.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { ThemeProvider, useTheme } from '@/components/ui/theme-provider'
+
+function Appearance() {
+  const theme = useTheme()
+  return (
+    <div role="group" aria-label="Appearance">
+      {(['light', 'dark', 'system'] as const).map(mode => (
+        <Button key={mode} aria-pressed={theme.theme() === mode}
+          onClick={() => theme.setTheme(mode)}>
+          {mode}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
+export function App() {
+  return (
+    <ThemeProvider defaultTheme="system" storageKey="studio-mode">
+      <Appearance />
+    </ThemeProvider>
+  )
+}
+```
+
+## Avoid an initial flash
+
+For server rendering, generate the initialization script in your document template. Run it in the head before the stylesheets load. Use the same default and storage key as the provider. The helper returns JavaScript source for the script element.
+
+```ts
+import { getThemeScript } from '@/lib/theme-bootstrap'
+
+export const modeScript = getThemeScript({
+  defaultTheme: 'system',
+  storageKey: 'studio-mode',
+})
+```
+
+The provider updates the classes on the document element. Set `storageKey={null}` to keep the preference in memory only. Use `enableColorScheme={false}` if your shell owns the browser's native control colors. [Theming](/docs/theming) explains how to customize both palettes.
