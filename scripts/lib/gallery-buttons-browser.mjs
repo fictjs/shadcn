@@ -5,6 +5,8 @@ export async function checkGalleryButtons(page, mount) {
   const voice = page.getByRole('button', { name: 'Voice mode' })
   const input = page.getByRole('textbox', { name: 'Message draft' })
   await input.scrollIntoViewIfNeeded()
+  // Scroll events dismiss the tooltip. Flush the positioning scroll before tabbing.
+  await input.evaluate(() => new Promise(resolve => globalThis.requestAnimationFrame(() => resolve())))
   await input.focus()
   await input.press('Tab')
   await expect(voice).toBeFocused()

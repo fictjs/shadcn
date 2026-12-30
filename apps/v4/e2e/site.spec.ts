@@ -160,6 +160,8 @@ test.describe("Fict shadcn website", () => {
     const gallery = page.frameLocator('iframe[data-registry-item="button-group-example"]')
     const input = gallery.getByRole("textbox", { name: "Message draft" })
     await input.scrollIntoViewIfNeeded()
+    // Scroll events dismiss the tooltip. Flush the positioning scroll before tabbing.
+    await input.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
     await input.focus()
     await input.press("Tab")
     await expect(gallery.getByRole("button", { name: "Voice mode" })).toBeFocused()

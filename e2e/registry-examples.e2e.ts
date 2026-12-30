@@ -29,6 +29,8 @@ test('the button group gallery renders its own tooltip provider and source', asy
   const root = page.locator('[data-live-preview="button-group-example"]')
   const input = root.getByRole('textbox', { name: 'Message draft' })
   await input.scrollIntoViewIfNeeded()
+  // Scroll events dismiss the tooltip. Flush the positioning scroll before tabbing.
+  await input.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
   await input.focus()
   await input.press('Tab')
   await expect(root.getByRole('button', { name: 'Voice mode' })).toBeFocused()
