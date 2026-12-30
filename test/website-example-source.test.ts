@@ -1559,3 +1559,13 @@ it('uses the use-toast building blocks in the live examples', () => {
   expectCuratedFamily('use-toast')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-toast', previewName: 'use-toast-demo' })).toContain("notices.dismiss()")
 })
+
+it('uses the use-form building blocks in the live examples', () => {
+  expectCuratedFamily('use-form')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-form', previewName: 'use-form-demo' })).toContain("form.setValue(")
+})
+
+it('uses the use-form-action building blocks in the live examples', () => {
+  expectCuratedFamily('use-form-action')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-form-action', previewName: 'use-form-action-demo' })).toContain("data.get('points')")
+})

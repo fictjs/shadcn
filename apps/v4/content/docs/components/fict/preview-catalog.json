@@ -1007,5 +1007,11 @@
   ],
   "use-toast": [
     "use-toast-demo"
+  ],
+  "use-form": [
+    "use-form-demo"
+  ],
+  "use-form-action": [
+    "use-form-action-demo"
   ]
 }

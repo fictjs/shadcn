@@ -108,6 +108,8 @@
     "tooltip",
     "trace",
     "typography",
+    "use-form",
+    "use-form-action",
     "use-mobile",
     "use-sortable",
     "use-table",

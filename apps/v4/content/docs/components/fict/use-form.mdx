@@ -1,0 +1,42 @@
+---
+title: useForm
+description: Edit a draft with typed field bindings and submit a snapshot to an application callback.
+component: true
+---
+
+<ComponentPreview name="use-form-demo" />
+
+## Installation
+
+```bash
+npx @fictjs/shadcn@latest add use-form
+```
+
+## Usage
+
+```tsx
+import { $state } from 'fict'
+import { useForm } from '@/lib/hooks/use-form'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+
+export default function UseFormDemoExample() {
+  let name = $state('Alex')
+  const form = useForm({
+    defaultValues: { name: 'Alex' },
+    onSubmit: ({ value }) => { name = value.name },
+  })
+  return (
+    <form class="grid w-full max-w-xs gap-3" onSubmit={event => { void form.submit(event) }}>
+      <Label for="display-name">Display name</Label>
+      <Input id="display-name" autoComplete="name" required
+        value={form.value('name')} onInput={event => form.setValue('name', event.currentTarget.value)} />
+      <Button type="submit" disabled={form.submitting()}>Save changes</Button>
+      <output class="text-sm text-muted-foreground">Profile: {name}</output>
+    </form>
+  )
+}
+```
+
+## Examples

@@ -6367,6 +6367,18 @@
     "description": "typography example for Fict"
   },
   {
+    "name": "use-form-action-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Abortable FormData submissions with pending, error and reset state example for Fict"
+  },
+  {
+    "name": "use-form-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Typed TanStack Form fields and Standard Schema validation for Fict example for Fict"
+  },
+  {
     "name": "use-mobile-demo",
     "type": "registry:example",
     "version": "0.7.0",

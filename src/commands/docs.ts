@@ -7,8 +7,6 @@ const associatedGuides: Record<string, keyof typeof previews> = {
   'create-tanstack-chat': 'tanstack-ai-helper',
   'use-tanstack-chat': 'tanstack-ai-helper',
   'use-chat': 'chat',
-  'use-form': 'form-tanstack',
-  'use-form-action': 'form-next',
   'use-highlighted-code': 'code-block',
 }
 

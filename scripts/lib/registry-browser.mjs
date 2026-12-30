@@ -1,3 +1,4 @@
+import { checkFormHooks } from './form-hooks-browser.mjs'
 import { checkToastHook } from './toast-hook-browser.mjs'
 import { checkCollectionHooks } from './collection-hooks-browser.mjs'
 import { checkHelperDemos } from './helper-demos-browser.mjs'
@@ -166,6 +167,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkFormHooks(page, mount)
     await checkToastHook(page, mount)
     await checkCollectionHooks(page, mount)
     await checkHelperDemos(page, mount)
