@@ -12,7 +12,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 98 documentation topics | Component, AI Elements, form, helper, React package and utility guides, grouped by section across bases. The tests resolve Fict aliases and check the guide navigation and preview catalog. |
 | 72 modules | 436 named exports, including types, and 405 `data-slot` names |
 | 931 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix, Base, Aria, UI SDK and New York v4 blocks, charts, examples and featured applications, including RTL imports |
-| 65 blocks and 70 charts | Current and legacy names, chart titles, descriptions and the cards in three preview layouts |
+| 65 blocks and 70 charts | Current and legacy names, cards in three preview layouts, and chart recipes with the reference data, series, colors, axes, icons, legends and trend captions |
 | 752 distinct examples | Installable manifests for the union of the source and documentation example directories |
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
 | 16 landing page cards | The Cards link on the Fict home page opens `/examples/cards`. It shares the installed `preview-02` cards and message scroller demo. Narrow layouts keep all the cards available. |
@@ -21,6 +21,8 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 24 CLI command paths and aliases | The installed executable recognizes each command and its documented option names, with 49 distinct long and short flags |
 | 7 MCP tools | The packed CLI completes an editor handshake over stdio, exposes the 13 expected input keys across the tools and handles a request to each |
 | 9 JavaScript entry points | 111 public values, 26 type exports and 22 parts of compound components |
+
+The [chart package](../packages/charts/README.md) renders SVG from Fict data. The interactive area, line and bar charts use daily samples from April through June 2024. The area picker includes both ends of the selected range. Changing the month in the pie chart updates its center value. Selecting a slice with the keyboard updates the month picker too. Tests mount the 70 chart blocks individually, then exercise the controls together.
 
 The [Fict index](../apps/v4/public/r/index.json) includes additional Fict-specific items. The counts in [the inventory](../README.md#built-in-registry) cover that whole catalog. An installed example can bring in several other entries. The website's featured example pages also reuse installable blocks.
 
