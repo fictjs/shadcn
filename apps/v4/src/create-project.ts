@@ -11,17 +11,20 @@ export function wireProjectControls(
   const targets = root.querySelectorAll<HTMLButtonElement>("[data-create-target]")
   const input = fields.querySelector<HTMLInputElement>("[data-project-name]")!
   const template = fields.querySelector<HTMLSelectElement>("[data-project-template]")!
+  const layout = fields.querySelector<HTMLSelectElement>("[data-project-layout]")!
   const error = fields.querySelector<HTMLElement>("#project-name-error")!
   const copy = root.querySelector<HTMLButtonElement>("[data-create-copy]")!
   const project = params.get("project") ?? ""
   let enabled = isProjectName(project)
   if (enabled) input.value = project
+  layout.value = enabled && params.get("monorepo") === "true" ? "monorepo" : "single"
 
   targets.forEach(button => button.addEventListener("click", () => {
     enabled = button.dataset.createTarget === "new"
     change()
   }))
   input.addEventListener("input", change)
+  layout.addEventListener("change", change)
   template.addEventListener("change", () => {
     if (isProjectTemplate(template.value)) state.template = template.value
     change()
@@ -31,10 +34,13 @@ export function wireProjectControls(
     reset() {
       enabled = false
       input.value = "my-app"
+      layout.value = "single"
     },
     write(params: URLSearchParams) {
       if (enabled && isProjectName(input.value)) params.set("project", input.value)
       else params.delete("project")
+      if (enabled && isProjectName(input.value) && layout.value === "monorepo") params.set("monorepo", "true")
+      else params.delete("monorepo")
     },
     render(item: CreateCatalogItem, design: CreateDesign) {
       heading.textContent = enabled ? "Create a Fict app" : "Install in your Fict project"
@@ -49,7 +55,7 @@ export function wireProjectControls(
       copy.disabled = invalid
       copy.dataset.copied = "false"
       return buildCreateInstallCommand(item, state.theme, state.font, design,
-        enabled ? { name: input.value, template: state.template } : undefined)
+        enabled ? { name: input.value, template: state.template, monorepo: layout.value === "monorepo" } : undefined)
     },
   }
 }

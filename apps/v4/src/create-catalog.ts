@@ -164,7 +164,7 @@ export const createDefaults = {
 
 export function buildCreateInstallCommand(
   item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign,
-  project?: { name: string; template: string },
+  project?: { name: string; template: string; monorepo?: boolean },
 ): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
   const direct = item.kind === "component" || (item.kind === "example" && !item.block)
@@ -173,7 +173,8 @@ export function buildCreateInstallCommand(
   if (project) {
     if (!isProjectTemplate(project.template) || !isProjectName(project.name)) return ""
     const settings = design?.preset ? ["--preset", encodePreset(design.preset), ...flags] : ["--font", font, theme]
-    const init = [cli, "init --template", project.template, "--name", project.name, ...settings, item.block ?? item.id].join(" ")
+    const layout = project.monorepo ? ["--monorepo"] : []
+    const init = [cli, "init --template", project.template, "--name", project.name, ...layout, ...settings, item.block ?? item.id].join(" ")
     return [init, `cd ${project.name}`, "pnpm dev"].join("\n")
   }
   if (design?.preset) {

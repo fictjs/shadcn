@@ -1190,6 +1190,13 @@ function CreatePage() {
                       ))}
                     </select>
                   </label>
+                  <label>
+                    Project layout
+                    <select data-project-layout>
+                      <option value="single">Single app</option>
+                      <option value="monorepo">Monorepo with shared UI</option>
+                    </select>
+                  </label>
                   <p role="alert" id="project-name-error" hidden>Use a project name like my-app, without spaces or paths.</p>
                 </div>
               </div>

@@ -265,6 +265,8 @@ test("Create starter command carries the complete design on narrow screens", asy
   ].join("\n"))
   await page.getByRole("textbox", { name: "Project name" }).fill("compact")
   await expect(code).toContainText("--name compact")
+  await page.getByRole("combobox", { name: "Project layout" }).selectOption("monorepo")
+  await expect(code).toContainText("--name compact --monorepo --preset")
   await expect(page.locator(".create-command-card")).toBeVisible()
   expect(await page.locator(".create-command-code").evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
