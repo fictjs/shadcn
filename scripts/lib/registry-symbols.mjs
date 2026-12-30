@@ -60,3 +60,28 @@ export function galleryTitles(file, code) {
   visit(source)
   return [...titles].sort()
 }
+
+// Record actual slot attributes, including props passed through renderElement
+// and the alternatives of statically named conditional slots. A CSS selector
+// referencing another component's slot is not evidence that a part exists.
+export function registrySlots(file, code) {
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
+  const slots = new Set()
+  function collect(node) {
+    if (!node) return
+    if (ts.isStringLiteralLike(node)) slots.add(node.text)
+    else if (ts.isJsxExpression(node) || ts.isParenthesizedExpression(node)) collect(node.expression)
+    else if (ts.isConditionalExpression(node)) {
+      collect(node.whenTrue)
+      collect(node.whenFalse)
+    }
+  }
+  function visit(node) {
+    if ((ts.isJsxAttribute(node) || ts.isPropertyAssignment(node)) && node.name.text === 'data-slot') {
+      collect(node.initializer)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return [...slots].sort()
+}

@@ -2,10 +2,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
-import { galleryTitles, registrySymbols } from './lib/registry-symbols.mjs'
+import { galleryTitles, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 const modules = new Map()
+const slots = new Map()
 for (const entry of listBuiltinComponentNames()) {
   for (const { relativePath, content } of renderComponentFiles(entry, DEFAULT_CONFIG)) {
     // A private helper can share the public entry's basename.
@@ -13,6 +14,7 @@ for (const entry of listBuiltinComponentNames()) {
     const id = relativePath.split('/').pop().replace(/\.tsx?$/, '')
     if (modules.has(id)) throw new Error(`Duplicate public module ${id} in ${relativePath}`)
     modules.set(id, registrySymbols(relativePath, content))
+    slots.set(id, new Set(registrySlots(relativePath, content)))
   }
 }
 const blocks = new Set(listBuiltinBlockNames())
@@ -21,6 +23,9 @@ for (const [id, names] of Object.entries(reference.modules)) {
   const found = modules.get(id)
   if (!found) missing.push(`Missing module ${id}`)
   else for (const name of names) if (!found.has(name)) missing.push(`Missing export ${id}.${name}`)
+}
+for (const [id, names] of Object.entries(reference.slots)) {
+  for (const name of names) if (!slots.get(id)?.has(name)) missing.push(`Missing slot ${id}[data-slot=${name}]`)
 }
 for (const name of [...reference.blocks, ...reference.legacyBlocks, ...reference.charts]) if (!blocks.has(name)) missing.push(`Missing block ${name}`)
 const examples = new Set([...reference.registryExamples, ...reference.docsExamples])
@@ -42,6 +47,6 @@ for (const name of examples) {
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)

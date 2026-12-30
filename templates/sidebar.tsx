@@ -257,10 +257,10 @@ function SidebarAction(props: SlottedButton & { part: 'menu-action' | 'group-act
   )
   if (asChild) {
     const slotted = rest as SlotProps
-    return <Slot.Root data-slot={'sidebar-' + part} data-sidebar={part} class={classes} {...slotted} />
+    return <Slot.Root data-slot={part === 'menu-action' ? 'sidebar-menu-action' : 'sidebar-group-action'} data-sidebar={part} class={classes} {...slotted} />
   }
   const button = rest as ButtonProps
-  return <button data-slot={'sidebar-' + part} data-sidebar={part} type="button" class={classes} {...button} />
+  return <button data-slot={part === 'menu-action' ? 'sidebar-menu-action' : 'sidebar-group-action'} data-sidebar={part} type="button" class={classes} {...button} />
 }
 
 export function SidebarGroupAction(props: SlottedButton) {

@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
-import { galleryTitles, previewCards, registrySymbols } from './lib/registry-symbols.mjs'
+import { galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const root = path.resolve(argv[2])
@@ -13,6 +13,7 @@ const registry = path.join(root, 'apps/v4/registry')
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const bases = ['bases/radix', 'bases/base', 'bases/aria', 'bases/ui-sdk', 'new-york-v4']
 const modules = new Map()
+const slots = new Map()
 function addModule(file, code) {
   const name = path.parse(file).name
   const names = modules.get(name) ?? new Set()
@@ -43,7 +44,13 @@ for (const base of bases) {
     if (!existsSync(dir)) continue
     for (const file of readdirSync(dir).sort()) {
       if (file.startsWith('_') || !/\.tsx?$/.test(file)) continue
-      addModule(file, readFileSync(path.join(dir, file), 'utf8'))
+      const code = readFileSync(path.join(dir, file), 'utf8')
+      addModule(file, code)
+      if (folder === 'ui') {
+        const id = path.parse(file).name
+        const names = new Set([...(slots.get(id) ?? []), ...registrySlots(file, code)])
+        if (names.size) slots.set(id, [...names].sort())
+      }
     }
   }
   for (const file of readdirSync(path.join(baseDir, 'blocks'), { withFileTypes: true })) {
@@ -95,6 +102,7 @@ const snapshot = {
   charts,
   revision,
   bases,
+  slots: Object.fromEntries([...slots.keys()].sort().map(id => [id, slots.get(id)])),
   modules: Object.fromEntries([...modules.keys()].sort().map(key => [key, [...modules.get(key)].sort()])),
   blocks: [...blocks].sort(),
   legacyBlocks: [...legacyBlocks].sort(),
