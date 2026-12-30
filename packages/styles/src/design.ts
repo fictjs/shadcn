@@ -9,6 +9,17 @@ export interface DesignOptions extends Design {
 export const designKeys = Object.keys(presetValues).filter(key => key !== 'style') as Exclude<PresetKey, 'style'>[]
 export const designFlags = ['rtl', 'pointer'] as const
 
+export type DesignPart = 'font' | 'theme'
+
+export function parseDesignParts(only?: string | null): DesignPart[] | undefined {
+  if (only == null) return undefined
+  const parts = only.split(',').map(token => token.trim().toLowerCase().replace(/^fonts$/, 'font')).filter(Boolean)
+  if (!parts.length || !parts.every(part => part === 'font' || part === 'theme')) {
+    throw new Error('Use --only theme, --only font or --only theme,font.')
+  }
+  return [...new Set(parts)]
+}
+
 export function validateDesign(input: unknown): asserts input is Design {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Expected a design object.')
   for (const [key, value] of Object.entries(input)) {

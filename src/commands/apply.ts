@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 
 import {
-  configureDesign, designFlags, designFonts, designKeys, type DesignOptions,
+  configureDesign, designFlags, designFonts, designKeys, parseDesignParts, type DesignOptions,
 } from '../../packages/styles/src/design'
 import { loadConfig, loadLock, saveLock } from '../core/config'
 import { CONFIG_FILE, LOCK_FILE } from '../core/constants'
@@ -26,15 +26,12 @@ export interface ApplyOptions extends DesignOptions {
 
 function nextConfig(previous: FictcnConfig, options: ApplyOptions): FictcnConfig {
   const preset = configureDesign(previous, options)
-  if (options.only === undefined) return { ...previous, ...preset }
-  const parts = options.only.split(',').map(value => value.trim().toLowerCase().replace(/^fonts$/, 'font'))
-  if (parts.some(part => part !== 'theme' && part !== 'font')) {
-    throw new Error('Use --only theme, --only font or --only theme,font.')
-  }
+  const parts = parseDesignParts(options.only)
+  if (!parts) return { ...previous, ...preset }
   const design = { ...previous.design }
   for (const key of designKeys) {
     const value = preset.design?.[key]
-    if (value === undefined || key === 'iconLibrary' || key === 'menuColor') continue
+    if (value === undefined || key === 'iconLibrary') continue
     if (parts.includes(key === 'font' || key === 'fontHeading' ? 'font' : 'theme')) {
       Object.assign(design, { [key]: value })
     }
