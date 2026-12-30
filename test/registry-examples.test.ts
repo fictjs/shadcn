@@ -17,7 +17,9 @@ describe('installable Fict examples', () => {
     expect(JSON.parse(runList({ type: 'examples', json: true })).map((entry: { name: string }) => entry.name)).toEqual(names)
     expect(runList({ type: 'components' })).not.toContain('button-group-example')
     expect(getBuiltinExample('../button')).toBeNull()
-    expect(getBuiltinExample('button-group-example')?.dependencies).toContain('lucide@0.474.0')
+    expect(getBuiltinExample('button-group-example')?.registryDependencies).toContain('example-icons')
+    expect(getBuiltinExample('button-group-example')?.dependencies).not.toContain('lucide@0.474.0')
+    expect(getBuiltinExample('icon-demo')?.dependencies).toContain('lucide@0.474.0')
   })
 
   it.each(['builtin', pathToFileURL(path.resolve('apps/v4/public/r/fict')).href])(
@@ -32,11 +34,13 @@ describe('installable Fict examples', () => {
       const components = ['button-group-example']
       const file = path.join(cwd, 'kit/examples/button-group-example.tsx')
       const preview = await runAdd({ cwd, components, dryRun: true })
-      expect(preview.added).toEqual(expect.arrayContaining(['button-group-example', 'button-group', 'tooltip', 'direction']))
+      expect(preview.added).toEqual(expect.arrayContaining(['button-group-example', 'button-group', 'tooltip', 'direction', 'example-icons', 'component-icons']))
       await expect(readFile(file)).rejects.toMatchObject({ code: 'ENOENT' })
       await runAdd({ cwd, components, skipInstall: true })
       const initial = await readFile(file, 'utf8')
       expect(initial).toContain('~/kit/ui/tooltip')
+      expect(initial).toContain('~/kit/lib/example-icons')
+      expect(await readFile(path.join(cwd, 'kit/lib/example-icons.ts'), 'utf8')).toContain('~/kit/lib/component-icons')
       expect(initial).not.toContain('@/components')
       expect((await loadLock(cwd)).components['button-group-example'].source).toBe(registry)
       expect((await runDiff({ cwd })).changed).toEqual([])
