@@ -474,13 +474,13 @@ function DropdownMenuWithAvatar() {
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              class="h-12 justify-start px-2 md:max-w-[200px] style-sera:font-normal style-sera:tracking-normal style-sera:normal-case"
+              class="h-12 min-w-0 shrink justify-start px-2 md:max-w-[200px] style-sera:font-normal style-sera:tracking-normal style-sera:normal-case"
             >
               <Avatar>
                 <AvatarImage src="https://github.com/shadcn.png" alt="Shadcn" />
                 <AvatarFallback class="rounded-lg">CN</AvatarFallback>
               </Avatar>
-              <div class="grid flex-1 text-left text-sm leading-tight">
+              <div class="grid min-w-0 flex-1 text-left text-sm leading-tight">
                 <span class="truncate font-semibold">shadcn</span>
                 <span class="truncate text-xs text-muted-foreground">shadcn@example.com</span>
               </div>
