@@ -1,4 +1,4 @@
-import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, onDestroy, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
@@ -433,13 +433,22 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
 
 export function SelectPopover(props: ContentProps) {
   const owners = useOverlayOwners()
+  // Select creates a portal host even while closed. A surrounding modal
+  // hides existing siblings on mount, including that empty host. Create it
+  // after the modal has isolated its own content from the rest of the page.
+  const ready = createSignal(!owners)
+  if (owners) onMount(() => {
+    let active = true
+    queueMicrotask(() => { if (active) ready(true) })
+    return () => { active = false }
+  })
   const viewport = createViewport()
   const display = useContext(DisplayContext)
   const direction = useDirection()
   const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
   const located = () => resolvePlacement(placement, props.dir ?? direction())
   const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side)) ? 'item-aligned' : 'popper')
-  return (
+  return ready() ? (
     <ViewportContext.Provider value={viewport}>
       <SelectPrimitive.Portal container={container}>
         <SelectPrimitive.Content
@@ -477,7 +486,7 @@ export function SelectPopover(props: ContentProps) {
         </SelectPrimitive.Content>
       </SelectPrimitive.Portal>
     </ViewportContext.Provider>
-  )
+  ) : null
 }
 
 function EmptyState(props: { render: () => FictNode }) {
