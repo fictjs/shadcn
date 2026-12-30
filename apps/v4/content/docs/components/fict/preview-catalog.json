@@ -701,7 +701,8 @@
     "bubble-link-button",
     "bubble-reactions",
     "bubble-popover",
-    "bubble-tooltip"
+    "bubble-tooltip",
+    "bubble-example"
   ],
   "message": [
     "message-demo",
@@ -719,7 +720,8 @@
     "attachment-states",
     "attachment-group",
     "attachment-image",
-    "attachment-trigger"
+    "attachment-trigger",
+    "attachment-example"
   ],
   "marker": [
     "marker-demo",
@@ -729,7 +731,8 @@
     "marker-status",
     "marker-shimmer",
     "marker-variants",
-    "marker-link-button"
+    "marker-link-button",
+    "marker-example"
   ],
   "trace": [
     "trace-demo",
