@@ -54,6 +54,8 @@ const catalog = {
   legacyFields: version1.map(({ key }) => key),
   legacyChartColors: registry('V1_CHART_COLOR_MAP'),
   defaultPresets: defaults,
+  // Upstream's curated dialectcn.xyz selections.
+  shufflePresets: definitions('apps/v4/app/(app)/(create)/lib/shuffle-presets.ts')('SHUFFLE_PRESETS'),
   radii: controls('RADII'),
   fonts: fonts.map(({ name, title, type, family, dependency }) => ({ name, title, type, family, dependency })),
 }

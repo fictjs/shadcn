@@ -17,6 +17,7 @@ export function CreatePresetControls() {
         </select>
       </div>
       <div class="create-design-actions">
+        <button class="button" type="button" data-design-shuffle aria-keyshortcuts="R">Shuffle</button>
         <button class="button button-ghost" type="button" data-design-undo aria-keyshortcuts="Control+Z Meta+Z" disabled>Undo</button>
         <button class="button button-ghost" type="button" data-design-redo aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" disabled>Redo</button>
       </div>
@@ -34,14 +35,21 @@ export function CreatePresetControls() {
       </dialog>
       <div data-design-editor hidden>
         {designFields.map(field => (
-          <label key={field.key} class="create-design-field">
-            <span>{field.label}</span>
-            <select aria-label={field.label} data-design-key={field.key}>
+          <div key={field.key} class="create-design-field">
+            <label for={`create-${field.key}`}>{field.label}</label>
+            <select id={`create-${field.key}`} aria-label={field.label} data-design-key={field.key}>
               {field.options.map(option => (
                 <option key={option.value} value={option.value}>{option.title}</option>
               ))}
             </select>
-          </label>
+            <button type="button" data-design-lock={field.key} aria-label={`Lock ${field.label}`} aria-pressed="false" title="Keep this setting when shuffling">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="12" rx="2" />
+                <path d="M7 10V7a5 5 0 0 1 10 0" />
+                <path d="M17 6v4 M12 15v2" />
+              </svg>
+            </button>
+          </div>
         ))}
         <div class="create-design-flags">
           <label><input type="checkbox" data-design-flag="rtl" />Right to left</label>

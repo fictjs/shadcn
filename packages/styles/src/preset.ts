@@ -2,7 +2,7 @@ import {
   defaultPresets, legacyChartColors, legacyFields, presetBits, presetValues,
 } from './preset-data'
 
-export { defaultPresets, fonts, presetValues, radii } from './preset-data'
+export { defaultPresets, fonts, presetValues, radii, shufflePresets } from './preset-data'
 
 export type PresetKey = keyof typeof presetValues
 export type PresetConfig = { [K in PresetKey]: typeof presetValues[K][number] }

@@ -1,5 +1,5 @@
 import { writeClipboardText } from "./clipboard"
-import { changesFromControl, readCreateDesign, type CreateDesign } from "./create-design"
+import { changesFromControl, readCreateDesign, shuffleDesign, type CreateDesign } from "./create-design"
 
 function parseInput(text: string) {
   const value = text.trim().replace(/^--preset\s+/i, "")
@@ -12,6 +12,16 @@ function parseInput(text: string) {
 }
 
 export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, update: (value: CreateDesign) => void) {
+  const locks = new Set<string>()
+  const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-design-lock]")
+  for (const button of Array.from(buttons)) {
+    const key = button.dataset.designLock!
+    button.addEventListener("click", () => {
+      if (locks.has(key)) locks.delete(key)
+      else locks.add(key)
+      button.setAttribute("aria-pressed", String(locks.has(key)))
+    })
+  }
   const undo = panel.querySelector<HTMLButtonElement>("[data-design-undo]")
   const redo = panel.querySelector<HTMLButtonElement>("[data-design-redo]")
   const past: CreateDesign[] = []
@@ -28,6 +38,8 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
     update(next)
     reflect()
   }
+  const shuffle = () => change(shuffleDesign(get(), locks))
+  panel.querySelector("[data-design-shuffle]")?.addEventListener("click", shuffle)
   const travel = (from: CreateDesign[], to: CreateDesign[]) => {
     const saved = from.pop()
     if (!saved) return
@@ -42,6 +54,8 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
     if (next) change(next)
   })
   panel.querySelector("[data-create-reset]")?.addEventListener("click", () => {
+    locks.clear()
+    buttons.forEach(button => button.setAttribute("aria-pressed", "false"))
     past.length = 0
     future.length = 0
     reflect()
@@ -92,6 +106,12 @@ export function wireDesignActions(panel: HTMLElement, get: () => CreateDesign, u
       event.preventDefault()
       if (key === "y" || event.shiftKey) travel(future, past)
       else travel(past, future)
+      return
+    }
+    if (key === "r" && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault()
+      if (event.shiftKey) panel.querySelector<HTMLButtonElement>("[data-create-reset]")?.click()
+      else shuffle()
       return
     }
     if (event.key === "o" && !event.shiftKey && !event.metaKey && !event.ctrlKey) {

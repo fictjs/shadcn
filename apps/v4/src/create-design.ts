@@ -1,5 +1,5 @@
 import {
-  defaultPresets, encodePreset, fonts, isPresetValue, presetValues, resolvePreset,
+  defaultPresets, encodePreset, fonts, isPresetValue, presetValues, resolvePreset, shufflePresets,
   type PresetConfig, type PresetKey,
 } from "../../../packages/styles/src/preset"
 
@@ -59,8 +59,42 @@ export function normalizeCreatePreset(input: PresetConfig): PresetConfig {
   return next
 }
 
+export function shuffleCandidates(current: CreateDesign, locked: ReadonlySet<string>) {
+  const previous = current.preset
+  const code = previous && encodePreset(previous)
+  return shufflePresets.flatMap(value => {
+    const changes = resolvePreset(value)
+    if (previous) {
+      for (const { key } of designFields) {
+        if (locked.has(key)) Object.assign(changes, { [key]: previous[key] })
+      }
+      // Retain a dependent field's parent if the new combination would discard a lock.
+      if (locked.has("theme") && !validChoice(changes, "theme", changes.theme) ||
+          locked.has("chartColor") && !validChoice(changes, "chartColor", changes.chartColor)) {
+        changes.baseColor = previous.baseColor
+      }
+      if (locked.has("menuAccent") && !validChoice(changes, "menuAccent", changes.menuAccent)) {
+        changes.menuColor = previous.menuColor
+      }
+      if (locked.has("fontHeading") && !validChoice(changes, "fontHeading", changes.fontHeading)) {
+        changes.font = previous.font
+      }
+    }
+    const next = normalizeCreatePreset(changes)
+    return encodePreset(next) === code ? [] : [next]
+  })
+}
+
+export function shuffleDesign(current: CreateDesign, locked: ReadonlySet<string>): CreateDesign {
+  const candidates = shuffleCandidates(current, locked)
+  return !candidates.length ? current : { ...current, preset: candidates[Math.floor(Math.random() * candidates.length)] }
+}
+
 export function readCreateDesign(query: URLSearchParams): CreateDesign {
   const code = query.get("preset")
+  if (code === "random") {
+    return shuffleDesign({ preset: null, rtl: query.get("rtl") === "true", pointer: query.get("pointer") === "true" }, new Set())
+  }
   if (code) {
     try {
       const preset = normalizeCreatePreset(resolvePreset("https://fictjs.github.io/shadcn/create?" + query))
