@@ -3668,6 +3668,7 @@ test.describe("Fict shadcn website", () => {
     const demo = page.locator('[data-doc-preview-name="progress-demo"]')
     const demoProgress = demo.getByRole("progressbar")
     await expect(demo.locator(".doc-progress-demo")).toHaveCSS("width", "334.797px")
+    await expect(demoProgress).toHaveAccessibleName("Loading progress")
     await expect(demoProgress).toHaveCSS("height", "8px")
     await expect(demoProgress).toHaveAttribute("aria-valuemin", "0")
     await expect(demoProgress).toHaveAttribute("aria-valuemax", "100")
@@ -3676,7 +3677,8 @@ test.describe("Fict shadcn website", () => {
 
     const label = page.locator('[data-doc-preview-name="progress-label"]')
     await expect(label.locator(".doc-progress-field")).toHaveCSS("width", "384px")
-    await expect(label.locator("label")).toHaveText("Upload progress66%")
+    await expect(label.getByRole("progressbar")).toHaveAccessibleName("Upload progress")
+    await expect(label.locator(".doc-progress-heading")).toHaveText("Upload progress66%")
     await expect(label.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "66")
 
     const controlled = page.locator('[data-doc-preview-name="progress-controlled"]')
@@ -3684,6 +3686,7 @@ test.describe("Fict shadcn website", () => {
     const controlledProgress = controlled.getByRole("progressbar")
     await expect(controlled.locator(".doc-progress-field")).toHaveCSS("gap", "12px")
     await expect(slider).toHaveAttribute("aria-valuenow", "50")
+    await expect(controlledProgress).toHaveAccessibleName("Current progress")
     await expect(controlledProgress).toHaveAttribute("aria-valuenow", "50")
     await slider.focus()
     await page.keyboard.press("ArrowRight")
@@ -3694,13 +3697,16 @@ test.describe("Fict shadcn website", () => {
     const rtl = page.locator('[data-doc-preview-name="progress-rtl"]')
     const rtlField = rtl.locator(".doc-progress-field")
     await expect(rtlField).toHaveAttribute("dir", "rtl")
-    await expect(rtl.locator("label")).toHaveText("تقدم الرفع٦٦%")
+    await expect(rtl.getByRole("progressbar")).toHaveAccessibleName("تقدم الرفع")
+    await expect(rtl.locator(".doc-progress-heading")).toHaveText("تقدم الرفع٦٦%")
     await expect(rtl.getByRole("progressbar")).toHaveCSS("transform", /matrix\(-1/)
     await rtl.getByLabel("Preview language").selectOption("he")
-    await expect(rtl.locator("label")).toHaveText("התקדמות העלאה66%")
+    await expect(rtl.getByRole("progressbar")).toHaveAccessibleName("התקדמות העלאה")
+    await expect(rtl.locator(".doc-progress-heading")).toHaveText("התקדמות העלאה66%")
     await rtl.getByLabel("Preview language").selectOption("en")
     await expect(rtlField).toHaveAttribute("dir", "ltr")
-    await expect(rtl.locator("label")).toHaveText("Upload progress66%")
+    await expect(rtl.getByRole("progressbar")).toHaveAccessibleName("Upload progress")
+    await expect(rtl.locator(".doc-progress-heading")).toHaveText("Upload progress66%")
 
     await page.getByRole("button", { name: "Toggle theme" }).click()
     await expect(page.locator("html")).toHaveClass(/dark/)
@@ -3708,7 +3714,7 @@ test.describe("Fict shadcn website", () => {
 
     const expectedSources = [
       ["progress-demo", "<Progress value={66} max={100}"],
-      ["progress-label", '<label for="upload-progress"', "<span>66%</span>"],
+      ["progress-label", '<span id="upload-progress-label">Upload progress</span>', 'aria-labelledby="upload-progress-label"', "<span>66%</span>"],
       ["progress-controlled", "let value = $state(50)", "onValueChange={next => { value = next[0] }}"],
       ["progress-rtl", "$state<keyof typeof translations>('ar')", "dir={text().dir}"],
     ] as const
