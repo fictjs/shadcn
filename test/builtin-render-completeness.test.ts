@@ -163,8 +163,8 @@ describe('builtin registry render completeness', () => {
     expect(source).toContain("size?: 'default' | 'sm'")
     expect(source).toContain("size === 'sm' ? 'max-w-xs' : 'max-w-lg'")
     expect(source).toContain('export function AlertDialogMedia')
-    expect(source).toContain("variant?: 'default' | 'destructive'")
-    expect(source).toContain('buttonVariants({ variant })')
+    expect(source).toContain("Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>")
+    expect(source.match(/buttonVariants\(\{ variant, size \}\)/g)).toHaveLength(2)
   })
 
   it('renders the Avatar API used by website examples', () => {

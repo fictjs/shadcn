@@ -1,3 +1,4 @@
+import { checkModalSlots } from './modal-slots-browser.mjs'
 import { checkControlSlots } from './control-slots-browser.mjs'
 import { checkHighlightHook } from './highlight-hook-browser.mjs'
 import { checkChatHooks } from './chat-hooks-browser.mjs'
@@ -170,6 +171,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkModalSlots(page, mount, 'registry-modal-slots')
     await checkControlSlots(page, mount, 'registry-control-slots')
     await checkHighlightHook(page, mount)
     await checkChatHooks(page, mount)
