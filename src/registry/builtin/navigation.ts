@@ -136,13 +136,14 @@ function branchEvents(id: string, props: () => OutsideEvents): OutsideEvents {
 
 export function ${menu}Content(props: ContentProps & PortalOptions) {
   const ancestors = useContext(Branches)
+  const owners = useOverlayOwners()
   const id = useId()
   const events = branchEvents(id(), () => props)
   const { portalled, container, onOpenAutoFocus, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
       <Branches.Provider value={[...ancestors, id()]}>
-        <Surface {...rest} data-menu-ancestors={ancestors.join(' ')} {...events}
+        <Surface {...rest} data-overlay-owners={owners} data-menu-ancestors={ancestors.join(' ')} {...events}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
             focusMenu(event)
@@ -157,13 +158,14 @@ export function ${menu}SubContent(props: Omit<SubContentProps, 'side'> & PortalO
   const direction = useMenuDirection()
   const input = useContext(SubInput)
   const ancestors = useContext(Branches)
+  const owners = useOverlayOwners()
   const id = useId()
   const events = branchEvents(id(), () => props)
   const { portalled, container, onOpenAutoFocus, ...rest } = props
   return (
     <Layer portalled={portalled} container={container} forceMount={props.forceMount}>
       <Branches.Provider value={[...ancestors, id()]}>
-        <SubSurface {...rest} side={resolveSide(props.side, direction())} data-menu-ancestors={ancestors.join(' ')} {...events}
+        <SubSurface {...rest} side={resolveSide(props.side, direction())} data-overlay-owners={owners} data-menu-ancestors={ancestors.join(' ')} {...events}
           onOpenAutoFocus={event => {
             onOpenAutoFocus?.(event)
             if (input && event.currentTarget instanceof HTMLElement) input.panel = new WeakRef(event.currentTarget)
@@ -292,7 +294,7 @@ export const navigationComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection'],
+    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
@@ -305,6 +307,7 @@ import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
 
@@ -426,7 +429,7 @@ ${menuChoiceSurface('DropdownMenu', 'dropdown-menu')}
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection'],
+    registryDependencies: ['component-icons', 'separator', 'direction', 'aria-selection', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
@@ -438,6 +441,7 @@ import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { overlayPosition, resolveSide, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
+import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 import { createKeySelection, type KeySelectionOptions } from '${context.aliasFor(context.config.libDir + '/primitives/aria-selection')}'
 
@@ -559,7 +563,7 @@ ${menuChoiceSurface('ContextMenu', 'context-menu')}
     type: 'ui-component',
     description: 'Menubar wrappers',
     dependencies: ['@fictjs/radix-ui', '@fictjs/id'],
-    registryDependencies: ['component-icons', 'direction'],
+    registryDependencies: ['component-icons', 'direction', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/menubar.tsx',
@@ -571,6 +575,7 @@ import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 import { CheckIcon, ChevronRightIcon, MinusIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
+import { useOverlayOwners } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { cn } from '${context.imports.cn}'
 
 export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {

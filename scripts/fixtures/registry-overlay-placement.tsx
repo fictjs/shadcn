@@ -15,7 +15,7 @@ export default function OverlayPlacement() {
             <button onClick={() => side('top start')}>Move</button>
             <Popover placement="right bottom" offset={9}>
               <PopoverTrigger>Nested</PopoverTrigger>
-              <PopoverContent portalled={false} className="nested" avoidCollisions={false}>Child panel</PopoverContent>
+              <PopoverContent className="nested" avoidCollisions={false}>Child panel</PopoverContent>
             </Popover>
           </PopoverContent>
         </PopoverPortal>

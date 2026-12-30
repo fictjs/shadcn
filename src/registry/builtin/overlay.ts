@@ -271,7 +271,7 @@ export function AlertDialogCancel(props: AlertDialogActionProps) {
     type: 'ui-component',
     description: 'Popover primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['direction'],
+    registryDependencies: ['direction', 'overlay-branches'],
     files: [
       {
         path: '{{componentsDir}}/popover.tsx',
@@ -279,6 +279,7 @@ export function AlertDialogCancel(props: AlertDialogActionProps) {
 import { createSignal } from 'fict/advanced'
 import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
+import { OverlayOwners, useOverlayBranch } from '${context.aliasFor(context.config.libDir + '/primitives/overlay-branches')}'
 import { overlayPosition, useDirection, type PlacementProps, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
@@ -328,21 +329,28 @@ type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 
 
 function PopoverSurface(props: PopoverContentProps) {
   const direction = useDirection()
-  const { side, class: classProp, className = classProp, ...rest } = props
+  const branch = useOverlayBranch()
+  const { side, onFocusOutside, onInteractOutside, onPointerDownOutside, class: classProp, className = classProp, ...rest } = props
   const options = useContext(PortalScope).root
   const position = overlayPosition(options, side, direction(), 4)
   return (
-    <PopoverPrimitive.Content
-      data-slot='popover-content'
-      side={position.side} align={position.align} dir={position.dir}
-      sideOffset={position.sideOffset} alignOffset={position.alignOffset}
-      class={cn(
-        'z-50 w-72 max-h-[var(--radix-popover-content-available-height)] max-w-[var(--radix-popover-content-available-width)] overflow-auto overscroll-contain',
-        'rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none',
-        'cn-popover-content', options?.className ?? options?.class, className,
-      )}
-      {...rest}
-    />
+    <OverlayOwners.Provider value={branch.descendants}>
+      <PopoverPrimitive.Content
+        data-slot='popover-content'
+        data-overlay-owners={branch.owners}
+        onFocusOutside={branch.guard(onFocusOutside)}
+        onInteractOutside={branch.guard(onInteractOutside)}
+        onPointerDownOutside={branch.guard(onPointerDownOutside)}
+        side={position.side} align={position.align} dir={position.dir}
+        sideOffset={position.sideOffset} alignOffset={position.alignOffset}
+        class={cn(
+          'z-50 w-72 max-h-[var(--radix-popover-content-available-height)] max-w-[var(--radix-popover-content-available-width)] overflow-auto overscroll-contain',
+          'rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none',
+          'cn-popover-content', options?.className ?? options?.class, className,
+        )}
+        {...rest}
+      />
+    </OverlayOwners.Provider>
   )
 }
 

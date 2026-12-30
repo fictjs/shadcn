@@ -2,6 +2,7 @@ import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX 
 import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
+import { useOverlayOwners } from '@fictjs/shadcn-primitives/overlay-branches'
 import { resolvePlacement, resolveSide, useDirection, type OverlayPlacement, type SideProp } from '@/components/ui/direction'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SelectorIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
@@ -431,6 +432,7 @@ type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> 
 }
 
 export function SelectPopover(props: ContentProps) {
+  const owners = useOverlayOwners()
   const viewport = createViewport()
   const display = useContext(DisplayContext)
   const direction = useDirection()
@@ -442,6 +444,7 @@ export function SelectPopover(props: ContentProps) {
       <SelectPrimitive.Portal container={container}>
         <SelectPrimitive.Content
           data-slot='select-content'
+          data-overlay-owners={owners}
           aria-multiselectable={display?.multiple ? 'true' : undefined}
           class={cn(
             'relative z-50 flex max-h-[var(--radix-select-content-available-height)] min-w-[max(8rem,var(--radix-select-trigger-width))] flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md',

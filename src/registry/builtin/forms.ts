@@ -219,7 +219,7 @@ export function Switch(props: SwitchProps) {
   },
   componentSource('select', 'Searchable select menus with bounded scrolling and accessible options', selectSource, {
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['component-icons', 'direction'],
+    registryDependencies: ['component-icons', 'direction', 'overlay-branches'],
   }),
   componentSource('combobox', 'Filterable combobox with controlled value and open state', comboboxSource, {
     dependencies: ['@fictjs/id', '@fictjs/floating-ui-dom'],

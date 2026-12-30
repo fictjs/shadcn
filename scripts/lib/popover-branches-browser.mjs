@@ -1,0 +1,28 @@
+import { expect } from '@playwright/test'
+
+export async function checkPopoverBranches(page, mount, example) {
+  await mount(example)
+  const button = name => page.getByRole('button', { name, exact: true })
+  const outer = page.locator('[data-slot="popover-content"].outer')
+  await button('Outer').click()
+  await button('Child').click()
+  await expect(page.locator('[data-slot="popover-content"].child')).toBeVisible()
+  await button('Keep editing').click()
+  await expect(outer).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(button('Child')).toBeFocused()
+  await expect(outer).toBeVisible()
+  const fruit = page.getByRole('combobox', { name: 'Fruit' })
+  await fruit.click()
+  await page.getByRole('option', { name: 'Pear' }).click()
+  await expect(fruit).toHaveText('Pear')
+  await button('Options').click()
+  await page.getByRole('menuitem', { name: 'Save' }).click()
+  await expect(outer).toBeVisible()
+  await expect(page.locator('output')).toHaveText('0')
+  await button('Unrelated').click()
+  await expect(outer).toBeHidden()
+  await expect(page.getByText('Elsewhere')).toBeVisible()
+  await expect(page.locator('output')).not.toHaveText('0')
+  await page.keyboard.press('Escape')
+}

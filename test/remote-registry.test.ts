@@ -81,7 +81,7 @@ describe('remote registry support', () => {
     const { registryUrl } = await startCustomRegistryServer(servers, (request, response) => {
       const filename = request.url!.slice('/registry/'.length)
       calls.push(filename)
-      if (!['index.json', 'select.json', 'component-icons.json', 'direction.json'].includes(filename)) {
+      if (!['index.json', 'select.json', 'component-icons.json', 'direction.json', 'overlay-branches.json'].includes(filename)) {
         response.writeHead(404)
         response.end()
         return
@@ -97,7 +97,9 @@ describe('remote registry support', () => {
     expect(await runListFromRegistry({ cwd })).toContain('select')
     expect(calls).toEqual(['index.json'])
     const result = await runAdd({ cwd, components: ['select'], skipInstall: true })
-    expect(result.added).toEqual(['component-icons', 'direction', 'select'])
+    expect(result.added).toEqual(['component-icons', 'direction', 'overlay-branches', 'select'])
+    const owners = await readFile(path.join(cwd, 'src/lib/primitives/overlay-branches.ts'), 'utf8')
+    expect(owners).toContain('export function useOverlayOwners(')
     const icons = await readFile(path.join(cwd, 'src/lib/component-icons.ts'), 'utf8')
     expect(icons).toContain('export const SelectorIcon')
     const lock = JSON.parse(await readFile(path.join(cwd, LOCK_FILE), 'utf8'))
@@ -110,7 +112,7 @@ describe('remote registry support', () => {
     expect((await runDiff({ cwd })).changed).toEqual(['select'])
     await runUpdate({ cwd, force: true, skipInstall: true })
     expect(await readFile(target, 'utf8')).toBe(contents)
-    expect(calls).toEqual(['index.json', 'select.json', 'component-icons.json', 'direction.json'])
+    expect(calls).toEqual(['index.json', 'select.json', 'component-icons.json', 'direction.json', 'overlay-branches.json'])
   })
 
   it('rejects a mismatched item before writing any of its files', async () => {
