@@ -1,3 +1,4 @@
+import { FolderIcon, InboxIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Button } from '@/components/ui/button'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
@@ -20,14 +21,14 @@ export default function SidebarMenuBadgeExample() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Inbox" isActive={active === 'Inbox'} onClick={() => choose('Inbox')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
+                    <InboxIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Inbox</span>
                   </SidebarMenuButton>
                   <SidebarMenuBadge>{unread}</SidebarMenuBadge>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Archive" isActive={active === 'Archive'} onClick={() => choose('Archive')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                    <FolderIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Archive</span>
                   </SidebarMenuButton>
                   <SidebarMenuBadge>5</SidebarMenuBadge>

@@ -1,3 +1,4 @@
+import { GalleryVerticalEndIcon, InboxIcon } from '@/lib/example-icons'
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset,
   SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
@@ -11,7 +12,7 @@ export default function SidebarResponsiveExample() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" tooltip="Workbench">
-                <span aria-hidden="true">◆</span><strong>Workbench</strong>
+                <GalleryVerticalEndIcon /><strong>Workbench</strong>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -23,7 +24,7 @@ export default function SidebarResponsiveExample() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive tooltip="Inbox" asChild>
-                    <a href="#inbox"><span aria-hidden="true">✉</span><span>Inbox</span></a>
+                    <a href="#inbox"><InboxIcon /><span>Inbox</span></a>
                   </SidebarMenuButton>
                   <SidebarMenuBadge>8</SidebarMenuBadge>
                 </SidebarMenuItem>

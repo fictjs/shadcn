@@ -1,3 +1,4 @@
+import { ChevronRightIcon, FolderIcon, FrameIcon, InboxIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
@@ -17,7 +18,7 @@ export default function SidebarGroupCollapsibleExample() {
             <SidebarGroup>
               <SidebarGroupLabel asChild>
                 <CollapsibleTrigger class="group w-full justify-between">
-                  Projects <span aria-hidden="true" class="group-aria-expanded:rotate-90">›</span>
+                  Projects <ChevronRightIcon class="transition-transform group-aria-expanded:rotate-90 rtl:-scale-x-100" />
                 </CollapsibleTrigger>
               </SidebarGroupLabel>
               <CollapsibleContent>
@@ -25,19 +26,19 @@ export default function SidebarGroupCollapsibleExample() {
                   <SidebarMenu>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip="Launch" isActive={active === 'Launch'} onClick={() => choose('Launch')}>
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                        <FolderIcon class="size-4 shrink-0" />
                         <span class="group-data-[collapsible=icon]:sr-only">Launch</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip="Research" isActive={active === 'Research'} onClick={() => choose('Research')}>
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5z M5 9h14 M10 9v11" /></svg>
+                        <FrameIcon class="size-4 shrink-0" />
                         <span class="group-data-[collapsible=icon]:sr-only">Research</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip="Travel" isActive={active === 'Travel'} onClick={() => choose('Travel')}>
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
+                        <InboxIcon class="size-4 shrink-0" />
                         <span class="group-data-[collapsible=icon]:sr-only">Travel</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

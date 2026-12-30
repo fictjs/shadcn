@@ -1,3 +1,4 @@
+import { FolderIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
@@ -18,7 +19,7 @@ export default function SidebarMenuSubExample() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Getting started" isActive={active === 'Getting started'} onClick={() => choose('Getting started')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                    <FolderIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Getting started</span>
                   </SidebarMenuButton>
                   <SidebarMenuSub>
@@ -36,7 +37,7 @@ export default function SidebarMenuSubExample() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Guides" isActive={active === 'Guides'} onClick={() => choose('Guides')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                    <FolderIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Guides</span>
                   </SidebarMenuButton>
                   <SidebarMenuSub>

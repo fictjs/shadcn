@@ -1,3 +1,4 @@
+import { FileTextIcon, HomeIcon, InboxIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
@@ -18,19 +19,19 @@ export default function SidebarMenuExample() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Overview" isActive={active === 'Overview'} onClick={() => choose('Overview')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7v10H3z" /></svg>
+                    <HomeIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Overview</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Inbox" isActive={active === 'Inbox'} onClick={() => choose('Inbox')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
+                    <InboxIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Inbox</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Documents" isActive={active === 'Documents'} onClick={() => choose('Documents')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4z M8 8h8 M8 12h6 M8 16h4" /></svg>
+                    <FileTextIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Documents</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

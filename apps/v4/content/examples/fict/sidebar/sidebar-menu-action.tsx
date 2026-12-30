@@ -1,3 +1,4 @@
+import { FolderIcon, HomeIcon, MoreHorizontalIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
@@ -19,12 +20,12 @@ export default function SidebarMenuActionExample() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Workspace" isActive={active === 'Workspace'} onClick={() => choose('Workspace')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7v10H3z" /></svg>
+                    <HomeIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Workspace</span>
                   </SidebarMenuButton>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <SidebarMenuAction aria-label="More actions for Workspace">…</SidebarMenuAction>
+                      <SidebarMenuAction aria-label="More actions for Workspace"><MoreHorizontalIcon /></SidebarMenuAction>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent side="right" align="start">
                       <DropdownMenuItem onSelect={() => choose('Workspace overview')}>View project</DropdownMenuItem>
@@ -34,12 +35,12 @@ export default function SidebarMenuActionExample() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Design" isActive={active === 'Design'} onClick={() => choose('Design')}>
-                    <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                    <FolderIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Design</span>
                   </SidebarMenuButton>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <SidebarMenuAction aria-label="More actions for Design">…</SidebarMenuAction>
+                      <SidebarMenuAction aria-label="More actions for Design"><MoreHorizontalIcon /></SidebarMenuAction>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent side="right" align="start">
                       <DropdownMenuItem onSelect={() => choose('Design overview')}>View project</DropdownMenuItem>

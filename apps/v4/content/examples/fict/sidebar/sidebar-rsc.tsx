@@ -1,3 +1,4 @@
+import { FrameIcon } from '@/lib/example-icons'
 import { $async, Suspense, $state } from 'fict'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
@@ -48,7 +49,7 @@ export default function SidebarRscExample() {
                   {projects.map(project => (
                     <SidebarMenuItem key={project}>
                       <SidebarMenuButton isActive={active === project} onClick={() => choose(project)}>
-                        <span aria-hidden="true">◇</span>
+                        <FrameIcon />
                         <span>{project}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

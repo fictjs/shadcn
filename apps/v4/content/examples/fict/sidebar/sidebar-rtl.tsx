@@ -1,3 +1,4 @@
+import { HomeIcon, InboxIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { DirectionProvider } from '@/components/ui/direction'
@@ -45,13 +46,13 @@ export default function SidebarRtlExample() {
                   <SidebarMenu>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip={labels().home} isActive={active === 'home'} onClick={() => choose('home')}>
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7v10H3z" /></svg>
+                        <HomeIcon class="size-4 shrink-0" />
                         <span class="group-data-[collapsible=icon]:sr-only">{labels().home}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip={labels().inbox} isActive={active === 'inbox'} onClick={() => choose('inbox')}>
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
+                        <InboxIcon class="size-4 shrink-0" />
                         <span class="group-data-[collapsible=icon]:sr-only">{labels().inbox}</span>
                       </SidebarMenuButton>
                       <SidebarMenuBadge>5</SidebarMenuBadge>

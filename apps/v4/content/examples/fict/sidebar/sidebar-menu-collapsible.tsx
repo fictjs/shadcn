@@ -1,3 +1,4 @@
+import { ChevronRightIcon, FolderIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
@@ -21,9 +22,9 @@ export default function SidebarMenuCollapsibleExample() {
                   <Collapsible defaultOpen>
                     <CollapsibleTrigger asChild>
                       <SidebarMenuButton class="group/trigger" tooltip="Getting started">
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                        <FolderIcon class="size-4 shrink-0" />
                         <span>Getting started</span>
-                        <span aria-hidden="true" class="ms-auto group-aria-expanded/trigger:rotate-90">›</span>
+                        <ChevronRightIcon class="ms-auto transition-transform group-aria-expanded/trigger:rotate-90 rtl:-scale-x-100" />
                       </SidebarMenuButton>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
@@ -46,9 +47,9 @@ export default function SidebarMenuCollapsibleExample() {
                   <Collapsible>
                     <CollapsibleTrigger asChild>
                       <SidebarMenuButton class="group/trigger" tooltip="Guides">
-                        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18v12H3z M3 8V4h6l3 4" /></svg>
+                        <FolderIcon class="size-4 shrink-0" />
                         <span>Guides</span>
-                        <span aria-hidden="true" class="ms-auto group-aria-expanded/trigger:rotate-90">›</span>
+                        <ChevronRightIcon class="ms-auto transition-transform group-aria-expanded/trigger:rotate-90 rtl:-scale-x-100" />
                       </SidebarMenuButton>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
