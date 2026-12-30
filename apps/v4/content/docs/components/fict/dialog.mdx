@@ -110,3 +110,4 @@ export default function DialogExample() {
 - Control visibility with `open` and `onOpenChange` or use `defaultOpen` for the initial state.
 - `DialogContent` uses a portal by default. Set `container` to choose its host or `portalled={false}` for inline rendering.
 - Use `closeLabel` for a localized close button. Provide a visible `DialogClose` action if hiding the default button.
+- Use `render={<Button />}` on `DialogTrigger` or `DialogClose` to keep the trigger and its behavior on a single element.

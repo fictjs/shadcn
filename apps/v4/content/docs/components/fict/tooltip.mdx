@@ -95,3 +95,4 @@ export default function TooltipExample() {
 
 - Every `Tooltip` needs a `TooltipProvider` ancestor, including during server rendering. Multiple tooltips can share one provider. The Fict wrapper defaults `delayDuration` to zero.
 - Use `asChild` for a focusable trigger. Keep the trigger label meaningful without the hint. Press Escape to dismiss the tooltip.
+- Use `TooltipTrigger render={<Button />}` to apply tooltip behavior directly to a button.

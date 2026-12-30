@@ -7,9 +7,9 @@ export default function TriggerDelays() {
   return (
     <div class="p-20">
       <HoverCard openDelay={30000} closeDelay={30000}>
-        <HoverCardTrigger asChild delay={0} closeDelay={0}
+        <HoverCardTrigger render={<Button />} delay={0} closeDelay={0}
           onPointerEnter={() => events('pointer')} onFocus={() => events('focus')}>
-          <Button>Show profile</Button>
+          Show profile
         </HoverCardTrigger>
         <HoverCardContent>Ada Lovelace</HoverCardContent>
       </HoverCard>

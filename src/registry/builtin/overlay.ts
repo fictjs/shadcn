@@ -1,12 +1,25 @@
 import { contentRef, portalComponents } from './portal'
-import { componentSource } from './source-template'
+import { componentSource, renderTarget } from './source-template'
 import type { RegistryEntry } from '../types'
+
+function slottedControl(name: string, primitive: string, slot: string) {
+  return `export function ${name}(props: Parameters<typeof ${primitive}>[0] & RenderTarget) {
+  const { render, asChild, children, ...rest } = props
+  return (
+    <${primitive} data-slot='${slot}' asChild={asChild || render != null} {...rest}>
+      {renderChild(render, () => children)}
+    </${primitive}>
+  )
+}`
+}
 
 const tooltipSource = `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Tooltip as TooltipPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
+
+${renderTarget}
 
 export const TooltipTriggerEl = TooltipPrimitive.Trigger
 
@@ -15,9 +28,7 @@ export function TooltipProvider(props: Parameters<typeof TooltipPrimitive.Provid
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...rest} />
 }
 
-export function TooltipTrigger(props: Parameters<typeof TooltipPrimitive.Trigger>[0]) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
-}
+${slottedControl('TooltipTrigger', 'TooltipPrimitive.Trigger', 'tooltip-trigger')}
 
 type TooltipContentProps = Omit<Parameters<typeof TooltipPrimitive.Content>[0], 'side'> & { side?: SideProp }
 function TooltipSurface(props: TooltipContentProps) {
@@ -62,12 +73,12 @@ import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-ic
 
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 ${portalComponents('Dialog', 'dialog')}
 export type DialogPrimitiveProps = Parameters<typeof Dialog>[0]
 export type DialogTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-export function DialogTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
-  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />
-}
+${slottedControl('DialogTrigger', 'DialogPrimitive.Trigger', 'dialog-trigger')}
 
 export function DialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
@@ -134,9 +145,7 @@ export function DialogDescription(props: Parameters<typeof DialogPrimitive.Descr
   return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', 'cn-dialog-description', className)} {...rest} />
 }
 
-export function DialogClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
-  return <DialogPrimitive.Close data-slot='dialog-close' {...props} />
-}
+${slottedControl('DialogClose', 'DialogPrimitive.Close', 'dialog-close')}
 `,
       },
     ],
@@ -168,10 +177,10 @@ const AlertDialogPrimitive = {
   Portal: DialogPrimitive.Portal,
 }
 
+${renderTarget}
+
 ${portalComponents('AlertDialog', 'alert-dialog')}
-export function AlertDialogTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
-  return <DialogPrimitive.Trigger data-slot='alert-dialog-trigger' {...props} />
-}
+${slottedControl('AlertDialogTrigger', 'DialogPrimitive.Trigger', 'alert-dialog-trigger')}
 
 type AlertDialogContentProps = Omit<Parameters<typeof DialogPrimitive.Content>[0],
   'onInteractOutside' | 'onPointerDownOutside'> & {
@@ -280,16 +289,47 @@ import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 ${portalComponents('Popover', 'popover')}
 export function PopoverAnchor(props: Parameters<typeof PopoverPrimitive.Anchor>[0]) {
   return <PopoverPrimitive.Anchor data-slot='popover-anchor' {...props} />
 }
-export function PopoverTrigger(props: Parameters<typeof PopoverPrimitive.Trigger>[0]) {
-  return <PopoverPrimitive.Trigger data-slot='popover-trigger' {...props} />
+type TriggerProps = Parameters<typeof PopoverPrimitive.Trigger>[0] & RenderTarget & { nativeButton?: boolean }
+
+export function PopoverTrigger(props: TriggerProps) {
+  const { render, asChild, children, nativeButton, onKeyDown, onClickCapture, disabled, type, ...rest } = props
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot='popover-trigger'
+      asChild={asChild || render != null}
+      role={nativeButton === false ? 'button' : undefined}
+      tabIndex={nativeButton === false ? (disabled ? -1 : 0) : undefined}
+      type={nativeButton === false ? undefined : type ?? 'button'}
+      disabled={nativeButton === false ? undefined : disabled}
+      aria-disabled={nativeButton === false && disabled ? true : undefined}
+      {...rest}
+      onClickCapture={event => {
+        if (nativeButton === false && disabled) {
+          event.preventDefault()
+          event.stopPropagation()
+        } else onClickCapture?.(event)
+      }}
+      onKeyDown={event => {
+        onKeyDown?.(event)
+        if (nativeButton !== false || disabled || event.defaultPrevented || event.target !== event.currentTarget) return
+        if (event.currentTarget.matches('a[href],button')) return
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          event.currentTarget.click()
+        }
+      }}
+    >
+      {renderChild(render, () => children)}
+    </PopoverPrimitive.Trigger>
+  )
 }
-export function PopoverClose(props: Parameters<typeof PopoverPrimitive.Close>[0]) {
-  return <PopoverPrimitive.Close data-slot='popover-close' {...props} />
-}
+${slottedControl('PopoverClose', 'PopoverPrimitive.Close', 'popover-close')}
 
 type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
@@ -350,10 +390,12 @@ import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
+${renderTarget}
+
 ${portalComponents('HoverCard', 'hover-card', 'HoverCard', 'HoverCardRoot')}
 
 type RootProps = Parameters<typeof HoverCardPrimitive.Root>[0]
-type TriggerProps = Parameters<typeof HoverCardPrimitive.Trigger>[0] & {
+type TriggerProps = Parameters<typeof HoverCardPrimitive.Trigger>[0] & RenderTarget & {
   delay?: RootProps['openDelay']
   closeDelay?: RootProps['closeDelay']
 }
@@ -376,12 +418,13 @@ export function HoverCard(props: RootProps) {
 
 export function HoverCardTrigger(props: TriggerProps) {
   const delays = useContext(TriggerDelays)
-  const { delay, closeDelay, onPointerEnter, onFocus, ...rest } = props
+  const { render, asChild, children, delay, closeDelay, onPointerEnter, onFocus, ...rest } = props
   // Set the active trigger before the primitive schedules its own timer.
   onDestroy(() => { if (delays?.active === props) delays.active = undefined })
   return (
     <HoverCardPrimitive.Trigger
       data-slot='hover-card-trigger'
+      asChild={asChild || render != null}
       {...rest}
       onPointerEnter={event => {
         onPointerEnter?.(event)
@@ -391,7 +434,9 @@ export function HoverCardTrigger(props: TriggerProps) {
         onFocus?.(event)
         if (delays && !event.defaultPrevented) delays.active = props
       }}
-    />
+    >
+      {renderChild(render, () => children)}
+    </HoverCardPrimitive.Trigger>
   )
 }
 export const HoverCardTriggerEl = HoverCardTrigger
@@ -453,15 +498,13 @@ const sheetVariants = cva(
   },
 )
 
+${renderTarget}
+
 ${portalComponents('Sheet', 'sheet', 'Dialog')}
 export type SheetPrimitiveProps = Parameters<typeof Sheet>[0]
 export type SheetTriggerPrimitiveProps = Parameters<typeof DialogPrimitive.Trigger>[0]
-export function SheetTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[0]) {
-  return <DialogPrimitive.Trigger data-slot='sheet-trigger' {...props} />
-}
-export function SheetClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
-  return <DialogPrimitive.Close data-slot='sheet-close' {...props} />
-}
+${slottedControl('SheetTrigger', 'DialogPrimitive.Trigger', 'sheet-trigger')}
+${slottedControl('SheetClose', 'DialogPrimitive.Close', 'sheet-close')}
 
 type SheetContentProps = Parameters<typeof DialogPrimitive.Content>[0] & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
 
