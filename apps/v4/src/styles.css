@@ -13711,15 +13711,7 @@ body[data-dashboard-drawer-open="true"] {
 }
 
 @media (pointer: coarse) {
-  /* Keep compact demos at their documented heights while rendering their real controls. */
-.doc-component-card[data-doc-preview-name^="collapsible-"] .doc-component-preview-stage[data-preview-mode="registry"] {
-  height: 288px;
-  min-height: 288px;
-}
-.doc-component-card[data-doc-preview-name="collapsible-file-tree"] .doc-component-preview-stage[data-preview-mode="registry"] { height: 576px; }
-.doc-component-card[data-doc-preview-name="collapsible-rtl"] .doc-component-preview-stage[data-preview-mode="registry"] { height: 352px; }
-
-.doc-body a.open-registry-preview {
+  .doc-body a.open-registry-preview {
     width: 2.75rem;
     height: 2.75rem;
   }
