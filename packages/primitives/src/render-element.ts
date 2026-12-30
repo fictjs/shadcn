@@ -1,25 +1,13 @@
 import { Slot } from '@fictjs/slot'
-import { prop, type FictNode, type JSX } from 'fict'
-import { reactive } from 'fict/advanced'
+import type { FictNode, JSX } from 'fict'
 import { jsx } from 'fict/jsx-runtime'
+
+export { renderChild, type RenderTarget } from './render-child'
 
 type Intrinsic = JSX.IntrinsicElements
 
 export type RenderProps<Tag extends keyof Intrinsic, State extends object = object> = {
   render?: FictNode | ((props: Intrinsic[Tag], state: State) => FictNode)
-}
-
-export type RenderTarget = { render?: JSX.Element }
-
-/** Supply the slot's children only when the replacement has none of its own.
- * A native element reads a binding, while a component reads a prop getter.
- * Reading either eagerly would freeze the initial label. */
-export function renderChild(render: FictNode, read: () => FictNode): FictNode {
-  if (render == null) return read()
-  if (typeof render !== 'object' || !('type' in render) || !('props' in render)) return render
-  if (render.props?.children != null) return render
-  const children = typeof render.type === 'function' ? prop(read) : reactive(read)
-  return { ...render, props: { ...render.props, children } }
 }
 
 /**

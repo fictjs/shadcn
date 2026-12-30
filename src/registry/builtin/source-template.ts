@@ -1,14 +1,23 @@
+import renderChildSource from '../../../packages/primitives/src/render-child.ts?raw'
 import type { RegistryEntry, RegistryTemplateFile, TemplateContext } from '../types'
+
+// Keep small slotted components self-contained. Importing a separate helper
+// through the registry would change lock ownership and add a file even when
+// an application keeps an existing button instead of installing our version.
+export const renderTarget = renderChildSource.replace(/^export /gm, '').trim()
 
 // The CLI embeds the same TSX that the standalone primitives build consumes.
 // Resolve local imports only at installation time, with the consuming project's layout.
 export function sourceFile(path: string, source: string): RegistryTemplateFile {
   return {
     path,
-    content: context => source.replace(
-      /\bfrom (['"])(@\/(?:components\/ui|lib)\/|@fictjs\/shadcn-primitives\/)([\w/-]+)\1/g,
-      (_, _quote, prefix: string, name: string) => 'from ' + JSON.stringify(resolveImport(context, prefix, name)),
-    ),
+    content: context => source
+      .replace("import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'", renderTarget)
+      .replace("export { renderChild, type RenderTarget } from './render-child'", renderChildSource.trim())
+      .replace(
+        /\bfrom (['"])(@\/(?:components\/ui|lib)\/|@fictjs\/shadcn-primitives\/)([\w/-]+)\1/g,
+        (_, _quote, prefix: string, name: string) => 'from ' + JSON.stringify(resolveImport(context, prefix, name)),
+      ),
   }
 }
 
