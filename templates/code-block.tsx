@@ -147,7 +147,9 @@ export function CodeBlockLine(props: LineProps) {
         className,
       )}
       {...rest}
-    >{empty ? '\n' : children}</span>
+    >
+      <span data-slot='code-block-line-content'>{empty ? '\n' : children}</span>
+    </span>
   )
 }
 

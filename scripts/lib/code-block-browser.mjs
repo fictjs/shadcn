@@ -7,6 +7,7 @@ export async function checkCodeBlock(page, mount, example) {
   const lines = block.locator('[data-slot="code-block-line"]')
   const tokens = block.locator('[style*="--shiki-light"]')
   await expect(lines).toHaveCount(3)
+  await expect(lines.locator('[data-slot=code-block-line-content]')).toHaveCount(3)
   await expect(block).toHaveAttribute('style', /counter-reset:\s*line 9/)
   await expect(tokens.first()).toBeVisible({ timeout: 12000 })
   await expect(page.locator('[data-variant="added"]')).toHaveText('+ hello')
