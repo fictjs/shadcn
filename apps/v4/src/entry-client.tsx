@@ -6071,6 +6071,21 @@ function wireCreateRoute(): void {
     return
   }
 
+  const singlePanel = window.matchMedia("(max-width: 860px)")
+  const panelButtons = routeShell.querySelectorAll<HTMLButtonElement>("[data-create-panel]")
+  const choosePanel = (name: string, move = true) => {
+    routeShell.dataset.panel = name
+    panelButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.createPanel === name)))
+    if (!singlePanel.matches || !move) return
+    window.scrollTo(0, 0)
+    if (name === "browse") {
+      const active = list.querySelector<HTMLElement>(".is-active")
+      if (active) list.scrollTop = active.getBoundingClientRect().top - list.getBoundingClientRect().top
+    }
+  }
+  panelButtons.forEach(button => button.addEventListener("click", () => choosePanel(button.dataset.createPanel!)))
+  choosePanel("preview", false)
+
   const state = { ...createDefaults }
   const settings = ["base", "theme", "font", "template"] as const
   const params = new URLSearchParams(window.location.search)
@@ -6246,6 +6261,7 @@ function wireCreateRoute(): void {
     }
 
     if (target.closest("[data-create-reset]")) {
+      choosePanel("preview")
       design = readCreateDesign(new URLSearchParams())
       Object.assign(state, createDefaults)
       filterInput.value = ""
@@ -6287,6 +6303,8 @@ function wireCreateRoute(): void {
       previous?.setAttribute("aria-pressed", "false")
       itemButton.classList.add("is-active")
       itemButton.setAttribute("aria-pressed", "true")
+      choosePanel("preview")
+      if (singlePanel.matches) routeShell.querySelector<HTMLButtonElement>('[data-create-panel="preview"]')?.focus()
       void renderPreview()
       return
     }

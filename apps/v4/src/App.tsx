@@ -1065,10 +1065,15 @@ function CreatePage() {
             </a>
           </div>
         </div>
+        <div class="create-panel-switch" role="group" aria-label="Workspace panels">
+          <button type="button" aria-controls="create-browse" data-create-panel="browse">Browse</button>
+          <button type="button" aria-controls="create-preview" data-create-panel="preview">Preview</button>
+          <button type="button" aria-controls="create-design" data-create-panel="design">Design</button>
+        </div>
       </header>
       <main class="create-main-shell">
         <section class="create-workspace">
-          <aside class="create-explorer-panel">
+          <aside id="create-browse" class="create-explorer-panel">
             <div class="create-panel-head">
               <p class="eyebrow">New Project</p>
               <h1>Customize everything.</h1>
@@ -1124,7 +1129,7 @@ function CreatePage() {
             </div>
           </aside>
 
-          <section class="create-preview-panel">
+          <section id="create-preview" class="create-preview-panel">
             <div class="create-preview-header">
               <div>
                 <p class="eyebrow">Preview</p>
@@ -1171,7 +1176,7 @@ function CreatePage() {
             </div>
           </section>
 
-          <aside class="create-customizer-panel">
+          <aside id="create-design" class="create-customizer-panel">
             <div class="create-panel-head create-panel-head-compact">
               <p class="eyebrow">Customizer</p>
               <h2>Design system settings</h2>
