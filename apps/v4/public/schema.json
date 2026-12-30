@@ -24,6 +24,11 @@
       "type": "string",
       "enum": ["tailwind-css-vars", "vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
     },
+    "tsx": {
+      "type": "boolean",
+      "default": true,
+      "description": "Generate TypeScript and TSX. Set false to generate JavaScript and JSX."
+    },
     "cssVariables": {
       "type": "boolean",
       "default": true,

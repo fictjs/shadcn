@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import { projectSourcePath } from '../core/language'
 import { resolvePathWithinRoot } from '../core/io'
 import type { FictcnConfig, FictcnLock } from '../core/types'
 import { createTemplateContext, resolveTemplatePath } from './context'
@@ -43,7 +44,7 @@ export async function registryDestinations(config: FictcnConfig, lock: FictcnLoc
       for (const [index, file] of entry.files.entries()) {
         if (single && (entry.name !== names[0] || index > 0)) continue
         const from = resolveTemplatePath(file.path, config)
-        const to = single ? destination : path.posix.join(destination, path.posix.basename(from))
+        const to = single ? projectSourcePath(destination, config) : path.posix.join(destination, path.posix.basename(from))
         used = true
         const current = files.get(from) ?? from
         if (installed.has(current) && current !== to) {
@@ -61,12 +62,12 @@ export async function registryDestinations(config: FictcnConfig, lock: FictcnLoc
     if (single && !used) throw new Error('No primary file for --path.')
   }
 
-  const resolveImport = await packageImports(override.root)
+  const resolveImport = await packageImports(override.root, config.tsx)
   if (!files.size && !resolveImport) return
   const context = createTemplateContext(config)
   const specifiers = new Map<string, string>()
   if (resolveImport) {
-    const candidates = new Set([...installed, ...files.keys(), config.libDir + '/cn.ts', config.libDir + '/variants.ts'])
+    const candidates = new Set([...installed, ...files.keys(), projectSourcePath(config.libDir + '/cn.ts', config), projectSourcePath(config.libDir + '/variants.ts', config)])
     for (const { entry } of override.targets ?? []) {
       for (const file of entry.files) candidates.add(resolveTemplatePath(file.path, config))
     }

@@ -96,6 +96,9 @@ export async function main(argv: string[]): Promise<void> {
     .argument('[components...]', 'Optional registry items to install'))
     .addOption(new Option('-t, --template <template>', 'New project starter').choices(['kit', 'vite', 'start']))
     .option('-n, --name <name>', 'New project directory under --cwd')
+    .option('--tsx', 'Generate TypeScript and TSX (the default)')
+    .option('--no-tsx', 'Generate JavaScript and JSX')
+    .addOption(new Option('-j, --javascript', 'Generate JavaScript and JSX').conflicts('tsx'))
     .option('--monorepo', 'Create an app and a shared UI workspace')
     .option('--no-monorepo', 'Create a single app (the default)')
     .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
@@ -113,6 +116,7 @@ export async function main(argv: string[]): Promise<void> {
         ...(components.length ? { components } : {}),
         ...(options.name !== undefined && { name: options.name }),
         ...(options.template && { template: options.template }),
+        ...(options.javascript ? { tsx: false } : options.tsx !== undefined ? { tsx: options.tsx } : {}),
         ...(options.monorepo ? { monorepo: true } : {}),
         ...(options.defaults ? { preset: 'nova' } : {}),
         ...(options.reinstall ? { reinstall: true } : {}),

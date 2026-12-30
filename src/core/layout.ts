@@ -25,7 +25,8 @@ export function getTsconfigTarget(target: string, baseUrl = '.'): string {
 export function getTailwindContentGlobs(config: FictcnConfig, includeExamples = true): string[] {
   const directories = [config.componentsDir, getBlocksDir(config), config.libDir]
   if (includeExamples) directories.push(getExamplesDir(config))
-  return Array.from(new Set(directories.map(directory => `./${normalizeRelativePath(directory)}/**/*.{ts,tsx}`)))
+  const extensions = config.tsx === false ? 'js,jsx' : 'ts,tsx'
+  return Array.from(new Set(directories.map(directory => `./${normalizeRelativePath(directory)}/**/*.{${extensions}}`)))
 }
 
 export function getComponentsRoot(config: FictcnConfig): string {

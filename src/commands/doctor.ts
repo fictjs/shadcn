@@ -7,6 +7,8 @@ import semver from 'semver'
 import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { loadConfig, loadLock } from '../core/config'
 import { exists, readJsonFile, readTextIfExists, resolvePathWithinRoot } from '../core/io'
+import { projectLanguageConfig, projectSourcePath } from '../core/language'
+import type { FictcnConfig } from '../core/types'
 import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { packageImports } from '../registry/package-imports'
 import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
@@ -40,11 +42,11 @@ export interface DoctorResult {
 
 // When a project deliberately omits the TypeScript fallback alias, verify
 // the actual imports in the installed graph before accepting that setup.
-async function usesPrivateImports(root: string, alias: string, libDir: string) {
-  const resolve = await packageImports(root)
+async function usesPrivateImports(root: string, alias: string, config: FictcnConfig) {
+  const resolve = await packageImports(root, config.tsx)
   if (!resolve) return false
   const lock = await loadLock(root)
-  const files = new Set([libDir + '/cn.ts', libDir + '/variants.ts'])
+  const files = new Set(['cn.ts', 'variants.ts'].map(file => projectSourcePath(config.libDir + '/' + file, config)))
   for (const group of [lock.components, lock.blocks]) {
     for (const entry of Object.values(group)) {
       for (const file of Object.keys(entry.files)) {
@@ -129,12 +131,13 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
     }
   }
 
-  const tsconfigRaw = await readTextIfExists(path.resolve(projectRoot, 'tsconfig.json'))
+  const languageConfig = await projectLanguageConfig(projectRoot, config.tsx)
+  const tsconfigRaw = await readTextIfExists(path.resolve(projectRoot, languageConfig))
   if (!tsconfigRaw) {
     issues.push({
       level: 'error',
       code: 'missing-tsconfig',
-      message: 'tsconfig.json is missing.',
+      message: languageConfig + ' is missing.',
     })
   } else {
     try {
@@ -162,20 +165,20 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
         value === aliasPathTarget || (baseUrl !== undefined && path.posix.normalize(value) === path.posix.normalize(aliasPathTarget)),
       )
       const privateImports = !matches && await usesPrivateImports(
-        projectRoot, aliasPathKey.slice(0, -1), config.libDir,
+        projectRoot, aliasPathKey.slice(0, -1), config,
       ).catch(() => false)
       if (!matches && !privateImports) {
         issues.push({
           level: 'error',
           code: 'alias-paths',
-          message: `tsconfig paths is missing ${aliasPathKey} -> ${aliasPathTarget} alias.`,
+          message: `${languageConfig.split('.')[0]} paths is missing ${aliasPathKey} -> ${aliasPathTarget} alias.`,
         })
       }
     } catch {
       issues.push({
         level: 'warning',
         code: 'tsconfig-parse',
-        message: 'Could not parse tsconfig.json to validate alias setup.',
+        message: `Could not parse ${languageConfig} to validate alias setup.`,
       })
     }
   }

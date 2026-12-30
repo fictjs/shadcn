@@ -1,3 +1,4 @@
+import { projectSourcePath } from '../core/language'
 import { getAliasImportBase, getAliasPathTarget, getBlocksDir, getComponentsRoot, getExamplesDir, getThemesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
 import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
@@ -16,7 +17,7 @@ export function createTemplateContext(config: FictcnConfig): TemplateContext {
 }
 
 export function resolveTemplatePath(templatePath: string, config: FictcnConfig): string {
-  return templatePath
+  return projectSourcePath(templatePath, config)
     .replaceAll('{{componentsDir}}', config.componentsDir)
     .replaceAll('{{componentRoot}}', getComponentsRoot(config))
     .replaceAll('{{blocksDir}}', getBlocksDir(config))
@@ -26,7 +27,7 @@ export function resolveTemplatePath(templatePath: string, config: FictcnConfig):
 }
 
 function toAliasImport(config: FictcnConfig, relativePath: string): string {
-  const normalized = relativePath.replaceAll('\\', '/').replace(/\.tsx?$/, '')
+  const normalized = relativePath.replaceAll('\\', '/').replace(/\.[cm]?[jt]sx?$/, '')
   const shouldStripSrcPrefix = getAliasPathTarget(config) === 'src/*'
   const withoutSrc = shouldStripSrcPrefix && normalized.startsWith('src/') ? normalized.slice(4) : normalized
   const base = getAliasImportBase(config.aliases.base)

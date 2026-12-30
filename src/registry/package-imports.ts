@@ -1,3 +1,4 @@
+import { projectLanguageConfig } from '../core/language'
 import { readJsoncFile, resolvePathWithinRoot } from '../core/io'
 
 // Reverse only local, unambiguous package imports. Conditional, external,
@@ -13,7 +14,7 @@ function matches(pattern: string, value: string) {
   return value.slice(start!.length, value.length - end.length)
 }
 
-export async function packageImports(root: string) {
+export async function packageImports(root: string, tsx = true) {
   const file = resolvePathWithinRoot(root, 'package.json')
   const pkg = await readJsoncFile<{ imports?: Record<string, unknown> }>(file).catch(() => null)
   if (!pkg?.imports || typeof pkg.imports !== 'object' || Array.isArray(pkg.imports)) return
@@ -28,7 +29,7 @@ export async function packageImports(root: string) {
   if (!local.length) return
   const ts = await readJsoncFile<{
     compilerOptions?: { allowImportingTsExtensions?: boolean; resolvePackageJsonImports?: boolean; moduleResolution?: string }
-  }>(resolvePathWithinRoot(root, 'tsconfig.json')).catch(() => null)
+  }>(resolvePathWithinRoot(root, await projectLanguageConfig(root, tsx))).catch(() => null)
   const options = ts?.compilerOptions
   if (options?.resolvePackageJsonImports === false ||
     options?.moduleResolution && !/^(bundler|nodenext|node16)$/i.test(options.moduleResolution)) return

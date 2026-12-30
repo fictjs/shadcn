@@ -1,3 +1,4 @@
+import { transformJsx } from '../../packages/registry/src/javascript'
 import { transformCssVars } from '../../packages/registry/src/colors'
 import { inlinePalette } from '../core/inline-colors'
 import type { FictcnConfig } from '../core/types'
@@ -41,12 +42,13 @@ export function renderRegistryEntryFiles(entry: RegistryEntry, config: FictcnCon
     if (config.design?.rtl && file.path === '{{componentsDir}}/direction.tsx') {
       source = source.replace("const defaultDirection: TextDirection = 'ltr'", "const defaultDirection: TextDirection = 'rtl'")
     }
-    if (file.path.startsWith('{{componentsDir}}/') && relativePath.endsWith('.tsx') && entry.type === 'ui-component' && !entry.example) {
+    if (file.path.startsWith('{{componentsDir}}/') && /\.[jt]sx$/.test(relativePath) && entry.type === 'ui-component' && !entry.example) {
       source = renderStyleGroups(source, config.style)
     }
     if (config.cssVariables === false && /\.[cm]?[jt]sx?$/i.test(relativePath)) {
       source = transformCssVars(source, inlinePalette(config.design), relativePath)
     }
+    if (config.tsx === false) source = transformJsx(source, { file: file.path, alias: config.aliases.base })
     const content = ensureTrailingNewline(source)
     return {
       component: entry.name,

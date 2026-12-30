@@ -10,6 +10,7 @@ export interface FictcnConfig {
   style: FictcnStyle
   design?: Design
   cssVariables?: boolean
+  tsx?: boolean
   componentsDir: string
   libDir: string
   css: string
@@ -42,6 +43,7 @@ export interface FictcnLock {
 
 export interface InitOptions extends DesignOptions {
   cssVariables?: boolean
+  tsx?: boolean
   template?: 'kit' | 'vite' | 'start'
   monorepo?: boolean
   name?: string

@@ -4,12 +4,14 @@ import { isDeepStrictEqual } from 'node:util'
 import colors from 'picocolors'
 import semver from 'semver'
 
+import { transformJsx } from '../../packages/registry/src/javascript'
 import { configureDesign, designFonts } from '../../packages/styles/src/design'
 import { developmentOnly } from '../core/dependency'
 import { rewriteDesignCss } from '../core/design-css'
 import { CN_PACKAGE, CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig, loadLock } from '../core/config'
-import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { exists, hashContent, patchJsonc, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { projectLanguageConfig, projectSourcePath } from '../core/language'
 import { detectKitProject } from '../core/kit'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
@@ -45,6 +47,17 @@ async function initialize(options: InitOptions) {
   if (kit) previous.aliases = { ...previous.aliases, base: '~' }
   if (kit?.upgradeTailwind) previous.css = 'src/styles.css'
   const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
+  if (initialized && options.tsx !== undefined && options.tsx !== (previous.tsx ?? true)) {
+    throw new Error('Choose JavaScript or TypeScript when initializing a new project. Existing files cannot be converted in place.')
+  }
+  if (!initialized && (options.tsx === false || options.tsx === undefined &&
+      await exists(resolvePathWithinRoot(projectRoot, 'jsconfig.json')) &&
+      !await exists(resolvePathWithinRoot(projectRoot, 'tsconfig.json')))) {
+    config.tsx = false
+    if (!await exists(resolvePathWithinRoot(projectRoot, config.tailwindConfig))) {
+      config.tailwindConfig = 'tailwind.config.js'
+    }
+  }
   if (options.cssVariables !== undefined && (previous.cssVariables ?? true) !== options.cssVariables) {
     config.cssVariables = options.cssVariables
   }
@@ -89,14 +102,11 @@ async function initialize(options: InitOptions) {
         upgradeLegacyStylesheet(projectRoot, current, css),
       )
     }
-    await writeScaffoldFile(projectRoot, path.posix.join(config.libDir, 'cn.ts'), createCnUtility(), force, log)
-    await writeScaffoldFile(
-      projectRoot,
-      path.posix.join(config.libDir, 'variants.ts'),
-      createVariantsUtility(),
-      force,
-      log,
-    )
+    for (const [name, source] of [['cn.ts', createCnUtility()], ['variants.ts', createVariantsUtility()]] as const) {
+      const file = projectSourcePath(path.posix.join(config.libDir, name), config)
+      const content = config.tsx === false ? transformJsx(source, { file: name }) : source
+      await writeScaffoldFile(projectRoot, file, content, force, log)
+    }
   }
 
   await ensureTsconfigAlias(projectRoot, config, dryRun, log)
@@ -194,7 +204,8 @@ async function writeScaffoldFile(
 async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dryRun: boolean, log: (message: string) => void): Promise<void> {
   const aliasPathKey = getAliasPathKey(config.aliases.base)
   const aliasPathTarget = getAliasPathTarget(config)
-  const tsconfigPath = resolvePathWithinRoot(projectRoot, 'tsconfig.json')
+  const languageConfig = await projectLanguageConfig(projectRoot, config.tsx)
+  const tsconfigPath = resolvePathWithinRoot(projectRoot, languageConfig)
   const existing = await readTextIfExists(tsconfigPath)
 
   if (existing === null) {
@@ -206,6 +217,7 @@ async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dr
         jsx: 'preserve',
         jsxImportSource: 'fict',
         strict: true,
+        ...(config.tsx === false && { allowJs: true }),
         noEmit: true,
         paths: {
           [aliasPathKey]: [getTsconfigTarget(aliasPathTarget)],
@@ -213,19 +225,21 @@ async function ensureTsconfigAlias(projectRoot: string, config: FictcnConfig, dr
       },
     }
     if (!dryRun) {
-      await upsertTextFile(projectRoot, 'tsconfig.json', `${JSON.stringify(fallback, null, 2)}\n`)
+      await upsertTextFile(projectRoot, languageConfig, `${JSON.stringify(fallback, null, 2)}\n`)
     }
     return
   }
 
   const patched = createTsconfigPathPatch(existing, aliasPathKey, aliasPathTarget)
   if (patched === null) {
-    log(colors.yellow('Warning: could not patch tsconfig.json automatically.'))
+    log(colors.yellow(`Warning: could not patch ${languageConfig} automatically.`))
     return
   }
 
   if (!dryRun) {
-    await upsertTextFile(projectRoot, 'tsconfig.json', patched)
+    const content = config.tsx === false && languageConfig === 'tsconfig.json'
+      ? patchJsonc(patched, ['compilerOptions', 'allowJs'], true) : patched
+    await upsertTextFile(projectRoot, languageConfig, content)
   }
 }
 
@@ -235,17 +249,13 @@ async function ensureTailwindConfig(projectRoot: string, config: FictcnConfig, d
   const absolutePath = resolvePathWithinRoot(projectRoot, tailwindConfigPath)
   const packageType = await readPackageModuleType(projectRoot)
   const defaultModuleFormat = inferTailwindModuleFormatFromPath(tailwindConfigPath, packageType)
-  if (!(await exists(absolutePath))) {
-    if (!dryRun) {
-      await upsertTextFile(projectRoot, tailwindConfigPath, createTailwindConfig(contentGlobs, defaultModuleFormat))
-    }
-    return
-  }
-
   const current = await readTextIfExists(absolutePath)
   if (current === null) {
     if (!dryRun) {
-      await upsertTextFile(projectRoot, tailwindConfigPath, createTailwindConfig(contentGlobs, defaultModuleFormat))
+      const source = createTailwindConfig(contentGlobs, defaultModuleFormat)
+      const content = defaultModuleFormat === 'esm' && /\.[cm]?js$/i.test(tailwindConfigPath)
+        ? transformJsx(source, { file: 'tailwind.config.ts' }) : source
+      await upsertTextFile(projectRoot, tailwindConfigPath, content)
     }
     return
   }

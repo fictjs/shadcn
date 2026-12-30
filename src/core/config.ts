@@ -143,6 +143,7 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
     'style',
     'design',
     'cssVariables',
+    'tsx',
     'componentsDir',
     'libDir',
     'css',
@@ -167,6 +168,9 @@ function validateConfig(value: unknown, mode: ValidationMode): string[] {
   if ((mode === 'full' || value.style !== undefined) && !isComponentStyle(value.style)) {
     const styles = ['tailwind-css-vars', ...componentStyles.map(style => style.name)]
     errors.push(`Field "style" must be one of ${styles.join(', ')}.`)
+  }
+  if (value.tsx !== undefined && typeof value.tsx !== 'boolean') {
+    errors.push('Field "tsx" must be a boolean.')
   }
   if (value.cssVariables !== undefined && typeof value.cssVariables !== 'boolean') {
     errors.push('Field "cssVariables" must be a boolean.')
