@@ -5,8 +5,15 @@ import { cn } from '@/lib/cn'
 
 type PrimitiveProps<T extends keyof typeof Primitive> = Parameters<(typeof Primitive)[T]>[0]
 
-export function NavigationMenu(props: PrimitiveProps<'Root'> & { viewport?: boolean }) {
-  const { class: classProp, className = classProp, viewport = true, children, ...rest } = props
+type MenuPosition = {
+  align?: 'start' | 'center' | 'end'
+  alignOffset?: number
+  side?: 'top' | 'right' | 'bottom' | 'left' | 'inline-start' | 'inline-end'
+  sideOffset?: number
+}
+
+export function NavigationMenu(props: PrimitiveProps<'Root'> & MenuPosition & { viewport?: boolean }) {
+  const { class: classProp, className = classProp, viewport = true, children, align, alignOffset, side, sideOffset, ...rest } = props
   return (
     <Primitive.Root
       data-slot="navigation-menu"
@@ -15,7 +22,7 @@ export function NavigationMenu(props: PrimitiveProps<'Root'> & { viewport?: bool
       {...rest}
     >
       {children}
-      {viewport && <NavigationMenuViewport />}
+      {viewport && <NavigationMenuViewport align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} />}
     </Primitive.Root>
   )
 }
@@ -57,7 +64,7 @@ export function NavigationMenuContent(props: PrimitiveProps<'Content'>) {
       data-slot="navigation-menu-content"
       class={cn(
         'start-0 top-0 w-full p-2 md:absolute md:w-auto',
-        'group-data-[viewport=false]/navigation-menu:absolute group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:z-50 group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-md',
+        '[[data-slot=navigation-menu-item]>&]:absolute [[data-slot=navigation-menu-item]>&]:top-full [[data-slot=navigation-menu-item]>&]:z-50 [[data-slot=navigation-menu-item]>&]:mt-1.5 [[data-slot=navigation-menu-item]>&]:rounded-lg [[data-slot=navigation-menu-item]>&]:border [[data-slot=navigation-menu-item]>&]:bg-popover [[data-slot=navigation-menu-item]>&]:text-popover-foreground [[data-slot=navigation-menu-item]>&]:shadow-md',
         'cn-navigation-menu-content',
         className,
       )}
@@ -86,20 +93,66 @@ export function NavigationMenuIndicator(props: PrimitiveProps<'Indicator'>) {
   )
 }
 
-export function NavigationMenuPositioner(props: JSX.IntrinsicElements['div']) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot="navigation-menu-positioner" class={cn('absolute start-0 top-full isolate z-50 flex justify-center', 'cn-navigation-menu-positioner', className)} {...rest} />
+const sides = {
+  bottom: 'top-full mt-[var(--nav-gap)]',
+  top: 'bottom-full mb-[var(--nav-gap)]',
+  left: 'right-full mr-[var(--nav-gap)]',
+  right: 'left-full ml-[var(--nav-gap)]',
+  'inline-start': 'end-full me-[var(--nav-gap)]',
+  'inline-end': 'start-full ms-[var(--nav-gap)]',
 }
 
-export function NavigationMenuViewport(props: PrimitiveProps<'Viewport'>) {
+function alignment(side: NonNullable<MenuPosition['side']>, align: NonNullable<MenuPosition['align']>) {
+  if (side === 'top' || side === 'bottom') {
+    if (align === 'center') return 'start-[calc(50%+var(--nav-offset))] -translate-x-1/2 rtl:translate-x-1/2'
+    return align === 'end' ? 'end-[var(--nav-offset)]' : 'start-[var(--nav-offset)]'
+  }
+  if (align === 'center') return 'top-[calc(50%+var(--nav-offset))] -translate-y-1/2'
+  return align === 'end' ? 'bottom-[var(--nav-offset)]' : 'top-[var(--nav-offset)]'
+}
+
+export function NavigationMenuPositioner(props: JSX.IntrinsicElements['div'] & MenuPosition) {
+  const {
+    class: classProp, className = classProp, children, style,
+    side = 'bottom', align = 'start', sideOffset, alignOffset, ...rest
+  } = props
+  const dimensions = () => {
+    const gap = Number.isFinite(sideOffset) ? sideOffset + 'px' : '0.375rem'
+    const offset = Number.isFinite(alignOffset) ? alignOffset + 'px' : '0px'
+    return typeof style === 'string'
+      ? '--nav-gap:' + gap + ';--nav-offset:' + offset + ';' + style
+      : { '--nav-gap': gap, '--nav-offset': offset, ...style }
+  }
+  return (
+    <div
+      data-slot="navigation-menu-positioner"
+      data-side={side}
+      data-align={align}
+      class={cn('absolute isolate z-50 flex justify-center', sides[side], alignment(side, align), 'cn-navigation-menu-positioner', className)}
+      style={dimensions()}
+      {...rest}
+    >
+      {children ?? <ViewportSurface />}
+    </div>
+  )
+}
+
+function ViewportSurface(props: PrimitiveProps<'Viewport'>) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
-    <NavigationMenuPositioner>
-      <Primitive.Viewport
-        data-slot="navigation-menu-viewport"
-        class={cn('relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow md:w-[var(--radix-navigation-menu-viewport-width)]', 'cn-navigation-menu-viewport', className)}
-        {...rest}
-      />
+    <Primitive.Viewport
+      data-slot="navigation-menu-viewport"
+      class={cn('relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow md:w-[var(--radix-navigation-menu-viewport-width)]', 'cn-navigation-menu-viewport', className)}
+      {...rest}
+    />
+  )
+}
+
+export function NavigationMenuViewport(props: PrimitiveProps<'Viewport'> & MenuPosition) {
+  const { align, alignOffset, side, sideOffset, ...rest } = props
+  return (
+    <NavigationMenuPositioner align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset}>
+      <ViewportSurface {...rest} />
     </NavigationMenuPositioner>
   )
 }
