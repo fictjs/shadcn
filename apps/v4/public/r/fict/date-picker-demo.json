@@ -7,12 +7,13 @@
   "registryDependencies": [
     "button",
     "calendar",
+    "component-icons",
     "popover"
   ],
   "files": [
     {
       "path": "src/examples/date-picker-demo.tsx",
-      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport default function DatePickerDemoExample() {\n  let date = $state<Date | null>(null)\n  return (\n    <Popover>\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{date ? date.toLocaleDateString() : 'Pick a date'}</Button>\n      </PopoverTrigger>\n      <PopoverContent class=\"w-auto p-0\">\n        <Calendar\n          value={date}\n          onValueChange={value => {\n            date = value\n          }}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "content": "import { $state } from 'fict'\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\nimport { ChevronDownIcon } from '@/lib/component-icons'\n\nexport default function DatePickerDemoExample() {\n  let date = $state<Date | null>(null)\n  return (\n    <Popover>\n      <PopoverTrigger asChild>\n        <Button\n          variant=\"outline\"\n          class=\"w-[212px] justify-between text-start font-normal data-[empty=true]:text-muted-foreground\"\n          data-empty={!date}\n        >\n          {date ? date.toLocaleDateString('en-US', { dateStyle: 'long' }) : 'Pick a date'}\n          <ChevronDownIcon />\n        </Button>\n      </PopoverTrigger>\n      <PopoverContent class=\"w-auto p-0\" align=\"start\">\n        <Calendar\n          value={date}\n          onValueChange={value => {\n            date = value\n          }}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/date-picker-demo.tsx"
     }

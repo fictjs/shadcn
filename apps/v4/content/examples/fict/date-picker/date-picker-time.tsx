@@ -4,7 +4,7 @@ import { TimePicker } from '@/components/ui/time-picker'
 
 export default function DatePickerTimeExample() {
   return (
-    <div class="grid grid-cols-2 gap-4">
+    <div class="flex flex-wrap gap-4">
       <div class="grid gap-2">
         <Label for="appointment-date">Date</Label>
         <DatePicker id="appointment-date" placeholder="Select date" />

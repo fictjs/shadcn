@@ -106,3 +106,10 @@ export default function DatePickerComposed() {
 ### Form
 
 <ComponentPreview name="date-picker-form" />
+
+## API Reference
+
+- Choose `DatePicker` for a single local date or `DateRangePicker` for an object with `from` and `to`. Use `defaultValue` for an initial date or pass `value` and `onValueChange` to manage it yourself.
+- Set `name` to submit a local `YYYY-MM-DD` value. A range uses `endName` for its second field, or repeats `name` if you omit `endName`.
+- `open` and `onOpenChange` control the popover. Set `closeOnSelect={false}` to keep it open after selection. Pass `calendarProps` to change the caption, month count or selectable dates.
+- Use `locale` for the calendar and button, `dir` for direction and `formatDate` for custom button text. For a typed date or relative phrase use [Date Input](/docs/components/fict/date-input).

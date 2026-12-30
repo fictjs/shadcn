@@ -23,7 +23,7 @@ export default function DatePickerRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <DatePicker dir={text().dir} locale={language} placeholder={text().pick} />
+      <DatePicker class="w-[212px]" dir={text().dir} locale={language} placeholder={text().pick} />
     </div>
   )
 }
