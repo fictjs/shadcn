@@ -4,11 +4,25 @@ import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'
 import { Message, MessageContent, MessageGroup } from '@/components/ui/message'
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+import { TerminalIcon } from '@/lib/example-icons'
 
-type BuildMessage = UIMessage<unknown, { logs: { output: string } }, {
-  run: { input: { command: string }; output: { code: number } }
-}>
+type BuildMessage = UIMessage<
+  unknown,
+  { logs: { output: string } },
+  {
+    run: { input: { command: string }; output: { code: number } }
+  }
+>
 type Run = Extract<BuildMessage['parts'][number], { type: 'tool-run' }>
 
 const commands = [
@@ -16,17 +30,21 @@ const commands = [
   { command: 'pnpm build', lines: ['Compiling 2 routes', 'Generated 2 pages', 'Finished in 2.4s'] },
 ]
 
-const question = "Run the preview checks."
-const script = createChat<BuildMessage>().user(question).assistant(({ writer }) => {
-  for (const { command, lines } of commands) {
-    const run = writer.tool('run', { toolCallId: command, input: { command } })
-    for (let index = 0; index < lines.length; index++) {
-      writer.data({ type: 'data-logs', id: command, data: { output: lines.slice(0, index + 1).join('\n') } }).sleep(260)
+const question = 'Run the preview checks.'
+const script = createChat<BuildMessage>()
+  .user(question)
+  .assistant(({ writer }) => {
+    for (const { command, lines } of commands) {
+      const run = writer.tool('run', { toolCallId: command, input: { command } })
+      for (let index = 0; index < lines.length; index++) {
+        writer
+          .data({ type: 'data-logs', id: command, data: { output: lines.slice(0, index + 1).join('\n') } })
+          .sleep(260)
+      }
+      run.output({ code: 0 })
     }
-    run.output({ code: 0 })
-  }
-  writer.text('Both commands finished successfully.')
-})
+    writer.text('Both commands finished successfully.')
+  })
 
 function CommandRow(props: { part: Run; output: string }) {
   const { part, output } = props
@@ -34,9 +52,13 @@ function CommandRow(props: { part: Run; output: string }) {
     <TraceCollapsible defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status={part.state === 'output-available' ? undefined : 'running'}>
-          <TraceIcon>›_</TraceIcon>
+          <TraceIcon>
+            <TerminalIcon />
+          </TraceIcon>
           <TraceTitle>{part.input?.command}</TraceTitle>
-          <TraceDescription>{part.state === 'output-available' ? 'Exit ' + part.output.code : 'Running'}</TraceDescription>
+          <TraceDescription>
+            {part.state === 'output-available' ? 'Exit ' + part.output.code : 'Running'}
+          </TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
@@ -75,7 +97,11 @@ export default function TerminalDemoExample() {
   return (
     <MessageGroup class="w-full max-w-md gap-4 text-sm">
       <Message align="end">
-        <MessageContent><Bubble align="end" variant="muted"><BubbleContent>{question}</BubbleContent></Bubble></MessageContent>
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>{question}</BubbleContent>
+          </Bubble>
+        </MessageContent>
       </Message>
       <Message>
         <MessageContent class="gap-3">

@@ -6,12 +6,13 @@
   "dependencies": [],
   "registryDependencies": [
     "code-block",
+    "example-icons",
     "trace"
   ],
   "files": [
     {
       "path": "src/examples/terminal-error.tsx",
-      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'\n\nexport default function TerminalErrorExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\"><TraceIcon>›_</TraceIcon><TraceTitle>pnpm build</TraceTitle><TraceDescription>Exit 1</TraceDescription></TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\" variant=\"destructive\">\n            <CodeBlockContent wrap>{\"Module not found\\nsrc/routes.tsx · 8:12\"}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "content": "import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'\nimport {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceDescription,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from '@/components/ui/trace'\nimport { TerminalIcon } from '@/lib/example-icons'\n\nexport default function TerminalErrorExample() {\n  return (\n    <Trace class=\"max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine status=\"error\">\n            <TraceIcon>\n              <TerminalIcon />\n            </TraceIcon>\n            <TraceTitle>pnpm build</TraceTitle>\n            <TraceDescription>Exit 1</TraceDescription>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock size=\"sm\" variant=\"destructive\">\n            <CodeBlockContent wrap>{'Module not found\\nsrc/routes.tsx · 8:12'}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/terminal-error.tsx"
     }
