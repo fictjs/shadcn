@@ -4,7 +4,31 @@ import { expect } from '@playwright/test'
 
 const { galleries, previews } = JSON.parse(readFileSync(new URL('../../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 
+const catalog = JSON.parse(readFileSync(new URL('../../apps/v4/registry/create-items.json', import.meta.url), 'utf8'))
+const demos = new Set([
+  ...catalog.example,
+  ...[...catalog.block, ...catalog.chart].map(name => 'block-' + name.replaceAll('/', '-')),
+])
+
+async function checkAccessibleControls(page, name) {
+  const root = page.locator('#app')
+  await expect(root.getByRole('button', { name: '', exact: true }), name).toHaveCount(0)
+  const issues = await root.evaluate(element => {
+    const ids = Array.from(element.querySelectorAll('[id]'), node => node.id)
+    const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index)
+    const missingControls = Array.from(element.querySelectorAll('label[for]'))
+      .filter(label => !label.control).map(label => label.htmlFor)
+    const unnamedFields = Array.from(element.querySelectorAll('input:not([type=hidden]), select, textarea'))
+      .filter(field => field.getClientRects().length && !field.closest('[aria-hidden=true]') &&
+        !field.labels?.length && !field.ariaLabel && !field.hasAttribute('aria-labelledby') && !field.title && !field.placeholder)
+      .map(field => field.id || field.dataset.slot || field.name || field.type)
+    return { duplicateIds, missingControls, unnamedFields }
+  })
+  expect(issues, name).toEqual({ duplicateIds: [], missingControls: [], unnamedFields: [] })
+}
+
 export async function checkMountedGallery(page, name) {
+  if (demos.has(name)) await checkAccessibleControls(page, name)
   if (!galleries[name]) return
   const titles = await page.locator('#app [data-slot=example]').evaluateAll(nodes =>
     nodes.map(node => node.firstElementChild?.textContent.trim()))
