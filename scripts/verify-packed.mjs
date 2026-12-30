@@ -39,6 +39,22 @@ try {
   cli('diff')
   tsc('--verbatimModuleSyntax')
 
+  // Exercise the packed CLI's lazy JS transform before installing the
+  // standalone registry package. Workspace hoisting must not supply it.
+  cli('init', '--javascript', '--template', 'vite', '--name', 'javascript-app',
+    '--preset', 'nova', '--no-css-variables', '--skip-install', 'input-group-button')
+  const js = path.join(cwd, 'javascript-app')
+  const config = read(path.join(js, 'fictcn.json'))
+  assert.equal(config.tsx, false)
+  assert.equal(config.cssVariables, false)
+  assert.equal(read(path.join(js, 'jsconfig.json')).compilerOptions.allowJs, true)
+  assert.ok(read(path.join(js, 'package.json')).dependencies['@fictjs/hooks'])
+  for (const file of ['src/main.jsx', 'src/components/ui/input-group.jsx', 'src/lib/cn.js', 'src/examples/input-group-button.jsx']) {
+    assert.ok(existsSync(path.join(js, file)), file)
+    assert.ok(!existsSync(path.join(js, file.replace('.js', '.ts'))), file)
+  }
+  cli('diff', '-c', js)
+
   // Check standalone packages separately from the copied application.
   const dirs = readdirSync(path.join(root, 'packages')).map(name => path.join(root, 'packages', name))
     .filter(dir => existsSync(path.join(dir, 'package.json')) && !read(path.join(dir, 'package.json')).private)
@@ -58,6 +74,12 @@ try {
     import { existsSync } from 'node:fs'
     import { createRequire } from 'node:module'
     const require = createRequire(import.meta.url)
+    for (const name of ['@fictjs/shadcn/utils', '@fictjs/shadcn-registry/transform']) {
+      const tsx = 'export const Demo = (x: string) => <p>{x}</p>'
+      const jsx = 'export const Demo = (x) => <p>{x}</p>'
+      assert.equal((await import(name)).transformJsx(tsx), jsx)
+      assert.equal(require(name).transformJsx(tsx), jsx)
+    }
     for (const name of ${JSON.stringify(entries)}) assert.ok(existsSync(require.resolve(name)), name)
     const keys = mod => Object.keys(mod).filter(key => !['default', '__esModule'].includes(key)).sort()
     for (const name of ${JSON.stringify(modules)}) {
