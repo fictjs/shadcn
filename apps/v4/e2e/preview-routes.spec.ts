@@ -60,3 +60,40 @@ test("galleries fit a 320px viewport while keeping desktop spacing", async ({ pa
   await page.setViewportSize({ width: 1280, height: 800 })
   await expect(card).toHaveCSS("padding-left", "48px")
 })
+
+test("small previews preserve tab navigation, RTL actions and usable code inputs", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  const visit = async (name: string) => {
+    await page.goto("/examples/fict/" + name + "?preset=nova")
+    await expect(page.locator("#preview")).toHaveAttribute("data-ready", name)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(320)
+  }
+
+  await visit("tabs-demo")
+  await page.getByRole("tab", { name: "Overview" }).press("ArrowRight")
+  await expect(page.getByRole("tab", { name: "Analytics" })).toBeFocused()
+  await expect(page.getByRole("tabpanel")).toContainText("Page views")
+
+  await visit("button-group-rtl")
+  const language = page.getByLabel("Preview language")
+  await expect(page.getByRole("button", { name: "أرشفة" })).toHaveCSS("direction", "rtl")
+  await language.selectOption("en")
+  await expect(page.getByRole("button", { name: "Archive" })).toHaveCSS("direction", "ltr")
+  await page.getByRole("button", { name: "More Options" }).press("Enter")
+  await expect(page.getByRole("menuitem", { name: "Mark as Read" })).toBeVisible()
+  await page.keyboard.press("Escape")
+
+  await visit("input-otp-example")
+  await page.locator('label[for="with-separator"]').click()
+  const first = page.locator("#with-separator")
+  await expect(first).toBeFocused()
+  const slots = page.locator('[data-slot="input-otp"]').filter({ has: first }).locator("[data-otp-index]")
+  await expect(slots).toHaveCount(6)
+  expect(await slots.evaluateAll(inputs => inputs.every(input => {
+    const rect = input.getBoundingClientRect()
+    return rect.width >= 24 && rect.height >= 24 && rect.left >= 0 && rect.right <= window.innerWidth
+  }))).toBe(true)
+  await page.keyboard.type("123456")
+  await expect(slots.last()).toHaveValue("6")
+})
