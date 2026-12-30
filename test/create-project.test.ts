@@ -66,3 +66,16 @@ it('does not overwrite a nonempty directory, symlink or an ancestor even with --
   }
   expect(await readdir(root())).toEqual(['keep.txt'])
 })
+
+it.each([
+  ['kit', 'button-group-example', "import Example from '~/examples/button-group-example'", 'Example'],
+  ['start', '@fict/preview-02', "import { Preview02Block } from '~/components/blocks/preview-02'", 'Preview02Block'],
+  ['vite', 'auth/login-form', "import { LoginForm } from '@/components/blocks/auth/login-form'", 'LoginForm'],
+] as const)('renders the selected bundled example or block on the %s home page', async (template, name, specifier, entry) => {
+  await runInit({ ...options(), template, components: ['theme-stone', name, 'button-demo'] })
+  const page = await read(template === 'vite' ? 'src/App.tsx' : 'src/routes/index.tsx')
+  expect(page).toContain(specifier)
+  expect(page).toContain('<' + entry + ' />')
+  expect(await read('src/examples/button-demo.tsx')).toContain('export default')
+  expect((await runDiff({ cwd: root() })).changed).toEqual([])
+})

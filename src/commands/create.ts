@@ -3,12 +3,15 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import cli from '../../package.json'
 import { loadConfig } from '../core/config'
-import { getBuiltinTheme } from '../registry'
+import { getBuiltinTheme, listBuiltinBlockNames } from '../registry'
+import { listBuiltinExampleNames } from '../registry/examples'
+import { createTemplateContext } from '../registry/context'
+import { getBlocksDir, getExamplesDir } from '../core/layout'
 import { assertPackageSpec } from '../core/dependency'
 import { readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile, writeJsonFile } from '../core/io'
 import { isProjectName, isProjectTemplate } from '../core/starter'
 import { detectPackageManager, installProject } from '../core/project'
-import type { InitOptions } from '../core/types'
+import type { FictcnConfig, InitOptions } from '../core/types'
 
 type Dependencies = { dependencies: string[]; devDependencies: string[] }
 type Initialize = (options: InitOptions) => Promise<Dependencies>
@@ -99,6 +102,34 @@ export default function App() {
 `
 }
 
+// Only render a page explicitly requested from a bundled registry. Installing
+// dependencies (including an arbitrary URL) must not make them entry points.
+function selectedPage(items: string[]) {
+  const examples = new Set(listBuiltinExampleNames())
+  const blocks = new Set(listBuiltinBlockNames())
+  for (const item of items) {
+    const name = item.replace(/^@(?:fict|shadcn)\//, '')
+    if (examples.has(name)) return { name, example: true }
+    if (blocks.has(name)) return { name, example: false }
+  }
+}
+
+async function preview(root: string, config: FictcnConfig, item: { name: string; example: boolean }) {
+  const dir = item.example ? getExamplesDir(config) : getBlocksDir(config)
+  const file = dir + '/' + item.name + '.tsx'
+  const source = await readTextIfExists(resolvePathWithinRoot(root, file))
+  const entry = item.example ? 'Example' : source?.match(/^export function (\w+)\(/m)?.[1]
+  if (!source || !entry) throw new Error('Missing starter preview for ' + item.name)
+  const specifier = item.example ? entry : '{ ' + entry + ' }'
+  const wrapper = item.example ? '<main class="grid min-h-svh place-items-center p-4 sm:p-8"><div class="min-w-0 max-w-full">' : ''
+  return `import ${specifier} from '${createTemplateContext(config).aliasFor(file)}'
+
+export default function App() {
+  return ${wrapper}<${entry} />${item.example ? '</div></main>' : ''}
+}
+`
+}
+
 async function checkTarget(target: string) {
   const stat = await lstat(target).catch(error => {
     if (error.code !== 'ENOENT') throw error
@@ -127,13 +158,14 @@ export async function createProject(options: InitOptions, initialize: Initialize
     if (vite) await viteProject(root, name.toLowerCase())
     else await kitProject(root, template === 'start')
     const page = vite ? 'src/App.tsx' : 'src/routes/index.tsx'
-    await upsertTextFile(root, page, welcome(alias, page))
-    const items = [...new Set(['button', ...(options.components ?? [])])]
+    const selection = selectedPage(options.components ?? [])
+    const items = [...new Set([...(selection ? [] : ['button']), ...(options.components ?? [])])]
     const deps = await initialize({
       ...options, cwd: root, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
     })
     const config = await loadConfig(root)
     if (config.aliases.base !== alias) throw new Error('Unexpected project alias in starter template.')
+    await upsertTextFile(root, page, selection ? await preview(root, config, selection) : welcome(alias, page))
     const theme = items.map(item => item.replace(/^@(?:fict|shadcn)\//, '')).reverse().find(item => getBuiltinTheme(item))
     const html = await readTextIfExists(path.join(root, 'index.html'))
     if (!html) throw new Error('Missing starter HTML.')
