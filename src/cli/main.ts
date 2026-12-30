@@ -23,6 +23,11 @@ import { runView } from '../commands/view'
 import { runUpdate } from '../commands/update'
 
 export async function main(argv: string[]): Promise<void> {
+  // Registering -v globally would consume the verbose flag on build.
+  if (argv[2] === '-v') {
+    console.log(packageJson.version)
+    return
+  }
   const program = new Command()
   const baseOption = () => new Option('-b, --base <name>', 'Fict components using Fict Radix primitives')
     .choices(['fict', 'radix'])

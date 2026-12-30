@@ -27,6 +27,7 @@ vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksIns
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
 import reference from './fixtures/react-registry.json'
+import pkg from '../package.json'
 import { buildCreateInstallCommand, createCatalog, createFontOptions, installThemes } from '../apps/v4/src/create-catalog'
 import { namedPresets, readCreateDesign } from '../apps/v4/src/create-design'
 import { getBuiltinExample } from '../src/registry/examples'
@@ -51,6 +52,18 @@ describe('CLI main command routing', () => {
 
   afterEach(() => {
     process.exitCode = undefined
+  })
+
+  it('prints the version with -v without shadowing verbose registry builds', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    try {
+      await main(['node', 'fictcn', '-v'])
+      expect(log).toHaveBeenCalledWith(pkg.version)
+      await expect(main(['node', 'fictcn', 'build', 'non-existent.json', '-v', '--dry-run']))
+        .rejects.toThrow('non-existent.json')
+    } finally {
+      log.mockRestore()
+    }
   })
 
   it('routes add command arguments and flags', async () => {
