@@ -1,3 +1,4 @@
+import { checkComboboxGallery } from './combobox-gallery-browser.mjs'
 import { checkSelectIcons } from './select-icons-browser.mjs'
 import { checkGalleryInputs } from './gallery-inputs-browser.mjs'
 import { checkGalleryToast } from './gallery-toast-browser.mjs'
@@ -144,6 +145,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkComboboxGallery(page, mount)
     await checkSelectIcons(page, mount)
     await checkGalleryInputs(page, mount)
     await checkGalleryToast(page, mount)

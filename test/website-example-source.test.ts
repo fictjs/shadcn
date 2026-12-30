@@ -782,6 +782,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Combobox source aligned with its rendered preview', () => {
     expectCuratedFamily('combobox')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'combobox', previewName: 'combobox-example' })).toContain("ComboboxList<TimezoneGroup>")
     const loadCombobox = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'combobox', previewName })!
     for (const previewName of ['combobox-demo', 'combobox-basic']) expect(loadCombobox(previewName)).toContain("['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']")
     expect(loadCombobox('combobox-multiple')).toContain("multiple autoHighlight defaultValue={['Next.js']}")
@@ -795,7 +796,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadCombobox('combobox-invalid')).toContain('aria-invalid="true"')
     expect(loadCombobox('combobox-disabled')).toContain('disabled />')
     expect(loadCombobox('combobox-auto-highlight')).toContain('<Combobox autoHighlight>')
-    expect(loadCombobox('combobox-popup')).toContain('<ComboboxTrigger class="w-64">')
+    expect(loadCombobox('combobox-popup')).toContain('<ComboboxTrigger aria-label="Country" class="w-64">')
     expect(loadCombobox('combobox-popup')).toContain('aria-label="Search countries"')
     expect(loadCombobox('combobox-popup')).toContain("['new-zealand', 'New Zealand']")
     expect(loadCombobox('combobox-input-group')).toContain('<GlobeIcon />')

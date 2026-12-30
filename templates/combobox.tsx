@@ -1,8 +1,9 @@
-import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { autoUpdate, flip, offset, shift, size, useFloating, type Placement, type Side } from '@fictjs/floating-ui-dom'
 import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
 
+import { renderElement, type RenderProps } from '@fictjs/shadcn-primitives/render-element'
 import { cn } from '@/lib/cn'
 
 type DivProps = JSX.IntrinsicElements['div']
@@ -54,6 +55,27 @@ function createScope(props: ComboboxProps<unknown>, id: string) {
     }
   }
 
+  // A popup may contain the text field itself. Only move focus for a
+  // transition initiated by the trigger or a selection inside that popup.
+  function focusSearch() {
+    queueMicrotask(() => {
+      const field = input.current
+      if (model.open() && field?.closest('[data-slot=combobox-content]')) field.focus({ preventScroll: true })
+    })
+  }
+  function toggle() {
+    model.setOpen(!model.open())
+    if (model.open()) focusSearch()
+  }
+
+  function restoreTrigger() {
+    const trigger = root.current?.querySelector<HTMLElement>('[data-slot=combobox-trigger]')
+    if (!trigger || !input.current?.closest('[data-slot=combobox-content]')) return
+    queueMicrotask(() => {
+      if (trigger.isConnected && !model.open()) trigger.focus({ preventScroll: true })
+    })
+  }
+
   function keyDown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey || model.disabled) return
     const key = event.key
@@ -64,6 +86,7 @@ function createScope(props: ComboboxProps<unknown>, id: string) {
     if (key === 'Escape' && model.open()) {
       event.preventDefault()
       event.stopPropagation()
+      restoreTrigger()
       model.setOpen(false)
     } else if (key === 'Tab') {
       model.setOpen(false)
@@ -84,12 +107,12 @@ function createScope(props: ComboboxProps<unknown>, id: string) {
         else model.move(key === 'ArrowDown' ? 1 : -1)
         active()?.scrollIntoView({ block: 'nearest' })
       }
-      if (opening) queueMicrotask(move)
+      if (opening) { focusSearch(); queueMicrotask(move) }
       else move()
     }
   }
 
-  return { model, input, listId, root, keyDown, connect, required: () => !!props.required }
+  return { model, input, listId, root, keyDown, connect, toggle, restoreTrigger, required: () => !!props.required }
 }
 
 const Scope = createContext<ReturnType<typeof createScope> | null>(null)
@@ -385,9 +408,14 @@ export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> &
   return <div role='list' data-slot='combobox-chip-list' class={cn('contents', className)} {...rest}>{render()}</div>
 }
 
-export function ComboboxChip<T = string>(props: JSX.IntrinsicElements['span'] & { value: T; showRemove?: boolean; disabled?: boolean }) {
+type ChipProps<T> = Omit<JSX.IntrinsicElements['span'], 'value'> & { showRemove?: boolean; disabled?: boolean } & (
+  | { value: T }
+  | { value?: undefined; children: string }
+)
+
+export function ComboboxChip<T = string>(props: ChipProps<T>) {
   const { model, input } = useCombobox()
-  const { class: classProp, className = classProp, children, value, showRemove = true, disabled, ...rest } = props
+  const { class: classProp, className = classProp, children, value = children, showRemove = true, disabled, ...rest } = props
   return (
     <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', className)} {...rest}>
       {children ?? model.label(value)}
@@ -419,25 +447,45 @@ export function ComboboxValue<T = string>(props: ValueProps<T>) {
   )
 }
 
-export function ComboboxTrigger(props: ButtonProps) {
-  const { model, listId, keyDown } = useCombobox()
-  const { class: classProp, className = classProp, children, onClick, onKeyDown, ...rest } = props
-  return (
-    <button
-      type='button' role='combobox' aria-expanded={model.open()} aria-controls={model.open() ? listId : undefined}
-      aria-activedescendant={model.activeId()} data-slot='combobox-trigger' disabled={model.disabled}
-      class={cn('flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className)}
-      onClick={event => { onClick?.(event); if (!event.defaultPrevented) model.setOpen(!model.open()) }}
-      onKeyDown={event => { onKeyDown?.(event); keyDown(event) }}
-      {...rest}
-    >{children ?? '⌄'}</button>
-  )
+type TriggerState = { open: boolean; disabled: boolean }
+type TriggerProps = ButtonProps & RenderProps<'button', TriggerState>
+
+export function ComboboxTrigger(props: TriggerProps) {
+  const { model, listId, keyDown, toggle } = useCombobox()
+  const { class: classProp, className = classProp, children, onClick, onKeyDown, disabled, ...rest } = props
+  const unavailable = () => !!disabled || model.disabled
+  const click: NonNullable<ButtonProps['onClick']> = event => {
+    onClick?.(event)
+    if (!event.defaultPrevented && !unavailable()) toggle()
+  }
+  const handleKey: NonNullable<ButtonProps['onKeyDown']> = event => {
+    onKeyDown?.(event)
+    if (!unavailable()) keyDown(event)
+  }
+  return renderElement('button', {
+    type: 'button',
+    role: 'combobox',
+    'aria-haspopup': 'listbox',
+    'aria-expanded': prop(() => String(model.open())),
+    'aria-controls': prop(() => model.open() ? listId : undefined),
+    'aria-activedescendant': prop(model.activeId),
+    'data-slot': 'combobox-trigger',
+    disabled: prop(unavailable),
+    class: cn('cn-combobox-trigger flex h-9 w-full items-center justify-between rounded-md border px-3 text-sm', className),
+    onClick: click,
+    onKeyDown: handleKey,
+    ...rest,
+    children: <>{children}<svg aria-hidden="true" class="cn-combobox-trigger-icon pointer-events-none size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></>,
+  }, {
+    get open() { return model.open() },
+    get disabled() { return unavailable() },
+  })
 }
 
 type ItemProps<T> = Omit<ButtonProps, 'value'> & { value: T; textValue?: string }
 
 export function ComboboxItem<T = string>(props: ItemProps<T>) {
-  const { model } = useCombobox()
+  const { model, restoreTrigger } = useCombobox()
   const generated = useId()
   const { id, class: classProp, className = classProp, children, value, textValue, onClick, onMouseDown, onPointerMove, ...rest } = props
   const optionId = untrack(() => id ?? generated())
@@ -470,6 +518,7 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented || props.disabled) return
+        if (!model.multiple) restoreTrigger()
         model.selectValue(value)
       }}
       {...rest}

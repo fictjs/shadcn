@@ -146,6 +146,7 @@ export function Switch(props: SwitchProps) {
   }),
   componentSource('combobox', 'Filterable combobox with controlled value and open state', comboboxSource, {
     dependencies: ['@fictjs/id', '@fictjs/floating-ui-dom'],
+    registryDependencies: ['render-element'],
     files: [sourceFile('{{libDir}}/primitives/combobox.ts', comboboxPrimitive)],
   }),
   {

@@ -199,7 +199,8 @@
     "combobox-popover",
     "combobox-responsive",
     "combobox-dropdown-menu",
-    "combobox-form"
+    "combobox-form",
+    "combobox-example"
   ],
   "command": [
     "command-demo",
