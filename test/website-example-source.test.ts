@@ -753,6 +753,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Calendar source aligned with its rendered preview', () => {
     expectCuratedFamily('calendar')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'calendar', previewName: 'calendar-example' })).toContain("modifiersClassNames")
     const loadCalendar = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'calendar', previewName })!
     expect(loadCalendar('calendar-demo')).toContain('let date = $state(new Date())')
     expect(loadCalendar('calendar-demo')).toContain('captionLayout="dropdown"')

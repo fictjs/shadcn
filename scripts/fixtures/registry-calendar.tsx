@@ -3,7 +3,7 @@ import { Calendar, CalendarDayButton, type CalendarDateRange, type CalendarDayPr
 import { RangeCalendar } from '@/components/ui/range-calendar'
 
 function CustomDay(props: CalendarDayProps) {
-  return <CalendarDayButton {...props} data-custom="true" />
+  return <CalendarDayButton {...props} data-custom="true" data-premium={props.modifiers?.premium || undefined} />
 }
 
 export default function CalendarFixture() {
@@ -12,6 +12,8 @@ export default function CalendarFixture() {
   return (
     <div>
       <RangeCalendar id="booking" startMonth="2024-01-01" endMonth="2024-03-01" defaultMonth="2024-01-01" selected={range}
+        modifiers={{ premium: { from: new Date(2024, 0, 30), to: new Date(2024, 1, 1) }, disabled: false }}
+        modifiersClassNames={{ premium: 'premium-rate' }} modifiersStyles={{ premium: { fontWeight: 700 } }}
         disabled={[new Date(2024, 0, 31)]} onSelect={next => range(next)} showWeekNumber components={{ DayButton: CustomDay }} />
       <output id="period">{range()?.from?.getDate()} – {range()?.to?.getDate()}</output>
       <Calendar id="multi" mode="multiple" defaultMonth="2024-02-01" selected={value}

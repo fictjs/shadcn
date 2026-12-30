@@ -121,7 +121,8 @@
     "calendar-week-numbers",
     "calendar-rtl",
     "calendar-multiple",
-    "calendar-form"
+    "calendar-form",
+    "calendar-example"
   ],
   "card": [
     "card-demo",

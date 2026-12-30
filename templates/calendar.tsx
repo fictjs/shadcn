@@ -19,6 +19,7 @@ type CalendarSlot = 'root' | 'months' | 'month' | 'month_caption' | 'caption_lab
   | 'range_start' | 'range_middle' | 'range_end' | 'today' | 'outside' | 'disabled' | 'selected' | 'hidden'
 
 export type CalendarDayModifiers = ReturnType<typeof dayState> & {
+  [name: string]: boolean | undefined
   outside: boolean
   disabled: boolean
   today: boolean
@@ -67,6 +68,9 @@ type CommonProps = Omit<GenericProps, 'onSelect' | 'defaultValue' | 'onChange' |
     dayContent?: (date: Date, modifiers: CalendarDayModifiers) => FictNode
     components?: { DayButton?: (props: CalendarDayProps) => FictNode }
     classNames?: Partial<Record<CalendarSlot, string>>
+    modifiers?: Record<string, DateMatchers>
+    modifiersClassNames?: Record<string, string>
+    modifiersStyles?: Record<string, Record<string, string | number>>
     formatters?: {
       formatDay?: (day: Date) => string
       formatCaption?: (day: Date) => string
@@ -240,7 +244,7 @@ export function Calendar(props: CalendarProps) {
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
     min, max, required, resetOnSelect, excludeDisabled, disabled, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
-    components, classNames, buttonVariant, weekdayFormat, ref, ...rest
+    components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, ref, ...rest
   } = props
   let root: HTMLDivElement | null = null
   function attach(node: HTMLDivElement | null) {
@@ -416,17 +420,25 @@ export function CalendarGrid(props: CalendarGridProps) {
     const numeral = new Intl.DateTimeFormat(locale, { day: 'numeric' })
     const row = cn('grid items-center', showWeekNumber ? 'grid-cols-8' : 'grid-cols-7')
     const visible = read(showOutsideDays ?? context.props.showOutsideDays) ?? true
+    const matchers = context.props.modifiers && Object.entries(context.props.modifiers)
+    const classes = context.props.modifiersClassNames && Object.entries(context.props.modifiersClassNames)
+    const stylesByModifier = context.props.modifiersStyles && Object.entries(context.props.modifiersStyles)
     const renderCell = (day: Date) => {
       const outside = day < month || day >= end
       if ((!visible && outside) || matchesDate(day, hidden)) {
         return <span key={dateKey(day)} role="gridcell" aria-disabled="true" class={cn('size-[var(--cell-size)]', styles?.hidden)} />
       }
       const state = dayState(day, selection)
+      // Keep built-in selection and disabled flags authoritative. Named
+      // matchers are also available in dayContent, DayButton and onSelect.
       const modifiers: CalendarDayModifiers = {
+        ...(matchers && Object.fromEntries(matchers.map(([name, rule]) => [name, matchesDate(day, rule)]))),
         ...state, outside, disabled: context.disabled(day), today: sameDay(today, day),
         focused: !outside && sameDay(tabStop, day),
         range_start: state.rangeStart, range_end: state.rangeEnd, range_middle: state.rangeMiddle,
       }
+      const active = (name: string) => Object.hasOwn(modifiers, name) && modifiers[name]
+      const dayStyles = stylesByModifier?.filter(([name]) => active(name)).map(([, style]) => style)
       const handleFocus = (event: FocusEvent) => {
         const target = event.currentTarget as HTMLButtonElement
         const owner = target.closest('[data-slot="calendar"]')
@@ -448,10 +460,12 @@ export function CalendarGrid(props: CalendarGridProps) {
           locale={locale}
           modifiers={modifiers}
           tabIndex={modifiers.focused ? 0 : -1}
+          style={dayStyles?.length ? Object.assign({}, ...dayStyles) : undefined}
           class={cn(
             styles?.day, styles?.day_button, outside && styles?.outside, modifiers.today && styles?.today,
             modifiers.disabled && styles?.disabled, state.selected && styles?.selected,
             state.rangeStart && styles?.range_start, state.rangeMiddle && styles?.range_middle, state.rangeEnd && styles?.range_end,
+            classes?.map(([name, value]) => active(name) && value),
           )}
           onFocus={handleFocus}
           onClick={click}
