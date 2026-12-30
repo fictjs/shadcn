@@ -22,6 +22,17 @@ export async function checkInputGroupControls(page, mount) {
   await page.getByRole('button', { name: 'Clear' }).click()
   await expect(note).toHaveValue('')
   await mount('input-group-tooltip')
-  await page.getByRole('button', { name: 'Token help' }).focus()
+  // Let the previous tall preview finish scrolling before opening a dismiss-on-scroll tooltip.
+  const token = page.getByLabel('API token')
+  await token.scrollIntoViewIfNeeded()
+  await token.press('Tab')
+  await expect(page.getByRole('button', { name: 'Token help' })).toBeFocused()
   await expect(page.getByText('Generate a token in Developer settings.').first()).toBeVisible()
+  await page.keyboard.press('Escape')
+  await mount('input-group-label')
+  await page.locator('label[for=username]').click()
+  await expect(page.getByLabel('Username')).toBeFocused()
+  await page.getByLabel('Email').press('Tab')
+  await expect(page.getByText("We'll use this to send you notifications.").first()).toBeVisible()
+  await page.keyboard.press('Escape')
 }

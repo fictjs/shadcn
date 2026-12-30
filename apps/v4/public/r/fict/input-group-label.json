@@ -5,13 +5,15 @@
   "description": "An accessible input or textarea grouped with inline and block controls example for Fict",
   "dependencies": [],
   "registryDependencies": [
+    "component-icons",
     "input-group",
-    "label"
+    "label",
+    "tooltip"
   ],
   "files": [
     {
       "path": "src/examples/input-group-label.tsx",
-      "content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'\nimport { Label } from '@/components/ui/label'\n\nexport default function InputGroupLabelExample() {\n  return (\n    <InputGroup class=\"max-w-sm\">\n      <InputGroupAddon><Label for=\"contact-email\" class=\"border-e pe-3\">Email</Label></InputGroupAddon>\n      <InputGroupInput type=\"email\" id=\"contact-email\" placeholder=\"me@example.org\" />\n    </InputGroup>\n  )\n}\n",
+      "content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'\nimport { Label } from '@/components/ui/label'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\nimport { InfoIcon } from '@/lib/component-icons'\n\nexport default function InputGroupLabelExample() {\n  return (\n    <TooltipProvider delayDuration={0}>\n      <div class=\"grid w-full max-w-sm gap-4\">\n        <InputGroup>\n          <InputGroupInput id=\"username\" placeholder=\"shadcn\" aria-label=\"Username\" />\n          <InputGroupAddon>\n            <Label for=\"username\">@</Label>\n          </InputGroupAddon>\n        </InputGroup>\n        <InputGroup>\n          <InputGroupInput type=\"email\" id=\"contact-email\" placeholder=\"shadcn@vercel.com\" />\n          <InputGroupAddon align=\"block-start\">\n            <Label for=\"contact-email\" class=\"me-auto text-foreground\">\n              Email\n            </Label>\n            <Tooltip>\n              <TooltipTrigger asChild>\n                <InputGroupButton aria-label=\"Help\" class=\"rounded-full\" size=\"icon-xs\">\n                  <InfoIcon />\n                </InputGroupButton>\n              </TooltipTrigger>\n              <TooltipContent>We'll use this to send you notifications.</TooltipContent>\n            </Tooltip>\n          </InputGroupAddon>\n        </InputGroup>\n      </div>\n    </TooltipProvider>\n  )\n}\n",
       "type": "registry:page",
       "target": "src/examples/input-group-label.tsx"
     }
