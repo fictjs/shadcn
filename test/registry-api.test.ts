@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   addRegistryItems, getRegistries, getRegistriesConfig, getRegistriesIndex, getRegistry,
   getRegistryItems, resolveRegistryItems, searchRegistries,
-  RegistryForbiddenError, RegistryInvalidNamespaceError, RegistryItemNotFoundError,
+  RegistryForbiddenError, RegistryInvalidNamespaceError, RegistryItemNotFoundError, RegistryParseError,
   RegistryMissingEnvironmentVariablesError, RegistryNotConfiguredError,
 } from '../src/registry-api'
 import { runDiff, runView } from '../src'
@@ -56,6 +56,28 @@ it('reads local, public and registered catalogs without writing or contacting th
   expect(item.addCommandArgument).toMatch(/\/r\/fict\/button\.json$/)
   expect((await getRegistryItems([item.addCommandArgument], { cwd }))[0].name).toBe('button')
   expect(await readdir(cwd)).toEqual(['package.json'])
+})
+
+it('keeps dependency edges and metadata in offline and remote registry indexes', async () => {
+  const source = pathToFileURL(path.resolve('apps/v4/public/r/index.json')).href
+  const index = await cli.getShadcnRegistryIndex()
+  const entries = ['button-group-example', 'font-inter'].map(name => index.find(item => item.name === name)!)
+  for (const name of ['@fict', '@shadcn', 'builtin', source]) {
+    const catalog = await getRegistry(name, { cwd })
+    for (const expected of entries) {
+      expect(catalog.items.find(item => item.name === expected.name)).toMatchObject(expected)
+    }
+  }
+  const font = {
+    name: 'font-inter', type: 'registry:font', version: '2.0.1', title: 'My font',
+    font: { import: 'Inter', family: 'My Inter', provider: 'google', variable: '--font-local' },
+    meta: { display: 'swap' },
+  }
+  const address = pathToFileURL(path.join(cwd, 'index.json')).href
+  await put('index.json', [font])
+  expect((await getRegistry(address, { cwd })).items).toEqual([font])
+  await put('index.json', [{ ...font, font: undefined }])
+  await expect(getRegistry(address, { cwd })).rejects.toBeInstanceOf(RegistryParseError)
 })
 
 it('uses the same custom layout, dependency graph and conflicts as CLI view and add', async () => {

@@ -13,6 +13,7 @@ import { developmentOnly } from './core/dependency'
 import type { FictcnConfig } from './core/types'
 import { publicRegistry, validateItemAddress } from './registry/addresses'
 import type { RegistrySearchParams } from './registry/source'
+import { getShadcnRegistryIndex } from './registry-metadata'
 
 export * from '../packages/registry/src'
 export * from './registry-metadata'
@@ -92,17 +93,29 @@ export async function getRegistry(name: string, options: RegistryApiOptions & { 
     throw new RegistryInvalidNamespaceError(name)
   }
   return withProject(options, async (client, project) => {
-    const [page] = await client.loadRegistryPages({ ...project, registry }, options.searchParams)
-    if (page.raw && !Array.isArray(page.raw)) {
-      const parsed = registrySchema.safeParse(page.raw)
-      if (parsed.success) return parsed.data
-      throw new RegistryParseError(registry.startsWith('@') ? registry : publicRegistry(registry), parsed.error)
+    // Search records deliberately omit dependencies and font configuration.
+    // Catalog clients need the full item metadata, including for offline queries.
+    if (registry === 'builtin' || isBuiltinNamespace(registry)) {
+      const items = await getShadcnRegistryIndex()
+      return { name: '@fict', homepage: siteUrl, items: items.sort((a, b) => a.name.localeCompare(b.name)) }
     }
-    const local = registry === 'builtin' || isBuiltinNamespace(registry)
+    const [page] = await client.loadRegistryPages({ ...project, registry }, options.searchParams)
+    const address = registry.startsWith('@') ? registry : publicRegistry(registry)
+    const identity = { name: address, homepage: address }
+    const raw = page.raw
+    if (!Array.isArray(raw) || raw.every(item => typeof item?.type === 'string' && item.type.startsWith('registry:'))) {
+      const parsed = registrySchema.safeParse(Array.isArray(raw) ? { ...identity, items: raw } : raw)
+      if (parsed.success) return parsed.data
+      throw new RegistryParseError(address, parsed.error)
+    }
+    // Legacy Fict indexes use ui-component/block/theme and carry only a
+    // font name. Keep that fallback separate from portable registry indexes.
     const fonts = new Map(client.builtinRegistryFonts.map(item => [item.name, item.font]))
+    for (const item of raw) {
+      if (item?.type === 'registry:font' && item.font !== undefined) fonts.set(item.name, item.font)
+    }
     return registrySchema.parse({
-      name: local ? '@fict' : publicRegistry(registry),
-      homepage: local ? siteUrl : publicRegistry(registry),
+      ...identity,
       items: page.records.map(record => {
         const name = record.name.replace(/^@[\w-]+\//, '')
         const kind = record.kind === 'component' ? record.subtype ?? 'ui' : record.kind === 'theme' ? 'style' : record.kind
