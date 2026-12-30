@@ -1,3 +1,4 @@
+import { decodePresetCode } from '../src/commands/preset'
 import { describe, expect, it } from 'vitest'
 import {
   decodePreset, defaultPresets, encodePreset, fonts, isPresetValue, presetValues, resolvePreset,
@@ -32,6 +33,17 @@ describe('portable shadcn preset codes', () => {
     }
     expect(new Set(fonts.map(font => font.name))).toEqual(new Set(presetValues.font))
     expect(resolvePreset('sera')).toMatchObject({ font: 'noto-sans', fontHeading: 'playfair-display' })
+  })
+
+  it('carries legacy Create overrides to a portable code and a canonical Fict URL', () => {
+    const input = 'https://example.org/create?preset=a0&chartColor=red&fontHeading=lora&rtl=true&pointer=true&ref=ignore'
+    const result = decodePresetCode(input)
+    expect(result.values).toMatchObject({ chartColor: 'red', fontHeading: 'lora' })
+    expect(decodePreset(result.code)).toEqual(result.values)
+    expect(result.url).toBe(`https://fictjs.github.io/shadcn/create?preset=${result.code}&rtl=true&pointer=true`)
+    expect(resolvePreset('https://example.org/?preset=vega&chartColor=bad&fontHeading=--bad')).toEqual(resolvePreset('vega'))
+    expect(resolvePreset('https://example.org/?preset=vega&chartColor=red').chartColor).toBe('red')
+    expect(resolvePreset('vega').chartColor).toBe('neutral')
   })
 
   it('rejects unknown values, versions, overflowing codes and URLs without a code', () => {

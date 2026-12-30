@@ -55,9 +55,7 @@ export function decodePreset(code: string): PresetConfig | null {
   return config as PresetConfig
 }
 
-/** Resolve a named preset, a share code, or a Create URL without making network requests. */
-export function resolvePreset(input: string): PresetConfig {
-  const key = /^https?:\/\//i.test(input) ? new URL(input).searchParams.get('preset') : input
+function presetValuesForKey(key: string | null): PresetConfig {
   if (key && Object.hasOwn(defaultPresets, key)) {
     const preset = defaultPresets[key as keyof typeof defaultPresets]
     return Object.fromEntries(fields.map(field => [field, preset[field]])) as PresetConfig
@@ -65,4 +63,16 @@ export function resolvePreset(input: string): PresetConfig {
   const decoded = key ? decodePreset(key) : null
   if (!decoded) throw new Error('Expected a preset name, a valid preset code or a Create URL with a preset.')
   return decoded
+}
+
+/** Resolve Create links locally, including separate fields used by older links. */
+export function resolvePreset(input: string): PresetConfig {
+  if (!/^https?:\/\//i.test(input)) return presetValuesForKey(input)
+  const params = new URL(input).searchParams
+  const config = presetValuesForKey(params.get('preset'))
+  const chart = params.get('chartColor')
+  const heading = params.get('fontHeading')
+  if (isPresetValue('chartColor', chart)) config.chartColor = chart
+  if (isPresetValue('fontHeading', heading)) config.fontHeading = heading
+  return config
 }

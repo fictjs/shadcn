@@ -15,9 +15,15 @@ function presetReport(values: PresetConfig, code: string, derived: string[]) {
 
 export function decodePresetCode(input: string) {
   const values = resolvePreset(input)
-  const key = /^https?:\/\//i.test(input) ? new URL(input).searchParams.get('preset') : input
-  const code = key && /^[ab][a-zA-Z0-9]+$/.test(key) ? key : encodePreset(values)
-  return presetReport(values, code, code[0] === 'a' ? ['chartColor'] : [])
+  const params = /^https?:\/\//i.test(input) ? new URL(input).searchParams : undefined
+  const key = params ? params.get('preset') : input
+  const overridden = params?.has('fontHeading') || params?.has('chartColor')
+  const code = !overridden && key && /^[ab][a-zA-Z0-9]+$/.test(key) ? key : encodePreset(values)
+  const result = presetReport(values, code, code[0] === 'a' ? ['chartColor'] : [])
+  for (const flag of ['rtl', 'pointer']) {
+    if (params?.get(flag) === 'true') result.url += '&' + flag + '=true'
+  }
+  return result
 }
 
 export function listPresets() {
