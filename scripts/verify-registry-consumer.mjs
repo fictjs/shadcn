@@ -6,6 +6,7 @@ import path from 'node:path'
 import { chdir, cwd as workingDirectory, execPath, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 
+import { renderToString } from '@fictjs/ssr'
 import fict from '@fictjs/vite-plugin'
 import { build, preview } from 'vite'
 
@@ -38,6 +39,8 @@ function checkPackageTypes() {
     import styles = require('@fictjs/shadcn-styles')
     const mira: styles.StyleMap = styles.getStyleMap('mira')
     styles.resolveStyleClasses('cn-button', mira)
+    import glyphs = require('@fictjs/shadcn-icons/hugeicons')
+    glyphs.SelectorIcon({ size: 16 })
     import icons = require('@fictjs/shadcn-icons')
     import lucide = require('lucide')
     const Download = icons.createIcon(lucide.Download)
@@ -73,6 +76,8 @@ function checkPackageTypes() {
     const part: MessagePartOf<typeof message> = createMessageParts(message).texts[0].part
     // @ts-expect-error the part has no other fields
     part.missing
+    import { CheckIcon } from '@fictjs/shadcn-icons/tabler'
+    CheckIcon({ title: 'Saved' })
     import { Icon } from '@fictjs/shadcn-icons'
     import { ArrowLeft } from 'lucide'
     Icon({ icon: ArrowLeft, absoluteStrokeWidth: true, size: 32 })
@@ -122,6 +127,13 @@ function checkPackageTypes() {
 
 async function prepareConsumer() {
   write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
+  for (const library of ['lucide', 'tabler', 'phosphor', 'remixicon', 'hugeicons']) {
+    const entry = '@fictjs/shadcn-icons/' + library
+    for (const mod of [require(entry), await import(entry)]) {
+      const svg = renderToString(() => mod.CheckIcon({}))
+      assert.ok(svg.includes('<path') && svg.includes('data-icon-library="' + library + '"'))
+    }
+  }
   await runInit(options)
   await runAdd({ ...options, components: listBuiltinComponentNames() })
   await runBlocksInstall({ ...options, blocks: listBuiltinBlockNames() })

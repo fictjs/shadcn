@@ -1,11 +1,14 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: {
+    index: 'src/index.ts',
+    ...Object.fromEntries(['lucide', 'tabler', 'phosphor', 'remixicon', 'hugeicons'].map(name => [name, `src/glyphs/${name}.ts`])),
+  },
   format: ['esm', 'cjs'],
   platform: 'neutral',
   target: 'es2022',
-  external: ['fict'],
+  external: ['fict', '@hugeicons/core-free-icons'],
   clean: true,
   dts: true,
   sourcemap: true,

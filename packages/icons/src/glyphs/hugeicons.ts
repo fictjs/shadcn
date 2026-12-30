@@ -1,0 +1,25 @@
+// Generated from @hugeicons/core-free-icons@1.2.1 by scripts/snapshot-react-icons.mjs.
+import { Alert02Icon as ShapeAlert02Icon, ArrowDown01Icon as ShapeArrowDown01Icon, ArrowDown02Icon as ShapeArrowDown02Icon, ArrowDownIcon as ShapeArrowDownIcon, ArrowLeft01Icon as ShapeArrowLeft01Icon, ArrowLeftIcon as ShapeArrowLeftIcon, ArrowRight01Icon as ShapeArrowRight01Icon, ArrowRightIcon as ShapeArrowRightIcon, ArrowUp01Icon as ShapeArrowUp01Icon, Cancel01Icon as ShapeCancel01Icon, CheckmarkCircle02Icon as ShapeCheckmarkCircle02Icon, Copy01Icon as ShapeCopy01Icon, InformationCircleIcon as ShapeInformationCircleIcon, Loading03Icon as ShapeLoading03Icon, MinusSignIcon as ShapeMinusSignIcon, MoreHorizontalCircle01Icon as ShapeMoreHorizontalCircle01Icon, MultiplicationSignCircleIcon as ShapeMultiplicationSignCircleIcon, SearchIcon as ShapeSearchIcon, SidebarLeftIcon as ShapeSidebarLeftIcon, Tick02Icon as ShapeTick02Icon, UnfoldMoreIcon as ShapeUnfoldMoreIcon } from '@hugeicons/core-free-icons'
+import { createGlyph } from '../glyph'
+
+export const ChevronDownIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowDown01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowDown01Icon)
+export const ChevronUpIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowUp01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowUp01Icon)
+export const ChevronRightIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowRight01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowRight01Icon)
+export const MoreHorizontalIcon = /* @__PURE__ */ createGlyph('hugeicons', 'MoreHorizontalCircle01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeMoreHorizontalCircle01Icon)
+export const CalendarChevronLeftIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowLeftIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowLeftIcon)
+export const CalendarChevronRightIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowRightIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowRightIcon)
+export const CalendarChevronDownIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowDownIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowDownIcon)
+export const ChevronLeftIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowLeft01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowLeft01Icon)
+export const CheckIcon = /* @__PURE__ */ createGlyph('hugeicons', 'Tick02Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeTick02Icon)
+export const CopyIcon = /* @__PURE__ */ createGlyph('hugeicons', 'Copy01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeCopy01Icon)
+export const XIcon = /* @__PURE__ */ createGlyph('hugeicons', 'Cancel01Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeCancel01Icon)
+export const SearchIcon = /* @__PURE__ */ createGlyph('hugeicons', 'SearchIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeSearchIcon)
+export const MinusIcon = /* @__PURE__ */ createGlyph('hugeicons', 'MinusSignIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeMinusSignIcon)
+export const ArrowDownIcon = /* @__PURE__ */ createGlyph('hugeicons', 'ArrowDown02Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeArrowDown02Icon)
+export const SelectorIcon = /* @__PURE__ */ createGlyph('hugeicons', 'UnfoldMoreIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeUnfoldMoreIcon)
+export const PanelLeftIcon = /* @__PURE__ */ createGlyph('hugeicons', 'SidebarLeftIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeSidebarLeftIcon)
+export const CircleCheckIcon = /* @__PURE__ */ createGlyph('hugeicons', 'CheckmarkCircle02Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeCheckmarkCircle02Icon)
+export const InfoIcon = /* @__PURE__ */ createGlyph('hugeicons', 'InformationCircleIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeInformationCircleIcon)
+export const TriangleAlertIcon = /* @__PURE__ */ createGlyph('hugeicons', 'Alert02Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeAlert02Icon)
+export const OctagonXIcon = /* @__PURE__ */ createGlyph('hugeicons', 'MultiplicationSignCircleIcon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeMultiplicationSignCircleIcon)
+export const Loader2Icon = /* @__PURE__ */ createGlyph('hugeicons', 'Loading03Icon', { viewBox: '0 0 24 24', fill: 'none' }, ShapeLoading03Icon)
