@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "component-icons-demo",
+  "type": "registry:example",
+  "description": "Named Fict SVG glyphs for the selected component icon library example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "component-icons"
+  ],
+  "files": [
+    {
+      "path": "src/examples/component-icons-demo.tsx",
+      "content": "import { CheckIcon, CopyIcon, PanelLeftIcon, SearchIcon, SelectorIcon } from '@/lib/component-icons'\n\nexport default function ComponentIconsDemoExample() {\n  return (\n    <div class=\"flex items-center gap-5 text-xl\">\n      <PanelLeftIcon title=\"Sidebar\" />\n      <SearchIcon title=\"Search\" />\n      <SelectorIcon title=\"Select\" />\n      <CopyIcon title=\"Copy\" />\n      <CheckIcon title=\"Saved\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

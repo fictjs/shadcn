@@ -1,6 +1,6 @@
 import { getBlocksDir, getExamplesDir } from '../core/layout'
 import type { FictcnConfig } from '../core/types'
-import { renderRegistryEntryFiles } from './render'
+import { getInstallDependencies, renderRegistryEntryFiles } from './render'
 import type { RegistryEntry } from './types'
 
 function fileType(file: string, config: FictcnConfig) {
@@ -26,7 +26,7 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
       : entry.type === 'block' ? 'registry:block'
         : entry.type === 'theme' ? 'registry:style' : files[0].type,
     description: entry.description,
-    dependencies: entry.dependencies,
+    dependencies: getInstallDependencies(entry, config),
     registryDependencies: entry.registryDependencies,
     files,
   }

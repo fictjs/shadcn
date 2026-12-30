@@ -120,6 +120,13 @@
     "description": "Filterable command palette with controlled selection"
   },
   {
+    "name": "component-icons",
+    "type": "ui-component",
+    "version": "0.7.0",
+    "subtype": "lib",
+    "description": "Named Fict SVG glyphs for the selected component icon library"
+  },
+  {
     "name": "context-menu",
     "type": "ui-component",
     "version": "0.7.0",
@@ -3101,6 +3108,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "Responsive grid and titled panels for component examples example for Fict"
+  },
+  {
+    "name": "component-icons-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Named Fict SVG glyphs for the selected component icon library example for Fict"
   },
   {
     "name": "confirmation-demo",

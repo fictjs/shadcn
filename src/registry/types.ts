@@ -25,6 +25,7 @@ export interface RegistryEntry {
   subtype?: 'hook' | 'lib'
   description: string
   dependencies: string[]
+  designDependencies?: (design: NonNullable<FictcnConfig['design']>) => string[]
   registryDependencies: string[]
   files: RegistryTemplateFile[]
 }

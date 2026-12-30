@@ -1025,5 +1025,8 @@
   ],
   "use-highlighted-code": [
     "use-highlighted-code-demo"
+  ],
+  "component-icons": [
+    "component-icons-demo"
   ]
 }

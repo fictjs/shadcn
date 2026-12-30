@@ -1,0 +1,31 @@
+---
+title: Component Icons
+description: The icon set for installed components and controls.
+component: true
+---
+
+<ComponentPreview name="component-icons-demo" />
+
+## Installation
+
+Run `fictcn add component-icons`. Use `fictcn apply --icon-library tabler` to switch sets across components.
+
+## Usage
+
+```tsx
+import { CheckIcon, CopyIcon, PanelLeftIcon, SearchIcon, SelectorIcon } from '@/lib/component-icons'
+
+export default function ComponentIconsDemoExample() {
+  return (
+    <div class="flex items-center gap-5 text-xl">
+      <PanelLeftIcon title="Sidebar" />
+      <SearchIcon title="Search" />
+      <SelectorIcon title="Select" />
+      <CopyIcon title="Copy" />
+      <CheckIcon title="Saved" />
+    </div>
+  )
+}
+```
+
+## Examples

@@ -6,7 +6,7 @@ import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { FictcnLock, LockEntry } from '../core/types'
 import { loadRegistryDataset, type RegistryCatalogKind } from '../registry/source'
-import { renderRegistryEntryFiles } from '../registry/render'
+import { getInstallDependencies, renderRegistryEntryFiles } from '../registry/render'
 import { resolveTargetEntries } from '../registry/targets'
 
 export interface UpdateOptions {
@@ -93,7 +93,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       continue
     }
 
-    target.entry.dependencies.forEach(dependency => dependencies.add(dependency))
+    getInstallDependencies(target.entry, config).forEach(dependency => dependencies.add(dependency))
 
     for (const rendered of renderedFiles) {
       if (!dryRun) {

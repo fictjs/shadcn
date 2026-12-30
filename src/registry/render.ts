@@ -13,6 +13,10 @@ export interface RenderedRegistryFile {
   hash: string
 }
 
+export function getInstallDependencies(entry: RegistryEntry, config: FictcnConfig): string[] {
+  return [...entry.dependencies, ...(entry.designDependencies?.(config.design ?? {}) ?? [])]
+}
+
 export function renderComponentFiles(componentName: string, config: FictcnConfig): RenderedRegistryFile[] {
   const component = getBuiltinComponent(componentName)
   if (!component) {

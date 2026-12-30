@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { chdir, cwd, execPath, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
@@ -20,6 +20,7 @@ const write = (file, content) => {
   writeFileSync(file, content)
 }
 const cli = (...args) => execFileSync(execPath, [path.join(repo, 'dist/bin/fictcn.js'), ...args], { stdio: 'pipe' })
+const iconLibraries = ['hugeicons', 'phosphor', 'remixicon', 'tabler', 'lucide']
 const heights = { vega: 36, nova: 32, maia: 36, lyra: 32, mira: 28, luma: 36, sera: 40, rhea: 32 }
 
 function generate() {
@@ -29,6 +30,14 @@ function generate() {
   cli('apply', '--rtl', '--skip-install')
   const imports = [`import { DirectionProvider, useDirection } from '@/components/ui/direction'`]
   const demos = []
+  for (const library of iconLibraries) {
+    cli('apply', '--icon-library', library, '--skip-install')
+    const file = 'src/lib/component-icons.ts'
+    write('src/lib/icons-' + library + '.ts', readFileSync(file, 'utf8'))
+    const localName = library[0].toUpperCase() + library.slice(1)
+    imports.push(`import { SelectorIcon as ${localName} } from '@/lib/icons-${library}'`)
+    demos.push(`<${localName} class="size-4" title="${library}" />`)
+  }
   for (const { name } of componentStyles) {
     // Use the CLI-installed files for Mira. Install the others side by side
     // in their own component directories with the same scaffold and aliases.
@@ -109,6 +118,12 @@ async function check(url) {
     await page.goto(url)
     await expect(page.locator('html')).toHaveCSS('direction', 'rtl')
     await expect(page.locator('main > output')).toHaveText(['rtl', 'ltr'])
+    for (const name of iconLibraries) {
+      const svg = page.getByRole('img', { name, exact: true })
+      await expect(svg).toHaveAttribute('data-icon-library', name)
+      await expect(svg).toHaveCSS('width', '16px')
+      await expect(svg.locator('path').first()).toBeVisible()
+    }
     await page.addStyleTag({ content: '* { transition: none !important }' })
     for (const { name } of componentStyles) {
       const section = page.locator('#' + name)
@@ -175,6 +190,7 @@ try {
   await build({ ...config(), build: { ssr: path.join(root, 'server.tsx'), outDir: 'dist-ssr' } })
   const { html } = await import(pathToFileURL(path.join(root, 'dist-ssr/server.js')).href)
   for (const { name } of componentStyles) assert.ok(html.includes(`id="${name}"`))
+  for (const library of iconLibraries) assert.ok(html.includes(`data-icon-library="${library}"`))
   await build(config())
   const server = await preview({ root, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
   try {

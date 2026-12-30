@@ -5,7 +5,7 @@ import { readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core
 import { recordInstallation } from '../core/lock'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import type { AddResult } from '../core/types'
-import { renderRegistryEntryFiles } from '../registry/render'
+import { getInstallDependencies, renderRegistryEntryFiles } from '../registry/render'
 import { loadRegistryCatalog, loadRegistryDataset } from '../registry/source'
 import { resolveTargetEntries } from '../registry/targets'
 import type { AddOptions } from './add'
@@ -75,7 +75,7 @@ export async function installEntries(options: AddOptions, blocksOnly = false): P
       continue
     }
 
-    entry.dependencies.forEach(dependency => dependencySet.add(dependency))
+    getInstallDependencies(entry, config).forEach(dependency => dependencySet.add(dependency))
 
     const fileHashes: Record<string, string> = {}
     for (const file of plannedFiles) {

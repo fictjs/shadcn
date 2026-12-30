@@ -75,6 +75,7 @@ export async function runApply(options: ApplyOptions) {
   const lock = await loadLock(root)
   const writes = new Map<string, string>()
   const conflicts = new Set<string>()
+  const packages = new Map<string, string>()
   let save = false
   const configText = patchConfig(source, previous, next)
   if (source !== configText) writes.set(CONFIG_FILE, configText)
@@ -89,6 +90,10 @@ export async function runApply(options: ApplyOptions) {
     if (installed.source !== 'builtin') continue
     const entry = getBuiltinComponent(name)
     if (!entry || entry.example) continue
+    for (const spec of entry.designDependencies?.(next.design ?? {}) ?? []) {
+      const name = spec.lastIndexOf('@') > 0 ? spec.slice(0, spec.lastIndexOf('@')) : spec
+      packages.set(name, spec)
+    }
     const before = renderRegistryEntryFiles(entry, previous)
     const after = renderRegistryEntryFiles(entry, next)
     const hashes = { ...installed.files }
@@ -121,8 +126,9 @@ export async function runApply(options: ApplyOptions) {
   const manifest = await readJsonFile<{ dependencies?: Record<string, string>; devDependencies?: Record<string, string> }>(
     resolvePathWithinRoot(root, 'package.json'),
   )
-  const dependencies = designFonts(next.design ?? {}).map(font => font.dependency)
-    .filter(name => !manifest.dependencies?.[name] && !manifest.devDependencies?.[name])
+  for (const font of designFonts(next.design ?? {})) packages.set(font.dependency, font.dependency)
+  const dependencies = [...packages].filter(([name]) => !manifest.dependencies?.[name] && !manifest.devDependencies?.[name])
+    .map(([, spec]) => spec)
   const files = [...writes.keys(), ...(save ? [LOCK_FILE] : [])]
   if (!options.dryRun) {
     if (dependencies.length && !options.skipInstall) {
@@ -132,7 +138,7 @@ export async function runApply(options: ApplyOptions) {
     if (save) await saveLock(root, lock)
   }
   if (!options.silent) {
-    if (dependencies.length && options.skipInstall) console.log(`Required font packages: ${dependencies.join(', ')}`)
+    if (dependencies.length && options.skipInstall) console.log(`Required packages: ${dependencies.join(', ')}`)
     console.log(files.length ? `${options.dryRun ? 'Would update' : 'Updated'}: ${files.join(', ')}` : 'Preset already applied.')
   }
   return { files, dependencies }

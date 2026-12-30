@@ -1590,3 +1590,8 @@ it('uses the use-highlighted-code building blocks in the live examples', () => {
   expectCuratedFamily('use-highlighted-code')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-highlighted-code', previewName: 'use-highlighted-code-demo' })).toContain("useHighlightedCode(() => code")
 })
+
+it('uses the component-icons building blocks in the live examples', () => {
+  expectCuratedFamily('component-icons')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'component-icons', previewName: 'component-icons-demo' })).toContain("<PanelLeftIcon")
+})
