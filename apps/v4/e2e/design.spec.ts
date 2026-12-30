@@ -7,6 +7,7 @@ test("compiled previews load the requested style, glyphs, direction and fonts", 
   await page.goto("/preview/index.html?item=button-demo&preset=mira&rtl=true&pointer=true")
   const button = page.getByRole("button", { name: "Button" })
   await expect(button).toHaveCSS("height", "28px")
+  await expect(page.getByRole("button", { name: "Submit" }).locator("svg")).toHaveAttribute("data-icon-library", "hugeicons")
   await expect(button).toHaveCSS("cursor", "pointer")
   await expect(button).toHaveCSS("direction", "rtl")
   await expect(button).toHaveCSS("font-family", /Inter Variable/)
@@ -328,6 +329,7 @@ test("the example icon catalog follows all five libraries and loads only in prev
   await page.goto("/preview/index.html?item=button-demo&preset=" + basic)
   await expect(page.locator("#preview")).toHaveAttribute("data-ready", "button-demo")
   const controls = (await Promise.all(scripts)).join("")
+  await expect(page.getByRole("button", { name: "Submit" }).locator("svg")).toHaveAttribute("data-icon-name", "ArrowUpIcon")
   expect(controls).toContain("PanelLeftIcon")
   expect(controls).not.toContain("ArchiveIcon")
   for (const iconLibrary of ["lucide", "tabler", "hugeicons", "phosphor", "remixicon"] as const) {

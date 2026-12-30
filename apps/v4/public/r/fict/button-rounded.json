@@ -3,17 +3,15 @@
   "name": "button-rounded",
   "type": "registry:example",
   "description": "Accessible button with variants example for Fict",
-  "dependencies": [
-    "lucide@0.474.0"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "button",
-    "icon"
+    "component-icons"
   ],
   "files": [
     {
       "path": "src/examples/button-rounded.tsx",
-      "content": "import { ArrowUp } from 'lucide'\nimport { Icon } from '@/components/ui/icon'\nimport { Button } from '@/components/ui/button'\n\nfunction ArrowUpIcon() {\n  return <Icon icon={ArrowUp} size={16} />\n}\n\nexport default function ButtonRoundedExample() {\n  return <Button variant=\"outline\" size=\"icon\" class=\"rounded-full\" aria-label=\"Submit\"><ArrowUpIcon /></Button>\n}\n",
+      "content": "import { ArrowUpIcon } from '@/lib/component-icons'\nimport { Button } from '@/components/ui/button'\n\nexport default function ButtonRoundedExample() {\n  return <Button variant=\"outline\" size=\"icon\" class=\"rounded-full\" aria-label=\"Submit\"><ArrowUpIcon size={16} /></Button>\n}\n",
       "type": "registry:page",
       "target": "src/examples/button-rounded.tsx"
     }

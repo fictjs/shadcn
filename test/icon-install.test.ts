@@ -16,7 +16,7 @@ describe('component icon installation', () => {
     const [file] = item.files
     expect(file.path).toBe('library/component-icons.ts')
     expect(file.type).toBe('registry:lib')
-    expect(file.content.match(/export const \w+Icon = /g)).toHaveLength(21)
+    expect(file.content.match(/export const \w+Icon = /g)).toHaveLength(22)
     expect(file.content).toContain(`createGlyph('${iconLibrary}',`)
     expect(file.content).not.toMatch(/from ['"](?:react|\.\.\/glyph)/)
     expect(item.dependencies).toEqual(iconLibrary === 'hugeicons' ? ['@hugeicons/core-free-icons@1.2.1'] : [])
@@ -115,7 +115,7 @@ describe('extended example glyphs', () => {
     expect(file.path).toBe('library/example-icons.ts')
     expect(file.type).toBe('registry:lib')
     expect(item.registryDependencies).toEqual(['component-icons'])
-    expect(file.content.match(/export const \w+ = /g)).toHaveLength(332)
+    expect(file.content.match(/export const \w+ = /g)).toHaveLength(331)
     expect(file.content).toContain('import { createGlyph } from "~/library/component-icons"')
     expect(file.content).toContain(`createGlyph('${iconLibrary}',`)
     expect(file.content).not.toMatch(/from ['"](?:react|\.\.\/glyph)/)

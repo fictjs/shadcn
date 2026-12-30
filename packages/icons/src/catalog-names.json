@@ -314,13 +314,6 @@
     "remixicon": "RiArrowLeftRightLine",
     "hugeicons": "ArrowDataTransferHorizontalIcon"
   },
-  "ArrowUpIcon": {
-    "lucide": "ArrowUpIcon",
-    "tabler": "IconArrowUp",
-    "phosphor": "ArrowUpIcon",
-    "remixicon": "RiArrowUpLine",
-    "hugeicons": "ArrowUpIcon"
-  },
   "ArrowUpRightIcon": {
     "lucide": "ArrowUpRightIcon",
     "tabler": "IconArrowUpRight",

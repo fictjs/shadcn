@@ -146,6 +146,13 @@
     "remixicon": "RiLoaderLine",
     "hugeicons": "Loading03Icon"
   },
+  "ArrowUpIcon": {
+    "lucide": "ArrowUpIcon",
+    "tabler": "IconArrowUp",
+    "phosphor": "ArrowUpIcon",
+    "remixicon": "RiArrowUpLine",
+    "hugeicons": "ArrowUpIcon"
+  },
   "AlertCircle": {
     "lucide": "AlertCircle",
     "tabler": "IconAlertCircle",
@@ -460,13 +467,6 @@
     "phosphor": "ArrowsLeftRightIcon",
     "remixicon": "RiArrowLeftRightLine",
     "hugeicons": "ArrowDataTransferHorizontalIcon"
-  },
-  "ArrowUpIcon": {
-    "lucide": "ArrowUpIcon",
-    "tabler": "IconArrowUp",
-    "phosphor": "ArrowUpIcon",
-    "remixicon": "RiArrowUpLine",
-    "hugeicons": "ArrowUpIcon"
   },
   "ArrowUpRightIcon": {
     "lucide": "ArrowUpRightIcon",

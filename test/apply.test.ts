@@ -41,17 +41,21 @@ describe('apply design settings', () => {
   it('previews every change and keeps example sources, config comments and CSS outside managed areas intact', async () => {
     const cwd = await install()
     const before = await loadLock(cwd)
-    const snapshot = () => Promise.all([config, globals, button, input, lock].map(file => read(cwd, file)))
+    const icons = 'src/lib/component-icons.ts'
+    const tracked = [config, globals, button, input, icons, lock]
+    const snapshot = () => Promise.all(tracked.map(file => read(cwd, file)))
     const original = await snapshot()
     const options = { cwd, preset: 'mira', skipInstall: true }
     const plan = await runApply({ ...options, dryRun: true })
-    expect(plan.files.sort()).toEqual([config, globals, button, input, lock].sort())
+    expect(plan.files.sort()).toEqual([...tracked].sort())
     expect(await snapshot()).toEqual(original)
     await main(['node', 'fictcn', 'apply', 'mira', '--cwd', cwd, '--skip-install'])
     const installed = await snapshot()
     expect(installed[0]).toContain('// My buttons')
     expect(installed[1]).toContain('.local { color: peru; }')
     expect(installed[2]).toContain('h-7')
+    expect(original[4]).toContain("createGlyph('lucide', 'ArrowUpIcon'")
+    expect(installed[4]).toContain("createGlyph('hugeicons', 'ArrowUpIcon'")
     expect((await loadConfig(cwd)).style).toBe('mira')
     const current = await loadLock(cwd)
     expect(current.components['button-demo']).toEqual(before.components['button-demo'])

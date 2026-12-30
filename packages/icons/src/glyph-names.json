@@ -145,5 +145,12 @@
     "phosphor": "SpinnerIcon",
     "remixicon": "RiLoaderLine",
     "hugeicons": "Loading03Icon"
+  },
+  "ArrowUpIcon": {
+    "lucide": "ArrowUpIcon",
+    "tabler": "IconArrowUp",
+    "phosphor": "ArrowUpIcon",
+    "remixicon": "RiArrowUpLine",
+    "hugeicons": "ArrowUpIcon"
   }
 }

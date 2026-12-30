@@ -12,7 +12,7 @@ describe('component glyphs', () => {
   for (const [name, icons] of Object.entries({ lucide, hugeicons, tabler, phosphor, remixicon })) {
     it(`renders every ${name} glyph as labelled and decorative SVG`, () => {
       expect(Object.keys(icons)).toEqual(Object.keys(lucide))
-      expect(Object.keys(icons)).toHaveLength(21)
+      expect(Object.keys(icons)).toHaveLength(22)
       for (const Icon of Object.values(icons)) {
         const decorative = renderToString(() => jsx(Icon, { size: 16, className: 'symbol' }))
         expect(decorative).toContain('aria-hidden="true"')

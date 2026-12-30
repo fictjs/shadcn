@@ -29,8 +29,9 @@ Importing the full `icons` object prevents unused icons from being removed.
 The `/lucide`, `/tabler`, `/phosphor`, `/remixicon` and `/hugeicons` exports
 share 353 names. The 192 public registry entries include five legacy names
 with provider equivalents for ArrowUpDown, BellRing, Circle, MailOpen and
-Slash. The 49 icon placements in the component sources use a compact subset
-of 21 names. Only this subset is copied by the CLI for standard components.
+Slash. The compact module includes the 21 names used by 49 icon placements
+in the reference components, plus the submit arrow in the default button
+demo. The CLI copies only this subset for standard components.
 
 Use `RegistryArrowDownIcon`, `RegistryCircleCheckIcon` or `RegistryInfoIcon`
 to select the public catalog mapping when it differs from a component's
