@@ -46,6 +46,8 @@ jobs:
         run: pnpm --dir apps/v4 build
       - name: Install Playwright browser
         run: pnpm --dir apps/v4 exec playwright install --with-deps chromium
+      - name: Smoke test Vite development mode alongside the generated previews
+        run: pnpm --dir apps/v4 verify:dev
       - name: Test isolated consumer
         run: pnpm --dir apps/v4 test:e2e
       - name: Test GitHub Pages navigation under the deployed base path

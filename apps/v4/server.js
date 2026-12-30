@@ -163,8 +163,8 @@ async function createServer() {
     }
   })
 
-  app.listen(port, () => {
-    console.log(`[v4] SSR server listening on http://localhost:${port}`)
+  const server = app.listen(port, () => {
+    console.log(`[v4] SSR server listening on http://localhost:${server.address().port}`)
     console.log(`[v4] mode=${isProduction ? "production" : "development"}`)
   })
 }

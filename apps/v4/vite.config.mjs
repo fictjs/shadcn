@@ -25,6 +25,9 @@ export default defineConfig({
       autoExtractHandlers: false,
     }),
   ],
+  // The preview HTML belongs to a separate Vite build with its own @ alias.
+  // Scanning it from the SSR site aborts dependency optimization on cold starts.
+  optimizeDeps: { entries: ["index.html"] },
   build: {
     minify: false,
   },
