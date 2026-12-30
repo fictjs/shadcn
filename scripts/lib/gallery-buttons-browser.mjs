@@ -32,6 +32,8 @@ export async function checkGalleryButtons(page, mount) {
   await mount('button-group-example')
   await expect(page.getByRole('button', { name: '', exact: true })).toHaveCount(0)
   await expect(page.getByLabel('Amount', { exact: true })).toHaveAttribute('id', 'amount')
+  await expect(page.getByRole('textbox', { name: 'Duration', exact: true })).toBeVisible()
+  await expect(page.locator('#duration')).toHaveAccessibleName('Duration unit')
   const voice = page.getByRole('button', { name: 'Voice mode' })
   const input = page.getByRole('textbox', { name: 'Message draft' })
   await input.scrollIntoViewIfNeeded()

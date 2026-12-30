@@ -303,7 +303,7 @@ function ButtonGroupWithSelectAndInput() {
     <Example title="With Select and Input">
       <ButtonGroup>
         <Select defaultValue="hours">
-          <SelectTrigger id="duration">
+          <SelectTrigger id="duration" aria-label="Duration unit">
             <SelectValue placeholder="Select duration" />
           </SelectTrigger>
           <SelectContent align="start">
@@ -314,7 +314,7 @@ function ButtonGroupWithSelectAndInput() {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Input />
+        <Input aria-label="Duration" />
       </ButtonGroup>
     </Example>
   )
