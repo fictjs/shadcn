@@ -6,7 +6,7 @@ import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/r
 import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
-import { isItemAddress, itemAddress } from './addresses'
+import { isItemAddress, itemAddress, publicRegistry } from './addresses'
 import { fetchNamespace, loadNamespacedEntries } from './namespaces'
 import { assertPackageSpec } from '../core/dependency'
 import { resolvePathWithinRoot } from '../core/io'
@@ -272,7 +272,7 @@ async function fetchRemoteRegistryEntries(source: string, options: RegistryDatas
 
   throw (
     lastError ??
-    new RegistryFetchError(`Failed to fetch registry from ${source}`, {
+    new RegistryFetchError(`Failed to fetch registry from ${publicRegistry(source)}`, {
       retryable: false,
     })
   )
@@ -326,7 +326,7 @@ async function fetchRemoteRegistryEntriesWithRetry(url: string): Promise<RemoteR
     }
   }
 
-  throw new RegistryFetchError(`Failed to fetch registry from ${url}`, {
+  throw new RegistryFetchError(`Failed to fetch registry from ${publicRegistry(url)}`, {
     cause: lastError,
   })
 }
@@ -337,7 +337,7 @@ async function fetchRemoteRegistryEntriesOnce(url: string): Promise<RemoteRegist
   try {
     payload = JSON.parse(rawPayload) as unknown
   } catch {
-    throw new SyntaxError(`Registry response from ${url} is not valid JSON.`)
+    throw new SyntaxError(`Registry response from ${publicRegistry(url)} is not valid JSON.`)
   }
 
   return unwrapRemoteEntries(payload)
@@ -348,7 +348,7 @@ function resolveRegistryUrls(source: string): string[] {
   try {
     parsed = new URL(source)
   } catch {
-    throw new Error(`Unsupported registry source "${source}". Use "builtin" or a valid URL.`)
+    throw new Error(`Unsupported registry source. Use "builtin" or a valid URL.`)
   }
 
   if (!ALLOWED_REMOTE_PROTOCOLS.has(parsed.protocol)) {
@@ -695,7 +695,7 @@ async function fetchRemoteFileContentWithRetry(url: string): Promise<string> {
     }
   }
 
-  throw new RegistryFetchError(`Failed to fetch file from ${url}`, {
+  throw new RegistryFetchError(`Failed to fetch file from ${publicRegistry(url)}`, {
     cause: lastError,
   })
 }
@@ -724,7 +724,7 @@ async function fetchRemoteTextOnce(url: string, accept: string): Promise<string>
     }
 
     if (!response.ok) {
-      throw new RegistryFetchError(`Failed to fetch registry from ${url}: ${response.status} ${response.statusText}`, {
+      throw new RegistryFetchError(`Failed to fetch registry from ${publicRegistry(url)}: HTTP ${response.status}`, {
         statusCode: response.status,
         retryable: isRetryableStatus(response.status),
       })
@@ -812,32 +812,34 @@ function toRegistryFetchError(url: string, error: unknown): RegistryFetchError {
   }
 
   if (error instanceof Error && error.name === 'AbortError') {
-    return new RegistryFetchError(`Timed out fetching registry from ${url}`, {
+    return new RegistryFetchError(`Timed out fetching registry from ${publicRegistry(url)}`, {
       cause: error,
       retryable: true,
     })
   }
 
   if (error instanceof SyntaxError) {
-    return new RegistryFetchError(`Registry response from ${url} is not valid JSON.`, {
+    return new RegistryFetchError(`Registry response from ${publicRegistry(url)} is not valid JSON.`, {
       cause: error,
     })
   }
 
   if (isFileNotFoundError(error)) {
-    return new RegistryFetchError(`File not found for registry source ${url}.`, {
+    return new RegistryFetchError(`File not found for registry source ${publicRegistry(url)}.`, {
       cause: error,
     })
   }
 
   if (error instanceof Error) {
-    return new RegistryFetchError(`Failed to fetch registry from ${url}: ${error.message}`, {
+    // Transport and parser errors may repeat the original signed URL.
+    const detail = error.message.replace(/\b(?:file|https?):\/\/[^\s"'<>]+/gi, match => publicRegistry(match))
+    return new RegistryFetchError(`Failed to fetch registry from ${publicRegistry(url)}: ${detail}`, {
       cause: error,
       retryable: isLikelyNetworkError(error),
     })
   }
 
-  return new RegistryFetchError(`Failed to fetch registry from ${url}`, {
+  return new RegistryFetchError(`Failed to fetch registry from ${publicRegistry(url)}`, {
     cause: error,
     retryable: isLikelyNetworkError(error),
   })

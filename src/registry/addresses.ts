@@ -3,6 +3,18 @@ import { pathToFileURL } from 'node:url'
 import { isRegistryItemName } from '../../packages/registry/src/namespace'
 import { resolvePathWithinRoot } from '../core/io'
 
+// Display the origin only. Paths and query parameters can carry private tokens.
+export function publicRegistry(value: string) {
+  if (value === 'builtin') return value
+  if (value.startsWith('./')) return 'file:'
+  try {
+    const url = new URL(value)
+    return url.protocol === 'file:' ? 'file:' : url.origin
+  } catch {
+    return '(invalid registry)'
+  }
+}
+
 export function isItemAddress(input: string) {
   return /^(?:https?|file):\/\//.test(input) || (!input.startsWith('@') && !input.includes('://') && /\.json$/i.test(input))
 }

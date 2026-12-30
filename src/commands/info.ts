@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import { publicRegistry } from '../registry/addresses'
 import { loadConfig, loadLock } from '../core/config'
 import { CONFIG_FILE } from '../core/constants'
 import { exists, readJsonFile } from '../core/io'
@@ -11,14 +12,6 @@ interface Package {
   dependencies?: Record<string, string>
   peerDependencies?: Record<string, string>
   devDependencies?: Record<string, string>
-}
-
-function publicRegistry(value: string) {
-  if (value === 'builtin') return value
-  if (value.startsWith('./')) return 'file:'
-  const url = new URL(value)
-  if (url.protocol === 'file:') return 'file:'
-  return url.origin
 }
 
 export async function runInfo(cwd = process.cwd()) {

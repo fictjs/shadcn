@@ -8,6 +8,7 @@ import { CONFIG_FILE, DEFAULT_CONFIG, DEV_DEPENDENCIES, LOCK_FILE, RUNTIME_DEPEN
 import { loadConfig, loadLock } from '../core/config'
 import { exists, readJsonFile, readTextIfExists } from '../core/io'
 import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
+import { publicRegistry } from '../registry/addresses'
 import { findProjectRoot } from '../core/project'
 
 const FICT_MINIMUM = '0.40.0'
@@ -69,7 +70,7 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
     issues.push({
       level: 'warning',
       code: 'remote-registry',
-      message: `Using remote registry ${config.registry}. Ensure network access and a compatible registry index for add/diff/update commands.`,
+      message: `Using remote registry ${publicRegistry(config.registry)}. Ensure network access and a compatible registry index for add/diff/update commands.`,
     })
 
     try {

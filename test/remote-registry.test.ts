@@ -10,6 +10,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { runAdd } from '../src/commands/add'
 import { runBlocksInstall } from '../src/commands/blocks'
+import { runDoctor } from '../src/commands/doctor'
+import { runInfo } from '../src/commands/info'
 import { runDiff } from '../src/commands/diff'
 import { runListFromRegistry } from '../src/commands/list'
 import { runSearchFromRegistry } from '../src/commands/search'
@@ -36,6 +38,29 @@ describe('remote registry support', () => {
       delete process.env.FICTCN_ALLOW_CROSS_ORIGIN_REGISTRY_FILES
     } else {
       process.env.FICTCN_ALLOW_CROSS_ORIGIN_REGISTRY_FILES = ORIGINAL_ALLOW_CROSS_ORIGIN
+    }
+  })
+
+  it('keeps signed registry paths, query parameters and status text out of diagnostics', async () => {
+    const { registryUrl } = await startCustomRegistryServer(servers, (_, response) => {
+      response.writeHead(403, 'hidden-status')
+      response.end()
+    })
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-diagnostics-'))
+    try {
+      const registry = registryUrl + '/hidden-path/catalog.json?token=hidden-param'
+      await writeFile(path.join(cwd, 'package.json'), '{}')
+      await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry }))
+      const origin = new URL(registry).origin
+      const warning = (await runDoctor(cwd)).issues.find(issue => issue.code === 'remote-registry')
+      expect(warning?.message).toContain(origin)
+      expect(warning?.message).not.toContain('hidden-')
+      expect((await runInfo(cwd)).config.registry).toBe(origin)
+      await expect(runListFromRegistry({ cwd, type: 'all' })).rejects.toMatchObject({
+        message: 'Failed to fetch registry from ' + origin + ': HTTP 403',
+      })
+    } finally {
+      await rm(cwd, { force: true, recursive: true })
     }
   })
 
