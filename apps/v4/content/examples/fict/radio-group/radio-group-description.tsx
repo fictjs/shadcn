@@ -8,7 +8,7 @@ const options = [
 
 export default function RadioGroupDescriptionExample() {
   return (
-    <RadioGroup defaultValue="comfortable" class="grid gap-4">
+    <RadioGroup aria-label="Spacing" defaultValue="comfortable" class="grid gap-4">
       {options.map(([value, label, description]) => (
         <label key={value} class="flex items-start gap-3">
           <RadioGroupItem value={value} />

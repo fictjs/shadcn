@@ -3,6 +3,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 const translations = {
   ar: {
+    spacing: 'التباعد',
     dir: 'rtl',
     options: [
       ['default', 'افتراضي', 'تباعد قياسي لمعظم حالات الاستخدام.'],
@@ -11,6 +12,7 @@ const translations = {
     ],
   },
   he: {
+    spacing: 'ריווח',
     dir: 'rtl',
     options: [
       ['default', 'ברירת מחדל', 'ריווח סטנדרטי לרוב מקרי השימוש.'],
@@ -19,6 +21,7 @@ const translations = {
     ],
   },
   en: {
+    spacing: 'Spacing',
     dir: 'ltr',
     options: [
       ['default', 'Default', 'Standard spacing for most use cases.'],
@@ -44,7 +47,7 @@ export default function RadioGroupRtlExample() {
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <RadioGroup defaultValue="comfortable" class="grid gap-4" dir={text().dir}>
+      <RadioGroup aria-label={text().spacing} defaultValue="comfortable" class="grid gap-4" dir={text().dir}>
         {text().options.map(([value, label, description]) => (
           <label key={value} class="flex items-start gap-3">
             <RadioGroupItem value={value} dir={text().dir} />

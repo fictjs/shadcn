@@ -367,7 +367,7 @@ function RadioFields() {
       <FieldGroup>
         <FieldSet>
           <FieldLegend variant="label">Subscription Plan</FieldLegend>
-          <RadioGroup defaultValue="free">
+          <RadioGroup aria-label="Subscription Plan" defaultValue="free">
             <Field orientation="horizontal">
               <RadioGroupItem value="free" id="radio-free" />
               <FieldLabel for="radio-free">Free Plan</FieldLabel>
@@ -385,7 +385,7 @@ function RadioFields() {
         <FieldSet>
           <FieldLegend variant="label">Battery Level</FieldLegend>
           <FieldDescription>Choose your preferred battery level.</FieldDescription>
-          <RadioGroup>
+          <RadioGroup aria-label="Battery Level">
             <Field orientation="horizontal">
               <RadioGroupItem value="high" id="battery-high" />
               <FieldLabel for="battery-high">High</FieldLabel>
@@ -400,7 +400,7 @@ function RadioFields() {
             </Field>
           </RadioGroup>
         </FieldSet>
-        <RadioGroup class="gap-6">
+        <RadioGroup aria-label="Device unlock" class="gap-6">
           <Field orientation="horizontal">
             <RadioGroupItem value="option1" id="radio-content-1" />
             <FieldContent>
@@ -409,7 +409,7 @@ function RadioFields() {
             </FieldContent>
           </Field>
         </RadioGroup>
-        <RadioGroup class="gap-3">
+        <RadioGroup aria-label="Touch ID" class="gap-3">
           <FieldLabel for="radio-title-1">
             <Field orientation="horizontal">
               <RadioGroupItem value="title1" id="radio-title-1" />
@@ -422,7 +422,7 @@ function RadioFields() {
         </RadioGroup>
         <FieldSet>
           <FieldLegend variant="label">Invalid Radio Group</FieldLegend>
-          <RadioGroup>
+          <RadioGroup aria-label="Invalid Radio Group">
             <Field data-invalid orientation="horizontal">
               <RadioGroupItem value="invalid1" id="radio-invalid-1" aria-invalid />
               <FieldLabel for="radio-invalid-1">Invalid Option 1</FieldLabel>
@@ -435,7 +435,7 @@ function RadioFields() {
         </FieldSet>
         <FieldSet>
           <FieldLegend variant="label">Disabled Radio Group</FieldLegend>
-          <RadioGroup disabled>
+          <RadioGroup aria-label="Disabled Radio Group" disabled>
             <Field data-disabled orientation="horizontal">
               <RadioGroupItem value="disabled1" id="radio-disabled-1" disabled />
               <FieldLabel for="radio-disabled-1">Disabled Option 1</FieldLabel>

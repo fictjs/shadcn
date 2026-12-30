@@ -25,7 +25,7 @@ export default function RadioGroupExample() {
 function RadioGroupBasic() {
   return (
     <Example title="Basic">
-      <RadioGroup defaultValue="comfortable">
+      <RadioGroup aria-label="Spacing" defaultValue="comfortable">
         <Field orientation="horizontal">
           <RadioGroupItem value="default" id="r1" />
           <FieldLabel for="r1" class="font-normal">
@@ -52,7 +52,7 @@ function RadioGroupBasic() {
 function RadioGroupWithDescriptions() {
   return (
     <Example title="With Descriptions">
-      <RadioGroup defaultValue="plus">
+      <RadioGroup aria-label="Subscription plan" defaultValue="plus">
         <FieldLabel for="plus-plan">
           <Field orientation="horizontal">
             <FieldContent>
@@ -91,7 +91,7 @@ function RadioGroupWithFieldSet() {
       <FieldSet>
         <FieldLegend>Battery Level</FieldLegend>
         <FieldDescription>Choose your preferred battery level.</FieldDescription>
-        <RadioGroup defaultValue="medium">
+        <RadioGroup aria-label="Battery Level" defaultValue="medium">
           <Field orientation="horizontal">
             <RadioGroupItem value="high" id="battery-high" />
             <FieldLabel for="battery-high" class="font-normal">
@@ -119,7 +119,7 @@ function RadioGroupWithFieldSet() {
 function RadioGroupGrid() {
   return (
     <Example title="Grid Layout">
-      <RadioGroup defaultValue="medium" class="grid grid-cols-2 gap-2">
+      <RadioGroup aria-label="Size" defaultValue="medium" class="grid grid-cols-2 gap-2">
         <FieldLabel for="size-small">
           <Field orientation="horizontal">
             <RadioGroupItem value="small" id="size-small" />
@@ -152,7 +152,7 @@ function RadioGroupGrid() {
 function RadioGroupDisabled() {
   return (
     <Example title="Disabled">
-      <RadioGroup defaultValue="option2" disabled>
+      <RadioGroup aria-label="Unavailable options" defaultValue="option2" disabled>
         <Field orientation="horizontal">
           <RadioGroupItem value="option1" id="disabled-1" />
           <FieldLabel for="disabled-1" class="font-normal">
@@ -182,7 +182,7 @@ function RadioGroupInvalid() {
       <FieldSet>
         <FieldLegend>Notification Preferences</FieldLegend>
         <FieldDescription>Choose how you want to receive notifications.</FieldDescription>
-        <RadioGroup defaultValue="email">
+        <RadioGroup aria-label="Notification Preferences" defaultValue="email">
           <Field orientation="horizontal" data-invalid>
             <RadioGroupItem value="email" id="invalid-email" aria-invalid />
             <FieldLabel for="invalid-email" class="font-normal">

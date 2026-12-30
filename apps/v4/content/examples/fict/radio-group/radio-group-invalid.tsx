@@ -7,7 +7,7 @@ export default function RadioGroupInvalidExample() {
       <p class="mb-4 text-sm text-muted-foreground">
         Choose how you want to receive notifications.
       </p>
-      <RadioGroup defaultValue="email" class="grid gap-3">
+      <RadioGroup aria-label="Notification Preferences" defaultValue="email" class="grid gap-3">
         {[
           ['email', 'Email only'],
           ['sms', 'SMS only'],

@@ -8,7 +8,7 @@ const plans = [
 
 export default function RadioGroupChoiceCardExample() {
   return (
-    <RadioGroup defaultValue="plus" class="grid w-full max-w-sm gap-3">
+    <RadioGroup aria-label="Subscription plan" defaultValue="plus" class="grid w-full max-w-sm gap-3">
       {plans.map(([value, title, description]) => (
         <label key={value} class="flex items-center justify-between gap-4 rounded-lg border p-4">
           <span>

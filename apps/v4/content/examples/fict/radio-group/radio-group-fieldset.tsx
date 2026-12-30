@@ -7,7 +7,7 @@ export default function RadioGroupFieldsetExample() {
       <p class="mb-4 text-sm text-muted-foreground">
         Yearly and lifetime plans offer significant savings.
       </p>
-      <RadioGroup defaultValue="monthly" class="grid gap-3">
+      <RadioGroup aria-label="Subscription Plan" defaultValue="monthly" class="grid gap-3">
         {[
           ['monthly', 'Monthly ($9.99/month)'],
           ['yearly', 'Yearly ($99.99/year)'],

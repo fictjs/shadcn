@@ -19,7 +19,17 @@ export async function checkGalleryControls(page, mount) {
   await range.getByRole('slider').first().press('ArrowRight')
   await expect(page.getByText('0.4, 0.7')).toBeVisible()
 
+  await mount('radio-group-example')
+  await expect(page.getByRole('radiogroup', { name: '', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('radiogroup', { name: 'Size' }).getByRole('radio')).toHaveCount(4)
+  await mount('radio-group-rtl')
+  for (const [locale, name] of [['ar', 'التباعد'], ['he', 'ריווח'], ['en', 'Spacing']]) {
+    await page.getByLabel('Preview language').selectOption(locale)
+    await expect(page.getByRole('radiogroup')).toHaveAccessibleName(name)
+    await expect(page.getByRole('radio', { checked: true })).toHaveAttribute('value', 'comfortable')
+  }
   await mount('field-example')
+  await expect(page.getByRole('radiogroup', { name: '', exact: true })).toHaveCount(0)
   await expect(page.getByRole('slider', { name: 'Screen Brightness' })).toBeVisible()
   await expect(page.getByRole('group', { name: 'Price Range' }).getByRole('slider')).toHaveCount(2)
   await expect(page.getByRole('slider', { name: 'Invalid Slider' })).toHaveAttribute('aria-invalid', 'true')

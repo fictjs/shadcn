@@ -2,7 +2,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 export default function RadioGroupDemoExample() {
   return (
-    <RadioGroup defaultValue="comfortable" class="grid gap-3">
+    <RadioGroup aria-label="Spacing" defaultValue="comfortable" class="grid gap-3">
       {[
         ['default', 'Default'],
         ['comfortable', 'Comfortable'],
