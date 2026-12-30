@@ -302,7 +302,7 @@ function ToggleGroupVertical() {
 function ToggleGroupVerticalOutline() {
   return (
     <Example title="Vertical Outline">
-      <ToggleGroup variant="outline" type="single" defaultValue="all" orientation="vertical" size="sm">
+      <ToggleGroup variant="outline" type="single" defaultValue="all" orientation="vertical" spacing={0} size="sm">
         <ToggleGroupItem value="all" aria-label="Toggle all">
           All
         </ToggleGroupItem>

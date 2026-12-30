@@ -300,7 +300,7 @@ type ItemProps = Parameters<typeof ToggleGroupPrimitive.Item>[0] & {
 
 type ToggleGroupContextValue = Pick<GroupProps, 'variant' | 'size' | 'spacing'>
 
-const ToggleGroupContext = createContext<ToggleGroupContextValue>({ spacing: 0 })
+const ToggleGroupContext = createContext<ToggleGroupContextValue>({ spacing: 2 })
 
 export function ToggleGroup(props: GroupProps) {
   const {
@@ -308,19 +308,22 @@ export function ToggleGroup(props: GroupProps) {
     children,
     variant,
     size,
-    spacing = 0,
+    spacing = 2,
+    orientation = 'horizontal',
     style,
     ...rest
   } = props
   return (
     <ToggleGroupPrimitive.Root
       data-slot='toggle-group'
+      data-orientation={orientation}
+      orientation={orientation}
       data-variant={variant}
       data-size={size}
       data-spacing={spacing}
       style={{ '--toggle-group-gap': \`${'${spacing * 0.25}'}rem\`, ...style }}
       class={cn(
-        'inline-flex w-fit items-center justify-center gap-[var(--toggle-group-gap)] rounded-md data-[orientation=vertical]:flex-col',
+        'group/toggle-group inline-flex w-fit items-center justify-center gap-[var(--toggle-group-gap)] rounded-md data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
         'cn-toggle-group',
         className,
       )}
@@ -347,8 +350,8 @@ export function ToggleGroupItem(props: ItemProps) {
       class={cn(
         toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
         'w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10',
-        'data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l',
-        'cn-toggle-group-item',
+        'group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-t-0',
+        'cn-toggle-group-item data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-md group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-md group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-md group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-md',
         className,
       )}
       {...rest}

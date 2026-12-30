@@ -13,12 +13,12 @@ export default function ToggleGroupRtlExample() {
 
   return (
     <div class="grid gap-4">
-      <select value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}>
+      <select aria-label="Preview language" value={language} onChange={event => { language = event.currentTarget.value as keyof typeof translations }}>
         <option value="ar">Arabic (العربية)</option>
         <option value="he">Hebrew (עברית)</option>
         <option value="en">English</option>
       </select>
-      <ToggleGroup dir={text().direction} variant="outline" type="single" defaultValue="list">
+      <ToggleGroup dir={text().direction} spacing={0} variant="outline" type="single" defaultValue="list">
         <ToggleGroupItem value="list" aria-label={text().list}>{text().list}</ToggleGroupItem>
         <ToggleGroupItem value="grid" aria-label={text().grid}>{text().grid}</ToggleGroupItem>
         <ToggleGroupItem value="cards" aria-label={text().cards}>{text().cards}</ToggleGroupItem>
