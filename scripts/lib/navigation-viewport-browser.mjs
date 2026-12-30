@@ -16,6 +16,16 @@ export async function checkNavigationViewport(page, mount) {
     await expect(links.locator('svg')).toHaveCount(3)
     await page.keyboard.press('Escape')
     await expect(button).toBeFocused()
+    const triggers = page.locator('[data-slot=navigation-menu-trigger]')
+    for (const [index, paths] of [
+      [0, ['/docs', '/docs/installation', '/docs/components/fict/typography']],
+      [1, ['alert-dialog', 'hover-card', 'progress', 'scroll-area', 'tabs', 'tooltip'].map(slug => '/docs/components/fict/' + slug)],
+    ]) {
+      await triggers.nth(index).press('Enter')
+      await expect(links).toHaveCount(paths.length)
+      expect(await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual(paths)
+      await page.keyboard.press('Escape')
+    }
   }
   await mount('navigation-menu-example')
   const basic = page.locator('[data-slot=navigation-menu][aria-label="Quick start"]')
@@ -33,5 +43,6 @@ export async function checkNavigationViewport(page, mount) {
   const inline = page.locator('[data-slot=navigation-menu][data-viewport=false]')
   await inline.getByRole('button', { name: 'List', exact: true }).press('Enter')
   await expect(inline.getByText('Browse all components in the library.')).toBeVisible()
+  await expect(inline.getByRole('link', { name: /Changelog/ })).toHaveAttribute('href', '/docs/changelog')
   await expect(inline.locator('[data-slot=navigation-menu-positioner]')).toHaveCount(0)
 }
