@@ -32,6 +32,14 @@ export default function SelectCollections() {
           <SelectGroup items={items}>{item => <SelectItem id={item.value}>{item.label}</SelectItem>}</SelectGroup>
         </SelectContent>
       </Select>
+      <Select selectionMode="multiple" defaultValue={['mx', 'jp']} aria-label="Mapped">
+        <SelectTrigger><SelectValue>{state => state.selectedText}</SelectValue></SelectTrigger>
+        <SelectContent>
+          {items.map(item => (
+            <SelectItem key={item.value} id={item.value} textValue={item.country}>{item.label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       <button type="button" onClick={() => values([])}>Clear</button>
       <output>{Object.keys(values()).join(',')}</output>
     </form>

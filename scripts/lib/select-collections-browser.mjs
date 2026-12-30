@@ -5,6 +5,7 @@ export async function checkSelectCollections(page, mount, example) {
   const cities = page.getByRole('combobox', { name: 'Cities' })
   const destination = page.getByRole('combobox', { name: 'Destination' })
   const option = name => page.getByRole('option', { name })
+  await expect(page.getByRole('combobox', { name: 'Mapped' })).toHaveText('Mexico, Japan')
   await expect(cities).toHaveText('Japan')
   await expect(destination).toHaveText('London')
   await cities.press('Enter')

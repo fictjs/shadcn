@@ -65,10 +65,13 @@ function findItem(node: unknown, value: string, objects?: ObjectSelection, depth
       return entries.find(entry => entry.value === value)
     }
     if (node.type === SelectItem || node.type === SelectPrimitive.Item) {
-      const candidate = isReactive(attrs?.value) ? attrs.value() : attrs?.value ?? attrs?.id
+      const source = attrs?.value ?? attrs?.id
+      const candidate = isReactive(source) ? source() : source
       if ((objects && candidate && typeof candidate === 'object' ? objects.key(candidate) : candidate) === value) {
         const children = attrs?.children
-        return { value, textValue: attrs?.textValue, label: (isReactive(children) ? children() : children) as FictNode }
+        const text = isReactive(attrs?.textValue) ? attrs.textValue() : attrs?.textValue
+        return { value, textValue: typeof text === 'string' ? text : undefined,
+          label: (isReactive(children) ? children() : children) as FictNode }
       }
     } else if (node.type !== SelectTrigger) {
       return findItem(attrs?.children, value, objects, depth + 1)
