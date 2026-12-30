@@ -1004,6 +1004,14 @@ test.describe("Fict shadcn website", () => {
       }
       expect(rect.height).toBe(expectedSizes[index][1])
     }
+    const icons = page.locator('iframe[data-registry-item="button-with-icon"]')
+    await icons.scrollIntoViewIfNeeded()
+    const branch = icons.contentFrame().getByRole("button", { name: "New Branch" })
+    const fork = icons.contentFrame().getByRole("button", { name: "Fork" })
+    await expect(branch.locator("svg[data-icon=inline-start]")).toBeVisible()
+    await expect(fork.locator("svg[data-icon=inline-end]")).toBeVisible()
+    await branch.press("Tab")
+    await expect(fork).toBeFocused()
     const sizeCard = page.locator('[data-doc-preview-name="button-size"]')
     await sizeCard.getByRole("button", { name: "View Code" }).click()
     const sizeCode = sizeCard.locator("[data-doc-preview-full-code]")

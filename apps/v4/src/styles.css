@@ -13550,6 +13550,11 @@ body[data-dashboard-drawer-open="true"] {
 }
 
 /* Keep compact demos at their documented heights while rendering their real controls. */
+.doc-component-card[data-doc-preview-name="button-with-icon"] .doc-component-preview-stage[data-preview-mode="registry"] {
+  height: 288px;
+  min-height: 288px;
+}
+
 .doc-component-card[data-doc-preview-name^="command-"]:where(:not([data-doc-preview-name="command-example"])) .doc-component-preview-stage[data-preview-mode="registry"] {
   height: 392px;
   min-height: 392px;

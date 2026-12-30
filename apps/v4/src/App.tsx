@@ -5135,8 +5135,6 @@ function DocButtonPreview(props: { name: string }) {
     <DocButton label={entry.label} variant={entry.variant} />
   ) : name === "button-icon" ? (
     <DocButton label="" variant="outline" size="icon" icon="circle-arrow" ariaLabel="Submit" />
-  ) : name === "button-with-icon" ? (
-    <DocButton label="New Branch" variant="outline" size="sm" icon="branch" />
   ) : name === "button-rounded" ? (
     <DocButton label="" variant="outline" size="icon" icon="arrow-up" rounded ariaLabel="Submit" />
   ) : name === "button-spinner" ? (
@@ -5283,8 +5281,6 @@ function renderDocButtonIcon(kind: string) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9l6 6l6-6"></path></svg>
   ) : kind === "more" ? (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
-  ) : kind === "branch" ? (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2"></circle><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M6 8v8M8 6h8a2 2 0 0 1 2 2v2c0 4-3 6-7 6H8"></path></svg>
   ) : kind === "circle-arrow" ? (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12l4-4l4 4M12 8v8"></path></svg>
   ) : (
