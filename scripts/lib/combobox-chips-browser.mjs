@@ -1,0 +1,26 @@
+import { expect } from '@playwright/test'
+
+export async function checkComboboxChips(page, mount, example) {
+  await mount(example)
+  const tools = page.getByRole('combobox', { name: 'Tools' })
+  const chip = name => page.getByRole('listitem').filter({ hasText: name })
+  const remove = name => page.getByRole('button', { name: 'Remove ' + name })
+  const entries = () => page.locator('form').evaluate(form => new FormData(form).getAll('tools'))
+  await expect(page.getByRole('combobox', { name: 'Package' })).toHaveValue('Hooks')
+  await expect(chip('Fict')).toBeVisible()
+  await tools.click()
+  await expect(page.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true')
+  await expect(page.getByRole('option', { name: 'Fict' })).toHaveAttribute('aria-selected', 'true')
+  await page.getByRole('option', { name: 'Kit' }).click()
+  await expect(chip('Kit')).toBeVisible()
+  await tools.press('Escape')
+  await expect(page.locator('output')).toHaveText('fict,kit')
+  await expect.poll(entries).toEqual(['fict', 'kit'])
+  await remove('Fict').click()
+  await expect(chip('Fict')).toHaveCount(0)
+  await expect(tools).toBeFocused()
+  await expect.poll(entries).toEqual(['kit'])
+  await tools.press('Backspace')
+  await expect(page.getByRole('listitem')).toHaveCount(0)
+  await expect.poll(entries).toEqual([])
+}

@@ -1,4 +1,5 @@
-import { createContext, mergeProps, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { createContext, createMemo, mergeProps, onDestroy, prop, untrack, useContext, type FictNode, type JSX } from 'fict'
+import { isReactive } from 'fict/advanced'
 import { autoUpdate, flip, offset, shift, size, useFloating, type Placement, type Side } from '@fictjs/floating-ui-dom'
 import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
@@ -33,10 +34,47 @@ function attach<T>(ref: ((value: T | null) => void) | { current: T | null } | nu
   else if (ref) ref.current = node
 }
 
+type KeyedOption = { value: unknown; label: string }
+
+// A closed popup has no mounted option elements. Inspect only declarative
+// options and compiler-marked accessors, never call arbitrary render props.
+function collection(children: unknown) {
+  const entries = new Map<string, KeyedOption>()
+  function visit(node: unknown, depth: number) {
+    if (!node || depth > 32) return
+    if (isReactive(node)) return visit(node(), depth + 1)
+    if (Array.isArray(node)) {
+      for (const child of node) visit(child, depth + 1)
+      return
+    }
+    if (typeof node !== 'object' || !('type' in node) || !('props' in node) || !node.props) return
+    const attrs = node.props as { id?: string; children?: unknown; textValue?: string; value?: unknown }
+    if (node.type === ComboboxItem) {
+      const key = isReactive(attrs.id) ? attrs.id() : attrs.id
+      if (typeof key !== 'string') return
+      const text = isReactive(attrs.children) ? attrs.children() : attrs.children
+      const textValue = isReactive(attrs.textValue) ? attrs.textValue() : attrs.textValue
+      entries.set(key, {
+        value: isReactive(attrs.value) ? attrs.value() : attrs.value ?? key,
+        label: typeof textValue === 'string' ? textValue : typeof text === 'string' ? text : key,
+      })
+    } else if (node.type !== ComboboxChips && node.type !== ComboboxTrigger) {
+      visit(attrs.children, depth + 1)
+    }
+  }
+  visit(children, 0)
+  return entries
+}
+
 function createScope(props: ComboboxProps<unknown>, id: string) {
   const keyed = props.selectionMode !== undefined || props.selectedKey !== undefined ||
     props.defaultSelectedKey !== undefined || props.onSelectionChange !== undefined
+  const options = createMemo(() => keyed ? collection(props.children) : undefined)
+  function keyedLabel(key: unknown) {
+    return options()?.get(String(key))?.label ?? String(key)
+  }
   const model = createCombobox<unknown>(mergeProps(props, {
+    get itemToStringLabel() { return props.itemToStringLabel ?? (keyed ? keyedLabel : undefined) },
     get value() { return props.value === undefined ? props.selectedKey : props.value },
     get defaultValue() { return props.defaultValue === undefined ? props.defaultSelectedKey : props.defaultValue },
     get multiple() { return props.multiple ?? props.selectionMode === 'multiple' },
@@ -135,7 +173,8 @@ function createScope(props: ComboboxProps<unknown>, id: string) {
     }
   }
 
-  return { model, keyed, input, listId, root, keyDown, connect, toggle, restoreTrigger, visible, expanded,
+  const selectedItem = (key: unknown) => options()?.get(String(key))?.value ?? key
+  return { model, keyed, selectedItem, input, listId, root, keyDown, connect, toggle, restoreTrigger, visible, expanded,
     required: () => !!props.required, control: props }
 }
 
@@ -444,10 +483,10 @@ export function ComboboxChips(props: DivProps) {
 }
 
 export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> & { children?: RenderItems<T> }) {
-  const { model } = useCombobox()
+  const { model, selectedItem } = useCombobox()
   const { children, class: classProp, className = classProp, ...rest } = props
   const render = () => {
-    if (typeof children === 'function') return model.values().map((item, index) => children(item as T, index))
+    if (typeof children === 'function') return model.values().map((item, index) => children(selectedItem(item) as T, index))
     return children ?? model.values().map(item => (
       <ComboboxChip key={model.key(item)} value={item}>{model.label(item)}</ComboboxChip>
     ))
@@ -458,13 +497,14 @@ export function ComboboxChipList<T = string>(props: Omit<DivProps, 'children'> &
 type ChipProps<T> = Omit<JSX.IntrinsicElements['span'], 'value'> & { showRemove?: boolean; disabled?: boolean } & (
   | { value: T }
   | { value?: undefined; children: string }
+  | { value?: undefined; id: string }
 )
 
 export function ComboboxChip<T = string>(props: ChipProps<T>) {
-  const { model, input } = useCombobox()
-  const { class: classProp, className = classProp, children, value = children, showRemove = true, disabled, ...rest } = props
+  const { model, input, keyed } = useCombobox()
+  const { class: classProp, className = classProp, children, id, value = keyed && id !== undefined ? id : children, showRemove = true, disabled, ...rest } = props
   return (
-    <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', 'cn-combobox-chip', className)} {...rest}>
+    <span role='listitem' id={keyed ? undefined : id} data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', 'cn-combobox-chip', className)} {...rest}>
       {children ?? model.label(value)}
       {showRemove ? (
         <button
