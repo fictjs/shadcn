@@ -55,7 +55,9 @@ export async function checkLogicalPlacement(page, mount, example) {
     await expect.poll(shift).toBe(offset)
     if (name === 'Timezone') {
       // Finish the initial ResizeObserver and autoUpdate callbacks first.
-      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))))
+      await page.evaluate(() => new Promise(done => {
+        globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(() => done(null)))
+      }))
       await field.press('F2')
       await expect.poll(shift).toBe(16)
       await expect(field).toBeFocused()
