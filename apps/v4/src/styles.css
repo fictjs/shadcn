@@ -13259,6 +13259,10 @@ body[data-dashboard-drawer-open="true"] {
     padding: 0.9rem;
   }
 
+  .create-preview-header {
+    flex-direction: column;
+  }
+
   .create-preview-badges {
     justify-content: flex-start;
   }

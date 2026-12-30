@@ -271,3 +271,22 @@ test("Create starter command carries the complete design on narrow screens", asy
   expect(await page.locator(".create-command-code").evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
+
+test("narrow preview headers give the item name its own line", async ({ page }) => {
+  await page.goto("/create?preset=sera")
+  const header = page.locator(".create-preview-header")
+  const title = header.getByRole("heading")
+  await expect(title).toHaveText("Preview 02")
+  for (const width of [320, 375, 480]) {
+    await page.setViewportSize({ width, height: 760 })
+    const bounds = await title.boundingBox()
+    const badges = await header.locator(".create-preview-badges").boundingBox()
+    expect(badges!.y).toBeGreaterThan(bounds!.y + bounds!.height)
+    expect(await title.evaluate(el => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getClientRects().length
+    })).toBe(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})
