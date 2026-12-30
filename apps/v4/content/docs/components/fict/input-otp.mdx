@@ -121,5 +121,6 @@ export default function VerificationCode() {
 ## API Reference
 
 - Set `maxLength` to the number of slots. Index them from zero, including slots after a separator.
+- Left and Right follow the reading direction, including across slot groups. Call `event.preventDefault()` in a slot's `onKeyDown` to handle a key yourself.
 - `id` targets the first input so a label can focus it. Use `containerId` for the group and `name` for the form value.
 - Use `value` with `onChange` for controlled input. `onComplete` receives the full code. `pasteTransformer` runs before validation with `pattern`.

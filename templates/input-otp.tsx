@@ -101,10 +101,27 @@ export function InputOTPGroup(props: DivProps) {
 
 type SlotProps = Parameters<typeof OTP.Input>[0] & { index: number; total?: number; disabled?: boolean }
 
+// The primitive moves to the previous index on ArrowLeft in both directions.
+// Keep its input, paste, deletion and vertical navigation handlers intact.
+function moveHorizontally(event: KeyboardEvent, input: HTMLInputElement) {
+  if (event.defaultPrevented || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+  const root = input.closest<HTMLElement>('[data-slot=input-otp]')
+  if (!root) return
+  event.preventDefault()
+  const slots = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-otp-index]:enabled'))
+    .filter(node => node.closest('[data-slot=input-otp]') === root)
+    .sort((a, b) => Number(a.dataset.otpIndex) - Number(b.dataset.otpIndex))
+  const index = slots.indexOf(input)
+  const forward = (event.key === 'ArrowRight') !== (root.dir === 'rtl')
+  const next = slots[index + (forward ? 1 : -1)]
+  if (next) next.focus()
+  else input.select()
+}
+
 export function InputOTPSlot(props: SlotProps) {
   const rules = useContext(InputOTPContext)
   if (!rules) throw new Error('InputOTPSlot must be used inside InputOTP')
-  const { class: classProp, className = classProp, index, total, onInput, onBeforeInput, disabled, ...rest } = props
+  const { class: classProp, className = classProp, index, total, onInput, onBeforeInput, onKeyDown, disabled, ...rest } = props
   const mode = () => rules.props.inputMode ?? (rules.props.pattern && rules.accept('a') ? 'text' : 'numeric')
   const slotProps = disabled ? { ...rest, disabled: true } : rest
   const reject = (text: string | null) => !!text && text.length === 1 && !rules.accept(text)
@@ -119,6 +136,10 @@ export function InputOTPSlot(props: SlotProps) {
       required={rules.props.required}
       inputMode={mode()}
       class={cn('size-10 min-w-0 rounded-md border border-input bg-background text-center text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring aria-invalid:border-destructive', 'cn-input-otp-slot', className)}
+      onKeyDown={event => {
+        onKeyDown?.(event)
+        moveHorizontally(event, event.currentTarget)
+      }}
       onBeforeInput={event => {
         onBeforeInput?.(event)
         if (disabled || reject((event as InputEvent).data)) event.preventDefault()

@@ -17,6 +17,18 @@ export default function OTPTest() {
       </InputOTP>
       <output>{completed()}</output>
       <button type="reset">Clear</button>
+      {(['ltr', 'rtl'] as const).map(dir => (
+        <InputOTP key={dir} dir={dir} maxLength={4} aria-label={dir + ' code'} defaultValue="1234">
+          <InputOTPGroup>
+            <InputOTPSlot index={0} onKeyDown={event => { if (event.shiftKey) event.preventDefault() }} />
+            <InputOTPSlot index={1} disabled />
+          </InputOTPGroup>
+          <InputOTPGroup>
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTP>
+      ))}
     </form>
   )
 }

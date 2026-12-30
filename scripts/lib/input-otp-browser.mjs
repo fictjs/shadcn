@@ -2,8 +2,9 @@ import { expect } from '@playwright/test'
 
 export async function checkInputOtp(page, mount, example) {
   await mount(example)
-  await expect(page.locator('[data-slot=input-otp]')).toHaveClass(/pin-group/)
-  const input = page.getByRole('textbox')
+  const pin = page.locator('#pin-container')
+  await expect(pin).toHaveClass(/pin-group/)
+  const input = pin.getByRole('textbox')
   const form = page.getByRole('form')
   const value = () => form.evaluate(node => new globalThis.FormData(node).get('pin'))
   await expect(input.first()).toHaveAttribute('autocomplete', 'one-time-code')
@@ -35,6 +36,22 @@ export async function checkInputOtp(page, mount, example) {
   await expect(input.first()).toHaveValue('')
   expect(await form.evaluate(node => node.checkValidity())).toBe(false)
 
+  for (const dir of ['ltr', 'rtl']) {
+    const slots = page.getByRole('group', { name: dir + ' code' }).getByRole('textbox')
+    const next = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+    const previous = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
+    await slots.first().press('Shift+' + next)
+    await expect(slots.first()).toBeFocused()
+    await slots.first().press(next)
+    await expect(slots.nth(2)).toBeFocused()
+    await slots.nth(2).press(previous)
+    await expect(slots.first()).toBeFocused()
+    await slots.first().press(previous)
+    await expect(slots.first()).toBeFocused()
+    await slots.last().press(next)
+    await expect(slots.last()).toBeFocused()
+  }
+
   await mount('input-otp-rtl')
   const picker = page.getByRole('combobox', { name: 'Preview language' })
   for (const [lang, dir, label] of [['ar', 'rtl', 'رمز التحقق'], ['he', 'rtl', 'קוד אימות'], ['en', 'ltr', 'Verification code']]) {
@@ -42,7 +59,12 @@ export async function checkInputOtp(page, mount, example) {
     const group = page.getByRole('group', { name: label, exact: true })
     await expect(group).toHaveCSS('direction', dir)
     await page.getByText(label, { exact: true }).click()
-    await expect(input.first()).toBeFocused()
-    await expect(input.first()).toHaveValue('1')
+    const slots = group.getByRole('textbox')
+    await expect(slots.first()).toBeFocused()
+    await expect(slots.first()).toHaveValue('1')
+    await slots.first().press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
+    await expect(slots.nth(1)).toBeFocused()
+    await slots.nth(1).press(dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft')
+    await expect(slots.first()).toBeFocused()
   }
 }
