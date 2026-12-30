@@ -1,6 +1,5 @@
+import { RegistryInfoIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
-import { Info as InfoIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -423,7 +422,7 @@ function DialogChatSettings() {
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <InputGroupButton size="icon-xs">
-                                <Icon icon={InfoIcon} />
+                                <RegistryInfoIcon />
                               </InputGroupButton>
                             </TooltipTrigger>
                             <TooltipContent class="flex items-center gap-2">

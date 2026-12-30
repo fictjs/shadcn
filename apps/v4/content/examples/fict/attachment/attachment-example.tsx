@@ -1,19 +1,18 @@
 import {
-  Check as CheckIcon,
-  Clock as ClockIcon,
-  Copy as CopyIcon,
-  Download as DownloadIcon,
-  FileArchive as FileArchiveIcon,
-  FileCode as FileCodeIcon,
-  FileSearch as FileSearchIcon,
-  FileText as FileTextIcon,
-  FileWarning as FileWarningIcon,
-  Presentation as PresentationIcon,
-  RefreshCw as RefreshCwIcon,
-  Table as TableIcon,
-  X as XIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CheckIcon,
+  ClockIcon,
+  CopyIcon,
+  ExampleDownloadIcon,
+  ExampleFileTextIcon4,
+  ExampleRefreshCwIcon,
+  FileArchiveIcon,
+  FileCodeIcon,
+  FileSearchIcon,
+  FileWarningIcon,
+  PresentationIcon,
+  TableIcon,
+  XIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
@@ -61,7 +60,7 @@ function AttachmentFiles() {
         <div class="flex flex-col gap-3">
           <Attachment class="w-full">
             <AttachmentMedia>
-              <Icon icon={FileTextIcon} />
+              <ExampleFileTextIcon4 />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
@@ -69,13 +68,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment class="w-full">
             <AttachmentMedia>
-              <Icon icon={TableIcon} />
+              <TableIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>customer-import.csv</AttachmentTitle>
@@ -83,13 +82,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove customer-import.csv">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment class="w-full">
             <AttachmentMedia>
-              <Icon icon={FileCodeIcon} />
+              <FileCodeIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
@@ -97,7 +96,7 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -108,7 +107,7 @@ function AttachmentFiles() {
         <AttachmentGroup class="w-full">
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={FileTextIcon} />
+              <ExampleFileTextIcon4 />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
@@ -116,13 +115,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={TableIcon} />
+              <TableIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>customer-import.csv</AttachmentTitle>
@@ -130,13 +129,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove customer-import.csv">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={FileCodeIcon} />
+              <FileCodeIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
@@ -144,13 +143,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={FileArchiveIcon} />
+              <FileArchiveIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>source-assets.zip</AttachmentTitle>
@@ -158,13 +157,13 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove source-assets.zip">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={PresentationIcon} />
+              <PresentationIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>quarterly-review.key</AttachmentTitle>
@@ -172,7 +171,7 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove quarterly-review.key">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -194,7 +193,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove React Documentation">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -204,7 +203,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Tailwind CSS">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -233,7 +232,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Building accessible components">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -244,7 +243,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Utility-first CSS framework">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -276,7 +275,7 @@ function AttachmentStates() {
         <div class="flex flex-col gap-2">
           <Attachment state="idle" class="w-full">
             <AttachmentMedia>
-              <Icon icon={ClockIcon} />
+              <ClockIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
@@ -284,7 +283,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove selected-file.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -298,13 +297,13 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove design-system.zip">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="processing" class="w-full">
             <AttachmentMedia>
-              <Icon icon={FileTextIcon} />
+              <ExampleFileTextIcon4 />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
@@ -312,13 +311,13 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove market-research.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="error" class="w-full">
             <AttachmentMedia>
-              <Icon icon={FileWarningIcon} />
+              <FileWarningIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
@@ -326,16 +325,16 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry upload">
-                <Icon icon={RefreshCwIcon} />
+                <ExampleRefreshCwIcon />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove attachment">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="done" class="w-full">
             <AttachmentMedia>
-              <Icon icon={CheckIcon} />
+              <CheckIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
@@ -343,7 +342,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -354,7 +353,7 @@ function AttachmentStates() {
         <AttachmentGroup class="w-full">
           <Attachment state="idle" orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={ClockIcon} />
+              <ClockIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
@@ -362,7 +361,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove selected-file.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -376,13 +375,13 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove design-system.zip">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="processing" orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={FileTextIcon} />
+              <ExampleFileTextIcon4 />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
@@ -390,13 +389,13 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove market-research.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="error" orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={FileWarningIcon} />
+              <FileWarningIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
@@ -404,16 +403,16 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry financial-model.xlsx">
-                <Icon icon={RefreshCwIcon} />
+                <ExampleRefreshCwIcon />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove financial-model.xlsx">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="done" orientation="vertical">
             <AttachmentMedia>
-              <Icon icon={CheckIcon} />
+              <CheckIcon />
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
@@ -421,7 +420,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -450,7 +449,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -475,7 +474,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -500,7 +499,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -530,7 +529,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -555,7 +554,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -580,7 +579,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -605,7 +604,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove patio-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -630,7 +629,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove house-exterior.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
             <AttachmentTrigger asChild>
@@ -667,7 +666,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -684,7 +683,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -701,7 +700,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -718,10 +717,10 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry image upload">
-                <Icon icon={RefreshCwIcon} />
+                <ExampleRefreshCwIcon />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove attachment">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -738,7 +737,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -760,7 +759,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -777,7 +776,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -794,7 +793,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -811,10 +810,10 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry office-reference.jpg">
-                <Icon icon={RefreshCwIcon} />
+                <ExampleRefreshCwIcon />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -831,7 +830,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <Icon icon={XIcon} />
+                <XIcon />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -846,7 +845,7 @@ function AttachmentSizes() {
     <Example title="Sizes" class="gap-3">
       <Attachment size="default" class="w-full">
         <AttachmentMedia>
-          <Icon icon={FileTextIcon} />
+          <ExampleFileTextIcon4 />
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>Default attachment</AttachmentTitle>
@@ -855,7 +854,7 @@ function AttachmentSizes() {
       </Attachment>
       <Attachment size="sm" class="w-full">
         <AttachmentMedia>
-          <Icon icon={FileTextIcon} />
+          <ExampleFileTextIcon4 />
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>Small attachment</AttachmentTitle>
@@ -864,7 +863,7 @@ function AttachmentSizes() {
       </Attachment>
       <Attachment size="xs" class="w-full">
         <AttachmentMedia>
-          <Icon icon={FileTextIcon} />
+          <ExampleFileTextIcon4 />
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>Extra small attachment</AttachmentTitle>
@@ -880,7 +879,7 @@ function AttachmentScrollableGroup() {
       <AttachmentGroup class="w-full">
         <Attachment class="w-64">
           <AttachmentMedia>
-            <Icon icon={FileTextIcon} />
+            <ExampleFileTextIcon4 />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>briefing-notes.pdf</AttachmentTitle>
@@ -888,7 +887,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove briefing-notes.pdf">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -905,13 +904,13 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove workspace.png">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment class="w-64">
           <AttachmentMedia>
-            <Icon icon={TableIcon} />
+            <TableIcon />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>customers.csv</AttachmentTitle>
@@ -919,13 +918,13 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove customers.csv">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment class="w-64">
           <AttachmentMedia>
-            <Icon icon={FileCodeIcon} />
+            <FileCodeIcon />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>renderer.tsx</AttachmentTitle>
@@ -933,7 +932,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove renderer.tsx">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -941,7 +940,7 @@ function AttachmentScrollableGroup() {
       <AttachmentGroup class="w-full">
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <Icon icon={FileTextIcon} />
+            <ExampleFileTextIcon4 />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>invoice.pdf</AttachmentTitle>
@@ -949,7 +948,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove invoice.pdf">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -966,13 +965,13 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove desk.jpg">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <Icon icon={FileArchiveIcon} />
+            <FileArchiveIcon />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>assets.zip</AttachmentTitle>
@@ -980,7 +979,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove assets.zip">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -997,13 +996,13 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove office.jpg">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <Icon icon={FileTextIcon} />
+            <ExampleFileTextIcon4 />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>notes.pdf</AttachmentTitle>
@@ -1011,7 +1010,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove notes.pdf">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -1031,7 +1030,7 @@ function AttachmentTriggers() {
       {isVisible ? (
         <Attachment class="w-full">
           <AttachmentMedia>
-            <Icon icon={FileTextIcon} />
+            <ExampleFileTextIcon4 />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>contract-review.pdf</AttachmentTitle>
@@ -1039,10 +1038,10 @@ function AttachmentTriggers() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Download attachment">
-              <Icon icon={DownloadIcon} />
+              <ExampleDownloadIcon />
             </AttachmentAction>
             <AttachmentAction aria-label="Remove attachment" onClick={() => setIsVisible(false)}>
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
           <AttachmentTrigger asChild>
@@ -1057,7 +1056,7 @@ function AttachmentTriggers() {
       <Dialog>
         <Attachment class="w-full">
           <AttachmentMedia>
-            <Icon icon={FileSearchIcon} />
+            <FileSearchIcon />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>research-summary.pdf</AttachmentTitle>
@@ -1065,10 +1064,10 @@ function AttachmentTriggers() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Copy link">
-              <Icon icon={CopyIcon} />
+              <CopyIcon />
             </AttachmentAction>
             <AttachmentAction aria-label="Remove research-summary.pdf">
-              <Icon icon={XIcon} />
+              <XIcon />
             </AttachmentAction>
           </AttachmentActions>
           <DialogTrigger asChild>

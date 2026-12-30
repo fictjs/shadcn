@@ -1,10 +1,4 @@
-import {
-  Bold as BoldIcon,
-  Bookmark as BookmarkIcon,
-  Italic as ItalicIcon,
-  Underline as UnderlineIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { BoldIcon, BookmarkIcon, ItalicIcon, UnderlineIcon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
@@ -29,13 +23,13 @@ function ToggleBasic() {
     <Example title="Basic">
       <div class="flex flex-wrap items-center gap-2">
         <Toggle aria-label="Toggle bold" defaultPressed>
-          <Icon icon={BoldIcon} />
+          <BoldIcon />
         </Toggle>
         <Toggle aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} />
+          <ItalicIcon />
         </Toggle>
         <Toggle aria-label="Toggle underline">
-          <Icon icon={UnderlineIcon} />
+          <UnderlineIcon />
         </Toggle>
       </div>
     </Example>
@@ -47,11 +41,11 @@ function ToggleOutline() {
     <Example title="Outline">
       <div class="flex flex-wrap items-center gap-2">
         <Toggle variant="outline" aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} data-icon="inline-start" />
+          <ItalicIcon data-icon="inline-start" />
           Italic
         </Toggle>
         <Toggle variant="outline" aria-label="Toggle bold">
-          <Icon icon={BoldIcon} data-icon="inline-start" />
+          <BoldIcon data-icon="inline-start" />
           Bold
         </Toggle>
       </div>
@@ -116,26 +110,26 @@ function ToggleWithButtonIcon() {
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
           <Button variant="outline" size="icon-sm" aria-label="Bold">
-            <Icon icon={BoldIcon} />
+            <BoldIcon />
           </Button>
           <Toggle variant="outline" aria-label="Toggle sm icon" size="sm">
-            <Icon icon={BoldIcon} />
+            <BoldIcon />
           </Toggle>
         </div>
         <div class="flex items-center gap-2">
           <Button variant="outline" size="icon" aria-label="Italic">
-            <Icon icon={ItalicIcon} />
+            <ItalicIcon />
           </Button>
           <Toggle variant="outline" aria-label="Toggle default icon" size="default">
-            <Icon icon={ItalicIcon} />
+            <ItalicIcon />
           </Toggle>
         </div>
         <div class="flex items-center gap-2">
           <Button variant="outline" size="icon-lg" aria-label="Underline">
-            <Icon icon={UnderlineIcon} />
+            <UnderlineIcon />
           </Button>
           <Toggle variant="outline" aria-label="Toggle lg icon" size="lg">
-            <Icon icon={UnderlineIcon} />
+            <UnderlineIcon />
           </Toggle>
         </div>
       </div>
@@ -149,31 +143,31 @@ function ToggleWithButtonIconText() {
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
           <Button size="sm" variant="outline">
-            <Icon icon={BoldIcon} data-icon="inline-start" />
+            <BoldIcon data-icon="inline-start" />
             Button
           </Button>
           <Toggle variant="outline" aria-label="Toggle sm icon text" size="sm">
-            <Icon icon={BoldIcon} data-icon="inline-start" />
+            <BoldIcon data-icon="inline-start" />
             Toggle
           </Toggle>
         </div>
         <div class="flex items-center gap-2">
           <Button size="default" variant="outline">
-            <Icon icon={ItalicIcon} data-icon="inline-start" />
+            <ItalicIcon data-icon="inline-start" />
             Button
           </Button>
           <Toggle variant="outline" aria-label="Toggle default icon text" size="default">
-            <Icon icon={ItalicIcon} data-icon="inline-start" />
+            <ItalicIcon data-icon="inline-start" />
             Toggle
           </Toggle>
         </div>
         <div class="flex items-center gap-2">
           <Button size="lg" variant="outline">
-            <Icon icon={UnderlineIcon} data-icon="inline-start" />
+            <UnderlineIcon data-icon="inline-start" />
             Button
           </Button>
           <Toggle variant="outline" aria-label="Toggle lg icon text" size="lg">
-            <Icon icon={UnderlineIcon} data-icon="inline-start" />
+            <UnderlineIcon data-icon="inline-start" />
             Toggle
           </Toggle>
         </div>
@@ -202,11 +196,10 @@ function ToggleWithIcon() {
     <Example title="With Icon">
       <div class="flex flex-wrap items-center gap-2">
         <Toggle aria-label="Toggle bookmark" defaultPressed>
-          <Icon icon={BookmarkIcon} class="group-data-[state=on]/toggle:fill-accent-foreground" />
+          <BookmarkIcon class="group-data-[state=on]/toggle:fill-accent-foreground" />
         </Toggle>
         <Toggle variant="outline" aria-label="Toggle bookmark outline">
-          <Icon
-            icon={BookmarkIcon}
+          <BookmarkIcon
             class="group-data-[state=on]/toggle:fill-accent-foreground"
             data-icon="inline-start"
           />

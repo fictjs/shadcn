@@ -1,5 +1,4 @@
-import { MoreHorizontal as MoreHorizontalIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { ExampleMoreHorizontalIcon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -259,7 +258,7 @@ function TableWithActions() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon" class="size-8">
-                    <Icon icon={MoreHorizontalIcon} />
+                    <ExampleMoreHorizontalIcon />
                     <span class="sr-only">Open menu</span>
                   </Button>
                 </DropdownMenuTrigger>
@@ -279,7 +278,7 @@ function TableWithActions() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon" class="size-8">
-                    <Icon icon={MoreHorizontalIcon} />
+                    <ExampleMoreHorizontalIcon />
                     <span class="sr-only">Open menu</span>
                   </Button>
                 </DropdownMenuTrigger>
@@ -299,7 +298,7 @@ function TableWithActions() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon" class="size-8">
-                    <Icon icon={MoreHorizontalIcon} />
+                    <ExampleMoreHorizontalIcon />
                     <span class="sr-only">Open menu</span>
                   </Button>
                 </DropdownMenuTrigger>

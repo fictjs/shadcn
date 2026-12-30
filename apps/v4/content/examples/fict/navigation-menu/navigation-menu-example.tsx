@@ -1,5 +1,4 @@
-import { CircleAlert as CircleAlertIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { CircleAlertIcon } from '@/lib/example-icons'
 import { Fragment, type JSX } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
@@ -113,19 +112,19 @@ function StatusLinks() {
           <li>
             <NavigationMenuLink asChild>
               <a href="#" class="flex-row items-center gap-2">
-                <Icon icon={CircleAlertIcon} />
+                <CircleAlertIcon />
                 Backlog
               </a>
             </NavigationMenuLink>
             <NavigationMenuLink asChild>
               <a href="#" class="flex-row items-center gap-2">
-                <Icon icon={CircleAlertIcon} />
+                <CircleAlertIcon />
                 To Do
               </a>
             </NavigationMenuLink>
             <NavigationMenuLink asChild>
               <a href="#">
-                <Icon icon={CircleAlertIcon} />
+                <CircleAlertIcon />
                 Done
               </a>
             </NavigationMenuLink>

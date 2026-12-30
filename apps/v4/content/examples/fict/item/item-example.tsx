@@ -1,5 +1,9 @@
-import { File as FileIcon, FileSearch as FileSearchIcon, Inbox as InboxIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import {
+  ExampleFileIcon,
+  ExampleInboxIcon,
+  ExampleInboxIcon2,
+  FileSearchIcon,
+} from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -89,7 +93,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -97,7 +101,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -108,7 +112,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -117,7 +121,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -178,7 +182,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -186,7 +190,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -197,7 +201,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -206,7 +210,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -267,7 +271,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -275,7 +279,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -286,7 +290,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -295,7 +299,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -360,7 +364,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -368,7 +372,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -379,7 +383,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -388,7 +392,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -453,7 +457,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -461,7 +465,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -472,7 +476,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -481,7 +485,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -546,7 +550,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -554,7 +558,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -565,7 +569,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -574,7 +578,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -637,7 +641,7 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -645,7 +649,7 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -656,7 +660,7 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -664,7 +668,7 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -723,7 +727,7 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -731,7 +735,7 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -742,7 +746,7 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -750,7 +754,7 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -809,7 +813,7 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title</ItemTitle>
@@ -817,7 +821,7 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Button</ItemTitle>
@@ -828,7 +832,7 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description</ItemTitle>
@@ -836,7 +840,7 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemMedia variant="icon">
-          <Icon icon={InboxIcon} />
+          <ExampleInboxIcon />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Media + Title + Description + Button</ItemTitle>
@@ -882,7 +886,7 @@ function DefaultLinkItems() {
         <Item asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title (Link)</ItemTitle>
@@ -892,7 +896,7 @@ function DefaultLinkItems() {
         <Item asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title + Description (Link)</ItemTitle>
@@ -940,7 +944,7 @@ function OutlineLinkItems() {
         <Item variant="outline" asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title (Link)</ItemTitle>
@@ -950,7 +954,7 @@ function OutlineLinkItems() {
         <Item variant="outline" asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title + Description (Link)</ItemTitle>
@@ -998,7 +1002,7 @@ function MutedLinkItems() {
         <Item variant="muted" asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title (Link)</ItemTitle>
@@ -1008,7 +1012,7 @@ function MutedLinkItems() {
         <Item variant="muted" asChild>
           <a href="#">
             <ItemMedia variant="icon">
-              <Icon icon={InboxIcon} />
+              <ExampleInboxIcon2 />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Media + Title + Description (Link)</ItemTitle>
@@ -1067,7 +1071,7 @@ function OutlineItemGroup() {
       <ItemGroup>
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Item 1</ItemTitle>
@@ -1076,7 +1080,7 @@ function OutlineItemGroup() {
         </Item>
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Item 2</ItemTitle>
@@ -1085,7 +1089,7 @@ function OutlineItemGroup() {
         </Item>
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Item 3</ItemTitle>
@@ -1145,7 +1149,7 @@ function ItemSeparatorExample() {
       <ItemGroup>
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Inbox</ItemTitle>
@@ -1155,7 +1159,7 @@ function ItemSeparatorExample() {
         <ItemSeparator />
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Sent</ItemTitle>
@@ -1165,7 +1169,7 @@ function ItemSeparatorExample() {
         <ItemSeparator />
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Drafts</ItemTitle>
@@ -1175,7 +1179,7 @@ function ItemSeparatorExample() {
         <ItemSeparator />
         <Item variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon2 />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Archive</ItemTitle>
@@ -1323,7 +1327,7 @@ function ItemWithDrawer() {
         <Item asChild variant="outline">
           <DrawerTrigger>
             <ItemMedia variant="icon">
-              <Icon icon={FileSearchIcon} />
+              <FileSearchIcon />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Explored 4 files</ItemTitle>
@@ -1340,7 +1344,7 @@ function ItemWithDrawer() {
             {['app/chat/page.tsx', 'components/message.tsx', 'lib/ai.ts', 'app/api/chat/route.ts'].map(file => (
               <Item key={file} variant="muted" size="sm">
                 <ItemMedia variant="icon">
-                  <Icon icon={FileIcon} />
+                  <ExampleFileIcon />
                 </ItemMedia>
                 <ItemContent>
                   <ItemTitle>{file}</ItemTitle>
@@ -1668,7 +1672,7 @@ function OutlineLinks() {
         </Item>
         <Item href="#archive" variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={InboxIcon} />
+            <ExampleInboxIcon />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Archive</ItemTitle>
@@ -1676,7 +1680,7 @@ function OutlineLinks() {
         </Item>
         <Item href="#files" variant="outline">
           <ItemMedia variant="icon">
-            <Icon icon={FileIcon} />
+            <ExampleFileIcon />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Files</ItemTitle>
@@ -1688,7 +1692,7 @@ function OutlineLinks() {
             <ItemTitle>Search messages</ItemTitle>
           </ItemContent>
           <ItemActions>
-            <Icon icon={FileSearchIcon} />
+            <FileSearchIcon />
           </ItemActions>
         </Item>
       </ItemGroup>

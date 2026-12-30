@@ -1,5 +1,4 @@
-import { Info as InfoIcon, Save as SaveIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { RegistryInfoIcon, SaveIcon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
@@ -66,7 +65,7 @@ function TooltipWithIcon() {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost" size="icon">
-            <Icon icon={InfoIcon} />
+            <RegistryInfoIcon />
             <span class="sr-only">Info</span>
           </Button>
         </TooltipTrigger>
@@ -121,7 +120,7 @@ function TooltipWithKeyboard() {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline" size="icon-sm" aria-label="Save changes">
-            <Icon icon={SaveIcon} />
+            <SaveIcon />
           </Button>
         </TooltipTrigger>
         <TooltipContent>

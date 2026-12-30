@@ -1,11 +1,10 @@
 import {
-  ChevronDown as ChevronDownIcon,
-  Download as DownloadIcon,
-  FileCode as FileCodeIcon,
-  Terminal as TerminalIcon,
-  WrapText as WrapTextIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ChevronDownIcon,
+  ExampleDownloadIcon2,
+  ExampleFileCodeIcon2,
+  ExampleTerminalIcon,
+  WrapTextIcon,
+} from '@/lib/example-icons'
 import { $state, onDestroy } from 'fict'
 import { useId } from '@fictjs/id'
 import { Markdown } from '@/components/ui/markdown'
@@ -207,7 +206,7 @@ function CodeBlockWithHeader() {
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
-            <Icon icon={TerminalIcon} />
+            <ExampleTerminalIcon />
             Terminal
           </CodeBlockTitle>
           <CodeBlockActions>
@@ -299,7 +298,7 @@ function CodeBlockHighlighted() {
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
-            <Icon icon={FileCodeIcon} />
+            <ExampleFileCodeIcon2 />
             app/api/chat/route.ts
           </CodeBlockTitle>
           <CodeBlockActions>
@@ -332,7 +331,7 @@ function CodeBlockSmall() {
       <CodeBlock size="sm">
         <CodeBlockHeader>
           <CodeBlockTitle>
-            <Icon icon={TerminalIcon} />
+            <ExampleTerminalIcon />
             pnpm add ai zod
           </CodeBlockTitle>
           <CodeBlockActions>
@@ -363,7 +362,7 @@ function CodeBlockTrace() {
           <TraceCollapsibleTrigger>
             <TraceLine>
               <TraceIcon>
-                <Icon icon={TerminalIcon} />
+                <ExampleTerminalIcon />
               </TraceIcon>
               <TraceTitle>Ran pnpm add ai zod</TraceTitle>
             </TraceLine>
@@ -380,7 +379,7 @@ function CodeBlockTrace() {
           <TraceCollapsibleTrigger>
             <TraceLine status="error">
               <TraceIcon>
-                <Icon icon={TerminalIcon} />
+                <ExampleTerminalIcon />
               </TraceIcon>
               <TraceTitle>Failed to run pnpm dev</TraceTitle>
             </TraceLine>
@@ -413,7 +412,7 @@ function CodeBlockTypeset() {
         <CodeBlock>
           <CodeBlockHeader>
             <CodeBlockTitle>
-              <Icon icon={FileCodeIcon} />
+              <ExampleFileCodeIcon2 />
               app/api/chat/route.ts
             </CodeBlockTitle>
             <CodeBlockActions>
@@ -461,7 +460,7 @@ function CodeBlockWithActions() {
               class="aria-pressed:text-foreground"
               onClick={() => setWrap(!wrap)}
             >
-              <Icon icon={WrapTextIcon} />
+              <WrapTextIcon />
             </Button>
             <Button
               variant="ghost"
@@ -469,7 +468,7 @@ function CodeBlockWithActions() {
               aria-label="Download"
               onClick={() => download(source, 'route.ts')}
             >
-              <Icon icon={DownloadIcon} />
+              <ExampleDownloadIcon2 />
             </Button>
             <CodeBlockCopyButton value={source} />
           </CodeBlockActions>
@@ -527,8 +526,7 @@ function CodeBlockShowMore() {
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
           >
-            <Icon
-              icon={ChevronDownIcon}
+            <ChevronDownIcon
               class="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180"
             />
             {expanded ? 'Show less' : 'Show more'}
@@ -573,8 +571,7 @@ function CodeBlockShowMoreScroll() {
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
           >
-            <Icon
-              icon={ChevronDownIcon}
+            <ChevronDownIcon
               class="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180"
             />
             {expanded ? 'Show less' : 'Show more'}
@@ -774,7 +771,7 @@ function CodeBlockHeaderEdges() {
         <CodeBlock>
           <CodeBlockHeader>
             <CodeBlockTitle>
-              <Icon icon={FileCodeIcon} />
+              <ExampleFileCodeIcon2 />
               apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx
             </CodeBlockTitle>
             <CodeBlockActions>

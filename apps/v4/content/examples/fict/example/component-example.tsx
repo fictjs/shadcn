@@ -1,34 +1,33 @@
 import {
-  Bell as BellIcon,
-  Bluetooth as BluetoothIcon,
-  CreditCard as CreditCardIcon,
-  Download as DownloadIcon,
-  Eye as EyeIcon,
-  File as FileIcon,
-  FileCode as FileCodeIcon,
-  FileText as FileTextIcon,
-  Folder as FolderIcon,
-  FolderOpen as FolderOpenIcon,
-  FolderSearch as FolderSearchIcon,
-  HelpCircle as HelpCircleIcon,
-  Keyboard as KeyboardIcon,
-  Languages as LanguagesIcon,
-  Layout as LayoutIcon,
-  LogOut as LogOutIcon,
-  Mail as MailIcon,
-  Monitor as MonitorIcon,
-  Moon as MoonIcon,
-  MoreHorizontal as MoreHorizontalIcon,
-  MoreVertical as MoreVerticalIcon,
-  Palette as PaletteIcon,
-  Plus as PlusIcon,
-  Save as SaveIcon,
-  Settings as SettingsIcon,
-  Shield as ShieldIcon,
-  Sun as SunIcon,
-  User as UserIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  BluetoothIcon,
+  CreditCardIcon,
+  DownloadIcon,
+  ExampleBellIcon2,
+  ExampleFileCodeIcon,
+  ExampleFileIcon2,
+  ExampleFileTextIcon2,
+  ExampleFolderIcon,
+  ExampleLogOutIcon,
+  ExampleMailIcon,
+  ExampleMoreHorizontalIcon,
+  ExamplePlusIcon,
+  ExampleSettingsIcon,
+  ExampleSunIcon,
+  EyeIcon,
+  FolderOpenIcon,
+  FolderSearchIcon,
+  HelpCircleIcon,
+  KeyboardIcon,
+  LanguagesIcon,
+  LayoutIcon,
+  MonitorIcon,
+  MoonIcon,
+  MoreVerticalIcon,
+  PaletteIcon,
+  SaveIcon,
+  ShieldIcon,
+  UserIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
@@ -122,14 +121,14 @@ function CardExample() {
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button>
-                <Icon icon={PlusIcon} data-icon="inline-start" />
+                <ExamplePlusIcon data-icon="inline-start" />
                 Show Dialog
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
                 <AlertDialogMedia>
-                  <Icon icon={BluetoothIcon} />
+                  <BluetoothIcon />
                 </AlertDialogMedia>
                 <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -177,7 +176,7 @@ function FormExample() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <Icon icon={MoreVerticalIcon} />
+                  <MoreVerticalIcon />
                   <span class="sr-only">More options</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -185,18 +184,18 @@ function FormExample() {
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>File</DropdownMenuLabel>
                   <DropdownMenuItem>
-                    <Icon icon={FileIcon} />
+                    <ExampleFileIcon2 />
                     New File
                     <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Icon icon={FolderIcon} />
+                    <ExampleFolderIcon />
                     New Folder
                     <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <Icon icon={FolderOpenIcon} />
+                      <FolderOpenIcon />
                       Open Recent
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -204,26 +203,26 @@ function FormExample() {
                         <DropdownMenuGroup>
                           <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
                           <DropdownMenuItem>
-                            <Icon icon={FileCodeIcon} />
+                            <ExampleFileCodeIcon />
                             Project Alpha
                           </DropdownMenuItem>
                           <DropdownMenuItem>
-                            <Icon icon={FileCodeIcon} />
+                            <ExampleFileCodeIcon />
                             Project Beta
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
-                              <Icon icon={MoreHorizontalIcon} />
+                              <ExampleMoreHorizontalIcon />
                               More Projects
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
                               <DropdownMenuSubContent>
                                 <DropdownMenuItem>
-                                  <Icon icon={FileCodeIcon} />
+                                  <ExampleFileCodeIcon />
                                   Project Gamma
                                 </DropdownMenuItem>
                                 <DropdownMenuItem>
-                                  <Icon icon={FileCodeIcon} />
+                                  <ExampleFileCodeIcon />
                                   Project Delta
                                 </DropdownMenuItem>
                               </DropdownMenuSubContent>
@@ -233,7 +232,7 @@ function FormExample() {
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
                           <DropdownMenuItem>
-                            <Icon icon={FolderSearchIcon} />
+                            <FolderSearchIcon />
                             Browse...
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
@@ -242,12 +241,12 @@ function FormExample() {
                   </DropdownMenuSub>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <Icon icon={SaveIcon} />
+                    <SaveIcon />
                     Save
                     <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Icon icon={DownloadIcon} />
+                    <DownloadIcon />
                     Export
                     <DropdownMenuShortcut>⇧⌘E</DropdownMenuShortcut>
                   </DropdownMenuItem>
@@ -264,7 +263,7 @@ function FormExample() {
                       })
                     }
                   >
-                    <Icon icon={EyeIcon} />
+                    <EyeIcon />
                     Show Sidebar
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuCheckboxItem
@@ -276,12 +275,12 @@ function FormExample() {
                       })
                     }
                   >
-                    <Icon icon={LayoutIcon} />
+                    <LayoutIcon />
                     Show Status Bar
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <Icon icon={PaletteIcon} />
+                      <PaletteIcon />
                       Theme
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -290,15 +289,15 @@ function FormExample() {
                           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
                           <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
                             <DropdownMenuRadioItem value="light">
-                              <Icon icon={SunIcon} />
+                              <ExampleSunIcon />
                               Light
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="dark">
-                              <Icon icon={MoonIcon} />
+                              <MoonIcon />
                               Dark
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="system">
-                              <Icon icon={MonitorIcon} />
+                              <MonitorIcon />
                               System
                             </DropdownMenuRadioItem>
                           </DropdownMenuRadioGroup>
@@ -311,17 +310,17 @@ function FormExample() {
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>Account</DropdownMenuLabel>
                   <DropdownMenuItem>
-                    <Icon icon={UserIcon} />
+                    <UserIcon />
                     Profile
                     <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Icon icon={CreditCardIcon} />
+                    <CreditCardIcon />
                     Billing
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <Icon icon={SettingsIcon} />
+                      <ExampleSettingsIcon />
                       Settings
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -329,16 +328,16 @@ function FormExample() {
                         <DropdownMenuGroup>
                           <DropdownMenuLabel>Preferences</DropdownMenuLabel>
                           <DropdownMenuItem>
-                            <Icon icon={KeyboardIcon} />
+                            <KeyboardIcon />
                             Keyboard Shortcuts
                           </DropdownMenuItem>
                           <DropdownMenuItem>
-                            <Icon icon={LanguagesIcon} />
+                            <LanguagesIcon />
                             Language
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
-                              <Icon icon={BellIcon} />
+                              <ExampleBellIcon2 />
                               Notifications
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
@@ -354,7 +353,7 @@ function FormExample() {
                                       })
                                     }
                                   >
-                                    <Icon icon={BellIcon} />
+                                    <ExampleBellIcon2 />
                                     Push Notifications
                                   </DropdownMenuCheckboxItem>
                                   <DropdownMenuCheckboxItem
@@ -366,7 +365,7 @@ function FormExample() {
                                       })
                                     }
                                   >
-                                    <Icon icon={MailIcon} />
+                                    <ExampleMailIcon />
                                     Email Notifications
                                   </DropdownMenuCheckboxItem>
                                 </DropdownMenuGroup>
@@ -377,7 +376,7 @@ function FormExample() {
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
                           <DropdownMenuItem>
-                            <Icon icon={ShieldIcon} />
+                            <ShieldIcon />
                             Privacy & Security
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
@@ -388,18 +387,18 @@ function FormExample() {
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <Icon icon={HelpCircleIcon} />
+                    <HelpCircleIcon />
                     Help & Support
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Icon icon={FileTextIcon} />
+                    <ExampleFileTextIcon2 />
                     Documentation
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem variant="destructive">
-                    <Icon icon={LogOutIcon} />
+                    <ExampleLogOutIcon />
                     Sign Out
                     <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
                   </DropdownMenuItem>

@@ -1,33 +1,32 @@
 import {
-  Activity as ActivityIcon,
-  Archive as ArchiveIcon,
-  ArrowDown as ArrowDownIcon,
-  ArrowRight as ArrowRightIcon,
-  ArrowUp as ArrowUpIcon,
-  BadgeCheck as BadgeCheckIcon,
-  Bell as BellIcon,
-  Building2 as Building2Icon,
-  ChevronsUpDown as ChevronsUpDownIcon,
-  ClipboardPaste as ClipboardPasteIcon,
-  Copy as CopyIcon,
-  CreditCard as CreditCardIcon,
-  HelpCircle as HelpCircleIcon,
-  Layout as LayoutIcon,
-  LogOut as LogOutIcon,
-  Mail as MailIcon,
-  MessageSquare as MessageSquareIcon,
-  PanelLeft as PanelLeftIcon,
-  Pencil as PencilIcon,
-  PlusCircle as PlusCircleIcon,
-  Scissors as ScissorsIcon,
-  Settings as SettingsIcon,
-  Share as ShareIcon,
-  Trash as TrashIcon,
-  User as UserIcon,
-  Users as UsersIcon,
-  Wallet as WalletIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ActivityIcon,
+  ArchiveIcon,
+  BadgeCheckIcon,
+  Building2Icon,
+  ChevronsUpDownIcon,
+  ClipboardPasteIcon,
+  CreditCardIcon,
+  ExampleArrowDownIcon,
+  ExampleArrowRightIcon,
+  ExampleArrowUpIcon,
+  ExampleBellIcon2,
+  ExampleCopyIcon,
+  ExampleLogOutIcon,
+  ExampleMailIcon,
+  ExampleMessageSquareIcon,
+  ExamplePanelLeftIcon2,
+  ExampleSettingsIcon,
+  ExampleShareIcon2,
+  ExampleUsersIcon,
+  ExampleWalletIcon,
+  HelpCircleIcon,
+  LayoutIcon,
+  PencilIcon,
+  PlusCircleIcon,
+  ScissorsIcon,
+  TrashIcon,
+  UserIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -119,22 +118,22 @@ function DropdownMenuWithIcons() {
         <DropdownMenuContent>
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <Icon icon={UserIcon} />
+              <UserIcon />
               Profile
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={CreditCardIcon} />
+              <CreditCardIcon />
               Billing
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={SettingsIcon} />
+              <ExampleSettingsIcon />
               Settings
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem variant="destructive">
-              <Icon icon={LogOutIcon} />
+              <ExampleLogOutIcon />
               Log out
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -253,7 +252,7 @@ function DropdownMenuWithCheckboxes() {
               checked={showStatusBar}
               onCheckedChange={checked => setShowStatusBar(checked === true)}
             >
-              <Icon icon={LayoutIcon} />
+              <LayoutIcon />
               Status Bar
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
@@ -261,14 +260,14 @@ function DropdownMenuWithCheckboxes() {
               onCheckedChange={checked => setShowActivityBar(checked === true)}
               disabled
             >
-              <Icon icon={ActivityIcon} />
+              <ActivityIcon />
               Activity Bar
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={showPanel}
               onCheckedChange={checked => setShowPanel(checked === true)}
             >
-              <Icon icon={PanelLeftIcon} />
+              <ExamplePanelLeftIcon2 />
               Panel
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
@@ -297,15 +296,15 @@ function DropdownMenuWithRadio() {
             <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
               <DropdownMenuRadioItem value="top">
-                <Icon icon={ArrowUpIcon} />
+                <ExampleArrowUpIcon />
                 Top
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="bottom">
-                <Icon icon={ArrowDownIcon} />
+                <ExampleArrowDownIcon />
                 Bottom
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="right" disabled>
-                <Icon icon={ArrowRightIcon} />
+                <ExampleArrowRightIcon />
                 Right
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
@@ -341,21 +340,21 @@ function DropdownMenuWithCheckboxesIcons() {
               checked={notifications.email}
               onCheckedChange={checked => setNotifications({ ...notifications, email: checked === true })}
             >
-              <Icon icon={MailIcon} />
+              <ExampleMailIcon />
               Email notifications
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.sms}
               onCheckedChange={checked => setNotifications({ ...notifications, sms: checked === true })}
             >
-              <Icon icon={MessageSquareIcon} />
+              <ExampleMessageSquareIcon />
               SMS notifications
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.push}
               onCheckedChange={checked => setNotifications({ ...notifications, push: checked === true })}
             >
-              <Icon icon={BellIcon} />
+              <ExampleBellIcon2 />
               Push notifications
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
@@ -382,15 +381,15 @@ function DropdownMenuWithRadioIcons() {
             <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
               <DropdownMenuRadioItem value="card">
-                <Icon icon={CreditCardIcon} />
+                <CreditCardIcon />
                 Credit Card
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="paypal">
-                <Icon icon={WalletIcon} />
+                <ExampleWalletIcon />
                 PayPal
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="bank">
-                <Icon icon={Building2Icon} />
+                <Building2Icon />
                 Bank Transfer
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
@@ -413,22 +412,22 @@ function DropdownMenuWithDestructive() {
         <DropdownMenuContent>
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <Icon icon={PencilIcon} />
+              <PencilIcon />
               Edit
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={ShareIcon} />
+              <ExampleShareIcon2 />
               Share
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <Icon icon={ArchiveIcon} />
+              <ArchiveIcon />
               Archive
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive">
-              <Icon icon={TrashIcon} />
+              <TrashIcon />
               Delete
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -443,22 +442,22 @@ function AccountMenuItems() {
     <>
       <DropdownMenuGroup>
         <DropdownMenuItem>
-          <Icon icon={BadgeCheckIcon} />
+          <BadgeCheckIcon />
           Account
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Icon icon={CreditCardIcon} />
+          <CreditCardIcon />
           Billing
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Icon icon={BellIcon} />
+          <ExampleBellIcon2 />
           Notifications
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem>
-          <Icon icon={LogOutIcon} />
+          <ExampleLogOutIcon />
           Sign Out
         </DropdownMenuItem>
       </DropdownMenuGroup>
@@ -484,7 +483,7 @@ function DropdownMenuWithAvatar() {
                 <span class="truncate font-semibold">shadcn</span>
                 <span class="truncate text-xs text-muted-foreground">shadcn@example.com</span>
               </div>
-              <Icon icon={ChevronsUpDownIcon} class="ml-auto text-muted-foreground" />
+              <ChevronsUpDownIcon class="ml-auto text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent class="w-(--radix-dropdown-menu-trigger-width) min-w-56">
@@ -530,15 +529,15 @@ function DropdownMenuInDialog() {
             <DropdownMenuContent>
               <DropdownMenuGroup>
                 <DropdownMenuItem>
-                  <Icon icon={CopyIcon} />
+                  <ExampleCopyIcon />
                   Copy
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={ScissorsIcon} />
+                  <ScissorsIcon />
                   Cut
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={ClipboardPasteIcon} />
+                  <ClipboardPasteIcon />
                   Paste
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -562,7 +561,7 @@ function DropdownMenuInDialog() {
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem variant="destructive">
-                  <Icon icon={TrashIcon} />
+                  <TrashIcon />
                   Delete
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -600,11 +599,11 @@ function DropdownMenuWithInset() {
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem>
-              <Icon icon={CopyIcon} />
+              <ExampleCopyIcon />
               Copy
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={ScissorsIcon} />
+              <ScissorsIcon />
               Cut
             </DropdownMenuItem>
             <DropdownMenuItem inset>Paste</DropdownMenuItem>
@@ -682,17 +681,17 @@ function DropdownMenuComplex() {
           <DropdownMenuGroup>
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuItem>
-              <Icon icon={UserIcon} />
+              <UserIcon />
               Profile
               <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={CreditCardIcon} />
+              <CreditCardIcon />
               Billing
               <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Icon icon={SettingsIcon} />
+              <ExampleSettingsIcon />
               Settings
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
             </DropdownMenuItem>
@@ -704,14 +703,14 @@ function DropdownMenuComplex() {
               checked={showSidebar}
               onCheckedChange={checked => setShowSidebar(checked === true)}
             >
-              <Icon icon={PanelLeftIcon} />
+              <ExamplePanelLeftIcon2 />
               Sidebar
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={showStatusBar}
               onCheckedChange={checked => setShowStatusBar(checked === true)}
             >
-              <Icon icon={LayoutIcon} />
+              <LayoutIcon />
               Status Bar
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
@@ -719,25 +718,25 @@ function DropdownMenuComplex() {
           <DropdownMenuGroup>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
-                <Icon icon={UsersIcon} />
+                <ExampleUsersIcon />
                 Invite Users
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>
                   <DropdownMenuGroup>
                     <DropdownMenuItem>
-                      <Icon icon={MailIcon} />
+                      <ExampleMailIcon />
                       Email
                     </DropdownMenuItem>
                     <DropdownMenuItem>
-                      <Icon icon={MessageSquareIcon} />
+                      <ExampleMessageSquareIcon />
                       Message
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
                     <DropdownMenuItem>
-                      <Icon icon={PlusCircleIcon} />
+                      <PlusCircleIcon />
                       More...
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
@@ -748,11 +747,11 @@ function DropdownMenuComplex() {
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <Icon icon={HelpCircleIcon} />
+              <HelpCircleIcon />
               Support
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive">
-              <Icon icon={LogOutIcon} />
+              <ExampleLogOutIcon />
               Sign Out
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
             </DropdownMenuItem>

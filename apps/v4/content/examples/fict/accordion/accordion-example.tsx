@@ -1,5 +1,4 @@
-import { ArrowUpRight as ArrowUpRightIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { ExampleArrowUpRightIcon3 } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
@@ -155,7 +154,7 @@ function AccordionInCard() {
           </p>
           <Button size="sm">
             View plans
-            <Icon icon={ArrowUpRightIcon} />
+            <ExampleArrowUpRightIcon3 />
           </Button>
         </>
       ),

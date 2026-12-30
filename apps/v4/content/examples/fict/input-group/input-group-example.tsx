@@ -1,23 +1,22 @@
-import { $state } from 'fict'
 import {
-  ArrowUp as ArrowUpIcon,
-  Check as CheckIcon,
-  ChevronDown as ChevronDownIcon,
-  Code as CodeIcon,
-  Copy as CopyIcon,
-  ExternalLink as ExternalLinkIcon,
-  EyeOff as EyeOffIcon,
-  Info as InfoIcon,
-  Mail as MailIcon,
-  Mic as MicIcon,
-  Radio as RadioIcon,
-  RefreshCw as RefreshCwIcon,
-  Search as SearchIcon,
-  Sparkles as SparklesIcon,
-  Star as StarIcon,
-  Trash as TrashIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ArrowUpIcon,
+  CalendarChevronDownIcon,
+  CheckIcon,
+  ExampleCodeIcon,
+  ExampleCopyIcon,
+  ExampleMailIcon,
+  ExampleRefreshCwIcon,
+  ExampleSparklesIcon,
+  ExternalLinkIcon,
+  EyeOffIcon,
+  MicIcon,
+  RadioIcon,
+  RegistryInfoIcon,
+  SearchIcon,
+  StarIcon,
+  TrashIcon,
+} from '@/lib/example-icons'
+import { $state } from 'fict'
 import { Toaster, toast } from '@/components/ui/sonner'
 
 import { Example, ExampleWrapper } from '@/components/ui/example'
@@ -142,7 +141,7 @@ function InputGroupWithAddons() {
           <InputGroup>
             <InputGroupInput id="input-icon-left-05" />
             <InputGroupAddon>
-              <Icon icon={SearchIcon} class="text-muted-foreground" />
+              <SearchIcon class="text-muted-foreground" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -151,7 +150,7 @@ function InputGroupWithAddons() {
           <InputGroup>
             <InputGroupInput id="input-icon-right-07" />
             <InputGroupAddon align="inline-end">
-              <Icon icon={EyeOffIcon} />
+              <EyeOffIcon />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -160,10 +159,10 @@ function InputGroupWithAddons() {
           <InputGroup>
             <InputGroupInput id="input-icon-both-09" />
             <InputGroupAddon>
-              <Icon icon={MicIcon} class="text-muted-foreground" />
+              <MicIcon class="text-muted-foreground" />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
-              <Icon icon={RadioIcon} class="animate-pulse text-red-500" />
+              <RadioIcon class="animate-pulse text-red-500" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -173,7 +172,7 @@ function InputGroupWithAddons() {
             <InputGroupInput id="input-addon-20" />
             <InputGroupAddon align="block-start">
               <InputGroupText>First Name</InputGroupText>
-              <Icon icon={InfoIcon} class="ml-auto text-muted-foreground" />
+              <RegistryInfoIcon class="ml-auto text-muted-foreground" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -183,7 +182,7 @@ function InputGroupWithAddons() {
             <InputGroupInput id="input-addon-21" />
             <InputGroupAddon align="block-end">
               <InputGroupText>20/240 characters</InputGroupText>
-              <Icon icon={InfoIcon} class="ml-auto text-muted-foreground" />
+              <RegistryInfoIcon class="ml-auto text-muted-foreground" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -192,13 +191,13 @@ function InputGroupWithAddons() {
           <InputGroup>
             <InputGroupInput id="input-icon-both-10" />
             <InputGroupAddon align="inline-end">
-              <Icon icon={StarIcon} />
+              <StarIcon />
               <InputGroupButton size="icon-xs" aria-label="Copy input" onClick={copy}>
-                <Icon icon={CopyIcon} />
+                <ExampleCopyIcon />
               </InputGroupButton>
             </InputGroupAddon>
             <InputGroupAddon>
-              <Icon icon={RadioIcon} class="animate-pulse text-red-500" />
+              <RadioIcon class="animate-pulse text-red-500" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -207,7 +206,7 @@ function InputGroupWithAddons() {
           <InputGroup>
             <InputGroupInput id="input-description-10" />
             <InputGroupAddon align="inline-end">
-              <Icon icon={InfoIcon} />
+              <RegistryInfoIcon />
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>This is a description of the input group.</FieldDescription>
@@ -266,7 +265,7 @@ function InputGroupWithButtons() {
             <InputGroupInput id="input-button-17" aria-label="Text to copy" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton size="icon-xs" aria-label="Copy text" onClick={copy}>
-                <Icon icon={CopyIcon} />
+                <ExampleCopyIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
@@ -274,7 +273,7 @@ function InputGroupWithButtons() {
             <InputGroupInput id="input-button-18" aria-label="Clearable text" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton variant="secondary" size="icon-xs" aria-label="Clear text" onClick={clear}>
-                <Icon icon={TrashIcon} />
+                <TrashIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
@@ -302,7 +301,7 @@ function InputGroupWithTooltip({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InputGroupButton class="rounded-full" size="icon-xs" aria-label="More information">
-                    <Icon icon={InfoIcon} />
+                    <RegistryInfoIcon />
                   </InputGroupButton>
                 </TooltipTrigger>
                 <TooltipContent>This is content in a tooltip.</TooltipContent>
@@ -319,7 +318,7 @@ function InputGroupWithTooltip({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <InputGroupButton class="text-muted-foreground tabular-nums">
-                    {country} <Icon icon={ChevronDownIcon} />
+                    {country} <CalendarChevronDownIcon />
                   </InputGroupButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="min-w-16" sideOffset={10} alignOffset={-8}>
@@ -339,7 +338,7 @@ function InputGroupWithTooltip({
               <PopoverTrigger asChild>
                 <InputGroupAddon>
                   <InputGroupButton variant="secondary" size="icon-xs" aria-label="Connection security">
-                    <Icon icon={InfoIcon} />
+                    <RegistryInfoIcon />
                   </InputGroupButton>
                 </InputGroupAddon>
               </PopoverTrigger>
@@ -356,7 +355,7 @@ function InputGroupWithTooltip({
             <InputGroupInput id="input-secure-19" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton size="icon-xs" aria-label="Add to favorites" onClick={() => toast('Added to favorites')}>
-                <Icon icon={StarIcon} />
+                <StarIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
@@ -395,7 +394,7 @@ function InputGroupWithKbd() {
           <InputGroup>
             <InputGroupInput id="input-search-type-25" placeholder="Type to search..." />
             <InputGroupAddon align="inline-start">
-              <Icon icon={SparklesIcon} />
+              <ExampleSparklesIcon />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
               <KbdGroup>
@@ -411,7 +410,7 @@ function InputGroupWithKbd() {
             <InputGroupInput id="input-username-26" defaultValue="shadcn" />
             <InputGroupAddon align="inline-end">
               <div class="flex size-4 items-center justify-center rounded-full bg-green-500 dark:bg-green-800">
-                <Icon icon={CheckIcon} class="size-3 text-white" />
+                <CheckIcon class="size-3 text-white" />
               </div>
             </InputGroupAddon>
           </InputGroup>
@@ -420,14 +419,14 @@ function InputGroupWithKbd() {
         <InputGroup>
           <InputGroupInput id="input-search-docs-27" placeholder="Search documentation..." />
           <InputGroupAddon>
-            <Icon icon={SearchIcon} />
+            <SearchIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
         </InputGroup>
         <InputGroup data-disabled="true">
           <InputGroupInput id="input-search-disabled-28" placeholder="Search documentation..." disabled />
           <InputGroupAddon>
-            <Icon icon={SearchIcon} />
+            <SearchIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
         </InputGroup>
@@ -437,7 +436,7 @@ function InputGroupWithKbd() {
             <InputGroup>
               <InputGroupInput id="input-group-11" placeholder="First Name" />
               <InputGroupAddon align="inline-end">
-                <Icon icon={InfoIcon} />
+                <RegistryInfoIcon />
               </InputGroupAddon>
             </InputGroup>
           </Field>
@@ -446,7 +445,7 @@ function InputGroupWithKbd() {
             <InputGroup>
               <InputGroupInput id="input-group-12" placeholder="Last Name" />
               <InputGroupAddon align="inline-end">
-                <Icon icon={InfoIcon} />
+                <RegistryInfoIcon />
               </InputGroupAddon>
             </InputGroup>
           </Field>
@@ -481,7 +480,7 @@ function InputGroupInCard() {
               <InputGroup>
                 <InputGroupInput id="email-input" type="email" placeholder="you@example.com" />
                 <InputGroupAddon align="inline-end">
-                  <Icon icon={MailIcon} />
+                  <ExampleMailIcon />
                 </InputGroupAddon>
               </InputGroup>
             </Field>
@@ -493,7 +492,7 @@ function InputGroupInCard() {
                 </InputGroupAddon>
                 <InputGroupInput id="website-input" placeholder="example.com" />
                 <InputGroupAddon align="inline-end">
-                  <Icon icon={ExternalLinkIcon} />
+                  <ExternalLinkIcon />
                 </InputGroupAddon>
               </InputGroup>
             </Field>
@@ -571,7 +570,7 @@ function InputGroupTextareaExamples() {
             <InputGroupTextarea id="prompt-31" />
             <InputGroupAddon align="block-start">
               <InputGroupText>Ask, Search or Chat...</InputGroupText>
-              <Icon icon={InfoIcon} class="ml-auto text-muted-foreground" />
+              <RegistryInfoIcon class="ml-auto text-muted-foreground" />
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>This is a description of the input group.</FieldDescription>
@@ -583,7 +582,7 @@ function InputGroupTextareaExamples() {
             <InputGroupAddon align="block-end">
               <InputGroupText>{draft.length}/280 characters</InputGroupText>
               <InputGroupButton variant="default" size="icon-xs" onClick={send} disabled={!draft.trim()} class="ml-auto rounded-full">
-                <Icon icon={ArrowUpIcon} />
+                <ArrowUpIcon />
                 <span class="sr-only">Send</span>
               </InputGroupButton>
             </InputGroupAddon>
@@ -617,14 +616,14 @@ function InputGroupTextareaExamples() {
             />
             <InputGroupAddon align="block-start" class="border-b">
               <InputGroupText class="font-mono font-medium">
-                <Icon icon={CodeIcon} />
+                <ExampleCodeIcon />
                 script.js
               </InputGroupText>
               <InputGroupButton size="icon-xs" class="ml-auto" aria-label="Reset editor" onClick={clear}>
-                <Icon icon={RefreshCwIcon} />
+                <ExampleRefreshCwIcon />
               </InputGroupButton>
               <InputGroupButton size="icon-xs" variant="ghost" aria-label="Copy code" onClick={copy}>
-                <Icon icon={CopyIcon} />
+                <ExampleCopyIcon />
               </InputGroupButton>
             </InputGroupAddon>
             <InputGroupAddon align="block-end" class="border-t">

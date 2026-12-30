@@ -1,10 +1,9 @@
 import {
-  ArrowLeft as ArrowLeftIcon,
-  ArrowRight as ArrowRightIcon,
-  CircleDashed as CircleDashedIcon,
-  Save as SaveIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ArrowLeftIcon,
+  CircleDashedIcon,
+  ExampleArrowRightIcon,
+  SaveIcon,
+} from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
@@ -82,13 +81,13 @@ function KbdWithIcons() {
     <Example title="With Icons">
       <KbdGroup>
         <Kbd>
-          <Icon icon={CircleDashedIcon} />
+          <CircleDashedIcon />
         </Kbd>
         <Kbd>
-          <Icon icon={ArrowLeftIcon} />
+          <ArrowLeftIcon />
         </Kbd>
         <Kbd>
-          <Icon icon={ArrowRightIcon} />
+          <ExampleArrowRightIcon />
         </Kbd>
       </KbdGroup>
     </Example>
@@ -100,11 +99,11 @@ function KbdWithIconsAndText() {
     <Example title="With Icons and Text">
       <KbdGroup>
         <Kbd>
-          <Icon icon={ArrowLeftIcon} />
+          <ArrowLeftIcon />
           Left
         </Kbd>
         <Kbd>
-          <Icon icon={CircleDashedIcon} />
+          <CircleDashedIcon />
           Voice Enabled
         </Kbd>
       </KbdGroup>
@@ -131,7 +130,7 @@ function KbdInTooltip() {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button size="icon-sm" aria-label="Save changes" variant="outline">
-            <Icon icon={SaveIcon} />
+            <SaveIcon />
           </Button>
         </TooltipTrigger>
         <TooltipContent class="pr-1.5">

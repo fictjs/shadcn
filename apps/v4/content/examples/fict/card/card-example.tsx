@@ -1,6 +1,5 @@
+import { CaptionsIcon, PlusIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
-import { Captions as CaptionsIcon, Plus as PlusIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -202,7 +201,7 @@ function CardMeetingNotes() {
           <CardDescription>Transcript from the meeting with the client.</CardDescription>
           <CardAction>
             <Button variant="outline" size="sm">
-              <Icon icon={CaptionsIcon} data-icon="inline-start" />
+              <CaptionsIcon data-icon="inline-start" />
               Transcribe
             </Button>
           </CardAction>
@@ -256,7 +255,7 @@ function CardWithImage() {
         </CardHeader>
         <CardFooter>
           <Button class="w-full">
-            <Icon icon={PlusIcon} data-icon="inline-start" />
+            <PlusIcon data-icon="inline-start" />
             Button
           </Button>
         </CardFooter>
@@ -282,7 +281,7 @@ function CardWithImageSmall() {
         </CardHeader>
         <CardFooter>
           <Button size="sm" class="w-full">
-            <Icon icon={PlusIcon} data-icon="inline-start" />
+            <PlusIcon data-icon="inline-start" />
             Button
           </Button>
         </CardFooter>

@@ -1,9 +1,10 @@
 import {
-  ArrowRight as ArrowRightIcon,
-  ArrowUpRight as ArrowUpRightIcon,
-  BadgeCheck as BadgeCheckIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ArrowUpRightIcon,
+  BadgeCheck,
+  ExampleArrowRightIcon2,
+  ExampleArrowUpRightIcon,
+  ExampleArrowUpRightIcon2,
+} from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Badge } from '@/components/ui/badge'
 import { Spinner } from '@/components/ui/spinner'
@@ -42,27 +43,27 @@ function BadgeWithIconLeft() {
     <Example title="Icon Left" class="max-w-fit">
       <div class="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Default
         </Badge>
         <Badge variant="secondary">
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Secondary
         </Badge>
         <Badge variant="destructive">
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Destructive
         </Badge>
         <Badge variant="outline">
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Outline
         </Badge>
         <Badge variant="ghost">
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Ghost
         </Badge>
         <Badge variant="link">
-          <Icon icon={BadgeCheckIcon} data-icon="inline-start" />
+          <BadgeCheck data-icon="inline-start" />
           Link
         </Badge>
       </div>
@@ -76,27 +77,27 @@ function BadgeWithIconRight() {
       <div class="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
           Default
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
         <Badge variant="secondary">
           Secondary
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
         <Badge variant="destructive">
           Destructive
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
         <Badge variant="outline">
           Outline
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
         <Badge variant="ghost">
           Ghost
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
         <Badge variant="link">
           Link
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon2 data-icon="inline-end" />
         </Badge>
       </div>
     </Example>
@@ -142,32 +143,32 @@ function BadgeAsLink() {
       <div class="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge asChild>
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ArrowUpRightIcon data-icon="inline-end" />
           </a>
         </Badge>
         <Badge asChild variant="secondary">
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ArrowUpRightIcon data-icon="inline-end" />
           </a>
         </Badge>
         <Badge asChild variant="destructive">
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ArrowUpRightIcon data-icon="inline-end" />
           </a>
         </Badge>
         <Badge asChild variant="outline">
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ArrowUpRightIcon data-icon="inline-end" />
           </a>
         </Badge>
         <Badge asChild variant="ghost">
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ExampleArrowUpRightIcon data-icon="inline-end" />
           </a>
         </Badge>
         <Badge asChild variant="link">
           <a href="#">
-            Link <Icon icon={ArrowUpRightIcon} data-icon="inline-end" />
+            Link <ExampleArrowUpRightIcon2 data-icon="inline-end" />
           </a>
         </Badge>
       </div>

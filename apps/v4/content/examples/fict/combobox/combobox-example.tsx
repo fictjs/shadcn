@@ -1,5 +1,4 @@
-import { ChevronDown as ChevronDownIcon, Globe as GlobeIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { ExampleGlobeIcon, SelectorIcon } from '@/lib/example-icons'
 import { $state, Fragment } from 'fict'
 import { Toaster, toast } from '@/components/ui/sonner'
 
@@ -794,7 +793,7 @@ function ComboxboxInputAddon() {
       <Combobox items={timezones}>
         <ComboboxInput placeholder="Select a timezone">
           <InputGroupAddon>
-            <Icon icon={GlobeIcon} />
+            <ExampleGlobeIcon />
           </InputGroupAddon>
         </ComboboxInput>
         <ComboboxContent alignOffset={-28} class="w-60">
@@ -1143,13 +1142,13 @@ function ComboboxWithOtherInputs() {
         class="w-52 justify-between font-normal text-muted-foreground style-sera:hidden"
       >
         Select a framework
-        <Icon icon={ChevronDownIcon} />
+        <SelectorIcon />
       </Button>
       <Input placeholder="Select a framework" class="w-52" />
       <InputGroup class="w-52">
         <InputGroupInput placeholder="Select a framework" />
         <InputGroupAddon align="inline-end">
-          <Icon icon={ChevronDownIcon} />
+          <SelectorIcon />
         </InputGroupAddon>
       </InputGroup>
     </Example>

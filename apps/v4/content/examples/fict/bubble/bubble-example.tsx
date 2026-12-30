@@ -1,10 +1,5 @@
+import { ChevronDownIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
-import {
-  ChevronDown as ChevronDownIcon,
-  ThumbsDown as ThumbsDownIcon,
-  ThumbsUp as ThumbsUpIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Toaster, toast } from '@/components/ui/sonner'
 
 import { Example, ExampleWrapper } from '@/components/ui/example'
@@ -161,8 +156,7 @@ function BubbleCollapsible() {
                 <CollapsibleTrigger asChild>
                   <Button variant="link" class="gap-1 p-0 text-muted-foreground">
                     {open ? 'Show less' : 'Show more'}
-                    <Icon
-                      icon={ChevronDownIcon}
+                    <ChevronDownIcon
                       data-icon="inline-end"
                       class="group-data-open/button:rotate-180"
                     />
@@ -344,7 +338,7 @@ function BubbleReactionsButtons() {
               aria-label="Thumbs up"
               onClick={() => toast('You agree!')}
             >
-              <Icon icon={ThumbsUpIcon} />
+              <ThumbsUpIcon />
             </Button>
             <Button
               variant="secondary"
@@ -352,7 +346,7 @@ function BubbleReactionsButtons() {
               aria-label="Thumbs down"
               onClick={() => toast('You disagree!')}
             >
-              <Icon icon={ThumbsDownIcon} />
+              <ThumbsDownIcon />
             </Button>
           </BubbleReactions>
         </Bubble>

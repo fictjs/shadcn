@@ -1,12 +1,11 @@
 import {
-  AppWindow as AppWindowIcon,
-  Code as CodeIcon,
-  Home as HomeIcon,
-  MoreHorizontal as MoreHorizontalIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  AppWindowIcon,
+  CodeIcon,
+  ExampleSettingsIcon,
+  HomeIcon,
+  MoreHorizontalIcon,
+  SearchIcon,
+} from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -108,11 +107,11 @@ function TabsWithIcons() {
       <Tabs defaultValue="preview">
         <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="preview">
-            <Icon icon={AppWindowIcon} data-icon="inline-start" />
+            <AppWindowIcon data-icon="inline-start" />
             Preview
           </TabsTrigger>
           <TabsTrigger value="code">
-            <Icon icon={CodeIcon} data-icon="inline-start" />
+            <CodeIcon data-icon="inline-start" />
             Code
           </TabsTrigger>
         </TabsList>
@@ -127,13 +126,13 @@ function TabsIconOnly() {
       <Tabs defaultValue="home">
         <TabsList class="max-w-full max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
           <TabsTrigger value="home">
-            <Icon icon={HomeIcon} />
+            <HomeIcon />
           </TabsTrigger>
           <TabsTrigger value="search">
-            <Icon icon={SearchIcon} />
+            <SearchIcon />
           </TabsTrigger>
           <TabsTrigger value="settings">
-            <Icon icon={SettingsIcon} />
+            <ExampleSettingsIcon />
           </TabsTrigger>
         </TabsList>
       </Tabs>
@@ -223,7 +222,7 @@ function TabsWithDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" class="size-8">
-                <Icon icon={MoreHorizontalIcon} />
+                <MoreHorizontalIcon />
                 <span class="sr-only">More options</span>
               </Button>
             </DropdownMenuTrigger>

@@ -334,3 +334,34 @@ test("the example icon catalog follows all five libraries and loads only in prev
     if (iconLibrary === "lucide") expect((await Promise.all(scripts)).join("")).toContain("ArchiveIcon")
   }
 })
+
+test("gallery controls and selected options use the exact glyph for the active library", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", error => errors.push(error.message))
+  const cases = [
+    ["lucide", "AudioLinesIcon", "ChartLineIcon", "ChartBarIcon"],
+    ["tabler", "IconHeadphones", "IconChartLine", "IconChartBar"],
+    ["hugeicons", "AudioWave01Icon", "Chart03Icon", "Chart03Icon"],
+    ["phosphor", "MicrophoneIcon", "ChartLineIcon", "ChartBarIcon"],
+    ["remixicon", "RiMicLine", "RiLineChartLine", "RiBarChartLine"],
+  ] as const
+  for (const [iconLibrary, audio, line, bar] of cases) {
+    const preset = encodePreset({ ...resolvePreset("nova"), iconLibrary })
+    await page.goto("/preview/index.html?item=button-group-example&preset=" + preset)
+    const voice = page.getByRole("button", { name: "Voice mode" })
+    await expect(voice.locator("svg")).toHaveAttribute("data-icon-name", audio)
+    await expect(page.locator(`svg:not([data-icon-library=${iconLibrary}])`)).toHaveCount(0)
+
+    await page.goto("/preview/index.html?item=select-example&preset=" + preset)
+    const row = page.locator("[data-slot=example]").filter({ hasText: "With Icons" })
+    const trigger = row.getByRole("combobox").first()
+    const glyph = trigger.locator("[data-slot=select-value] svg")
+    await expect(glyph).toHaveAttribute("data-icon-name", line)
+    await trigger.click()
+    await page.getByRole("option", { name: "Bar", exact: true }).click()
+    await expect(trigger).toHaveText("Bar")
+    await expect(glyph).toHaveAttribute("data-icon-name", bar)
+    await expect(row.locator(`svg:not([data-icon-library=${iconLibrary}])`)).toHaveCount(0)
+  }
+  expect(errors).toEqual([])
+})

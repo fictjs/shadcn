@@ -1,5 +1,4 @@
-import { Bluetooth as BluetoothIcon, Trash2 as Trash2Icon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { BluetoothIcon, Trash2Icon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
   AlertDialog,
@@ -96,7 +95,7 @@ function AlertDialogWithMedia() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogMedia>
-              <Icon icon={BluetoothIcon} />
+              <BluetoothIcon />
             </AlertDialogMedia>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -123,7 +122,7 @@ function AlertDialogSmallWithMedia() {
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia>
-              <Icon icon={BluetoothIcon} />
+              <BluetoothIcon />
             </AlertDialogMedia>
             <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -150,7 +149,7 @@ function AlertDialogDestructive() {
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia class="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
-              <Icon icon={Trash2Icon} />
+              <Trash2Icon />
             </AlertDialogMedia>
             <AlertDialogTitle>Delete chat?</AlertDialogTitle>
             <AlertDialogDescription>

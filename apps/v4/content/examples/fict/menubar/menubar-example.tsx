@@ -1,26 +1,25 @@
-import { $state } from 'fict'
 import {
-  Bold as BoldIcon,
-  Check as CheckIcon,
-  CircleDashed as CircleDashedIcon,
-  ClipboardPaste as ClipboardPasteIcon,
-  Copy as CopyIcon,
-  File as FileIcon,
-  Folder as FolderIcon,
-  Image as ImageIcon,
-  Italic as ItalicIcon,
-  Link as LinkIcon,
-  LogOut as LogOutIcon,
-  Save as SaveIcon,
-  Scissors as ScissorsIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Table as TableIcon,
-  Trash as TrashIcon,
-  Underline as UnderlineIcon,
-  User as UserIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  BoldIcon,
+  CheckIcon,
+  CircleDashedIcon,
+  ClipboardPasteIcon,
+  ExampleCopyIcon,
+  ExampleFileIcon2,
+  ExampleFolderIcon,
+  ExampleImageIcon,
+  ExampleLogOutIcon,
+  ExampleSettingsIcon,
+  ItalicIcon,
+  LinkIcon,
+  SaveIcon,
+  ScissorsIcon,
+  SearchIcon,
+  TableIcon,
+  TrashIcon,
+  UnderlineIcon,
+  UserIcon,
+} from '@/lib/example-icons'
+import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -263,18 +262,18 @@ function MenubarWithIcons() {
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={FileIcon} />
+                <ExampleFileIcon2 />
                 New File <MenubarShortcut>⌘N</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={FolderIcon} />
+                <ExampleFolderIcon />
                 Open Folder
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={SaveIcon} />
+                <SaveIcon />
                 Save <MenubarShortcut>⌘S</MenubarShortcut>
               </MenubarItem>
             </MenubarGroup>
@@ -285,16 +284,16 @@ function MenubarWithIcons() {
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={CircleDashedIcon} />
+                <CircleDashedIcon />
                 Settings
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={CircleDashedIcon} />
+                <CircleDashedIcon />
                 Help
               </MenubarItem>
               <MenubarSeparator />
               <MenubarItem variant="destructive">
-                <Icon icon={CircleDashedIcon} />
+                <CircleDashedIcon />
                 Delete
               </MenubarItem>
             </MenubarGroup>
@@ -364,15 +363,15 @@ function MenubarFormat() {
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={BoldIcon} />
+                <BoldIcon />
                 Bold <MenubarShortcut>⌘B</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={ItalicIcon} />
+                <ItalicIcon />
                 Italic <MenubarShortcut>⌘I</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={UnderlineIcon} />
+                <UnderlineIcon />
                 Underline <MenubarShortcut>⌘U</MenubarShortcut>
               </MenubarItem>
             </MenubarGroup>
@@ -409,7 +408,7 @@ function MenubarInsert() {
           <MenubarContent>
             <MenubarSub>
               <MenubarSubTrigger>
-                <Icon icon={ImageIcon} />
+                <ExampleImageIcon />
                 Media
               </MenubarSubTrigger>
               <MenubarSubContent>
@@ -423,11 +422,11 @@ function MenubarInsert() {
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={LinkIcon} />
+                <LinkIcon />
                 Link <MenubarShortcut>⌘K</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={TableIcon} />
+                <TableIcon />
                 Table
               </MenubarItem>
             </MenubarGroup>
@@ -438,11 +437,11 @@ function MenubarInsert() {
           <MenubarContent class="w-44">
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={SearchIcon} />
+                <SearchIcon />
                 Find & Replace <MenubarShortcut>⌘F</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={CheckIcon} />
+                <CheckIcon />
                 Spell Check
               </MenubarItem>
             </MenubarGroup>
@@ -462,18 +461,18 @@ function MenubarDestructive() {
           <MenubarContent class="w-40">
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={FileIcon} />
+                <ExampleFileIcon2 />
                 New File <MenubarShortcut>⌘N</MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={FolderIcon} />
+                <ExampleFolderIcon />
                 Open Folder
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem variant="destructive">
-                <Icon icon={TrashIcon} />
+                <TrashIcon />
                 Delete File <MenubarShortcut>⌘⌫</MenubarShortcut>
               </MenubarItem>
             </MenubarGroup>
@@ -484,25 +483,25 @@ function MenubarDestructive() {
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
-                <Icon icon={UserIcon} />
+                <UserIcon />
                 Profile
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={SettingsIcon} />
+                <ExampleSettingsIcon />
                 Settings
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem variant="destructive">
-                <Icon icon={LogOutIcon} />
+                <ExampleLogOutIcon />
                 Sign out
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
               <MenubarItem variant="destructive">
-                <Icon icon={TrashIcon} />
+                <TrashIcon />
                 Delete
               </MenubarItem>
             </MenubarGroup>
@@ -531,15 +530,15 @@ function MenubarInDialog() {
               <MenubarContent>
                 <MenubarGroup>
                   <MenubarItem>
-                    <Icon icon={CopyIcon} />
+                    <ExampleCopyIcon />
                     Copy
                   </MenubarItem>
                   <MenubarItem>
-                    <Icon icon={ScissorsIcon} />
+                    <ScissorsIcon />
                     Cut
                   </MenubarItem>
                   <MenubarItem>
-                    <Icon icon={ClipboardPasteIcon} />
+                    <ClipboardPasteIcon />
                     Paste
                   </MenubarItem>
                 </MenubarGroup>
@@ -561,7 +560,7 @@ function MenubarInDialog() {
                 <MenubarSeparator />
                 <MenubarGroup>
                   <MenubarItem variant="destructive">
-                    <Icon icon={TrashIcon} />
+                    <TrashIcon />
                     Delete
                   </MenubarItem>
                 </MenubarGroup>
@@ -610,11 +609,11 @@ function MenubarWithInset() {
             <MenubarGroup>
               <MenubarLabel>Actions</MenubarLabel>
               <MenubarItem>
-                <Icon icon={CopyIcon} />
+                <ExampleCopyIcon />
                 Copy
               </MenubarItem>
               <MenubarItem>
-                <Icon icon={ScissorsIcon} />
+                <ScissorsIcon />
                 Cut
               </MenubarItem>
               <MenubarItem inset>Paste</MenubarItem>

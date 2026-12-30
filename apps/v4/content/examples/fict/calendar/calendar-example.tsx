@@ -1,5 +1,4 @@
-import { Calendar as CalendarIcon, ChevronDown as ChevronDownIcon, Clock2 as Clock2Icon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { CalendarChevronDownIcon, CalendarIcon, Clock2Icon } from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -58,7 +57,7 @@ function CalendarInPopover() {
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" class="px-2.5 font-normal">
-            <Icon icon={CalendarIcon} data-icon="inline-start" />
+            <CalendarIcon data-icon="inline-start" />
             Open Calendar
           </Button>
         </PopoverTrigger>
@@ -212,7 +211,7 @@ function CalendarWithTime() {
                   class="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                 />
                 <InputGroupAddon>
-                  <Icon icon={Clock2Icon} class="text-muted-foreground" />
+                  <Clock2Icon class="text-muted-foreground" />
                 </InputGroupAddon>
               </InputGroup>
             </Field>
@@ -227,7 +226,7 @@ function CalendarWithTime() {
                   class="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                 />
                 <InputGroupAddon>
-                  <Icon icon={Clock2Icon} class="text-muted-foreground" />
+                  <Clock2Icon class="text-muted-foreground" />
                 </InputGroupAddon>
               </InputGroup>
             </Field>
@@ -348,7 +347,7 @@ function DatePickerSimple() {
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" id="date-picker-simple" class="justify-start px-2.5 font-normal">
-              <Icon icon={CalendarIcon} data-icon="inline-start" />
+              <CalendarIcon data-icon="inline-start" />
               {date ? longDate.format(date) : <span>Pick a date</span>}
             </Button>
           </PopoverTrigger>
@@ -377,7 +376,7 @@ function DatePickerWithRange() {
         <Popover>
           <PopoverTrigger asChild>
             <Button id="date-picker-range" variant="outline" class="justify-start px-2.5 font-normal">
-              <Icon icon={CalendarIcon} data-icon="inline-start" />
+              <CalendarIcon data-icon="inline-start" />
               {date?.from ? (
                 date.to ? (
                   <>
@@ -428,7 +427,7 @@ function DataPickerWithDropdowns() {
               class="justify-start px-2.5 font-normal"
             >
               {date ? longDate.format(date) : <span>Pick a date</span>}
-              <Icon icon={ChevronDownIcon} data-icon="inline-start" class="ml-auto" />
+              <CalendarChevronDownIcon data-icon="inline-start" class="ml-auto" />
             </Button>
           </PopoverTrigger>
           <PopoverContent class="w-auto p-0" align="start">

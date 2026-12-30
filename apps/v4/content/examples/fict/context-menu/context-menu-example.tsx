@@ -1,13 +1,12 @@
 import {
-  Archive as ArchiveIcon,
-  ClipboardPaste as ClipboardPasteIcon,
-  Copy as CopyIcon,
-  Pencil as PencilIcon,
-  Scissors as ScissorsIcon,
-  Share as ShareIcon,
-  Trash as TrashIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ArchiveIcon,
+  ClipboardPasteIcon,
+  ExampleCopyIcon,
+  ExampleShareIcon2,
+  PencilIcon,
+  ScissorsIcon,
+  TrashIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -83,22 +82,22 @@ function ContextMenuWithIcons() {
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuItem>
-              <Icon icon={CopyIcon} />
+              <ExampleCopyIcon />
               Copy
             </ContextMenuItem>
             <ContextMenuItem>
-              <Icon icon={ScissorsIcon} />
+              <ScissorsIcon />
               Cut
             </ContextMenuItem>
             <ContextMenuItem>
-              <Icon icon={ClipboardPasteIcon} />
+              <ClipboardPasteIcon />
               Paste
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuItem variant="destructive">
-              <Icon icon={TrashIcon} />
+              <TrashIcon />
               Delete
             </ContextMenuItem>
           </ContextMenuGroup>
@@ -346,22 +345,22 @@ function ContextMenuWithDestructive() {
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuItem>
-              <Icon icon={PencilIcon} />
+              <PencilIcon />
               Edit
             </ContextMenuItem>
             <ContextMenuItem>
-              <Icon icon={ShareIcon} />
+              <ExampleShareIcon2 />
               Share
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuItem>
-              <Icon icon={ArchiveIcon} />
+              <ArchiveIcon />
               Archive
             </ContextMenuItem>
             <ContextMenuItem variant="destructive">
-              <Icon icon={TrashIcon} />
+              <TrashIcon />
               Delete
             </ContextMenuItem>
           </ContextMenuGroup>
@@ -413,15 +412,15 @@ function ContextMenuInDialog() {
             <ContextMenuContent>
               <ContextMenuGroup>
                 <ContextMenuItem>
-                  <Icon icon={CopyIcon} />
+                  <ExampleCopyIcon />
                   Copy
                 </ContextMenuItem>
                 <ContextMenuItem>
-                  <Icon icon={ScissorsIcon} />
+                  <ScissorsIcon />
                   Cut
                 </ContextMenuItem>
                 <ContextMenuItem>
-                  <Icon icon={ClipboardPasteIcon} />
+                  <ClipboardPasteIcon />
                   Paste
                 </ContextMenuItem>
               </ContextMenuGroup>
@@ -443,7 +442,7 @@ function ContextMenuInDialog() {
               <ContextMenuSeparator />
               <ContextMenuGroup>
                 <ContextMenuItem variant="destructive">
-                  <Icon icon={TrashIcon} />
+                  <TrashIcon />
                   Delete
                 </ContextMenuItem>
               </ContextMenuGroup>
@@ -479,11 +478,11 @@ function ContextMenuWithInset() {
           <ContextMenuGroup>
             <ContextMenuLabel>Actions</ContextMenuLabel>
             <ContextMenuItem>
-              <Icon icon={CopyIcon} />
+              <ExampleCopyIcon />
               Copy
             </ContextMenuItem>
             <ContextMenuItem>
-              <Icon icon={ScissorsIcon} />
+              <ScissorsIcon />
               Cut
             </ContextMenuItem>
             <ContextMenuItem inset>Paste</ContextMenuItem>

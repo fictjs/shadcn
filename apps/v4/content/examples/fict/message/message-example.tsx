@@ -1,14 +1,13 @@
 import {
-  Copy as CopyIcon,
-  Download as DownloadIcon,
-  FileArchive as FileArchiveIcon,
-  FileText as FileTextIcon,
-  Presentation as PresentationIcon,
-  RefreshCcw as RefreshCcwIcon,
-  ThumbsDown as ThumbsDownIcon,
-  ThumbsUp as ThumbsUpIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CopyIcon,
+  ExampleDownloadIcon,
+  ExampleFileTextIcon4,
+  FileArchiveIcon,
+  PresentationIcon,
+  RefreshCcwIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from '@/lib/example-icons'
 import type { UIMessage } from '@/lib/hooks/use-chat'
 
 import { createChat } from '@shadcn/helpers/ai-sdk'
@@ -609,7 +608,7 @@ function MessageAttachment() {
             </Bubble>
             <Attachment>
               <AttachmentMedia>
-                <Icon icon={FileTextIcon} />
+                <ExampleFileTextIcon4 />
               </AttachmentMedia>
               <AttachmentContent>
                 <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
@@ -623,7 +622,7 @@ function MessageAttachment() {
                   size="icon-sm"
                   variant="secondary"
                 >
-                  <Icon icon={DownloadIcon} />
+                  <ExampleDownloadIcon />
                 </AttachmentAction>
               </AttachmentActions>
             </Attachment>
@@ -686,7 +685,7 @@ function MessageAttachmentGroup() {
             <AttachmentGroup class="w-full">
               <Attachment class="w-64">
                 <AttachmentMedia>
-                  <Icon icon={FileTextIcon} />
+                  <ExampleFileTextIcon4 />
                 </AttachmentMedia>
                 <AttachmentContent>
                   <AttachmentTitle>brand-deck.pdf</AttachmentTitle>
@@ -700,13 +699,13 @@ function MessageAttachmentGroup() {
                     size="icon-sm"
                     variant="secondary"
                   >
-                    <Icon icon={DownloadIcon} />
+                    <ExampleDownloadIcon />
                   </AttachmentAction>
                 </AttachmentActions>
               </Attachment>
               <Attachment class="w-64">
                 <AttachmentMedia>
-                  <Icon icon={PresentationIcon} />
+                  <PresentationIcon />
                 </AttachmentMedia>
                 <AttachmentContent>
                   <AttachmentTitle>brand-deck.key</AttachmentTitle>
@@ -720,13 +719,13 @@ function MessageAttachmentGroup() {
                     size="icon-sm"
                     variant="secondary"
                   >
-                    <Icon icon={DownloadIcon} />
+                    <ExampleDownloadIcon />
                   </AttachmentAction>
                 </AttachmentActions>
               </Attachment>
               <Attachment class="w-64">
                 <AttachmentMedia>
-                  <Icon icon={FileArchiveIcon} />
+                  <FileArchiveIcon />
                 </AttachmentMedia>
                 <AttachmentContent>
                   <AttachmentTitle>brand-assets.zip</AttachmentTitle>
@@ -740,7 +739,7 @@ function MessageAttachmentGroup() {
                     size="icon-sm"
                     variant="secondary"
                   >
-                    <Icon icon={DownloadIcon} />
+                    <ExampleDownloadIcon />
                   </AttachmentAction>
                 </AttachmentActions>
               </Attachment>
@@ -763,10 +762,10 @@ function MessageActions() {
             </Bubble>
             <MessageFooter>
               <Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
-                <Icon icon={CopyIcon} />
+                <CopyIcon />
               </Button>
               <Button variant="ghost" size="icon" aria-label="Retry" title="Retry">
-                <Icon icon={RefreshCcwIcon} />
+                <RefreshCcwIcon />
               </Button>
             </MessageFooter>
           </MessageContent>
@@ -787,13 +786,13 @@ function MessageActions() {
             </Bubble>
             <MessageFooter>
               <Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
-                <Icon icon={CopyIcon} />
+                <CopyIcon />
               </Button>
               <Button variant="ghost" size="icon" aria-label="Like: thumbs up" title="Like: thumbs up">
-                <Icon icon={ThumbsUpIcon} />
+                <ThumbsUpIcon />
               </Button>
               <Button variant="ghost" size="icon" aria-label="Like: thumbs down" title="Like: thumbs down">
-                <Icon icon={ThumbsDownIcon} />
+                <ThumbsDownIcon />
               </Button>
             </MessageFooter>
           </MessageContent>

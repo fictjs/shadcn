@@ -1,18 +1,17 @@
-import { $state, Fragment, type FictNode } from 'fict'
 import {
-  ArrowUpRight as ArrowUpRightIcon,
-  BookOpen as BookOpenIcon,
-  Brain as BrainIcon,
-  ChevronRight as ChevronRightIcon,
-  FileSearch as FileSearchIcon,
-  FileText as FileTextIcon,
-  Globe as GlobeIcon,
-  Link as LinkIcon,
-  Search as SearchIcon,
-  Sun as SunIcon,
-  Terminal as TerminalIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  BookOpenIcon,
+  BrainIcon,
+  ChevronRightIcon,
+  ExampleArrowUpRightIcon3,
+  ExampleFileTextIcon3,
+  ExampleGlobeIcon,
+  ExampleSearchIcon,
+  ExampleTerminalIcon,
+  FileSearchIcon,
+  LinkIcon,
+  SunIcon,
+} from '@/lib/example-icons'
+import { $state, Fragment, type FictNode } from 'fict'
 import { useChat } from '@/lib/hooks/use-chat'
 import {
   isToolUIPart,
@@ -1284,47 +1283,47 @@ function TraceTurn() {
 }
 
 function ChevronRightGlyph() {
-  return <Icon icon={ChevronRightIcon} />
+  return <ChevronRightIcon />
 }
 
 function ArrowUpRightGlyph() {
-  return <Icon icon={ArrowUpRightIcon} />
+  return <ExampleArrowUpRightIcon3 />
 }
 
 function BrainGlyph() {
-  return <Icon icon={BrainIcon} />
+  return <BrainIcon />
 }
 
 function SearchGlyph() {
-  return <Icon icon={SearchIcon} />
+  return <ExampleSearchIcon />
 }
 
 function FileGlyph() {
-  return <Icon icon={FileTextIcon} />
+  return <ExampleFileTextIcon3 />
 }
 
 function FileSearchGlyph() {
-  return <Icon icon={FileSearchIcon} />
+  return <FileSearchIcon />
 }
 
 function TerminalGlyph() {
-  return <Icon icon={TerminalIcon} />
+  return <ExampleTerminalIcon />
 }
 
 function SunGlyph() {
-  return <Icon icon={SunIcon} />
+  return <SunIcon />
 }
 
 function BookGlyph() {
-  return <Icon icon={BookOpenIcon} />
+  return <BookOpenIcon />
 }
 
 function LinkGlyph() {
-  return <Icon icon={LinkIcon} />
+  return <LinkIcon />
 }
 
 function GlobeGlyph() {
-  return <Icon icon={GlobeIcon} />
+  return <ExampleGlobeIcon />
 }
 
 /*

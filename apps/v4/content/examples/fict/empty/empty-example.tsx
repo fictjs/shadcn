@@ -1,10 +1,9 @@
 import {
-  ArrowUpRight as ArrowUpRightIcon,
-  CircleDashed as CircleDashedIcon,
-  Folder as FolderIcon,
-  Plus as PlusIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CircleDashedIcon,
+  ExampleArrowUpRightIcon3,
+  ExamplePlusIcon,
+  FolderIcon,
+} from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
 import {
@@ -50,7 +49,7 @@ function EmptyBasic() {
           </div>
           <Button variant="link" asChild class="text-muted-foreground">
             <a href="#">
-              Learn more <Icon icon={ArrowUpRightIcon} />
+              Learn more <ExampleArrowUpRightIcon3 />
             </a>
           </Button>
         </EmptyContent>
@@ -73,7 +72,7 @@ function EmptyWithMutedBackground() {
           <Button>Try again</Button>
           <Button variant="link" asChild class="text-muted-foreground">
             <a href="#">
-              Learn more <Icon icon={ArrowUpRightIcon} />
+              Learn more <ExampleArrowUpRightIcon3 />
             </a>
           </Button>
         </EmptyContent>
@@ -96,7 +95,7 @@ function EmptyWithBorder() {
           <InputGroup class="w-3/4">
             <InputGroupInput placeholder="Try searching for pages..." />
             <InputGroupAddon>
-              <Icon icon={CircleDashedIcon} />
+              <CircleDashedIcon />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
               <Kbd>/</Kbd>
@@ -117,7 +116,7 @@ function EmptyWithIcon() {
       <Empty class="border">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <Icon icon={FolderIcon} />
+            <FolderIcon />
           </EmptyMedia>
           <EmptyTitle>Nothing to see here</EmptyTitle>
           <EmptyDescription>
@@ -126,7 +125,7 @@ function EmptyWithIcon() {
         </EmptyHeader>
         <EmptyContent>
           <Button variant="outline">
-            <Icon icon={PlusIcon} data-icon="inline-start" />
+            <ExamplePlusIcon data-icon="inline-start" />
             New Post
           </Button>
         </EmptyContent>
@@ -149,7 +148,7 @@ function EmptyWithMutedBackgroundAlt() {
           <InputGroup class="w-3/4">
             <InputGroupInput placeholder="Try searching for pages..." />
             <InputGroupAddon>
-              <Icon icon={CircleDashedIcon} />
+              <CircleDashedIcon />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
               <Kbd>/</Kbd>
@@ -170,7 +169,7 @@ function EmptyInCard() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <Icon icon={FolderIcon} />
+            <FolderIcon />
           </EmptyMedia>
           <EmptyTitle>No projects yet</EmptyTitle>
           <EmptyDescription>
@@ -186,7 +185,7 @@ function EmptyInCard() {
           </div>
           <Button variant="link" asChild class="text-muted-foreground">
             <a href="#">
-              Learn more <Icon icon={ArrowUpRightIcon} />
+              Learn more <ExampleArrowUpRightIcon3 />
             </a>
           </Button>
         </EmptyContent>

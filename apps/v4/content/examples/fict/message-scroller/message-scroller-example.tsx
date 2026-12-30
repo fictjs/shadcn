@@ -1,5 +1,4 @@
-import { ArrowUp as ArrowUpIcon, StopCircle as StopCircleIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { ExampleArrowUpIcon2, StopCircleIcon } from '@/lib/example-icons'
 import { useChat, getMessageText } from '@/lib/hooks/use-chat'
 
 import { createChat } from '@shadcn/helpers/ai-sdk'
@@ -184,7 +183,7 @@ function MessageScrollerDemo() {
                   class="ml-auto data-[hidden=true]:hidden"
                   hidden={busy()} data-hidden={busy()}
                 >
-                  <Icon icon={ArrowUpIcon} />
+                  <ExampleArrowUpIcon2 />
                   <span class="sr-only">Send</span>
                 </InputGroupButton>
                 <InputGroupButton
@@ -194,7 +193,7 @@ function MessageScrollerDemo() {
                   class="ml-auto data-[hidden=true]:hidden"
                   onClick={() => { void conversation.stop() }}
                 >
-                  <Icon icon={StopCircleIcon} />
+                  <StopCircleIcon />
                   <span class="sr-only">Stop</span>
                 </InputGroupButton>
               </InputGroupAddon>

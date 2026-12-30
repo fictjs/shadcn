@@ -1,5 +1,4 @@
-import { CircleAlert as CircleAlertIcon, Folder as FolderIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { CircleAlertIcon, FolderIcon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -53,13 +52,13 @@ function AlertExample2() {
     <Example title="With Icons" class="style-sera:bg-transparent">
       <div class="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>
             Let&apos;s try one with icon, title and a <a href="#">link</a>.
           </AlertTitle>
         </Alert>
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertDescription>
             This one has an icon and a description only. No title. <a href="#">But it has a link</a> and a{' '}
             <a href="#">second link</a>.
@@ -67,26 +66,26 @@ function AlertExample2() {
         </Alert>
 
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>Success! Your changes have been saved</AlertTitle>
           <AlertDescription>This is an alert with icon, title and description.</AlertDescription>
         </Alert>
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>
             This is a very long alert title that demonstrates how the component handles extended text content
             and potentially wraps across multiple lines
           </AlertTitle>
         </Alert>
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertDescription>
             This is a very long alert description that demonstrates how the component handles extended text
             content and potentially wraps across multiple lines
           </AlertDescription>
         </Alert>
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>
             This is an extremely long alert title that spans multiple lines to demonstrate how the component
             handles very lengthy headings while maintaining readability and proper text wrapping behavior
@@ -108,12 +107,12 @@ function AlertExample3() {
     <Example title="Destructive" class="style-sera:bg-transparent">
       <div class="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert variant="destructive">
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>Something went wrong!</AlertTitle>
           <AlertDescription>Your session has expired. Please log in again.</AlertDescription>
         </Alert>
         <Alert variant="destructive">
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>Unable to process your payment.</AlertTitle>
           <AlertDescription>
             <p>
@@ -136,14 +135,14 @@ function AlertExample4() {
     <Example title="With Actions" class="style-sera:bg-transparent">
       <div class="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>The selected emails have been marked as spam.</AlertTitle>
           <AlertAction>
             <Button size="xs">Undo</Button>
           </AlertAction>
         </Alert>
         <Alert>
-          <Icon icon={CircleAlertIcon} />
+          <CircleAlertIcon />
           <AlertTitle>The selected emails have been marked as spam.</AlertTitle>
           <AlertDescription>
             This is a very long alert title that demonstrates how the component handles extended text content.
@@ -167,7 +166,7 @@ function AlertExample5() {
         </CardHeader>
         <CardContent class="flex flex-col gap-4 style-sera:gap-8">
           <Alert>
-            <Icon icon={CircleAlertIcon} />
+            <CircleAlertIcon />
             <AlertTitle>You have reached the limit of 3 free projects.</AlertTitle>
             <AlertDescription>Upgrade to Pro to create unlimited projects.</AlertDescription>
           </Alert>
@@ -195,7 +194,7 @@ function AlertExample5() {
           </FieldGroup>
           <Item variant="outline">
             <ItemMedia variant="image" class="border">
-              <Icon icon={FolderIcon} />
+              <FolderIcon />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Project Alpha</ItemTitle>

@@ -1,11 +1,10 @@
 import {
-  ChevronRight as ChevronRightIcon,
-  File as FileIcon,
-  Folder as FolderIcon,
-  Maximize as MaximizeIcon,
-  Minimize as MinimizeIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ChevronRightIcon,
+  ExampleFileIcon,
+  FolderIcon,
+  MaximizeIcon,
+  MinimizeIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -81,8 +80,8 @@ function CollapsibleFileTree() {
               size="sm"
               class="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
             >
-              <Icon icon={ChevronRightIcon} class="transition-transform group-data-[state=open]:rotate-90" />
-              <Icon icon={FolderIcon} />
+              <ChevronRightIcon class="transition-transform group-data-[state=open]:rotate-90" />
+              <FolderIcon />
               {fileItem.name}
             </Button>
           </CollapsibleTrigger>
@@ -94,7 +93,7 @@ function CollapsibleFileTree() {
     }
     return (
       <Button key={fileItem.name} variant="link" size="sm" class="w-full justify-start gap-2 text-foreground">
-        <Icon icon={FileIcon} />
+        <ExampleFileIcon />
         <span>{fileItem.name}</span>
       </Button>
     )
@@ -164,7 +163,7 @@ function CollapsibleSettings() {
             </FieldGroup>
             <CollapsibleTrigger asChild>
               <Button variant="outline" size="icon" aria-label={isOpen ? "Collapse settings" : "Expand settings"}>
-                {isOpen ? <Icon icon={MinimizeIcon} /> : <Icon icon={MaximizeIcon} />}
+                {isOpen ? <MinimizeIcon /> : <MaximizeIcon />}
               </Button>
             </CollapsibleTrigger>
           </Collapsible>

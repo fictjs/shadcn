@@ -1,30 +1,29 @@
 import {
-  Bell as BellIcon,
-  Calculator as CalculatorIcon,
-  Calendar as CalendarIcon,
-  ClipboardPaste as ClipboardPasteIcon,
-  Code as CodeIcon,
-  Copy as CopyIcon,
-  CreditCard as CreditCardIcon,
-  FileText as FileTextIcon,
-  Folder as FolderIcon,
-  FolderPlus as FolderPlusIcon,
-  HelpCircle as HelpCircleIcon,
-  Home as HomeIcon,
-  Image as ImageIcon,
-  Inbox as InboxIcon,
-  LayoutGrid as LayoutGridIcon,
-  List as ListIcon,
-  Plus as PlusIcon,
-  Scissors as ScissorsIcon,
-  Settings as SettingsIcon,
-  Smile as SmileIcon,
-  Trash as TrashIcon,
-  User as UserIcon,
-  ZoomIn as ZoomInIcon,
-  ZoomOut as ZoomOutIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CalculatorIcon,
+  CalendarIcon,
+  ClipboardPasteIcon,
+  CodeIcon,
+  CreditCardIcon,
+  ExampleBellIcon2,
+  ExampleCopyIcon,
+  ExampleFileTextIcon3,
+  ExampleFolderIcon,
+  ExampleImageIcon,
+  ExampleListIcon,
+  ExamplePlusIcon,
+  ExampleSettingsIcon,
+  ExampleZoomInIcon,
+  ExampleZoomOutIcon,
+  FolderPlusIcon,
+  HelpCircleIcon,
+  HomeIcon,
+  InboxIcon,
+  LayoutGridIcon,
+  ScissorsIcon,
+  SmileIcon,
+  TrashIcon,
+  UserIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -64,32 +63,32 @@ function CommandInline() {
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem>
-                  <Icon icon={CalendarIcon} />
+                  <CalendarIcon />
                   <span>Calendar</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SmileIcon} />
+                  <SmileIcon />
                   <span>Search Emoji</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CalculatorIcon} />
+                  <CalculatorIcon />
                   <span>Calculator</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
               <CommandGroup heading="Settings">
                 <CommandItem>
-                  <Icon icon={UserIcon} />
+                  <UserIcon />
                   <span>Profile</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CreditCardIcon} />
+                  <CreditCardIcon />
                   <span>Billing</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SettingsIcon} />
+                  <ExampleSettingsIcon />
                   <span>Settings</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
@@ -151,17 +150,17 @@ function CommandWithShortcuts() {
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Settings">
                 <CommandItem>
-                  <Icon icon={UserIcon} />
+                  <UserIcon />
                   <span>Profile</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CreditCardIcon} />
+                  <CreditCardIcon />
                   <span>Billing</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SettingsIcon} />
+                  <ExampleSettingsIcon />
                   <span>Settings</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
@@ -193,32 +192,32 @@ function CommandWithGroups() {
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem>
-                  <Icon icon={CalendarIcon} />
+                  <CalendarIcon />
                   <span>Calendar</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SmileIcon} />
+                  <SmileIcon />
                   <span>Search Emoji</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CalculatorIcon} />
+                  <CalculatorIcon />
                   <span>Calculator</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
               <CommandGroup heading="Settings">
                 <CommandItem>
-                  <Icon icon={UserIcon} />
+                  <UserIcon />
                   <span>Profile</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CreditCardIcon} />
+                  <CreditCardIcon />
                   <span>Billing</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SettingsIcon} />
+                  <ExampleSettingsIcon />
                   <span>Settings</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
@@ -250,22 +249,22 @@ function CommandManyItems() {
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Navigation">
                 <CommandItem>
-                  <Icon icon={HomeIcon} />
+                  <HomeIcon />
                   <span>Home</span>
                   <CommandShortcut>⌘H</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={InboxIcon} />
+                  <InboxIcon />
                   <span>Inbox</span>
                   <CommandShortcut>⌘I</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={FileTextIcon} />
+                  <ExampleFileTextIcon3 />
                   <span>Documents</span>
                   <CommandShortcut>⌘D</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={FolderIcon} />
+                  <ExampleFolderIcon />
                   <span>Folders</span>
                   <CommandShortcut>⌘F</CommandShortcut>
                 </CommandItem>
@@ -273,32 +272,32 @@ function CommandManyItems() {
               <CommandSeparator />
               <CommandGroup heading="Actions">
                 <CommandItem>
-                  <Icon icon={PlusIcon} />
+                  <ExamplePlusIcon />
                   <span>New File</span>
                   <CommandShortcut>⌘N</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={FolderPlusIcon} />
+                  <FolderPlusIcon />
                   <span>New Folder</span>
                   <CommandShortcut>⇧⌘N</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CopyIcon} />
+                  <ExampleCopyIcon />
                   <span>Copy</span>
                   <CommandShortcut>⌘C</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ScissorsIcon} />
+                  <ScissorsIcon />
                   <span>Cut</span>
                   <CommandShortcut>⌘X</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ClipboardPasteIcon} />
+                  <ClipboardPasteIcon />
                   <span>Paste</span>
                   <CommandShortcut>⌘V</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={TrashIcon} />
+                  <TrashIcon />
                   <span>Delete</span>
                   <CommandShortcut>⌫</CommandShortcut>
                 </CommandItem>
@@ -306,20 +305,20 @@ function CommandManyItems() {
               <CommandSeparator />
               <CommandGroup heading="View">
                 <CommandItem>
-                  <Icon icon={LayoutGridIcon} />
+                  <LayoutGridIcon />
                   <span>Grid View</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ListIcon} />
+                  <ExampleListIcon />
                   <span>List View</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ZoomInIcon} />
+                  <ExampleZoomInIcon />
                   <span>Zoom In</span>
                   <CommandShortcut>⌘+</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ZoomOutIcon} />
+                  <ExampleZoomOutIcon />
                   <span>Zoom Out</span>
                   <CommandShortcut>⌘-</CommandShortcut>
                 </CommandItem>
@@ -327,45 +326,45 @@ function CommandManyItems() {
               <CommandSeparator />
               <CommandGroup heading="Account">
                 <CommandItem>
-                  <Icon icon={UserIcon} />
+                  <UserIcon />
                   <span>Profile</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CreditCardIcon} />
+                  <CreditCardIcon />
                   <span>Billing</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={SettingsIcon} />
+                  <ExampleSettingsIcon />
                   <span>Settings</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={BellIcon} />
+                  <ExampleBellIcon2 />
                   <span>Notifications</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={HelpCircleIcon} />
+                  <HelpCircleIcon />
                   <span>Help & Support</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
               <CommandGroup heading="Tools">
                 <CommandItem>
-                  <Icon icon={CalculatorIcon} />
+                  <CalculatorIcon />
                   <span>Calculator</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CalendarIcon} />
+                  <CalendarIcon />
                   <span>Calendar</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={ImageIcon} />
+                  <ExampleImageIcon />
                   <span>Image Editor</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon icon={CodeIcon} />
+                  <CodeIcon />
                   <span>Code Editor</span>
                 </CommandItem>
               </CommandGroup>

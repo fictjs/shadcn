@@ -1,24 +1,23 @@
 import {
-  AlertTriangle as AlertTriangleIcon,
-  ArrowLeft as ArrowLeftIcon,
-  ArrowRight as ArrowRightIcon,
-  AudioLines as AudioLinesIcon,
-  Check as CheckIcon,
-  ChevronDown as ChevronDownIcon,
-  Copy as CopyIcon,
-  FlipHorizontal as FlipHorizontalIcon,
-  FlipVertical as FlipVerticalIcon,
-  Heart as HeartIcon,
-  Minus as MinusIcon,
-  Plus as PlusIcon,
-  RotateCw as RotateCwIcon,
-  Search as SearchIcon,
-  Share as ShareIcon,
-  Trash as TrashIcon,
-  UserRoundX as UserRoundXIcon,
-  VolumeOff as VolumeOffIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  AlertTriangleIcon,
+  ArrowLeftIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CopyIcon,
+  ExampleArrowRightIcon,
+  ExampleAudioLinesIcon,
+  ExamplePlusIcon,
+  ExampleSearchIcon,
+  ExampleShareIcon,
+  ExampleTrashIcon,
+  FlipHorizontalIcon,
+  FlipVerticalIcon,
+  HeartIcon,
+  MinusIcon,
+  RotateCwIcon,
+  UserRoundXIcon,
+  VolumeOffIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -129,7 +128,7 @@ function ButtonGroupWithDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" aria-label="Update options">
-                <Icon icon={ChevronDownIcon} />
+                <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -143,40 +142,40 @@ function ButtonGroupWithDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" aria-label="Follow options">
-                <Icon icon={ChevronDownIcon} />
+                <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="w-50">
               <DropdownMenuGroup>
                 <DropdownMenuItem>
-                  <Icon icon={VolumeOffIcon} />
+                  <VolumeOffIcon />
                   Mute Conversation
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={CheckIcon} />
+                  <CheckIcon />
                   Mark as Read
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={AlertTriangleIcon} />
+                  <AlertTriangleIcon />
                   Report Conversation
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={UserRoundXIcon} />
+                  <UserRoundXIcon />
                   Block User
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={ShareIcon} />
+                  <ExampleShareIcon />
                   Share Conversation
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Icon icon={CopyIcon} />
+                  <CopyIcon />
                   Copy Conversation
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem variant="destructive">
-                  <Icon icon={TrashIcon} />
+                  <ExampleTrashIcon />
                   Delete Conversation
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -213,7 +212,7 @@ function ButtonGroupWithSelect() {
           </Select>
           <Input id="amount" placeholder="Enter amount to send" />
           <Button variant="outline" aria-label="Send amount">
-            <Icon icon={ArrowRightIcon} />
+            <ExampleArrowRightIcon />
           </Button>
         </ButtonGroup>
       </Field>
@@ -227,13 +226,13 @@ function ButtonGroupWithIcons() {
       <div class="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline" aria-label="Flip horizontally">
-            <Icon icon={FlipHorizontalIcon} />
+            <FlipHorizontalIcon />
           </Button>
           <Button variant="outline" aria-label="Flip vertically">
-            <Icon icon={FlipVerticalIcon} />
+            <FlipVerticalIcon />
           </Button>
           <Button variant="outline" aria-label="Rotate clockwise">
-            <Icon icon={RotateCwIcon} />
+            <RotateCwIcon />
           </Button>
         </ButtonGroup>
       </div>
@@ -248,7 +247,7 @@ function ButtonGroupWithInputGroup() {
         <InputGroup>
           <InputGroupInput placeholder="Type to search..." />
           <InputGroupAddon align="inline-start" class="text-muted-foreground">
-            <Icon icon={SearchIcon} />
+            <ExampleSearchIcon />
           </InputGroupAddon>
         </InputGroup>
       </div>
@@ -271,10 +270,10 @@ function ButtonGroupWithFields() {
               </InputGroupAddon>
             </InputGroup>
             <Button variant="outline" size="icon" aria-label="Decrease width">
-              <Icon icon={MinusIcon} />
+              <MinusIcon />
             </Button>
             <Button variant="outline" size="icon" aria-label="Increase width">
-              <Icon icon={PlusIcon} />
+              <ExamplePlusIcon />
             </Button>
           </ButtonGroup>
         </Field>
@@ -288,7 +287,7 @@ function ButtonGroupWithLike() {
     <Example title="With Like">
       <ButtonGroup>
         <Button variant="outline">
-          <Icon icon={HeartIcon} data-icon="inline-start" /> Like
+          <HeartIcon data-icon="inline-start" /> Like
         </Button>
         <Button variant="outline" asChild size="icon" class="w-12">
           <span>1.2K</span>
@@ -326,7 +325,7 @@ function ButtonGroupNested() {
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="icon" aria-label="Add attachment">
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
           </Button>
         </ButtonGroup>
         <ButtonGroup>
@@ -336,7 +335,7 @@ function ButtonGroupNested() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InputGroupButton size="icon-xs" aria-label="Voice mode">
-                    <Icon icon={AudioLinesIcon} />
+                    <ExampleAudioLinesIcon />
                   </InputGroupButton>
                 </TooltipTrigger>
                 <TooltipContent>Voice Mode</TooltipContent>
@@ -354,7 +353,7 @@ function ButtonGroupPagination() {
     <Example title="Pagination">
       <ButtonGroup class="max-sm:*:px-2">
         <Button variant="outline" size="sm">
-          <Icon icon={ArrowLeftIcon} data-icon="inline-start" />
+          <ArrowLeftIcon data-icon="inline-start" />
           <span class="max-sm:sr-only">Previous</span>
         </Button>
         <Button variant="outline" size="sm">
@@ -374,7 +373,7 @@ function ButtonGroupPagination() {
         </Button>
         <Button variant="outline" size="sm">
           <span class="max-sm:sr-only">Next</span>
-          <Icon icon={ArrowRightIcon} data-icon="inline-end" />
+          <ExampleArrowRightIcon data-icon="inline-end" />
         </Button>
       </ButtonGroup>
     </Example>
@@ -404,10 +403,10 @@ function ButtonGroupPaginationSplit() {
         </ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="icon-xs" aria-label="Previous page">
-            <Icon icon={ArrowLeftIcon} />
+            <ArrowLeftIcon />
           </Button>
           <Button variant="outline" size="icon-xs" aria-label="Next page">
-            <Icon icon={ArrowRightIcon} />
+            <ExampleArrowRightIcon />
           </Button>
         </ButtonGroup>
       </ButtonGroup>
@@ -421,15 +420,15 @@ function ButtonGroupNavigation() {
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" aria-label="Back">
-            <Icon icon={ArrowLeftIcon} />
+            <ArrowLeftIcon />
           </Button>
           <Button variant="outline" aria-label="Forward">
-            <Icon icon={ArrowRightIcon} />
+            <ExampleArrowRightIcon />
           </Button>
         </ButtonGroup>
         <ButtonGroup aria-label="Single navigation button">
           <Button variant="outline" size="icon" aria-label="Back">
-            <Icon icon={ArrowLeftIcon} />
+            <ArrowLeftIcon />
           </Button>
         </ButtonGroup>
       </ButtonGroup>
@@ -467,10 +466,10 @@ function ButtonGroupVertical() {
       <div class="flex gap-6">
         <ButtonGroup orientation="vertical" aria-label="Media controls" class="h-fit">
           <Button variant="outline" size="icon" aria-label="Increase volume">
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
           </Button>
           <Button variant="outline" size="icon" aria-label="Decrease volume">
-            <Icon icon={MinusIcon} />
+            <MinusIcon />
           </Button>
         </ButtonGroup>
       </div>
@@ -484,29 +483,29 @@ function ButtonGroupVerticalNested() {
       <ButtonGroup orientation="vertical" aria-label="Design tools palette">
         <ButtonGroup orientation="vertical">
           <Button variant="outline" size="icon" aria-label="Search">
-            <Icon icon={SearchIcon} />
+            <ExampleSearchIcon />
           </Button>
           <Button variant="outline" size="icon" aria-label="Copy">
-            <Icon icon={CopyIcon} />
+            <CopyIcon />
           </Button>
           <Button variant="outline" size="icon" aria-label="Share">
-            <Icon icon={ShareIcon} />
+            <ExampleShareIcon />
           </Button>
         </ButtonGroup>
         <ButtonGroup orientation="vertical">
           <Button variant="outline" size="icon" aria-label="Flip horizontally">
-            <Icon icon={FlipHorizontalIcon} />
+            <FlipHorizontalIcon />
           </Button>
           <Button variant="outline" size="icon" aria-label="Flip vertically">
-            <Icon icon={FlipVerticalIcon} />
+            <FlipVerticalIcon />
           </Button>
           <Button variant="outline" size="icon" aria-label="Rotate clockwise">
-            <Icon icon={RotateCwIcon} />
+            <RotateCwIcon />
           </Button>
         </ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="icon" aria-label="Delete">
-            <Icon icon={TrashIcon} />
+            <ExampleTrashIcon />
           </Button>
         </ButtonGroup>
       </ButtonGroup>

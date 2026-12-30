@@ -1,5 +1,4 @@
-import { Check as CheckIcon, Plus as PlusIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { CheckIcon, ExamplePlusIcon } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import {
   Avatar,
@@ -111,21 +110,21 @@ function AvatarWithBadgeIcon() {
           <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
           </AvatarBadge>
         </Avatar>
         <Avatar>
           <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
           </AvatarBadge>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
           </AvatarBadge>
         </Avatar>
       </div>
@@ -133,19 +132,19 @@ function AvatarWithBadgeIcon() {
         <Avatar size="sm">
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={CheckIcon} />
+            <CheckIcon />
           </AvatarBadge>
         </Avatar>
         <Avatar>
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={CheckIcon} />
+            <CheckIcon />
           </AvatarBadge>
         </Avatar>
         <Avatar size="lg">
           <AvatarFallback>PP</AvatarFallback>
           <AvatarBadge>
-            <Icon icon={CheckIcon} />
+            <CheckIcon />
           </AvatarBadge>
         </Avatar>
       </div>
@@ -271,7 +270,7 @@ function AvatarGroupWithIconCount() {
           <AvatarFallback>ER</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
-          <Icon icon={PlusIcon} />
+          <ExamplePlusIcon />
         </AvatarGroupCount>
       </AvatarGroup>
       <AvatarGroup>
@@ -288,7 +287,7 @@ function AvatarGroupWithIconCount() {
           <AvatarFallback>ER</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
-          <Icon icon={PlusIcon} />
+          <ExamplePlusIcon />
         </AvatarGroupCount>
       </AvatarGroup>
       <AvatarGroup>
@@ -305,7 +304,7 @@ function AvatarGroupWithIconCount() {
           <AvatarFallback>ER</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
-          <Icon icon={PlusIcon} />
+          <ExamplePlusIcon />
         </AvatarGroupCount>
       </AvatarGroup>
     </Example>
@@ -332,7 +331,7 @@ function AvatarInEmpty() {
                 <AvatarFallback>ER</AvatarFallback>
               </Avatar>
               <AvatarGroupCount>
-                <Icon icon={PlusIcon} />
+                <ExamplePlusIcon />
               </AvatarGroupCount>
             </AvatarGroup>
           </EmptyMedia>
@@ -341,7 +340,7 @@ function AvatarInEmpty() {
         </EmptyHeader>
         <EmptyContent>
           <Button>
-            <Icon icon={PlusIcon} />
+            <ExamplePlusIcon />
             Invite Members
           </Button>
         </EmptyContent>

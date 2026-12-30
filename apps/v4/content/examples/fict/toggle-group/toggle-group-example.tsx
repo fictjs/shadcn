@@ -1,15 +1,14 @@
 import {
-  ArrowDown as ArrowDownIcon,
-  ArrowUp as ArrowUpIcon,
-  Bold as BoldIcon,
-  Bookmark as BookmarkIcon,
-  Heart as HeartIcon,
-  Italic as ItalicIcon,
-  Star as StarIcon,
-  TrendingUp as TrendingUpIcon,
-  Underline as UnderlineIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  ArrowUpIcon,
+  BoldIcon,
+  BookmarkIcon,
+  ExampleHeartIcon,
+  ExampleTrendingUpIcon3,
+  ItalicIcon,
+  RegistryArrowDownIcon,
+  StarIcon,
+  UnderlineIcon,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
@@ -51,13 +50,13 @@ function ToggleGroupBasic() {
     <Example title="Basic">
       <ToggleGroup type="multiple" spacing={1}>
         <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Icon icon={BoldIcon} />
+          <BoldIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} />
+          <ItalicIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="underline" aria-label="Toggle underline">
-          <Icon icon={UnderlineIcon} />
+          <UnderlineIcon />
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -84,13 +83,13 @@ function ToggleGroupOutlineWithIcons() {
     <Example title="Outline With Icons">
       <ToggleGroup variant="outline" type="multiple" size="sm">
         <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Icon icon={BoldIcon} />
+          <BoldIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} />
+          <ItalicIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="underline" aria-label="Toggle underline">
-          <Icon icon={UnderlineIcon} />
+          <UnderlineIcon />
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -164,7 +163,7 @@ function ToggleGroupWithIcons() {
           aria-label="Toggle star"
           class="aria-pressed:*:[svg]:stroke-foreground aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground"
         >
-          <Icon icon={StarIcon} data-icon="inline-start" />
+          <StarIcon data-icon="inline-start" />
           Star
         </ToggleGroupItem>
         <ToggleGroupItem
@@ -172,7 +171,7 @@ function ToggleGroupWithIcons() {
           aria-label="Toggle heart"
           class="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
-          <Icon icon={HeartIcon} data-icon="inline-start" />
+          <ExampleHeartIcon data-icon="inline-start" />
           Heart
         </ToggleGroupItem>
         <ToggleGroupItem
@@ -180,7 +179,7 @@ function ToggleGroupWithIcons() {
           aria-label="Toggle bookmark"
           class="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
-          <Icon icon={BookmarkIcon} data-icon="inline-start" />
+          <BookmarkIcon data-icon="inline-start" />
           Bookmark
         </ToggleGroupItem>
       </ToggleGroup>
@@ -235,15 +234,15 @@ function ToggleGroupSort() {
     <Example title="Sort">
       <ToggleGroup class="max-sm:flex-wrap max-sm:*:px-2" type="single" defaultValue="newest" variant="outline" size="sm">
         <ToggleGroupItem value="newest" aria-label="Newest">
-          <Icon icon={ArrowDownIcon} data-icon="inline-start" />
+          <RegistryArrowDownIcon data-icon="inline-start" />
           Newest
         </ToggleGroupItem>
         <ToggleGroupItem value="oldest" aria-label="Oldest">
-          <Icon icon={ArrowUpIcon} data-icon="inline-start" />
+          <ArrowUpIcon data-icon="inline-start" />
           Oldest
         </ToggleGroupItem>
         <ToggleGroupItem value="popular" aria-label="Popular">
-          <Icon icon={TrendingUpIcon} data-icon="inline-start" />
+          <ExampleTrendingUpIcon3 data-icon="inline-start" />
           Popular
         </ToggleGroupItem>
       </ToggleGroup>
@@ -286,13 +285,13 @@ function ToggleGroupVertical() {
     <Example title="Vertical">
       <ToggleGroup type="multiple" orientation="vertical" spacing={2}>
         <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Icon icon={BoldIcon} />
+          <BoldIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} />
+          <ItalicIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="underline" aria-label="Toggle underline">
-          <Icon icon={UnderlineIcon} />
+          <UnderlineIcon />
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -325,13 +324,13 @@ function ToggleGroupVerticalOutlineWithIcons() {
     <Example title="Vertical Outline With Icons">
       <ToggleGroup variant="outline" type="multiple" orientation="vertical" size="sm">
         <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Icon icon={BoldIcon} />
+          <BoldIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Icon icon={ItalicIcon} />
+          <ItalicIcon />
         </ToggleGroupItem>
         <ToggleGroupItem value="underline" aria-label="Toggle underline">
-          <Icon icon={UnderlineIcon} />
+          <UnderlineIcon />
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>

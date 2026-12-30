@@ -1,6 +1,5 @@
+import { ExampleFileIcon2 } from '@/lib/example-icons'
 import { $state } from 'fict'
-import { File as FileIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Field, FieldTitle } from '@/components/ui/field'
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'
@@ -96,7 +95,7 @@ function FileUploadList() {
         {files.map((file) => (
           <Item key={file.id} size="xs" class="px-0">
             <ItemMedia variant="icon">
-              <Icon icon={FileIcon} class="size-5" />
+              <ExampleFileIcon2 class="size-5" />
             </ItemMedia>
             <ItemContent class="inline-block truncate">
               <ItemTitle class="inline">{file.name}</ItemTitle>

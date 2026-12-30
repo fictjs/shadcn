@@ -1,5 +1,9 @@
-import { ChartBar as ChartBarIcon, ChartLine as ChartLineIcon, ChartPie as ChartPieIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import {
+  ChartPieIcon,
+  ExampleChartBarIcon,
+  ExampleChartLineIcon,
+  ExampleChartLineIcon2,
+} from '@/lib/example-icons'
 import { $state } from 'fict'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Button } from '@/components/ui/button'
@@ -86,7 +90,7 @@ function SelectWithIcons() {
             <SelectValue
               placeholder={
                 <>
-                  <Icon icon={ChartLineIcon} />
+                  <ExampleChartLineIcon2 />
                   Chart Type
                 </>
               }
@@ -95,15 +99,15 @@ function SelectWithIcons() {
           <SelectContent>
             <SelectGroup>
               <SelectItem value="line">
-                <Icon icon={ChartLineIcon} />
+                <ExampleChartLineIcon />
                 Line
               </SelectItem>
               <SelectItem value="bar">
-                <Icon icon={ChartBarIcon} />
+                <ExampleChartBarIcon />
                 Bar
               </SelectItem>
               <SelectItem value="pie">
-                <Icon icon={ChartPieIcon} />
+                <ChartPieIcon />
                 Pie
               </SelectItem>
             </SelectGroup>
@@ -114,7 +118,7 @@ function SelectWithIcons() {
             <SelectValue
               placeholder={
                 <>
-                  <Icon icon={ChartLineIcon} />
+                  <ExampleChartLineIcon2 />
                   Chart Type
                 </>
               }
@@ -123,15 +127,15 @@ function SelectWithIcons() {
           <SelectContent>
             <SelectGroup>
               <SelectItem value="line">
-                <Icon icon={ChartLineIcon} />
+                <ExampleChartLineIcon2 />
                 Line
               </SelectItem>
               <SelectItem value="bar">
-                <Icon icon={ChartBarIcon} />
+                <ExampleChartBarIcon />
                 Bar
               </SelectItem>
               <SelectItem value="pie">
-                <Icon icon={ChartPieIcon} />
+                <ChartPieIcon />
                 Pie
               </SelectItem>
             </SelectGroup>

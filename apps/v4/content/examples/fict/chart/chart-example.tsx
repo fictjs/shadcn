@@ -1,6 +1,5 @@
+import { ExampleTrendingUpIcon2 } from '@/lib/example-icons'
 import type { FictNode } from 'fict'
-import { TrendingUp } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartPlot, type ChartConfig } from '@/components/ui/chart'
 import { Example, ExampleWrapper } from '@/components/ui/example'
@@ -39,7 +38,7 @@ function Report(props: { title: string; config: ChartConfig; children: FictNode 
       </CardContent>
       <CardFooter class="flex-col items-start gap-2">
         <div class="flex items-center gap-2 font-medium">
-          Trending up by 5.2% this month <Icon icon={TrendingUp} class="size-4" />
+          Trending up by 5.2% this month <ExampleTrendingUpIcon2 class="size-4" />
         </div>
         <div class="text-muted-foreground">Showing total visitors for the last six months</div>
       </CardFooter>

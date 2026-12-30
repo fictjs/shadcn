@@ -1,6 +1,5 @@
+import { ExampleRefreshCwIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
-import { RefreshCw as RefreshCwIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from '@/components/ui/input-otp'
 
 import { Example, ExampleWrapper } from '@/components/ui/example'
@@ -214,7 +213,7 @@ function InputOTPForm() {
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <FieldLabel for="otp-verification">Verification code</FieldLabel>
                 <Button variant="outline" size="xs">
-                  <Icon icon={RefreshCwIcon} data-icon="inline-start" />
+                  <ExampleRefreshCwIcon data-icon="inline-start" />
                   Resend Code
                 </Button>
               </div>

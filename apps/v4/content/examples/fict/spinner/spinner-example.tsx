@@ -1,5 +1,4 @@
-import { ArrowRight as ArrowRightIcon } from 'lucide'
-import { Icon } from '@/components/ui/icon'
+import { ExampleArrowRightIcon2 } from '@/lib/example-icons'
 import { Example, ExampleWrapper } from '@/components/ui/example'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -123,7 +122,7 @@ function SpinnerInEmpty() {
           </div>
           <Button variant="link" asChild class="text-muted-foreground">
             <a href="#">
-              Learn more <Icon icon={ArrowRightIcon} />
+              Learn more <ExampleArrowRightIcon2 />
             </a>
           </Button>
         </EmptyContent>

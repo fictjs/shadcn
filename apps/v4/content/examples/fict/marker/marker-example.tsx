@@ -1,13 +1,13 @@
 import {
-  Check as CheckIcon,
-  ChevronRight as ChevronRightIcon,
-  CircleUser as CircleUserIcon,
-  Clock as ClockIcon,
-  FileText as FileTextIcon,
-  GitBranch as GitBranchIcon,
-  Search as SearchIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CheckIcon,
+  ChevronRightIcon,
+  CircleUserIcon,
+  ClockIcon,
+  ExampleSearchIcon,
+  FileTextIcon,
+  GitBranchIcon,
+  SearchIcon,
+} from '@/lib/example-icons'
 import { Toaster, toast } from '@/components/ui/sonner'
 
 import { Example, ExampleWrapper } from '@/components/ui/example'
@@ -48,7 +48,7 @@ function MarkerExample() {
       </Marker>
       <Marker>
         <MarkerIcon>
-          <Icon icon={FileTextIcon} />
+          <FileTextIcon />
         </MarkerIcon>
         <MarkerContent>Marker with icon</MarkerContent>
       </Marker>
@@ -70,7 +70,7 @@ function MarkerExample() {
       <Marker asChild>
         <a href="#">
           <MarkerIcon>
-            <Icon icon={GitBranchIcon} />
+            <GitBranchIcon />
           </MarkerIcon>
           <MarkerContent>Marker as a link</MarkerContent>
         </a>
@@ -81,19 +81,19 @@ function MarkerExample() {
           class="transition-colors hover:text-foreground"
         >
           <MarkerIcon>
-            <Icon icon={ClockIcon} />
+            <ClockIcon />
           </MarkerIcon>
           <MarkerContent class="flex-1">
             <div>Marker as a button</div>
           </MarkerContent>
           <MarkerIcon>
-            <Icon icon={ChevronRightIcon} />
+            <ChevronRightIcon />
           </MarkerIcon>
         </button>
       </Marker>
       <Marker>
         <MarkerIcon>
-          <Icon icon={CircleUserIcon} />
+          <CircleUserIcon />
         </MarkerIcon>
         <MarkerContent>Rhea joined the chat</MarkerContent>
       </Marker>
@@ -104,7 +104,7 @@ function MarkerExample() {
       </Marker>
       <Marker class="flex-col">
         <MarkerIcon>
-          <Icon icon={FileTextIcon} />
+          <FileTextIcon />
         </MarkerIcon>
         <MarkerContent>Marker with icon at the top</MarkerContent>
       </Marker>
@@ -117,19 +117,19 @@ function MarkerBorder() {
     <Example title="Border" class="gap-3">
       <Marker variant="border">
         <MarkerIcon>
-          <Icon icon={GitBranchIcon} />
+          <GitBranchIcon />
         </MarkerIcon>
         <MarkerContent>Switched to release-candidate</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <Icon icon={SearchIcon} />
+          <ExampleSearchIcon />
         </MarkerIcon>
         <MarkerContent>Reviewed 8 related files</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <Icon icon={FileTextIcon} />
+          <FileTextIcon />
         </MarkerIcon>
         <MarkerContent>Opened implementation notes</MarkerContent>
       </Marker>
@@ -154,7 +154,7 @@ function MarkerSeparator() {
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
-          <Icon icon={CheckIcon} />
+          <CheckIcon />
         </MarkerIcon>
         <MarkerContent>Conversation compacted</MarkerContent>
       </Marker>
@@ -166,7 +166,7 @@ function MarkerSeparator() {
       <Marker variant="separator">
         <MarkerContent>
           <Button variant="outline">
-            <Icon icon={GitBranchIcon} />
+            <GitBranchIcon />
             Button
           </Button>
         </MarkerContent>
@@ -183,7 +183,7 @@ function MarkerAccordion() {
           <AccordionTrigger>
             <Marker>
               <MarkerIcon>
-                <Icon icon={ClockIcon} />
+                <ClockIcon />
               </MarkerIcon>
               <MarkerContent>Worked for 42s</MarkerContent>
             </Marker>
@@ -207,7 +207,7 @@ function MarkerDrawer() {
         <Marker variant="separator">
           <DrawerTrigger asChild>
             <Button variant="outline">
-              <Icon icon={SearchIcon} data-icon="inline-start" />
+              <SearchIcon data-icon="inline-start" />
               Explored 4 files
             </Button>
           </DrawerTrigger>

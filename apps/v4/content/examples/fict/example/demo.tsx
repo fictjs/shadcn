@@ -1,24 +1,23 @@
-import { $state } from 'fict'
 import {
-  ArrowLeft as ArrowLeftIcon,
-  ArrowRight as ArrowRightIcon,
-  Check as CheckIcon,
-  ChevronDown as ChevronDownIcon,
-  ChevronRight as ChevronRightIcon,
-  ChevronUp as ChevronUpIcon,
-  CircleAlert as CircleAlertIcon,
-  Copy as CopyIcon,
-  Loader2 as Loader2Icon,
-  Minus as MinusIcon,
-  MoreHorizontal as MoreHorizontalIcon,
-  Plus as PlusIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Share as ShareIcon,
-  ShoppingBag as ShoppingBagIcon,
-  Trash as TrashIcon,
-} from 'lucide'
-import { Icon } from '@/components/ui/icon'
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CircleAlertIcon,
+  CopyIcon,
+  ExampleArrowLeftIcon,
+  ExampleArrowRightIcon2,
+  ExamplePlusIcon,
+  ExampleSearchIcon,
+  ExampleShareIcon,
+  ExampleTrashIcon,
+  Loader2Icon,
+  MinusIcon,
+  MoreHorizontalIcon,
+  SettingsIcon,
+  ShoppingBagIcon,
+} from '@/lib/example-icons'
+import { $state } from 'fict'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -106,52 +105,52 @@ export default function Demo() {
             <CardContent>
               <div class="grid grid-cols-4 place-items-center gap-4 lg:grid-cols-8">
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={CopyIcon} />
+                  <CopyIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={CircleAlertIcon} />
+                  <CircleAlertIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={TrashIcon} />
+                  <ExampleTrashIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ShareIcon} />
+                  <ExampleShareIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ShoppingBagIcon} />
+                  <ShoppingBagIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={MoreHorizontalIcon} />
+                  <MoreHorizontalIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={Loader2Icon} />
+                  <Loader2Icon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={PlusIcon} />
+                  <ExamplePlusIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={MinusIcon} />
+                  <MinusIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ArrowLeftIcon} />
+                  <ExampleArrowLeftIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ArrowRightIcon} />
+                  <ExampleArrowRightIcon2 />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={CheckIcon} />
+                  <CheckIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ChevronDownIcon} />
+                  <ChevronDownIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={ChevronRightIcon} />
+                  <ChevronRightIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={SearchIcon} />
+                  <ExampleSearchIcon />
                 </Card>
                 <Card class="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">
-                  <Icon icon={SettingsIcon} />
+                  <SettingsIcon />
                 </Card>
               </div>
             </CardContent>
@@ -196,7 +195,7 @@ export default function Demo() {
                     <InputGroupInput placeholder="Name" />
                     <InputGroupAddon align="inline-end">
                       <InputGroupText>
-                        <Icon icon={SearchIcon} />
+                        <ExampleSearchIcon />
                       </InputGroupText>
                     </InputGroupAddon>
                   </InputGroup>
@@ -246,7 +245,7 @@ export default function Demo() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="icon" aria-label="More actions">
-                        <Icon icon={ChevronUpIcon} />
+                        <ChevronUpIcon />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" side="top" class="w-fit">
