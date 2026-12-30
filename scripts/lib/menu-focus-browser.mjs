@@ -21,6 +21,18 @@ async function navigateImmediately(page, open, expected) {
 }
 
 export async function checkMenuFocus(page, mount) {
+  for (const menu of ['context-menu', 'dropdown-menu']) {
+    await mount(menu + '-rtl')
+    const trigger = page.locator('[data-slot=' + menu + '-trigger]')
+    for (const [lang, dir] of [['ar', 'rtl'], ['en', 'ltr'], ['he', 'rtl']]) {
+      await page.getByLabel('Preview language').selectOption(lang)
+      await expect(trigger).toHaveCSS('direction', dir)
+      await trigger.click({ button: menu === 'context-menu' ? 'right' : 'left' })
+      await expect(page.getByRole('menu')).toHaveCSS('direction', dir)
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('menu')).toBeHidden()
+    }
+  }
   for (const [menu, label, next] of [
     ['dropdown-menu', 'DropdownMenu', 'Billing'],
     ['context-menu', 'ContextMenu', 'Reload'],

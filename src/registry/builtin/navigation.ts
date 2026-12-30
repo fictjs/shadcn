@@ -333,7 +333,7 @@ export function DropdownMenuRadioGroup(props: Parameters<typeof DropdownMenuPrim
 ${menuChoiceGroup('DropdownMenu', 'dropdown-menu')}
 ${menuPortal('DropdownMenu', 'dropdown-menu')}
 
-${slottedControl('DropdownMenuTrigger', 'DropdownMenuPrimitive.Trigger', 'dropdown-menu-trigger')}
+${slottedControl('DropdownMenuTrigger', 'DropdownMenuPrimitive.Trigger', 'dropdown-menu-trigger', 'useMenuDirection')}
 
 function Surface(props: ContentProps) {
   const direction = useMenuDirection()
@@ -462,7 +462,8 @@ export function ContextMenu(props: Parameters<typeof ContextMenuPrimitive.Root>[
 }
 ${menuPortal('ContextMenu', 'context-menu')}
 export function ContextMenuTrigger(props: Parameters<typeof ContextMenuPrimitive.Trigger>[0]) {
-  return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' {...props} />
+  const direction = useMenuDirection()
+  return <ContextMenuPrimitive.Trigger data-slot='context-menu-trigger' dir={direction()} {...props} />
 }
 ${menuChoiceGroup('ContextMenu', 'context-menu')}
 export function ContextMenuRadioGroup(props: Parameters<typeof ContextMenuPrimitive.RadioGroup>[0]) {
