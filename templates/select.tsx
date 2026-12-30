@@ -2,6 +2,7 @@ import { createContext, onDestroy, untrack, useContext, type FictNode, type JSX 
 import { createSignal, isReactive } from 'fict/advanced'
 import { Select as SelectPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
 type SelectProps = Parameters<typeof SelectPrimitive.Root>[0]
@@ -160,7 +161,8 @@ function createViewport() {
 
 const ViewportContext = createContext<ReturnType<typeof createViewport> | null>(null)
 
-type ContentProps = Parameters<typeof SelectPrimitive.Content>[0] & {
+type ContentProps = Omit<Parameters<typeof SelectPrimitive.Content>[0], 'side'> & {
+  side?: SideProp
   container?: Element | DocumentFragment | null
   alignItemWithTrigger?: boolean
   placement?: 'bottom' | 'bottom start' | 'bottom end' | 'top' | 'top start' | 'top end'
@@ -171,8 +173,9 @@ type ContentProps = Parameters<typeof SelectPrimitive.Content>[0] & {
 
 export function SelectPopover(props: ContentProps) {
   const viewport = createViewport()
-  const { class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
-  const layout = () => position ?? ((alignItemWithTrigger ?? !placement) ? 'item-aligned' : 'popper')
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, children, container, placement, offset, crossOffset, position, alignItemWithTrigger, onOpenAutoFocus, ...rest } = props
+  const layout = () => position ?? ((alignItemWithTrigger ?? (!placement && !side)) ? 'item-aligned' : 'popper')
   return (
     <ViewportContext.Provider value={viewport}>
       <SelectPrimitive.Portal container={container}>
@@ -184,7 +187,7 @@ export function SelectPopover(props: ContentProps) {
           )}
           data-align-trigger={layout() === 'item-aligned'}
           position={layout()}
-          side={placement?.startsWith('top') ? 'top' : 'bottom'}
+          side={resolveSide(side, props.dir ?? direction()) ?? (placement?.startsWith('top') ? 'top' : 'bottom')}
           align={placement === 'top' || placement === 'bottom' ? 'center' : placement?.endsWith('end') ? 'end' : 'start'}
           sideOffset={offset ?? 4}
           alignOffset={crossOffset ?? 0}

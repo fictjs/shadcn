@@ -27,7 +27,7 @@ export const navigationComponentRegistry: RegistryEntry[] = [
     type: 'ui-component',
     description: 'Dropdown menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['separator'],
+    registryDependencies: ['separator', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/dropdown-menu.tsx',
@@ -35,6 +35,7 @@ export const navigationComponentRegistry: RegistryEntry[] = [
           context => `import type { FictNode, JSX } from 'fict'
 import { DropdownMenu as DropdownMenuPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export const DropdownMenu = DropdownMenuPrimitive.Root
@@ -56,10 +57,13 @@ export function DropdownMenuTrigger(props: GenericProps) {
   return <DropdownMenuPrimitive.Trigger {...props} />
 }
 
-export function DropdownMenuContent(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
+export function DropdownMenuContent(props: GenericProps & { side?: SideProp }) {
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <DropdownMenuPrimitive.Content
+      data-slot='dropdown-menu-content'
+      side={resolveSide(side, direction())}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
       {...rest}
     />
@@ -154,13 +158,14 @@ export function DropdownMenuSubContent(props: GenericProps) {
     type: 'ui-component',
     description: 'Context menu wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: ['separator'],
+    registryDependencies: ['separator', 'direction'],
     files: [
       {
         path: '{{componentsDir}}/context-menu.tsx',
         content: context => `import type { FictNode, JSX } from 'fict'
 import { ContextMenu as ContextMenuPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export const ContextMenu = ContextMenuPrimitive.Root
@@ -178,10 +183,13 @@ type GenericProps = {
   [key: string]: unknown
 }
 
-export function ContextMenuContent(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
+export function ContextMenuContent(props: GenericProps & { side?: SideProp }) {
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <ContextMenuPrimitive.Content
+      data-slot='context-menu-content'
+      side={resolveSide(side, direction())}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
       {...rest}
     />
@@ -276,13 +284,14 @@ export function ContextMenuSubContent(props: GenericProps) {
     type: 'ui-component',
     description: 'Menubar wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/menubar.tsx',
         content: context => `import type { FictNode } from 'fict'
 import { Menubar as MenubarPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export const Menubar = MenubarPrimitive.Root
@@ -311,10 +320,13 @@ export function MenubarTrigger(props: GenericProps) {
   )
 }
 
-export function MenubarContent(props: GenericProps) {
-  const { class: classProp, className = classProp, ...rest } = props
+export function MenubarContent(props: GenericProps & { side?: SideProp }) {
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, ...rest } = props
   return (
     <MenubarPrimitive.Content
+      data-slot='menubar-content'
+      side={resolveSide(side, direction())}
       class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
       {...rest}
     />

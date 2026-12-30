@@ -1,3 +1,4 @@
+import { checkLogicalSides } from './logical-sides-browser.mjs'
 import { checkGalleryDrawer } from './gallery-drawer-browser.mjs'
 import { checkGalleryChart } from './gallery-chart-browser.mjs'
 import { checkGalleryCode } from './gallery-code-browser.mjs'
@@ -157,6 +158,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkLogicalSides(page, mount, 'registry-logical-sides')
     await checkGalleryDrawer(page, mount)
     await checkGalleryChart(page, mount)
     await checkGalleryCode(page, mount)

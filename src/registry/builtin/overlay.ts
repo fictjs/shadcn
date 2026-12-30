@@ -191,12 +191,13 @@ export function AlertDialogCancel(props: GenericProps) {
     type: 'ui-component',
     description: 'Popover primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/popover.tsx',
         content: context => `import { Popover as PopoverPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export const Popover = PopoverPrimitive.Root
@@ -205,12 +206,15 @@ export const PopoverPortal = PopoverPrimitive.Portal
 export const PopoverTrigger = PopoverPrimitive.Trigger
 export const PopoverClose = PopoverPrimitive.Close
 
-type PopoverContentProps = Parameters<typeof PopoverPrimitive.Content>[0]
+type PopoverContentProps = Omit<Parameters<typeof PopoverPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
 export function PopoverContent(props: PopoverContentProps) {
-  const { class: classProp, className = classProp, sideOffset = 4, ...rest } = props
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, sideOffset = 4, ...rest } = props
   return (
     <PopoverPrimitive.Content
+      data-slot='popover-content'
+      side={resolveSide(side, direction())}
       sideOffset={sideOffset}
       class={cn('z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', className)}
       {...rest}
@@ -238,6 +242,7 @@ export function PopoverDescription(props: PopoverContentProps) {
   },
   componentSource('tooltip', 'Tooltip primitive wrappers', tooltipSource, {
     dependencies: ['@fictjs/radix-ui'],
+    registryDependencies: ['direction'],
   }),
   {
     name: 'hover-card',
@@ -245,12 +250,13 @@ export function PopoverDescription(props: PopoverContentProps) {
     type: 'ui-component',
     description: 'Hover card primitive wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['direction'],
     files: [
       {
         path: '{{componentsDir}}/hover-card.tsx',
         content: context => `import { HoverCard as HoverCardPrimitive } from '@fictjs/radix-ui'
 
+import { resolveSide, useDirection, type SideProp } from '${context.uiImport('direction')}'
 import { cn } from '${context.imports.cn}'
 
 export const HoverCard = HoverCardPrimitive.Root
@@ -258,12 +264,15 @@ export const HoverCardTrigger = HoverCardPrimitive.Trigger
 export const HoverCardTriggerEl = HoverCardTrigger
 export const HoverCardPortal = HoverCardPrimitive.Portal
 
-type HoverCardContentProps = Parameters<typeof HoverCardPrimitive.Content>[0]
+type HoverCardContentProps = Omit<Parameters<typeof HoverCardPrimitive.Content>[0], 'side'> & { side?: SideProp }
 
 export function HoverCardContent(props: HoverCardContentProps) {
-  const { class: classProp, className = classProp, align = 'center', sideOffset = 4, ...rest } = props
+  const direction = useDirection()
+  const { side, class: classProp, className = classProp, align = 'center', sideOffset = 4, ...rest } = props
   return (
     <HoverCardPrimitive.Content
+      data-slot='hover-card-content'
+      side={resolveSide(side, direction())}
       align={align}
       sideOffset={sideOffset}
       class={cn('z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none', className)}

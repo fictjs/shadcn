@@ -4,6 +4,7 @@ import { useId } from '@fictjs/id'
 import { createCombobox, type ComboboxOptions } from '@fictjs/shadcn-primitives/combobox'
 
 import { renderElement, type RenderProps } from '@fictjs/shadcn-primitives/render-element'
+import { resolveSide, useDirection, type SideProp } from '@/components/ui/direction'
 import { cn } from '@/lib/cn'
 
 type DivProps = JSX.IntrinsicElements['div']
@@ -285,7 +286,7 @@ export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & Col
 type ContentProps = DivProps & {
   forceMount?: boolean
   anchor?: ReturnType<typeof useComboboxAnchor> | HTMLElement | null
-  side?: Side
+  side?: SideProp
   align?: 'start' | 'end' | 'center'
   sideOffset?: number
   alignOffset?: number
@@ -295,9 +296,9 @@ type ContentProps = DivProps & {
   avoidCollisions?: boolean
 }
 
-function placementFor(props: ContentProps): Placement {
+function placementFor(props: ContentProps, direction: 'ltr' | 'rtl'): Placement {
   const [base, edge] = props.placement?.split(' ') ?? []
-  const side = props.side ?? base ?? 'bottom'
+  const side = resolveSide(props.side, direction) ?? base ?? 'bottom'
   const align = props.align ?? edge ?? (props.placement ? 'center' : 'start')
   return (align === 'center' ? side : side + '-' + align) as Placement
 }
@@ -308,8 +309,9 @@ export function ComboboxContent(props: ContentProps) {
     class: classProp, className = classProp, children, forceMount, anchor, side, align, sideOffset, alignOffset,
     placement, offset: distance, crossOffset, avoidCollisions, ref, ...rest
   } = props
+  const direction = useDirection()
   const floating = useFloating({
-    placement: () => placementFor(props),
+    placement: () => placementFor(props, direction()),
     open: () => model.open(),
     transform: false,
     whileElementsMounted: autoUpdate,

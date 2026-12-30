@@ -12,6 +12,17 @@ export function useLocale() {
 
 export const useDirection = Direction.useDirection
 
+export type PhysicalSide = 'top' | 'right' | 'bottom' | 'left'
+export type OverlaySide = PhysicalSide | 'inline-start' | 'inline-end'
+export type SideProp = OverlaySide | (() => OverlaySide | undefined)
+
+export function resolveSide(side: SideProp | undefined, dir: TextDirection): PhysicalSide | undefined {
+  const value = typeof side === 'function' ? side() : side
+  if (value === 'inline-start') return dir === 'rtl' ? 'right' : 'left'
+  if (value === 'inline-end') return dir === 'rtl' ? 'left' : 'right'
+  return value
+}
+
 function localeDirection(locale: string): TextDirection {
   const script = new Intl.Locale(locale).maximize().script
   return script && /^(Arab|Hebr|Syrc|Thaa|Nkoo|Adlm|Rohg|Samr|Mand|Yezi)$/.test(script) ? 'rtl' : 'ltr'

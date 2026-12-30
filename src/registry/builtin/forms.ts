@@ -143,10 +143,11 @@ export function Switch(props: SwitchProps) {
   },
   componentSource('select', 'Searchable select menus with bounded scrolling and accessible options', selectSource, {
     dependencies: ['@fictjs/radix-ui'],
+    registryDependencies: ['direction'],
   }),
   componentSource('combobox', 'Filterable combobox with controlled value and open state', comboboxSource, {
     dependencies: ['@fictjs/id', '@fictjs/floating-ui-dom'],
-    registryDependencies: ['render-element'],
+    registryDependencies: ['render-element', 'direction'],
     files: [sourceFile('{{libDir}}/primitives/combobox.ts', comboboxPrimitive)],
   }),
   {
