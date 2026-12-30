@@ -8,6 +8,13 @@ export async function checkStackTrace(page, mount) {
   await expect(page.getByText("The invalid date reaches formatDate in src/dates.ts.", { exact: true })).toBeVisible()
   await expect(page.getByText('3 frames')).toBeVisible()
   await expect(page.getByText(/table.tsx:21:9/)).toBeVisible()
+  const internal = page.getByRole('button', { name: '1 framework frame' })
+  await expect(page.getByText(/Date.toISOString/)).toBeHidden()
+  await internal.press('Enter')
+  await expect(page.getByText(/Date.toISOString/)).toBeVisible()
   await page.getByRole('button', { name: /RangeError/ }).click()
   await expect(page.getByText(/table.tsx:21:9/)).toBeHidden()
+  await mount('stack-trace-frames')
+  await internal.click()
+  await expect(page.getByText('Date.toISOString (native)')).toBeVisible()
 }
