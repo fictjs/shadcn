@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { env, execPath, stdout } from 'node:process'
+import { checkMcpConsumer } from './lib/mcp-consumer.mjs'
 
 // Stay outside every workspace node_modules. Hoisted devDependencies can hide
 // missing runtime dependencies and declarations from the generated TSX.
@@ -17,7 +18,8 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const write = (name, source) => writeFileSync(path.join(cwd, name), source)
 const run = (...args) => execFileSync(execPath, args, options)
 const install = (...args) => execFileSync('npm', ['install', '--ignore-scripts', ...args], options)
-const cli = (...args) => run('node_modules/@fictjs/shadcn/dist/bin/fictcn.js', ...args)
+const cliPath = 'node_modules/@fictjs/shadcn/dist/bin/fictcn.js'
+const cli = (...args) => run(cliPath, ...args)
 const tsc = (...args) => run('node_modules/typescript/bin/tsc', '--strict', '--skipLibCheck', 'false', '--noEmit', '--types', 'node', ...args)
 const pin = name => name + '@' + read(path.join(root, 'node_modules', name, 'package.json')).version
 
@@ -47,6 +49,8 @@ try {
   install(pack(root), ...['fict', '@fictjs/runtime', 'typescript', '@types/node'].map(pin))
   assert.ok(existsSync(path.join(cwd, 'node_modules/.bin/fictcn')))
   cli('init')
+  const fixture = read(path.join(root, 'test/fixtures/react-registry.json'))
+  await checkMcpConsumer(cwd, cliPath, fixture.mcpTools)
   cli('add', 'card', 'aria-selection-demo', 'overlay-branches-demo', 'button-group-example', 'select-example', 'chart-example', 'use-chat-demo', 'tool-demo')
   cli('doctor')
   cli('diff')
@@ -79,7 +83,7 @@ try {
     return Object.keys(pkg.exports).map(key => name + key.slice(1))
   })
   const modules = entries.filter(name => !/\.(css|json)$/.test(name))
-  const reference = read(path.join(root, 'test/fixtures/react-registry.json')).packageExports
+  const reference = fixture.packageExports
   const contracts = Object.fromEntries(Object.entries(reference).map(([name, contract]) => [
     name.startsWith('@shadcn/react/')
       ? name.replace('@shadcn/react/', '@fictjs/shadcn-primitives/') : '@fictjs/' + name, contract,

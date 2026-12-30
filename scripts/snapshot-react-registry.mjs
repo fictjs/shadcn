@@ -7,7 +7,7 @@ import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
 import { referenceProps } from './lib/registry-props.mjs'
-import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
+import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols, registryTools } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const root = path.resolve(argv[2])
@@ -152,8 +152,10 @@ const packageExports = {
   '@shadcn/react/message-scroller': packageModule(['react/src/message-scroller/index'], 'MessageScroller'),
   '@shadcn/react/questionnaire': packageModule(['react/src/questionnaire/index'], 'Questionnaire'),
 }
+const mcp = path.join(root, 'packages/shadcn/src/mcp/index.ts')
 const snapshot = {
   charts,
+  mcpTools: registryTools(mcp, readFileSync(mcp, 'utf8')),
   packageExports,
   revision,
   bases,

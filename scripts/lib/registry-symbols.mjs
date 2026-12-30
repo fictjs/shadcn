@@ -107,3 +107,27 @@ export function compoundMembers(file, code, name) {
   }
   throw new Error(`Missing compound export ${name} in ${file}.`)
 }
+
+// Read the shape recorded in each upstream server.registerTool call. Stop on
+// computed schemas so a future refactor cannot silently erase the contract.
+export function registryTools(file, code) {
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
+  const tools = new Map()
+  function visit(node) {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) &&
+        node.expression.name.text === 'registerTool') {
+      const [name, options] = node.arguments
+      const schema = options?.properties?.find(field => field.name?.text === 'inputSchema')?.initializer
+      const shape = schema?.arguments?.[0]
+      if (!name || !ts.isStringLiteral(name) || !shape || !ts.isObjectLiteralExpression(shape) ||
+          shape.properties.some(field => !field.name?.text) || tools.has(name.text)) {
+        throw new Error('Resolve the MCP tool and input keys in ' + file + ' before updating the reference.')
+      }
+      tools.set(name.text, shape.properties.map(field => field.name.text).sort())
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  if (!tools.size) throw new Error('Missing MCP tools in ' + file)
+  return Object.fromEntries(tools)
+}

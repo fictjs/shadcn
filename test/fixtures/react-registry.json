@@ -71,6 +71,33 @@
     "chart-tooltip-label-formatter",
     "chart-tooltip-label-none"
   ],
+  "mcpTools": {
+    "get_project_registries": [],
+    "list_items_in_registries": [
+      "limit",
+      "offset",
+      "registries",
+      "types"
+    ],
+    "search_items_in_registries": [
+      "limit",
+      "offset",
+      "query",
+      "registries",
+      "types"
+    ],
+    "view_items_in_registries": [
+      "items"
+    ],
+    "get_item_examples_from_registries": [
+      "query",
+      "registries"
+    ],
+    "get_add_command_for_items": [
+      "items"
+    ],
+    "get_audit_checklist": []
+  },
   "packageExports": {
     "shadcn": {
       "values": [

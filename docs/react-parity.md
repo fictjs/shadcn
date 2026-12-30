@@ -15,6 +15,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 | 63 galleries | 477 named cases, 315 gallery icon mappings and 649 documentation icon uses |
 | 5 featured applications | Authentication, Dashboard, Playground, RTL and Tasks, including 16 RTL demonstrations |
 | 3 legacy themes and 24 v4 palettes | Registry names and color data, including light and dark modes |
+| 7 MCP tools | The packed CLI completes an editor handshake over stdio, exposes the 13 expected input keys across the tools and handles a request to each |
 | 9 JavaScript entry points | 111 public values, 26 type exports and 22 parts of compound components |
 
 The [Fict index](../apps/v4/public/r/index.json) includes additional Fict-specific items. The counts in [the inventory](../README.md#built-in-registry) cover that whole catalog. An installed example can bring in several other entries. The website's featured example pages also reuse installable blocks.
