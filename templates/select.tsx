@@ -8,11 +8,11 @@ import { cn } from '@/lib/cn'
 
 type RootProps = Parameters<typeof SelectPrimitive.Root>[0]
 type ItemData = { value: string | null; label: FictNode }
-type SelectProps = RootProps & { multiple?: false; items?: readonly ItemData[] }
+type DisplayProps = { items?: readonly ItemData[]; placeholder?: FictNode | (() => FictNode) }
+type SelectProps = RootProps & DisplayProps & { multiple?: false }
 type Values = readonly string[] | (() => readonly string[] | undefined)
-type MultipleProps = Omit<RootProps, 'value' | 'defaultValue' | 'onValueChange'> & {
+type MultipleProps = Omit<RootProps, 'value' | 'defaultValue' | 'onValueChange'> & DisplayProps & {
   multiple: true
-  items?: readonly ItemData[]
   value?: Values
   defaultValue?: Values
   onValueChange?: (values: string[]) => void
@@ -63,7 +63,7 @@ export function Select(props: SelectProps | MultipleProps) {
 }
 
 function SingleSelect(props: SelectProps) {
-  const { onValueChange, multiple, items, ...rest } = props
+  const { onValueChange, multiple, items, placeholder, ...rest } = props
   const initial = untrack(() => typeof props.defaultValue === 'function' ? props.defaultValue() : props.defaultValue)
   const local = createSignal(initial)
   const current = () => (typeof props.value === 'function' ? props.value() : props.value) ?? local()
@@ -71,7 +71,7 @@ function SingleSelect(props: SelectProps) {
     label(placeholder) {
       const value = current()
       return value ? items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
-        : placeholder ?? items?.find(item => item.value === null)?.label
+        : placeholder ?? read(props.placeholder) ?? items?.find(item => item.value === null)?.label
     },
     empty: () => !current(),
     required: () => !!(typeof props.required === 'function' ? props.required() : props.required),
@@ -125,7 +125,7 @@ function createMultiple(props: MultipleProps) {
     required: () => !!read(props.required),
     label(placeholder) {
       const entries = values()
-      if (!entries.length) return placeholder
+      if (!entries.length) return placeholder ?? read(props.placeholder) ?? props.items?.find(item => item.value === null)?.label
       return entries.flatMap((value, index) => {
         const label = props.items?.find(item => item.value === value)?.label ?? itemLabel(props.children, value)
         return index ? [', ', label ?? value] : [label ?? value]
@@ -143,7 +143,7 @@ function markSelected(node: HTMLOptionElement | null) {
 
 function MultipleSelect(props: MultipleProps) {
   const model = untrack(() => createMultiple(props))
-  const { multiple, value, defaultValue, onValueChange, name, required, form, items, children, ...rest } = props
+  const { multiple, value, defaultValue, onValueChange, name, required, form, items, placeholder, children, ...rest } = props
   onDestroy(() => model.bind(null))
   return (
     <DisplayContext.Provider value={model.display}>

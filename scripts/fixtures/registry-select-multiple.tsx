@@ -12,8 +12,8 @@ export default function MultipleExample() {
   let changes = $state(0)
   return (
     <form id="filters" aria-label="Filters" onChange={() => { changes++ }}>
-      <Select name="colors" multiple items={colors} required defaultValue={['red', 'red']}>
-        <SelectTrigger aria-label="Colors"><SelectValue placeholder="None" /></SelectTrigger>
+      <Select name="colors" multiple placeholder="None" items={colors} required defaultValue={['red', 'red']}>
+        <SelectTrigger aria-label="Colors"><SelectValue /></SelectTrigger>
         <SelectContent>
           {colors.map(color => (
             <SelectItem key={color.value} class="color-option" value={color.value} disabled={color.value === 'green'}>{color.label}</SelectItem>

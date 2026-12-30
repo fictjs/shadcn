@@ -2,7 +2,9 @@ import { expect } from '@playwright/test'
 
 export async function checkSelect(page, mount, example) {
   await mount(example)
-  const trigger = page.locator('[data-slot="select-trigger"]')
+  const trigger = page.getByRole('combobox', { name: 'City', exact: true })
+  await expect(page.getByRole('combobox', { name: 'Province' })).toHaveText('Pick a province')
+  await expect(page.getByRole('combobox', { name: 'Region' })).toHaveText('Any region')
   const input = page.getByPlaceholder('Find a city')
   const list = page.locator('[data-slot="select-list"]')
   const down = page.getByRole('button', { name: 'Scroll down' })
@@ -41,4 +43,7 @@ export async function checkSelect(page, mount, example) {
   await input.press('Escape')
   await expect(input).toHaveCount(0)
   await expect(trigger).toBeFocused()
+  await page.getByRole('button', { name: 'Reset' }).click()
+  await expect.poll(value).toBe('london')
+  await expect(trigger).toContainText('London')
 }

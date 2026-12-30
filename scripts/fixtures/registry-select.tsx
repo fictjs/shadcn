@@ -21,6 +21,13 @@ export default function SelectTest() {
           <SelectScrollDownButton />
         </SelectPopover>
       </Select>
+      <button type="reset">Reset</button>
+      <Select placeholder="Pick a province">
+        <SelectTrigger aria-label="Province"><SelectValue /></SelectTrigger>
+      </Select>
+      <Select placeholder="Pick a region">
+        <SelectTrigger aria-label="Region"><SelectValue placeholder="Any region" /></SelectTrigger>
+      </Select>
     </form>
   )
 }
