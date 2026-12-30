@@ -6,13 +6,16 @@ export async function checkChartBlocks(page, mount, example) {
   await expect(plot('area').locator('linearGradient')).toHaveCount(2)
   const area = plot('area').locator('[data-chart-point]')
   const period = page.getByLabel('Period', { exact: true })
-  await expect(period).toHaveValue('90d')
+  await expect(period).toHaveText('Last 3 months')
   for (const [range, count, first] of [
-    ['90d', 91, 'Apr 1, Mobile 150, Desktop 222'],
-    ['30d', 31, 'May 31, Mobile 230, Desktop 178'],
-    ['7d', 8, 'Jun 23, Mobile 530, Desktop 480'],
+    ['Last 3 months', 91, 'Apr 1, Mobile 150, Desktop 222'],
+    ['Last 30 days', 31, 'May 31, Mobile 230, Desktop 178'],
+    ['Last 7 days', 8, 'Jun 23, Mobile 530, Desktop 480'],
   ]) {
-    await period.selectOption(range)
+    await period.click()
+    await page.getByRole('option', { name: range }).click()
+    await expect(period).toHaveText(range)
+    await expect(period).toBeFocused()
     await expect(area).toHaveCount(count)
     await expect(area.first()).toHaveAccessibleName(first)
     await expect(area.last()).toHaveAccessibleName('Jun 30, Mobile 400, Desktop 446')
@@ -53,12 +56,22 @@ export async function checkChartBlocks(page, mount, example) {
   }
   const picker = page.getByLabel('Month', { exact: true })
   const pie = plot('pie').first()
-  await expect(picker.locator('option')).toHaveText(['January', 'February', 'March', 'April', 'May'])
-  await picker.selectOption('march')
+  await expect(picker).toContainText('January')
+  await picker.click()
+  const months = page.getByRole('option')
+  await expect(months).toHaveText(['January', 'February', 'March', 'April', 'May'])
+  const march = page.getByRole('option', { name: 'March' })
+  await expect(march.locator('span[style]')).toHaveCount(1)
+  await march.click()
+  await expect(picker).toContainText('March')
+  await expect(picker.locator('span[style]')).toHaveCSS('background-color', await pie.locator('[data-chart-point="2"] path').first().evaluate(node => getComputedStyle(node).fill))
   await expect(pie).toContainText('237')
   await expect(pie).toContainText('Visitors')
   await pie.locator('[data-chart-point="1"]').press('Enter')
-  await expect(picker).toHaveValue('february')
+  await expect(picker).toContainText('February')
+  await picker.click()
+  await expect(page.getByRole('option', { name: 'February' })).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('Escape')
   await expect(pie).toContainText('305')
   await expect(plot('pie').nth(1).locator('path[data-series]')).toHaveCount(10)
   await expect(plot('pie').nth(1).locator('[data-chart-point]').first()).toHaveAccessibleName('January, Mobile 80, Desktop 186')

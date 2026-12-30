@@ -54,15 +54,34 @@ const tooltips: Record<string, string> = {
   'label-none': 'hideIndicator hideLabel',
 }
 
+export function chartHasSelect(name: string) {
+  return name === 'chart-pie-interactive' || name === 'chart-area-interactive'
+}
+
 function controls(kind: string) {
   if (kind === 'pie') return {
     state: `  const selected = createSignal(0)
+  const month = () => data[selected()].label.toLowerCase()
   const selectSlice = (datum: ChartDatum) => selected(datum.index)
+  function selectMonth(month: string) {
+    const index = data.findIndex(row => row.label.toLowerCase() === month)
+    if (index >= 0) selected(index)
+  }
 `,
     input: `
-        <select aria-label="Month" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={data[selected()].label.toLowerCase()} onChange={(event: Event) => selected((event.currentTarget as HTMLSelectElement).selectedIndex)}>
-          {data.map(row => <option key={row.label} value={row.label.toLowerCase()}>{row.label}</option>)}
-        </select>`,
+        <Select value={month} onValueChange={selectMonth}>
+          <SelectTrigger aria-label="Month" class="mt-2 w-36 rounded-lg"><SelectValue /></SelectTrigger>
+          <SelectContent align="end" class="rounded-xl">
+            {data.map(row => (
+              <SelectItem key={row.label} value={row.label.toLowerCase()} textValue={row.label}>
+                <span class="flex items-center gap-2">
+                  <span aria-hidden="true" class="size-3 rounded-xs" style={{ backgroundColor: row.fill }} />
+                  {row.label}
+                </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>`,
   }
   if (kind === 'area') return {
     state: `  const range = createSignal('90d')
@@ -70,11 +89,14 @@ function controls(kind: string) {
   const visible = () => data.slice(-(Number.parseInt(range(), 10) + 1))
 `,
     input: `
-        <select aria-label="Period" class="mt-2 rounded-md border bg-background px-3 py-2 text-sm" value={range()} onChange={(event: Event) => range((event.currentTarget as HTMLSelectElement).value)}>
-          <option value="90d">Last 3 months</option>
-          <option value="30d">Last 30 days</option>
-          <option value="7d">Last 7 days</option>
-        </select>`,
+        <Select value={range} onValueChange={value => range(value)}>
+          <SelectTrigger aria-label="Period" class="mt-2 w-40 rounded-lg"><SelectValue /></SelectTrigger>
+          <SelectContent align="end" class="rounded-xl">
+            <SelectItem value="90d">Last 3 months</SelectItem>
+            <SelectItem value="30d">Last 30 days</SelectItem>
+            <SelectItem value="7d">Last 7 days</SelectItem>
+          </SelectContent>
+        </Select>`,
   }
   return {
     state: `  const metric = createSignal<'desktop' | 'mobile'>('desktop')
@@ -177,7 +199,8 @@ const formatDate = (date: unknown) => fullDate.format(new Date(String(date)))`)
         <div class="text-muted-foreground">${footer}</div>
       </CardFooter>` : ''
   return `${interactive ? "import { createSignal } from 'fict/advanced'\n" : ''}import { Card, CardContent, CardDescription, ${footer ? 'CardFooter, ' : ''}CardHeader, CardTitle } from '${context.uiImport('card')}'
-import { ${imports.join(', ')} } from '${context.uiImport('chart')}'${icons.length ? `
+import { ${imports.join(', ')} } from '${context.uiImport('chart')}'${chartHasSelect(name) ? `
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '${context.uiImport('select')}'` : ''}${icons.length ? `
 import { ${icons.join(', ')} } from '${context.aliasFor(context.config.libDir + '/example-icons')}'` : ''}
 
 const data = ${data}

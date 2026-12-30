@@ -14,7 +14,13 @@ describe('chart block recipes', () => {
     const icons = Object.values(card.config).flatMap(series => 'icon' in series ? [series.icon] : [])
     expect(content.includes('<CardFooter')).toBe('footer' in card)
     if ('footer' in card) expect(content).toContain(card.footer)
-    expect(entry.registryDependencies).toEqual(icons.length || 'footer' in card ? ['card', 'chart', 'example-icons'] : ['card', 'chart'])
+    const selector = ['chart-area-interactive', 'chart-pie-interactive'].includes(name)
+    expect(entry.registryDependencies).toEqual([
+      'card', 'chart',
+      ...(selector ? ['select'] : []),
+      ...(icons.length || 'footer' in card ? ['example-icons'] : []),
+    ])
+    expect(content.includes('<SelectTrigger')).toBe(selector)
     for (const icon of icons) expect(content).toContain(`<${icon}Icon `)
     expect(content.includes('<ChartLegend')).toBe('legend' in card)
     for (const key of card.series) expect(content).toContain(`${key}: { label:`)
