@@ -1,5 +1,7 @@
 import fs from 'node:fs'
+import { missingUsageDependencies } from '../../../scripts/lib/fict-example-source.mjs'
 import path from 'node:path'
+import { stdout } from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -32,6 +34,8 @@ const components = registryIndex
     return { ...entry, payload }
   })
   .sort((left, right) => left.name.localeCompare(right.name))
+
+const entries = new Map(components.map(({ name, payload }) => [name, payload]))
 
 // Some guides (such as Typography) have examples but no installable component.
 // Only update the pages owned by the component registry.
@@ -67,6 +71,14 @@ for (const entry of components) {
     : entry.name === 'markdown'
       ? '\n\nUse `<Markdown typeset value={text} />` with the [Typeset stylesheet](/docs/typeset) for long-form reading and scrollable tables.'
       : ''
+  const extra = missingUsageDependencies(usage, entries, [entry.name])
+  const commands = [
+    extra.registryDependencies.length && 'fictcn add ' + extra.registryDependencies.join(' '),
+    extra.dependencies.length && 'npm install ' + extra.dependencies.join(' '),
+  ].filter(Boolean)
+  const usageSetup = commands.length
+    ? '\n\nTo run the Usage example, also install its supporting files.\n\n```bash\n' + commands.join('\n') + '\n```'
+    : ''
   const installation = `## Installation
 
 <CodeTabs>
@@ -97,7 +109,7 @@ ${files}
 </Steps>
 
 </TabsContent>
-</CodeTabs>${hint}
+</CodeTabs>${hint}${usageSetup}
 
 `
   if (!entry.payload.files.some(file => file.path.startsWith('src/components/ui/'))) {
@@ -140,7 +152,7 @@ fs.writeFileSync(
   'utf8',
 )
 
-console.log(`Generated ${components.length} Fict component documentation pages`)
+stdout.write(`Generated ${components.length} Fict component documentation pages\n`)
 
 function humanize(value) {
   const normalized = value.replace(/[-_]+/g, ' ').trim()

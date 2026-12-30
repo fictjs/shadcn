@@ -11,6 +11,7 @@ import {
   extractFictRegistryDependencies,
   extractFictRegistryExports,
   loadFictExampleSource,
+  missingUsageDependencies,
   validateFictExampleSource,
   validateFictRegistryImports,
 } from '../scripts/lib/fict-example-source.mjs'
@@ -35,6 +36,29 @@ function expectCuratedFamily(family: string) {
 }
 
 describe('Fict website example sources', () => {
+  it('separates extra Usage imports from transitive component and package dependencies', () => {
+    const entries = new Map([
+      ['table', { registryDependencies: ['button'], dependencies: ['@tanstack/table-core@9.0.0'] }],
+      ['button', { dependencies: ['@fictjs/id'] }],
+      ['use-chat', { dependencies: ['ai@7.1.22'] }],
+    ])
+    const usage = `
+      import { useId } from '@fictjs/id'
+      import { createChat } from '@shadcn/helpers/ai-sdk'
+      import { createColumnHelper } from '@tanstack/table-core'
+      import { AbstractChat } from 'ai/ui'
+      import { Button } from '@/components/ui/button'
+      import { useChat } from '@/lib/hooks/use-chat'
+    `
+    expect(missingUsageDependencies(usage, entries, ['table'])).toEqual({
+      registryDependencies: ['use-chat'], dependencies: ['@shadcn/helpers@0.3.0'],
+    })
+    expect(missingUsageDependencies(usage, entries, ['table', 'use-chat'], ['@shadcn/helpers@0.3.0'])).toEqual({
+      registryDependencies: [], dependencies: [],
+    })
+    expect(() => missingUsageDependencies(usage, entries, ['unknown'])).toThrow('unknown')
+  })
+
   it('loads a curated Fict source with a stable trailing newline', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fict-example-source-'))
     const componentRoot = path.join(root, 'button')

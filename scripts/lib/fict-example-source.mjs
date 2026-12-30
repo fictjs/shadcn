@@ -62,6 +62,30 @@ export function extractFictRegistryDependencies(content) {
   return [...dependencies].sort()
 }
 
+// Check what a reader gets from these commands alone. The full gallery
+// installs every component together and could otherwise mask missing imports.
+export function missingUsageDependencies(content, entries, installed, packages = []) {
+  const available = new Set()
+  function packageName(spec) {
+    const version = spec.lastIndexOf('@')
+    return version > 0 ? spec.slice(0, version) : spec
+  }
+  const modules = new Set(packages.map(packageName))
+  function collect(name) {
+    if (available.has(name)) return
+    const item = entries.get(name)
+    if (!item) throw new Error('Unknown Usage dependency: ' + name)
+    available.add(name)
+    for (const dependency of item.registryDependencies ?? []) collect(dependency)
+    for (const spec of item.dependencies ?? []) modules.add(packageName(spec))
+  }
+  installed.forEach(collect)
+  const registryDependencies = extractFictRegistryDependencies(content).filter(name => !available.has(name))
+  registryDependencies.forEach(collect)
+  const dependencies = extractFictPackageDependencies(content).filter(spec => !modules.has(packageName(spec)))
+  return { registryDependencies, dependencies }
+}
+
 export function extractFictRegistryExports(content) {
   const exports = new Set()
   for (const match of content.matchAll(/\bexport\s+(?:default\s+)?(?:async\s+)?(?:function|const|class|interface|type)\s+([A-Za-z_$][\w$]*)|\bexport\s*(?:type\s+)?\{([^}]+)\}/g)) {

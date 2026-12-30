@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { missingUsageDependencies, validateFictExampleSource } from './lib/fict-example-source.mjs'
 import { collectPreviewFiles } from '../apps/v4/scripts/preview-files.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -50,14 +51,29 @@ for (const filePath of walkFiles(registrySourceRoot)) {
 const previewNames = new Set()
 const previewCatalog = JSON.parse(fs.readFileSync(previewCatalogPath, 'utf8'))
 const familyRoot = path.dirname(previewCatalogPath)
+const data = file => JSON.parse(fs.readFileSync(path.join(registryRoot, file + '.json'), 'utf8'))
+const portable = data('registry')
+const usageEntries = new Map(portable.items.map(entry => [entry.name, entry]))
+const usageGaps = []
 const { pages } = JSON.parse(fs.readFileSync(path.join(familyRoot, 'meta.json'), 'utf8'))
 for (const page of pages) {
   const source = fs.readFileSync(path.join(familyRoot, page + '.mdx'), 'utf8')
   const usage = source.match(/## Usage\n\n```tsx\n([\s\S]*?)\n```/)?.[1]
   assert.doesNotMatch(source, /\n## Examples\n\s*(?:## |$)/, `Empty examples section in ${page}`)
   assert.ok(usage, `Missing usage example in ${page}`)
+  validateFictExampleSource(usage, page)
+  // Manual installation is an alternative. It must not hide dependencies
+  // absent from the CLI commands that a reader would copy for this page.
+  const installation = source.split('## Usage')[0].replace(/<TabsContent value="manual">[\s\S]*?<\/TabsContent>/g, '')
+  const items = [...installation.matchAll(/(?:^|`)(?:fictcn|npx @fictjs\/shadcn(?:@latest)?) add ([^\n`]+)/gm)]
+    .flatMap(match => match[1].trim().split(/\s+/))
+  const packages = [...installation.matchAll(/(?:^|`)npm install ([^\n`]+)/gm)]
+    .flatMap(match => match[1].trim().split(/\s+/))
+  const { registryDependencies, dependencies } = missingUsageDependencies(usage, usageEntries, items, packages)
+  if (registryDependencies.length || dependencies.length) usageGaps.push([page, ...registryDependencies, ...dependencies])
   assert.match(usage, /^export default /m, `Usage must export a runnable component in ${page}`)
 }
+assert.deepEqual(usageGaps, [], 'Missing dependencies in Usage installation commands')
 for (const [family, familyPreviewNames] of Object.entries(previewCatalog)) {
   assert.ok(pages.includes(family), `Missing navigation entry for ${family}`)
   assert.ok(Array.isArray(familyPreviewNames), `Invalid preview catalog entry for ${family}`)
@@ -111,8 +127,6 @@ for (const file of walkFiles(docsRoot).filter(file => file.endsWith('.mdx'))) {
   }
 }
 const expectedRegistryFiles = new Set(['index.json', 'registry.json'])
-const data = file => JSON.parse(fs.readFileSync(path.join(registryRoot, file + '.json'), 'utf8'))
-const portable = data('registry')
 assert.equal(portable.name, '@fict')
 const publicSchema = name => data('../../schema/' + name)
 assert.equal(portable.$schema, publicSchema('registry').$id)
