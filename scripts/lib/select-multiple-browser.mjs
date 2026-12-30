@@ -14,6 +14,8 @@ export async function checkSelectMultiple(page, mount, example) {
   await colors.press('Enter')
   await expect(list).toHaveAttribute('aria-multiselectable', 'true')
   await expect(option('Scarlet')).toHaveAttribute('aria-selected', 'true')
+  await expect(option('Indigo')).toHaveClass(/\bcn-select-item\b/)
+  await expect(option('Indigo')).toHaveClass(/\bcolor-option\b/)
   await option('Scarlet').press('ArrowDown')
   await expect(option('Indigo')).toBeFocused()
   await page.keyboard.press('Space')

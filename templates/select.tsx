@@ -487,6 +487,7 @@ export function SelectItem(props: ItemProps) {
       <SelectPrimitive.Item
         {...rest}
         asChild
+        class={styles}
         disabled={unavailable}
         onClick={event => {
           onClick?.(event)
@@ -495,7 +496,7 @@ export function SelectItem(props: ItemProps) {
           multiple.toggle(props.value)
         }}
       >
-        <div data-slot="select-item" class={styles} hidden={!matches()}
+        <div data-slot="select-item" hidden={!matches()}
           data-state={selected() ? 'checked' : 'unchecked'} aria-selected={selected() ? 'true' : 'false'}>
           <span class='cn-select-item-text'>{children}</span>
           {selected() && <span data-slot="select-item-indicator" class={cn("absolute end-2", 'cn-select-item-indicator')} aria-hidden="true"><CheckIcon class='cn-select-item-indicator-icon pointer-events-none size-4' /></span>}

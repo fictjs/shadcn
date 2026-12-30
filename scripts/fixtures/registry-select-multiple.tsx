@@ -16,7 +16,7 @@ export default function MultipleExample() {
         <SelectTrigger aria-label="Colors"><SelectValue placeholder="None" /></SelectTrigger>
         <SelectContent>
           {colors.map(color => (
-            <SelectItem key={color.value} value={color.value} disabled={color.value === 'green'}>{color.label}</SelectItem>
+            <SelectItem key={color.value} class="color-option" value={color.value} disabled={color.value === 'green'}>{color.label}</SelectItem>
           ))}
         </SelectContent>
       </Select>
