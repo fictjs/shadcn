@@ -15,6 +15,18 @@ const root = path.resolve(argv[2])
 const registry = path.join(root, 'apps/v4/registry')
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const bases = ['bases/radix', 'bases/base', 'bases/aria', 'bases/ui-sdk', 'new-york-v4']
+// A public entry can be backed by a differently named source module.
+// Pin the published names and types independently of the TS export checks.
+const published = JSON.parse(readFileSync(path.join(root, 'apps/v4/public/r/index.json'), 'utf8'))
+const publicIndex = Object.create(null)
+for (const { name, type } of published) {
+  if (typeof name !== 'string' || !name || !type?.startsWith('registry:') || Object.hasOwn(publicIndex, name)) {
+    throw new Error('Invalid public registry entry: ' + name)
+  }
+  publicIndex[name] = type
+}
+if (!published.length) throw new Error('Empty public registry index')
+
 const modules = new Map()
 const slots = new Map()
 function addModule(file, code) {
@@ -166,6 +178,7 @@ const snapshot = {
   mcpTools: registryTools(mcp, readFileSync(mcp, 'utf8')),
   packageExports,
   revision,
+  publicIndex,
   bases,
   registryProps: referenceProps([
     routes,

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
-import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
+import { getShadcnRegistryIndex, listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
 import { documentIconNames, renderedIconKeys } from './lib/gallery-icons.mjs'
 import { compoundMembers, galleryTitles, jsxTags, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
@@ -20,6 +20,17 @@ for (const entry of listBuiltinComponentNames()) {
 }
 const blocks = new Set(listBuiltinBlockNames())
 const missing = []
+const publicIndex = JSON.parse(readFileSync(new URL('../apps/v4/public/r/index.json', import.meta.url), 'utf8'))
+for (const [source, entries] of [['website', publicIndex], ['CLI', await getShadcnRegistryIndex()]]) {
+  const index = new Map(entries.map(item => [item.name, item]))
+  if (index.size !== entries.length) missing.push(`Duplicate names in the ${source} index`)
+  for (const [name, type] of Object.entries(reference.publicIndex)) {
+    const item = index.get(name)
+    if (item?.type !== type || item.manifest !== `fict/${name}.json`) {
+      missing.push(`Expected ${type} entry ${name} in the ${source} index`)
+    }
+  }
+}
 // The parity job builds the CLI but does not require a workspace build of
 // the primitives. The tarball job also imports those compiled entry points.
 for (const [name, { values, types, members }] of Object.entries(reference.packageExports)) {
@@ -111,6 +122,6 @@ for (const [name, icons] of Object.entries(reference.docsIcons)) {
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps, ${reference.homeCards.length} home cards and ${reference.rtlGallery.length} RTL cases, ${Object.keys(reference.packageExports).length} public package entry points\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.publicIndex).length} public registry entries, ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps, ${reference.homeCards.length} home cards and ${reference.rtlGallery.length} RTL cases, ${Object.keys(reference.packageExports).length} public package entry points\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)

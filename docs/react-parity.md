@@ -8,6 +8,7 @@ The comparison takes the union of Radix, Base, Aria, UI SDK and New York v4 sour
 
 | Reference | What the checks compare |
 | --- | --- |
+| 65 items in the public React index | Names and item types in the Fict website and CLI indexes, with paths to the corresponding Fict manifests |
 | 72 modules | 436 named exports, including types, and 405 `data-slot` names |
 | 931 UI prop names | TypeScript checks the installed components against the explicitly named JSX attributes used in Radix, Base, Aria, UI SDK and New York v4 blocks, charts, examples and featured applications, including RTL imports |
 | 65 blocks and 70 charts | Current and legacy names, chart families and the cards in three preview layouts |
