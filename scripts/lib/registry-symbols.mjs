@@ -1,6 +1,6 @@
 import ts from 'typescript'
 
-export function registrySymbols(file, code) {
+export function registrySymbols(file, code, runtimeOnly = false) {
   const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
   const names = new Set()
   for (const node of source.statements) {
@@ -8,8 +8,11 @@ export function registrySymbols(file, code) {
       if (!node.exportClause || !ts.isNamedExports(node.exportClause)) {
         throw new Error(`Resolve wildcard export in ${file} before refreshing the contract.`)
       }
-      for (const item of node.exportClause.elements) names.add(item.name.text)
+      for (const item of node.exportClause.elements) {
+        if (!runtimeOnly || !(node.isTypeOnly || item.isTypeOnly)) names.add(item.name.text)
+      }
     } else if (node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) {
+      if (runtimeOnly && (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node))) continue
       if (node.name) names.add(node.name.text)
       if (ts.isVariableStatement(node)) {
         for (const declaration of node.declarationList.declarations) names.add(declaration.name.text)
@@ -88,4 +91,19 @@ export function literalAttributes(file, code, attribute) {
   }
   visit(source)
   return [...slots].sort()
+}
+
+export function compoundMembers(file, code, name) {
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
+  for (const node of source.statements) {
+    if (!ts.isVariableStatement(node)) continue
+    for (const { name: id, initializer } of node.declarationList.declarations) {
+      if (id.text !== name || !initializer || !ts.isObjectLiteralExpression(initializer)) continue
+      return initializer.properties.map(property => {
+        if (property.name?.text) return property.name.text
+        throw new Error(`Resolve computed member in ${name} (${file}).`)
+      }).sort()
+    }
+  }
+  throw new Error(`Missing compound export ${name} in ${file}.`)
 }

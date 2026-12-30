@@ -65,8 +65,17 @@ try {
     return Object.keys(pkg.exports).map(key => name + key.slice(1))
   })
   const modules = entries.filter(name => !/\.(css|json)$/.test(name))
-  const declarations = modules.map((name, index) => `export * as entry${index} from '${name}'`).join('\n')
-  for (const ext of ['mts', 'cts']) write('consumer.' + ext, declarations)
+  const reference = read(path.join(root, 'test/fixtures/react-registry.json')).packageExports
+  const contracts = Object.fromEntries(Object.entries(reference).map(([name, contract]) => [
+    name.startsWith('@shadcn/react/')
+      ? name.replace('@shadcn/react/', '@fictjs/shadcn-primitives/') : '@fictjs/' + name, contract,
+  ]))
+  const declarations = modules.map((name, index) => `export * as entry${index} from '${name}'`)
+  for (const [name, { types }] of Object.entries(contracts)) {
+    assert.ok(modules.includes(name), 'Missing public module ' + name)
+    if (types.length) declarations.push(`export type { ${types.join(', ')} } from '${name}'`)
+  }
+  for (const ext of ['mts', 'cts']) write('consumer.' + ext, declarations.join('\n'))
   tsc('--target', 'es2022', '--module', 'node16', 'consumer.mts', 'consumer.cts')
 
   write('check.mjs', `
@@ -101,11 +110,21 @@ try {
       assert.equal(require(name).transformJsx(tsx), jsx)
     }
     for (const name of ${JSON.stringify(entries)}) assert.ok(existsSync(require.resolve(name)), name)
+    const contracts = ${JSON.stringify(contracts)}
     const keys = mod => Object.keys(mod).filter(key => !['default', '__esModule'].includes(key)).sort()
     for (const name of ${JSON.stringify(modules)}) {
       const esm = await import(name)
       const cjs = require(name)
       assert.deepEqual(keys(esm), keys(cjs), name)
+      const contract = contracts[name]
+      if (contract) {
+        for (const key of contract.values) assert.ok(Object.hasOwn(esm, key), name + '.' + key)
+        for (const [group, members] of Object.entries(contract.members)) {
+          for (const part of members) {
+            for (const entry of [esm, cjs]) assert.equal(typeof entry[group][part], 'function', group + '.' + part)
+          }
+        }
+      }
       for (const key of keys(esm)) assert.equal(typeof esm[key], typeof cjs[key], name + '.' + key)
     }
   `)

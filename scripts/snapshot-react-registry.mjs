@@ -6,7 +6,7 @@ import path from 'node:path'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { iconKey, referenceDocumentIcons, referenceIconRows } from './lib/gallery-icons.mjs'
-import { galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
+import { compoundMembers, galleryTitles, previewCards, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 if (!argv[2]) throw new Error('Pass a local shadcn-ui/ui checkout.')
 const root = path.resolve(argv[2])
@@ -125,8 +125,35 @@ for (const file of readdirSync(path.join(radix, 'examples')).sort()) {
   if (file.endsWith('.tsx') && !file.startsWith('_')) recordIcons(path.parse(file).name, 'examples/' + file)
 }
 recordIcons('preview', 'blocks/preview/cards/icon-preview-grid.tsx')
+// Resolve wildcard entry points to the modules that actually declare the API.
+// Inspect TypeScript syntax only, including the named parts of compound widgets.
+const packageModule = (paths, compound) => {
+  const all = new Set()
+  const values = new Set()
+  const members = {}
+  for (const relative of paths) {
+    const file = path.join(root, 'packages', relative + '.ts')
+    const code = readFileSync(file, 'utf8')
+    for (const name of registrySymbols(file, code)) all.add(name)
+    for (const name of registrySymbols(file, code, true)) values.add(name)
+    if (compound) members[compound] = compoundMembers(file, code, compound)
+  }
+  return { values: [...values].sort(), types: [...all].filter(name => !values.has(name)).sort(), members }
+}
+const packageExports = {
+  shadcn: packageModule(['registry/src/registry/api', 'shadcn/src/utils/registry-api']),
+  'shadcn/registry': packageModule(['registry/src/registry/index']),
+  'shadcn/schema': packageModule(['registry/src/registry/schema']),
+  'shadcn/icons': packageModule(['registry/src/icons/libraries', 'shadcn/src/icons/templates']),
+  'shadcn/mcp': packageModule(['shadcn/src/mcp/index']),
+  'shadcn/utils': packageModule(['shadcn/src/utils/index']),
+  'shadcn/preset': packageModule(['shadcn/src/preset/index']),
+  '@shadcn/react/message-scroller': packageModule(['react/src/message-scroller/index'], 'MessageScroller'),
+  '@shadcn/react/questionnaire': packageModule(['react/src/questionnaire/index'], 'Questionnaire'),
+}
 const snapshot = {
   charts,
+  packageExports,
   revision,
   bases,
   slots: Object.fromEntries([...slots.keys()].sort().map(id => [id, slots.get(id)])),

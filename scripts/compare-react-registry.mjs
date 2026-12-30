@@ -3,7 +3,7 @@ import { argv, stdout } from 'node:process'
 import { listBuiltinBlockNames, listBuiltinComponentNames, listBuiltinThemeNames, renderComponentFiles, DEFAULT_CONFIG } from '../dist/index.js'
 import { URL } from 'node:url'
 import { documentIconNames, renderedIconKeys } from './lib/gallery-icons.mjs'
-import { galleryTitles, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
+import { compoundMembers, galleryTitles, literalAttributes, registrySlots, registrySymbols } from './lib/registry-symbols.mjs'
 
 const reference = JSON.parse(readFileSync(new URL('../test/fixtures/react-registry.json', import.meta.url), 'utf8'))
 const modules = new Map()
@@ -20,6 +20,23 @@ for (const entry of listBuiltinComponentNames()) {
 }
 const blocks = new Set(listBuiltinBlockNames())
 const missing = []
+// The parity job builds the CLI but does not require a workspace build of
+// the primitives. The tarball job also imports those compiled entry points.
+for (const [name, { values, types, members }] of Object.entries(reference.packageExports)) {
+  if (!name.startsWith('@shadcn/react/')) {
+    const api = await import('@fictjs/' + name)
+    for (const key of values) if (!Object.hasOwn(api, key)) missing.push(`Missing ${name}.${key}`)
+    continue
+  }
+  const file = name.split('/').pop() + '.tsx'
+  const code = readFileSync(new URL('../packages/primitives/src/' + file, import.meta.url), 'utf8')
+  const declarations = registrySymbols(file, code)
+  for (const key of [...values, ...types]) if (!declarations.has(key)) missing.push(`Missing ${name}.${key}`)
+  for (const [group, parts] of Object.entries(members)) {
+    const actual = compoundMembers(file, code, group)
+    for (const part of parts) if (!actual.includes(part)) missing.push(`Missing ${group}.${part}`)
+  }
+}
 for (const [id, names] of Object.entries(reference.modules)) {
   const found = modules.get(id)
   if (!found) missing.push(`Missing module ${id}`)
@@ -89,6 +106,6 @@ for (const [name, icons] of Object.entries(reference.docsIcons)) {
 const themes = new Set(listBuiltinThemeNames())
 for (const palette of reference.palettes) if (!themes.has('theme-v4-' + palette)) missing.push(`Missing palette ${palette}`)
 for (const name of reference.themes) if (!themes.has(name)) missing.push(`Missing theme ${name}`)
-stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps and ${reference.rtlGallery.length} RTL cases\n`)
+stdout.write(`shadcn-ui/ui@${reference.revision} • ${Object.keys(reference.modules).length} modules, ${Object.values(reference.modules).flat().length} named exports, ${Object.values(reference.slots).flat().length} slots, ${reference.blocks.length + reference.legacyBlocks.length} blocks, ${reference.charts.length} charts, ${reference.themes.length} legacy themes, ${reference.palettes.length} v4 palettes, ${examples.size} examples, ${Object.values(reference.galleries).flat().length} cases in ${Object.keys(reference.galleries).length} galleries, ${Object.values(reference.galleryIcons).flat().length} gallery icon mappings, ${Object.values(reference.docsIcons).flat().length} documentation icons, ${reference.showcases.length} featured apps and ${reference.rtlGallery.length} RTL cases, ${Object.keys(reference.packageExports).length} public package entry points\n`)
 for (const message of missing) stdout.write(message + '\n')
 if (missing.length && argv.includes('--check')) throw new Error(`${missing.length} registry differences`)

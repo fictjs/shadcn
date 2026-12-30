@@ -71,6 +71,233 @@
     "chart-tooltip-label-formatter",
     "chart-tooltip-label-none"
   ],
+  "packageExports": {
+    "shadcn": {
+      "values": [
+        "fetchTree",
+        "getItemTargetPath",
+        "getPackageJsonRegistries",
+        "getPreset",
+        "getPresets",
+        "getRegistries",
+        "getRegistriesConfig",
+        "getRegistriesIndex",
+        "getRegistry",
+        "getRegistryBaseColor",
+        "getRegistryBaseColors",
+        "getRegistryIcons",
+        "getRegistryItems",
+        "getRegistryStyles",
+        "getShadcnRegistryIndex",
+        "resolveRegistryItems",
+        "resolveTree"
+      ],
+      "types": [],
+      "members": {}
+    },
+    "shadcn/registry": {
+      "values": [
+        "RegistriesIndexParseError",
+        "RegistryError",
+        "RegistryErrorCode",
+        "RegistryFetchError",
+        "RegistryForbiddenError",
+        "RegistryInvalidNamespaceError",
+        "RegistryItemNotFoundError",
+        "RegistryLocalFileError",
+        "RegistryMissingEnvironmentVariablesError",
+        "RegistryNotConfiguredError",
+        "RegistryNotFoundError",
+        "RegistryParseError",
+        "RegistryUnauthorizedError",
+        "RegistryValidationError",
+        "addRegistryItems",
+        "getRegistries",
+        "getRegistriesConfig",
+        "getRegistriesIndex",
+        "getRegistry",
+        "getRegistryItems",
+        "loadRegistry",
+        "loadRegistryItem",
+        "resolveRegistryItems",
+        "searchRegistries"
+      ],
+      "types": [
+        "LoadRegistryOptions"
+      ],
+      "members": {}
+    },
+    "shadcn/schema": {
+      "values": [
+        "configJsonSchema",
+        "configSchema",
+        "iconsSchema",
+        "presetSchema",
+        "rawConfigSchema",
+        "registriesIndexSchema",
+        "registriesSchema",
+        "registryBaseColorSchema",
+        "registryBaseConfigSchema",
+        "registryChunkSchema",
+        "registryConfigItemSchema",
+        "registryConfigSchema",
+        "registryIndexSchema",
+        "registryItemCommonSchema",
+        "registryItemCssSchema",
+        "registryItemCssVarsSchema",
+        "registryItemEnvVarsSchema",
+        "registryItemFileSchema",
+        "registryItemFontSchema",
+        "registryItemSchema",
+        "registryItemTailwindSchema",
+        "registryItemTypeSchema",
+        "registryPaginationSchema",
+        "registryResolvedItemsTreeSchema",
+        "registrySchema",
+        "searchResultErrorSchema",
+        "searchResultItemSchema",
+        "searchResultsSchema",
+        "stylesSchema",
+        "workspaceConfigSchema"
+      ],
+      "types": [
+        "Config",
+        "ConfigJson",
+        "Preset",
+        "Registry",
+        "RegistryBaseItem",
+        "RegistryFontItem",
+        "RegistryItem",
+        "RegistryItemFile"
+      ],
+      "members": {}
+    },
+    "shadcn/icons": {
+      "values": [
+        "getIconModuleSpecifier",
+        "iconLibraries",
+        "parseImportTemplate",
+        "parseUsageTemplate"
+      ],
+      "types": [
+        "IconLibraries",
+        "IconLibrary",
+        "IconLibraryName",
+        "ParsedImport",
+        "ParsedUsage"
+      ],
+      "members": {}
+    },
+    "shadcn/mcp": {
+      "values": [
+        "createServer",
+        "server"
+      ],
+      "types": [],
+      "members": {}
+    },
+    "shadcn/utils": {
+      "values": [
+        "createStyleMap",
+        "transformDirection",
+        "transformFont",
+        "transformIcons",
+        "transformMenu",
+        "transformRender",
+        "transformStyle"
+      ],
+      "types": [],
+      "members": {}
+    },
+    "shadcn/preset": {
+      "values": [
+        "DEFAULT_PRESET_CONFIG",
+        "PRESET_BASES",
+        "PRESET_BASE_COLORS",
+        "PRESET_CHART_COLORS",
+        "PRESET_FONTS",
+        "PRESET_FONT_HEADINGS",
+        "PRESET_ICON_LIBRARIES",
+        "PRESET_MENU_ACCENTS",
+        "PRESET_MENU_COLORS",
+        "PRESET_RADII",
+        "PRESET_STYLES",
+        "PRESET_THEMES",
+        "V1_CHART_COLOR_MAP",
+        "decodePreset",
+        "encodePreset",
+        "fromBase62",
+        "generateRandomConfig",
+        "generateRandomPreset",
+        "isPresetBase",
+        "isPresetCode",
+        "isValidPreset",
+        "toBase62"
+      ],
+      "types": [
+        "PresetBase",
+        "PresetConfig"
+      ],
+      "members": {}
+    },
+    "@shadcn/react/message-scroller": {
+      "values": [
+        "MessageScroller",
+        "useMessageScroller",
+        "useMessageScrollerScrollable",
+        "useMessageScrollerVisibility"
+      ],
+      "types": [
+        "MessageScrollerDefaultScrollPosition",
+        "MessageScrollerScrollAlign",
+        "MessageScrollerScrollOptions",
+        "MessageScrollerScrollable",
+        "MessageScrollerVisibilityState"
+      ],
+      "members": {
+        "MessageScroller": [
+          "Button",
+          "Content",
+          "Item",
+          "Provider",
+          "Root",
+          "Viewport"
+        ]
+      }
+    },
+    "@shadcn/react/questionnaire": {
+      "values": [
+        "Questionnaire"
+      ],
+      "types": [
+        "QuestionnaireChoiceDefinition",
+        "QuestionnaireInputType",
+        "QuestionnaireItemDefinition",
+        "QuestionnaireItemStatus",
+        "QuestionnaireShortcutMode"
+      ],
+      "members": {
+        "Questionnaire": [
+          "Choice",
+          "ChoiceInput",
+          "ChoiceLabel",
+          "ChoiceShortcut",
+          "Choices",
+          "Description",
+          "Error",
+          "Input",
+          "Item",
+          "Next",
+          "Previous",
+          "Progress",
+          "Root",
+          "Skip",
+          "Submit",
+          "Title"
+        ]
+      }
+    }
+  },
   "revision": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
   "bases": [
     "bases/radix",
