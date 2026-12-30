@@ -223,6 +223,7 @@
   {"name":"otp-03","type":"registry:block","version":"0.7.0","description":"6-digit verification with muted background","manifest":"fict/otp-03.json"},
   {"name":"otp-04","type":"registry:block","version":"0.7.0","description":"6-digit verification with illustrated card","manifest":"fict/otp-04.json"},
   {"name":"otp-05","type":"registry:block","version":"0.7.0","description":"4-digit verification with compact entry","manifest":"fict/otp-05.json"},
+  {"name":"playground-01","type":"registry:block","version":"0.7.0","description":"Prompt playground with local presets, model settings and request previews","manifest":"fict/playground-01.json"},
   {"name":"preview","type":"registry:block","version":"0.7.0","description":"A gallery of project, development, productivity, profile and analytics panels","manifest":"fict/preview.json"},
   {"name":"preview-02","type":"registry:block","version":"0.7.0","description":"Finance, home and publishing controls in a responsive gallery.","manifest":"fict/preview-02.json"},
   {"name":"preview-03","type":"registry:block","version":"0.7.0","description":"Four streaming AI SDK chat examples with transcripts, attachments and a group conversation","manifest":"fict/preview-03.json"},

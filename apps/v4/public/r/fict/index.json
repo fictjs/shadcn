@@ -1358,6 +1358,12 @@
     "description": "4-digit verification with compact entry"
   },
   {
+    "name": "playground-01",
+    "type": "block",
+    "version": "0.7.0",
+    "description": "Prompt playground with local presets, model settings and request previews"
+  },
+  {
     "name": "preview",
     "type": "block",
     "version": "0.7.0",

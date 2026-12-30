@@ -5,19 +5,25 @@ import previewSource from '../../../templates/blocks/preview.tsx?raw'
 import newComponents01Source from '../../../templates/blocks/new-components-01.tsx?raw'
 import dashboard01Source from '../../../templates/blocks/dashboard-01.tsx?raw'
 import app01Source from '../../../templates/blocks/app-01.tsx?raw'
+import playgroundData from '../../../templates/blocks/playground-01-data.ts?raw'
+import playground01Source from '../../../templates/blocks/playground-01.tsx?raw'
 import taskData from '../../../templates/blocks/tasks-01-data.ts?raw'
 import tasks01Source from '../../../templates/blocks/tasks-01.tsx?raw'
 import { blockSource, sourceFile } from './source-template'
 
-const tasks = blockSource('tasks-01', 'Task tracker with faceted filters, row editing, selection and pagination', tasks01Source)
-tasks.files.push(sourceFile('{{blocksDir}}/tasks-01-data.ts', taskData))
+function exampleWithData(name: string, description: string, source: string, data: string, dependencies?: string[]) {
+  const block = blockSource(name, description, source, dependencies)
+  block.files.push(sourceFile('{{blocksDir}}/' + name + '-data.ts', data))
+  return block
+}
 
 export const showcaseBlocks = [
   blockSource('preview-03', 'Four streaming AI SDK chat examples with transcripts, attachments and a group conversation', preview03Source, ['@shadcn/helpers@0.3.0']),
   blockSource('preview-02', 'Finance, home and publishing controls in a responsive gallery.', preview02Source),
   blockSource('preview', 'A gallery of project, development, productivity, profile and analytics panels', previewSource),
   blockSource('new-components-01', 'Search projects and filter running deployments using field, item and empty states', newComponents01Source),
-  tasks,
+  exampleWithData('tasks-01', 'Task tracker with faceted filters, row editing, selection and pagination', tasks01Source, taskData),
+  exampleWithData('playground-01', 'Prompt playground with local presets, model settings and request previews', playground01Source, playgroundData, ['@fictjs/hooks@0.32.0']),
   blockSource('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source),
   blockSource('sera-01', 'Editorial dashboard with audience analytics, article editing and an illustrated media library', sera01Source),
   blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),

@@ -7112,7 +7112,7 @@ test.describe("Fict shadcn website", () => {
     await expect(page.locator('.create-option-card[data-value^="theme-"]')).toHaveCount(32)
     for (const [kind, count, id] of [
       ["chart", 70, "chart-area-interactive"],
-      ["block", 93, "dashboard-01"],
+      ["block", 94, "dashboard-01"],
       ["example", 792, null],
     ] as const) {
       await page.locator(`.create-kind-pill[data-kind="${kind}"]`).click()
