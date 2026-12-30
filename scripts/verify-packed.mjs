@@ -78,6 +78,12 @@ try {
       const root = await load('@fictjs/shadcn')
       const registry = await load('@fictjs/shadcn/registry')
       assert.equal(root.getRegistry, registry.getRegistry)
+      const index = await root.getShadcnRegistryIndex()
+      assert.ok(index.some(item => item.name === 'button-group-example' && item.registryDependencies.includes('tooltip')))
+      assert.equal((await registry.getPreset('MIRA')).base, 'fict')
+      assert.ok((await root.getRegistryBaseColor('zinc')).cssVarsV4.dark.primary)
+      assert.ok((await root.getRegistryIcons()).ChevronDownIcon.lucide)
+      assert.ok((await root.getRegistryStyles()).some(style => style.name === 'mira'))
       const [button] = await root.getRegistryItems(['button'])
       assert.equal(button.name, 'button')
       for (const name of ['no-such-item', '@fict/no-such-item']) {

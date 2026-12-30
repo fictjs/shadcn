@@ -31,6 +31,33 @@ console.log(catalog.items.length, page.items, button.name, graph.files?.length)
 - `getRegistryItems` returns individual manifests. `resolveRegistryItems` follows dependencies, checks for conflicting destinations and merges CSS, variables, package lists and documentation.
 - `searchRegistries` can continue across unavailable sources with `continueOnError`. Inspect the returned `errors` before interpreting a partial result.
 
+## Inspect the bundled catalog
+
+The package root and `@fictjs/shadcn/registry` expose the same project queries.
+The following lookups read the version shipped with the CLI, even when offline.
+
+```ts
+import {
+  getShadcnRegistryIndex, getRegistryStyles, getRegistryIcons,
+  getRegistryBaseColors, getRegistryBaseColor, getPresets, getPreset,
+} from '@fictjs/shadcn'
+
+const index = await getShadcnRegistryIndex()
+const calendar = index.find(item => item.name === 'calendar')
+const design = await getPreset('Mira')
+const tokens = await getRegistryBaseColor(design?.baseColor ?? 'neutral')
+const styles = await getRegistryStyles()
+const icons = await getRegistryIcons()
+
+console.log(calendar?.registryDependencies, styles, icons.ChevronDownIcon)
+console.log(await getPresets(), await getRegistryBaseColors(), tokens.cssVarsV4?.light)
+```
+
+`getPreset` accepts a case-insensitive name and returns `null` for an unknown preset.
+`getRegistryBaseColors` lists the choices for new designs. `getRegistryBaseColor`
+also accepts the legacy names `gray` and `slate`. The index includes dependencies
+and font metadata. Call `getRegistryItems` to request file contents.
+
 ## Install with a preview
 
 ```ts

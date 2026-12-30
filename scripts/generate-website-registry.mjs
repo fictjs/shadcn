@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import fs from 'node:fs'
-import { copyExamples } from './lib/copy-examples.mjs'
+import { copyExamples, copyRegistryMetadata } from './lib/copy-examples.mjs'
 import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { stdout } from 'node:process'
@@ -150,6 +150,7 @@ const directory = registriesSchema.parse(api.registryDirectory)
 const writeJson = (name, data) =>
   fs.writeFileSync(path.join(outputRoot, '..', name + '.json'), JSON.stringify(data, null, 2) + '\n')
 writeJson('registries', directory)
+writeJson('styles/index', await registry.getRegistryStyles())
 writeJson('registries-legacy', Object.fromEntries(directory.map(({ name, url }) => [name, url])))
 writeJson('config', configJsonSchema.parse({
   presets: Object.entries(defaultPresets).map(([name, preset]) => ({ name, base: 'fict', ...preset })),
@@ -182,6 +183,6 @@ for (const { name, type } of index) {
 }
 fs.writeFileSync(path.join(rootDir, 'apps/v4/registry/create-items.json'), `${JSON.stringify(picker, null, 2)}\n`, 'utf8')
 
-await copyExamples(rootDir)
+await Promise.all([copyExamples(rootDir), copyRegistryMetadata(rootDir)])
 
 stdout.write(`Generated ${entries.length} registry entries and ${previews.size} Fict examples in ${path.relative(rootDir, outputRoot)}\n`)

@@ -190,7 +190,7 @@ function checkPackageTypes() {
     write(file, match[1])
     return file
   })
-  assert.equal(guideFiles.length, 3)
+  assert.equal(guideFiles.length, 4)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--verbatimModuleSyntax',
     '--module', 'Node16', '--target', 'ES2022', 'require.cts', 'import.mts', ...guideFiles,

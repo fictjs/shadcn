@@ -29,6 +29,8 @@ export * from './registry'
 export {
   getRegistries, getRegistriesConfig, getRegistriesIndex, getRegistry,
   getRegistryItems, resolveRegistryItems, addRegistryItems, searchRegistries,
+  getShadcnRegistryIndex, getRegistryBaseColors, getRegistryBaseColor,
+  getRegistryIcons, getRegistryStyles, getPresets, getPreset,
   type RegistryApiOptions, type SearchRegistriesOptions,
 } from './registry-api'
 export { getBuiltinExample, listBuiltinExampleNames } from './registry/examples'

@@ -1,4 +1,4 @@
-import { copyExamples } from './scripts/lib/copy-examples.mjs'
+import { copyExamples, copyRegistryMetadata } from './scripts/lib/copy-examples.mjs'
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'tsup'
 
@@ -23,7 +23,7 @@ export default defineConfig([
         await writeFile(`dist/styles/${name}.json`, JSON.stringify(map))
       }
       await copyFile('packages/styles/LICENSE.shadcn', 'dist/styles/LICENSE.shadcn')
-      await copyExamples(process.cwd())
+      await Promise.all([copyExamples(process.cwd()), copyRegistryMetadata(process.cwd())])
     },
     esbuildPlugins: [{
       name: 'registry-source',

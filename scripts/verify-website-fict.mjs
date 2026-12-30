@@ -34,7 +34,10 @@ for (const filePath of walkFiles(siteSourceRoot).filter(file => /\.[cm]?[jt]sx?$
 }
 
 const legacyJson = walkFiles(legacyPublicRoot).filter(file => file.endsWith('.json'))
-assert.deepEqual(legacyJson, [], 'Legacy React registry JSON must not be published by the website.')
+assert.deepEqual(legacyJson, [path.join(legacyPublicRoot, 'index.json')], 'Only the Fict style index belongs here.')
+const styles = JSON.parse(fs.readFileSync(path.join(rootDir, 'packages/styles/src/catalog.json'), 'utf8'))
+assert.deepEqual(JSON.parse(fs.readFileSync(legacyJson[0], 'utf8')),
+  styles.map(({ name, title }) => ({ name, label: title })))
 
 const allowedRegistrySources = new Set([
   '_legacy-base-colors.ts',

@@ -15,6 +15,7 @@ import { publicRegistry, validateItemAddress } from './registry/addresses'
 import type { RegistrySearchParams } from './registry/source'
 
 export * from '../packages/registry/src'
+export * from './registry-metadata'
 export type { RegistrySearchParams }
 
 export interface RegistryApiOptions {
