@@ -31,6 +31,7 @@ it('resolves typed source files and explicit shadcn targets into the project lay
       ['registry:ui', 'registry/team/ui/status/label.tsx', undefined],
       ['registry:lib', 'registry/team/lib/data/format.ts', undefined],
       ['registry:hook', 'registry/team/hooks/data/page.ts', undefined],
+      ['registry:file', 'tools.ts', '~/tools/tool.ts'],
     ].map(([type, path, target]) => ({ path, type, target, content: "import { cn } from '@/lib/cn'" }))
     await writeFile(index, JSON.stringify([{ name: 'company/kit', type: 'registry:item', files }]))
     const items = ['company/kit']
@@ -41,7 +42,7 @@ it('resolves typed source files and explicit shadcn targets into the project lay
       'kit/components/ui/label.tsx', 'kit/support/data.ts', 'kit/support/hooks/read.ts', 'config/example.ts',
       'kit/components/cards/app.tsx', 'kit/components/ui/field.tsx', 'kit/support/hooks/use-test.ts', 'kit/support/helpers.ts',
       'kit/components/orders.tsx', 'kit/components/routes/checkout.tsx', 'kit/components/ui/status/label.tsx',
-      'kit/support/data/format.ts', 'kit/support/hooks/data/page.ts',
+      'kit/support/data/format.ts', 'kit/support/hooks/data/page.ts', 'tools/tool.ts',
     ])
     await runAdd({ cwd, components: items, skipInstall: true })
     for (const file of item.files) {
@@ -53,7 +54,7 @@ it('resolves typed source files and explicit shadcn targets into the project lay
   }
 })
 
-it.each(['@bad/name.ts', '@ui/', '@lib/../bad', '/absolute.ts', 'C:\\file.ts', 'https://example.com', '', null])(
+it.each(['~/', '~//outside', '~/C:/bad', '~/../outside', '@bad/name.ts', '@ui/', '@lib/../bad', '/absolute.ts', 'C:\\file.ts', 'https://example.com', '', null])(
   'rejects invalid registry file target %j', target => expect(() => registryFileTarget(target)).toThrow(),
 )
 

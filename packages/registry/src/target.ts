@@ -14,6 +14,10 @@ export function registryFileTarget(target: unknown): string {
   }
   const normalized = target.trim().replaceAll('\\', '/')
   const [alias, ...rest] = normalized.split('/')
+  if (alias === '~') {
+    if (!rest[0] || /^[a-z][a-z0-9+.-]*:/i.test(rest[0])) throw new Error('Invalid project-root registry target.')
+    return sanitizeRemoteTemplatePath(rest.join('/'))
+  }
   if (!alias.startsWith('@')) return sanitizeRemoteTemplatePath(normalized)
   if (!Object.hasOwn(targetDirectories, alias) || !rest.join('/')) throw new Error(`Invalid registry target alias: ${alias}`)
   return sanitizeRemoteTemplatePath([targetDirectories[alias], ...rest].join('/'))
