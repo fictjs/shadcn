@@ -233,6 +233,8 @@ export async function createProject(options: InitOptions, initialize: Initialize
     if (vite) await viteProject(app, name.toLowerCase())
     else await kitProject(app, template === 'start')
     if (options.monorepo) await workspace(root, app, library, name, pm, options)
+    const ignore = await readTextIfExists(path.join(root, '.gitignore')) ?? ''
+    await upsertTextFile(root, '.gitignore', ignore.trimEnd() + '\n.env\n.env.*\n!.env.example\n')
     const page = vite ? 'src/App.tsx' : 'src/routes/index.tsx'
     const selection = selectedPage(options.components ?? [])
     const items = [...new Set([...(selection ? [] : ['button']), ...(options.components ?? [])])]

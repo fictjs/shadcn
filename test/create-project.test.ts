@@ -21,6 +21,7 @@ it.each(['kit', 'start', 'vite'] as const)('creates a complete %s starter under 
   const alias = template === 'vite' ? '@' : '~'
   const entry = template === 'vite' ? 'src/main.tsx' : 'src/entry-client.ts'
   const page = template === 'vite' ? 'src/App.tsx' : 'src/routes/index.tsx'
+  expect(await read('.gitignore')).toContain('\n.env\n.env.*\n!.env.example\n')
   expect(pkg.name).toBe('demo')
   expect(pkg.dependencies).toMatchObject({
     fict: '^0.40.0', '@fictjs/radix-ui': '^0.5.0', cn: '0.5.2', '@fontsource-variable/geist': expect.any(String),
@@ -91,6 +92,7 @@ it.each(['kit', 'start', 'vite'] as const)('builds a %s workspace around a share
   await main(['node', 'fictcn', 'init', '--monorepo', '-t', template, '-n', 'demo', 'button-group-example',
     '--preset', 'mira', '--rtl', '-c', cwd, '-s', '--skip-install'])
   const workspace = JSON.parse(await read('package.json'))
+  expect(await read('.gitignore')).toContain('\n.env\n.env.*\n!.env.example\n')
   expect(workspace.workspaces).toEqual(['apps/*', 'packages/*'])
   expect(workspace.fictcn.ui).toBe('packages/ui')
   expect(workspace.scripts.typecheck).toMatch(/packages\/ui.*apps\/web/)
