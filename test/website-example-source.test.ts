@@ -550,6 +550,11 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expect(loadSonner('sonner-types')).toContain("variant: 'promise', duration: 0")
     expect(loadSonner('sonner-types')).toContain("variant: 'success'")
     for (const previewName of previewCatalog.sonner) {
+      if (previewName === 'sonner-example') {
+        expect(loadSonner(previewName)).toContain('<Toaster>')
+        expect(loadSonner(previewName)).toContain("toast('Event has been created'")
+        continue
+      }
       if (previewName === 'sonner-toaster') {
         expect(loadSonner(previewName)).toContain('<Toaster position="top-center" richColors>')
         expect(loadSonner(previewName)).toContain("toast.success('Event created'")
@@ -1063,6 +1068,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps the Toast source aligned with its rendered preview', () => {
     expectCuratedFamily('toast')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toast', previewName: 'toast-example' })).toContain("toast.promise(")
     const queue = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'toast', previewName: 'toast-queue' })
     expect(queue).toContain('toast.promise(')
     expect(queue).toContain("toast.info('Changes reverted')")

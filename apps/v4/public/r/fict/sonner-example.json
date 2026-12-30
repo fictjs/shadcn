@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner-example",
+  "type": "registry:example",
+  "description": "A drop-in notification surface with typed toast methods and provider aliases example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "example",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "src/examples/sonner-example.tsx",
+      "content": "import { Toaster, toast } from '@/components/ui/sonner'\n\nimport { Example, ExampleWrapper } from '@/components/ui/example'\nimport { Button } from '@/components/ui/button'\n\nexport default function SonnerExample() {\n  return (\n    <Toaster>\n      <ExampleWrapper>\n        <SonnerBasic />\n        <SonnerWithDescription />\n      </ExampleWrapper>\n    </Toaster>\n  )\n}\n\nfunction SonnerBasic() {\n  return (\n    <Example title=\"Basic\" class=\"items-center justify-center\">\n      <Button onClick={() => toast('Event has been created')} variant=\"outline\" class=\"w-fit\">\n        Show Toast\n      </Button>\n    </Example>\n  )\n}\n\nfunction SonnerWithDescription() {\n  return (\n    <Example title=\"With Description\" class=\"items-center justify-center\">\n      <Button\n        onClick={() =>\n          toast('Event has been created', {\n            description: 'Monday, January 3rd at 6:00pm',\n          })\n        }\n        variant=\"outline\"\n        class=\"w-fit\"\n      >\n        Show Toast\n      </Button>\n    </Example>\n  )\n}\n\n/*\nAdapted from shadcn/ui, https://github.com/shadcn-ui/ui\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:page"
+    }
+  ]
+}

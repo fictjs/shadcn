@@ -552,7 +552,8 @@
     "sonner-types",
     "sonner-description",
     "sonner-position",
-    "sonner-toaster"
+    "sonner-toaster",
+    "sonner-example"
   ],
   "spinner": [
     "spinner-demo",
@@ -612,7 +613,8 @@
     "toast-with-title",
     "toast-with-action",
     "toast-promise",
-    "toast-types"
+    "toast-types",
+    "toast-example"
   ],
   "toggle-group": [
     "toggle-group-demo",
