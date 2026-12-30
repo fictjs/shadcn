@@ -1,3 +1,4 @@
+import { checkGalleryInputs } from './gallery-inputs-browser.mjs'
 import { checkGalleryToast } from './gallery-toast-browser.mjs'
 import { checkGalleryTooltips } from './gallery-tooltips-browser.mjs'
 import { checkGalleryControls } from './gallery-controls-browser.mjs'
@@ -142,6 +143,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGalleryInputs(page, mount)
     await checkGalleryToast(page, mount)
     await checkGalleryTooltips(page, mount)
     await checkGalleryControls(page, mount)

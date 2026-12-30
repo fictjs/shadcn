@@ -454,6 +454,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Label source aligned with its rendered preview', () => {
     expectCuratedFamily('label')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'label', previewName: 'label-example' })).toContain("Label")
     const demo = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'label', previewName: 'label-demo' })!
     const rtl = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'label', previewName: 'label-rtl' })!
     expect(demo).toContain('<Checkbox id="label-terms" />')
@@ -838,6 +839,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Textarea source aligned with its rendered preview', () => {
     expectCuratedFamily('textarea')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'textarea', previewName: 'textarea-example' })).toContain("Textarea")
     const loadTextarea = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'textarea', previewName })!
     expect(loadTextarea('textarea-demo')).toContain('placeholder="Type your message here."')
     expect(loadTextarea('textarea-field')).toContain('<Label for="message">Message</Label>')
@@ -866,6 +868,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Native Select source aligned with its rendered preview', () => {
     expectCuratedFamily('native-select')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'native-select', previewName: 'native-select-example' })).toContain("NativeSelect")
     const loadNativeSelect = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'native-select', previewName })!
     expect(loadNativeSelect('native-select-demo')).toContain('Select status')
     expect(loadNativeSelect('native-select-groups')).toContain('<NativeSelectOptGroup label="Operations">')
@@ -929,6 +932,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Input source aligned with its rendered preview', () => {
     expectCuratedFamily('input')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input', previewName: 'input-example' })).toContain("InputWithNativeSelect")
     const loadInput = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input', previewName })!
     expect(loadInput('input-demo')).toContain('type="password" placeholder="sk-..."')
     expect(loadInput('input-fieldgroup')).toContain('<Button type="reset" variant="outline">')
@@ -946,6 +950,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
 
   it('keeps every Input Group source aligned with its rendered preview', () => {
     expectCuratedFamily('input-group')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input-group', previewName: 'input-group-example' })).toContain("navigator.clipboard.writeText")
     const loadInputGroup = (previewName: string) => loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'input-group', previewName })!
     expect(loadInputGroup('input-group-demo')).toContain('12 results')
     expect(loadInputGroup('input-group-inline-end')).toContain('type="password"')

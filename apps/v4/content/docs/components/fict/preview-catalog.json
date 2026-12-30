@@ -347,7 +347,8 @@
     "input-group-in-card",
     "input-group-tooltip",
     "input-group-with-tooltip",
-    "input-group-textarea-examples"
+    "input-group-textarea-examples",
+    "input-group-example"
   ],
   "input-otp": [
     "input-otp-demo",
@@ -380,7 +381,8 @@
     "input-rtl",
     "input-with-label",
     "input-with-text",
-    "input-with-button"
+    "input-with-button",
+    "input-example"
   ],
   "item": [
     "item-demo",
@@ -410,7 +412,8 @@
   "label": [
     "label-demo",
     "field-demo",
-    "label-rtl"
+    "label-rtl",
+    "label-example"
   ],
   "menubar": [
     "menubar-demo",
@@ -426,7 +429,8 @@
     "native-select-groups",
     "native-select-disabled",
     "native-select-invalid",
-    "native-select-rtl"
+    "native-select-rtl",
+    "native-select-example"
   ],
   "navigation-menu": [
     "navigation-menu-demo",
@@ -603,7 +607,8 @@
     "textarea-with-label",
     "textarea-with-text",
     "textarea-with-button",
-    "textarea-form"
+    "textarea-form",
+    "textarea-example"
   ],
   "toast": [
     "toast-demo",
