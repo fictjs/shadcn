@@ -18,6 +18,7 @@ export interface RegistryTemplateFile {
 }
 
 export interface RegistryEntry {
+  source?: string
   name: string
   version: string
   type: RegistryEntryType

@@ -102,7 +102,7 @@ export async function runUpdate(options: UpdateOptions = {}): Promise<UpdateResu
       fileHashes[rendered.relativePath] = rendered.hash
     }
 
-    if (!dryRun && recordInstallation(lockMap, target.entry, registry.source, fileHashes)) {
+    if (!dryRun && recordInstallation(lockMap, target.entry, target.entry.source ?? registry.source, fileHashes)) {
       lockChanged = true
     }
     updated.add(target.entry.name)

@@ -52,7 +52,7 @@ export async function installPlan(
       results.push(entry.name)
     }
 
-    if (!dryRun && recordInstallation(installed, entry, registry.source, fileHashes)) {
+    if (!dryRun && recordInstallation(installed, entry, entry.source ?? registry.source, fileHashes)) {
       lockChanged = true
     }
   }

@@ -10,7 +10,7 @@ import { DEFAULT_CONFIG } from '../core/constants'
 import { componentIcons } from './builtin/component-icons'
 import { createTemplateContext, remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
-import { builtinBlocks, builtinComponents, builtinThemes, toRegistryMap } from './builtin'
+import { builtinBlocks, builtinComponents, builtinThemes, builtinRegistry, toRegistryMap } from './builtin'
 import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
 
 export { registryFileTarget }
@@ -340,6 +340,8 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
     throw new Error('Remote registry payload must be an array or an object containing an array field.')
   }
 
+  const item = payload as RemoteRegistryEntry
+  if (normalizeString(item.name) && normalizeRemoteEntryType(item.type)) return [item]
   const container = payload as RemoteRegistryContainer
   if (Array.isArray(container.entries)) {
     return container.entries as RemoteRegistryEntry[]
@@ -376,10 +378,21 @@ async function loadRemoteItems(
 
   const requested = new Set(names ?? byName.keys())
   const loaded = new Map<string, RegistryEntry>()
+  const inherited = new Map<string, RegistryEntry>()
   const seen = new Set<string>()
   while (requested.size) {
     const batch = [...requested].flatMap(name => byName.get(name) ?? [])
-    for (const name of requested) seen.add(name)
+    const defaults: RegistryEntry[] = []
+    for (const name of requested) {
+      seen.add(name)
+      // A custom catalog can override individual controls and use the Fict
+      // library for the rest. Never fetch an arbitrary URL from a dependency.
+      if (!byName.has(name) && builtinRegistry[name]) {
+        const entry = { ...builtinRegistry[name], source: 'builtin' }
+        defaults.push(entry)
+        inherited.set(name, entry)
+      }
+    }
     requested.clear()
     const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
       const name = normalizeString(entry.name)!
@@ -399,16 +412,16 @@ async function loadRemoteItems(
       if (!result) throw new Error(`Registry item "${name}" has no usable files.`)
       return result
     })
-    for (const item of items) {
+    for (const item of [...defaults, ...items]) {
       loaded.set(`${item.type}:${item.name}`, item)
       for (const dependency of item.registryDependencies) {
-        if (!byName.has(dependency)) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
+        if (!byName.has(dependency) && !builtinRegistry[dependency]) throw new Error(`Unknown registry dependency "${dependency}" in "${item.name}".`)
         if (!seen.has(dependency)) requested.add(dependency)
       }
     }
   }
   // Preserve the full catalog for unknown-item diagnostics and kind resolution.
-  return catalog.map(item => loaded.get(`${item.type}:${item.name}`) ?? item)
+  return [...catalog.map(item => loaded.get(`${item.type}:${item.name}`) ?? item), ...inherited.values()]
 }
 
 async function normalizeRemoteEntries(

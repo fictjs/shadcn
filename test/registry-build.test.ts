@@ -67,3 +67,34 @@ it('checks every output path and source before the first write', async () => {
   await expect(buildRegistry({ cwd })).rejects.toThrow('also an output directory')
   expect(await readdir(cwd)).toEqual(['registry.json'])
 })
+
+it('accepts an individual manifest and installs missing built-in dependencies offline', async () => {
+  await put('package.json', '{}')
+  const registry = pathToFileURL(path.join(cwd, 'news.json')).href
+  await put('fictcn.json', { registry })
+  const item = {
+    name: 'news', type: 'registry:ui', registryDependencies: ['button'],
+    files: [{ type: 'registry:ui', path: 'news.tsx', content: 'export const News = () => <p>News</p>' }],
+  }
+  await put('news.json', item)
+  const result = await runAdd({ cwd, components: ['news'], skipInstall: true })
+  expect(result.added).toEqual(expect.arrayContaining(['button', 'news']))
+  const lock = JSON.parse(await read('fictcn.lock.json'))
+  expect(lock.components.button.source).toBe('builtin')
+  expect(lock.components.news.source).toBe(registry)
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  await put('news.json', { ...item, registryDependencies: ['https://example.invalid/chart.json'] })
+  await expect(runView({ cwd, items: ['news'] })).rejects.toThrow('Unknown registry dependency')
+})
+
+it('prefers local replacements to builtins in an extended registry', async () => {
+  await put('package.json', '{}')
+  const registry = pathToFileURL(path.join(cwd, 'registry.json')).href
+  await put('registry.json', { ...root, items: ['badge', 'button'].map(name => ({
+    name, type: 'registry:ui', registryDependencies: name === 'badge' ? ['button'] : [],
+    files: [{ type: 'registry:ui', path: name + '.tsx', content: 'export const local = true' }],
+  })) })
+  const items = await runView({ cwd, registry, items: ['badge'], dependencies: true })
+  expect(items.map(item => item.name)).toEqual(['button', 'badge'])
+  expect(items[0].files[0].content).toContain('export const local = true')
+})
