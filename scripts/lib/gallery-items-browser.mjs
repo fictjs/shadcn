@@ -10,6 +10,13 @@ export async function checkGalleryItems(page, mount) {
   await expect(button).toBeFocused()
 
   await mount('item-example')
+  const links = page.getByRole('link', { name: /^With Actions/ })
+  await expect(links).toHaveCount(3)
+  for (const link of await links.all()) {
+    await expect(link.getByRole('button')).toHaveCount(0)
+    await link.press('Tab')
+    await expect(page.getByRole('button', { name: 'Share', exact: true }).and(page.locator(':focus'))).toHaveCount(1)
+  }
   const detail = page.getByRole('button', { name: /Explored 4 files/ })
   await detail.click()
   const drawer = page.getByRole('dialog', { name: 'Explored files' })

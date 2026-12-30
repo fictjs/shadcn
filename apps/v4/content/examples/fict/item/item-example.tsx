@@ -904,18 +904,18 @@ function DefaultLinkItems() {
             </ItemContent>
           </a>
         </Item>
-        <Item asChild>
-          <a href="#">
+        <Item>
+          <a href="#" class="min-w-0 flex-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
             <ItemContent>
               <ItemTitle>With Actions (Link)</ItemTitle>
               <ItemDescription>Link item that also has action buttons.</ItemDescription>
             </ItemContent>
-            <ItemActions>
-              <Button variant="outline" size="sm">
-                Share
-              </Button>
-            </ItemActions>
           </a>
+          <ItemActions>
+            <Button type="button" variant="outline" size="sm">
+              Share
+            </Button>
+          </ItemActions>
         </Item>
       </ItemGroup>
     </Example>
@@ -962,18 +962,18 @@ function OutlineLinkItems() {
             </ItemContent>
           </a>
         </Item>
-        <Item variant="outline" asChild>
-          <a href="#">
+        <Item variant="outline">
+          <a href="#" class="min-w-0 flex-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
             <ItemContent>
               <ItemTitle>With Actions (Link)</ItemTitle>
               <ItemDescription>Link item that also has action buttons.</ItemDescription>
             </ItemContent>
-            <ItemActions>
-              <Button variant="outline" size="sm">
-                Share
-              </Button>
-            </ItemActions>
           </a>
+          <ItemActions>
+            <Button type="button" variant="outline" size="sm">
+              Share
+            </Button>
+          </ItemActions>
         </Item>
       </ItemGroup>
     </Example>
@@ -1020,18 +1020,18 @@ function MutedLinkItems() {
             </ItemContent>
           </a>
         </Item>
-        <Item variant="muted" asChild>
-          <a href="#">
+        <Item variant="muted">
+          <a href="#" class="min-w-0 flex-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
             <ItemContent>
               <ItemTitle>With Actions (Link)</ItemTitle>
               <ItemDescription>Link item that also has action buttons.</ItemDescription>
             </ItemContent>
-            <ItemActions>
-              <Button variant="outline" size="sm">
-                Share
-              </Button>
-            </ItemActions>
           </a>
+          <ItemActions>
+            <Button type="button" variant="outline" size="sm">
+              Share
+            </Button>
+          </ItemActions>
         </Item>
       </ItemGroup>
     </Example>
