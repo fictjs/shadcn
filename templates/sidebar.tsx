@@ -134,12 +134,12 @@ export function Sidebar(props: SidebarProps) {
   const context = useContext(SidebarContext)
   const {
     class: classProp, className = classProp, children, side = 'left', variant = 'sidebar', collapsible = 'offcanvas', position = 'fixed',
-    mobileTitle = 'Sidebar', mobileDescription = 'Navigation for this page', dir, ...rest
+    mobileTitle = 'Sidebar', mobileDescription = 'Navigation for this page', dir, ref, ...rest
   } = props
   // Preserve the standalone navigation panel used by existing Fict layouts.
   if (!context || collapsible === 'none') {
     return (
-      <aside dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-side={side} data-variant={variant}
+      <aside ref={ref} dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-side={side} data-variant={variant}
         class={cn('flex h-full w-[var(--sidebar-width,18rem)] shrink-0 flex-col bg-sidebar text-sidebar-foreground',
           side === 'left' ? 'border-r' : 'border-l', className)} {...rest}>
         {children}
@@ -152,11 +152,17 @@ export function Sidebar(props: SidebarProps) {
   const width = () => !icon() ? 'w-[var(--sidebar-width)]' : variant === 'sidebar'
     ? 'w-[var(--sidebar-width-icon)]' : 'w-[calc(var(--sidebar-width-icon)+1rem)]'
 
+  // The desktop ref belongs to an aside. On mobile the same owner receives
+  // the sheet's div, including the null callback when the panel unmounts.
+  function setMobileRef(node: HTMLDivElement | null) {
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
   const mobileOpen = () => sidebar.openMobile
   return sidebar.isMobile ? (
     <Sheet open={mobileOpen} onOpenChange={sidebar.setOpenMobile}>
       <SheetPortal>
-        <SheetContent side={side} dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-mobile="true"
+        <SheetContent ref={ref ? setMobileRef : undefined} side={side} dir={dir} data-slot="sidebar" data-sidebar="sidebar" data-mobile="true"
           class={cn('flex w-[min(18rem,90vw)] flex-col gap-0 bg-sidebar p-0 text-sidebar-foreground', className)} {...rest}>
           <SheetTitle class="sr-only">{mobileTitle}</SheetTitle>
           <SheetDescription class="sr-only">{mobileDescription}</SheetDescription>
@@ -173,6 +179,7 @@ export function Sidebar(props: SidebarProps) {
           class={cn('relative bg-transparent transition-[width] duration-200 ease-linear', hidden() ? 'w-0' : width(), 'cn-sidebar-gap')} />
       ) : null}
       <aside
+        ref={ref}
         data-slot="sidebar-container"
         data-side={side}
         inert={hidden() || undefined}

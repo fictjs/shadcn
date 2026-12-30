@@ -53,7 +53,7 @@ export const overlayComponentRegistry: RegistryEntry[] = [
     files: [
       {
         path: '{{componentsDir}}/dialog.tsx',
-        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
@@ -67,19 +67,12 @@ export function DialogTrigger(props: Parameters<typeof DialogPrimitive.Trigger>[
   return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-export function DialogOverlay(props: GenericProps) {
+export function DialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Overlay data-slot='dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-dialog-overlay', className)} {...rest} />
 }
 
-type DialogContentProps = GenericProps & { showCloseButton?: boolean; closeLabel?: string }
+type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { showCloseButton?: boolean; closeLabel?: string }
 
 function DialogSurface(props: DialogContentProps) {
   const { class: classProp, className = classProp, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
@@ -104,12 +97,12 @@ function DialogSurface(props: DialogContentProps) {
   )
 }
 
-export function DialogHeader(props: GenericProps) {
+export function DialogHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='dialog-header' class={cn('flex flex-col space-y-1.5 text-center sm:text-left', 'cn-dialog-header', className)} {...rest} />
 }
 
-export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; closeLabel?: string }) {
+export function DialogFooter(props: JSX.IntrinsicElements['div'] & { showCloseButton?: boolean; closeLabel?: string }) {
   const { class: classProp, className = classProp, children, showCloseButton = false, closeLabel = 'Close', ...rest } = props
   return (
     <div data-slot='dialog-footer' class={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', 'cn-dialog-footer', className)} {...rest}>
@@ -119,12 +112,12 @@ export function DialogFooter(props: GenericProps & { showCloseButton?: boolean; 
   )
 }
 
-export function DialogTitle(props: GenericProps) {
+export function DialogTitle(props: Parameters<typeof DialogPrimitive.Title>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Title data-slot='dialog-title' class={cn('text-lg font-semibold leading-none tracking-tight', 'cn-dialog-title', className)} {...rest} />
 }
 
-export function DialogDescription(props: GenericProps) {
+export function DialogDescription(props: Parameters<typeof DialogPrimitive.Description>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Description data-slot='dialog-description' class={cn('text-sm text-muted-foreground', 'cn-dialog-description', className)} {...rest} />
 }
@@ -146,7 +139,7 @@ export function DialogClose(props: Parameters<typeof DialogPrimitive.Close>[0]) 
     files: [
       {
         path: '{{componentsDir}}/alert-dialog.tsx',
-        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { AlertDialog as AlertDialogPrimitive } from '@fictjs/radix-ui'
 
@@ -158,20 +151,13 @@ export function AlertDialogTrigger(props: Parameters<typeof AlertDialogPrimitive
   return <AlertDialogPrimitive.Trigger data-slot='alert-dialog-trigger' {...props} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-type AlertDialogContentProps = GenericProps & {
+type AlertDialogContentProps = Parameters<typeof AlertDialogPrimitive.Content>[0] & {
   size?: 'default' | 'sm'
 }
 
-type AlertDialogActionProps = GenericProps & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
+type AlertDialogActionProps = Parameters<typeof AlertDialogPrimitive.Action>[0] & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, 'variant' | 'size'>
 
-export function AlertDialogOverlay(props: GenericProps) {
+export function AlertDialogOverlay(props: Parameters<typeof AlertDialogPrimitive.Overlay>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
 }
@@ -198,27 +184,27 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
   )
 }
 
-export function AlertDialogHeader(props: GenericProps) {
+export function AlertDialogHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-dialog-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-alert-dialog-header', className)} {...rest} />
 }
 
-export function AlertDialogFooter(props: GenericProps) {
+export function AlertDialogFooter(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-dialog-footer' class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', 'cn-alert-dialog-footer', className)} {...rest} />
 }
 
-export function AlertDialogTitle(props: GenericProps) {
+export function AlertDialogTitle(props: Parameters<typeof AlertDialogPrimitive.Title>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Title data-slot='alert-dialog-title' class={cn('text-lg font-semibold', 'cn-alert-dialog-title', className)} {...rest} />
 }
 
-export function AlertDialogDescription(props: GenericProps) {
+export function AlertDialogDescription(props: Parameters<typeof AlertDialogPrimitive.Description>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <AlertDialogPrimitive.Description data-slot='alert-dialog-description' class={cn('text-sm text-muted-foreground', 'cn-alert-dialog-description', className)} {...rest} />
 }
 
-export function AlertDialogMedia(props: GenericProps) {
+export function AlertDialogMedia(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='alert-dialog-media' class={cn('mb-2 flex size-10 items-center justify-center rounded-full bg-muted [&_svg]:size-5', 'cn-alert-dialog-media', className)} {...rest} />
 }
@@ -359,7 +345,7 @@ function HoverCardSurface(props: HoverCardContentProps) {
     files: [
       {
         path: '{{componentsDir}}/sheet.tsx',
-        content: context => `import { createContext, onMount, untrack, useContext, type FictNode } from 'fict'
+        content: context => `import { createContext, onMount, untrack, useContext, type FictNode, type JSX } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 import { XIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
@@ -394,16 +380,9 @@ export function SheetClose(props: Parameters<typeof DialogPrimitive.Close>[0]) {
   return <DialogPrimitive.Close data-slot='sheet-close' {...props} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
+type SheetContentProps = Parameters<typeof DialogPrimitive.Content>[0] & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
 
-type SheetContentProps = GenericProps & VariantProps<typeof sheetVariants> & { overlay?: FictNode; showCloseButton?: boolean; closeLabel?: string }
-
-export function SheetOverlay(props: GenericProps) {
+export function SheetOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', 'cn-sheet-overlay', className)} {...rest} />
 }
@@ -425,22 +404,22 @@ function SheetSurface(props: SheetContentProps) {
   )
 }
 
-export function SheetHeader(props: GenericProps) {
+export function SheetHeader(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='sheet-header' class={cn('flex flex-col space-y-2 text-center sm:text-left', 'cn-sheet-header', className)} {...rest} />
 }
 
-export function SheetFooter(props: GenericProps) {
+export function SheetFooter(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
   return <div data-slot='sheet-footer' class={cn('mt-auto flex flex-col gap-2 sm:flex-row sm:justify-end', 'cn-sheet-footer', className)} {...rest} />
 }
 
-export function SheetTitle(props: GenericProps) {
+export function SheetTitle(props: Parameters<typeof DialogPrimitive.Title>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Title data-slot='sheet-title' class={cn('text-lg font-semibold text-foreground', 'cn-sheet-title', className)} {...rest} />
 }
 
-export function SheetDescription(props: GenericProps) {
+export function SheetDescription(props: Parameters<typeof DialogPrimitive.Description>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
   return <DialogPrimitive.Description data-slot='sheet-description' class={cn('text-sm text-muted-foreground', 'cn-sheet-description', className)} {...rest} />
 }

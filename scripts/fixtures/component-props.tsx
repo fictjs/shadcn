@@ -7,6 +7,9 @@ import { RadioGroup } from '@/components/ui/radio-group'
 import { Toggle } from '@/components/ui/toggle'
 import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
+import { DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog'
+import { AlertDialogAction, AlertDialogContent } from '@/components/ui/alert-dialog'
+import { SheetContent, SheetDescription } from '@/components/ui/sheet'
 
 export function Disclosure() {
   return (
@@ -70,3 +73,26 @@ export const invalidAvatar = <Avatar src="/avatar.png" />
 export const divider = <Separator orientation={() => 'vertical'} onFocus={event => event.currentTarget.focus()} />
 // @ts-expect-error href belongs on the anchor inside a slotted divider
 export const invalidDivider = <Separator href="/profile" />
+
+export const ownedDialog = (
+  <DialogContent onEscapeKeyDown={event => event.key} onOpenAutoFocus={event => event.preventDefault()}>
+    <DialogTitle onClick={event => event.currentTarget.focus()}>Draft</DialogTitle>
+    <DialogFooter showCloseButton onKeyDown={event => event.currentTarget.focus()} />
+  </DialogContent>
+)
+export const decision = (
+  <AlertDialogContent size="sm" onCloseAutoFocus={event => event.preventDefault()}>
+    <AlertDialogAction onClick={event => event.currentTarget.focus()}>Approve</AlertDialogAction>
+  </AlertDialogContent>
+)
+export const panel = (
+  <SheetContent onPointerDownOutside={event => event.detail.originalEvent.pointerId}>
+    <SheetDescription onFocus={event => event.currentTarget.focus()}>Edit</SheetDescription>
+  </SheetContent>
+)
+// @ts-expect-error alert dialogs require an explicit decision
+export const outsideAlert = <AlertDialogContent onPointerDownOutside={() => {}} />
+// @ts-expect-error skip the escape shortcut by preventing the event
+export const invalidEscape = <DialogContent onEscapeKeyDown={true} />
+// @ts-expect-error a sheet receives a focus event for outside focus
+export const invalidOutside = <SheetContent onFocusOutside={(event: MouseEvent) => event.button} />
