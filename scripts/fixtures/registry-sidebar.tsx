@@ -10,7 +10,8 @@ function Dashboard() {
   const state = useSidebar()
   return (
     <>
-      <Sidebar collapsible="icon" side="right" variant="inset">
+      <Sidebar collapsible="icon" side="right" variant="inset"
+        ref={node => { if (node) node.dataset.refHost = node.localName }}>
         <SidebarHeader><SidebarInput aria-label="Search projects" /></SidebarHeader>
         <SidebarSeparator />
         <SidebarContent aria-label="Workspace">

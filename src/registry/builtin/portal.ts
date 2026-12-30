@@ -60,3 +60,22 @@ export function ${name}Content(props: ${name}ContentProps & PortalOptions) {
   return <${name}Portal container={container} forceMount={props.forceMount}><${name}Surface {...rest} /></${name}Portal>
 }`
 }
+
+export const contentRef = `// Bind inside Presence. A lazy content ref passed through the primitive
+// would be invoked as a getter by Presence instead of receiving the node.
+function ContentRef(props: { target: NonNullable<JSX.IntrinsicElements['div']['ref']> }) {
+  if (typeof document === 'undefined') return null
+  const marker = document.createComment('')
+  onMount(() => {
+    const node = marker.parentElement as HTMLDivElement | null
+    const ref = props.target
+    if (!node) return
+    if (typeof ref === 'function') {
+      ref(node)
+      return () => ref(null)
+    }
+    ref.current = node
+    return () => { if (ref.current === node) ref.current = null }
+  })
+  return marker
+}`

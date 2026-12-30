@@ -1,4 +1,5 @@
-import { onCleanup } from 'fict'
+import { createRef, onCleanup } from 'fict'
+import { createSignal } from 'fict/advanced'
 import { Dialog, DialogContent, DialogDescription, DialogPortal, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import {
@@ -7,6 +8,11 @@ import {
 } from '@/components/ui/alert-dialog'
 
 export default function ModalSlots() {
+  const sheet = createRef<HTMLDivElement>()
+  const hosts = createSignal('closed')
+  function host(node: HTMLDivElement | null) {
+    hosts(node?.getAttribute('data-slot') ?? 'closed')
+  }
   const container = typeof document === 'undefined' ? null : document.createElement('section')
   if (container) {
     container.id = 'dialog-owner'
@@ -15,9 +21,11 @@ export default function ModalSlots() {
   }
   return (
     <div class="relative overflow-hidden" id="clipped">
+      <output id="host">{hosts()}</output>
+      <button type="button" onClick={() => host(sheet.current)}>Read panel ref</button>
       <AlertDialog>
         <AlertDialogTrigger>Review changes</AlertDialogTrigger>
-        <AlertDialogContent size="sm">
+        <AlertDialogContent ref={host} size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia>!</AlertDialogMedia>
             <AlertDialogTitle>Apply changes?</AlertDialogTitle>
@@ -32,7 +40,7 @@ export default function ModalSlots() {
       <Dialog>
         <DialogTrigger>Open in owner</DialogTrigger>
         <DialogPortal container={container}>
-          <DialogContent>
+          <DialogContent ref={host}>
             <DialogTitle>Owned</DialogTitle>
             <DialogDescription>Custom container</DialogDescription>
             <Dialog>
@@ -47,7 +55,8 @@ export default function ModalSlots() {
       </Dialog>
       <Sheet>
         <SheetTrigger>Show panel</SheetTrigger>
-        <SheetContent portalled={false}>
+        <SheetContent portalled={false} ref={sheet}>
+          <button type="button" onClick={() => host(sheet.current)}>Read open ref</button>
           <SheetHeader>
             <SheetTitle>Inline panel</SheetTitle>
             <SheetDescription>Stays inside the host</SheetDescription>

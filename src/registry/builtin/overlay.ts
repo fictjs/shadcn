@@ -1,4 +1,4 @@
-import { portalComponents } from './portal'
+import { contentRef, portalComponents } from './portal'
 import { componentSource } from './source-template'
 import type { RegistryEntry } from '../types'
 
@@ -74,8 +74,10 @@ export function DialogOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[
 
 type DialogContentProps = Parameters<typeof DialogPrimitive.Content>[0] & { showCloseButton?: boolean; closeLabel?: string }
 
+${contentRef}
+
 function DialogSurface(props: DialogContentProps) {
-  const { class: classProp, className = classProp, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, ref, children, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       <DialogOverlay />
@@ -88,6 +90,7 @@ function DialogSurface(props: DialogContentProps) {
         )}
         {...rest}
       >
+        {ref && <ContentRef target={ref} />}
         {children}
         {showCloseButton && <DialogPrimitive.Close aria-label={closeLabel} data-slot='dialog-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring', 'cn-dialog-close')}>
           <XIcon class='size-4' />
@@ -162,8 +165,10 @@ export function AlertDialogOverlay(props: Parameters<typeof AlertDialogPrimitive
   return <AlertDialogPrimitive.Overlay data-slot='alert-dialog-overlay' class={cn('fixed inset-0 z-50 bg-background/80 backdrop-blur-sm', 'cn-alert-dialog-overlay', className)} {...rest} />
 }
 
+${contentRef}
+
 function AlertDialogSurface(props: AlertDialogContentProps) {
-  const { class: classProp, className = classProp, children, size = 'default', ...rest } = props
+  const { class: classProp, className = classProp, ref, children, size = 'default', ...rest } = props
   return (
     <>
       <AlertDialogOverlay />
@@ -178,6 +183,7 @@ function AlertDialogSurface(props: AlertDialogContentProps) {
         )}
         {...rest}
       >
+        {ref && <ContentRef target={ref} />}
         {children}
       </AlertDialogPrimitive.Content>
     </>
@@ -387,12 +393,15 @@ export function SheetOverlay(props: Parameters<typeof DialogPrimitive.Overlay>[0
   return <DialogPrimitive.Overlay data-slot='sheet-overlay' class={cn('fixed inset-0 z-50 bg-black/80', 'cn-sheet-overlay', className)} {...rest} />
 }
 
+${contentRef}
+
 function SheetSurface(props: SheetContentProps) {
-  const { class: classProp, className = classProp, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
+  const { class: classProp, className = classProp, ref, children, side = 'right', overlay, showCloseButton = true, closeLabel = 'Close', ...rest } = props
   return (
     <>
       {overlay === undefined ? <SheetOverlay /> : overlay}
       <DialogPrimitive.Content data-slot='sheet-content' data-side={side} class={cn(sheetVariants({ side }), 'cn-sheet-content', className)} {...rest}>
+        {ref && <ContentRef target={ref} />}
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close aria-label={closeLabel} data-slot='sheet-close' class={cn('absolute end-4 top-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-2', 'cn-sheet-close')}>

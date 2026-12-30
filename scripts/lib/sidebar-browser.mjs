@@ -12,6 +12,7 @@ export async function checkSidebar(page, mount, example) {
     await page.setViewportSize({ width: 1200, height: 740 })
     await expect(status).toHaveText('expanded/desktop/closed')
     await expect(sidebar).toHaveAttribute('data-side', 'right')
+    await expect(page.locator('[data-slot=sidebar-container]')).toHaveAttribute('data-ref-host', 'aside')
     await expect(trigger.locator('svg[data-icon-name="PanelLeftIcon"]')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Standalone' })).toBeVisible()
     await expect(menu).toHaveAttribute('data-active', 'true')
@@ -43,6 +44,7 @@ export async function checkSidebar(page, mount, example) {
     const drawer = page.getByRole('dialog', { name: 'Sidebar' })
     await expect(drawer).toBeVisible()
     await expect(drawer).toHaveAttribute('data-side', 'right')
+    await expect(drawer).toHaveAttribute('data-ref-host', 'div')
     await expect(drawer.getByRole('link', { name: 'Unread' })).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(drawer).toHaveCount(0)
@@ -53,6 +55,7 @@ export async function checkSidebar(page, mount, example) {
     await expect(status).toHaveText('collapsed/desktop/closed')
     await expect(sidebar).toHaveAttribute('data-collapsible', 'icon')
     await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('[data-slot=sidebar-container]')).toHaveAttribute('data-ref-host', 'aside')
   } finally {
     if (original) await page.setViewportSize(original)
   }
