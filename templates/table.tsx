@@ -3,11 +3,15 @@ import { isReactive } from 'fict/advanced'
 import { cn } from '@/lib/cn'
 
 type DivProps = JSX.IntrinsicElements['div']
-type TableProps = JSX.IntrinsicElements['table']
+export type TableSortDescriptor = { column: string | number; direction: 'ascending' | 'descending' }
+type TableProps = JSX.IntrinsicElements['table'] & {
+  sortDescriptor?: TableSortDescriptor | (() => TableSortDescriptor | undefined)
+  onSortChange?: (sort: TableSortDescriptor) => void
+}
 type SectionProps = JSX.IntrinsicElements['thead']
 type BodyProps = JSX.IntrinsicElements['tbody'] & { renderEmptyState?: () => FictNode }
 type RowProps = JSX.IntrinsicElements['tr']
-type HeadProps = JSX.IntrinsicElements['th'] & { isRowHeader?: boolean }
+type HeadProps = JSX.IntrinsicElements['th'] & { isRowHeader?: boolean; allowsSorting?: boolean }
 type CellProps = JSX.IntrinsicElements['td']
 type CaptionProps = JSX.IntrinsicElements['caption']
 
@@ -77,14 +81,22 @@ function rowContent(children: FictNode, headers: Set<number> | undefined) {
 
 function createTableScope(props: TableProps) {
   const layout = createMemo(() => columns(props.children))
-  return { layout: () => layout() }
+  const descriptor = () => typeof props.sortDescriptor === 'function' ? props.sortDescriptor() : props.sortDescriptor
+  function direction(column: string) {
+    const sort = descriptor()
+    return sort && String(sort.column) === column ? sort.direction : undefined
+  }
+  function sortBy(column: string) {
+    props.onSortChange?.({ column, direction: direction(column) === 'ascending' ? 'descending' : 'ascending' })
+  }
+  return { layout: () => layout(), direction, sortBy, sortable: () => !!props.onSortChange }
 }
 
 const TableContext = createContext<ReturnType<typeof createTableScope> | null>(null)
 
 export function Table(props: TableProps) {
   const scope = createTableScope(props)
-  const { class: classProp, className = classProp, ...rest } = props
+  const { sortDescriptor, onSortChange, class: classProp, className = classProp, ...rest } = props
   return (
     <TableContext.Provider value={scope}>
       <div data-slot='table-container' class={cn('relative w-full overflow-x-auto', 'cn-table-container')}>
@@ -131,8 +143,28 @@ export function TableRow(props: RowProps) {
 }
 
 export function TableHead(props: HeadProps) {
-  const { class: classProp, className = classProp, isRowHeader, ...rest } = props
-  return <th data-slot='table-head' data-row-header={isRowHeader || undefined} scope='col' class={cn('h-10 px-2 text-start align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0', 'cn-table-head', className)} {...rest} />
+  const scope = useContext(TableContext)
+  const { class: classProp, className = classProp, children, id, isRowHeader, allowsSorting, ...rest } = props
+  const sortable = !!allowsSorting && id != null && scope?.sortable()
+  const direction = id == null ? undefined : scope?.direction(id)
+  return (
+    <th
+      id={id} data-slot='table-head' data-row-header={isRowHeader || undefined} scope='col'
+      aria-sort={direction}
+      class={cn('h-10 px-2 text-start align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0', 'cn-table-head', className)}
+      {...rest}
+    >
+      {sortable ? (
+        <button
+          type="button" class="inline-flex items-center gap-1 rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          onClick={() => { if (id != null) scope?.sortBy(id) }}
+        >
+          {children}
+          <span aria-hidden="true">{direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕'}</span>
+        </button>
+      ) : children}
+    </th>
+  )
 }
 
 function RowHeaderCell(props: Record<string, unknown>) {

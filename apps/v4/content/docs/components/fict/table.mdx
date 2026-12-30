@@ -83,3 +83,4 @@ export default function TableExample() {
 - `Table` wraps a native table in a horizontally scrollable container. Use `TableCaption` to describe the data.
 - Use `TableHead` for headers and `TableCell` for values. Provide `scope` on headers when rows and columns both have labels.
 - You can put `TableHead` directly inside `TableHeader` for a single header row. Set `isRowHeader` on a column to render the corresponding body cells as row headings. `TableBody` accepts a `renderEmptyState` callback for an empty collection.
+- For controlled sorting, put `allowsSorting` and a stable `id` on a `TableHead` with a plain label. The header renders a keyboard-accessible button. Set `sortDescriptor` and update the displayed rows in `onSortChange`, which receives the column and direction.
