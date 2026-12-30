@@ -36,7 +36,7 @@ export async function main(argv: string[]): Promise<void> {
   registerPreset(program)
   registerRegistry(program)
 
-  program.command('mcp')
+  const mcp = program.command('mcp')
     .description('Serve read-only Fict registry tools over MCP stdio')
     .action(async () => {
       const [{ serveStdio }, { createServer }] = await Promise.all([
@@ -45,6 +45,18 @@ export async function main(argv: string[]): Promise<void> {
       serveStdio(() => createServer(location()), {
         onerror: () => console.error('MCP transport error.'),
       })
+    })
+
+  mcp.command('init')
+    .description('Configure a Fict MCP client for this project')
+    .option('--client <name>', 'claude, cursor, vscode, codex or opencode')
+    .option('-f, --force', 'Replace the existing fictcn server entry')
+    .option('-s, --silent', 'Mute output')
+    .option('--skip-install', 'Use npx if the CLI is not installed locally')
+    .option('--dry-run', 'Preview the client configuration and dependency changes')
+    .action(async options => {
+      const { runMcpInit } = await import('../commands/mcp-init')
+      await runMcpInit({ ...location(), ...options })
     })
 
   program.command('migrate')
