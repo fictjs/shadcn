@@ -4,6 +4,7 @@ import preview02Source from '../../../templates/blocks/preview-02.tsx?raw'
 import previewSource from '../../../templates/blocks/preview.tsx?raw'
 import newComponents01Source from '../../../templates/blocks/new-components-01.tsx?raw'
 import dashboard01Source from '../../../templates/blocks/dashboard-01.tsx?raw'
+import authSource from '../../../templates/blocks/authentication-01.tsx?raw'
 import app01Source from '../../../templates/blocks/app-01.tsx?raw'
 import playgroundData from '../../../templates/blocks/playground-01-data.ts?raw'
 import playground01Source from '../../../templates/blocks/playground-01.tsx?raw'
@@ -24,6 +25,7 @@ export const showcaseBlocks = [
   blockSource('new-components-01', 'Search projects and filter running deployments using field, item and empty states', newComponents01Source),
   exampleWithData('tasks-01', 'Task tracker with faceted filters, row editing, selection and pagination', tasks01Source, taskData),
   exampleWithData('playground-01', 'Prompt playground with local presets, model settings and request previews', playground01Source, playgroundData, ['@fictjs/hooks@0.32.0']),
+  blockSource('authentication-01', 'Responsive email and GitHub sign-in form with local loading states', authSource, ['@fictjs/id']),
   blockSource('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source),
   blockSource('sera-01', 'Editorial dashboard with audience analytics, article editing and an illustrated media library', sera01Source),
   blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),

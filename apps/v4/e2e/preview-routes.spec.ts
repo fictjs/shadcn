@@ -147,7 +147,7 @@ test("the Playground restores shared controls without sharing drafts or unrelate
 })
 
 test("featured examples preview the exact block named in the install command and guide", async ({ page, request }) => {
-  for (const name of ["dashboard", "tasks", "playground"]) {
+  for (const name of ["dashboard", "tasks", "playground", "authentication"]) {
     const query = "?item=" + name + "&preset=lyra"
     const target = name + "-01"
     await page.goto("/create" + query)

@@ -72,6 +72,14 @@ const createExampleItems: CreateCatalogItem[] = [
     description: "A prompt workspace with model settings, local presets and request previews.",
     kind: "example",
   },
+  {
+    key: "example:authentication",
+    id: "authentication",
+    block: "authentication-01",
+    title: "Authentication",
+    description: "An account form with email and GitHub sign-in states.",
+    kind: "example",
+  },
 ]
 
 const createBlockItems: CreateCatalogItem[] = [

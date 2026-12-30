@@ -572,6 +572,12 @@
     "description": "Authentication sign-up form block"
   },
   {
+    "name": "authentication-01",
+    "type": "block",
+    "version": "0.7.0",
+    "description": "Responsive email and GitHub sign-in form with local loading states"
+  },
+  {
     "name": "button-01",
     "type": "block",
     "version": "0.7.0",

@@ -92,6 +92,7 @@
   {"name":"app-01","type":"registry:block","version":"0.7.0","description":"Local task manager with completion, removal and cross-tab updates","manifest":"fict/app-01.json"},
   {"name":"auth/login-form","type":"registry:block","version":"0.1.0","description":"Authentication login form block","manifest":"fict/auth/login-form.json"},
   {"name":"auth/signup-form","type":"registry:block","version":"0.1.0","description":"Authentication sign-up form block","manifest":"fict/auth/signup-form.json"},
+  {"name":"authentication-01","type":"registry:block","version":"0.7.0","description":"Responsive email and GitHub sign-in form with local loading states","manifest":"fict/authentication-01.json"},
   {"name":"button-01","type":"registry:block","version":"0.7.0","description":"A centered gradient button","manifest":"fict/button-01.json"},
   {"name":"calendar-01","type":"registry:block","version":"0.7.0","description":"Single date","manifest":"fict/calendar-01.json"},
   {"name":"calendar-02","type":"registry:block","version":"0.7.0","description":"Select a date across two months","manifest":"fict/calendar-02.json"},

@@ -111,7 +111,7 @@ describe('CLI main command routing', () => {
 
   it('accepts every Create page command with a real builtin theme and target', async () => {
     const items = Object.values(createCatalog).flat()
-    expect(items).toHaveLength(90 + 789 + 3 + 164)
+    expect(items).toHaveLength(90 + 789 + 4 + 165)
     expect(new Set(items.map(item => item.key))).toHaveProperty('size', items.length)
     expect(installThemes).toHaveLength(32)
     for (const [index, item] of items.entries()) {

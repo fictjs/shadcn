@@ -84,7 +84,7 @@ test("unrelated routes keep catalog entries out of resumable page snapshots", as
 test("the Node search endpoint and Pages catalog serve the same example targets", async ({ request }) => {
   const entries = await (await request.get("/api/search.json")).json()
   const targets = (kind: string) => entries.filter((entry: { kind: string }) => entry.kind === kind)
-  expect(targets("Block")).toHaveLength(94)
+  expect(targets("Block")).toHaveLength(95)
   expect(targets("Chart").filter((item: { href: string }) => item.href.includes("#"))).toHaveLength(70)
   const [hit] = await (await request.get("/api/search?query=button%20group%20example")).json()
   expect(hit.url).toBe("/docs/components/fict/button-group#example-button-group-example")
