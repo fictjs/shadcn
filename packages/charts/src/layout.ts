@@ -254,8 +254,8 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
         const distance = outer * ring / levels
         const attrs = {
           stroke: border,
-          fill: options.gridFill && ring % 2 === 0 ? 'var(--chart-muted, #f1f5f9)' : surface,
-          'fill-opacity': options.gridFill ? 1 : 0,
+          fill: options.gridFill ? data[0].values[0].color : surface,
+          'fill-opacity': options.gridFill && ring === levels ? 0.2 : 0,
         }
         plot.background.push(options.grid === 'circle'
           ? { type: 'circle', attrs: { cx: center.x, cy: center.y, r: distance, ...attrs } }
@@ -294,7 +294,10 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
       }
       if (options.axes !== false) {
         const label = options.labels ? labelFor(options, datum, datum.values[0].value) : datum.label
-        marks.push(text(position.x, position.y + 4, label))
+        const lines = label.split('\n')
+        lines.forEach((part, index) => {
+          marks.push(text(position.x, position.y + 4 + (index - (lines.length - 1) / 2) * 13, part))
+        })
       }
       plot.groups.push({ datum, marks, ...anchor })
     }

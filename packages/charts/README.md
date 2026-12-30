@@ -40,6 +40,7 @@ o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 Radar charts accept `radiusAxisAngle` to display numeric ticks along a
 radius in degrees clockwise from the top. Set `axes={false}` to omit the
 category names. The value ticks follow the series scale and `gridLevels`.
+A `labels` formatter can return multiple lines separated by `\n`.
 
 For partial radial charts, set `grid="circle"` to draw complete rings behind
 the values. Use `gridFill` for a track as thick as the ring. Angles start at

@@ -28,10 +28,10 @@ const plots: Record<string, Record<string, string>> = {
   },
   radar: {
     default: 'grid="polygon"', dots: 'dots', 'grid-circle-fill': 'grid="circle" gridFill',
-    'grid-circle-no-lines': 'grid="circle" spokes={false}', 'grid-circle': 'grid="circle"',
-    'grid-custom': 'gridLevels={6} spokes={false}', 'grid-fill': 'gridFill', 'grid-none': 'grid={false}',
-    icons: 'dots', 'label-custom': 'labels={formatLabel}', legend: 'gridFill dots', 'lines-only': 'linesOnly',
-    multiple: '', radius: 'innerRadius={32} outerRadius={95}',
+    'grid-circle-no-lines': 'grid="circle" spokes={false} dots', 'grid-circle': 'grid="circle" dots',
+    'grid-custom': 'gridLevels={1} outerRadius={90} spokes={false}', 'grid-fill': 'gridFill', 'grid-none': 'grid={false} dots',
+    icons: '', 'label-custom': 'labels={formatLabel}', legend: '', 'lines-only': 'linesOnly spokes={false}',
+    multiple: '', radius: 'axes={false} radiusAxisAngle={30}',
   },
   radial: {
     grid: 'grid="circle" innerRadius={30} outerRadius={100} startAngle={90} endAngle={-270}',
@@ -119,8 +119,12 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
   if (monthlyAxis) helpers.push('const formatMonth = (label: string) => label.slice(0, 3)')
   if (options.includes('formatLabel')) {
     imports.push('type ChartDatum')
-    const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
-    helpers.push(`const formatLabel = (value: number, datum: ChartDatum) => ${label}`)
+    if (kind === 'radar') {
+      helpers.push("const formatLabel = (_: number, datum: ChartDatum) => datum.values.map(item => item.value).join('/') + '\\n' + datum.label")
+    } else {
+      const label = variant === 'label-list' || kind === 'radial' ? 'datum.label' : "datum.label + ' · ' + value"
+      helpers.push(`const formatLabel = (value: number, datum: ChartDatum) => ${label}`)
+    }
   }
   if (options.includes('total')) {
     const sum = recipe.series.map(key => 'row.' + key).join(' + ')

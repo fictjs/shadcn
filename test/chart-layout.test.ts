@@ -19,6 +19,14 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it('centers custom multiline radar labels and fills only the outside grid', () => {
+    const plot = buildPlot({ type: 'radar', gridFill: true, labels: () => '186/80\nJanuary', data: [{ value: 186 }] })
+    const labels = plot.groups[0].marks.filter(mark => mark.type === 'text')
+    expect(labels.map(mark => mark.text)).toEqual(['186/80', 'January'])
+    expect(Number(labels[1].attrs.y) - Number(labels[0].attrs.y)).toBe(13)
+    expect(plot.background.filter(mark => mark.attrs['fill-opacity'])).toHaveLength(1)
+  })
+
   it('places radar value ticks along the series scale independently of category labels', () => {
     const data = [{ label: 'one', value: 12 }, { label: 'two', value: 24 }]
     const options = { type: 'radar', data, innerRadius: 12, outerRadius: 84, gridLevels: 2 } as const
