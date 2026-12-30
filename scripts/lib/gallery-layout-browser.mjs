@@ -9,8 +9,25 @@ export async function checkGalleryLayout(page, mount) {
   await expect(page.getByText('Daily snapshots.', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: "See what's new" }).click()
   await expect(page.getByText('Daily reports now include', { exact: false })).toBeVisible()
-  await mount('aspect-ratio-demo')
-  await expect(page.locator('[data-slot="aspect-ratio"] img')).toHaveCount(1)
+  const viewport = page.viewportSize()
+  try {
+    for (const [example, ratio, maxWidth] of [
+      ['demo', 16 / 9, 384], ['square', 1, 192], ['portrait', 9 / 16, 160], ['rtl', 16 / 9, 384],
+    ]) {
+      await mount('aspect-ratio-' + example)
+      const image = page.locator('[data-slot="aspect-ratio"] img')
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 720 })
+        const bounds = await image.boundingBox()
+        expect(bounds.width).toBe(Math.min(width, maxWidth))
+        expect(Math.abs(bounds.height - bounds.width / ratio)).toBeLessThan(1)
+        expect(bounds.x).toBeGreaterThanOrEqual(0)
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
+      }
+    }
+  } finally {
+    await page.setViewportSize(viewport)
+  }
   await mount('empty-icon')
   await expect(page.locator('[data-slot=empty-icon][data-variant=icon] svg')).toBeVisible()
   await mount('tabs-vertical')
