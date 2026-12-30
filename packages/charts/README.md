@@ -34,6 +34,10 @@ The first row stays at index 0 for tooltips and callbacks. Pass
 ticks while keeping full labels for tooltips and screen readers. Horizontal bars
 also support Up and Down for moving between rows.
 
+Set `insideLabels` on horizontal bars or pie slices to put the category inside
+each shape. Combine it with `labels` for numeric values outside the shape.
+`labelLines` connects the outside labels to the pie.
+
 A positive `innerRadius` cuts a donut hole in a pie. Polar angles are measured clockwise in degrees from twelve
 o'clock. Polar charts ignore negative radii and nonpositive pie weights.
 

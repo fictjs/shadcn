@@ -6,7 +6,7 @@ import { chartConfig, chartIcons, chartRows, recipes } from './chart-data'
 const plots: Record<string, Record<string, string>> = {
   bar: {
     active: 'activeIndex={2} colorByDatum rounded={8}', default: 'rounded={8}', horizontal: 'horizontal rounded={5}',
-    interactive: 'rounded={0}', 'label-custom': 'horizontal rounded={4} labels={formatLabel}',
+    interactive: 'rounded={0}', 'label-custom': 'horizontal rounded={4} insideLabels labels',
     label: 'labels rounded={8}', mixed: 'horizontal rounded={5} colorByDatum', multiple: 'rounded={4}',
     negative: 'colorByDatum rounded={0} labels={formatLabel}', stacked: 'stacked rounded={4}',
   },
@@ -18,8 +18,8 @@ const plots: Record<string, Record<string, string>> = {
     'donut-active': 'innerRadius={62} activeIndex={0}',
     'donut-text': 'innerRadius={65} centerText={total} centerLabel="Visitors"',
     donut: 'innerRadius={58}', interactive: 'innerRadius={58} activeIndex={selected()} onSelect={selectSlice} centerText={String(data[selected()].desktop)} centerLabel="Visitors"',
-    'label-custom': 'labels={formatLabel}', 'label-list': 'labels={formatLabel} innerRadius={40}',
-    label: 'labels', legend: '', 'separator-none': 'separator={0}', simple: '', stacked: 'stacked series={[{ key: "mobile" }, { key: "desktop" }]}',
+    'label-custom': 'labels', 'label-list': 'insideLabels',
+    label: 'labels labelLines', legend: '', 'separator-none': 'separator={0}', simple: '', stacked: 'stacked series={[{ key: "mobile" }, { key: "desktop" }]}',
   },
   radar: {
     default: 'grid="polygon"', dots: 'dots', 'grid-circle-fill': 'grid="circle" gridFill',
@@ -131,10 +131,7 @@ export function renderChartBlock(name: string, context: TemplateContext, functio
     if (kind === 'radar') {
       helpers.push("const formatLabel = (_: number, datum: ChartDatum) => datum.values.map(item => item.value).join('/') + '\\n' + datum.label")
     } else {
-      const category = ['label-list', 'negative'].includes(variant) || kind === 'radial' || kind === 'line'
-      helpers.push(category
-        ? 'const formatLabel = (_: number, datum: ChartDatum) => datum.label'
-        : "const formatLabel = (value: number, datum: ChartDatum) => datum.label + ' · ' + value")
+      helpers.push('const formatLabel = (_: number, datum: ChartDatum) => datum.label')
     }
   }
   if (options.includes('total')) {

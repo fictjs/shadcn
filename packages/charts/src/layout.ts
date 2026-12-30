@@ -32,6 +32,10 @@ export interface LayoutOptions {
   curve?: 'linear' | 'step' | 'smooth' | 'natural' | 'monotone'
   dots?: boolean | 'color' | 'square'
   labels?: boolean | ((value: number, datum: ChartDatum) => string)
+  /** Category names inside horizontal bars and pie slices. */
+  insideLabels?: boolean
+  /** Connect outside pie labels to their slices. */
+  labelLines?: boolean
   innerRadius?: number
   outerRadius?: number
   startAngle?: number
@@ -226,6 +230,12 @@ function cartesian(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
         mark.dotSeries = k
         marks.push(mark)
       }
+      if (sideways && options.insideLabels && (!stacked || k === 0)) {
+        const negative = entry.value < 0
+        marks.push(text(start + (negative ? -8 : 8), pos + barSize / 2 + 4, datum.label, {
+          fill: 'var(--background, white)', 'text-anchor': negative ? 'end' : 'start', 'font-size': 12,
+        }))
+      }
       if (options.labels) {
         const x = sideways ? end + 5 : type === 'bar' ? pos + barSize / 2 : mid
         marks.push(text(x, sideways ? mid + 4 : end + (entry.value < 0 ? 14 : -7), labelFor(options, datum, entry.value),
@@ -334,9 +344,19 @@ function polar(plot: Plot, options: LayoutOptions, data: ChartDatum[]) {
         }))
         if (k === 0) {
           anchor = point(origin, radius - thickness / 2, mid)
+          if (options.insideLabels) {
+            const position = point(origin, radius - thickness * 0.36, mid)
+            marks.push(text(position.x, position.y + 4, datum.label, { fill: 'var(--background, white)' }))
+          }
           if (options.labels) {
+            if (options.labelLines) {
+              marks.push(path('M' + xy(point(origin, radius, mid)) + 'L' + xy(point(origin, radius + 10, mid)), { stroke: datum.color }))
+            }
             const position = point(origin, radius + 14, mid)
-            marks.push(text(position.x, position.y + 4, labelFor(options, datum, value)))
+            marks.push(text(position.x, position.y + 4, labelFor(options, datum, value), {
+              'text-anchor': position.x >= origin.x ? 'start' : 'end',
+              fill: options.labelLines ? datum.color : 'currentColor',
+            }))
           }
         }
       }

@@ -44,6 +44,12 @@ async function checkChartCard(page, name) {
     expect(path, name).toMatch(card.curve === 'step' ? /H.*V/ : card.curve === 'linear' ? /L/ : /C/)
   }
   const points = plot.locator('[data-chart-point]')
+  if (name === 'chart-bar-label-custom') await expect(points.first().locator('text')).toHaveText(['January', '186'])
+  if (name === 'chart-pie-label-list') await expect(points.first().locator('text')).toHaveText('Chrome')
+  if (name === 'chart-pie-label-custom' || name === 'chart-pie-label') {
+    await expect(points.first().locator('text')).toHaveText('275')
+    await expect(points.first().locator('path')).toHaveCount(name === 'chart-pie-label' ? 2 : 1)
+  }
   if (name.startsWith('chart-tooltip-')) {
     const tip = page.locator('#app [role=tooltip]')
     await expect(tip, name).toContainText('380')

@@ -19,6 +19,17 @@ describe('responsive chart geometry', () => {
     }
   })
 
+  it('positions category labels inside bars and pie sectors independently of values', () => {
+    const data = [{ label: 'Alpha', value: 5 }, { label: 'Beta', value: 3 }]
+    const bars = buildPlot({ type: 'bar', horizontal: true, axes: false, data, labels: true, insideLabels: true })
+    const [category, value] = bars.groups[0].marks.filter(mark => mark.type === 'text')
+    expect([category.text, value.text]).toEqual(['Alpha', '5'])
+    expect(Number(category.attrs.x)).toBeLessThan(Number(value.attrs.x))
+    const slices = buildPlot({ type: 'pie', data, labels: true, labelLines: true, insideLabels: true })
+    expect(slices.groups[0].marks.filter(item => item.type === 'path')).toHaveLength(2)
+    expect(slices.groups[0].marks.filter(item => item.type === 'text').map(item => item.text)).toEqual(['Alpha', '5'])
+  })
+
   it('identifies series dots separately from transparent hover targets', () => {
     const data = [{ a: 10, b: 15 }, { a: 2, b: 3 }]
     const series = [{ key: 'a' }, { key: 'b' }]
