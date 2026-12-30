@@ -120,6 +120,8 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
   it('shows messaging, code and form interactions with the exported compound parts', () => {
     expectCuratedFamily('qr-code')
     expectCuratedFamily('example')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'example', previewName: 'demo' })).toContain("function Demo")
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'example', previewName: 'component-example' })).toContain("ComponentExample")
     expectCuratedFamily('attachment')
     expectCuratedFamily('bubble')
     expectCuratedFamily('code-block')

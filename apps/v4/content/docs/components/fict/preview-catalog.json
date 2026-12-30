@@ -811,7 +811,9 @@
     "date-input-demo"
   ],
   "example": [
-    "example-demo"
+    "example-demo",
+    "component-example",
+    "demo"
   ],
   "qr-code": [
     "qr-code-demo"
