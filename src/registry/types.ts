@@ -22,6 +22,7 @@ export interface RegistryEntry {
   version: string
   type: RegistryEntryType
   example?: true
+  subtype?: 'hook' | 'lib'
   description: string
   dependencies: string[]
   registryDependencies: string[]

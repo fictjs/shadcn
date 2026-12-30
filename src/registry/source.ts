@@ -13,6 +13,7 @@ export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
   kind: RegistryCatalogKind | 'example'
+  subtype?: 'hook' | 'lib'
   name: string
   description: string
 }
@@ -59,6 +60,7 @@ interface RemoteRegistryEntry {
   type?: unknown
   version?: unknown
   dependencies?: unknown
+  subtype?: unknown
   devDependencies?: unknown
   registryDependencies?: unknown
   files?: unknown
@@ -132,9 +134,16 @@ export function resolveEntryKinds(dataset: RegistryDataset, name: string): Regis
 function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): RegistryCatalogRecord[] {
   return entries.map(entry => ({
     kind: entry.example ? 'example' : kind,
+    subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
     description: entry.description,
   }))
+}
+
+function moduleSubtype(file = '') {
+  if (/^(?:src\/lib|\{\{libDir\}\})\/hooks\//.test(file)) return 'hook' as const
+  if (/^(?:src\/lib|\{\{libDir\}\})\//.test(file)) return 'lib' as const
+  return undefined
 }
 
 function toRegistryMap(entries: RegistryEntry[]): Record<string, RegistryEntry> {
@@ -433,6 +442,8 @@ async function normalizeRemoteEntry(
     name,
     type,
     ...(entry.type === 'registry:example' ? { example: true as const } : {}),
+    subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
+      : entry.type === 'registry:lib' || entry.type === 'lib' || entry.subtype === 'lib' ? 'lib' : undefined,
     version: normalizeString(entry.version) ?? '0.0.0',
     description: normalizeString(entry.description) ?? '',
     dependencies,

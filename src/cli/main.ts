@@ -183,12 +183,21 @@ export async function main(argv: string[]): Promise<void> {
   program
     .command('search')
     .description('Search registry entries')
-    .argument('<query>', 'Search term')
+    .argument('[query]', 'Search term')
+    .option('-q, --query <query>', 'Search by item name or description')
+    .option('-t, --type <types>', 'Filter by comma-separated ui, hook, lib, example, block or theme types')
+    .option('-l, --limit <number>', 'Page size', Number)
+    .option('-o, --offset <number>', 'Number of matches to skip', Number)
+    .option('--json', 'Output search results and pagination as JSON')
     .option('--registry <registry>', 'Registry source (`builtin` or URL to remote registry)')
     .action(async (query, options) => {
-      const output = await runSearchFromRegistry(query, {
+      const output = await runSearchFromRegistry(options.query ?? query ?? '', {
         ...location(),
         registry: options.registry,
+        ...(options.type !== undefined && { type: options.type }),
+        ...(options.json && { json: true }),
+        ...(options.limit !== undefined ? { limit: options.limit } : query === undefined ? { limit: 100 } : {}),
+        ...(options.offset !== undefined && { offset: options.offset }),
       })
       console.log(output.length === 0 ? 'No registry entries matched the query.' : output)
     })

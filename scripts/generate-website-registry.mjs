@@ -93,6 +93,8 @@ const index = entries.map(entry => ({
   name: entry.name,
   type: entry.type,
   version: entry.version,
+  subtype: entry.files[0]?.path.startsWith('{{libDir}}/hooks/') ? 'hook'
+    : entry.files[0]?.path.startsWith('{{libDir}}/') ? 'lib' : undefined,
   description: entry.description,
 }))
 index.push(...exampleIndex.sort((a, b) => a.name.localeCompare(b.name, 'en')))

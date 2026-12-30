@@ -129,6 +129,7 @@
     "name": "create-tanstack-chat",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Local scripted transport for TanStack AI conversations"
   },
   {
@@ -231,6 +232,7 @@
     "name": "is-mobile",
     "type": "ui-component",
     "version": "0.4.0",
+    "subtype": "hook",
     "description": "Viewport mobile helpers and subscription utility"
   },
   {
@@ -345,6 +347,7 @@
     "name": "render-element",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "lib",
     "description": "Compose native Fict elements and callbacks with live primitive state"
   },
   {
@@ -477,60 +480,70 @@
     "name": "use-chat",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Reactive AI SDK chat, stream controls and transport cleanup"
   },
   {
     "name": "use-form",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Typed TanStack Form fields and Standard Schema validation for Fict"
   },
   {
     "name": "use-form-action",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Abortable FormData submissions with pending, error and reset state"
   },
   {
     "name": "use-highlighted-code",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Lazy syntax highlighting with incremental line updates and plain text fallback"
   },
   {
     "name": "use-mobile",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Lifecycle-aware viewport breakpoint accessor"
   },
   {
     "name": "use-sortable",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Keyboard and pointer reordering with stable item identities"
   },
   {
     "name": "use-table",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Reactive table state and cell rendering for TanStack Table 9"
   },
   {
     "name": "use-tanstack-chat",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "TanStack AI streams, structured responses and cancellation for Fict"
   },
   {
     "name": "use-toast",
     "type": "ui-component",
     "version": "0.7.0",
+    "subtype": "hook",
     "description": "Legacy toast handles backed by the shared Toaster"
   },
   {
     "name": "utils",
     "type": "ui-component",
     "version": "0.4.0",
+    "subtype": "lib",
     "description": "Shared utility helpers for classes and formatting"
   },
   {
