@@ -6,6 +6,11 @@ import { cn } from '@/lib/cn'
 type DivProps = JSX.IntrinsicElements['div']
 export type TableSortDescriptor = { column: string | number; direction: 'ascending' | 'descending' }
 type TableProps = Omit<JSX.IntrinsicElements['table'], 'onSelectionChange'> & Omit<KeySelectionOptions, 'keys'> & {
+  dragAndDropHooks?: {
+    active: () => string | null
+    over: () => string | null
+    status: () => string
+  }
   sortDescriptor?: TableSortDescriptor | (() => TableSortDescriptor | undefined)
   onSortChange?: (sort: TableSortDescriptor) => void
 }
@@ -187,7 +192,10 @@ function createTableScope(props: TableProps) {
   function sortBy(column: string) {
     props.onSortChange?.({ column, direction: direction(column) === 'ascending' ? 'descending' : 'ascending' })
   }
-  return { rows, layout: () => layout(), direction, sortBy, sortable: () => !!props.onSortChange }
+  return {
+    rows, layout: () => layout(), direction, sortBy, sortable: () => !!props.onSortChange,
+    drag: () => props.dragAndDropHooks,
+  }
 }
 
 const TableContext = createContext<ReturnType<typeof createTableScope> | null>(null)
@@ -195,13 +203,14 @@ const TableContext = createContext<ReturnType<typeof createTableScope> | null>(n
 export function Table(props: TableProps) {
   const scope = createTableScope(props)
   const {
-    sortDescriptor, onSortChange, selectionMode, selectedKeys, defaultSelectedKeys,
+    dragAndDropHooks, sortDescriptor, onSortChange, selectionMode, selectedKeys, defaultSelectedKeys,
     disabledKeys, onSelectionChange, disallowEmptySelection, class: classProp, className = classProp, ...rest
   } = props
   return (
     <TableContext.Provider value={scope}>
       <div data-slot='table-container' class={cn('relative w-full overflow-x-auto', 'cn-table-container')}>
         <table data-slot='table' class={cn('w-full caption-bottom text-sm', 'cn-table', className)} {...rest} />
+        {dragAndDropHooks ? <span class="sr-only" role="status">{dragAndDropHooks.status()}</span> : null}
       </div>
     </TableContext.Provider>
   )
@@ -222,7 +231,7 @@ export function TableBody(props: BodyProps) {
   const { class: classProp, className = classProp, children, renderEmptyState, ...rest } = props
   const empty = !!renderEmptyState && !parts(children).length
   return (
-    <tbody data-slot='table-body' data-empty={empty ? '' : undefined} class={cn('[&_tr:last-child]:border-0', 'cn-table-body', className)} {...rest}>
+    <tbody data-slot='table-body' data-sortable-list={scope?.drag() ? '' : undefined} data-empty={empty ? '' : undefined} class={cn('[&_tr:last-child]:border-0', 'cn-table-body', className)} {...rest}>
       <BodyContext.Provider value={scope?.rows ?? null}>
         {empty ? <tr><td colSpan={scope?.layout().count ?? 1} class="h-24 text-center">{renderEmptyState?.()}</td></tr> : children}
       </BodyContext.Provider>
@@ -239,8 +248,18 @@ export function TableRow(props: RowProps) {
   const scope = useContext(TableContext)
   const actions = rowActions(useContext(BodyContext), props)
   const { class: classProp, className = classProp, children, value, id, ...rest } = props
+  const drag = scope?.drag()
+  const key = drag ? keyFor(id, value) : undefined
+  const identity = key == null ? undefined : String(key)
   return (
-    <tr id={id == null ? undefined : String(id)} data-slot='table-row' class={cn('border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted', 'cn-table-row', className)} {...rest} {...actions}>
+    <tr
+      id={id == null ? undefined : String(id)} data-slot='table-row'
+      data-sortable-id={identity}
+      data-dragging={drag && drag.active() === identity ? true : undefined}
+      data-drop-target={drag && drag.over() === identity ? true : undefined}
+      class={cn('border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted', 'cn-table-row', className)}
+      {...rest} {...actions}
+    >
       {rowContent(children, scope?.layout().rowHeaders)}
     </tr>
   )
