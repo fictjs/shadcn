@@ -118,3 +118,25 @@ it('accepts a standalone RTL source glob without creating a Fict configuration',
   expect(await read('app/demo.tsx')).toBe('<div class="border-s" />')
   await expect(read('fictcn.json')).rejects.toMatchObject({ code: 'ENOENT' })
 })
+
+it('reports literal require, dynamic and type imports without rewriting module objects', async () => {
+  const source = [
+    "const c = require('clsx')",
+    "const lazy = () => import(`tailwind-merge`)",
+    "type Class = import('clsx').ClassValue",
+    "import legacy = require('clsx/lite')",
+    "const other = x.require('clsx')",
+    "const example = \"import('clsx')\"",
+    'const load = (pkg: string) => import(pkg)',
+  ].join('\n')
+  await put('src/main.cts', source)
+  await put('src/radix.cjs', "const dialog = require('@fictjs/dialog')")
+  const report = await runMigrate({ ...options(), migration: 'cn' })
+  expect(report.files).toEqual([])
+  expect(report.unsupported.map(({ line, module }) => [line, module])).toEqual([
+    [1, 'clsx'], [2, 'tailwind-merge'], [3, 'clsx'], [4, 'clsx/lite'],
+  ])
+  expect(await read('src/main.cts')).toBe(source)
+  expect((await runMigrate({ ...options(), migration: 'radix' })).unsupported)
+    .toMatchObject([{ file: 'src/radix.cjs', module: '@fictjs/dialog', line: 1 }])
+})

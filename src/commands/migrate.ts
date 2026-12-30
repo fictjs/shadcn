@@ -132,7 +132,7 @@ async function migrateImports(root: string, options: MigrateOptions, migration: 
     for (const issue of unsupported) console.warn(`${issue.file}:${issue.line} (${issue.module}) ${issue.reason}`)
     for (const file of writes.keys()) console.log('  - ' + file)
     if (dependencies.length) console.log('Required packages: ' + dependencies.join(', '))
-    else console.log('No matching imports to migrate.')
+    else console.log(unsupported.length ? 'No imports can be migrated automatically.' : 'No matching imports to migrate.')
   }
   if (writes.size && !options.dryRun) {
     await confirm(options)

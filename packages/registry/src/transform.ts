@@ -1,4 +1,4 @@
-import { parse } from '@babel/parser'
+import { walk, parseSource } from './syntax'
 
 export type ImportMigration = 'cn' | 'radix'
 export interface MigrationIssue {
@@ -49,17 +49,35 @@ export const radixModules = new Map([
 }))
 
 export function transformRegistryImports(source: string, migration: ImportMigration, file = 'source.tsx'): SourceMigration {
-  const parsed = parse(source, {
-    sourceType: 'unambiguous', sourceFilename: file, allowReturnOutsideFunction: true,
-    plugins: ['typescript', 'decorators-legacy', ...(/\.[cm]?ts$/i.test(file) ? [] : ['jsx' as const])],
-  })
+  const { program, comments } = parseSource(source, file)
   const edits: { start: number; end: number; text: string }[] = []
   const unsupported: MigrationIssue[] = []
-  for (const node of parsed.program.body) {
+  const matches = (module: string) => migration === 'cn'
+    ? ['cnfast', 'clsx', 'clsx/lite', 'tailwind-merge'].includes(module)
+    : radixModules.has(module)
+
+  // Dynamic and CommonJS loads return a module object. Replacing the
+  // specifier alone would silently change which bindings its callers see.
+  walk(program, node => {
+    let target
+    if (node.type === 'CallExpression' && (node.callee.type === 'Import' ||
+      (node.callee.type === 'Identifier' && node.callee.name === 'require'))) {
+      target = node.arguments[0]
+    } else if (node.type === 'ImportExpression') target = node.source
+    else if (node.type === 'TSExternalModuleReference') target = node.expression
+    else if (node.type === 'TSImportType') target = node.argument
+    const module = target?.type === 'StringLiteral' ? target.value :
+      target?.type === 'TemplateLiteral' && target.expressions.length === 0 ? target.quasis[0]?.value.cooked : undefined
+    if (module && matches(module)) {
+      unsupported.push({ module, line: node.loc!.start.line, reason: 'Review the imported module shape and migrate this reference manually.' })
+    }
+  })
+
+  for (const node of program.body) {
     if (node.type !== 'ImportDeclaration' && node.type !== 'ExportNamedDeclaration' && node.type !== 'ExportAllDeclaration') continue
     if (!node.source) continue
     const module = node.source.value
-    if (migration === 'cn' ? !['cnfast', 'clsx', 'clsx/lite', 'tailwind-merge'].includes(module) : !radixModules.has(module)) continue
+    if (!matches(module)) continue
     const issue = (reason: string) => unsupported.push({ module, line: node.loc!.start.line, reason })
     const quote = source[node.source.start!]
     if (module === 'cnfast') {
@@ -67,7 +85,7 @@ export function transformRegistryImports(source: string, migration: ImportMigrat
       continue
     }
     if (node.type === 'ExportAllDeclaration' || !node.specifiers.length ||
-        node.attributes?.length || parsed.comments?.some(comment => comment.start! >= node.start! && comment.end! <= node.end!)) {
+        node.attributes?.length || comments?.some(comment => comment.start! >= node.start! && comment.end! <= node.end!)) {
       issue('Review a wildcard, side effect, attribute or commented import manually.')
       continue
     }
@@ -113,6 +131,7 @@ export function transformRegistryImports(source: string, migration: ImportMigrat
   }
   let content = source
   for (const { start, end, text } of edits.reverse()) content = content.slice(0, start) + text + content.slice(end)
+  unsupported.sort((a, b) => a.line - b.line)
   return { content, changes: edits.length, unsupported }
 }
 

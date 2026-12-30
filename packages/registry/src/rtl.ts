@@ -1,4 +1,4 @@
-import { parse } from '@babel/parser'
+import { children, parseSource } from './syntax'
 import type { Node, ObjectProperty, StringLiteral } from '@babel/types'
 
 // Logical equivalents for shadcn utilities, adapted from shadcn/ui (MIT).
@@ -105,20 +105,13 @@ function propertyName({ key }: ObjectProperty) {
   return key.type === 'Identifier' ? key.name : key.type === 'StringLiteral' ? key.value : ''
 }
 
-function children(node: Node): Node[] {
-  return Object.values(node).flat().filter(child => child && typeof child.type === 'string')
-}
-
 /**
  * Edit only literal ranges. Never reprint TSX, comments, user text or JS
  * expressions. Menu primitives accept logical start/end on these components.
  */
 export function transformDirection(source: string, rtl = true, file = 'source.tsx'): string {
   if (!rtl) return source
-  const parsed = parse(source, {
-    sourceType: 'unambiguous', sourceFilename: file, allowReturnOutsideFunction: true,
-    plugins: ['typescript', 'decorators-legacy', ...(/\.[cm]?ts$/i.test(file) ? [] : ['jsx' as const])],
-  })
+  const { program } = parseSource(source, file)
   const edits = new Map<StringLiteral, string>()
   function literal(node: StringLiteral, side = false) {
     const original = source.slice(node.start! + 1, node.end! - 1)
@@ -194,7 +187,7 @@ export function transformDirection(source: string, rtl = true, file = 'source.ts
     for (const child of children(node)) visit(child, menu)
   }
 
-  visit(parsed.program)
+  visit(program)
   let output = ''
   let offset = 0
   for (const [node, replacement] of [...edits].sort(([a], [b]) => a.start! - b.start!)) {
