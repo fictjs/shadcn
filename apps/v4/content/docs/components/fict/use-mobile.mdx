@@ -55,3 +55,9 @@ export default function UseMobileDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `useIsMobile(query?)` returns a boolean accessor. Call it inside a binding, for example `compact()`, to follow changes.
+- The server and initial client render start at `false`. On mount the hook evaluates `(max-width: 767px)` or your custom media query. It unsubscribes on destroy.
+- Use [isMobile](/docs/components/fict/is-mobile) for a snapshot during a click handler.
