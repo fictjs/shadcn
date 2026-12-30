@@ -14,6 +14,7 @@
 - Choose a style, font, palette, icon family and writing direction. Try a preset in Create and apply it from the CLI.
 - Install from the built-in catalog, a local file, a registry namespace, a URL or a GitHub repository. Registry dependencies resolve recursively.
 - Use `fictcn.lock.json` to review local changes. The CLI records per-file SHA-256 hashes and protects edited files during updates.
+- See [React shadcn/ui coverage](docs/react-parity.md) for the source revision, package mapping and compatibility limits.
 - Use [the website](apps/v4/README.md) for guides and interactive previews, or [Storybook](#storybook) for component development.
 
 ### Try the source CLI
