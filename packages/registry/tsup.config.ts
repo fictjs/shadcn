@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/schema.ts'],
+  entry: ['src/index.ts', 'src/schema.ts', 'src/transform.ts'],
   format: ['esm', 'cjs'],
   platform: 'node',
   target: 'node22',

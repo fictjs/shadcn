@@ -22,6 +22,10 @@
       "import": { "types": "./dist/schema.d.ts", "default": "./dist/schema.js" },
       "require": { "types": "./dist/schema.d.cts", "default": "./dist/schema.cjs" }
     },
+    "./transform": {
+      "import": { "types": "./dist/transform.d.ts", "default": "./dist/transform.js" },
+      "require": { "types": "./dist/transform.d.cts", "default": "./dist/transform.cjs" }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -30,6 +34,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@babel/parser": "7.29.15",
     "semver": "^7.8.6",
     "zod": "^4.1.8"
   },
