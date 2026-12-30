@@ -57,6 +57,9 @@ importers:
       '@fictjs/shadcn-markdown':
         specifier: workspace:*
         version: link:packages/markdown
+      '@fictjs/shadcn-message-parts':
+        specifier: workspace:*
+        version: link:packages/message-parts
       '@fictjs/shadcn-primitives':
         specifier: workspace:*
         version: link:packages/primitives
@@ -298,6 +301,18 @@ importers:
       remend:
         specifier: 1.3.0
         version: 1.3.0
+    devDependencies:
+      fict:
+        specifier: ^0.40.0
+        version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/message-parts:
     devDependencies:
       fict:
         specifier: ^0.40.0

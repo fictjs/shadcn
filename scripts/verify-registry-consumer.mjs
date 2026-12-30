@@ -30,6 +30,8 @@ function checkPackageTypes() {
   // Before creating the fixture package.json, self-reference the CLI's real export map.
   write('require.cts', `import cli = require('@fictjs/shadcn')
     const components: string[] = cli.listBuiltinComponentNames()
+    import parts = require('@fictjs/shadcn-message-parts')
+    const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
     import icons = require('@fictjs/shadcn-icons')
     import lucide = require('lucide')
     const Download = icons.createIcon(lucide.Download)
@@ -58,6 +60,11 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { createMessageParts, type MessagePartOf } from '@fictjs/shadcn-message-parts'
+    const message = { role: 'user', parts: [{ type: 'text', text: 'hi' }] }
+    const part: MessagePartOf<typeof message> = createMessageParts(message).texts[0].part
+    // @ts-expect-error the part has no other fields
+    part.missing
     import { Icon } from '@fictjs/shadcn-icons'
     import { ArrowLeft } from 'lucide'
     Icon({ icon: ArrowLeft, absoluteStrokeWidth: true, size: 32 })
