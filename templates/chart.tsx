@@ -272,7 +272,7 @@ export function ChartTooltipContent(props: TooltipProps) {
     return labelFormatter ? labelFormatter(value, rows()) : value
   }
   return active !== false && (children || rows().length) ? (
-    <div role='tooltip' data-slot='chart-tooltip-content' class={cn('grid min-w-32 gap-1.5 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl', className)} {...rest}>
+    <div role='tooltip' data-slot='chart-tooltip-content' class={cn('grid min-w-32', 'cn-chart-tooltip gap-1.5 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl', className)} {...rest}>
       {!hideLabel && title() ? <strong class={cn(labelClassName, labelClass)}>{title()}</strong> : null}
       {children ?? rows().filter(item => item.type !== 'none').map((item, index) => tooltipItem(config(), props, item, index))}
     </div>

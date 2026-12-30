@@ -239,7 +239,7 @@ export function ComboboxInput(props: InputProps & { showClear?: boolean; showTri
       {showTrigger ? (
         <button
           data-slot='input-group-button'
-          class='inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted'
+          class={cn('inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted', 'cn-input-group-button')}
           type='button' aria-label='Toggle options' tabIndex={-1} disabled={props.disabled || model.disabled}
           onMouseDown={event => event.preventDefault()}
           onClick={() => {
@@ -281,7 +281,7 @@ export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & Col
       role='listbox'
       aria-multiselectable={model.multiple || undefined}
       data-slot='combobox-list'
-      class={cn('max-h-64 overflow-auto rounded-md bg-popover p-1 text-popover-foreground outline-none', className)}
+      class={cn('max-h-64 overflow-auto rounded-md bg-popover p-1 text-popover-foreground outline-none', 'cn-combobox-list', className)}
       {...rest}
     >
       {typeof children === 'function' ? <ComboboxCollection items={items}>{children}</ComboboxCollection> : children}
@@ -350,6 +350,7 @@ export function ComboboxContent(props: ContentProps) {
       ref={bind}
       class={cn(
         'absolute z-50 max-h-[var(--available-height)] w-[var(--anchor-width,100%)] max-w-[var(--available-width)] overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
+        'cn-combobox-content',
         className,
       )}
       {...rest}
@@ -362,7 +363,7 @@ export function ComboboxContent(props: ContentProps) {
 export function ComboboxEmpty(props: DivProps) {
   const { model } = useCombobox()
   const { class: classProp, className = classProp, ...rest } = props
-  return model.hasMatches() ? null : <div role='status' data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', className)} {...rest} />
+  return model.hasMatches() ? null : <div role='status' data-slot='combobox-empty' class={cn('px-2 py-6 text-center text-sm text-muted-foreground', 'cn-combobox-empty', className)} {...rest} />
 }
 
 export function ComboboxGroup<T = string>(props: DivProps & { items?: readonly T[] }) {
@@ -378,12 +379,12 @@ export function ComboboxGroup<T = string>(props: DivProps & { items?: readonly T
 
 export function ComboboxLabel(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='combobox-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
+  return <div data-slot='combobox-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', 'cn-combobox-label', className)} {...rest} />
 }
 
 export function ComboboxSeparator(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div role='separator' data-slot='combobox-separator' class={cn('-mx-1 my-1 h-px bg-border', className)} {...rest} />
+  return <div role='separator' data-slot='combobox-separator' class={cn('-mx-1 my-1 h-px bg-border', 'cn-combobox-separator', className)} {...rest} />
 }
 
 export function ComboboxChips(props: DivProps) {
@@ -392,7 +393,7 @@ export function ComboboxChips(props: DivProps) {
   return (
     <div
       data-slot='combobox-chips'
-      class={cn('flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border px-2 py-1 focus-within:ring-1 focus-within:ring-ring', className)}
+      class={cn('flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border px-2 py-1 focus-within:ring-1 focus-within:ring-ring', 'cn-combobox-chips', className)}
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented || (event.target as Element).closest('button')) return
@@ -425,13 +426,14 @@ export function ComboboxChip<T = string>(props: ChipProps<T>) {
   const { model, input } = useCombobox()
   const { class: classProp, className = classProp, children, value = children, showRemove = true, disabled, ...rest } = props
   return (
-    <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', className)} {...rest}>
+    <span role='listitem' data-slot='combobox-chip' class={cn('inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-sm', 'cn-combobox-chip', className)} {...rest}>
       {children ?? model.label(value)}
       {showRemove ? (
         <button
           type='button'
           aria-label={'Remove ' + model.label(value)}
           data-slot='combobox-chip-remove'
+          class='cn-combobox-chip-remove'
           disabled={disabled || model.disabled || model.readOnly}
           onClick={() => { model.removeValue(value); input.current?.focus() }}
         >×</button>
@@ -516,6 +518,7 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       class={cn(
         'relative flex w-full cursor-pointer select-none items-center rounded-sm ps-2 pe-8 py-1.5 text-start text-sm outline-none',
         'hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent disabled:pointer-events-none disabled:opacity-50',
+        'cn-combobox-item',
         className,
       )}
       onPointerMove={event => {
@@ -531,9 +534,9 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       }}
       {...rest}
     >
-      {children ?? model.label(value)}
+      <span class='cn-combobox-item-text'>{children ?? model.label(value)}</span>
       {model.contains(value) ? (
-        <span data-slot='combobox-item-indicator' class='pointer-events-none absolute end-2 flex size-4 items-center justify-center' aria-hidden='true'>
+        <span data-slot='combobox-item-indicator' class={cn('pointer-events-none absolute end-2 flex size-4 items-center justify-center', 'cn-combobox-item-indicator')} aria-hidden='true'>
           <svg class='size-4' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
             <path d='m5 12 4 4L19 6' />
           </svg>

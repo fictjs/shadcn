@@ -324,6 +324,7 @@ function CarouselButton(props: ButtonProps & { previous?: boolean }) {
         variant === 'outline' ? 'border bg-background shadow-sm' : variant === 'default' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted',
         size === 'sm' ? 'size-7' : 'size-8',
         state.orientation === 'vertical' ? 'left-1/2 -translate-x-1/2' : 'top-1/2 -translate-y-1/2',
+        previous ? 'cn-carousel-previous' : 'cn-carousel-next',
         state.orientation === 'vertical' ? previous ? 'top-2' : 'bottom-2' : previous ? 'start-2' : 'end-2',
         className,
       )}

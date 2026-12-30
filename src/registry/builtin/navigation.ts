@@ -61,7 +61,7 @@ function submenuTrigger(menu: 'DropdownMenu' | 'ContextMenu' | 'Menubar') {
     <${menu}Primitive.SubTrigger
       data-slot='${slot}-sub-trigger'
       data-inset={inset}
-      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'ps-8', className)}
+      class={cn('flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent data-[state=open]:bg-accent', inset && 'ps-8', 'cn-${slot}-sub-trigger', className)}
       onSelect={event => {
         onSelect?.(event)
         // Pointer movement can already have opened this branch before the click.
@@ -134,7 +134,7 @@ function Surface(props: GenericProps & { side?: SideProp }) {
     <DropdownMenuPrimitive.Content
       data-slot='dropdown-menu-content'
       side={resolveSide(side, direction())}
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-dropdown-menu-content', className)}
       {...rest}
     />
   )
@@ -167,7 +167,7 @@ export function DropdownMenuCheckboxItem(props: Parameters<typeof DropdownMenuPr
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
         <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
       </DropdownMenuPrimitive.ItemIndicator>
@@ -184,7 +184,7 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-dropdown-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <DropdownMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='dropdown-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-dropdown-menu-item-indicator')}>
         ●
       </DropdownMenuPrimitive.ItemIndicator>
       {children}
@@ -194,17 +194,17 @@ export function DropdownMenuRadioItem(props: Parameters<typeof DropdownMenuPrimi
 
 export function DropdownMenuLabel(props: GenericProps) {
   const { class: classProp, className = classProp, inset, ...rest } = props
-  return <DropdownMenuPrimitive.Label data-slot='dropdown-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', className)} {...rest} />
+  return <DropdownMenuPrimitive.Label data-slot='dropdown-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', 'cn-dropdown-menu-label', className)} {...rest} />
 }
 
 export function DropdownMenuSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <DropdownMenuPrimitive.Separator data-slot='dropdown-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <DropdownMenuPrimitive.Separator data-slot='dropdown-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', 'cn-dropdown-menu-separator', className)} {...rest} />
 }
 
 export function DropdownMenuShortcut(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='dropdown-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='dropdown-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', 'cn-dropdown-menu-shortcut', className)} {...rest} />
 }
 
 ${submenuTrigger('DropdownMenu')}
@@ -213,7 +213,7 @@ function SubSurface(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <DropdownMenuPrimitive.SubContent data-slot='dropdown-menu-sub-content'
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-dropdown-menu-sub-content', className)}
       {...rest}
     />
   )
@@ -271,7 +271,7 @@ function Surface(props: GenericProps & { side?: SideProp }) {
     <ContextMenuPrimitive.Content
       data-slot='context-menu-content'
       side={resolveSide(side, direction())}
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-context-menu-content', className)}
       {...rest}
     />
   )
@@ -304,7 +304,7 @@ export function ContextMenuCheckboxItem(props: Parameters<typeof ContextMenuPrim
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-checkbox-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
         <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
       </ContextMenuPrimitive.ItemIndicator>
@@ -321,7 +321,7 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-context-menu-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <ContextMenuPrimitive.ItemIndicator aria-hidden='true' data-slot='context-menu-radio-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-context-menu-item-indicator')}>
         ●
       </ContextMenuPrimitive.ItemIndicator>
       {children}
@@ -331,17 +331,17 @@ export function ContextMenuRadioItem(props: Parameters<typeof ContextMenuPrimiti
 
 export function ContextMenuLabel(props: GenericProps) {
   const { class: classProp, className = classProp, inset, ...rest } = props
-  return <ContextMenuPrimitive.Label data-slot='context-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', className)} {...rest} />
+  return <ContextMenuPrimitive.Label data-slot='context-menu-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', 'cn-context-menu-label', className)} {...rest} />
 }
 
 export function ContextMenuSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <ContextMenuPrimitive.Separator data-slot='context-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <ContextMenuPrimitive.Separator data-slot='context-menu-separator' class={cn('-mx-1 my-1 h-px bg-muted', 'cn-context-menu-separator', className)} {...rest} />
 }
 
 export function ContextMenuShortcut(props: JSX.IntrinsicElements['span']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='context-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='context-menu-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', 'cn-context-menu-shortcut', className)} {...rest} />
 }
 
 ${submenuTrigger('ContextMenu')}
@@ -350,7 +350,7 @@ function SubSurface(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <ContextMenuPrimitive.SubContent data-slot='context-menu-sub-content'
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-context-menu-sub-content', className)}
       {...rest}
     />
   )
@@ -379,7 +379,7 @@ import { cn } from '${context.imports.cn}'
 
 export function Menubar(props: Parameters<typeof MenubarPrimitive.Root>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', className)} {...rest} />
+  return <MenubarPrimitive.Root data-slot='menubar' class={cn('flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-sm', 'cn-menubar', className)} {...rest} />
 }
 ${menuPortal('Menubar', 'menubar')}
 const MenuOwner = createContext('')
@@ -416,7 +416,7 @@ export function MenubarTrigger(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <MenubarPrimitive.Trigger data-slot='menubar-trigger'
-      class={cn('flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none hover:bg-accent hover:text-accent-foreground', className)}
+      class={cn('flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none hover:bg-accent hover:text-accent-foreground', 'cn-menubar-trigger', className)}
       {...rest}
     />
   )
@@ -439,7 +439,7 @@ function Surface(props: GenericProps & { side?: SideProp }) {
       }}
       data-slot='menubar-content'
       side={resolveSide(side, direction())}
-      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', className)}
+      class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md', 'cn-menubar-content', className)}
       {...rest}
     />
   )
@@ -472,7 +472,7 @@ export function MenubarCheckboxItem(props: Parameters<typeof MenubarPrimitive.Ch
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-checkbox-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-checkbox-item-indicator')}>
         <span class='group-data-[state=indeterminate]/choice:hidden'>✓</span>
         <span class='hidden group-data-[state=indeterminate]/choice:inline'>−</span>
       </MenubarPrimitive.ItemIndicator>
@@ -489,7 +489,7 @@ export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.Radio
       class={cn('group/choice relative flex cursor-default items-center select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'cn-menubar-radio-item gap-2 rounded-sm py-1.5 pe-2 ps-8 text-sm focus:bg-accent data-[highlighted]:bg-accent', inset && 'ps-12', className)}
       {...rest}
     >
-      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class='absolute start-2 flex size-4 items-center justify-center text-xs'>
+      <MenubarPrimitive.ItemIndicator aria-hidden='true' data-slot='menubar-item-indicator' class={cn('absolute start-2 flex size-4 items-center justify-center text-xs', 'cn-menubar-radio-item-indicator')}>
         ●
       </MenubarPrimitive.ItemIndicator>
       {children}
@@ -499,12 +499,12 @@ export function MenubarRadioItem(props: Parameters<typeof MenubarPrimitive.Radio
 
 export function MenubarSeparator(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.Separator data-slot='menubar-separator' class={cn('-mx-1 my-1 h-px bg-muted', className)} {...rest} />
+  return <MenubarPrimitive.Separator data-slot='menubar-separator' class={cn('-mx-1 my-1 h-px bg-muted', 'cn-menubar-separator', className)} {...rest} />
 }
 
 export function MenubarShortcut(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <span data-slot='menubar-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', className)} {...rest} />
+  return <span data-slot='menubar-shortcut' class={cn('ms-auto text-xs tracking-widest text-muted-foreground', 'cn-menubar-shortcut', className)} {...rest} />
 }
 
 ${submenuTrigger('Menubar')}
@@ -512,12 +512,12 @@ ${submenuTrigger('Menubar')}
 function SubSurface(props: GenericProps) {
   const owner = useContext(MenuOwner)
   const { class: classProp, className = classProp, ...rest } = props
-  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' data-menubar-owner={owner} class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', className)} {...rest} />
+  return <MenubarPrimitive.SubContent data-slot='menubar-sub-content' data-menubar-owner={owner} class={cn('z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg', 'cn-menubar-sub-content', className)} {...rest} />
 }
 
 export function MenubarLabel(props: GenericProps) {
   const { class: classProp, className = classProp, inset, ...rest } = props
-  return <MenubarPrimitive.Label data-slot='menubar-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-medium', inset && 'ps-8', className)} {...rest} />
+  return <MenubarPrimitive.Label data-slot='menubar-label' data-inset={inset} class={cn('px-2 py-1.5 text-sm font-medium', inset && 'ps-8', 'cn-menubar-label', className)} {...rest} />
 }
 `,
       },

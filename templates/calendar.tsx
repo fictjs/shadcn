@@ -282,7 +282,7 @@ export function Calendar(props: CalendarProps) {
 
 export function CalendarHeader(props: GenericProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot="calendar-header" class={cn('mb-2 grid grid-cols-[2rem_1fr_2rem] items-center gap-1', className)} {...rest} />
+  return <div data-slot="calendar-header" class={cn('mb-2 grid grid-cols-[2rem_1fr_2rem] items-center gap-1', 'cn-calendar-caption', className)} {...rest} />
 }
 
 export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffset?: number }) {
@@ -308,7 +308,7 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
     const from = first ? context.system().calendarDate(first).year - base : -100
     const to = last ? context.system().calendarDate(last).year - base : 100
     const years = Array.from({ length: Math.max(1, to - from + 1) }, (_, i) => month(shift(current, 0, from + i)))
-    const dropdown = cn('rounded-sm bg-transparent px-1 py-1 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', classNames?.dropdown)
+    const dropdown = cn('rounded-sm bg-transparent px-1 py-1 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', 'cn-calendar-dropdown-root', classNames?.dropdown)
     return (
       <>
         {captionLayout === 'dropdown-years' ? short.format(current) : (
@@ -327,7 +327,7 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
     )
   }
   return (
-    <span data-slot="calendar-title" aria-live="polite" class={cn('flex items-center justify-center gap-1 text-sm font-medium', context.props.classNames?.caption_label, className)} {...rest}>
+    <span data-slot="calendar-title" aria-live="polite" class={cn('flex items-center justify-center gap-1 text-sm font-medium', 'cn-calendar-caption-label', context.props.classNames?.caption_label, className)} {...rest}>
       {renderTitle()}
     </span>
   )

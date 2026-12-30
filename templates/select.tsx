@@ -181,13 +181,14 @@ export function SelectTrigger(props: TriggerProps) {
       class={cn(
         'flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm outline-none',
         'data-[size=sm]:h-8 data-[placeholder]:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'cn-select-trigger',
         className,
       )}
       {...rest}
     >
       {children}
       <SelectPrimitive.Icon aria-hidden='true' class='shrink-0 opacity-60'>
-        <svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5'><path d='m3 6 5 5 5-5' /></svg>
+        <svg class='cn-select-trigger-icon' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5'><path d='m3 6 5 5 5-5' /></svg>
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -202,7 +203,7 @@ export function SelectValue(props: ValueProps) {
   const display = useContext(DisplayContext)
   const { class: classProp, className = classProp, children, placeholder, ...rest } = props
   return (
-    <span data-slot='select-value' class={cn('inline-flex min-w-0 items-center gap-2 truncate [&_svg]:size-4', className)} {...rest}>
+    <span data-slot='select-value' class={cn('inline-flex min-w-0 items-center gap-2 truncate [&_svg]:size-4', 'cn-select-value', className)} {...rest}>
       {typeof children === 'function' ? children(display?.multiple?.values() ?? []) :
         children ?? display?.label(typeof placeholder === 'function' ? placeholder() : placeholder) ?? <SelectPrimitive.Value />}
     </span>
@@ -291,6 +292,7 @@ export function SelectPopover(props: ContentProps) {
           aria-multiselectable={display?.multiple ? 'true' : undefined}
           class={cn(
             'relative z-50 flex max-h-[var(--radix-select-content-available-height)] min-w-[max(8rem,var(--radix-select-trigger-width))] flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md',
+            'cn-select-content',
             className,
           )}
           data-align-trigger={layout() === 'item-aligned'}
@@ -414,7 +416,7 @@ function ScrollButton(props: ScrollProps & { direction: -1 | 1 }) {
       aria-label={up ? 'Scroll up' : 'Scroll down'}
       data-slot={up ? 'select-scroll-up-button' : 'select-scroll-down-button'}
       hidden={!canScroll()}
-      class={cn('flex w-full shrink-0 cursor-default items-center justify-center py-1 [&[hidden]]:hidden', className)}
+      class={cn('flex w-full shrink-0 cursor-default items-center justify-center py-1 [&[hidden]]:hidden', up ? 'cn-select-scroll-up-button' : 'cn-select-scroll-down-button', className)}
       onClick={event => {
         onClick?.(event)
         if (!event.defaultPrevented) viewport?.scroll(direction)
@@ -440,22 +442,22 @@ export function SelectScrollDownButton(props: ScrollProps) {
 export function SelectGroup(props: Parameters<typeof SelectPrimitive.Group>[0]) {
   const viewport = useContext(ViewportContext)
   const group = createFilters()
-  const { hidden, ...rest } = props
+  const { hidden, class: classProp, className = classProp, ...rest } = props
   return (
     <GroupFilters.Provider value={group}>
-      <SelectPrimitive.Group data-slot='select-group' hidden={hidden || (!!viewport?.search() && group.empty())} {...rest} />
+      <SelectPrimitive.Group data-slot='select-group' class={cn('cn-select-group', className)} hidden={hidden || (!!viewport?.search() && group.empty())} {...rest} />
     </GroupFilters.Provider>
   )
 }
 
 export function SelectLabel(props: Parameters<typeof SelectPrimitive.Label>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <SelectPrimitive.Label data-slot='select-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)} {...rest} />
+  return <SelectPrimitive.Label data-slot='select-label' class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', 'cn-select-label', className)} {...rest} />
 }
 
 export function SelectSeparator(props: Parameters<typeof SelectPrimitive.Separator>[0]) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <SelectPrimitive.Separator data-slot='select-separator' class={cn('-mx-1 my-1 h-px bg-border', className)} {...rest} />
+  return <SelectPrimitive.Separator data-slot='select-separator' class={cn('-mx-1 my-1 h-px bg-border', 'cn-select-separator', className)} {...rest} />
 }
 
 type ItemProps = Parameters<typeof SelectPrimitive.Item>[0] & { textValue?: string }
@@ -476,7 +478,7 @@ export function SelectItem(props: ItemProps) {
   const styles = cn(
     'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
     '[&[hidden]]:hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    className,
+    'cn-select-item', className,
   )
   if (multiple) {
     const selected = () => multiple.values().includes(props.value)
@@ -494,8 +496,8 @@ export function SelectItem(props: ItemProps) {
       >
         <div data-slot="select-item" class={styles} hidden={!matches()}
           data-state={selected() ? 'checked' : 'unchecked'} aria-selected={selected() ? 'true' : 'false'}>
-          <span>{children}</span>
-          {selected() && <span data-slot="select-item-indicator" class="absolute end-2" aria-hidden="true">✓</span>}
+          <span class='cn-select-item-text'>{children}</span>
+          {selected() && <span data-slot="select-item-indicator" class={cn("absolute end-2", 'cn-select-item-indicator')} aria-hidden="true">✓</span>}
         </div>
       </SelectPrimitive.Item>
     )
@@ -510,8 +512,8 @@ export function SelectItem(props: ItemProps) {
       onClick={onClick}
       {...rest}
     >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator data-slot='select-item-indicator' class='absolute end-2' aria-hidden='true'>✓</SelectPrimitive.ItemIndicator>
+      <SelectPrimitive.ItemText class='cn-select-item-text'>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator data-slot='select-item-indicator' class={cn('absolute end-2', 'cn-select-item-indicator')} aria-hidden='true'>✓</SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
 }
