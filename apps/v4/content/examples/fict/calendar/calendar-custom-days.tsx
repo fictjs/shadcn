@@ -1,12 +1,12 @@
 import { $state } from 'fict'
-import { Calendar, type CalendarDateRange } from '@/components/ui/calendar'
+import { RangeCalendar, type CalendarCellRenderProps, type CalendarDateRange } from '@/components/ui/calendar'
 import { Card, CardContent } from '@/components/ui/card'
 
-function renderDay(day: Date, { outside }: { outside: boolean }) {
+function renderDay({ isOutsideMonth, isWeekend, defaultChildren }: CalendarCellRenderProps) {
   return (
     <>
-      {day.getDate()}
-      {!outside ? <small>{day.getDay() % 6 === 0 ? '$120' : '$100'}</small> : null}
+      {defaultChildren}
+      {!isOutsideMonth ? <small>{isWeekend ? '$120' : '$100'}</small> : null}
     </>
   )
 }
@@ -18,13 +18,14 @@ export default function CalendarCustomDaysExample() {
   return (
     <Card class="mx-auto w-fit p-0">
       <CardContent class="p-0">
-        <Calendar
-          mode="range"
-          defaultMonth={range.from}
-          selected={range}
-          onSelect={next => { if (next && !(next instanceof Date)) range = next }}
+        <RangeCalendar
+          value={range}
+          onChange={next => { range = next }}
+          numberOfMonths={1}
           captionLayout="dropdown"
-          dayContent={renderDay}
+          class="[--cell-size:2.5rem] md:[--cell-size:3rem]"
+          headerFormat={{ month: 'long' }}
+          renderCell={renderDay}
         />
       </CardContent>
     </Card>

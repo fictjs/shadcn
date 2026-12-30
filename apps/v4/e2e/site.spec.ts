@@ -1232,10 +1232,10 @@ test.describe("Fict shadcn website", () => {
       ["calendar-basic", '<Calendar mode="single"'],
       ["calendar-range", "type CalendarDateRange", "numberOfMonths={2}"],
       ["calendar-caption", 'captionLayout="dropdown"'],
-      ["calendar-presets", "['In a week', 7]", "month={month}"],
+      ["calendar-presets", "['In a week', 7]", "focusedValue={cursor}"],
       ["calendar-time", 'value="10:30:00"', 'value="12:30:00"'],
-      ["calendar-booked-dates", "Array.from({ length: 15 }", "disabled={bookedDates}"],
-      ["calendar-custom-days", "dayContent={renderDay}", "$120"],
+      ["calendar-booked-dates", "Array.from({ length: 15 }", "isDateUnavailable={booked}"],
+      ["calendar-custom-days", "renderCell={renderDay}", "$120"],
       ["calendar-week-numbers", "showWeekNumber"],
       ["calendar-rtl", "$state<keyof typeof languages>", "locale={settings().locale}"],
     ] as const

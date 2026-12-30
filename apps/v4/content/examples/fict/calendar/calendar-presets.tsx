@@ -12,16 +12,34 @@ const presets = [
 ] as const
 
 export default function CalendarPresetsExample() {
-  let date = $state(new Date())
-  let month = $state(new Date(date.getFullYear(), date.getMonth(), 1))
+  let date = $state<Date | null>(new Date())
+  let cursor = $state(new Date())
+
+  function selectPreset(offset: number) {
+    const next = new Date()
+    next.setDate(next.getDate() + offset)
+    date = next
+    cursor = next
+  }
 
   return (
     <Card class="mx-auto w-fit max-w-[300px]" size="sm">
       <CardContent>
-        <Calendar mode="single" selected={date} onSelect={next => { if (next instanceof Date) date = next }} month={month} onMonthChange={next => { month = next }} fixedWeeks class="border-0 p-0" />
+        <Calendar
+          value={date}
+          onChange={next => { date = next }}
+          focusedValue={cursor}
+          onFocusChange={next => { cursor = next }}
+          weeksInMonth={6}
+          class="border-0 p-0"
+        />
       </CardContent>
       <CardFooter class="flex flex-wrap gap-2 border-t">
-        {presets.map(([label, offset]) => <Button key={label} variant="outline" size="sm" class="flex-1" onClick={() => { const next = new Date(); next.setDate(next.getDate() + offset); date = next; month = new Date(next.getFullYear(), next.getMonth(), 1) }}>{label}</Button>)}
+        {presets.map(([label, offset]) => (
+          <Button key={label} variant="outline" size="sm" class="flex-1" onPress={() => selectPreset(offset)}>
+            {label}
+          </Button>
+        ))}
       </CardFooter>
     </Card>
   )
