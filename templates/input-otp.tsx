@@ -78,7 +78,7 @@ export function InputOTP(props: InputOTPProps) {
           if (target.disabled || target.readOnly) event.preventDefault()
           else rules.preparePaste(event)
         }}
-        class={cn('flex items-center gap-2 has-[:disabled]:opacity-50', containerClassName, containerClass, 'cn-input-otp', className)}
+        class={cn('flex min-w-0 max-w-full items-center gap-2 max-sm:gap-1 has-[:disabled]:opacity-50', containerClassName, containerClass, 'cn-input-otp', className)}
         {...rest}
       >
         {children}
@@ -90,7 +90,7 @@ export function InputOTP(props: InputOTPProps) {
 
 export function InputOTPGroup(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='input-otp-group' class={cn('flex items-center gap-2', 'cn-input-otp-group', className)} {...rest} />
+  return <div data-slot='input-otp-group' class={cn('flex min-w-0 items-center gap-2 max-sm:gap-1', 'cn-input-otp-group', className)} {...rest} />
 }
 
 type SlotProps = Parameters<typeof OTP.Input>[0] & { index: number; total?: number; disabled?: boolean }
@@ -111,7 +111,7 @@ export function InputOTPSlot(props: SlotProps) {
       aria-invalid={rules.props['aria-invalid']}
       required={rules.props.required}
       inputMode={mode()}
-      class={cn('size-10 rounded-md border border-input bg-background text-center text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring aria-invalid:border-destructive', 'cn-input-otp-slot', className)}
+      class={cn('size-10 min-w-0 rounded-md border border-input bg-background text-center text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring aria-invalid:border-destructive', 'cn-input-otp-slot', className)}
       onBeforeInput={event => {
         onBeforeInput?.(event)
         if (disabled || reject((event as InputEvent).data)) event.preventDefault()
@@ -131,7 +131,7 @@ export function InputOTPSlot(props: SlotProps) {
 export function InputOTPSeparator(props: DivProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
-    <div role='separator' data-slot='input-otp-separator' class={cn('text-muted-foreground', 'cn-input-otp-separator', className)} {...rest}>
+    <div role='separator' data-slot='input-otp-separator' class={cn('shrink-0 text-muted-foreground', 'cn-input-otp-separator', className)} {...rest}>
       {children ?? <MinusIcon class='size-4' />}
     </div>
   )

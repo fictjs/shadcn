@@ -211,7 +211,7 @@ function InputOTPForm() {
         <CardContent>
           <form>
             <Field>
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <FieldLabel for="otp-verification">Verification code</FieldLabel>
                 <Button variant="outline" size="xs">
                   <Icon icon={RefreshCwIcon} data-icon="inline-start" />
