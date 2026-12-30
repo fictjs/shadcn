@@ -185,3 +185,29 @@ it('only removes shared files after their last owner and ignores inherited keys'
   await expect(read(button)).rejects.toMatchObject({ code: 'ENOENT' })
   expect(await read(css)).not.toContain('theme-slate.css')
 })
+
+it('inherits package registries without copying secrets or shadowing future changes', async () => {
+  const url = pathToFileURL(cwd).href + '/{name}.json'
+  const team = { url: 'https://example.org/{name}', headers: { Authorization: 'secret' } }
+  await put('package.json', { registries: { '@shop': url, '@team': team } })
+  await put('hero.json', manifest('hero'))
+  await runAdd({ cwd, components: ['@shop/hero'], skipInstall: true })
+  expect(await read('fictcn.json')).not.toContain('registries')
+  expect(await read('src/components/ui/hero.tsx')).toContain('edition = 1')
+  expect(JSON.stringify(await runInfo(cwd))).not.toContain('secret')
+  expect(await read('fictcn.lock.json')).not.toContain('secret')
+  await put('fictcn.json', { registries: { '@team': url } })
+  expect((await loadConfig(cwd)).registries).toEqual({ '@team': url, '@shop': url })
+  await put('package.json', { registries: { '@fict': url } })
+  await expect(loadConfig(cwd)).rejects.toThrow('built-in')
+  await put('package.json', { registries: { '@team': 'secret' } })
+  await expect(loadConfig(cwd)).rejects.toThrow('package.json')
+  await expect(loadConfig(cwd)).rejects.not.toThrow('secret')
+})
+
+it('writes only newly registered endpoints when a package registry already exists', async () => {
+  await put('package.json', { registries: { '@existing': 'https://example.org/{name}' } })
+  await main(['node', 'fictcn', 'registry', 'add', '@new=https://example.org/{name}', '-c', cwd])
+  expect(JSON.parse(await read('fictcn.json')).registries).toEqual({ '@new': 'https://example.org/{name}' })
+  expect(Object.keys((await loadConfig(cwd)).registries!).sort()).toEqual(['@existing', '@new'])
+})

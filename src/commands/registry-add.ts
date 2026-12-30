@@ -1,5 +1,5 @@
 import { isBuiltinNamespace, isRegistryNamespace, registryConfigItemSchema } from '../../packages/registry/src/namespace'
-import { loadConfig } from '../core/config'
+import { loadConfig, projectConfigDefaults } from '../core/config'
 import { CONFIG_FILE } from '../core/constants'
 import { patchJsonc, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { findProjectRoot } from '../core/project'
@@ -33,7 +33,7 @@ export async function runRegistryAdd(options: RegistryAddOptions) {
     changes.set(name, url)
   }
   if (!options.dryRun && changes.size) {
-    let text = await readTextIfExists(resolvePathWithinRoot(root, CONFIG_FILE)) ?? JSON.stringify(config, null, 2) + '\n'
+    let text = await readTextIfExists(resolvePathWithinRoot(root, CONFIG_FILE)) ?? JSON.stringify(await projectConfigDefaults(root, config), null, 2) + '\n'
     for (const [name, url] of changes) text = patchJsonc(text, ['registries', name], url)
     await upsertTextFile(root, CONFIG_FILE, text)
   }

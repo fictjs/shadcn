@@ -1,4 +1,4 @@
-import { isBuiltinNamespace, registryConfigSchema } from '../../packages/registry/src/namespace'
+import { isBuiltinNamespace, registryConfigSchema, type RegistryConfig } from '../../packages/registry/src/namespace'
 import { assertRegistryItems } from '../registry/addresses'
 import { validateDesign } from '../../packages/styles/src/design'
 import { componentStyles, isComponentStyle } from './styles'
@@ -6,10 +6,35 @@ import { CONFIG_FILE, DEFAULT_CONFIG, LOCK_FILE, DEFAULT_LOCK } from './constant
 import { exists, patchJsonc, readTextIfExists, upsertTextFile, readJsonFile, readJsoncFile, resolvePathWithinRoot, sortRecord, writeJsonFile } from './io'
 import type { FictcnConfig, FictcnLock } from './types'
 
+export async function getPackageJsonRegistries(projectRoot: string): Promise<RegistryConfig> {
+  const file = resolvePathWithinRoot(projectRoot, 'package.json')
+  if (!(await exists(file))) return {}
+  const pkg = await readJsoncFile<unknown>(file)
+  if (!isPlainObject(pkg) || pkg.registries === undefined) return {}
+  const errors = validateConfig({ registries: pkg.registries }, 'partial')
+  if (errors.length) throw createConfigValidationError(file, errors)
+  return pkg.registries as RegistryConfig
+}
+
+// Do not serialize inherited endpoints (including authentication templates) into
+// a new fictcn.json. Otherwise later changes in package.json would never win.
+export async function projectConfigDefaults(projectRoot: string, config: FictcnConfig) {
+  if (!config.registries) return config
+  const inherited = await getPackageJsonRegistries(projectRoot)
+  const next = { ...config, registries: { ...config.registries } }
+  for (const key of Object.keys(inherited)) {
+    if (JSON.stringify(inherited[key]) === JSON.stringify(next.registries[key])) delete next.registries[key]
+  }
+  if (!Object.keys(next.registries).length) Reflect.deleteProperty(next, 'registries')
+  return next
+}
+
 export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
+  const inherited = await getPackageJsonRegistries(projectRoot)
+  const defaults = { ...DEFAULT_CONFIG, ...(Object.keys(inherited).length && { registries: inherited }) }
   const configPath = resolvePathWithinRoot(projectRoot, CONFIG_FILE)
   if (!(await exists(configPath))) {
-    return { ...DEFAULT_CONFIG }
+    return defaults
   }
 
   const rawConfig = await readJsoncFile<unknown>(configPath)
@@ -20,8 +45,9 @@ export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
 
   const config = rawConfig as Partial<FictcnConfig>
   const mergedConfig = {
-    ...DEFAULT_CONFIG,
+    ...defaults,
     ...config,
+    ...(config.registries && { registries: { ...inherited, ...config.registries } }),
     aliases: {
       ...DEFAULT_CONFIG.aliases,
       ...config.aliases,
@@ -39,7 +65,7 @@ export async function loadConfig(projectRoot: string): Promise<FictcnConfig> {
 export async function ensureConfigFile(projectRoot: string, config: FictcnConfig): Promise<void> {
   const configPath = resolvePathWithinRoot(projectRoot, CONFIG_FILE)
   if (await exists(configPath)) return
-  await saveConfig(projectRoot, config)
+  await saveConfig(projectRoot, await projectConfigDefaults(projectRoot, config))
 }
 
 export async function saveConfig(projectRoot: string, config: FictcnConfig): Promise<void> {
