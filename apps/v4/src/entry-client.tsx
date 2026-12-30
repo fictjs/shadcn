@@ -8,6 +8,7 @@ import { withSiteBasePath } from "./site-path"
 import {
   changesFromControl, configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
 } from "./create-design"
+import { wireDesignActions } from "./create-design-actions"
 import { writeClipboardText } from "./clipboard"
 import {
   buildCreateInstallCommand,
@@ -6222,12 +6223,15 @@ function wireCreateRoute(): void {
     await renderPreview()
   }
 
-  routeShell.addEventListener("change", event => {
-    const next = changesFromControl(design, event.target)
-    if (!next) return
+  const changeDesign = (next: typeof design) => {
     design = next
     renderControls()
     void renderPreview()
+  }
+  wireDesignActions(routeShell, changeDesign)
+  routeShell.addEventListener("change", event => {
+    const next = changesFromControl(design, event.target)
+    if (next) changeDesign(next)
   })
 
   routeShell.addEventListener("click", (event) => {

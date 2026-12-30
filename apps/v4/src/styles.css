@@ -1098,6 +1098,75 @@ a {
   outline-offset: 2px;
 }
 
+.create-preset-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.create-preset-heading button,
+.create-design-code button {
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted-foreground);
+  border: none;
+  padding: 0.375rem;
+  min-height: 2rem;
+  border-radius: 0.375rem;
+  font: inherit;
+}
+
+.create-preset-heading button:hover,
+.create-design-code button:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.create-open-preset {
+  width: min(26rem, 100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  background: var(--background);
+  border-radius: 1rem;
+}
+
+.create-open-preset::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.create-open-preset form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.create-open-preset h3 {
+  font-size: 1.125rem;
+  margin: 0 0 0.25rem;
+}
+
+.create-open-preset input {
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  padding: 0 0.75rem;
+  min-width: 0;
+  border-radius: 0.5rem;
+  color: inherit;
+  background: var(--background);
+}
+
+.create-open-preset p {
+  margin: 0;
+  color: var(--destructive);
+}
+
+.create-open-preset form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .create-preset-label {
   display: grid;
   gap: 0.5rem;

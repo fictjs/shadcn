@@ -132,7 +132,10 @@ export function showCreateDesign(panel: HTMLElement, design: CreateDesign) {
     if (input) input.checked = design[key]
   }
   const output = controls.querySelector("output")
-  if (output) output.textContent = code
+  if (output && output.textContent !== code) {
+    output.textContent = code
+    controls.querySelector("[data-copy-preset]")?.removeAttribute("data-copied")
+  }
 }
 
 export function previewKey(design: CreateDesign) {
