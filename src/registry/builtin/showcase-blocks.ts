@@ -30,7 +30,7 @@ export const showcaseBlocks = [
   exampleWithData('playground-01', 'Prompt playground with local presets, model settings and request previews', playground01Source, playgroundData, ['@fictjs/hooks@0.32.0']),
   blockSource('authentication-01', 'Responsive email and GitHub sign-in form with local loading states', authSource, ['@fictjs/id']),
   exampleWithData('rtl-01', 'Arabic and Hebrew components with localized fields, actions and overlays', rtl01Source, rtlData),
-  exampleWithData('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source, dashboardData),
+  exampleWithData('dashboard-01', 'Responsive dashboard with device trends and an editable, reorderable report table', dashboard01Source, dashboardData, ['@fictjs/id']),
   blockSource('sera-01', 'Editorial dashboard with audience analytics, article editing and an illustrated media library', sera01Source),
   blockSource('app-01', 'Local task manager with completion, removal and cross-tab updates', app01Source),
   blockSource('button-01', 'A centered gradient button', `import { Button } from '@/components/ui/button'

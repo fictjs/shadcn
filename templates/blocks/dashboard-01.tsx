@@ -3,6 +3,7 @@ import {
   createPaginatedRowModel, createSortedRowModel, filterFn_includesString, rowPaginationFeature,
   rowSelectionFeature, rowSortingFeature, sortFn_text, tableFeatures,
 } from '@tanstack/table-core'
+import { useId } from '@fictjs/id'
 import { createEffect, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Badge } from '@/components/ui/badge'
@@ -10,12 +11,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartPlot } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerPortal, DrawerTitle } from '@/components/ui/drawer'
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerPortal, DrawerTitle } from '@/components/ui/drawer'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Separator } from '@/components/ui/separator'
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
@@ -120,7 +121,7 @@ const initial = dashboardTableRows.map(row => ({
   ...row, id: String(row.id), target: Number(row.target), limit: Number(row.limit),
 }))
 type Report = (typeof initial)[number]
-const sectionTypes = [...new Set(initial.map(row => row.type))]
+const sectionTypes = [...new Set([...initial.map(row => row.type), 'Executive Summary', 'Technical Approach', 'Design', 'Capabilities', 'Focus Documents'])]
 
 const features = tableFeatures({
   columnFilteringFeature, columnVisibilityFeature, rowPaginationFeature, rowSelectionFeature, rowSortingFeature,
@@ -203,9 +204,68 @@ function reportColumns(edit: (report: Report) => void, update: UpdateReport) {
   ])
 }
 
+const monthlyVisits = [
+  { label: 'January', desktop: 186, mobile: 80 },
+  { label: 'February', desktop: 305, mobile: 200 },
+  { label: 'March', desktop: 237, mobile: 120 },
+  { label: 'April', desktop: 73, mobile: 190 },
+  { label: 'May', desktop: 209, mobile: 130 },
+  { label: 'June', desktop: 214, mobile: 140 },
+]
+
+function ReportChoice(props: { label: string; name: string; value?: string; options: string[] }) {
+  const id = useId()
+  const choices = () => [...new Set([...(props.value ? [props.value] : []), ...props.options])]
+  return (
+    <Field>
+      <FieldLabel for={id()}>{props.label}</FieldLabel>
+      <Select name={props.name} defaultValue={props.value} required>
+        <SelectTrigger id={id()} class="w-full min-w-0"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          {choices().map(option => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    </Field>
+  )
+}
+
+function ReportForm(props: { report: Report | null; save: (event: SubmitEvent) => void }) {
+  const id = useId()
+  return (
+    <form class="grid min-w-0 grid-cols-1 gap-5 p-1" onSubmit={props.save}>
+      <FieldGroup class="gap-4">
+        <Field>
+          <FieldLabel for={id() + '-header'}>Header</FieldLabel>
+          <Input id={id() + '-header'} name="header" required pattern={'.*\\S.*'} defaultValue={props.report?.header} />
+        </Field>
+        <div class="grid grid-cols-2 gap-3">
+          <ReportChoice name="type" label="Type" value={props.report?.type} options={sectionTypes} />
+          <ReportChoice name="status" label="Status" value={props.report?.status} options={['Done', 'In Process', 'In Progress', 'Not Started']} />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <Field>
+            <FieldLabel for={id() + '-target'}>Target</FieldLabel>
+            <Input id={id() + '-target'} name="target" type="number" min="1" max={Number.MAX_SAFE_INTEGER} required defaultValue={props.report?.target} />
+          </Field>
+          <Field>
+            <FieldLabel for={id() + '-limit'}>Limit</FieldLabel>
+            <Input id={id() + '-limit'} name="limit" type="number" min="0" max={Number.MAX_SAFE_INTEGER} required defaultValue={props.report?.limit} />
+          </Field>
+        </div>
+        <ReportChoice name="reviewer" label="Reviewer" value={props.report?.reviewer} options={[...reviewers, 'Emily Whalen', 'Assign reviewer']} />
+      </FieldGroup>
+      <DrawerFooter class="flex-col gap-2 p-0 sm:flex-col">
+        <Button type="submit">Save changes</Button>
+        <DrawerClose asChild><Button type="button" variant="outline">Cancel</Button></DrawerClose>
+      </DrawerFooter>
+    </form>
+  )
+}
+
 const noReports = () => 'No results'
 
 function Reports() {
+  const mobile = useIsMobile()
   const data = createSignal(initial)
   const editing = createSignal<Report | null>(null)
   const open = () => editing() !== null
@@ -357,31 +417,24 @@ function Reports() {
           <Button aria-label="Last page" size="icon-sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsRightIcon class="size-4 rtl:rotate-180" /></Button>
         </div>
       </div>
-      <Drawer direction="right" open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
+      <Drawer direction={mobile() ? 'bottom' : 'right'} open={open} onOpenChange={(next: boolean) => { if (!next) editing(null) }}>
         <DrawerPortal>
           <DrawerContent onCloseAutoFocus={restoreFocus}>
             <DrawerHeader>
-              <DrawerTitle>Edit section</DrawerTitle>
-              <DrawerDescription>Update the report outline.</DrawerDescription>
+              <DrawerTitle>{editing()?.header}</DrawerTitle>
+              <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
             </DrawerHeader>
-            <form class="grid gap-5" onSubmit={save}>
-              <Label class="grid gap-2">Header <Input name="header" required pattern={'.*\\S.*'} defaultValue={editing()?.header} /></Label>
-              <Label class="grid gap-2">Type
-                <NativeSelect name="type" value={editing()?.type}>
-                  {sectionTypes.map(type => <NativeSelectOption key={type} value={type}>{type}</NativeSelectOption>)}
-                </NativeSelect>
-              </Label>
-              <Label class="grid gap-2">Reviewer <Input name="reviewer" required defaultValue={editing()?.reviewer} /></Label>
-              <Label class="grid gap-2">Target <Input name="target" type="number" min="1" required defaultValue={editing()?.target} /></Label>
-              <Label class="grid gap-2">Limit <Input name="limit" type="number" min="0" required defaultValue={editing()?.limit} /></Label>
-              <Label class="grid gap-2">Status
-                <NativeSelect name="status" value={editing()?.status}>
-                  {['Done', 'In Process', 'In Progress', 'Not Started'].map(status => <NativeSelectOption key={status} value={status}>{status}</NativeSelectOption>)}
-                </NativeSelect>
-              </Label>
-              <Button type="submit">Save changes</Button>
-              <DrawerClose asChild><Button type="button" variant="outline">Cancel</Button></DrawerClose>
-            </form>
+            {!mobile() && (
+              <div class="grid gap-4">
+                <ChartContainer config={chart} class="border-0 p-0">
+                  <ChartPlot class="text-primary" type="area" label="Monthly visitors" curve="natural"
+                    data={monthlyVisits} stacked tooltip />
+                </ChartContainer>
+                <Separator />
+                <div class="flex items-center gap-2 font-medium">Trending up by 5.2% this month <TrendingUpIcon class="size-4" /></div>
+              </div>
+            )}
+            <ReportForm report={editing()} save={save} />
           </DrawerContent>
         </DrawerPortal>
       </Drawer>
