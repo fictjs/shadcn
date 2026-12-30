@@ -1,6 +1,15 @@
 import { expect } from '@playwright/test'
 
 export async function checkGalleryControls(page, mount) {
+  await mount('demo')
+  const fruit = page.getByRole('radiogroup', { name: 'Fruit' })
+  await expect(fruit.getByRole('radio', { name: 'Apple' })).toBeChecked()
+  await fruit.getByRole('radio', { name: 'Banana' }).click()
+  await expect(fruit.getByRole('radio', { name: 'Banana' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'First option' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Second option' })).not.toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Notifications' })).toBeChecked()
+
   await mount('progress-example')
   await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toHaveAttribute('aria-valuenow', '66')
   await expect(page.getByRole('progressbar', { name: 'document.pdf' })).toHaveAttribute('aria-valuenow', '45')

@@ -210,13 +210,13 @@ export default function Demo() {
                   <Badge variant="secondary">Secondary</Badge>
                   <Badge variant="outline">Outline</Badge>
                 </div>
-                <RadioGroup defaultValue="apple" class="ml-auto flex w-fit gap-3">
-                  <RadioGroupItem value="apple" />
-                  <RadioGroupItem value="banana" />
+                <RadioGroup aria-label="Fruit" defaultValue="apple" class="ml-auto flex w-fit gap-3">
+                  <RadioGroupItem value="apple" aria-label="Apple" />
+                  <RadioGroupItem value="banana" aria-label="Banana" />
                 </RadioGroup>
                 <div class="flex gap-3">
-                  <Checkbox defaultChecked />
-                  <Checkbox />
+                  <Checkbox aria-label="First option" defaultChecked />
+                  <Checkbox aria-label="Second option" />
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-4">
@@ -269,7 +269,7 @@ export default function Demo() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </ButtonGroup>
-                <Switch defaultChecked class="ml-auto" />
+                <Switch aria-label="Notifications" defaultChecked class="ml-auto" />
               </div>
             </CardContent>
           </Card>
