@@ -43,12 +43,18 @@ export function TraceDescription(props: JSX.IntrinsicElements['span']) {
   return <span data-slot='trace-description' class={cn('shrink-0 text-xs tabular-nums opacity-80', className)} {...rest} />
 }
 
-export function TraceCollapsible(props: Parameters<typeof Collapsible>[0]) {
+type DisclosureProps = Parameters<typeof Collapsible>[0]
+type TraceCollapsibleProps = Omit<DisclosureProps, 'asChild' | 'open'> & (
+  | { open?: undefined }
+  | { open: DisclosureProps['open']; onOpenChange: NonNullable<DisclosureProps['onOpenChange']> }
+)
+
+export function TraceCollapsible(props: TraceCollapsibleProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return <Collapsible data-slot='trace-collapsible' class={cn('min-w-0', className)} {...rest} />
 }
 
-export function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrigger>[0]) {
+export function TraceCollapsibleTrigger(props: Omit<Parameters<typeof CollapsibleTrigger>[0], 'asChild'>) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <CollapsibleTrigger
@@ -64,7 +70,7 @@ export function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrig
   )
 }
 
-export function TraceCollapsibleContent(props: Parameters<typeof CollapsibleContent>[0]) {
+export function TraceCollapsibleContent(props: Omit<Parameters<typeof CollapsibleContent>[0], 'asChild'>) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <CollapsibleContent data-slot='trace-collapsible-content' class={cn('min-w-0 overflow-hidden', 'cn-trace-collapsible-content')} {...rest}>

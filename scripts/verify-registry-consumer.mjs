@@ -321,6 +321,7 @@ async function prepareConsumer() {
       require.resolve('typescript/bin/tsc'), '--noEmit', '--project', 'jsconfig.json',
     ], { cwd, stdio: 'inherit' })
   } else {
+    write('src/component-props.tsx', readFileSync(path.join(fixtures, 'component-props.tsx'), 'utf8'))
     const snippets = materializeGuideSnippets(cwd)
     stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
     execFileSync(execPath, [

@@ -774,28 +774,22 @@ export function AccordionContent(props: GenericProps) {
     files: [
       {
         path: '{{componentsDir}}/collapsible.tsx',
-        content: context => `import type { FictNode } from 'fict'
-import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
+        content: context => `import { Collapsible as CollapsiblePrimitive } from '@fictjs/radix-ui'
 
 import { cn } from '${context.imports.cn}'
 
-export function Collapsible(props: Parameters<typeof CollapsiblePrimitive.Root>[0]) {
+type SlotProps = { asChild?: boolean }
+
+export function Collapsible(props: Parameters<typeof CollapsiblePrimitive.Root>[0] & SlotProps) {
   return <CollapsiblePrimitive.Root data-slot='collapsible' {...props} />
 }
 
-type GenericProps = {
-  class?: string
-  className?: string
-  children?: FictNode
-  [key: string]: unknown
-}
-
-export function CollapsibleTrigger(props: GenericProps) {
+export function CollapsibleTrigger(props: Parameters<typeof CollapsiblePrimitive.Trigger>[0] & SlotProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return <CollapsiblePrimitive.Trigger data-slot='collapsible-trigger' class={cn('inline-flex items-center justify-center text-sm font-medium', className)} {...rest} />
 }
 
-export function CollapsibleContent(props: GenericProps) {
+export function CollapsibleContent(props: Parameters<typeof CollapsiblePrimitive.Content>[0] & SlotProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return <CollapsiblePrimitive.Content data-slot='collapsible-content' class={cn('overflow-hidden text-sm', className)} {...rest} />
 }
