@@ -91,7 +91,9 @@ export function useToast() {
   return { show: manager.show, dismiss: manager.dismiss, toast: manager, update: manager.update, toasts: rows }
 }
 
-export const ToastPortal = Portal.Root
+export function ToastPortal(props: Parameters<typeof Portal.Root>[0]) {
+  return <Portal.Root data-slot='toast-portal' {...props} />
+}
 
 type ViewportProps = Omit<DivProps, 'children'> & {
   children?: FictNode | ((item: ToastItem) => FictNode)
@@ -189,6 +191,32 @@ export interface ToastProps extends Omit<DivProps, 'title' | 'onOpenChange'> {
   onOpenChange?: (open: boolean) => void
 }
 
+const toastIconPaths = {
+  success: 'm8 12 3 3 5-6',
+  error: 'm9 9 6 6m0-6-6 6',
+  info: 'M12 11v5m0-9v.01',
+  warning: 'M12 8v5m0 3v.01',
+}
+
+function ToastIcon(props: { variant: ToastVariant }) {
+  const loading = () => props.variant === 'promise' || props.variant === 'loading'
+  return props.variant === 'default' ? null : (
+    <span data-slot='toast-icon' aria-hidden='true' class='cn-toast-icon flex size-4 shrink-0 items-center justify-center'>
+      <svg
+        viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'
+        class={cn('size-full', loading() && 'animate-spin')}
+      >
+        {loading() ? <path d='M22 12A10 10 0 1 1 12 2' /> : (
+          <>
+            <circle cx='12' cy='12' r='10' />
+            <path d={toastIconPaths[props.variant as keyof typeof toastIconPaths]} />
+          </>
+        )}
+      </svg>
+    </span>
+  )
+}
+
 export function Toast(props: ToastProps) {
   const context = useContext(ToastContext)
   const parent = useContext(ItemContext)
@@ -225,7 +253,6 @@ export function Toast(props: ToastProps) {
     const cross = direction === 'left' || direction === 'right' ? dy : dx
     if (distance > Math.abs(cross) && distance >= (context?.props.swipeThreshold ?? 50)) close('swipe', event)
   }
-  const loading = () => variant === 'promise' || variant === 'loading'
   return (open ?? localOpen()) ? (
     <ItemContext.Provider value={scope}>
       <div
@@ -267,7 +294,7 @@ export function Toast(props: ToastProps) {
       >
         {children ?? (
           <>
-            {loading() ? <span aria-hidden="true" class="size-4 shrink-0 animate-spin rounded-full border-2 border-t-transparent" /> : null}
+            <ToastIcon variant={variant} />
             <ToastContent>
               {heading() ? <ToastTitle>{heading()}</ToastTitle> : null}
               {details() ? <ToastDescription>{details()}</ToastDescription> : null}
