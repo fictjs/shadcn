@@ -65,3 +65,4 @@ export default function RangeCalendarExample() {
 - `RangeCalendar` renders `Calendar` in range mode with two visible months by default. Set `numberOfMonths={1}` for a compact view.
 - A `CalendarDateRange` has `from` and `to` dates. Check both bounds before submitting a partially selected range.
 - Use `value` and `onChange` with a `CalendarDateRange` of local JavaScript dates. The first selection sets `from`. Selecting a second day orders both bounds.
+- A range restarts on the second day if it crosses a date rejected by `isDateUnavailable`. Set `allowsNonContiguousRanges` to keep the endpoints while leaving booked days unselected.

@@ -77,6 +77,17 @@ describe('calendar selection rules', () => {
     expect(initial).toEqual([a, b])
   })
 
+  it('keeps booked dates unselectable and avoids crossing them in either direction', () => {
+    const isDateUnavailable = (day: Date) => day.getDate() === 10
+    const rules = { isDateUnavailable, mode: 'range' as const }
+    expect(selectDay(a, b, { isDateUnavailable })).toBe(a)
+    expect(selectDay([a], b, { isDateUnavailable, selectionMode: 'multiple' })).toEqual([a])
+    expect(selectDay({ from: a }, c, rules)).toEqual({ from: c, to: undefined })
+    expect(selectDay({ from: c }, a, rules)).toEqual({ from: a, to: undefined })
+    expect(selectDay({ from: b }, a, rules)).toEqual({ from: a, to: undefined })
+    expect(selectDay({ from: a }, c, { ...rules, allowsNonContiguousRanges: true })).toEqual({ from: a, to: c })
+  })
+
   it('sorts range endpoints across DST, measures nights and excludes unavailable days', () => {
     const mode = 'range'
     expect(selectDay({ from: c }, a, { mode, min: 2, max: 2 })).toEqual({ from: a, to: c })

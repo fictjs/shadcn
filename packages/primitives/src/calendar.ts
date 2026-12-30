@@ -19,6 +19,8 @@ export interface SelectionRules {
   resetOnSelect?: boolean
   excludeDisabled?: boolean
   disabled?: DateMatchers
+  isDateUnavailable?: (date: Date) => boolean
+  allowsNonContiguousRanges?: boolean
 }
 
 export function toLocalDate(value: DateLike) {
@@ -98,7 +100,7 @@ export function dayState(day: Date, selection: CalendarSelection) {
 /** Returns the original reference if a rule rejects the action. */
 export function selectDay(current: CalendarSelection, day: Date, options: SelectionRules): CalendarSelection {
   const next = toLocalDate(day)
-  if (!next || matchesDate(next, options.disabled)) return current
+  if (!next || matchesDate(next, options.disabled) || options.isDateUnavailable?.(next)) return current
   const min = Math.max(options.min ?? 0, 0)
   const max = options.max && options.max > 0 ? options.max : Infinity
 
@@ -119,9 +121,15 @@ export function selectDay(current: CalendarSelection, day: Date, options: Select
     const [from, to] = ordinal(next) < ordinal(range.from) ? [next, range.from] : [range.from, next]
     const length = ordinal(to) - ordinal(from)
     if (length > max || length < min) return restart
-    if (options.excludeDisabled && options.disabled) {
-      for (let i = 0; i < length; i++) {
-        if (matchesDate(addDays(from, i), options.disabled)) return restart
+    const blocked = options.excludeDisabled ? options.disabled : undefined
+    const unavailable = options.allowsNonContiguousRanges ? undefined : options.isDateUnavailable
+    if (blocked || unavailable) {
+      // Validate the old endpoint as well. Availability can change while
+      // a range is in progress, including when the user selects backwards.
+      for (let i = 0; i <= length; i++) {
+        const date = addDays(from, i)
+        if (sameDay(next, date)) continue
+        if (matchesDate(date, blocked) || unavailable?.(date)) return restart
       }
     }
     return { from, to }

@@ -23,6 +23,7 @@ export type CalendarDayModifiers = ReturnType<typeof dayState> & {
   [name: string]: boolean | undefined
   outside: boolean
   disabled: boolean
+  unavailable: boolean
   today: boolean
   focused: boolean
   range_start: boolean
@@ -181,7 +182,7 @@ function createCalendarScope(props: CalendarProps) {
     if (!contains(date)) setMonth(date < month() ? date : system().month(date, 1 - count()))
   }
   function choose(day: Date, modifiers: CalendarDayModifiers, event: MouseEvent) {
-    if (event.defaultPrevented || modifiers.disabled || props.readOnly) return
+    if (event.defaultPrevented || modifiers.disabled || modifiers.unavailable || props.readOnly) return
     const current = selection()
     const next = selectDay(current, day, props)
     if (next === current) return
@@ -253,7 +254,7 @@ export function Calendar(props: CalendarProps) {
   const {
     class: classProp, className = classProp, children, mode, selectionMode, value, defaultValue, onValueChange, onChange, selected, defaultSelected, onSelect, month, defaultMonth,
     onMonthChange, locale, weekStartsOn, showOutsideDays, numberOfMonths, captionLayout, showWeekNumber, ISOWeek, fixedWeeks,
-    min, max, required, resetOnSelect, excludeDisabled, disabled, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
+    min, max, required, resetOnSelect, excludeDisabled, disabled, isDateUnavailable, allowsNonContiguousRanges, hidden, fromYear, toYear, startMonth, endMonth, minValue, maxValue, today,
     readOnly, disableNavigation, hideNavigation, pagedNavigation, autoFocus, initialFocus, footer, dayContent, formatters,
     components, classNames, modifiers, modifiersClassNames, modifiersStyles, buttonVariant, weekdayFormat, ref, ...rest
   } = props
@@ -445,12 +446,15 @@ export function CalendarGrid(props: CalendarGridProps) {
       if ((!visible && outside) || matchesDate(day, hidden)) {
         return <span key={dateKey(day)} role="gridcell" aria-disabled="true" class={cn('size-[var(--cell-size)]', styles?.hidden)} />
       }
-      const state = dayState(day, selection)
+      const unavailable = !!context.props.isDateUnavailable?.(day)
+      const state = dayState(day, unavailable && context.props.allowsNonContiguousRanges && context.props.mode === 'range'
+        ? undefined : selection)
       // Keep built-in selection and disabled flags authoritative. Named
       // matchers are also available in dayContent, DayButton and onSelect.
       const modifiers: CalendarDayModifiers = {
         ...(matchers && Object.fromEntries(matchers.map(([name, rule]) => [name, matchesDate(day, rule)]))),
-        ...state, outside, disabled: context.disabled(day), today: sameDay(today, day),
+        ...state, outside, disabled: context.disabled(day), unavailable,
+        today: sameDay(today, day),
         focused: !outside && sameDay(tabStop, day),
         range_start: state.rangeStart, range_end: state.rangeEnd, range_middle: state.rangeMiddle,
       }
@@ -465,6 +469,7 @@ export function CalendarGrid(props: CalendarGridProps) {
         target.tabIndex = 0
       }
       const click = (event: MouseEvent) => {
+        if (modifiers.unavailable || modifiers.disabled) return
         const root = (event.currentTarget as HTMLElement).closest<HTMLElement>('[data-slot="calendar"]')
         onDaySelect?.(day, event)
         context.choose(day, modifiers, event)
@@ -476,11 +481,14 @@ export function CalendarGrid(props: CalendarGridProps) {
           day={{ date: day, outside }}
           locale={locale}
           modifiers={modifiers}
+          data-unavailable={modifiers.unavailable || undefined}
+          aria-disabled={modifiers.unavailable || undefined}
           tabIndex={modifiers.focused ? 0 : -1}
           style={dayStyles?.length ? Object.assign({}, ...dayStyles) : undefined}
           class={cn(
             styles?.day, styles?.day_button, outside && styles?.outside, modifiers.today && styles?.today,
-            modifiers.disabled && styles?.disabled, state.selected && styles?.selected,
+            modifiers.disabled && styles?.disabled, modifiers.unavailable && 'text-muted-foreground line-through opacity-50',
+            state.selected && styles?.selected,
             state.rangeStart && styles?.range_start, state.rangeMiddle && styles?.range_middle, state.rangeEnd && styles?.range_end,
             classes?.map(([name, value]) => active(name) && value),
           )}

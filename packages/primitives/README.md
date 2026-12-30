@@ -150,6 +150,9 @@ are local JavaScript dates. A date-only ISO string represents a local day.
 Single, multiple and range selection support disabled dates and predicates.
 For a range, `min` and `max` count nights, including across daylight-saving
 transitions. Set `excludeDisabled` to restart a range that crosses a disabled day.
+`isDateUnavailable` prevents selection of a booked day. Ranges restart on
+crossing a booked day unless `allowsNonContiguousRanges` is set. That option
+keeps the two endpoints and leaves gaps for unavailable dates in the grid.
 
 ## Toast manager
 
