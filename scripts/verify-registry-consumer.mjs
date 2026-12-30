@@ -18,6 +18,7 @@ import {
   runBlocksInstall,
   runInit,
 } from '../dist/index.js'
+import { materializeGuideSnippets } from './lib/guide-snippets.mjs'
 import { checkMcp } from './lib/mcp-stdio.mjs'
 import { checkBrowserExamples } from './lib/registry-browser.mjs'
 
@@ -277,6 +278,8 @@ async function prepareConsumer() {
     assert.ok(usage, `No Usage example for ${name}`)
     write(`usage-${name}.tsx`, usage)
   }
+  const snippets = materializeGuideSnippets(cwd)
+  stdout.write(`Checking ${snippets.length} guide snippets and ${pages.length} component guides.\n`)
   execFileSync(execPath, [
     require.resolve('typescript/bin/tsc'), '--noEmit', '--verbatimModuleSyntax', '--types', 'node',
   ], { cwd, stdio: 'inherit' })
