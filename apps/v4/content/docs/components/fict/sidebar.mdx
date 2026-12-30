@@ -166,3 +166,4 @@ Fict uses `$async` and `Suspense` here. Synchronous SSR returns skeletons, while
 - `SidebarProvider` manages desktop and mobile state separately. Control them with `open`, `onOpenChange`, `openMobile` and `onOpenMobileChange`.
 - `collapsible` supports `offcanvas`, `icon` and `none`. `side` chooses left or right placement.
 - Put `SidebarTrigger` and the main content inside the provider. Set `keyboardShortcut={false}` to disable the shortcut.
+- Use `render={<a href="…" />}` for linked menu and submenu buttons. Group labels, group actions and menu actions also accept replacement elements. A `DropdownMenuTrigger` can render a `SidebarMenuAction` directly.

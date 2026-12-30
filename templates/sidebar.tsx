@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { PanelLeftIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
+import { renderChild, type RenderTarget } from '@fictjs/shadcn-primitives/render-element'
 import { useIsMobile } from '@/lib/hooks/use-mobile'
 
 type DivProps = JSX.IntrinsicElements['div']
@@ -245,26 +246,29 @@ export function SidebarSeparator(props: Parameters<typeof Separator>[0]) {
   return <Separator data-slot="sidebar-separator" data-sidebar="separator" class={cn('mx-2 w-auto bg-sidebar-border', 'cn-sidebar-separator', className)} {...rest} />
 }
 
-export function SidebarGroupLabel(props: DivProps & { asChild?: boolean }) {
-  const { class: classProp, className = classProp, asChild, ...rest } = props
+export function SidebarGroupLabel(props: DivProps & RenderTarget & { asChild?: boolean }) {
+  const { class: classProp, className = classProp, asChild, render, ...rest } = props
   const classes = cn('flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0', 'cn-sidebar-group-label', className)
-  return asChild
-    ? <Slot.Root data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest} />
+  return asChild || render != null
+    ? <Slot.Root data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest}>{renderChild(render, () => props.children)}</Slot.Root>
     : <div data-slot="sidebar-group-label" data-sidebar="group-label" class={classes} {...rest} />
 }
 
-type SlottedButton = (ButtonProps & { asChild?: false }) | (SlotProps & { asChild: true })
+type SlottedButton =
+  | (ButtonProps & { asChild?: false; render?: never })
+  | (SlotProps & { asChild: true; render?: never })
+  | (SlotProps & { render: RenderTarget['render']; asChild?: false })
 function SidebarAction(props: SlottedButton & { part: 'menu-action' | 'group-action' }) {
-  const { class: classProp, className = classProp, part, asChild, ...rest } = props
+  const { class: classProp, className = classProp, part, asChild, render, ...rest } = props
   const classes = cn(
     'absolute flex size-5 items-center justify-center rounded-md text-sidebar-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden',
     part === 'menu-action' ? 'cn-sidebar-menu-action' : 'cn-sidebar-group-action',
     part === 'menu-action' ? 'end-1 top-1.5 peer-data-[size=sm]/menu-button:top-1 peer-data-[size=lg]/menu-button:top-3.5' : 'end-3 top-3.5',
     className,
   )
-  if (asChild) {
+  if (asChild || render != null) {
     const slotted = rest as SlotProps
-    return <Slot.Root data-slot={part === 'menu-action' ? 'sidebar-menu-action' : 'sidebar-group-action'} data-sidebar={part} class={classes} {...slotted} />
+    return <Slot.Root data-slot={part === 'menu-action' ? 'sidebar-menu-action' : 'sidebar-group-action'} data-sidebar={part} class={classes} {...slotted}>{renderChild(render, () => props.children)}</Slot.Root>
   }
   const button = rest as ButtonProps
   return <button data-slot={part === 'menu-action' ? 'sidebar-menu-action' : 'sidebar-group-action'} data-sidebar={part} type="button" class={classes} {...button} />
@@ -368,15 +372,9 @@ type MenuButtonProps = SlottedButton & {
   tooltip?: Tip
 }
 
-// The tooltip slot needs a component VNode. A native JSX spread compiles
-// to a reactive accessor that the slot cannot attach its focus handlers to.
-function MenuButtonHost(props: ButtonProps) {
-  return <button type="button" {...props} />
-}
-
 export function SidebarMenuButton(props: MenuButtonProps) {
   const context = useContext(SidebarContext)
-  const { asChild, class: classProp, className = classProp, variant, size = 'default', isActive = false, tooltip, ...rest } = props
+  const { asChild, render, class: classProp, className = classProp, variant, size = 'default', isActive = false, tooltip, ...rest } = props
   const classes = cn(
     'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pe-8 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
     'cn-sidebar-menu-button',
@@ -386,11 +384,14 @@ export function SidebarMenuButton(props: MenuButtonProps) {
   )
   const slotted = rest as SlotProps
   const button = rest as ButtonProps
-  const control = asChild ? (
-    <Slot.Root data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...slotted} />
-  ) : (
-    <MenuButtonHost data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive} class={classes} {...button} />
-  )
+  const custom = asChild || render != null
+  const attributes = {
+    'data-slot': 'sidebar-menu-button',
+    'data-sidebar': 'menu-button',
+    'data-size': size,
+    'data-active': isActive,
+    class: classes,
+  }
   const shown = createSignal(false)
   const enabled = () => context?.state === 'collapsed' && !context.isMobile
   const isOpen = () => enabled() && shown()
@@ -398,23 +399,31 @@ export function SidebarMenuButton(props: MenuButtonProps) {
     shown(enabled() && next)
   }
   const settings = typeof tooltip === 'string' ? { children: tooltip } : tooltip ?? {}
-  return !tooltip || !context ? control : (
+  if (!tooltip || !context) {
+    if (custom) return <Slot.Root {...attributes} {...slotted}>{renderChild(render, () => props.children)}</Slot.Root>
+    return <button type="button" {...attributes} {...button} />
+  }
+  // Let the trigger own the host. Passing a native spread through a second
+  // slot loses its focus handlers and can freeze the parent's aria-expanded.
+  return (
     <Tooltip open={isOpen} onOpenChange={change}>
-      <TooltipTrigger asChild>{control}</TooltipTrigger>
+      <TooltipTrigger asChild={custom} type={custom ? undefined : 'button'} {...attributes} {...button}>
+        {renderChild(render, () => props.children)}
+      </TooltipTrigger>
       <TooltipContent side="right" align="center" {...settings} />
     </Tooltip>
   )
 }
 
-export function SidebarMenuSubButton(props: AnchorProps & { asChild?: boolean; size?: 'sm' | 'md'; isActive?: boolean }) {
-  const { asChild, class: classProp, className = classProp, size = 'md', isActive = false, ...rest } = props
+export function SidebarMenuSubButton(props: AnchorProps & RenderTarget & { asChild?: boolean; size?: 'sm' | 'md'; isActive?: boolean }) {
+  const { asChild, render, class: classProp, className = classProp, size = 'md', isActive = false, ...rest } = props
   const classes = cn(
     'flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 outline-none ring-sidebar-ring hover:bg-sidebar-accent focus-visible:ring-2 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate [&>svg]:size-4',
     size === 'sm' ? 'text-xs' : 'text-sm', 'cn-sidebar-menu-sub-button', className,
   )
-  if (asChild) {
+  if (asChild || render != null) {
     const slotted = rest as SlotProps
-    return <Slot.Root data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive} class={classes} {...slotted} />
+    return <Slot.Root data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive} class={classes} {...slotted}>{renderChild(render, () => props.children)}</Slot.Root>
   }
   return <a data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive} class={classes} {...rest} />
 }

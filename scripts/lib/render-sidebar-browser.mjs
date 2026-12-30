@@ -1,0 +1,26 @@
+import { expect } from '@playwright/test'
+
+export async function checkRenderSidebar(page, mount, example) {
+  await mount(example)
+  const button = name => page.getByRole('button', { name, exact: true })
+  const link = name => page.getByRole('link', { name, exact: true })
+  await expect(page.getByRole('heading', { name: 'Workspace' })).toHaveAttribute('data-sidebar', 'group-label')
+  await expect(link('Create')).toHaveAttribute('href', '#add')
+  await expect(link('Team')).toHaveAttribute('data-size', 'lg')
+  const projects = button('Projects')
+  await projects.press('Enter')
+  await expect(projects).toHaveAttribute('aria-expanded', 'true')
+  await expect(projects).toBeFocused()
+  await expect(link('Pinned')).toHaveAttribute('href', '#pinned')
+  await expect(link('Pinned')).toHaveAttribute('data-active', 'true')
+  await expect(page.locator('button button, a a, [render], [aschild]')).toHaveCount(0)
+  const more = button('More')
+  await expect(more).toHaveAttribute('data-sidebar', 'menu-action')
+  await more.press('Enter')
+  await page.getByRole('menuitem', { name: 'Manage' }).press('Escape')
+  await expect(more).toBeFocused()
+  await page.locator('[data-sidebar=trigger]').click()
+  await projects.focus()
+  await expect(page.locator('[data-slot=tooltip-content]')).toContainText('Open projects')
+  await page.keyboard.press('Escape')
+}
