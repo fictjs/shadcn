@@ -135,24 +135,36 @@ test.describe("Fict shadcn website", () => {
       await waitForClientReady(page)
       const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
       const family = route.split("/").at(-1) as keyof typeof previewCatalog
-      const links = await previews.evaluateAll(cards => cards.map(card => {
+      // Read each page in batches. Thousands of individual round trips for the
+      // full catalog can exhaust the timeout on busy machines.
+      const names = previewCatalog[family]
+      const buttons = previews.getByRole("button", { name: "View Code" })
+      await expect(buttons, route).toHaveCount(names.length)
+      const owners = await buttons.evaluateAll(nodes => nodes.map(node =>
+        node.closest(".doc-component-card:not(.doc-component-card-source)")?.getAttribute("data-doc-preview-name")
+      ))
+      expect(owners, route).toEqual(names)
+      const content = await previews.evaluateAll(cards => cards.map(card => {
         const name = card.getAttribute("data-doc-preview-name")
         const link = card.querySelector<HTMLAnchorElement>("a.open-registry-preview")
         const frame = card.querySelector<HTMLIFrameElement>("iframe.registry-preview")
         const url = link && new URL(link.href)
-        return [name, url?.pathname, url?.searchParams.get("item"), !frame || frame.src === link?.href]
+        const source = card.querySelectorAll("[data-doc-preview-full-code]")
+        return {
+          name,
+          path: url?.pathname,
+          item: url?.searchParams.get("item"),
+          frameMatches: !frame || frame.src === link?.href,
+          placeholder: card.textContent?.includes("Registry preview surface"),
+          sources: source.length,
+          hasCode: (source[0]?.textContent?.trim().length ?? 0) > 20,
+          highlighted: (source[0]?.querySelectorAll(".shiki-line").length ?? 0) > 1,
+        }
       }))
-      expect(links, route).toEqual(previewCatalog[family].map(name => [name, "/preview/index.html", name, true]))
-      for (const previewText of await previews.allTextContents()) {
-        expect(previewText, route).not.toContain("Registry preview surface")
-      }
-      for (const preview of await previews.all()) {
-        await expect(preview.getByRole("button", { name: "View Code" })).toHaveCount(1)
-        const code = preview.locator("[data-doc-preview-full-code]")
-        await expect(code).toHaveCount(1)
-        expect((await code.textContent())?.trim().length, route).toBeGreaterThan(20)
-        expect(await code.locator(".shiki-line").count(), route).toBeGreaterThan(1)
-      }
+      expect(content, route).toEqual(names.map(name => ({
+        name, path: "/preview/index.html", item: name, frameMatches: true,
+        placeholder: false, sources: 1, hasCode: true, highlighted: true,
+      })))
     }
   })
 
