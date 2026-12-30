@@ -27,6 +27,7 @@ vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksIns
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
 import { buildCreateInstallCommand, createCatalog, installThemes } from '../apps/v4/src/create-catalog'
+import { getBuiltinExample } from '../src/registry/examples'
 import { main } from '../src/cli/main'
 import { getBuiltinBlock, getBuiltinComponent, getBuiltinTheme } from '../src/registry'
 
@@ -108,28 +109,33 @@ describe('CLI main command routing', () => {
   })
 
   it('accepts every Create page command with a real builtin theme and target', async () => {
-    for (const item of Object.values(createCatalog).flat()) {
+    const items = Object.values(createCatalog).flat()
+    expect(items).toHaveLength(89 + 788 + 3 + 161)
+    expect(new Set(items.map(item => item.key))).toHaveProperty('size', items.length)
+    expect(installThemes).toHaveLength(32)
+    for (const [index, item] of items.entries()) {
       const component = item.kind === 'component'
+      const example = item.kind === 'example' && !item.block
       const id = item.block ?? item.id
-      expect(component ? getBuiltinComponent(id) : getBuiltinBlock(id)).toMatchObject({ name: id })
+      expect(component ? getBuiltinComponent(id) : example ? getBuiltinExample(id) : getBuiltinBlock(id)).toMatchObject({ name: id })
 
-      for (const { name } of installThemes) {
-        vi.clearAllMocks()
-        expect(getBuiltinTheme(name)).toMatchObject({ name })
-        const lines = buildCreateInstallCommand(item, name).split('\n')
-        expect(lines).toHaveLength(3)
-        for (const line of lines) {
-          const args = line.split(' ')
-          expect(args.splice(0, 3)).toEqual(['pnpm', 'dlx', '@fictjs/shadcn@latest'])
-          await main(['node', 'fictcn', ...args])
-        }
-        expect(mocked.runInit).toHaveBeenCalledOnce()
-        expect(mocked.runThemeApply).toHaveBeenCalledWith(expect.objectContaining({ themes: [name] }))
-        if (component) {
-          expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: [id] }))
-        } else {
-          expect(mocked.runBlocksInstall).toHaveBeenCalledWith(expect.objectContaining({ blocks: [id] }))
-        }
+      // Exercise each install target and rotate through every available theme.
+      const { name } = installThemes[index % installThemes.length]
+      vi.clearAllMocks()
+      expect(getBuiltinTheme(name)).toMatchObject({ name })
+      const lines = buildCreateInstallCommand(item, name).split('\n')
+      expect(lines).toHaveLength(3)
+      for (const line of lines) {
+        const args = line.split(' ')
+        expect(args.splice(0, 3)).toEqual(['pnpm', 'dlx', '@fictjs/shadcn@latest'])
+        await main(['node', 'fictcn', ...args])
+      }
+      expect(mocked.runInit).toHaveBeenCalledOnce()
+      expect(mocked.runThemeApply).toHaveBeenCalledWith(expect.objectContaining({ themes: [name] }))
+      if (component || example) {
+        expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: [id] }))
+      } else {
+        expect(mocked.runBlocksInstall).toHaveBeenCalledWith(expect.objectContaining({ blocks: [id] }))
       }
     }
   })

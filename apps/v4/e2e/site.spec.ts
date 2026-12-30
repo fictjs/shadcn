@@ -7066,6 +7066,36 @@ test.describe("Fict shadcn website", () => {
     await expect(component).toBeVisible()
   })
 
+  test("Create previews the complete catalog and applies palettes without resetting state", async ({ page }) => {
+    await page.goto("/create")
+    await waitForClientReady(page)
+    const items = page.locator(".create-item-button")
+    await expect(items).toHaveCount(89)
+    expect(await page.locator(".create-preview-stage iframe").evaluate(frame => frame.clientHeight)).toBeGreaterThan(300)
+    await expect(page.locator('.create-option-card[data-value^="theme-"]')).toHaveCount(32)
+    for (const [kind, count, id] of [
+      ["chart", 70, "chart-area-interactive"],
+      ["block", 91, "dashboard-01"],
+      ["example", 791, null],
+    ] as const) {
+      await page.locator(`.create-kind-pill[data-kind="${kind}"]`).click()
+      await expect(items).toHaveCount(count)
+      if (id) await expect(page.frameLocator(".create-preview-stage iframe").locator("#preview")).toHaveAttribute("data-ready", id)
+    }
+    await page.getByLabel("Search items").fill("use-table-demo")
+    await expect(items).toHaveCount(1)
+    await items.press("Enter")
+    await expect(items).toBeFocused()
+    await expect(items).toHaveAttribute("aria-pressed", "true")
+    const table = page.frameLocator('.create-preview-stage iframe[data-registry-item="use-table-demo"]')
+    await table.getByRole("button", { name: "Next" }).click()
+    await page.locator('[data-value="theme-v4-violet"]').click()
+    await expect(table.locator("html")).toHaveClass(/theme-v4-violet/)
+    await expect(table.getByRole("cell")).toHaveText(["Lin", "Viewer"])
+    await expect(page.locator(".create-command-code code")).toContainText("theme apply theme-v4-violet")
+    await expect(page.locator(".create-command-code code")).toContainText("latest add use-table-demo")
+  })
+
   test("create route builds runnable commands for the selected registry items", async ({ page }) => {
     const clipboard = await captureClipboard(page)
     await page.goto("/create")
@@ -7082,7 +7112,7 @@ test.describe("Fict shadcn website", () => {
     await expect.poll(clipboard).toEqual([initial])
 
     await page.locator(".create-kind-pills").getByRole("button", { name: "Examples" }).click()
-    await page.getByLabel("Search items").fill("task")
+    await page.getByLabel("Search items").fill("Tasks Example")
     await expect(page.locator(".create-explorer-list")).toContainText("Tasks Example")
     await expect(page.locator(".create-explorer-list .create-item-button")).toHaveCount(1)
 

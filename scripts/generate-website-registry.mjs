@@ -116,4 +116,15 @@ const index = entries.map(entry => ({
 index.push(...exampleIndex.sort((a, b) => a.name.localeCompare(b.name, 'en')))
 fs.writeFileSync(path.join(outputRoot, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 
+// The browser only needs identifiers to render the Create picker. Keep source
+// files and package metadata in the separately loaded registry.
+const picker = { component: [], example: [], block: [], chart: [], theme: [] }
+for (const { name, type } of index) {
+  if (type === 'ui-component') picker.component.push(name)
+  if (type === 'registry:example') picker.example.push(name)
+  if (type === 'block') picker[name.startsWith('chart-') ? 'chart' : 'block'].push(name)
+  if (type === 'theme' && name !== 'init') picker.theme.push(name)
+}
+fs.writeFileSync(path.join(rootDir, 'apps/v4/registry/create-items.json'), `${JSON.stringify(picker, null, 2)}\n`, 'utf8')
+
 stdout.write(`Generated ${entries.length} registry entries and ${previews.size} Fict examples in ${path.relative(rootDir, outputRoot)}\n`)

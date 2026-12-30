@@ -23,8 +23,6 @@ import {
   createKindLabels,
   createKindOrder,
   installThemes,
-  type CreateCatalogItem,
-  type CreateCatalogKind,
 } from "./create-catalog"
 
 interface AppProps {
@@ -203,28 +201,6 @@ const createBaseOptions: CreateOption[] = [
   },
 ]
 
-const createStyleOptions: CreateOption[] = [
-  { name: "vega", title: "Vega", description: "Classic Fict shadcn spacing and balance." },
-  { name: "nova", title: "Nova", description: "Compact spacing for denser workspaces." },
-  { name: "maia", title: "Maia", description: "Soft corners and generous breathing room." },
-  { name: "lyra", title: "Lyra", description: "Sharper framing paired with mono-forward rhythm." },
-  { name: "mira", title: "Mira", description: "Purpose-built for compact control-heavy screens." },
-]
-
-const createBaseColorOptions: CreateOption[] = [
-  { name: "neutral", title: "Neutral", description: "Balanced grays that match the default registry." },
-  { name: "stone", title: "Stone", description: "Warmer neutrals with softer contrast." },
-  { name: "zinc", title: "Zinc", description: "Crisp cool grays for UI-heavy layouts." },
-  { name: "gray", title: "Gray", description: "Classic gray tokens for a familiar system feel." },
-]
-
-const createIconOptions: CreateOption[] = [
-  { name: "lucide", title: "Lucide", description: "The default Fict shadcn icon library." },
-  { name: "hugeicons", title: "Hugeicons", description: "Rounded and expressive UI iconography." },
-  { name: "tabler", title: "Tabler", description: "Technical outlines with steady stroke weight." },
-  { name: "phosphor", title: "Phosphor", description: "Friendly shapes with broader personality." },
-]
-
 const createFontOptions: CreateOption[] = [
   { name: "inter", title: "Inter", description: "Neutral, readable, and close to upstream defaults." },
   { name: "geist", title: "Geist", description: "Tighter modern spacing with product-grade polish." },
@@ -232,16 +208,8 @@ const createFontOptions: CreateOption[] = [
   { name: "jetbrains-mono", title: "JetBrains Mono", description: "Monospaced rhythm for technical surfaces." },
 ]
 
-const createRadiusOptions: CreateOption[] = [
-  { name: "default", title: "Default", description: "Matches the standard registry radius." },
-  { name: "none", title: "None", description: "Straight edges for harder layout language." },
-  { name: "small", title: "Small", description: "Tight rounding with restrained softness." },
-  { name: "medium", title: "Medium", description: "Balanced radius for mixed content density." },
-  { name: "large", title: "Large", description: "Softer corners for more atmospheric shells." },
-]
-
 const createTemplateOptions: CreateOption[] = [
-  { name: "next", title: "Next.js", description: "SSR-friendly starter matching the upstream default." },
+  { name: "kit", title: "Fict Kit", description: "Server rendering and file-based routing with Fict Kit." },
   { name: "vite", title: "Vite", description: "Fast client-first setup for focused Fict experiments." },
   { name: "start", title: "Starter", description: "Minimal baseline with fewer assumptions up front." },
 ]
@@ -1177,7 +1145,7 @@ function CreatePage() {
               <p class="eyebrow">New Project</p>
               <h1>Customize everything.</h1>
               <p class="lead create-lead">
-                Choose a component or block to install in your Fict app. Examples use a related starter block.
+                Preview and install any registry item. The three showcase apps use related starter blocks.
               </p>
             </div>
 
@@ -1196,6 +1164,7 @@ function CreatePage() {
                   type="button"
                   key={kind}
                   data-kind={kind}
+                  aria-pressed={activeKind === kind}
                   class={activeKind === kind ? "create-kind-pill is-active" : "create-kind-pill"}
                 >
                   {createKindLabels[kind]}
@@ -1215,6 +1184,7 @@ function CreatePage() {
                       type="button"
                       key={item.key}
                       data-item-id={item.id}
+                      aria-pressed={activeItem.key === item.key}
                       class={activeItem.key === item.key ? "create-item-button is-active" : "create-item-button"}
                     >
                       <span class="create-item-title">{item.title}</span>
@@ -1242,7 +1212,9 @@ function CreatePage() {
             </div>
 
             <div class="create-preview-stage-shell">
-              <CreatePreviewStage kind={activeKind} itemId={activeId} />
+              <div class="create-preview-stage create-preview-stage-component">
+                <RegistryPreview name={activeId} />
+              </div>
             </div>
 
             <div class="create-command-card">
@@ -1352,376 +1324,6 @@ function CreatePage() {
           </aside>
         </section>
       </main>
-    </div>
-  )
-}
-
-function CreateHeader(props: { copiedLabel: string; onReset: () => void; onShare: () => void }) {
-  return (
-    <header class="create-header">
-      <div class="create-header-bar">
-        <div class="create-header-main">
-          <a href={withSiteBasePath("/")} class="brand-link" aria-label="Fict shadcn home">
-            <SiteLogoIcon />
-            <span class="sr-only">Fict shadcn</span>
-          </a>
-          <nav class="site-nav create-nav" aria-label="Create navigation">
-            <a href={withSiteBasePath("/docs")}>Docs</a>
-            <a href={withSiteBasePath("/docs/components")}>Components</a>
-            <a href={withSiteBasePath("/blocks")}>Blocks</a>
-            <a href={withSiteBasePath("/charts/area")}>Charts</a>
-            <a href={withSiteBasePath("/themes")}>Themes</a>
-            <a href={withSiteBasePath("/colors")}>Colors</a>
-          </nav>
-        </div>
-
-        <div class="create-header-actions">
-          <button type="button" class="button button-ghost" onClick={() => props.onReset()}>
-            Reset
-          </button>
-          <button type="button" class="button button-ghost" onClick={() => props.onShare()}>
-            {props.copiedLabel}
-          </button>
-          <a class="button" href={withSiteBasePath("/docs/installation")}>
-            Install
-          </a>
-        </div>
-      </div>
-    </header>
-  )
-}
-
-function CreateExplorerPanel(props: {
-  activeKind: CreateCatalogKind
-  activeItems: CreateCatalogItem[]
-  activeItemKey: string
-  onKindSelect: (kind: CreateCatalogKind) => void
-  onItemSelect: (itemId: string) => void
-}) {
-  const activeItems = untrack(() => props.activeItems)
-  const activeItemKey = untrack(() => props.activeItemKey)
-  const onItemSelect = untrack(() => props.onItemSelect)
-
-  return (
-    <aside class="create-explorer-panel">
-      <div class="create-panel-head">
-        <p class="eyebrow">New Project</p>
-        <h1>Customize everything.</h1>
-        <p class="lead create-lead">
-          Pick your component library, base color, theme, fonts, icons, and starter item to shape your own
-          Fict shadcn setup.
-        </p>
-      </div>
-
-      <div class="card control-card create-search-card">
-        <label for="create-item-filter">Search items</label>
-        <input id="create-item-filter" type="text" placeholder="Curated starters below. Search coming next." />
-      </div>
-
-      <div class="create-kind-pills" aria-label="Catalog filters">
-        {createKindOrder.map((kind) => (
-          <button
-            type="button"
-            key={kind}
-            data-kind={kind}
-            class={props.activeKind === kind ? "create-kind-pill is-active" : "create-kind-pill"}
-            onClick={(event: MouseEvent) => {
-              const target = event.currentTarget
-              if (!(target instanceof HTMLButtonElement)) {
-                return
-              }
-
-              const nextKind = target.dataset.kind as CreateCatalogKind | undefined
-              if (!nextKind) {
-                return
-              }
-
-              props.onKindSelect(nextKind)
-            }}
-          >
-            {createKindLabels[kind]}
-          </button>
-        ))}
-      </div>
-
-      <div class="create-explorer-groups">
-        <section class="create-explorer-group">
-          <div class="create-explorer-group-head">
-            <h2>{createKindLabels[props.activeKind]}</h2>
-            <span>{props.activeItems.length}</span>
-          </div>
-          <div class="create-explorer-list">
-            {activeItems.map((item) => (
-              <button
-                type="button"
-                key={item.key}
-                data-item-id={item.id}
-                class={activeItemKey === item.key ? "create-item-button is-active" : "create-item-button"}
-                onClick={(event: MouseEvent) => {
-                  const target = event.currentTarget
-                  if (!(target instanceof HTMLButtonElement)) {
-                    return
-                  }
-
-                  const nextItemId = target.dataset.itemId
-                  if (!nextItemId) {
-                    return
-                  }
-
-                  onItemSelect(nextItemId)
-                }}
-              >
-                <span class="create-item-title">{item.title}</span>
-                <span class="create-item-description">{item.description}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      </div>
-    </aside>
-  )
-}
-
-function CreatePreviewPanel(props: {
-  blocks: BlockEntry[]
-  activeKind: CreateCatalogKind
-  activeId: string
-  activeItem: CreateCatalogItem
-  base: string
-  theme: string
-  font: string
-  starterTemplate: string
-  createInstallCommand: string
-  copiedCommandLabel: string
-  onCopyCommand: (event: MouseEvent) => void
-}) {
-  return (
-    <section class="create-preview-panel">
-      <div class="create-preview-header">
-        <div>
-          <p class="eyebrow">Preview</p>
-          <h2>{props.activeItem.title}</h2>
-          <p class="lead create-preview-copy">{props.activeItem.description}</p>
-        </div>
-        <div class="create-preview-badges" aria-label="Active configuration">
-          <span>{props.base}</span>
-          <span>{props.theme}</span>
-          <span>{props.font}</span>
-          <span>{props.starterTemplate}</span>
-        </div>
-      </div>
-
-      <div class="create-preview-stage-shell">
-        <CreatePreviewStage kind={props.activeKind} itemId={props.activeId} />
-      </div>
-
-      <div class="create-command-card">
-        <div class="create-command-copy">
-          <p class="eyebrow">CLI</p>
-          <h3>Bootstrap this system</h3>
-        </div>
-        <pre class="doc-code create-command-code">
-          <code>{props.createInstallCommand}</code>
-        </pre>
-        <div class="create-command-actions">
-          <button type="button" class="button button-ghost" onClick={(event: MouseEvent) => props.onCopyCommand(event)}>
-            {props.copiedCommandLabel}
-          </button>
-          <a class="button button-ghost" href={withSiteBasePath("/docs/installation")}>
-            View Docs
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function CreateCustomizerPanel(props: {
-  base: string
-  theme: string
-  font: string
-  starterTemplate: string
-  visibleThemes: ThemeEntry[]
-  onBaseSelect: (value: string) => void
-  onThemeSelect: (value: string) => void
-  onFontSelect: (value: string) => void
-  onTemplateSelect: (value: string) => void
-}) {
-  const visibleThemes = untrack(() => props.visibleThemes)
-  const theme = untrack(() => props.theme)
-  const onThemeSelect = untrack(() => props.onThemeSelect)
-
-  return (
-    <aside class="create-customizer-panel">
-      <div class="create-panel-head create-panel-head-compact">
-        <p class="eyebrow">Customizer</p>
-        <h2>Design system settings</h2>
-        <p class="lead create-customizer-copy">
-          Tune the same surface areas the upstream create flow highlights, then copy the command when the system
-          feels right.
-        </p>
-      </div>
-
-      <section class="create-option-group">
-        <div class="create-option-group-head">
-          <h3>Base</h3>
-        </div>
-        <div class="create-option-grid">
-          {createBaseOptions.map((option) => (
-            <button
-              type="button"
-              key={option.name}
-              data-value={option.name}
-              class={props.base === option.name ? "create-option-card is-active" : "create-option-card"}
-              onClick={(event: MouseEvent) => {
-                const target = event.currentTarget
-                if (!(target instanceof HTMLButtonElement)) {
-                  return
-                }
-
-                const nextValue = target.dataset.value
-                if (!nextValue) {
-                  return
-                }
-
-                props.onBaseSelect(nextValue)
-              }}
-            >
-              <span class="create-option-title">{option.title}</span>
-              <span class="create-option-description">{option.description}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section class="create-option-group">
-        <div class="create-option-group-head">
-          <h3>Theme</h3>
-        </div>
-        <div class="create-option-grid">
-          {visibleThemes.map((entry) => (
-            <button
-              type="button"
-              key={entry.name}
-              data-value={entry.name}
-              class={theme === entry.name ? "create-option-card is-active" : "create-option-card"}
-              onClick={(event: MouseEvent) => {
-                const target = event.currentTarget
-                if (!(target instanceof HTMLButtonElement)) {
-                  return
-                }
-
-                const nextValue = target.dataset.value
-                if (!nextValue) {
-                  return
-                }
-
-                onThemeSelect(nextValue)
-              }}
-            >
-              <span class="create-option-title">{entry.title === "Neutral" ? "Default" : entry.title}</span>
-              <span class="create-option-description">{entry.title} token set</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section class="create-option-group">
-        <div class="create-option-group-head">
-          <h3>Font</h3>
-        </div>
-        <div class="create-option-grid">
-          {createFontOptions.map((option) => (
-            <button
-              type="button"
-              key={option.name}
-              data-value={option.name}
-              class={props.font === option.name ? "create-option-card is-active" : "create-option-card"}
-              onClick={(event: MouseEvent) => {
-                const target = event.currentTarget
-                if (!(target instanceof HTMLButtonElement)) {
-                  return
-                }
-
-                const nextValue = target.dataset.value
-                if (!nextValue) {
-                  return
-                }
-
-                props.onFontSelect(nextValue)
-              }}
-            >
-              <span class="create-option-title">{option.title}</span>
-              <span class="create-option-description">{option.description}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section class="create-option-group">
-        <div class="create-option-group-head">
-          <h3>Template</h3>
-        </div>
-        <div class="create-option-grid">
-          {createTemplateOptions.map((option) => (
-            <button
-              type="button"
-              key={option.name}
-              data-value={option.name}
-              class={props.starterTemplate === option.name ? "create-option-card is-active" : "create-option-card"}
-              onClick={(event: MouseEvent) => {
-                const target = event.currentTarget
-                if (!(target instanceof HTMLButtonElement)) {
-                  return
-                }
-
-                const nextValue = target.dataset.value
-                if (!nextValue) {
-                  return
-                }
-
-                props.onTemplateSelect(nextValue)
-              }}
-            >
-              <span class="create-option-title">{option.title}</span>
-              <span class="create-option-description">{option.description}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-    </aside>
-  )
-}
-
-function CreatePreviewStage(props: { kind: CreateCatalogKind; itemId: string }) {
-  const block =
-    props.kind === "block"
-      ? {
-          name: props.itemId,
-          description: "",
-          categories: [],
-        }
-      : null
-
-  return props.kind === "component" ? (
-    <div class="create-preview-stage create-preview-stage-component">
-      <DocComponentPreviewSurface family={props.itemId} name={props.itemId} />
-    </div>
-  ) : props.kind === "example" ? (
-    <div class="create-preview-stage create-preview-stage-example">
-      <LiveExamplePage slug={props.itemId} />
-    </div>
-  ) : props.kind === "block" && block ? (
-    <div class="create-preview-stage create-preview-stage-block">
-      <BlockPreviewSurface block={block} />
-    </div>
-  ) : props.kind === "block" ? (
-    <div class="example-fallback">
-      <h3>Block preview unavailable</h3>
-    </div>
-  ) : (
-    <div class="create-preview-stage create-preview-stage-chart">
-      <ChartPreviewSurface chartId={props.itemId} />
     </div>
   )
 }

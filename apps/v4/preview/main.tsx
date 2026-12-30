@@ -2,17 +2,29 @@ import { render, type FictNode } from "fict"
 import "./preview.css"
 
 const items = import.meta.glob<{ default: () => FictNode }>("./generated/src/entries/**/*.ts")
-const palettes = import.meta.glob("./generated/src/styles/themes/theme-v4-*.css", { eager: true })
+const palettes = import.meta.glob("./generated/src/styles/themes/theme-*.css", { eager: true })
 const root = document.getElementById("preview")!
 const search = new URLSearchParams(location.search)
 const name = search.get("item") || ""
-const host = window.parent === window ? null : window.frameElement?.ownerDocument
+const frame = window.frameElement
+const host = frame?.ownerDocument
 const preferred = window.matchMedia("(prefers-color-scheme: dark)")
+
+let activePalette = ""
 
 function syncAppearance() {
   const dark = host ? host.documentElement.classList.contains("dark")
     : (localStorage.getItem("shadcn-v4-color-mode") || (preferred.matches ? "dark" : "light")) === "dark"
   document.documentElement.classList.toggle("dark", dark)
+  const override = frame?.getAttribute("data-theme")
+  if (activePalette) document.documentElement.classList.remove(activePalette)
+  if (override && palettes["./generated/src/styles/themes/" + override + ".css"]) {
+    delete document.documentElement.dataset.theme
+    activePalette = override
+    document.documentElement.classList.add(override)
+    return
+  }
+  activePalette = ""
   const theme = host?.body.dataset.activeTheme || localStorage.getItem("shadcn-v4-active-theme") || "neutral"
   if (palettes["./generated/src/styles/themes/theme-v4-" + theme + ".css"]) {
     document.documentElement.dataset.theme = theme
@@ -30,13 +42,13 @@ async function start() {
   const { default: Demo } = await load()
   syncAppearance()
   const observer = new MutationObserver(syncAppearance)
-  if (host) {
+  if (host && frame) {
+    observer.observe(frame, { attributes: true, attributeFilter: ["data-theme"] })
     observer.observe(host.documentElement, { attributes: true, attributeFilter: ["class"] })
     observer.observe(host.body, { attributes: true, attributeFilter: ["data-active-theme"] })
   }
   preferred.addEventListener("change", syncAppearance)
   const dispose = render(() => <Demo />, root)
-  const frame = window.frameElement
   let resize: ResizeObserver | undefined
   if (layout === "chart" && frame && frame.getAttribute("data-registry-item") === name) {
     resize = new ResizeObserver(() => {

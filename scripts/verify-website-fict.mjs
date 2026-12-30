@@ -38,6 +38,7 @@ const allowedRegistrySources = new Set([
   '_legacy-base-colors.ts',
   '_legacy-colors.ts',
   '__blocks__.json',
+  'create-items.json',
   'themes.ts',
 ])
 for (const filePath of walkFiles(registrySourceRoot)) {

@@ -1,3 +1,5 @@
+import items from "../registry/create-items.json"
+
 export type CreateCatalogKind = "component" | "example" | "block" | "chart"
 
 export interface CreateCatalogItem {
@@ -117,20 +119,30 @@ const createChartItems: CreateCatalogItem[] = [
   },
 ]
 
-export const createCatalog: Record<CreateCatalogKind, CreateCatalogItem[]> = {
-  component: createComponentItems,
-  example: createExampleItems,
-  block: createBlockItems,
-  chart: createChartItems,
+function displayName(name: string): string {
+  return name.split(/[-/]/).map(word => word[0].toUpperCase() + word.slice(1)).join(" ")
 }
 
-export const installThemes = [
-  { name: "theme-default", title: "Default" },
-  { name: "theme-slate", title: "Slate" },
-  { name: "theme-zinc", title: "Zinc" },
-  { name: "theme-stone", title: "Stone" },
-  { name: "theme-brand-ocean", title: "Brand Ocean" },
-]
+function catalog(kind: CreateCatalogKind, featured: CreateCatalogItem[]) {
+  const pinned = new Set(featured.map(item => item.id))
+  return featured.concat(items[kind].filter(id => !pinned.has(id)).map(id => ({
+    key: `${kind}:${id}`,
+    id,
+    title: displayName(id),
+    description: id,
+    kind,
+  })))
+}
+
+export const createCatalog: Record<CreateCatalogKind, CreateCatalogItem[]> = {
+  component: catalog("component", createComponentItems),
+  example: catalog("example", createExampleItems),
+  block: catalog("block", createBlockItems),
+  chart: catalog("chart", createChartItems),
+}
+
+export const installThemes = ["theme-default", ...items.theme.filter(name => name !== "theme-default")]
+  .map(name => ({ name, title: displayName(name.slice(6)) }))
 
 export const createDefaults = {
   kind: "component" as CreateCatalogKind,
@@ -143,6 +155,7 @@ export const createDefaults = {
 
 export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
-  const install = item.kind === "component" ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
+  const direct = item.kind === "component" || (item.kind === "example" && !item.block)
+  const install = direct ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
   return [`${cli} init`, `${cli} theme apply ${theme}`, `${cli} ${install}`].join("\n")
 }

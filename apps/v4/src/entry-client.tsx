@@ -6065,7 +6065,6 @@ function wireCreateRoute(): void {
     return
   }
 
-  const initialStageMarkup = previewStageShell.innerHTML
   const state = { ...createDefaults }
   const copy = routeShell.querySelector<HTMLButtonElement>("[data-create-copy]")
   copy?.addEventListener("click", () => {
@@ -6088,11 +6087,11 @@ function wireCreateRoute(): void {
     })
 
     groupTitle.textContent = createKindLabels[state.kind]
-    groupCount.textContent = String(activeItems.length)
+    groupCount.textContent = String(visibleItems.length)
     list.innerHTML = visibleItems.length
       ? visibleItems.map((item) => {
         const isActive = item.id === state.itemId
-        return `<button type="button" class="${isActive ? "create-item-button is-active" : "create-item-button"}" data-item-id="${item.id}"><span class="create-item-title">${escapeHtml(item.title)}</span><span class="create-item-description">${escapeHtml(item.description)}</span></button>`
+        return `<button type="button" class="${isActive ? "create-item-button is-active" : "create-item-button"}" aria-pressed="${isActive}" data-item-id="${escapeHtml(item.id)}"><span class="create-item-title">${escapeHtml(item.title)}</span><span class="create-item-description">${escapeHtml(item.description)}</span></button>`
       }).join("")
       : '<p class="create-empty-state">No matching items.</p>'
   }
@@ -6108,8 +6107,22 @@ function wireCreateRoute(): void {
     commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme)
     if (copy) copy.dataset.copied = "false"
 
-    if (state.kind === "component" && state.itemId === "button") {
-      previewStageShell.innerHTML = initialStageMarkup
+    if (!activeItem.block) {
+      let frame = previewStageShell.querySelector<HTMLIFrameElement>("iframe[data-registry-item]")
+      if (!frame || frame.dataset.registryItem !== activeItem.id) {
+        const stage = document.createElement("div")
+        stage.className = `create-preview-stage create-preview-stage-${state.kind}`
+        const layout = state.kind === "block" || state.kind === "chart" ? state.kind : "demo"
+        const query = new URLSearchParams({ item: activeItem.id, layout })
+        frame = document.createElement("iframe")
+        frame.className = "registry-preview"
+        frame.title = `Live example of ${activeItem.title}`
+        frame.dataset.registryItem = activeItem.id
+        frame.src = withSiteBasePath(`/preview/index.html?${query}`)
+        stage.append(frame)
+        previewStageShell.replaceChildren(stage)
+      }
+      frame.dataset.theme = state.theme
       return
     }
 
@@ -6143,8 +6156,12 @@ function wireCreateRoute(): void {
   }
 
   const renderControls = () => {
+    const select = (button: HTMLButtonElement, active: boolean) => {
+      button.classList.toggle("is-active", active)
+      button.setAttribute("aria-pressed", String(active))
+    }
     routeShell.querySelectorAll<HTMLButtonElement>(".create-kind-pills .create-kind-pill").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.kind === state.kind)
+      select(button, button.dataset.kind === state.kind)
     })
 
     routeShell.querySelectorAll<HTMLButtonElement>(".create-option-group").forEach((group) => {
@@ -6160,7 +6177,7 @@ function wireCreateRoute(): void {
               : ""
 
       group.querySelectorAll<HTMLButtonElement>(".create-option-card").forEach((button) => {
-        button.classList.toggle("is-active", button.dataset.value === activeValue)
+        select(button, button.dataset.value === activeValue)
       })
     })
   }
@@ -6191,6 +6208,9 @@ function wireCreateRoute(): void {
         return
       }
 
+      if (!Object.prototype.hasOwnProperty.call(createCatalog, nextKind)) return
+      filterInput.value = ""
+      list.scrollTop = 0
       state.kind = nextKind
       state.itemId = createCatalog[nextKind][0].id
       void render()
@@ -6205,7 +6225,12 @@ function wireCreateRoute(): void {
       }
 
       state.itemId = nextItemId
-      void render()
+      const previous = list.querySelector(".is-active")
+      previous?.classList.remove("is-active")
+      previous?.setAttribute("aria-pressed", "false")
+      itemButton.classList.add("is-active")
+      itemButton.setAttribute("aria-pressed", "true")
+      void renderPreview()
       return
     }
 
@@ -6227,7 +6252,8 @@ function wireCreateRoute(): void {
         state.template = nextValue
       }
 
-      void render()
+      renderControls()
+      void renderPreview()
     }
   })
 
