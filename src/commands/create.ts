@@ -11,7 +11,7 @@ import { detectPackageManager, installProject } from '../core/project'
 import type { InitOptions } from '../core/types'
 
 type Dependencies = { dependencies: string[]; devDependencies: string[] }
-type Initialize = (options: InitOptions, alias: string) => Promise<Dependencies>
+type Initialize = (options: InitOptions) => Promise<Dependencies>
 type Manifest = { dependencies: Record<string, string>; devDependencies: Record<string, string> }
 const versions: Record<string, string> = { ...cli.dependencies, ...cli.devDependencies }
 
@@ -78,10 +78,6 @@ async function kitProject(root: string, minimal: boolean) {
   await scaffoldProject(root, {
     yes: true, adapter: minimal ? 'static' : 'node', vitest: !minimal, eslint: !minimal, tailwind: false,
   })
-  const file = 'src/entry-client.ts'
-  const source = await readTextIfExists(path.join(root, file))
-  if (!source) throw new Error('Missing Kit client entry.')
-  await upsertTextFile(root, file, "import './styles/globals.css'\n" + source)
 }
 
 function welcome(alias: string, file: string) {
@@ -135,8 +131,9 @@ export async function createProject(options: InitOptions, initialize: Initialize
     const items = [...new Set(['button', ...(options.components ?? [])])]
     const deps = await initialize({
       ...options, cwd: root, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
-    }, alias)
+    })
     const config = await loadConfig(root)
+    if (config.aliases.base !== alias) throw new Error('Unexpected project alias in starter template.')
     const theme = items.map(item => item.replace(/^@(?:fict|shadcn)\//, '')).reverse().find(item => getBuiltinTheme(item))
     const html = await readTextIfExists(path.join(root, 'index.html'))
     if (!html) throw new Error('Missing starter HTML.')

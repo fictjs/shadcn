@@ -9,6 +9,7 @@ import { rewriteDesignCss } from '../core/design-css'
 import { CN_PACKAGE, CONFIG_FILE, DEV_DEPENDENCIES, RUNTIME_DEPENDENCIES } from '../core/constants'
 import { ensureConfigFile, loadConfig, loadLock } from '../core/config'
 import { exists, hashContent, readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
+import { detectKitProject } from '../core/kit'
 import { getAliasPathKey, getAliasPathTarget, getTailwindContentGlobs, getTsconfigTarget } from '../core/layout'
 import { detectPackageManager, findProjectRoot, runPackageManagerInstall } from '../core/project'
 import {
@@ -33,14 +34,16 @@ export async function runInit(options: InitOptions = {}): Promise<void> {
   await initialize(options)
 }
 
-async function initialize(options: InitOptions, alias?: string) {
+async function initialize(options: InitOptions) {
   const log = (message: string) => { if (!options.silent) console.log(message) }
   const cwd = options.cwd ?? process.cwd()
   const projectRoot = await findProjectRoot(cwd)
   const previous = await loadConfig(projectRoot)
-  if (alias) previous.aliases = { ...previous.aliases, base: alias }
+  const initialized = await exists(resolvePathWithinRoot(projectRoot, CONFIG_FILE))
+  const kit = initialized ? undefined : await detectKitProject(projectRoot)
+  if (kit) previous.aliases = { ...previous.aliases, base: '~' }
   const config: FictcnConfig = { ...previous, ...configureDesign(previous, options) }
-  if (!isDeepStrictEqual(config, previous) && await exists(resolvePathWithinRoot(projectRoot, CONFIG_FILE))) {
+  if (initialized && !isDeepStrictEqual(config, previous)) {
     throw new Error('Use fictcn apply to change the design of an initialized project.')
   }
   const dryRun = Boolean(options.dryRun)
@@ -62,8 +65,10 @@ async function initialize(options: InitOptions, alias?: string) {
     styledCss = rewriteDesignCss(base, previous.design, config.design, { force, allowMissing: true })
   }
 
+  if (kit?.needsImport) log(colors.yellow("Import './styles/globals.css' from src/entry-client.ts to load the theme."))
   if (!dryRun) {
     await ensureConfigFile(projectRoot, config)
+    if (kit?.client) await upsertTextFile(projectRoot, 'src/entry-client.ts', kit.client)
     if (config.design) {
       await upsertTextFile(projectRoot, config.css, styledCss)
     } else {
