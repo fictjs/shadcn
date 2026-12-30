@@ -26,3 +26,25 @@ test("SSR publishes page-specific descriptions and share URLs", async ({ page, r
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex")
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
 })
+
+test("the release feed links to dated changelog entries only", async ({ page }) => {
+  await page.goto("/docs/changelog")
+  await expect(page.locator('link[type="application/rss+xml"]')).toHaveAttribute("href", "/rss.xml")
+  await expect(page.getByRole("link", { name: "subscribe to release notes" })).toHaveAttribute("href", "/rss.xml")
+  const releases = await page.evaluate(async () => {
+    const response = await fetch("/rss.xml")
+    const doc = new DOMParser().parseFromString(await response.text(), "application/xml")
+    return Array.from(doc.querySelectorAll("channel item"), item => {
+      const url = new URL(item.querySelector("link")!.textContent!)
+      return {
+        title: item.querySelector("title")?.textContent,
+        date: new Date(item.querySelector("pubDate")!.textContent!).toISOString().slice(0, 10),
+        heading: document.getElementById(url.hash.slice(1))?.textContent,
+        path: url.origin + url.pathname,
+      }
+    })
+  })
+  expect(releases).toEqual([["0.6.0", "2026-12-29"], ["0.5.0", "2026-12-27"]].map(([version, date]) => ({
+    title: "Fict shadcn " + version, date, heading: version + " (" + date + ")", path: origin + "/docs/changelog",
+  })))
+})

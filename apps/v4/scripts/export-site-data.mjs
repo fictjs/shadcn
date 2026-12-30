@@ -3,7 +3,8 @@ import path from "node:path"
 
 const root = path.resolve(import.meta.dirname, "..")
 globalThis.__FICT_SSR_BASE__ = root
-const { getMarkdownFiles, getSearchIndex } = await import("../dist/server/entry-server.js")
+const { getMarkdownFiles, getSearchIndex, changelogRss } = await import("../dist/server/entry-server.js")
+writeFileSync(path.join(root, "dist/client/rss.xml"), changelogRss())
 const files = getMarkdownFiles()
 for (const [name, source] of files) {
   const file = path.join(root, "dist/client", name)

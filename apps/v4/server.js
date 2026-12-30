@@ -28,14 +28,19 @@ async function createServer() {
   let vite
   let template
   let render
-  let search
+  let serverAssets
 
   app.get(["/api/search", "/api/search.json"], async (req, res) => {
-    const source = search ?? await vite.ssrLoadModule("/src/search-assets.ts")
+    const source = serverAssets ?? await vite.ssrLoadModule("/src/search-assets.ts")
     if (req.path.endsWith(".json")) return res.json(source.getSearchIndex())
     const query = req.query.query ?? req.query.q ?? ""
     if (typeof query !== "string" || query.length > 256) return res.status(400).json({ error: "Invalid search query" })
     res.json(source.searchPages(query))
+  })
+
+  app.get("/rss.xml", async (_req, res) => {
+    const source = serverAssets ?? await vite.ssrLoadModule("/src/feeds.ts")
+    res.type("application/rss+xml").send(source.changelogRss())
   })
 
   // Both deployment modes serve canonical .md documents. Also accept
@@ -56,7 +61,7 @@ async function createServer() {
     template = fs.readFileSync(path.resolve(__dirname, "dist/client/index.html"), "utf8")
     const serverEntry = await import("./dist/server/entry-server.js")
     render = serverEntry.render
-    search = serverEntry
+    serverAssets = serverEntry
   } else {
     app.use("/preview", express.static(path.resolve(__dirname, "dist/client/preview")))
     const { createServer: createViteServer } = await import("vite")
