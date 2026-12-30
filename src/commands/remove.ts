@@ -3,6 +3,7 @@ import path from 'node:path'
 
 import colors from 'picocolors'
 
+import { getThemesDir } from '../core/layout'
 import { loadConfig, loadLock, saveLock } from '../core/config'
 import { hashContent, readTextIfExists, resolvePathWithinRoot, upsertTextFile } from '../core/io'
 import { findProjectRoot } from '../core/project'
@@ -73,8 +74,8 @@ export async function runRemove(options: RemoveOptions): Promise<RemoveResult> {
         await rm(resolvePathWithinRoot(projectRoot, relativePath), { force: true })
       }
 
-      if (target.kind === 'theme') {
-        Object.keys(target.lockEntry.files).forEach(filePath => removedThemeFiles.add(filePath))
+      for (const file of Object.keys(target.lockEntry.files)) {
+        if (target.kind === 'theme' || file.startsWith(getThemesDir(config) + '/registry/')) removedThemeFiles.add(file)
       }
 
       delete lockMapFor(lock, target.kind)[target.name]

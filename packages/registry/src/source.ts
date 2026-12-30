@@ -2,6 +2,7 @@ import { isRegistryItemName } from './namespace'
 import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
 
+import { renderRegistryCss } from './css'
 import { assertPackageSpec } from './dependency'
 import { resolvePathWithinRoot } from './paths'
 import { registryItemSchema, type Registry, type RegistryItem } from './schema'
@@ -108,6 +109,13 @@ export async function inspectRegistry(options: RegistrySourceOptions = {}) {
       for (const spec of [...item.dependencies ?? [], ...item.devDependencies ?? []]) {
         try {
           assertPackageSpec(spec)
+        } catch (error) {
+          problem(message(error), item.name)
+        }
+      }
+      if (item.css || item.cssVars) {
+        try {
+          renderRegistryCss(item)
         } catch (error) {
           problem(message(error), item.name)
         }

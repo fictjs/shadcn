@@ -49,7 +49,7 @@ export async function fetchNamespace(
 // here and cycles are reported by the installation graph resolver.
 export async function loadNamespacedEntries(
   config: FictcnConfig, names: Iterable<string>, timeout: number,
-  normalize: (payload: unknown, url: string) => Promise<RegistryEntry | null>,
+  normalize: (payload: unknown, url: string, reference: string) => Promise<RegistryEntry | null>,
 ) {
   const entries = new Map<string, RegistryEntry>()
   const queue = new Set(names)
@@ -65,7 +65,7 @@ export async function loadNamespacedEntries(
 
     const { namespace, name } = parsed
     const { payload, url } = await fetchNamespace(config, namespace, name, timeout)
-    const item = await normalize(payload, url)
+    const item = await normalize(payload, url, reference)
     if (!item || item.name !== name) throw new Error('Expected a matching registry manifest for ' + reference)
     const registryDependencies = item.registryDependencies.map(child => {
       const target = child.startsWith('@') || builtin(child) ? child : namespace + '/' + child

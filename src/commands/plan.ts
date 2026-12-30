@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { loadConfig, loadLock } from '../core/config'
+import { getThemesDir } from '../core/layout'
 import { hashContent, readTextIfExists, resolvePathWithinRoot } from '../core/io'
 import { findProjectRoot } from '../core/project'
 import type { FictcnConfig } from '../core/types'
@@ -82,9 +83,9 @@ export async function planInstallation(options: AddOptions, mode: InstallMode | 
     groups.push({ ...target, files, conflicts })
     if (conflicts.length) continue
     for (const dependency of getInstallDependencies(target.entry, config)) dependencies.add(dependency)
-    if (target.kind === 'theme') {
-      for (const file of files) {
-        if (file.relativePath.endsWith('.css')) imports.set(file.relativePath, target.entry.name)
+    for (const { relativePath } of files) {
+      if (relativePath.endsWith('.css') && (target.kind === 'theme' || relativePath.startsWith(getThemesDir(config) + '/registry/'))) {
+        imports.set(relativePath, target.entry.name)
       }
     }
   }

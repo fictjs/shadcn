@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
+import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
 import type { FictcnConfig } from '../core/types'
 import { fetchNamespace, loadNamespacedEntries } from './namespaces'
@@ -74,6 +75,8 @@ interface RemoteRegistryEntry {
   devDependencies?: unknown
   registryDependencies?: unknown
   files?: unknown
+  cssVars?: unknown
+  css?: unknown
 }
 
 interface RemoteRegistryContainer {
@@ -85,6 +88,7 @@ interface RemoteRegistryContainer {
 interface NormalizeRemoteEntryOptions {
   requireFiles: boolean
   registryUrl: string
+  reference?: string
 }
 
 export interface RegistryCatalogOptions extends RegistrySourceOptions {
@@ -149,8 +153,8 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
   }
 
   if (qualified.length) {
-    const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, async (payload, url) => {
-      return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, registryUrl: url })
+    const extra = await loadNamespacedEntries(config, qualified, REMOTE_REGISTRY_TIMEOUT_MS, async (payload, url, reference) => {
+      return normalizeRemoteEntry(payload as RemoteRegistryEntry, { requireFiles: options.requireFiles, registryUrl: url, reference })
     })
     // Explicit names always win over the fallback inherited by a namespace.
     const defaults = new Set(extra.map(entry => entry.name))
@@ -384,7 +388,7 @@ async function loadRemoteItems(
     const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
       const name = normalizeString(entry.name)!
       let item = entry
-      if (entry.files === undefined && (entry[catalogOnly] || !isBundle(entry))) {
+      if (entry.files === undefined && (entry[catalogOnly] || !(isBundle(entry) || entry.css || entry.cssVars))) {
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
@@ -439,6 +443,14 @@ async function normalizeRemoteEntry(
   }
 
   const files = await normalizeRemoteFiles(entry.files, type, options)
+  if (options.requireFiles && (entry.css || entry.cssVars)) {
+    if (!isRegistryItemName(name)) throw new Error('Invalid registry style name.')
+    const content = renderRegistryCss(entry)
+    if (content) files.push({
+      path: '{{themesDir}}/registry/' + (options.reference ?? name) + '.css',
+      content: () => content,
+    })
+  }
   if (options.requireFiles && files.length === 0 && !isBundle(entry)) {
     return null
   }
