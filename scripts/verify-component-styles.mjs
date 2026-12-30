@@ -41,9 +41,10 @@ function generate() {
       }
     }
     const title = name[0].toUpperCase() + name.slice(1)
-    for (const part of ['Button', 'Input', 'Card']) {
+    for (const part of ['Button', 'Input', 'Card', 'Switch']) {
       imports.push(`import { ${part} as ${title}${part} } from '@/components/${folder}/${part.toLowerCase()}'`)
     }
+    imports.push(`import { InputGroup as ${title}Group, InputGroupInput as ${title}Control, InputGroupAddon as ${title}Addon } from '@/components/${folder}/input-group'`)
     imports.push(`import { Progress as ${title}Progress, ProgressLabel as ${title}Label, ProgressTrack as ${title}Track } from '@/components/${folder}/progress'`)
     demos.push(`<section id="${name}">
       <${title}Card>
@@ -51,6 +52,12 @@ function generate() {
         <${title}Button size="icon" aria-label="Plus">+</${title}Button>
         <${title}Button asChild class="h-12"><a href="#${name}">Help</a></${title}Button>
         <${title}Input aria-label="Message" />
+        <${title}Group>
+          <${title}Control aria-label="Search" />
+          <${title}Addon>Find</${title}Addon>
+        </${title}Group>
+        <${title}Switch aria-label="Volume" />
+        <${title}Switch aria-label="Mute" size="sm" />
         <${title}Progress value={40}>
           <${title}Label>Upload</${title}Label>
           <${title}Track />
@@ -83,6 +90,7 @@ async function check(url) {
     const errors = []
     page.on('pageerror', error => errors.push(error))
     await page.goto(url)
+    await page.addStyleTag({ content: '* { transition: none !important }' })
     for (const { name } of componentStyles) {
       const section = page.locator('#' + name)
       const height = heights[name] + 'px'
@@ -92,12 +100,36 @@ async function check(url) {
       await expect(section.getByRole('button', { name: 'Send' })).toHaveCSS('height', height)
       await expect(section.getByRole('button', { name: 'Plus' })).toHaveCSS('width', height)
       await expect(section.getByRole('link')).toHaveCSS('height', '48px')
-      const input = section.getByRole('textbox')
+      const group = section.locator('[data-slot=input-group]')
+      await expect(group).toHaveCSS('height', height)
+      const addon = group.locator('[data-slot=input-group-addon]')
+      const control = group.getByRole('textbox')
+      expect((await addon.boundingBox()).x).toBeLessThan((await control.boundingBox()).x)
+      await addon.click()
+      await expect(control).toBeFocused()
+      const input = section.getByRole('textbox', { name: 'Message' })
       await expect(input).toHaveCSS('height', height)
       const progress = section.getByRole('progressbar')
       const track = section.locator('[data-slot=progress-track]')
       await expect(track).toBeVisible()
       expect((await progress.boundingBox()).height).toBeGreaterThan((await track.boundingBox()).height)
+      const switches = section.getByRole('switch')
+      await expect(switches).toHaveCount(2)
+      for (const dir of ['ltr', 'rtl']) {
+        await section.evaluate((node, direction) => node.setAttribute('dir', direction), dir)
+        for (const button of await switches.all()) {
+          const thumb = () => button.evaluate(track => {
+            const rail = track.getBoundingClientRect()
+            const knob = track.querySelector('[data-slot=switch-thumb]').getBoundingClientRect()
+            return Math.sign(knob.left + knob.right - rail.left - rail.right)
+          })
+          const start = dir === 'rtl' ? 1 : -1
+          expect(await thumb(), name + ' ' + dir + ' off').toBe(start)
+          await button.press('Space')
+          expect(await thumb(), name + ' ' + dir + ' on').toBe(-start)
+          await button.press('Space')
+        }
+      }
       await input.fill(name)
       await expect(input).toHaveValue(name)
     }

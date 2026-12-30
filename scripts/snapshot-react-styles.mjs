@@ -49,6 +49,10 @@ function readRules(name) {
       if (rule.type === 'comment') continue
       if (rule.type !== 'atrule' || rule.name !== 'apply') throw new Error(`Unexpected rule ${rule}`)
       for (const value of rule.params.trim().split(/\s+/)) {
+        // A checked switch moves towards the inline end in both directions.
+        if (key === 'cn-switch-thumb' && value.includes('data-checked:translate-x-')) {
+          values.push('rtl:' + value.replace(':translate-x-', ':-translate-x-'))
+        }
         // The conditional card layout must not affect other card content.
         values.push(match[2] ? `[&:has(>_[data-slot=questionnaire-choices])]:${value}` : value)
       }

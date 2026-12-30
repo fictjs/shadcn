@@ -69,8 +69,8 @@ import { cn } from '${context.imports.cn}'
 const alertVariants = cva('relative w-full rounded-lg border p-4 text-sm has-[[data-slot=alert-action]]:pe-16 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-2px]', {
   variants: {
     variant: {
-      default: 'bg-background text-foreground',
-      destructive: 'border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive',
+      default: 'cn-alert-variant-default bg-background text-foreground',
+      destructive: 'cn-alert-variant-destructive border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive',
       success: 'border-emerald-500/40 text-emerald-700 dark:text-emerald-300 [&>svg]:text-emerald-600',
     },
   },
@@ -85,22 +85,22 @@ type AlertDescriptionProps = JSX.IntrinsicElements['div']
 
 export function Alert(props: AlertProps) {
   const { class: classProp, className = classProp, variant, ...rest } = props
-  return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), className)} {...rest} />
+  return <div role='alert' data-slot='alert' data-variant={variant ?? 'default'} class={cn(alertVariants({ variant }), 'cn-alert', className)} {...rest} />
 }
 
 export function AlertTitle(props: AlertTitleProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h5 data-slot='alert-title' class={cn('mb-1 font-medium leading-none tracking-tight', className)} {...rest} />
+  return <h5 data-slot='alert-title' class={cn('mb-1 font-medium leading-none tracking-tight', 'cn-alert-title', className)} {...rest} />
 }
 
 export function AlertDescription(props: AlertDescriptionProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-description' class={cn('text-sm [&_p]:leading-relaxed', className)} {...rest} />
+  return <div data-slot='alert-description' class={cn('text-sm [&_p]:leading-relaxed', 'cn-alert-description', className)} {...rest} />
 }
 
 export function AlertAction(props: JSX.IntrinsicElements['div']) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='alert-action' class={cn('absolute end-3 top-3 flex items-center gap-2', className)} {...rest} />
+  return <div data-slot='alert-action' class={cn('absolute end-3 top-3 flex items-center gap-2', 'cn-alert-action', className)} {...rest} />
 }
 `
 
@@ -114,8 +114,8 @@ import { cn } from '${context.imports.cn}'
 export const buttonGroupVariants = cva('inline-flex', {
   variants: {
     orientation: {
-      horizontal: 'flex-row',
-      vertical: 'flex-col',
+      horizontal: ['flex-row', 'cn-button-group-orientation-horizontal'],
+      vertical: ['flex-col', 'cn-button-group-orientation-vertical'],
     },
     attached: {
       true: '[&>*]:rounded-none [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:-ml-px',
@@ -132,19 +132,19 @@ type ButtonGroupProps = JSX.IntrinsicElements['div'] & VariantProps<typeof butto
 
 export function ButtonGroup(props: ButtonGroupProps) {
   const { class: classProp, className = classProp, orientation = 'horizontal', attached, ...rest } = props
-  return <div role='group' data-slot='button-group' data-orientation={orientation} class={cn(buttonGroupVariants({ orientation, attached }), className)} {...rest} />
+  return <div role='group' data-slot='button-group' data-orientation={orientation} class={cn(buttonGroupVariants({ orientation, attached }), 'cn-button-group', className)} {...rest} />
 }
 
 export function ButtonGroupText(props: JSX.IntrinsicElements['div'] & { asChild?: boolean }) {
   const { class: classProp, className = classProp, asChild, ...rest } = props
-  const styles = cn('flex items-center gap-2 rounded-md border bg-muted px-3 text-sm font-medium', className)
+  const styles = cn('flex items-center gap-2 rounded-md border bg-muted px-3 text-sm font-medium', 'cn-button-group-text', className)
   if (asChild) return <Slot.Root data-slot='button-group-text' class={styles} {...rest} />
   return <div data-slot='button-group-text' class={styles} {...rest} />
 }
 
 export function ButtonGroupSeparator(props: JSX.IntrinsicElements['div'] & { orientation?: 'vertical' | 'horizontal' }) {
   const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
-  return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', className)} {...rest} />
+  return <div role='separator' data-slot='button-group-separator' data-orientation={orientation} aria-orientation={orientation} class={cn('self-stretch bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px', 'cn-button-group-separator', className)} {...rest} />
 }
 `
 
@@ -262,11 +262,12 @@ type LegendProps = JSX.IntrinsicElements['legend']
 
 export function Field(props: DivProps & { orientation?: 'vertical' | 'horizontal' | 'responsive' }) {
   const { class: classProp, className = classProp, orientation = 'vertical', ...rest } = props
-  return <div data-slot='field' data-orientation={orientation} class={cn('grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', className)} {...rest} />
+  return <div data-slot='field' data-orientation={orientation} class={cn('grid gap-2', orientation === 'horizontal' && 'grid-cols-[auto_1fr] items-center', orientation === 'responsive' && 'grid-cols-1 sm:grid-cols-[1fr_2fr] sm:items-center', 'cn-field', className)} {...rest} />
 }
 
 export function FieldLabel(props: JSX.IntrinsicElements['label']) {
-  return <Label data-slot='field-label' {...props} />
+  const { class: classProp, className = classProp, ...rest } = props
+  return <Label data-slot='field-label' class={cn('cn-field-label', className)} {...rest} />
 }
 
 export function FieldControl(props: DivProps) {
@@ -276,12 +277,12 @@ export function FieldControl(props: DivProps) {
 
 export function FieldDescription(props: ParagraphProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <p data-slot='field-description' class={cn('text-xs text-muted-foreground', className)} {...rest} />
+  return <p data-slot='field-description' class={cn('text-xs text-muted-foreground', 'cn-field-description', className)} {...rest} />
 }
 
 export function FieldTitle(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='field-title' class={cn('flex items-center gap-2 text-sm leading-snug font-medium', className)} {...rest} />
+  return <div data-slot='field-title' class={cn('flex items-center gap-2 text-sm leading-snug font-medium', 'cn-field-title', className)} {...rest} />
 }
 
 type FieldErrorProps = DivProps & { errors?: readonly ({ message?: string } | null | undefined)[] }
@@ -293,7 +294,7 @@ export function FieldError(props: FieldErrorProps) {
     ? <ul class='ms-4 flex list-disc flex-col gap-1'>{messages().map(message => <li key={message}>{message}</li>)}</ul>
     : messages()[0])
   return content() ? (
-    <div role='alert' data-slot='field-error' class={cn('text-sm font-normal text-destructive', className)} {...rest}>
+    <div role='alert' data-slot='field-error' class={cn('text-sm font-normal text-destructive', 'cn-field-error', className)} {...rest}>
       {content()}
     </div>
   ) : null
@@ -301,30 +302,30 @@ export function FieldError(props: FieldErrorProps) {
 
 export function FieldSet(props: FieldsetProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <fieldset data-slot='field-set' class={cn('grid gap-4', className)} {...rest} />
+  return <fieldset data-slot='field-set' class={cn('grid gap-4', 'cn-field-set', className)} {...rest} />
 }
 
 export function FieldLegend(props: LegendProps & { variant?: 'legend' | 'label' }) {
   const { class: classProp, className = classProp, variant = 'legend', ...rest } = props
-  return <legend data-slot='field-legend' data-variant={variant} class={cn(variant === 'legend' ? 'text-base font-semibold' : 'text-sm font-medium', className)} {...rest} />
+  return <legend data-slot='field-legend' data-variant={variant} class={cn(variant === 'legend' ? 'text-base font-semibold' : 'text-sm font-medium', 'cn-field-legend', className)} {...rest} />
 }
 
 export function FieldGroup(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='field-group' class={cn('grid gap-4', className)} {...rest} />
+  return <div data-slot='field-group' class={cn('grid gap-4', 'cn-field-group', className)} {...rest} />
 }
 
 export function FieldContent(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='field-content' class={cn('grid gap-1', className)} {...rest} />
+  return <div data-slot='field-content' class={cn('grid gap-1', 'cn-field-content', className)} {...rest} />
 }
 
 export function FieldSeparator(props: DivProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
-    <div role='separator' data-slot='field-separator' data-content={!!children} class={cn('relative my-2 flex items-center justify-center text-xs', className)} {...rest}>
+    <div role='separator' data-slot='field-separator' data-content={!!children} class={cn('relative my-2 flex items-center justify-center text-xs', 'cn-field-separator', className)} {...rest}>
       <span class='absolute inset-x-0 h-px bg-border' />
-      {children ? <span data-slot='field-separator-content' class='relative bg-background px-2 text-muted-foreground'>{children}</span> : null}
+      {children ? <span data-slot='field-separator-content' class={cn('relative bg-background px-2 text-muted-foreground', 'cn-field-separator-content')}>{children}</span> : null}
     </div>
   )
 }
@@ -350,12 +351,14 @@ type ItemProps = {
 export function Item(props: ItemProps) {
   const { class: classProp, className = classProp, variant = 'default', size = 'default', asChild, ...rest } = props
   const classValue = cn(
-    'flex flex-wrap items-start gap-3 rounded-lg',
-    variant === 'outline' && 'border',
-    variant === 'muted' && 'bg-muted',
-    size === 'default' && 'p-4',
-    size === 'sm' && 'p-3',
-    size === 'xs' && 'gap-2 p-2',
+    'group/item flex flex-wrap items-start gap-3',
+    'cn-item rounded-lg',
+    variant === 'default' && 'cn-item-variant-default',
+    variant === 'outline' && 'cn-item-variant-outline border',
+    variant === 'muted' && 'cn-item-variant-muted bg-muted',
+    size === 'default' && 'cn-item-size-default p-4',
+    size === 'sm' && 'cn-item-size-sm p-3',
+    size === 'xs' && 'cn-item-size-xs gap-2 p-2',
     className,
   )
   if (rest.href !== undefined) {
@@ -368,51 +371,51 @@ export function Item(props: ItemProps) {
 
 export function ItemLeading(props: DivProps & { variant?: 'default' | 'icon' | 'image' }) {
   const { class: classProp, className = classProp, variant = 'default', ...rest } = props
-  return <div data-slot='item-media' data-variant={variant} class={cn('mt-0.5 shrink-0 text-muted-foreground', variant === 'icon' && 'grid size-9 place-items-center rounded-md border', variant === 'image' && 'size-10 overflow-hidden rounded-md [&_img]:size-full [&_img]:object-cover', className)} {...rest} />
+  return <div data-slot='item-media' data-variant={variant} class={cn('mt-0.5 flex shrink-0 items-center justify-center text-muted-foreground', 'cn-item-media', variant === 'default' && 'cn-item-media-variant-default', variant === 'icon' && 'cn-item-media-variant-icon grid size-9 place-items-center rounded-md border', variant === 'image' && 'cn-item-media-variant-image size-10 overflow-hidden rounded-md [&_img]:size-full [&_img]:object-cover', className)} {...rest} />
 }
 
 export const ItemMedia = ItemLeading
 
 export function ItemContent(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-content' class={cn('grid min-w-0 flex-1 gap-1', className)} {...rest} />
+  return <div data-slot='item-content' class={cn('grid min-w-0 flex-1 gap-1', 'cn-item-content', className)} {...rest} />
 }
 
 export function ItemTitle(props: HeadingProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <h4 data-slot='item-title' class={cn('truncate text-sm font-medium', className)} {...rest} />
+  return <h4 data-slot='item-title' class={cn('truncate text-sm font-medium', 'cn-item-title', className)} {...rest} />
 }
 
 export function ItemDescription(props: ParagraphProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <p data-slot='item-description' class={cn('text-sm text-muted-foreground', className)} {...rest} />
+  return <p data-slot='item-description' class={cn('text-sm text-muted-foreground', 'cn-item-description', className)} {...rest} />
 }
 
 export function ItemTrailing(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-actions' class={cn('ml-auto shrink-0', className)} {...rest} />
+  return <div data-slot='item-actions' class={cn('ml-auto shrink-0', 'cn-item-actions', className)} {...rest} />
 }
 
 export const ItemActions = ItemTrailing
 
 export function ItemGroup(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-group' class={cn('grid gap-2', className)} {...rest} />
+  return <div data-slot='item-group' class={cn('grid gap-2', 'cn-item-group', className)} {...rest} />
 }
 
 export function ItemHeader(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-header' class={cn('flex w-full basis-full items-center justify-between gap-2 overflow-hidden rounded-t-lg', className)} {...rest} />
+  return <div data-slot='item-header' class={cn('flex w-full basis-full items-center justify-between gap-2 overflow-hidden rounded-t-lg', 'cn-item-header', className)} {...rest} />
 }
 
 export function ItemFooter(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div data-slot='item-footer' class={cn('flex w-full basis-full items-center justify-between gap-2', className)} {...rest} />
+  return <div data-slot='item-footer' class={cn('flex w-full basis-full items-center justify-between gap-2', 'cn-item-footer', className)} {...rest} />
 }
 
 export function ItemSeparator(props: DivProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <div role='separator' data-slot='item-separator' class={cn('h-px w-full bg-border', className)} {...rest} />
+  return <div role='separator' data-slot='item-separator' class={cn('h-px w-full bg-border', 'cn-item-separator', className)} {...rest} />
 }
 `
 
@@ -448,10 +451,11 @@ export function NativeSelect(props: SelectProps) {
         data-size={size}
         class={cn(
           'h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent py-1 pl-2.5 pr-8 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-7 rtl:pl-8 rtl:pr-2.5',
+          'cn-native-select',
         )}
         {...rest}
       />
-      <svg data-slot='native-select-icon' class='pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground rtl:left-2.5 rtl:right-auto' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6' /></svg>
+      <svg data-slot='native-select-icon' class={cn('pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground rtl:left-2.5 rtl:right-auto', 'cn-native-select-icon')} viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6' /></svg>
     </div>
   )
 }

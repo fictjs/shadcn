@@ -31,11 +31,12 @@ export function Checkbox(props: CheckboxProps) {
     <CheckboxPrimitive.Root data-slot='checkbox'
       class={cn(
         'peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'cn-checkbox',
         className,
       )}
       {...rest}
     >
-      <CheckboxPrimitive.Indicator data-slot='checkbox-indicator' class={cn('flex items-center justify-center text-[10px]', indicatorClass)}>
+      <CheckboxPrimitive.Indicator data-slot='checkbox-indicator' class={cn('flex items-center justify-center text-[10px]', 'cn-checkbox-indicator', indicatorClass)}>
         {children ?? '✓'}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
@@ -71,7 +72,7 @@ type ItemProps = Parameters<typeof RadioGroupPrimitive.Item>[0] & {
 
 export function RadioGroup(props: GroupProps) {
   const { class: classProp, className = classProp, ...rest } = props
-  return <RadioGroupPrimitive.Root data-slot='radio-group' class={cn('grid gap-2', className)} {...rest} />
+  return <RadioGroupPrimitive.Root data-slot='radio-group' class={cn('grid gap-2', 'cn-radio-group', className)} {...rest} />
 }
 
 export function RadioGroupItem(props: ItemProps) {
@@ -80,12 +81,13 @@ export function RadioGroupItem(props: ItemProps) {
     <RadioGroupPrimitive.Item data-slot='radio-group-item'
       class={cn(
         'aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'cn-radio-group-item',
         className,
       )}
       {...rest}
     >
-      <RadioGroupPrimitive.Indicator data-slot='radio-group-indicator' class={cn('flex items-center justify-center', indicatorClass)}>
-        {children ?? <span class='block h-2.5 w-2.5 rounded-full bg-current' />}
+      <RadioGroupPrimitive.Indicator data-slot='radio-group-indicator' class={cn('relative flex items-center justify-center', 'cn-radio-group-indicator', indicatorClass)}>
+        {children ?? <span class='cn-radio-group-indicator-icon block h-2.5 w-2.5 rounded-full bg-current' />}
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   )
@@ -121,6 +123,7 @@ export function Switch(props: SwitchProps) {
       class={cn(
         'peer group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[state=checked]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         size === 'sm' ? 'h-4 w-7' : 'h-5 w-9',
+        'cn-switch',
         className,
       )}
       {...rest}
@@ -131,6 +134,7 @@ export function Switch(props: SwitchProps) {
           size === 'sm'
             ? 'h-3 w-3 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3'
             : 'h-4 w-4 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4',
+          'cn-switch-thumb',
           thumbClass,
         )}
       />
@@ -175,16 +179,16 @@ export function Slider(props: SliderProps) {
   const thumbCount = () => (sliderValues(props.value) ?? sliderValues(props.defaultValue))?.length ?? 1
   return (
     <SliderPrimitive.Root data-slot='slider'
-      class={cn('relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', className)}
+      class={cn('relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', 'cn-slider', className)}
       {...rest}
     >
       {children ?? (
         <>
-          <SliderPrimitive.Track data-slot='slider-track' class='relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5'>
-            <SliderPrimitive.Range data-slot='slider-range' class='absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full' />
+          <SliderPrimitive.Track data-slot='slider-track' class={cn('relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5', 'cn-slider-track')}>
+            <SliderPrimitive.Range data-slot='slider-range' class={cn('absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full', 'cn-slider-range')} />
           </SliderPrimitive.Track>
           {Array.from({ length: thumbCount() }, (_, index) => (
-            <SliderPrimitive.Thumb data-slot='slider-thumb' key={index} class='block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50' />
+            <SliderPrimitive.Thumb data-slot='slider-thumb' key={index} class={cn('block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50', 'cn-slider-thumb')} />
           ))}
         </>
       )}
@@ -212,17 +216,17 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '${context.imports.cn}'
 
 const toggleVariants = cva(
-  'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground',
+  ['inline-flex items-center justify-center outline-none transition-colors disabled:opacity-50 disabled:pointer-events-none', 'cn-toggle rounded-md text-sm font-medium ring-offset-background hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=on]:bg-accent data-[state=on]:text-accent-foreground'],
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
-        outline: 'border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground',
+        default: 'cn-toggle-variant-default bg-transparent',
+        outline: 'cn-toggle-variant-outline border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground',
       },
       size: {
-        default: 'h-9 px-3',
-        sm: 'h-8 px-2.5',
-        lg: 'h-10 px-3.5',
+        default: 'cn-toggle-size-default h-9 px-3',
+        sm: 'cn-toggle-size-sm h-8 px-2.5',
+        lg: 'cn-toggle-size-lg h-10 px-3.5',
       },
     },
     defaultVariants: {
@@ -311,6 +315,7 @@ export function ToggleGroup(props: GroupProps) {
       style={{ '--toggle-group-gap': \`${'${spacing * 0.25}'}rem\`, ...style }}
       class={cn(
         'inline-flex w-fit items-center justify-center gap-[var(--toggle-group-gap)] rounded-md data-[orientation=vertical]:flex-col',
+        'cn-toggle-group',
         className,
       )}
       {...rest}
@@ -337,6 +342,7 @@ export function ToggleGroupItem(props: ItemProps) {
         toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
         'w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10',
         'data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l',
+        'cn-toggle-group-item',
         className,
       )}
       {...rest}
