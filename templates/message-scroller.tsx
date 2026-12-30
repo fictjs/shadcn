@@ -1,5 +1,6 @@
 import { MessageScroller as Primitive } from '@fictjs/shadcn-primitives/message-scroller'
 import { buttonVariants } from '@/components/ui/button'
+import { ArrowDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export {
@@ -63,7 +64,7 @@ export function MessageScrollerButton(props: JumpProps) {
     >
       {children ?? (
         <>
-          <span aria-hidden='true'>{direction === 'end' ? '↓' : '↑'}</span>
+          <ArrowDownIcon class={cn('size-4', direction === 'start' && 'rotate-180')} />
           <span class='sr-only'>Scroll to {direction}</span>
         </>
       )}
