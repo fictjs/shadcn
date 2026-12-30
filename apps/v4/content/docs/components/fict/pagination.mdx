@@ -45,7 +45,25 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+} from "@/components/ui/pagination"
+
+export default function PaginationExample() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationLink href="?page=1" isActive>1</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationLink href="?page=2">2</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationNext href="?page=2" /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
 ```
 
 ## Examples
@@ -65,3 +83,8 @@ import { Pagination, PaginationContent, PaginationItem, PaginationLink, Paginati
 ### Example
 
 <ComponentPreview name="pagination-example" />
+
+## API Reference
+
+- Set `isActive` on the current page link. Supply a navigable `href` on each link to support browser history.
+- `PaginationPrevious` and `PaginationNext` accept `text` for localized labels. Use `PaginationEllipsis` for skipped pages.

@@ -51,7 +51,18 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+
+export default function AccordionExample() {
+  return (
+    <Accordion type="single" collapsible>
+      <AccordionItem value="shipping">
+        <AccordionTrigger>When will my order ship?</AccordionTrigger>
+        <AccordionContent>Orders ship within two business days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
 ```
 
 ## Examples
@@ -83,3 +94,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 ### Example
 
 <ComponentPreview name="accordion-example" />
+
+## API Reference
+
+- `type="single"` allows one expanded item. Set `collapsible` to allow it to close. With `type="multiple"` several items can open independently.
+- Give each `AccordionItem` a stable `value`. Use `defaultValue` for the initial selection or `value` and `onValueChange` to control it.

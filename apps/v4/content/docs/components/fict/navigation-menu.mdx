@@ -51,7 +51,29 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
+import {
+  NavigationMenu,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
+} from "@/components/ui/navigation-menu"
+
+export default function NavigationMenuExample() {
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Projects</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuLink href="/projects">All projects</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+}
 ```
 
 ## Examples
@@ -63,3 +85,8 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 ### Example
 
 <ComponentPreview name="navigation-menu-example" />
+
+## API Reference
+
+- Put `NavigationMenuItem` entries in `NavigationMenuList`. For a direct destination, use a `NavigationMenuLink` without a trigger.
+- Pair `NavigationMenuTrigger` with `NavigationMenuContent` in the same item to show a panel of links.

@@ -51,7 +51,26 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
+
+export default function DropdownMenuExample() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 ```
 
 ## Examples
@@ -111,3 +130,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 ### Example
 
 <ComponentPreview name="dropdown-menu-example" />
+
+## API Reference
+
+- Pass `open` and `onOpenChange` to manage visibility. Use `asChild` on the trigger to wrap one button.
+- Use `DropdownMenuCheckboxItem` for independent options and `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` for a single choice.
+- A nested menu uses `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent`.

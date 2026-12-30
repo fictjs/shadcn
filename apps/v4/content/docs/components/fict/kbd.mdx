@@ -41,7 +41,17 @@ See [installation](/docs/installation) for the stylesheet, import alias and shar
 ## Usage
 
 ```tsx
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import { KbdGroup, Kbd } from "@/components/ui/kbd"
+
+export default function KbdExample() {
+  return (
+    <KbdGroup aria-label="Control plus K">
+      <Kbd>Ctrl</Kbd>
+      <span>+</span>
+      <Kbd>K</Kbd>
+    </KbdGroup>
+  )
+}
 ```
 
 ## Examples
@@ -69,3 +79,8 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 ### Example
 
 <ComponentPreview name="kbd-example" />
+
+## API Reference
+
+- `Kbd` displays one key. Wrap related keys in `KbdGroup` and supply an accessible name for symbols.
+- Register shortcuts separately in the component that owns the command.

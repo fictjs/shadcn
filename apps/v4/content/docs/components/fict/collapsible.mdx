@@ -47,7 +47,16 @@ npm install @fictjs/radix-ui
 ## Usage
 
 ```tsx
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible"
+
+export default function CollapsibleExample() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Shipping address</CollapsibleTrigger>
+      <CollapsibleContent>24 Park Road, London</CollapsibleContent>
+    </Collapsible>
+  )
+}
 ```
 
 ## Examples
@@ -71,3 +80,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 ### Example
 
 <ComponentPreview name="collapsible-example" />
+
+## API Reference
+
+- `defaultOpen` sets initial visibility. Use `open` and `onOpenChange` to coordinate it with other UI.
+- `CollapsibleTrigger` toggles the content. Use `asChild` to supply a custom button.

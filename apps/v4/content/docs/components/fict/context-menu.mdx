@@ -51,7 +51,19 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu"
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"
+
+export default function ContextMenuExample() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger class="block rounded-md border p-4">Project files</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>Duplicate</ContextMenuItem>
+        <ContextMenuItem>Rename</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
 ```
 
 ## Examples
@@ -99,3 +111,8 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } 
 ### Example
 
 <ComponentPreview name="context-menu-example" />
+
+## API Reference
+
+- `ContextMenuTrigger` defines the target for a context click or long press. Provide a visible alternative for essential actions.
+- Handle commands through `onSelect` on `ContextMenuItem`. Use `disabled` for commands that are unavailable.

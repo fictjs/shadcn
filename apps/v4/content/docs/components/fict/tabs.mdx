@@ -47,7 +47,20 @@ npm install @fictjs/radix-ui
 ## Usage
 
 ```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+
+export default function TabsExample() {
+  return (
+    <Tabs defaultValue="profile">
+      <TabsList aria-label="Settings">
+        <TabsTrigger value="profile">Profile</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+      </TabsList>
+      <TabsContent value="profile">Edit your display name.</TabsContent>
+      <TabsContent value="security">Update your password.</TabsContent>
+    </Tabs>
+  )
+}
 ```
 
 ## Examples
@@ -75,3 +88,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 ### Example
 
 <ComponentPreview name="tabs-example" />
+
+## API Reference
+
+- Match the `value` of each trigger to its panel. Set `defaultValue` on the root or control the selection with `value` and `onValueChange`.
+- Set `orientation="vertical"` on the root for a vertical tab list. `TabsList` supports `default` and `line` variants.

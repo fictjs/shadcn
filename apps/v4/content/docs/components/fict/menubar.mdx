@@ -51,7 +51,21 @@ Follow the manual steps for [component-icons](/docs/components/fict/component-ic
 ## Usage
 
 ```tsx
-import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/ui/menubar"
+import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "@/components/ui/menubar"
+
+export default function MenubarExample() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>New file</MenubarItem>
+          <MenubarItem>Open file</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}
 ```
 
 ## Examples
@@ -79,3 +93,8 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem
 ### Example
 
 <ComponentPreview name="menubar-example" />
+
+## API Reference
+
+- Each `MenubarMenu` has a trigger and a content panel. Use `MenubarGroup` and `MenubarSeparator` to organize commands.
+- Use `onSelect` for activation. `MenubarShortcut` displays a key combination. Register the key handler in your application.
