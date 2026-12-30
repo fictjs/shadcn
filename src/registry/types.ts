@@ -25,6 +25,7 @@ export interface RegistryEntry {
   bundle?: true
   example?: true
   subtype?: 'hook' | 'lib'
+  title?: string
   description: string
   dependencies: string[]
   designDependencies?: (design: NonNullable<FictcnConfig['design']>) => string[]

@@ -26,6 +26,7 @@ export interface RegistryCatalogRecord {
   kind: RegistryCatalogKind | 'example'
   subtype?: 'hook' | 'lib'
   name: string
+  title?: string
   description: string
 }
 
@@ -71,6 +72,7 @@ const catalogOnly = Symbol('catalog-only')
 interface RemoteRegistryEntry {
   [catalogOnly]?: true
   name?: unknown
+  title?: unknown
   description?: unknown
   type?: unknown
   version?: unknown
@@ -231,6 +233,7 @@ function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): 
     kind: entry.example ? 'example' : kind,
     subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
+    ...(entry.title && { title: entry.title }),
     description: entry.description,
   }))
 }
@@ -528,6 +531,7 @@ async function normalizeRemoteEntry(
     subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
       : entry.type === 'registry:lib' || entry.type === 'lib' || entry.subtype === 'lib' ? 'lib' : undefined,
     version: normalizeString(entry.version) ?? '0.0.0',
+    title: normalizeString(entry.title) ?? undefined,
     description: normalizeString(entry.description) ?? '',
     dependencies,
     designDependencies,

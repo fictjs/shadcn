@@ -30,6 +30,7 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
     type: entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
       : entry.type === 'block' ? 'registry:block'
         : entry.type === 'theme' ? 'registry:style' : files[0].type,
+    ...(entry.title && { title: entry.title }),
     description: entry.description,
     dependencies: getInstallDependencies(entry, config),
     registryDependencies: entry.registryDependencies,

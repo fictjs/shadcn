@@ -30,7 +30,7 @@ export function createRegistryCatalog(registry: Registry): Registry {
 }
 
 function createIndexEntry(item: RegistryItem) {
-  return { name: item.name, type: item.type, version: item.version, description: item.description }
+  return { name: item.name, type: item.type, version: item.version, title: item.title, description: item.description }
 }
 
 async function inspectTarget(file: string, sources: Set<string>) {

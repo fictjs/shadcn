@@ -23,6 +23,9 @@ importers:
       diff:
         specifier: ^8.0.4
         version: 8.0.4
+      fuzzysort:
+        specifier: ^3.1.0
+        version: 3.1.0
       jsonc-parser:
         specifier: ^3.3.1
         version: 3.3.1
@@ -381,6 +384,9 @@ importers:
       '@babel/parser':
         specifier: 7.29.15
         version: 7.29.15
+      fuzzysort:
+        specifier: ^3.1.0
+        version: 3.1.0
       semver:
         specifier: ^7.8.6
         version: 7.8.6
@@ -2411,6 +2417,9 @@ packages:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
+
+  fuzzysort@3.1.0:
+    resolution: {integrity: sha512-sR9BNCjBg6LNgwvxlBd0sBABvQitkLzoVY9MYYROQVX/FvfJ4Mai9LsGhDgd8qYdds0bY77VzYd5iuB+v5rwQQ==}
 
   get-nonce@1.0.1:
     resolution: {integrity: sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==}
@@ -5379,6 +5388,8 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
+
+  fuzzysort@3.1.0: {}
 
   get-nonce@1.0.1: {}
 

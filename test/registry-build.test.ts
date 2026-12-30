@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
 import { buildRegistry, registryItemSchema, registrySchema } from '../packages/registry/src'
-import { runAdd, runDiff, runUpdate, runView } from '../src'
+import { runAdd, runDiff, runUpdate, runView, searchRegistry } from '../src'
 import { main } from '../src/cli/main'
 
 let cwd: string
@@ -21,7 +21,7 @@ afterEach(async () => { await rm(cwd, { recursive: true, force: true }) })
 
 it.each(['index', 'registry'])('builds and consumes nested manifests through %s.json', async index => {
   await put('registry.json', { ...root, include: ['ui/registry.json'], items: [{
-    name: 'addons/news', type: 'registry:item', registryDependencies: ['title'],
+    name: 'addons/news', title: 'Editorial dashboard', type: 'registry:item', registryDependencies: ['title'],
     files: [{ type: 'registry:file', path: 'source.ts', target: '@lib/news.ts' }],
   }] })
   await put('source.ts', 'export const edition = 1')
@@ -42,6 +42,8 @@ it.each(['index', 'registry'])('builds and consumes nested manifests through %s.
   const registry = pathToFileURL(path.join(cwd, 'out', index + '.json')).href
   await put('consumer/package.json', '{}')
   await put('consumer/fictcn.json', { registry, libDir: 'src/helpers' })
+  const search = await searchRegistry('editorial', { cwd: project })
+  expect(search.items).toMatchObject([{ name: 'addons/news', title: 'Editorial dashboard' }])
   const items = ['addons/news']
   const view = await runView({ cwd: project, items, dependencies: true })
   expect(view.map(item => item.name)).toEqual(['title', 'addons/news'])
