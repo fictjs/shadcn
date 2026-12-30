@@ -11,7 +11,6 @@ import {
 
 export default function DropdownMenuCheckboxesExample() {
   let statusBar = $state(true)
-  let activityBar = $state(false)
   let panel = $state(false)
   return (
     <DropdownMenu>
@@ -29,7 +28,7 @@ export default function DropdownMenuCheckboxesExample() {
         >
           Status Bar
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={activityBar} disabled>
+        <DropdownMenuCheckboxItem checked={false} disabled>
           Activity Bar
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem

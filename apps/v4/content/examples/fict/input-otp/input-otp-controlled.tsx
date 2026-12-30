@@ -1,5 +1,5 @@
 import { $state } from 'fict'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 
 export default function InputOTPControlledExample() {
   let value = $state('')

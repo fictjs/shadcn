@@ -25,7 +25,7 @@ export default function SheetSideExample() {
               <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>
             </SheetHeader>
             <div class="overflow-y-auto px-4">
-              {Array.from({ length: 10 }, (_, index) => (
+              {Array.from({ length: 10 }, () => (
                 <p class="mb-2 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               ))}
             </div>

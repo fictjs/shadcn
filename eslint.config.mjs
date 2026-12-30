@@ -53,7 +53,15 @@ export default tseslint.config(
       'stories/generated/**',
       // Bundled third-party declarations are checked by bundle-client-types.mjs.
       'packages/tanstack-ai/src/tanstack-client.d.ts',
-      'apps/**',
+      // Keep the installable gallery on the same recommended rules as a Kit app.
+      'apps/*',
+      '!apps/v4/',
+      'apps/v4/*',
+      '!apps/v4/content/',
+      'apps/v4/content/*',
+      '!apps/v4/content/examples/',
+      'apps/v4/content/examples/*',
+      '!apps/v4/content/examples/fict/',
       // Optional reference checkouts are separate projects.
       'shadcn-react/**',
       'shadcn-vue/**',
