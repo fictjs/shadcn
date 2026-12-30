@@ -95,7 +95,7 @@ export const compositions = [
     dependencies: ['@fictjs/radix-ui', 'class-variance-authority'],
   }),
   componentSource('trace', 'Expandable activity traces with running, pending and error states', traceSource, {
-    registryDependencies: ['collapsible'],
+    registryDependencies: ['component-icons', 'collapsible'],
   }),
   componentSource('render-element', 'Compose native Fict elements and callbacks with live primitive state', renderElementSource, {
     path: '{{libDir}}/primitives/render-element.ts',

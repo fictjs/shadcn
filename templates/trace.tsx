@@ -1,5 +1,6 @@
 import type { JSX } from 'fict'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { ChevronRightIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export function Trace(props: JSX.IntrinsicElements['div']) {
@@ -57,7 +58,7 @@ export function TraceCollapsibleTrigger(props: Parameters<typeof CollapsibleTrig
     >
       {children}
       <TraceIcon class='transition-transform group-aria-expanded/trace-trigger:rotate-90'>
-        <svg viewBox='0 0 16 16' fill='none' stroke='currentColor'><path d='M6 3l5 5-5 5' /></svg>
+        <ChevronRightIcon class="size-full rtl:rotate-180" />
       </TraceIcon>
     </CollapsibleTrigger>
   )

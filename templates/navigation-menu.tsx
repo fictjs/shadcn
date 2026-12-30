@@ -1,5 +1,6 @@
 import type { JSX } from 'fict'
 import { NavigationMenu as Primitive } from '@fictjs/radix-ui'
+import { ChevronDownIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type PrimitiveProps<T extends keyof typeof Primitive> = Parameters<(typeof Primitive)[T]>[0]
@@ -44,9 +45,7 @@ export function NavigationMenuTrigger(props: PrimitiveProps<'Trigger'>) {
   return (
     <Primitive.Trigger data-slot="navigation-menu-trigger" class={classes} {...rest}>
       {children}
-      <svg viewBox="0 0 24 24" class={cn('ms-1 size-3 transition-transform group-data-[state=open]:rotate-180', 'cn-navigation-menu-trigger-icon')} fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      <ChevronDownIcon class={cn('ms-1 size-3 transition-transform group-data-[state=open]:rotate-180', 'cn-navigation-menu-trigger-icon')} />
     </Primitive.Trigger>
   )
 }

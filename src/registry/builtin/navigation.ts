@@ -679,12 +679,13 @@ export function TabsContent(props: Parameters<typeof TabsPrimitive.Content>[0]) 
     type: 'ui-component',
     description: 'Accordion wrappers',
     dependencies: ['@fictjs/radix-ui'],
-    registryDependencies: [],
+    registryDependencies: ['component-icons'],
     files: [
       {
         path: '{{componentsDir}}/accordion.tsx',
         content: context => `import type { FictNode } from 'fict'
 import { Accordion as AccordionPrimitive } from '@fictjs/radix-ui'
+import { ChevronDownIcon, ChevronUpIcon } from '${context.aliasFor(context.config.libDir + '/component-icons')}'
 
 import { cn } from '${context.imports.cn}'
 
@@ -715,9 +716,8 @@ export function AccordionTrigger(props: GenericProps) {
       ) : (
         <AccordionPrimitive.Trigger data-slot='accordion-trigger' class={styles} {...rest}>
           {children}
-          <svg data-slot='accordion-trigger-icon' aria-hidden='true' class='mt-0.5 size-4 shrink-0 transition-transform group-aria-expanded/accordion-trigger:rotate-180' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
-            <path d='m6 9 6 6 6-6' />
-          </svg>
+          <ChevronDownIcon data-slot='accordion-trigger-icon' class='mt-0.5 size-4 shrink-0 group-aria-expanded/accordion-trigger:hidden' />
+          <ChevronUpIcon data-slot='accordion-trigger-icon' class='mt-0.5 hidden size-4 shrink-0 group-aria-expanded/accordion-trigger:inline' />
         </AccordionPrimitive.Trigger>
       )}
     </AccordionPrimitive.Header>
@@ -781,6 +781,7 @@ export function CollapsibleContent(props: GenericProps) {
     ],
   },
   componentSource('navigation-menu', 'Navigation links with an optional shared content viewport', navigationMenuSource, {
+    registryDependencies: ['component-icons'],
     dependencies: ['@fictjs/radix-ui'],
   }),
 ]

@@ -1,4 +1,5 @@
 import type { JSX } from 'fict'
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 import { buttonVariants, type ButtonProps } from '@/components/ui/button'
 
@@ -42,12 +43,9 @@ export function PaginationLink(props: LinkProps) {
 }
 
 function Arrow(props: { previous?: boolean }) {
-  return (
-    <svg aria-hidden="true" data-icon={props.previous ? 'inline-start' : 'inline-end'}
-      class="cn-rtl-flip size-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d={props.previous ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
-    </svg>
-  )
+  return props.previous
+    ? <ChevronLeftIcon data-icon="inline-start" class="cn-rtl-flip size-4 rtl:rotate-180" />
+    : <ChevronRightIcon data-icon="inline-end" class="cn-rtl-flip size-4 rtl:rotate-180" />
 }
 
 export function PaginationPrevious(props: DirectionProps) {
@@ -74,7 +72,7 @@ export function PaginationEllipsis(props: SpanProps) {
   const { class: classProp, className = classProp, children, ...rest } = props
   return (
     <span aria-hidden="true" data-slot="pagination-ellipsis" class={cn('flex items-center justify-center', 'cn-pagination-ellipsis size-9 text-muted-foreground', className)} {...rest}>
-      {children ?? <><span>…</span><span class="sr-only">More pages</span></>}
+      {children ?? <><MoreHorizontalIcon class="size-4" /><span class="sr-only">More pages</span></>}
     </span>
   )
 }

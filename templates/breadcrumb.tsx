@@ -1,5 +1,6 @@
 import type { JSX } from 'fict'
 import { Slot } from '@fictjs/radix-ui'
+import { ChevronRightIcon, MoreHorizontalIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 type NavProps = JSX.IntrinsicElements['nav']
@@ -43,9 +44,7 @@ export function BreadcrumbSeparator(props: LiProps) {
   return (
     <li data-slot='breadcrumb-separator' role='presentation' aria-hidden='true' class={cn('text-muted-foreground', 'cn-breadcrumb-separator', className)} {...rest}>
       {children ?? (
-        <svg viewBox="0 0 24 24" class="size-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="m9 6 6 6-6 6" />
-        </svg>
+        <ChevronRightIcon class="size-3.5 rtl:rotate-180" />
       )}
     </li>
   )
@@ -55,9 +54,7 @@ export function BreadcrumbEllipsis(props: SpanProps) {
   const { class: classProp, className = classProp, ...rest } = props
   return (
     <span data-slot='breadcrumb-ellipsis' role='presentation' aria-hidden='true' class={cn('flex h-9 w-9 items-center justify-center', 'cn-breadcrumb-ellipsis', className)} {...rest}>
-      <svg viewBox="0 0 24 24" class="size-4" fill="currentColor">
-        <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
-      </svg>
+      <MoreHorizontalIcon class="size-4" />
       <span class="sr-only">More</span>
     </span>
   )

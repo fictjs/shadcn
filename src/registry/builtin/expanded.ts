@@ -552,6 +552,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     content: alertTemplate,
   }),
   componentSource('breadcrumb', 'Composable breadcrumb navigation primitives', breadcrumbSource, {
+    registryDependencies: ['component-icons'],
     dependencies: ['@fictjs/radix-ui'],
   }),
   createComponentEntry({
@@ -633,7 +634,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
     content: nativeSelectTemplate,
   }),
   componentSource('pagination', 'Pagination primitives aligned with button variants', paginationSource, {
-    registryDependencies: ['button'],
+    registryDependencies: ['component-icons', 'button'],
   }),
   componentSource('range-calendar', 'Two-month range calendar composition', rangeCalendarSource, {
     registryDependencies: ['calendar'],
