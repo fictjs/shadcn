@@ -45,7 +45,8 @@ function CodePanel() {
       {[
         ["install", "Install the fonts"],
         ["css", "Add to your global CSS after Tailwind"],
-        ["tsx", "Wrap your rendered Markdown"],
+        ["tsx", "Wrap an article"],
+        ["markdown", "Use the Fict Markdown component"],
       ].map(([id, label]) => (
         <section key={id}>
           <div class="rhythm-code-row">
@@ -55,7 +56,7 @@ function CodePanel() {
           <pre><code data-rhythm-code={id}></code></pre>
         </section>
       ))}
-      <p>Apply <code>data-not-typeset</code> to embedded controls to keep their own typography.</p>
+      <p>Apply <code>data-not-typeset</code> to embedded controls to keep their own typography. <a href={withSiteBasePath("/docs/typeset")}>Read the Typeset guide</a>.</p>
     </dialog>
   )
 }

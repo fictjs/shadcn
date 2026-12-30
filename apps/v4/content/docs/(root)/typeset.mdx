@@ -1,0 +1,53 @@
+---
+title: Typeset
+description: Give prose, streamed Markdown and code their own typography and spacing.
+---
+
+Use the [Typeset designer](/typeset) to choose body, heading and code fonts. Compare the same text at different sizes, line heights, measures and paragraph spacing. Lock the settings you like before shuffling. The URL preserves your selection.
+
+## Add the stylesheet
+
+Download [typeset.css](/typeset.css) next to your global stylesheet. Import it after Tailwind and before your own CSS rules. The source build also exports the sheet as `@fictjs/shadcn/typeset.css` and `@fictjs/shadcn-typeset/typeset.css`. Use one copy.
+
+```css
+@import "tailwindcss";
+@import "./typeset.css";
+
+.typeset-notes {
+  --typeset-size: 16px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.25em;
+}
+```
+
+For custom fonts, use **Get code** in the designer. Install the listed Fontsource packages and copy the generated imports and preset CSS. Base typography works without installing additional fonts.
+
+## Render Markdown
+
+Install [Markdown](/docs/components/fict/markdown) with `fictcn add markdown`. Put `typeset` directly on the component. It enables the stylesheet on the root element, keeps wide tables scrollable and lets code controls retain their own styles.
+
+```tsx
+import { Markdown } from '@/components/ui/markdown'
+
+export function ReleaseNotes(props: { text: () => string; pending: boolean }) {
+  return (
+    <Markdown typeset class="typeset-notes" value={props.text}
+      isAnimating={props.pending} />
+  )
+}
+```
+
+## Style an article
+
+For HTML content, apply `class="typeset typeset-notes"` to its parent. Wrap wide tables in `<div class="typeset-scroll">`. Nested controls marked with `data-slot`, `data-not-typeset` or `class="not-typeset"` keep their own appearance. This is why the Markdown example puts the class on the renderer itself.
+
+## Create a preset in code
+
+```ts
+import { createTypeset, parseTypeset } from '@fictjs/shadcn-typeset'
+
+const settings = parseTypeset('?item=article&body=inter&leading=1.9')
+const { css, className, dependencies } = createTypeset(settings)
+```
+
+Install the packages in `dependencies`, append `css` to the stylesheet, then pass `className` to your article. For the Markdown component use the preset class with the `typeset` flag.

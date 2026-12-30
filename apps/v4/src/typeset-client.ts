@@ -91,6 +91,7 @@ export function wireTypeset(page: HTMLElement) {
       install: "pnpm add " + preset.dependencies.join(" "),
       css: ['@import "./typeset.css";', ...preset.dependencies.map(name => `@import "${name}";`), "", preset.css].join("\n"),
       tsx: `<article class="${preset.className}">\n  {children}\n</article>`,
+      markdown: `import { Markdown } from '@/components/ui/markdown'\n\nexport function Article(props: { text: string }) {\n  return <Markdown typeset class="${preset.name}" value={props.text} />\n}`,
     }
     for (const block of dialog.querySelectorAll<HTMLElement>("[data-rhythm-code]")) {
       block.textContent = code[block.dataset.rhythmCode as keyof typeof code]

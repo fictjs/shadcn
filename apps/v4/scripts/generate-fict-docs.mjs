@@ -62,7 +62,10 @@ for (const entry of components) {
     `<ComponentSource name="${entry.name}" path="${file.path}" title="${file.path.replace(/^src\//, '')}" />`,
   ).join('\n\n')
   const hint = entry.name === 'component-icons'
-    ? '\n\nUse `fictcn apply --icon-library tabler` to switch sets across components.' : ''
+    ? '\n\nUse `fictcn apply --icon-library tabler` to switch sets across components.'
+    : entry.name === 'markdown'
+      ? '\n\nUse `<Markdown typeset value={text} />` with the [Typeset stylesheet](/docs/typeset) for long-form reading and scrollable tables.'
+      : ''
   const installation = `## Installation
 
 <CodeTabs>
