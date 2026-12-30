@@ -22,7 +22,7 @@ import { resolvePathWithinRoot } from '../core/io'
 import { loadConfig } from '../core/config'
 import { findProjectRoot } from '../core/project'
 import { DEFAULT_CONFIG } from '../core/constants'
-import { componentIcons } from './builtin/component-icons'
+import { componentIcons, exampleIcons } from './builtin/component-icons'
 import { createTemplateContext, remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
 import { builtinFonts } from './builtin/fonts'
@@ -676,12 +676,12 @@ async function normalizeRemoteEntry(
   }
   // A JSON manifest contains the rendered default glyphs. Only restore the
   // selector for an exact copy, never for a third-party library by name alone.
-  if (name === componentIcons.name && entry.type === 'registry:lib' && files.length === 1 &&
-      files[0].path === componentIcons.files[0].path) {
+  const glyphs = name === componentIcons.name ? componentIcons : name === exampleIcons.name ? exampleIcons : null
+  if (glyphs && entry.type === 'registry:lib' && files.length === 1 && files[0].path === glyphs.files[0].path) {
     const context = createTemplateContext(DEFAULT_CONFIG)
-    if (files[0].content(context) === componentIcons.files[0].content(context)) {
-      files[0] = componentIcons.files[0]
-      designDependencies = componentIcons.designDependencies
+    if (files[0].content(context) === glyphs.files[0].content(context)) {
+      files[0] = glyphs.files[0]
+      designDependencies = glyphs.designDependencies
     }
   }
 

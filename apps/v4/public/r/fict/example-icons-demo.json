@@ -1,0 +1,18 @@
+{
+  "$schema": "https://fictjs.github.io/shadcn/schema/registry-item.json",
+  "name": "example-icons-demo",
+  "type": "registry:example",
+  "description": "Design-aware icons for examples, applications and custom layouts example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "example-icons"
+  ],
+  "files": [
+    {
+      "path": "src/examples/example-icons-demo.tsx",
+      "content": "import { ArchiveIcon, FileIcon, FolderIcon, Mail, Moon, Sun } from '@/lib/example-icons'\n\nexport default function ExampleIconsDemo() {\n  return (\n    <div class=\"flex flex-wrap items-center justify-center gap-5 text-xl\">\n      <FolderIcon title=\"Folder\" />\n      <FileIcon title=\"Document\" />\n      <ArchiveIcon title=\"Archive\" />\n      <Mail title=\"Mail\" />\n      <Sun title=\"Light\" />\n      <Moon title=\"Dark\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "src/examples/example-icons-demo.tsx"
+    }
+  ]
+}

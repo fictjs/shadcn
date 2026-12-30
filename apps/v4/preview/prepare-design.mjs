@@ -36,6 +36,7 @@ export function prepareDesign(generated, entries) {
   }
 
   // Keep each library and each CSS import in a separate lazy module.
+  cpSync(path.join(packages, "icons/src/catalog"), path.join(design, "catalog"), { recursive: true })
   cpSync(path.join(packages, "icons/src/glyphs"), path.join(design, "glyphs"), { recursive: true })
   cpSync(path.join(packages, "icons/src/glyph.ts"), path.join(design, "glyph.ts"))
   const icons = path.join(base, "lib/component-icons.ts")
@@ -43,6 +44,12 @@ export function prepareDesign(generated, entries) {
   if (!names.length) throw new Error("Missing component glyphs")
   writeFileSync(icons, 'import { previewGlyph } from "@preview/design"\n' +
     names.map(([, name]) => `export const ${name} = previewGlyph("${name}")\n`).join(""))
+  // Delay loading the larger gallery set until an entry actually imports it.
+  const examples = path.join(base, "lib/example-icons.ts")
+  const catalog = JSON.parse(readFileSync(path.join(packages, "icons/src/catalog-names.json"), "utf8"))
+  const exports = [...names.map(([, name]) => name), ...Object.keys(catalog)]
+  writeFileSync(examples, 'import { previewCatalog } from "@preview/design"\n' +
+    `export const { ${exports.join(", ")} } = await previewCatalog()\n`)
   mkdirSync(path.join(design, "fonts"))
   for (const font of fonts) {
     writeFileSync(path.join(design, "fonts", font.name + ".ts"), `import "${font.dependency}"\n`)

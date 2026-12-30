@@ -1,5 +1,5 @@
 import { builtinFonts } from './fonts'
-import { componentIcons } from './component-icons'
+import { componentIcons, exampleIcons } from './component-icons'
 import { v4Themes } from './v4-themes'
 import { showcaseBlocks } from './showcase-blocks'
 import { sidebarBlocks } from './sidebar-blocks'
@@ -33,6 +33,7 @@ export const builtinComponents: RegistryEntry[] = [
   ...expandedComponentRegistry,
   ...compositions,
   componentIcons,
+  exampleIcons,
 ]
 
 export function toRegistryMap(entries: RegistryEntry[]): Record<string, RegistryEntry> {

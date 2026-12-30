@@ -2,6 +2,7 @@ import { designCss, designFonts, radiusScale, type Design } from "../../../packa
 import { isPresetValue, resolvePreset, type PresetConfig } from "../../../packages/styles/src/preset"
 
 const styles = import.meta.glob<Record<string, string>>("./generated/src/design/styles/*.json", { import: "default" })
+const catalogs = import.meta.glob<Record<string, unknown>>("./generated/src/design/catalog/*.ts")
 const glyphs = import.meta.glob<Record<string, unknown>>("./generated/src/design/glyphs/*.ts")
 const fonts = import.meta.glob("./generated/src/design/fonts/*.ts")
 const search = new URLSearchParams(location.search)
@@ -20,6 +21,11 @@ export function previewGroup(key: string, fallback: string) {
 export function previewGlyph(name: string) {
   if (typeof icons[name] !== "function") throw new Error("Unknown component glyph " + name)
   return icons[name]
+}
+
+export function previewCatalog() {
+  const library = project().design.iconLibrary ?? "lucide"
+  return catalogs["./generated/src/design/catalog/" + library + ".ts"]()
 }
 
 function option(name: string) {

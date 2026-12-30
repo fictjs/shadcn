@@ -1,0 +1,68 @@
+---
+title: Example Icons
+description: Use named SVGs from the selected icon library in an example or custom layout.
+component: true
+---
+
+<ComponentPreview name="example-icons-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx @fictjs/shadcn@latest add example-icons
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Start from a Fict project with Tailwind CSS 4 and the shared utilities.</Step>
+
+See [installation](/docs/installation) for the stylesheet, import alias and shared helpers.
+
+<Step>Add the supporting files.</Step>
+
+Follow the manual steps for [component-icons](/docs/components/fict/component-icons).
+
+<Step>Copy the Fict shadcn component into your project.</Step>
+
+<ComponentSource name="example-icons" path="src/lib/example-icons.ts" title="lib/example-icons.ts" />
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ArchiveIcon, FileIcon, FolderIcon, Mail, Moon, Sun } from '@/lib/example-icons'
+
+export default function ExampleIconsDemo() {
+  return (
+    <div class="flex flex-wrap items-center justify-center gap-5 text-xl">
+      <FolderIcon title="Folder" />
+      <FileIcon title="Document" />
+      <ArchiveIcon title="Archive" />
+      <Mail title="Mail" />
+      <Sun title="Light" />
+      <Moon title="Dark" />
+    </div>
+  )
+}
+```
+
+## API Reference
+
+- Import a named icon from `@/lib/example-icons`. The extended catalog re-exports the [component icons](/docs/components/fict/component-icons) so controls and examples can share the same SVG renderer.
+- `size` defaults to `1em`. Set `class` for utility styles. Use `title` or `aria-label` to give an informative icon an accessible name. Decorative icons are hidden from assistive technology by default.
+- Use `fictcn apply --icon-library tabler` to switch sets. A project that only installs base controls keeps the smaller icon set. See [Theming](/docs/theming) for design settings.

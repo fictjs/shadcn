@@ -106,3 +106,46 @@ it('installs a catalog placeholder from a custom registry and changes its librar
     await rm(cwd, { recursive: true, force: true })
   }
 })
+
+describe('extended example glyphs', () => {
+  it.each(presetValues.iconLibrary)('shares the component renderer in %s without duplicating its shapes', iconLibrary => {
+    const config = { ...DEFAULT_CONFIG, design: { iconLibrary }, libDir: 'library', aliases: { base: '~' } }
+    const item = renderRegistryManifest(getBuiltinComponent('example-icons')!, config)
+    const [file] = item.files
+    expect(file.path).toBe('library/example-icons.ts')
+    expect(file.type).toBe('registry:lib')
+    expect(item.registryDependencies).toEqual(['component-icons'])
+    expect(file.content.match(/export const \w+ = /g)).toHaveLength(190)
+    expect(file.content).toContain('import { createGlyph } from "~/library/component-icons"')
+    expect(file.content).toContain(`createGlyph('${iconLibrary}',`)
+    expect(file.content).not.toMatch(/from ['"](?:react|\.\.\/glyph)/)
+    expect(file.content).not.toContain('function createGlyph')
+    expect(item.dependencies).toEqual(iconLibrary === 'hugeicons' ? ['@hugeicons/core-free-icons@1.2.1'] : [])
+  })
+
+  it.each(['builtin', pathToFileURL(path.resolve('apps/v4/public/r/fict/index.json')).href])(
+    'keeps %s gallery sources lazy and switches both icon sets in a JavaScript installation', async registry => {
+      const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-gallery-icons-'))
+      const options = { cwd, skipInstall: true }
+      const library = (entry: string) => readFile(path.join(cwd, 'src/lib/' + entry + '.js'), 'utf8')
+      try {
+        await writeFile(path.join(cwd, 'package.json'), '{}')
+        await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ ...DEFAULT_CONFIG, registry, tsx: false }))
+        await runInit(options)
+        await runAdd({ ...options, components: ['select'] })
+        await expect(library('example-icons')).rejects.toMatchObject({ code: 'ENOENT' })
+        expect(await library('component-icons')).not.toContain('ArchiveIcon')
+        await runAdd({ ...options, components: ['example-icons-demo'] })
+        expect(await library('example-icons')).toContain("createGlyph('lucide'")
+        const result = await runApply({ ...options, iconLibrary: 'hugeicons' })
+        expect(result.dependencies).toContain('@hugeicons/core-free-icons@1.2.1')
+        for (const entry of ['component-icons', 'example-icons']) {
+          expect(await library(entry)).toContain("createGlyph('hugeicons'")
+        }
+        expect((await runDiff({ cwd })).changed).toEqual([])
+      } finally {
+        await rm(cwd, { recursive: true, force: true })
+      }
+    },
+  )
+})

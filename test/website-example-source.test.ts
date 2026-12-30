@@ -1597,3 +1597,10 @@ it('uses the component-icons building blocks in the live examples', () => {
   expectCuratedFamily('component-icons')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'component-icons', previewName: 'component-icons-demo' })).toContain("<PanelLeftIcon")
 })
+
+it('uses design-aware glyphs in the example icon gallery', () => {
+  expectCuratedFamily('example-icons')
+  const source = loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'example-icons', previewName: 'example-icons-demo' })
+  expect(source).toContain("from '@/lib/example-icons'")
+  expect(source).toContain('<FolderIcon title="Folder" />')
+})

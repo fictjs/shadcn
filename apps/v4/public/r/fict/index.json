@@ -194,6 +194,13 @@
     "description": "Responsive grid and titled panels for component examples"
   },
   {
+    "name": "example-icons",
+    "type": "ui-component",
+    "version": "0.7.0",
+    "subtype": "lib",
+    "description": "Design-aware icons for examples, applications and custom layouts"
+  },
+  {
     "name": "field",
     "type": "ui-component",
     "version": "0.7.0",
@@ -3912,6 +3919,12 @@
     "type": "registry:example",
     "version": "0.7.0",
     "description": "Responsive grid and titled panels for component examples example for Fict"
+  },
+  {
+    "name": "example-icons-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Design-aware icons for examples, applications and custom layouts example for Fict"
   },
   {
     "name": "field-checkbox",

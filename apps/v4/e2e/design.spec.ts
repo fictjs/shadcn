@@ -313,3 +313,24 @@ test("Open preview keeps the active design and omits private starter and unrelat
   await page.locator("[data-create-reset]").click()
   await expect(open).toHaveAttribute("href", "/preview/fict/button?theme=theme-default&font=inter")
 })
+
+test("the example icon catalog follows all five libraries and loads only in previews that use it", async ({ page }) => {
+  const scripts: Promise<string>[] = []
+  page.on("response", response => {
+    if (response.status() === 200 && /\/assets\/lucide-[\w-]+\.js$/.test(response.url())) scripts.push(response.text())
+  })
+  const basic = encodePreset({ ...resolvePreset("nova"), iconLibrary: "lucide" })
+  await page.goto("/preview/index.html?item=button-demo&preset=" + basic)
+  await expect(page.locator("#preview")).toHaveAttribute("data-ready", "button-demo")
+  const controls = (await Promise.all(scripts)).join("")
+  expect(controls).toContain("PanelLeftIcon")
+  expect(controls).not.toContain("ArchiveIcon")
+  for (const iconLibrary of ["lucide", "tabler", "hugeicons", "phosphor", "remixicon"] as const) {
+    const preset = encodePreset({ ...resolvePreset("nova"), iconLibrary })
+    await page.goto("/preview/index.html?item=example-icons-demo&preset=" + preset)
+    await expect(page.locator("svg[data-icon-library=" + iconLibrary + "]")).toHaveCount(6)
+    await expect(page.getByRole("img", { name: "Folder" })).toBeVisible()
+    await expect(page.getByRole("img", { name: "Dark" })).toBeVisible()
+    if (iconLibrary === "lucide") expect((await Promise.all(scripts)).join("")).toContain("ArchiveIcon")
+  }
+})
