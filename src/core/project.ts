@@ -109,8 +109,8 @@ export async function runPackageManagerInstall(
   return runPackageManager(pm, projectRoot, buildInstallArgs(pm, dependencies, dev), silent, 'installation')
 }
 
-export async function installProject(pm: PackageManager, root: string, silent = false) {
-  const args = pm === 'pnpm' ? ['install', '--ignore-workspace'] : ['install']
+export async function installProject(pm: PackageManager, root: string, silent = false, workspace = false) {
+  const args = pm === 'pnpm' && !workspace ? ['install', '--ignore-workspace'] : ['install']
   return runPackageManager(pm, root, args, silent, 'installation')
 }
 

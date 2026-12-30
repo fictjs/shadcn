@@ -96,6 +96,8 @@ export async function main(argv: string[]): Promise<void> {
     .argument('[components...]', 'Optional registry items to install'))
     .addOption(new Option('-t, --template <template>', 'New project starter').choices(['kit', 'vite', 'start']))
     .option('-n, --name <name>', 'New project directory under --cwd')
+    .option('--monorepo', 'Create an app and a shared UI workspace')
+    .option('--no-monorepo', 'Create a single app (the default)')
     .option('-d, --defaults', 'Start with the Nova preset unless another preset is specified')
     .addOption(new Option('-b, --base <name>', 'Fict component primitives').choices(['radix']))
     .option('--reinstall', 'Restore components recorded in the lockfile without replacing local edits')
@@ -111,6 +113,7 @@ export async function main(argv: string[]): Promise<void> {
         ...(components.length ? { components } : {}),
         ...(options.name !== undefined && { name: options.name }),
         ...(options.template && { template: options.template }),
+        ...(options.monorepo ? { monorepo: true } : {}),
         ...(options.defaults ? { preset: 'nova' } : {}),
         ...(options.reinstall ? { reinstall: true } : {}),
         ...(options.silent ? { silent: true } : {}),

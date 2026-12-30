@@ -28,7 +28,7 @@ import { planInstallation } from './plan'
 import type { FictcnConfig, InitOptions } from '../core/types'
 
 export async function runInit(options: InitOptions = {}): Promise<void> {
-  if (options.template !== undefined || options.name !== undefined) {
+  if (options.template !== undefined || options.name !== undefined || options.monorepo) {
     const { createProject } = await import('./create')
     return createProject(options, initialize)
   }

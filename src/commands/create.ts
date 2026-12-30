@@ -3,6 +3,9 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import cli from '../../package.json'
 import { loadConfig } from '../core/config'
+import { DEFAULT_CONFIG, DEV_DEPENDENCIES } from '../core/constants'
+import { configureDesign } from '../../packages/styles/src/design'
+import { createPostcssConfig } from '../core/templates'
 import { getBuiltinTheme, listBuiltinBlockNames } from '../registry'
 import { listBuiltinExampleNames } from '../registry/examples'
 import { createTemplateContext } from '../registry/context'
@@ -10,12 +13,12 @@ import { getBlocksDir, getExamplesDir } from '../core/layout'
 import { assertPackageSpec } from '../core/dependency'
 import { readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile, writeJsonFile } from '../core/io'
 import { isProjectName, isProjectTemplate } from '../core/starter'
-import { detectPackageManager, installProject } from '../core/project'
+import { detectPackageManager, installProject, type PackageManager } from '../core/project'
 import type { FictcnConfig, InitOptions } from '../core/types'
 
 type Dependencies = { dependencies: string[]; devDependencies: string[] }
 type Initialize = (options: InitOptions) => Promise<Dependencies>
-type Manifest = { dependencies: Record<string, string>; devDependencies: Record<string, string> }
+type Manifest = { name: string; dependencies: Record<string, string>; devDependencies: Record<string, string> }
 const versions: Record<string, string> = { ...cli.dependencies, ...cli.devDependencies }
 
 function include(target: Record<string, string>, specs: string[]) {
@@ -98,6 +101,60 @@ async function kitProject(root: string, minimal: boolean) {
   prettier,`))
 }
 
+const workspaceAlias = '@workspace/ui'
+
+async function workspace(
+  root: string, app: string, library: string, name: string, pm: PackageManager, options: InitOptions,
+) {
+  const run = (script: string) => 'cd apps/web && ' + pm + ' run ' + script
+  await writeJsonFile(path.join(root, 'package.json'), {
+    name: name.toLowerCase(), private: true, workspaces: ['apps/*', 'packages/*'],
+    fictcn: { ui: 'packages/ui' },
+    scripts: {
+      dev: run('dev'), build: run('build'), preview: run('preview'),
+      typecheck: 'cd packages/ui && ' + pm + ' run typecheck && cd ../../apps/web && ' + pm + ' run typecheck',
+      ...(options.template === 'kit' && { lint: run('lint'), test: run('test') }),
+    },
+  })
+  await upsertTextFile(root, 'pnpm-workspace.yaml', "packages:\n  - 'apps/*'\n  - 'packages/*'\n")
+  await upsertTextFile(root, '.gitignore', 'node_modules\ndist\n.vite\n.fict\n.DS_Store\n')
+  const dependencies = {}
+  const devDependencies = {}
+  include(dependencies, ['fict', '@fictjs/runtime'])
+  include(devDependencies, ['typescript', '@types/node'])
+  await writeJsonFile(path.join(library, 'package.json'), {
+    name: workspaceAlias, private: true, version: '0.0.0', type: 'module',
+    exports: { './styles.css': './src/styles/globals.css', './*': './src/*' },
+    scripts: { typecheck: 'tsc --noEmit' }, dependencies, devDependencies,
+  })
+  await writeJsonFile(path.join(library, 'tsconfig.json'), {
+    compilerOptions: {
+      target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', strict: true,
+      jsx: 'preserve', jsxImportSource: 'fict', skipLibCheck: true, types: ['node'],
+    },
+    include: ['src', 'tailwind.config.ts'],
+  })
+  await writeJsonFile(path.join(library, 'fictcn.json'), {
+    ...DEFAULT_CONFIG, aliases: { base: workspaceAlias }, ...configureDesign(DEFAULT_CONFIG, options),
+  })
+
+  const pkg = await readJsonFile<Manifest>(path.join(app, 'package.json'))
+  pkg.name = '@workspace/web'
+  pkg.dependencies[workspaceAlias] = pm === 'pnpm' || pm === 'bun' ? 'workspace:*' : '*'
+  include(pkg.devDependencies, DEV_DEPENDENCIES)
+  await writeJsonFile(path.join(app, 'package.json'), pkg)
+  const ts = await readJsonFile<{ compilerOptions: { paths?: Record<string, string[]> } }>(path.join(app, 'tsconfig.json'))
+  ts.compilerOptions.paths = { ...ts.compilerOptions.paths, [workspaceAlias + '/*']: ['../../packages/ui/src/*'] }
+  await writeJsonFile(path.join(app, 'tsconfig.json'), ts)
+  await upsertTextFile(app, 'postcss.config.mjs', createPostcssConfig('esm'))
+  const vite = !options.template || options.template === 'vite'
+  const entry = vite ? 'src/main.tsx' : 'src/entry-client.ts'
+  const source = await readTextIfExists(path.join(app, entry))
+  if (!source) throw new Error('Missing starter entry ' + entry)
+  const css = "import '@workspace/ui/styles.css'"
+  await upsertTextFile(app, entry, vite ? source.replace("import './styles/globals.css'", css) : css + '\n' + source)
+}
+
 function welcome(alias: string, file: string) {
   return `import { $state } from 'fict'
 import { Button } from '${alias}/components/ui/button'
@@ -169,38 +226,41 @@ export async function createProject(options: InitOptions, initialize: Initialize
   const root = path.join(stage, name)
   try {
     const vite = template === 'vite'
-    const alias = vite ? '@' : '~'
-    if (vite) await viteProject(root, name.toLowerCase())
-    else await kitProject(root, template === 'start')
+    const pm = await detectPackageManager(parent)
+    const app = options.monorepo ? path.join(root, 'apps/web') : root
+    const library = options.monorepo ? path.join(root, 'packages/ui') : root
+    const alias = options.monorepo ? workspaceAlias : vite ? '@' : '~'
+    if (vite) await viteProject(app, name.toLowerCase())
+    else await kitProject(app, template === 'start')
+    if (options.monorepo) await workspace(root, app, library, name, pm, options)
     const page = vite ? 'src/App.tsx' : 'src/routes/index.tsx'
     const selection = selectedPage(options.components ?? [])
     const items = [...new Set([...(selection ? [] : ['button']), ...(options.components ?? [])])]
     const deps = await initialize({
-      ...options, cwd: root, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
+      ...options, cwd: library, components: items, silent: true, skipInstall: true, force: false, dryRun: false,
     })
-    const config = await loadConfig(root)
+    const config = await loadConfig(library)
     if (config.aliases.base !== alias) throw new Error('Unexpected project alias in starter template.')
-    await upsertTextFile(root, page, selection ? await preview(root, config, selection) : welcome(alias, page))
+    await upsertTextFile(app, page, selection ? await preview(library, config, selection) : welcome(alias, page))
     const theme = items.map(item => item.replace(/^@(?:fict|shadcn)\//, '')).reverse().find(item => getBuiltinTheme(item))
-    const html = await readTextIfExists(path.join(root, 'index.html'))
+    const html = await readTextIfExists(path.join(app, 'index.html'))
     if (!html) throw new Error('Missing starter HTML.')
     const attributes = [theme && 'class="' + theme + '"', config.design?.rtl && 'dir="rtl"'].filter(Boolean)
     const document = html.replace(/<title>[^<]*<\/title>/, '<title>' + name + '</title>')
-    await upsertTextFile(root, 'index.html', attributes.length
+    await upsertTextFile(app, 'index.html', attributes.length
       ? document.replace('<html ', '<html ' + attributes.join(' ') + ' ')
       : document)
-    const manifest = await readJsonFile<Manifest>(path.join(root, 'package.json'))
+    const manifest = await readJsonFile<Manifest>(path.join(library, 'package.json'))
     include(manifest.dependencies, deps.dependencies)
     include(manifest.devDependencies, deps.devDependencies)
-    await writeJsonFile(path.join(root, 'package.json'), manifest)
-    const pm = await detectPackageManager(parent)
+    await writeJsonFile(path.join(library, 'package.json'), manifest)
     if (!options.dryRun) {
-      if (!options.skipInstall) await installProject(pm, root, options.silent)
+      if (!options.skipInstall) await installProject(pm, root, options.silent, options.monorepo)
       await checkTarget(target)
       await rename(root, target)
     }
     if (!options.silent) {
-      console.log((options.dryRun ? 'Would create ' : 'Created ') + template + ' project in ' + target)
+      console.log((options.dryRun ? 'Would create ' : 'Created ') + template + (options.monorepo ? ' workspace in ' : ' project in ') + target)
       console.log('  cd ' + name)
       if (options.skipInstall) console.log('  ' + pm + ' install')
       console.log('  ' + pm + ' run dev')
