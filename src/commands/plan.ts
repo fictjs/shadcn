@@ -46,16 +46,16 @@ export async function planInstallation(options: AddOptions, mode: InstallMode = 
       if (!Object.hasOwn(registry.blocks, name)) throw new Error(`Unknown registry block: ${name}`)
     }
   }
-  const targets: TargetEntry[] = mode === 'themes'
-    ? [...new Set(names)].map(name => {
-      const entry = registry.themes[name]
-      if (!entry) {
+  if (mode === 'themes') {
+    for (const name of names) {
+      if (!registry.themes[name]) {
         const available = Object.keys(registry.themes).sort((a, b) => a.localeCompare(b))
         throw new Error(`Unknown theme: ${name}. Available themes: ${available.join(', ')}`)
       }
-      return { kind: 'theme', entry }
-    })
-    : resolveTargetEntries(lock, names, registry)
+    }
+  }
+  const targets = resolveTargetEntries(lock, names, registry,
+    mode === 'themes' ? 'theme' : mode === 'blocks' ? 'block' : undefined)
 
   const seen = new Map<string, PlannedFile>()
   const groups: (TargetEntry & { files: PlannedFile[]; conflicts: string[] })[] = []

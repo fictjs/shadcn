@@ -98,3 +98,31 @@ it('prefers local replacements to builtins in an extended registry', async () =>
   expect(items.map(item => item.name)).toEqual(['button', 'badge'])
   expect(items[0].files[0].content).toContain('export const local = true')
 })
+
+it('resolves dependency-only bundles across item types, including new block and theme dependencies', async () => {
+  await put('package.json', '{}')
+  const registry = pathToFileURL(path.join(cwd, 'public/r')).href
+  await put('fictcn.json', { registry })
+  const kit = { name: 'kit', type: 'registry:item', registryDependencies: ['checkout', 'brand'] }
+  const checkout = {
+    name: 'checkout', type: 'registry:block', registryDependencies: ['button'],
+    files: [{ path: 'checkout.tsx', type: 'registry:component', content: 'export const checkout = true' }],
+  }
+  const theme = {
+    name: 'brand', type: 'registry:theme',
+    files: [{ path: 'brand.css', type: 'registry:style', content: '.brand { color: teal; }' }],
+  }
+  const items = [kit, checkout, theme]
+  await put('registry.json', { ...root, items })
+  await buildRegistry({ cwd })
+  const view = await runView({ cwd, items: ['kit'], dependencies: true })
+  expect(view.map(item => item.name)).toEqual(['button', 'checkout', 'brand', 'kit'])
+  expect(view.at(-1)).toMatchObject({ files: [], type: 'registry:item' })
+  await runAdd({ cwd, components: ['kit'], skipInstall: true })
+  expect(await read('src/styles/globals.css')).toContain('@import "./themes/brand.css";')
+  expect((await runDiff({ cwd })).changed).toEqual([])
+  const lock = JSON.parse(await read('fictcn.lock.json'))
+  expect(lock.components.kit.files).toEqual({})
+  expect(lock.blocks.checkout).toBeDefined()
+  expect(lock.themes.brand).toBeDefined()
+})

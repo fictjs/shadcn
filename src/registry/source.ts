@@ -62,7 +62,9 @@ const remoteRegistryFileCache = new Map<
   }
 >()
 
+const catalogOnly = Symbol('catalog-only')
 interface RemoteRegistryEntry {
+  [catalogOnly]?: true
   name?: unknown
   description?: unknown
   type?: unknown
@@ -141,7 +143,7 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     entries = await fetchRemoteRegistryEntries(source, { ...options, names: plain })
     if (options.requireFiles) {
       for (const item of entries) {
-        if (item.files.length) qualified.push(...item.registryDependencies.filter(name => name.startsWith('@')))
+        if (item.files.length || item.bundle) qualified.push(...item.registryDependencies.filter(name => name.startsWith('@')))
       }
     }
   }
@@ -160,14 +162,6 @@ export async function loadRegistryDataset(options: RegistryDatasetOptions): Prom
     blocks: toRegistryMap(entries.filter(entry => entry.type === 'block')),
     themes: toRegistryMap(entries.filter(entry => entry.type === 'theme')),
   }
-}
-
-export function resolveComponentGraph(dataset: RegistryDataset, componentNames: string[]): RegistryEntry[] {
-  return resolveGraph(dataset.components, componentNames, 'component', () => true)
-}
-
-export function resolveBlockGraph(dataset: RegistryDataset, blockNames: string[]): RegistryEntry[] {
-  return resolveGraph(dataset.blocks, blockNames, 'block', dependency => Boolean(dataset.blocks[dependency]))
 }
 
 export function resolveEntryKinds(dataset: RegistryDataset, name: string): RegistryCatalogKind[] {
@@ -196,49 +190,6 @@ function moduleSubtype(file = '') {
 async function registryConfig(options: RegistrySourceOptions): Promise<FictcnConfig> {
   const root = await findProjectRoot(options.cwd ?? process.cwd()).catch(() => null)
   return root ? loadConfig(root) : DEFAULT_CONFIG
-}
-
-function resolveGraph(
-  registry: Record<string, RegistryEntry>,
-  names: string[],
-  kindLabel: 'component' | 'block',
-  shouldFollowDependency: (dependency: string) => boolean,
-): RegistryEntry[] {
-  const resolved: RegistryEntry[] = []
-  const visiting = new Set<string>()
-  const visited = new Set<string>()
-
-  for (const name of names) {
-    visit(name)
-  }
-
-  return resolved
-
-  function visit(name: string): void {
-    if (visited.has(name)) {
-      return
-    }
-    if (visiting.has(name)) {
-      throw new Error(`Circular registry ${kindLabel} dependency detected: ${name}`)
-    }
-
-    const entry = registry[name]
-    if (!entry) {
-      throw new Error(`Unknown registry ${kindLabel}: ${name}`)
-    }
-
-    visiting.add(name)
-    for (const dependency of entry.registryDependencies) {
-      if (!shouldFollowDependency(dependency)) {
-        continue
-      }
-      visit(dependency)
-    }
-    visiting.delete(name)
-
-    visited.add(name)
-    resolved.push(entry)
-  }
 }
 
 async function fetchRemoteRegistryEntries(source: string, options: RegistryDatasetOptions): Promise<RegistryEntry[]> {
@@ -382,10 +333,16 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
     // Standard build catalogs describe author-side file paths. Only item
     // manifests contain distributable contents and install destinations.
     return items.map(entry => Array.isArray(entry?.files) && entry.files.some(file => file?.content === undefined)
-      ? { ...entry, files: undefined } : entry)
+      ? { ...entry, files: undefined, [catalogOnly]: true } : entry)
   }
 
   throw new Error('Remote registry payload must provide an "entries" or "items" array.')
+}
+
+function isBundle(entry: RemoteRegistryEntry) {
+  return entry.type === 'registry:item' && mergeStringArrays(
+    entry.registryDependencies, entry.dependencies, entry.devDependencies,
+  ).length > 0
 }
 
 // A public index can contain just { name, type, description }. Fetch sibling
@@ -427,7 +384,7 @@ async function loadRemoteItems(
     const items = await mapWithConcurrency(batch, REMOTE_REGISTRY_FETCH_CONCURRENCY, async entry => {
       const name = normalizeString(entry.name)!
       let item = entry
-      if (entry.files === undefined) {
+      if (entry.files === undefined && (entry[catalogOnly] || !isBundle(entry))) {
         if (!isRegistryItemName(name)) {
           throw new Error(`Invalid registry item name "${name}".`)
         }
@@ -482,7 +439,7 @@ async function normalizeRemoteEntry(
   }
 
   const files = await normalizeRemoteFiles(entry.files, type, options)
-  if (options.requireFiles && files.length === 0) {
+  if (options.requireFiles && files.length === 0 && !isBundle(entry)) {
     return null
   }
 
@@ -504,6 +461,7 @@ async function normalizeRemoteEntry(
   return {
     name,
     type,
+    ...(entry.type === 'registry:item' ? { bundle: true as const } : {}),
     ...(entry.type === 'registry:example' ? { example: true as const } : {}),
     subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
       : entry.type === 'registry:lib' || entry.type === 'lib' || entry.subtype === 'lib' ? 'lib' : undefined,

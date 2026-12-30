@@ -1,11 +1,5 @@
 import type { FictcnLock } from '../core/types'
-import {
-  resolveBlockGraph,
-  resolveComponentGraph,
-  resolveEntryKinds,
-  type RegistryCatalogKind,
-  type RegistryDataset,
-} from './source'
+import { resolveEntryKinds, type RegistryCatalogKind, type RegistryDataset } from './source'
 import type { RegistryEntry } from './types'
 
 export interface TargetEntry {
@@ -13,39 +7,46 @@ export interface TargetEntry {
   entry: RegistryEntry
 }
 
-export function blockComponentNames(registry: RegistryDataset, blocks: RegistryEntry[]): string[] {
-  const names = blocks.flatMap(block => block.registryDependencies).filter(name => registry.components[name])
-  return [...new Set(names)].sort((a, b) => a.localeCompare(b))
-}
-
-// Diff must preview the same files as update, including dependencies added since installation.
+// Include the full graph in the same order for add, view, diff and update.
+// Kits can combine components, pages, themes and even other bundles.
 export function resolveTargetEntries(
   lock: FictcnLock,
   names: string[] | undefined,
   registry: RegistryDataset,
+  only?: RegistryCatalogKind,
 ): TargetEntry[] {
-  const selected: Record<RegistryCatalogKind, string[]> = { component: [], block: [], theme: [] }
-  if (names?.length) {
-    for (const name of new Set(names)) {
-      const kinds = resolveEntryKinds(registry, name)
-      if (!kinds.length) throw new Error(`Unknown registry entry: ${name}`)
-      for (const kind of kinds) selected[kind].push(name)
-    }
-  } else {
-    selected.component = Object.keys(lock.components).sort((a, b) => a.localeCompare(b))
-    selected.block = Object.keys(lock.blocks).sort((a, b) => a.localeCompare(b))
-    selected.theme = Object.keys(lock.themes).sort((a, b) => a.localeCompare(b))
+  const result: TargetEntry[] = []
+  const visited = new Set<string>()
+  const visiting = new Set<string>()
+
+  function visit(name: string, kind: RegistryCatalogKind) {
+    const key = kind + ':' + name
+    if (visited.has(key)) return
+    if (visiting.has(key)) throw new Error(`Circular registry ${kind} dependency detected: ${name}`)
+    const entry = registry[`${kind}s`][name]
+    if (!entry) throw new Error(`Unknown registry ${kind}: ${name}`)
+    visiting.add(key)
+    for (const dependency of entry.registryDependencies) visitByName(dependency)
+    visiting.delete(key)
+    visited.add(key)
+    result.push({ kind, entry })
   }
 
-  const blocks = resolveBlockGraph(registry, selected.block)
-  const components = resolveComponentGraph(registry, [...selected.component, ...blockComponentNames(registry, blocks)])
-  const targets: TargetEntry[] = []
-  for (const entry of components) targets.push({ kind: 'component', entry })
-  for (const entry of blocks) targets.push({ kind: 'block', entry })
-  for (const name of selected.theme) {
-    const entry = registry.themes[name]
-    if (!entry) throw new Error(`Unknown registry theme: ${name}`)
-    targets.push({ kind: 'theme', entry })
+  function visitByName(name: string) {
+    const kinds = resolveEntryKinds(registry, name)
+    if (!kinds.length) throw new Error(`Unknown registry entry: ${name}`)
+    for (const kind of kinds) visit(name, kind)
   }
-  return targets
+
+  if (names?.length) {
+    for (const name of names) {
+      if (only) visit(name, only)
+      else visitByName(name)
+    }
+  } else {
+    for (const kind of ['component', 'block', 'theme'] as const) {
+      for (const name of Object.keys(lock[`${kind}s`]).sort((a, b) => a.localeCompare(b))) visit(name, kind)
+    }
+  }
+  return result
 }

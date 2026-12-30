@@ -22,6 +22,7 @@ export interface RegistryEntry {
   name: string
   version: string
   type: RegistryEntryType
+  bundle?: true
   example?: true
   subtype?: 'hook' | 'lib'
   description: string

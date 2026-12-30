@@ -22,11 +22,11 @@ export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfi
       ...(type === 'registry:page' ? { target: file.relativePath } : {}),
     }
   })
-  if (!files.length) throw new Error(`No files for ${entry.name}`)
+  if (!files.length && !entry.bundle) throw new Error(`No files for ${entry.name}`)
   return {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: entry.name,
-    type: entry.example ? 'registry:example'
+    type: entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
       : entry.type === 'block' ? 'registry:block'
         : entry.type === 'theme' ? 'registry:style' : files[0].type,
     description: entry.description,
