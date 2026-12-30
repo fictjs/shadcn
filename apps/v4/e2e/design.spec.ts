@@ -56,7 +56,7 @@ test("Create design links restore the same controls, command and stateful previe
   await expect(page.getByRole("status", { name: "Preset code" })).toHaveText(expected)
   await expect(picker).toHaveValue("custom")
   const command = page.locator(".create-command-code code")
-  const cli = "pnpm dlx @fictjs/shadcn@latest"
+  const cli = "fictcn"
   const result = `${cli} init --preset ${expected} --rtl --pointer\n${cli} add input-demo`
   await expect(command).toHaveText(result)
   expect(new URL(page.url()).searchParams.get("preset")).toBe(expected)
@@ -207,7 +207,7 @@ test("Create preview links resolve item kinds and keep the design across all lay
   await expect(preview).toHaveAttribute("data-ready", "button")
   await page.goto("/create?preset=vega&item=select-demo")
   await expect(preview).toHaveAttribute("data-ready", "select-demo")
-  await expect(page.locator(".create-command-code code")).toContainText("latest add select-demo")
+  await expect(page.locator(".create-command-code code")).toContainText("fictcn add select-demo")
 })
 
 test("Create shortcuts work inside the selected demo without intercepting typing", async ({ page }) => {
@@ -265,7 +265,7 @@ test("Create starter command carries the complete design on narrow screens", asy
   await page.goto("/create?preset=mira&rtl=true&pointer=true&item=button&project=my-kit&template=kit")
   const code = page.locator(".create-command-code code")
   await expect(code).toHaveText([
-    `pnpm dlx @fictjs/shadcn@latest init --template kit --name my-kit --preset ${encodePreset(resolvePreset("mira"))} --rtl --pointer button`,
+    `fictcn init --template kit --name my-kit --preset ${encodePreset(resolvePreset("mira"))} --rtl --pointer button`,
     "cd my-kit",
     "pnpm dev",
   ].join("\n"))

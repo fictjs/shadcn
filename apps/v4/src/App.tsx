@@ -1008,8 +1008,8 @@ function CreatePage() {
                   <span class="copy-icon-idle">Copy Command</span>
                   <span class="copy-icon-done">Copied</span>
                 </button>
-                <a class="button button-ghost" href={withSiteBasePath("/docs/installation")}>
-                  View Docs
+                <a class="button button-ghost" href={withSiteBasePath("/docs/installation#use-the-source-cli")}>
+                  Set up fictcn
                 </a>
               </div>
             </div>
@@ -6547,7 +6547,7 @@ function ComponentsPage(props: { components: string[] }) {
         <p class="eyebrow">Components</p>
         <h1>Browse Components</h1>
         <p class="lead">
-          A set of beautifully designed components that you can copy and paste into your apps.
+          <a href={withSiteBasePath("/docs/installation#use-the-source-cli")}>Set up fictcn</a> to add the component source to your app.
         </p>
       </div>
 
@@ -6567,7 +6567,7 @@ function ComponentsPage(props: { components: string[] }) {
           <li key={component}>
             <div class="card pill-item">
               <p class="pill-name">{component}</p>
-              <pre class="inline-code">npx @fictjs/shadcn@latest add {component}</pre>
+              <pre class="inline-code">fictcn add {component}</pre>
             </div>
           </li>
         ))}
@@ -6836,7 +6836,7 @@ function ChartsPage(props: { route: ResolvedRoute; activeThemeName: string; onTh
                   type="button"
                   class="chart-display-copy"
                   aria-label={`Copy install command for ${chart.id}`}
-                  title={`npx @fictjs/shadcn@latest blocks add ${chart.id}`}
+                  title={`fictcn blocks add ${chart.id}`}
                   data-chart-id={chart.id}
                   data-copy-install
                 >
@@ -6996,7 +6996,7 @@ function BlocksPage(props: { route: ResolvedRoute }) {
                   type="button"
                   class="button button-outline block-display-button"
                   aria-label={`Copy install command for ${block.name}`}
-                  title={`npx @fictjs/shadcn@latest blocks add ${block.name}`}
+                  title={`fictcn blocks add ${block.name}`}
                   data-block-name={block.name}
                   data-copy-install
                 >

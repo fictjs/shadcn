@@ -5503,7 +5503,7 @@ test.describe("Fict shadcn website", () => {
       await page.goto(route)
       await waitForClientReady(page)
       const control = page.getByRole("button", { name: `Copy install command for ${name}`, exact: true })
-      const command = `npx @fictjs/shadcn@latest blocks add ${name}`
+      const command = `fictcn blocks add ${name}`
       await expect(control).toHaveAttribute("title", command)
       await control.click()
       await expect(control).toHaveAttribute("data-copied", "true")
@@ -7229,7 +7229,7 @@ test.describe("Fict shadcn website", () => {
     await expect(table.locator("html")).toHaveClass(/theme-v4-violet/)
     await expect(table.getByRole("cell")).toHaveText(["Lin", "Viewer"])
     await expect(page.locator(".create-command-code code")).toContainText("theme apply theme-v4-violet")
-    await expect(page.locator(".create-command-code code")).toContainText("latest add use-table-demo")
+    await expect(page.locator(".create-command-code code")).toContainText("fictcn add use-table-demo")
   })
 
   test("Create shares restorable selections and ignores invalid query values", async ({ page }) => {
@@ -7237,7 +7237,7 @@ test.describe("Fict shadcn website", () => {
     await page.goto("/create?item=__proto__&kind=constructor&theme=--bad&template=fake&ref=docs")
     await waitForClientReady(page)
     await expect(page).toHaveURL(/\/create\?ref=docs$/)
-    await expect(page.locator(".create-command-code code")).toContainText("latest add button")
+    await expect(page.locator(".create-command-code code")).toContainText("fictcn add button")
     await page.locator('[data-kind="block"].create-kind-pill').click()
     await page.locator('[data-item-id="tables/users-table"]').click()
     await page.locator('[data-value="theme-v4-mist"]').click()
@@ -7275,7 +7275,7 @@ test.describe("Fict shadcn website", () => {
     await expect(code).toBeEmpty()
     await name.fill("mail-ui")
     await template.selectOption("kit")
-    const command = "pnpm dlx @fictjs/shadcn@latest init --template kit --name mail-ui --font inter theme-default input-demo\ncd mail-ui\npnpm dev"
+    const command = "fictcn init --template kit --name mail-ui --font inter theme-default input-demo\ncd mail-ui\npnpm dev"
     await expect(code).toHaveText(command)
     await expect(field).toHaveValue("sample")
     await copy.click()
@@ -7299,7 +7299,7 @@ test.describe("Fict shadcn website", () => {
     await expect(template).toHaveValue("start")
     await expect(code).toContainText("init --template start")
     await page.getByRole("button", { name: "Current project" }).click()
-    await expect(code).toContainText("latest add input-demo")
+    await expect(code).toContainText("fictcn add input-demo")
     await expect(page).not.toHaveURL(/project=|monorepo=/)
     await page.locator("[data-create-reset]").click()
     await expect(page).toHaveURL(/\/create\?ref=docs$/)
@@ -7311,12 +7311,13 @@ test.describe("Fict shadcn website", () => {
     await waitForClientReady(page)
     const code = page.locator(".create-command-code code")
     const copy = page.locator("[data-create-copy]")
-    const cli = "pnpm dlx @fictjs/shadcn@latest"
+    const cli = "fictcn"
     const initial = [`${cli} init --font inter`, `${cli} theme apply theme-default`, `${cli} add button`].join("\n")
 
     await expect(page.getByRole("heading", { name: "Customize everything." })).toBeVisible()
     await expect(page.getByLabel("Search items")).toBeVisible()
     await expect(code).toHaveText(initial)
+    await expect(page.getByRole("link", { name: "Set up fictcn" })).toHaveAttribute("href", "/docs/installation#use-the-source-cli")
     await copy.click()
     await expect.poll(clipboard).toEqual([initial])
 

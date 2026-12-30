@@ -207,7 +207,7 @@ export function buildCreateInstallCommand(
   item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign,
   project?: CreateFormat & { name: string; template: string; monorepo?: boolean },
 ): string {
-  const cli = "pnpm dlx @fictjs/shadcn@latest"
+  const cli = "fictcn"
   const install = itemCommand(item)
   const flags = [design?.rtl && "--rtl", design?.pointer && "--pointer"].filter(Boolean)
   if (project) {
