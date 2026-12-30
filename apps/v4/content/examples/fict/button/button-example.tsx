@@ -264,82 +264,82 @@ function ButtonIconOnly() {
   return (
     <Example title="Icon Only">
       <div class="flex flex-wrap items-center gap-2">
-        <Button size="icon-xs">
+        <Button size="icon-xs" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-xs" variant="secondary">
+        <Button size="icon-xs" variant="secondary" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-xs" variant="outline">
+        <Button size="icon-xs" variant="outline" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-xs" variant="ghost">
+        <Button size="icon-xs" variant="ghost" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-xs" variant="destructive">
+        <Button size="icon-xs" variant="destructive" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-xs" variant="link">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <Button size="icon-sm">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-        <Button size="icon-sm" variant="secondary">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-        <Button size="icon-sm" variant="outline">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-        <Button size="icon-sm" variant="ghost">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-        <Button size="icon-sm" variant="destructive">
-          <Icon icon={ArrowRightIcon} />
-        </Button>
-        <Button size="icon-sm" variant="link">
+        <Button size="icon-xs" variant="link" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <Button size="icon">
+        <Button size="icon-sm" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon" variant="secondary">
+        <Button size="icon-sm" variant="secondary" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon" variant="outline">
+        <Button size="icon-sm" variant="outline" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon" variant="ghost">
+        <Button size="icon-sm" variant="ghost" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon" variant="destructive">
+        <Button size="icon-sm" variant="destructive" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon" variant="link">
+        <Button size="icon-sm" variant="link" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <Button size="icon-lg">
+        <Button size="icon" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-lg" variant="secondary">
+        <Button size="icon" variant="secondary" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-lg" variant="outline">
+        <Button size="icon" variant="outline" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-lg" variant="ghost">
+        <Button size="icon" variant="ghost" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-lg" variant="destructive">
+        <Button size="icon" variant="destructive" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
-        <Button size="icon-lg" variant="link">
+        <Button size="icon" variant="link" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button size="icon-lg" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+        <Button size="icon-lg" variant="secondary" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+        <Button size="icon-lg" variant="outline" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+        <Button size="icon-lg" variant="ghost" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+        <Button size="icon-lg" variant="destructive" aria-label="Next">
+          <Icon icon={ArrowRightIcon} />
+        </Button>
+        <Button size="icon-lg" variant="link" aria-label="Next">
           <Icon icon={ArrowRightIcon} />
         </Button>
       </div>
@@ -359,7 +359,7 @@ function ButtonExamples() {
         </div>
         <div class="flex items-center gap-2">
           <Button variant="destructive">Delete</Button>
-          <Button size="icon">
+          <Button size="icon" aria-label="Next">
             <Icon icon={ArrowRightIcon} data-icon="inline-end" />
           </Button>
         </div>

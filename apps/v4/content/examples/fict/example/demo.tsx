@@ -245,7 +245,7 @@ export default function Demo() {
                   <Button variant="outline">Button Group</Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="outline" size="icon">
+                      <Button variant="outline" size="icon" aria-label="More actions">
                         <Icon icon={ChevronUpIcon} />
                       </Button>
                     </DropdownMenuTrigger>
