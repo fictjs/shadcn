@@ -14,6 +14,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
+import { ArrowLeftIcon, ArrowRightIcon, RotateCwIcon } from '@/lib/example-icons'
 
 const translations = {
   ar: {
@@ -95,15 +96,15 @@ export default function ContextMenuRtlExample() {
             <ContextMenuSubTrigger>{t.navigation}</ContextMenuSubTrigger>
             <ContextMenuSubContent dir={t.dir}>
               <ContextMenuItem>
-                {t.back}
+                <ArrowLeftIcon class="rtl:rotate-180" />{t.back}
                 <ContextMenuShortcut>⌘[</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem disabled>
-                {t.forward}
+                <ArrowRightIcon class="rtl:rotate-180" />{t.forward}
                 <ContextMenuShortcut>⌘]</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem>
-                {t.reload}
+                <RotateCwIcon />{t.reload}
                 <ContextMenuShortcut>⌘R</ContextMenuShortcut>
               </ContextMenuItem>
             </ContextMenuSubContent>
