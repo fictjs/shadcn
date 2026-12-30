@@ -670,7 +670,7 @@ function LinkActivity({ href, title }: { href: string; title: string }) {
         </TraceIcon>
         <TraceTitle>
           {title}
-          <span class="sr-only"> (opens in a new tab)</span>
+          <span class="sr-only start-0 top-0"> (opens in a new tab)</span>
         </TraceTitle>
         <TraceIcon>
           <ArrowUpRightGlyph />
@@ -1171,7 +1171,7 @@ function TraceSources() {
                   </TraceIcon>
                   <TraceTitle>
                     {source.title}
-                    <span class="sr-only"> (opens in a new tab)</span>
+                    <span class="sr-only start-0 top-0"> (opens in a new tab)</span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightGlyph />
