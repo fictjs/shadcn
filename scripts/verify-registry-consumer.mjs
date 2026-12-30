@@ -39,6 +39,8 @@ function checkPackageTypes() {
     const view = cli.getBuiltinExample(previews[0])
     import parts = require('@fictjs/shadcn-message-parts')
     const part: number = parts.createMessageParts({ parts: [{ value: 1 }] }).all[0].part.value
+    import utils = require('@fictjs/shadcn/utils')
+    const styleMap: utils.StyleMap = utils.createStyleMap('.cn-card { @apply flex; }')
     import templates = require('@fictjs/shadcn/icons')
     const tabler: templates.IconLibrary = templates.iconLibraries.tabler
     import presets = require('@fictjs/shadcn/preset')
@@ -86,6 +88,8 @@ function checkPackageTypes() {
   `)
   write('import.mts', `import { listBuiltinBlockNames } from '@fictjs/shadcn'
     const blocks: string[] = listBuiltinBlockNames()
+    import { transformStyle, createStyleMap } from '@fictjs/shadcn/utils'
+    const styled: string = transformStyle('<div class="cn-box"/>', { styleMap: createStyleMap('.cn-box { @apply grid; }') })
     import { iconLibraries, getIconModuleSpecifier } from '@fictjs/shadcn/icons'
     import type { IconLibraryName } from '@fictjs/shadcn-icons/templates'
     const libraryName: IconLibraryName = 'lucide'
@@ -162,6 +166,10 @@ function checkPackageTypes() {
 
 async function prepareConsumer() {
   write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
+  for (const utils of [require('@fictjs/shadcn/utils'), await import('@fictjs/shadcn/utils')]) {
+    const styleMap = utils.createStyleMap('.wrapper .cn-card { @apply flex; }')
+    assert.equal(utils.transformStyle('<div class="cn-card" />', { styleMap }), '<div class="flex" />')
+  }
   const icons = await import('@fictjs/shadcn/icons')
   assert.deepEqual(icons.iconLibraries, require('@fictjs/shadcn-icons/templates').iconLibraries)
   for (const { name: library, import: template } of Object.values(icons.iconLibraries)) {

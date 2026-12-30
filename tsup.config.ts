@@ -11,6 +11,7 @@ export default defineConfig([
       schema: 'packages/registry/src/schema.ts',
       preset: 'packages/styles/src/preset.ts',
       icons: 'packages/icons/src/templates.ts',
+      utils: 'src/utils.ts',
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {

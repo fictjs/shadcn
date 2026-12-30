@@ -20,6 +20,9 @@ importers:
       '@modelcontextprotocol/server':
         specifier: 2.4.0
         version: 2.4.0
+      cn:
+        specifier: 0.5.2
+        version: 0.5.2
       commander:
         specifier: ^14.0.3
         version: 14.0.3
@@ -41,6 +44,9 @@ importers:
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
+      postcss-selector-parser:
+        specifier: ^7.1.8
+        version: 7.2.1
       semver:
         specifier: ^7.8.6
         version: 7.8.6
@@ -174,9 +180,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      cn:
-        specifier: 0.5.2
-        version: 0.5.2
       culori:
         specifier: 4.0.2
         version: 4.0.2
@@ -2960,6 +2963,10 @@ packages:
       yaml:
         optional: true
 
+  postcss-selector-parser@7.2.1:
+    resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
+    engines: {node: '>=4'}
+
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
@@ -3265,6 +3272,9 @@ packages:
     resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  util-deprecate@1.0.2:
+    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
   valibot@1.5.0:
     resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
@@ -6094,6 +6104,10 @@ snapshots:
       jiti: 2.7.0
       postcss: 8.5.35
 
+  postcss-selector-parser@7.2.1:
+    dependencies:
+      util-deprecate: 1.0.2
+
   postcss-value-parser@4.2.0: {}
 
   postcss@8.5.35:
@@ -6420,6 +6434,8 @@ snapshots:
   use-sync-external-store@1.7.0(react@19.2.4):
     dependencies:
       react: 19.2.4
+
+  util-deprecate@1.0.2: {}
 
   valibot@1.5.0(typescript@5.9.3):
     optionalDependencies:

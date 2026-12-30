@@ -1,5 +1,4 @@
-import { children, parseSource } from './syntax'
-import type { Node, ObjectProperty, StringLiteral } from '@babel/types'
+import { rewriteClassLiterals } from './classes'
 
 // Logical equivalents for shadcn utilities, adapted from shadcn/ui (MIT).
 const logical = new Map([
@@ -91,108 +90,13 @@ function mapClasses(input: string, portable: boolean): string {
   })
 }
 
-const menuSides = new Set(['ContextMenuContent', 'ContextMenuSubContent', 'DropdownMenuSubContent'])
-const classProps = new Set(['class', 'className'])
-const joins = new Set(['cn', 'clsx', 'twMerge', 'classNames'])
-
-function properties(node?: Node | null): ObjectProperty[] {
-  return node?.type === 'ObjectExpression'
-    ? node.properties.filter((property): property is ObjectProperty => property.type === 'ObjectProperty' && !property.computed)
-    : []
-}
-
-function propertyName({ key }: ObjectProperty) {
-  return key.type === 'Identifier' ? key.name : key.type === 'StringLiteral' ? key.value : ''
-}
-
 /**
  * Edit only literal ranges. Never reprint TSX, comments, user text or JS
  * expressions. Menu primitives accept logical start/end on these components.
  */
 export function transformDirection(source: string, rtl = true, file = 'source.tsx'): string {
   if (!rtl) return source
-  const { program } = parseSource(source, file)
-  const edits = new Map<StringLiteral, string>()
-  function literal(node: StringLiteral, side = false) {
-    const original = source.slice(node.start! + 1, node.end! - 1)
-    const result = side ? ({ right: 'inline-end', left: 'inline-start' } as Record<string, string>)[original] : mapClasses(original, true)
-    if (typeof result === 'string' && result !== original) edits.set(node, result)
-  }
-
-  function classes(node?: Node | null) {
-    if (!node) return
-    switch (node.type) {
-      case 'StringLiteral': literal(node); break
-      case 'JSXExpressionContainer':
-      case 'TSAsExpression':
-      case 'TSSatisfiesExpression': classes(node.expression); break
-      case 'ArrayExpression': node.elements.forEach(classes); break
-      case 'ConditionalExpression': classes(node.consequent); classes(node.alternate); break
-      case 'LogicalExpression':
-        if (node.operator !== '&&') classes(node.left)
-        classes(node.right)
-        break
-      case 'ObjectExpression':
-        for (const { key } of properties(node)) if (key.type === 'StringLiteral') literal(key)
-        break
-    }
-  }
-
-  function visit(node: Node, menu = false) {
-    if (node.type === 'FunctionDeclaration') menu = menuSides.has(node.id?.name ?? '')
-    else if (node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression' || node.type === 'ObjectMethod' || node.type === 'ClassMethod') menu = false
-    if (menu && node.type === 'ObjectPattern') {
-      for (const prop of node.properties) {
-        if (prop.type !== 'ObjectProperty' || prop.computed || propertyName(prop) !== 'side') continue
-        const { value } = prop
-        if (value.type === 'AssignmentPattern' && value.right.type === 'StringLiteral') literal(value.right, true)
-      }
-    }
-    if (node.type === 'JSXOpeningElement') {
-      const logicalSide = node.name.type === 'JSXIdentifier' && menuSides.has(node.name.name)
-      for (const attr of node.attributes) {
-        if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue
-        const name = attr.name.name
-        const value = attr.value?.type === 'JSXExpressionContainer' ? attr.value.expression : attr.value
-        if (classProps.has(name)) classes(value)
-        if (name === 'classNames') for (const entry of properties(value)) classes(entry.value)
-        if (logicalSide && name === 'side' && value?.type === 'StringLiteral') literal(value, true)
-      }
-    }
-    if (node.type === 'CallExpression' && node.callee.type === 'Identifier') {
-      const name = node.callee.name
-      if (joins.has(name)) node.arguments.forEach(classes)
-      if (name === 'mergeProps') {
-        for (const argument of node.arguments) {
-          for (const prop of properties(argument)) if (classProps.has(propertyName(prop))) classes(prop.value)
-        }
-      }
-      if (name === 'cva') {
-        const [base, options] = node.arguments
-        classes(base)
-        for (const prop of properties(options)) {
-          if (propertyName(prop) === 'variants') {
-            for (const variant of properties(prop.value)) {
-              for (const choice of properties(variant.value)) classes(choice.value)
-            }
-          }
-          if (propertyName(prop) === 'compoundVariants' && prop.value.type === 'ArrayExpression') {
-            for (const item of prop.value.elements) {
-              for (const entry of properties(item)) if (classProps.has(propertyName(entry))) classes(entry.value)
-            }
-          }
-        }
-      }
-    }
-    for (const child of children(node)) visit(child, menu)
-  }
-
-  visit(program)
-  let output = ''
-  let offset = 0
-  for (const [node, replacement] of [...edits].sort(([a], [b]) => a.start! - b.start!)) {
-    output += source.slice(offset, node.start! + 1) + replacement
-    offset = node.end! - 1
-  }
-  return output + source.slice(offset)
+  return rewriteClassLiterals(source, file, value => mapClasses(value, true),
+    side => side === 'right' ? 'inline-end' : side === 'left' ? 'inline-start' : side,
+  )
 }
