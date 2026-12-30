@@ -998,5 +998,11 @@
   ],
   "utils": [
     "utils-demo"
+  ],
+  "use-sortable": [
+    "use-sortable-demo"
+  ],
+  "use-table": [
+    "use-table-demo"
   ]
 }

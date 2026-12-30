@@ -1544,3 +1544,13 @@ it('uses the utils building blocks in the live examples', () => {
   expectCuratedFamily('utils')
   expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'utils', previewName: 'utils-demo' })).toContain("formatNumber(limit)")
 })
+
+it('uses the use-sortable building blocks in the live examples', () => {
+  expectCuratedFamily('use-sortable')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-sortable', previewName: 'use-sortable-demo' })).toContain("sortable.handle(step)")
+})
+
+it('uses the use-table building blocks in the live examples', () => {
+  expectCuratedFamily('use-table')
+  expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'use-table', previewName: 'use-table-demo' })).toContain("<FlexRender cell={cell}")
+})

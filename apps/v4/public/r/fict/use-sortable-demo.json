@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-sortable-demo",
+  "type": "registry:example",
+  "description": "Keyboard and pointer reordering with stable item identities example for Fict",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-sortable"
+  ],
+  "files": [
+    {
+      "path": "src/examples/use-sortable-demo.tsx",
+      "content": "import { $state } from 'fict'\nimport { moveItem, useSortable } from '@/lib/hooks/use-sortable'\n\nexport default function UseSortableDemoExample() {\n  let steps = $state(['Draft', 'Review', 'Publish'])\n  const sortable = useSortable({\n    ids: () => steps,\n    onMove(from, to) { steps = moveItem(steps, value => value, from, to) },\n  })\n  return (\n    <div class=\"grid w-full max-w-sm gap-3\">\n      <p class=\"text-sm text-muted-foreground\">Drag a step or press Space, then use the arrow keys and press Enter.</p>\n      <ol class=\"grid gap-2\" data-sortable-list=\"\">\n        {steps.map(step => {\n          const handle = sortable.handle(step)\n          return (\n            <li key={step} data-sortable-id={step}>\n              <button type=\"button\" aria-pressed={sortable.active() === step} {...handle}\n                class=\"w-full cursor-grab touch-none rounded-md border bg-card px-4 py-2 text-start text-sm shadow-xs aria-pressed:bg-muted\">\n                {step}\n              </button>\n            </li>\n          )\n        })}\n      </ol>\n      <output class=\"text-sm\" aria-live=\"polite\">{sortable.status()}</output>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

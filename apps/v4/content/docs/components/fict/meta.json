@@ -109,6 +109,8 @@
     "trace",
     "typography",
     "use-mobile",
+    "use-sortable",
+    "use-table",
     "utils"
   ]
 }

@@ -10,8 +10,6 @@ const associatedGuides: Record<string, keyof typeof previews> = {
   'use-form': 'form-tanstack',
   'use-form-action': 'form-next',
   'use-highlighted-code': 'code-block',
-  'use-sortable': 'data-table',
-  'use-table': 'data-table',
   'use-toast': 'toast',
 }
 

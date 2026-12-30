@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-table-demo",
+  "type": "registry:example",
+  "description": "Reactive table state and cell rendering for TanStack Table 9 example for Fict",
+  "dependencies": [
+    "@tanstack/table-core@9.0.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "table",
+    "use-table"
+  ],
+  "files": [
+    {
+      "path": "src/examples/use-table-demo.tsx",
+      "content": "import { createColumnHelper, createPaginatedRowModel, rowPaginationFeature, tableFeatures } from '@tanstack/table-core'\nimport { FlexRender, useTable } from '@/lib/hooks/use-table'\nimport { Button } from '@/components/ui/button'\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'\n\nconst features = tableFeatures({ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() })\nconst data = [\n  { name: 'Anita', role: 'Owner' },\n  { name: 'Elias', role: 'Editor' },\n  { name: 'Lin', role: 'Viewer' },\n]\nconst helper = createColumnHelper<typeof features, (typeof data)[number]>()\nconst columns = helper.columns([\n  helper.accessor('name', { cell: context => context.getValue() }),\n  helper.accessor('role', { cell: context => context.getValue() }),\n])\n\nexport default function UseTableDemoExample() {\n  const table = useTable({\n    features, columns, data, getRowId: row => row.name,\n    initialState: { pagination: { pageIndex: 0, pageSize: 2 } },\n  })\n  return (\n    <div class=\"grid w-full max-w-md gap-3\">\n      <Table>\n        <TableHeader><TableRow><TableHead>Member</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          {table.getRowModel().rows.map(row => (\n            <TableRow key={row.id}>\n              {row.getAllCells().map(cell => <TableCell key={cell.id}><FlexRender cell={cell} /></TableCell>)}\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n      <div class=\"flex items-center justify-end gap-2\">\n        <output class=\"me-auto text-sm text-muted-foreground\">Page {table.state.pagination.pageIndex + 1}</output>\n        <Button size=\"sm\" variant=\"outline\" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>Previous</Button>\n        <Button size=\"sm\" variant=\"outline\" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>Next</Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { checkCollectionHooks } from './collection-hooks-browser.mjs'
 import { checkHelperDemos } from './helper-demos-browser.mjs'
 import { checkMountedGallery } from './gallery-check.mjs'
 import { checkGallerySelect } from './gallery-select-browser.mjs'
@@ -164,6 +165,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkCollectionHooks(page, mount)
     await checkHelperDemos(page, mount)
     await checkGallerySelect(page, mount)
     await checkSelectMultiple(page, mount, 'registry-select-multiple')

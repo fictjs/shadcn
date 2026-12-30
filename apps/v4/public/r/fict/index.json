@@ -6373,6 +6373,18 @@
     "description": "Lifecycle-aware viewport breakpoint accessor example for Fict"
   },
   {
+    "name": "use-sortable-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Keyboard and pointer reordering with stable item identities example for Fict"
+  },
+  {
+    "name": "use-table-demo",
+    "type": "registry:example",
+    "version": "0.7.0",
+    "description": "Reactive table state and cell rendering for TanStack Table 9 example for Fict"
+  },
+  {
     "name": "utils-demo",
     "type": "registry:example",
     "version": "0.7.0",
