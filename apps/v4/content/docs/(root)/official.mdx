@@ -1,0 +1,23 @@
+---
+title: Project resources
+description: Find the Fict source repository, CLI package and registry, and identify the upstream shadcn/ui project.
+---
+
+## Fict shadcn
+
+- Read the [Fict documentation](https://fictjs.github.io/shadcn/docs) and browse the [Fict registry directory](/docs/directory).
+- Review changes in [fictjs/shadcn](https://github.com/fictjs/shadcn) and report reproducible Fict issues in the [issue tracker](https://github.com/fictjs/shadcn/issues).
+- Check versions on [npm for @fictjs/shadcn](https://www.npmjs.com/package/@fictjs/shadcn). Its CLI is `fictcn`. Compare the output of `fictcn --version` with the [changelog](/docs/changelog). The [installation guide](/docs/installation) explains how to run the source build for unreleased features.
+
+## Upstream shadcn/ui
+
+The original shadcn/ui project maintains [ui.shadcn.com](https://ui.shadcn.com) and [shadcn-ui/ui](https://github.com/shadcn-ui/ui). Its [shadcn package](https://www.npmjs.com/package/shadcn) targets a different runtime. Use the Fict package for Fict JSX and compiler integration.
+
+## Other registries
+
+The `@fict` and `@shadcn` namespaces in `fictcn` refer to the built-in Fict catalog. Teams can add [custom namespaces](/docs/registry/namespace) with their own maintainers. Before copying sources, check the domain, dependencies, files and target paths. Try the inspection workflow on a built-in component first.
+
+```bash
+fictcn view @fict/dialog --dependencies
+fictcn add @fict/dialog --dry-run
+```
