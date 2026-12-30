@@ -565,7 +565,7 @@ export const expandedComponentRegistry: RegistryEntry[] = [
   }),
   componentSource('calendar', 'Localized date grid with single, multiple and range selection', calendarSource, {
     dependencies: ['@internationalized/date@3.12.3'],
-    registryDependencies: ['button'],
+    registryDependencies: ['component-icons', 'button'],
     files: [sourceFile('{{libDir}}/primitives/calendar.ts', calendarPrimitive)],
   }),
   componentSource('carousel', 'Draggable carousel with responsive slides, external controls and autoplay', carouselSource, {

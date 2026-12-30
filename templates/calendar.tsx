@@ -7,6 +7,7 @@ import {
 } from '@fictjs/shadcn-primitives/calendar'
 
 import { buttonVariants, type ButtonProps as CalendarButtonProps } from '@/components/ui/button'
+import { CalendarChevronDownIcon, CalendarChevronLeftIcon, CalendarChevronRightIcon } from '@/lib/component-icons'
 import { cn } from '@/lib/cn'
 
 export type { CalendarDateRange, CalendarSelection, DateMatcher }
@@ -308,20 +309,26 @@ export function CalendarTitle(props: JSX.IntrinsicElements['span'] & { monthOffs
     const from = first ? context.system().calendarDate(first).year - base : -100
     const to = last ? context.system().calendarDate(last).year - base : 100
     const years = Array.from({ length: Math.max(1, to - from + 1) }, (_, i) => month(shift(current, 0, from + i)))
-    const dropdown = cn('rounded-sm bg-transparent px-1 py-1 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', 'cn-calendar-dropdown-root', classNames?.dropdown)
+    const dropdown = cn('appearance-none rounded-sm bg-transparent py-1 ps-1 pe-5 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', 'cn-calendar-dropdown-root', classNames?.dropdown)
     return (
       <>
         {captionLayout === 'dropdown-years' ? short.format(current) : (
-          <select aria-label="Choose the Month" disabled={disableNavigation} class={dropdown} value={dateKey(current)} onChange={changed}>
-            {monthsInYear(current).map(day => (
-              <option key={dateKey(day)} value={dateKey(day)} disabled={!within(day)}>{formatters?.formatMonthDropdown?.(day) ?? short.format(day)}</option>
-            ))}
-          </select>
+          <span class="relative inline-flex">
+            <select aria-label="Choose the Month" disabled={disableNavigation} class={dropdown} value={dateKey(current)} onChange={changed}>
+              {monthsInYear(current).map(day => (
+                <option key={dateKey(day)} value={dateKey(day)} disabled={!within(day)}>{formatters?.formatMonthDropdown?.(day) ?? short.format(day)}</option>
+              ))}
+            </select>
+            <CalendarChevronDownIcon class="pointer-events-none absolute end-1 top-1/2 size-3 -translate-y-1/2" />
+          </span>
         )}
         {captionLayout === 'dropdown-months' ? year.format(current) : (
-          <select aria-label="Choose the Year" disabled={disableNavigation} class={dropdown} value={dateKey(current)} onChange={changed}>
-            {years.map(day => <option key={dateKey(day)} value={dateKey(day)}>{formatters?.formatYearDropdown?.(day) ?? year.format(day)}</option>)}
-          </select>
+          <span class="relative inline-flex">
+            <select aria-label="Choose the Year" disabled={disableNavigation} class={dropdown} value={dateKey(current)} onChange={changed}>
+              {years.map(day => <option key={dateKey(day)} value={dateKey(day)}>{formatters?.formatYearDropdown?.(day) ?? year.format(day)}</option>)}
+            </select>
+            <CalendarChevronDownIcon class="pointer-events-none absolute end-1 top-1/2 size-3 -translate-y-1/2" />
+          </span>
         )}
       </>
     )
@@ -347,7 +354,7 @@ function CalendarNavButton(props: ButtonProps & { delta: 1 | -1 }) {
       data-variant={context.props.buttonVariant ?? 'ghost'}
       class={cn(buttonVariants({ variant: context.props.buttonVariant ?? 'ghost', size: 'icon' }), 'size-8 text-xl rtl:rotate-180', context.props.classNames?.[prev ? 'button_previous' : 'button_next'], className)}
       onClick={activate} {...rest}>
-      {children ?? (prev ? '‹' : '›')}
+      {children ?? (prev ? <CalendarChevronLeftIcon class="size-4" /> : <CalendarChevronRightIcon class="size-4" />)}
     </button>
   )
 }

@@ -32,6 +32,8 @@ export async function checkCalendar(page, mount, example) {
   await expect(day('multi', '2024-02-14')).toHaveAttribute('aria-selected', 'false')
   await day('multi', '2024-02-12').click()
   await expect(page.locator('#picked')).toHaveText('1')
+  await expect(booking.locator('[data-slot=calendar-next] svg[data-icon-name="ChevronRightIcon"]')).toBeVisible()
+  await expect(page.getByLabel('Choose the Year').locator('..').locator('svg[data-icon-name="ChevronDownIcon"]')).toBeVisible()
   await expect(page.getByLabel('Choose the Year').locator('option')).toHaveCount(3)
   await page.getByLabel('Choose the Year').selectOption('2025-02-01')
   await page.getByLabel('Choose the Month').selectOption('2025-05-01')
