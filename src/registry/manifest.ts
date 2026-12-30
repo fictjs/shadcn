@@ -14,22 +14,23 @@ function fileType(file: string, config: FictcnConfig) {
 }
 
 export function renderRegistryManifest(entry: RegistryEntry, config: FictcnConfig, destinations?: RegistryDestinations) {
-  const files = renderRegistryEntryFiles(entry, config, destinations).map(file => {
-    const type = fileType((file.originalPath ?? file.relativePath).replaceAll('\\', '/'), config)
+  const files = renderRegistryEntryFiles(entry, config, destinations).map((file, index) => {
+    const template = entry.files[index]
+    const type = template.registryType ?? fileType((file.originalPath ?? file.relativePath).replaceAll('\\', '/'), config)
     return {
       path: file.relativePath,
       content: file.content,
       type,
-      ...(type === 'registry:page' ? { target: file.relativePath } : {}),
+      ...(type === 'registry:page' || type === 'registry:file' || template.explicitTarget ? { target: file.relativePath } : {}),
     }
   })
   if (!files.length && !entry.bundle) throw new Error(`No files for ${entry.name}`)
   return {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: entry.name,
-    type: entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
+    type: entry.registryType ?? (entry.bundle ? 'registry:item' : entry.example ? 'registry:example'
       : entry.type === 'block' ? 'registry:block'
-        : entry.type === 'theme' ? 'registry:style' : files[0].type,
+        : entry.type === 'theme' ? 'registry:style' : files[0].type),
     ...(entry.title && { title: entry.title }),
     description: entry.description,
     dependencies: getInstallDependencies(entry, config),

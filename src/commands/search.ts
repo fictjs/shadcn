@@ -47,7 +47,7 @@ export interface RegistrySearchOptions extends RegistryCatalogOptions {
   offset?: number
 }
 
-const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example'])
+const validTypes = new Set(['ui', 'block', 'hook', 'lib', 'theme', 'style', 'component', 'example', 'file', 'page', 'item'])
 
 export async function searchRegistry(query: string, options: RegistrySearchOptions = {}) {
   const limit = options.limit ?? 100
@@ -60,9 +60,11 @@ export async function searchRegistry(query: string, options: RegistrySearchOptio
   }
   const records = await loadRegistryCatalog(options)
   const filtered = records.flatMap(record => {
-    const type = record.kind === 'component' ? record.subtype ?? 'ui' : record.kind
-    if (types.size && !types.has(type) && !types.has(record.kind) && !(type === 'theme' && types.has('style'))) return []
-    return [{ ...record, type: 'registry:' + (type === 'theme' ? 'style' : type) }]
+    const kind = record.kind === 'component' ? record.subtype ?? 'ui' : record.kind
+    const type = record.type ?? ('registry:' + (kind === 'theme' ? 'style' : kind))
+    if (types.size && !types.has(type.slice(9)) &&
+        !(record.kind === 'theme' && (types.has('theme') || types.has('style')))) return []
+    return [{ ...record, type }]
   })
   const matches = searchRegistryItems(filtered, query)
   return {
@@ -76,6 +78,6 @@ export async function runSearchFromRegistry(query: string, options: RegistrySear
   const result = await searchRegistry(query, options)
   if (options.json) return JSON.stringify(result, null, 2)
   return result.items
-    .map(record => `${(record.subtype ?? record.kind).padEnd(10)} ${record.name.padEnd(24)} ${record.description}`)
+    .map(record => `${(record.type?.slice(9) ?? record.subtype ?? record.kind).padEnd(10)} ${record.name.padEnd(24)} ${record.description}`)
     .join('\n')
 }

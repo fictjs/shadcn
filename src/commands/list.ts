@@ -50,7 +50,7 @@ function formatRecords(
   }
 
   return records
-    .map(record => `${record.kind.padEnd(10)} ${record.name.padEnd(24)} ${record.description}`)
+    .map(record => `${(record.type?.slice(9) ?? record.kind).padEnd(10)} ${record.name.padEnd(24)} ${record.description}`)
     .join('\n')
 }
 

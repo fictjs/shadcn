@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { registryItemTypeSchema } from '../../packages/registry/src/schema'
 import { registryFileTarget, sanitizeRemoteTemplatePath } from '../../packages/registry/src/target'
 import { renderRegistryCss } from '../../packages/registry/src/css'
 import { isBuiltinNamespace, isRegistryItemName } from '../../packages/registry/src/namespace'
@@ -17,13 +18,14 @@ import { componentIcons } from './builtin/component-icons'
 import { createTemplateContext, remapRegistryImports } from './context'
 import { builtinExamples } from './examples'
 import { builtinBlocks, builtinComponents, builtinThemes, builtinRegistry, toRegistryMap } from './builtin'
-import type { RegistryEntry, RegistryEntryType, RegistryTemplateFile } from './types'
+import type { RegistryEntry, RegistryEntryType, RegistryItemType, RegistryTemplateFile } from './types'
 
 export { registryFileTarget }
 export type RegistryCatalogKind = 'component' | 'block' | 'theme'
 
 export interface RegistryCatalogRecord {
   kind: RegistryCatalogKind | 'example'
+  type?: RegistryItemType
   subtype?: 'hook' | 'lib'
   name: string
   title?: string
@@ -240,6 +242,7 @@ export function resolveEntryKinds(dataset: RegistryDataset, name: string): Regis
 function toCatalogRecords(entries: RegistryEntry[], kind: RegistryCatalogKind): RegistryCatalogRecord[] {
   return entries.map(entry => ({
     kind: entry.example ? 'example' : kind,
+    ...(entry.registryType && { type: entry.registryType }),
     subtype: entry.subtype ?? moduleSubtype(entry.files[0]?.path),
     name: entry.name,
     ...(entry.title && { title: entry.title }),
@@ -405,6 +408,11 @@ function unwrapRemoteEntries(payload: unknown): RemoteRegistryEntry[] {
   throw new Error('Remote registry payload must provide an "entries" or "items" array.')
 }
 
+function portableType(type: unknown): RegistryItemType | undefined {
+  if (typeof type !== 'string' || !type.toLowerCase().startsWith('registry:')) return
+  return registryItemTypeSchema.safeParse(type.toLowerCase()).data
+}
+
 function isBundle(entry: RemoteRegistryEntry) {
   return entry.type === 'registry:item' && mergeStringArrays(
     entry.registryDependencies, entry.dependencies, entry.devDependencies,
@@ -456,7 +464,8 @@ async function loadRemoteItems(
         }
         const raw = await readRemoteRegistryFile(`${name}.json`, registryUrl)
         const detail = JSON.parse(raw) as RemoteRegistryEntry
-        if (detail?.name !== name || normalizeRemoteEntryType(detail.type) !== normalizeRemoteEntryType(entry.type)) {
+        if (detail?.name !== name || normalizeRemoteEntryType(detail.type) !== normalizeRemoteEntryType(entry.type) ||
+            (portableType(entry.type) && portableType(detail.type) !== portableType(entry.type))) {
           throw new Error(`Registry item "${name}" does not match its index entry.`)
         }
         item = { ...entry, ...detail }
@@ -535,6 +544,7 @@ async function normalizeRemoteEntry(
   return {
     name,
     type,
+    registryType: portableType(entry.type),
     ...(entry.type === 'registry:item' ? { bundle: true as const } : {}),
     ...(entry.type === 'registry:example' ? { example: true as const } : {}),
     subtype: entry.type === 'registry:hook' || entry.type === 'hook' || entry.subtype === 'hook' ? 'hook'
@@ -586,6 +596,10 @@ async function normalizeRemoteFile(
     return null
   }
 
+  const registryType = portableType(file.type)
+  if ((registryType === 'registry:page' || registryType === 'registry:file') && file.target === undefined) {
+    throw new Error(`A ${registryType} file requires an explicit target.`)
+  }
   // Published examples include the default destination for schema consumers.
   // Retain layout remapping when it mirrors the canonical Fict example path.
   const example = file.type === 'registry:page' && file.target === sourcePath && sourcePath.startsWith('src/examples/')
@@ -597,6 +611,8 @@ async function normalizeRemoteFile(
 
   return {
     path: targetPath,
+    registryType,
+    ...(file.target !== undefined && { explicitTarget: true as const }),
     content: context => remapRegistryImports(content, context),
   }
 }

@@ -1,5 +1,7 @@
+import type { RegistryItem } from '../../packages/registry/src/schema'
 import type { FictcnConfig } from '../core/types'
 
+export type RegistryItemType = RegistryItem['type']
 export type RegistryEntryType = 'ui-component' | 'block' | 'theme'
 
 export interface TemplateContext {
@@ -14,6 +16,8 @@ export interface TemplateContext {
 
 export interface RegistryTemplateFile {
   path: string
+  registryType?: RegistryItemType
+  explicitTarget?: true
   content: (context: TemplateContext) => string
 }
 
@@ -22,6 +26,8 @@ export interface RegistryEntry {
   name: string
   version: string
   type: RegistryEntryType
+  // Keep the portable type distinct from the three historical install/lock buckets.
+  registryType?: RegistryItemType
   bundle?: true
   example?: true
   subtype?: 'hook' | 'lib'
