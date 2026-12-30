@@ -15,6 +15,7 @@ import type {
 import { LiveExamplePage } from "./example-pages"
 import { withSiteBasePath } from "./site-path"
 import { highlightCode } from "./highlight-code"
+import { CreatePresetControls } from "./create-customizer"
 import { writeClipboardText } from "./clipboard"
 import {
   buildCreateInstallCommand,
@@ -1167,11 +1168,12 @@ function CreatePage() {
             <div class="create-panel-head create-panel-head-compact">
               <p class="eyebrow">Customizer</p>
               <h2>Design system settings</h2>
-              <p class="lead create-customizer-copy">
+              <p class="lead create-customizer-copy" data-classic-description>
                 Run these commands in your project, then add the selected theme class to the root element.
               </p>
             </div>
 
+            <CreatePresetControls />
             <section class="create-option-group" data-setting="base">
               <div class="create-option-group-head">
                 <h3>Base</h3>

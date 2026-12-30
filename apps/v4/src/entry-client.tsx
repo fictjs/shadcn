@@ -5,6 +5,9 @@ import { THEMES } from "../registry/themes"
 import "./styles.css"
 import { localizeRtlGallery, translateRtlValue, type RtlLanguage } from "./rtl-localization"
 import { withSiteBasePath } from "./site-path"
+import {
+  changesFromControl, configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
+} from "./create-design"
 import { writeClipboardText } from "./clipboard"
 import {
   buildCreateInstallCommand,
@@ -6069,6 +6072,7 @@ function wireCreateRoute(): void {
   const state = { ...createDefaults }
   const settings = ["base", "theme", "font", "template"] as const
   const params = new URLSearchParams(window.location.search)
+  let design = readCreateDesign(params)
   const kind = createKindOrder.find(candidate => candidate === params.get("kind"))
   if (kind) state.kind = kind
   const items = createCatalog[state.kind]
@@ -6091,6 +6095,7 @@ function wireCreateRoute(): void {
       if (state[key] === createDefaults[key]) url.searchParams.delete(param)
       else url.searchParams.set(param, state[key])
     }
+    writeCreateDesign(url.searchParams, design)
     if (url.href !== window.location.href) {
       if (share) share.dataset.copied = "false"
       history.replaceState(history.state, "", url)
@@ -6132,30 +6137,33 @@ function wireCreateRoute(): void {
     const activeItem = getActiveItem()
     previewTitle.textContent = activeItem.title
     previewDescription.textContent = activeItem.description
-    badgeSpans[0].textContent = state.base
-    badgeSpans[1].textContent = state.theme
-    badgeSpans[2].textContent = state.font
+    badgeSpans[0].textContent = design.preset?.style ?? state.base
+    badgeSpans[1].textContent = design.preset?.theme ?? state.theme
+    badgeSpans[2].textContent = design.preset?.font ?? state.font
     badgeSpans[3].textContent = state.template
-    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme, state.font)
+    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme, state.font, design)
     if (copy) copy.dataset.copied = "false"
 
-    if (!activeItem.block) {
+    // A customized showcase renders the same starter block the command installs.
+    if (!activeItem.block || design.preset) {
+      const target = activeItem.block ?? activeItem.id
       let frame = previewStageShell.querySelector<HTMLIFrameElement>("iframe[data-registry-item]")
-      if (!frame || frame.dataset.registryItem !== activeItem.id) {
+      if (!frame || frame.dataset.registryItem !== target || (frame.dataset.designKey ?? "") !== previewKey(design)) {
         const stage = document.createElement("div")
         stage.className = `create-preview-stage create-preview-stage-${state.kind}`
-        const layout = state.kind === "block" || state.kind === "chart" ? state.kind : "demo"
-        const query = new URLSearchParams({ item: activeItem.id, layout })
+        const layout = activeItem.block ? "block" : state.kind === "block" || state.kind === "chart" ? state.kind : "demo"
+        const query = new URLSearchParams({ item: target, layout })
         frame = document.createElement("iframe")
         frame.className = "registry-preview"
         frame.title = `Live example of ${activeItem.title}`
-        frame.dataset.registryItem = activeItem.id
+        frame.dataset.registryItem = target
+        configurePreview(frame, design, state.theme, state.font)
         frame.src = withSiteBasePath(`/preview/index.html?${query}`)
         stage.append(frame)
         previewStageShell.replaceChildren(stage)
+      } else {
+        configurePreview(frame, design, state.theme, state.font)
       }
-      frame.dataset.theme = state.theme
-      frame.dataset.font = state.font
       return
     }
 
@@ -6189,6 +6197,7 @@ function wireCreateRoute(): void {
   }
 
   const renderControls = () => {
+    showCreateDesign(routeShell, design)
     const select = (button: HTMLButtonElement, active: boolean) => {
       button.classList.toggle("is-active", active)
       button.setAttribute("aria-pressed", String(active))
@@ -6213,6 +6222,14 @@ function wireCreateRoute(): void {
     await renderPreview()
   }
 
+  routeShell.addEventListener("change", event => {
+    const next = changesFromControl(design, event.target)
+    if (!next) return
+    design = next
+    renderControls()
+    void renderPreview()
+  })
+
   routeShell.addEventListener("click", (event) => {
     const target = event.target
     if (!(target instanceof Element)) {
@@ -6220,6 +6237,7 @@ function wireCreateRoute(): void {
     }
 
     if (target.closest("[data-create-reset]")) {
+      design = readCreateDesign(new URLSearchParams())
       Object.assign(state, createDefaults)
       filterInput.value = ""
       void render()

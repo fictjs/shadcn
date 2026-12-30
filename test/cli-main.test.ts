@@ -27,6 +27,7 @@ vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksIns
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
 import { buildCreateInstallCommand, createCatalog, createFontOptions, installThemes } from '../apps/v4/src/create-catalog'
+import { namedPresets, readCreateDesign } from '../apps/v4/src/create-design'
 import { getBuiltinExample } from '../src/registry/examples'
 import { main } from '../src/cli/main'
 import { getBuiltinBlock, getBuiltinComponent, getBuiltinTheme } from '../src/registry'
@@ -139,6 +140,16 @@ describe('CLI main command routing', () => {
         expect(mocked.runBlocksInstall).toHaveBeenCalledWith(expect.objectContaining({ blocks: [id] }))
       }
     }
+  })
+
+  it.each(namedPresets)('round-trips the $title design from Create through the CLI', async ({ name, code }) => {
+    const design = readCreateDesign(new URLSearchParams({ preset: name, rtl: 'true', pointer: 'true' }))
+    const lines = buildCreateInstallCommand(createCatalog.component[0], 'theme-default', 'inter', design).split('\n')
+    expect(lines).toHaveLength(2)
+    for (const line of lines) await main(['node', 'fictcn', ...line.split(' ').slice(3)])
+    expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({ preset: code, rtl: true, pointer: true }))
+    expect(mocked.runThemeApply).not.toHaveBeenCalled()
+    expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: ['button'] }))
   })
 
   it('routes remove alias uninstall', async () => {

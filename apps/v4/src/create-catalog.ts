@@ -1,4 +1,5 @@
-import { fonts } from "../../../packages/styles/src/preset"
+import type { CreateDesign } from "./create-design"
+import { encodePreset, fonts } from "../../../packages/styles/src/preset"
 import items from "../registry/create-items.json"
 
 export type CreateCatalogKind = "component" | "example" | "block" | "chart"
@@ -156,9 +157,14 @@ export const createDefaults = {
   template: "vite",
 }
 
-export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string, font = createDefaults.font): string {
+export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
   const direct = item.kind === "component" || (item.kind === "example" && !item.block)
   const install = direct ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
+  if (design?.preset) {
+    const flags = [design.rtl && "--rtl", design.pointer && "--pointer"].filter(Boolean)
+    const init = [cli, "init --preset", encodePreset(design.preset), ...flags].join(" ")
+    return [init, `${cli} ${install}`].join("\n")
+  }
   return [`${cli} init --font ${font}`, `${cli} theme apply ${theme}`, `${cli} ${install}`].join("\n")
 }
