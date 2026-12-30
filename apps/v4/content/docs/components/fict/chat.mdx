@@ -215,3 +215,8 @@ export default function ChatDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- This recipe composes `useChat`, `MessageScroller` and `Message`. Supply a `ChatTransport<UIMessage>` to replace the local script. Render each part according to its type so streamed text and tool output can coexist.
+- The composer calls `sendMessage({ text })` for a nonempty draft unless the status is `submitted` or `streaming`. Enter submits, Shift+Enter adds a line and input-method composition leaves Enter to the editor.

@@ -81,3 +81,8 @@ export default function SuggestionDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- Give each suggestion a title and a local answer. Both the suggestion button and the composer call `send(value)`, which trims the prompt and ignores empty input.
+- The sample resolves a matching title locally and shows a fallback for other prompts. Replace `reply()` with your own answer source to support free-form questions.

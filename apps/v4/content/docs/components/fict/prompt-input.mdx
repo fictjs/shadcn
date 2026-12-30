@@ -131,3 +131,8 @@ export default function PromptInputDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- The example keeps draft text, model, effort and file descriptors in local state. Each attachment has its own ID, so removing one file leaves other files of the same name intact.
+- Enter submits a nonempty draft. Shift+Enter inserts a newline. The local handler records a summary and clears the draft and files. To support uploads, preserve each `File` when reading `input.files` and pass it to your transport.

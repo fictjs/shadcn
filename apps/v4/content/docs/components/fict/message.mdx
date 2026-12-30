@@ -99,3 +99,8 @@ export default function MessageDemo() {
 ### Example
 
 <ComponentPreview name="message-example" />
+
+## API Reference
+
+- Stack turns in `MessageGroup`. A `Message` starts on the leading side by default. Use `align="end"` for outgoing messages so the layout follows the reading direction.
+- Put `MessageAvatar` beside `MessageContent`. Keep author details in `MessageHeader` and timestamps or actions in `MessageFooter`. The application supplies the role, content and action handlers.

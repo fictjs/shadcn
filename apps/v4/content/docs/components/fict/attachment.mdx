@@ -104,3 +104,8 @@ export default function AttachmentDemo() {
 ### Example
 
 <ComponentPreview name="attachment-example" />
+
+## API Reference
+
+- `Attachment` defaults to horizontal orientation, default size and `done` state. Choose `sm` or `xs` for compact cards or set `orientation="vertical"` for a tile. The `uploading` and `processing` states set `aria-busy`. Use `idle` or `error` for a placeholder or failed transfer.
+- `AttachmentMedia` accepts `icon` or `image`. Label the full-card `AttachmentTrigger` and place secondary buttons in `AttachmentActions` so opening and removing the file are independent operations.
