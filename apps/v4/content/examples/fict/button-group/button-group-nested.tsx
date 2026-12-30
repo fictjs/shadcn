@@ -1,3 +1,5 @@
+import { AudioLines as AudioLinesIcon, Plus as PlusIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
@@ -9,7 +11,7 @@ export default function ButtonGroupNestedExample() {
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="icon" aria-label="Add attachment">
-            <span aria-hidden="true">+</span>
+            <Icon icon={PlusIcon} />
           </Button>
         </ButtonGroup>
         <ButtonGroup>
@@ -19,7 +21,7 @@ export default function ButtonGroupNestedExample() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InputGroupButton aria-label="Voice Mode">
-                    <span aria-hidden="true">•</span>
+                    <Icon icon={AudioLinesIcon} />
                   </InputGroupButton>
                 </TooltipTrigger>
                 <TooltipContent>Voice Mode</TooltipContent>

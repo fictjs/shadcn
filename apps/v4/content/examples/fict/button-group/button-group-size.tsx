@@ -1,3 +1,5 @@
+import { Plus as PlusIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 
@@ -14,16 +16,16 @@ export default function ButtonGroupSizeExample() {
         <Button variant="outline" size="sm">
           Group
         </Button>
-        <Button variant="outline" size="icon-sm">
-          <span aria-hidden="true">•</span>
+        <Button variant="outline" size="icon-sm" aria-label="Add">
+          <Icon icon={PlusIcon} />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline">Default</Button>
         <Button variant="outline">Button</Button>
         <Button variant="outline">Group</Button>
-        <Button variant="outline" size="icon">
-          <span aria-hidden="true">•</span>
+        <Button variant="outline" size="icon" aria-label="Add">
+          <Icon icon={PlusIcon} />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
@@ -36,8 +38,8 @@ export default function ButtonGroupSizeExample() {
         <Button variant="outline" size="lg">
           Group
         </Button>
-        <Button variant="outline" size="icon-lg">
-          <span aria-hidden="true">•</span>
+        <Button variant="outline" size="icon-lg" aria-label="Add">
+          <Icon icon={PlusIcon} />
         </Button>
       </ButtonGroup>
     </div>

@@ -1,3 +1,5 @@
+import { Bot as BotIcon, ChevronDown as ChevronDownIcon } from 'lucide'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
@@ -15,12 +17,12 @@ export default function ButtonGroupPopoverExample() {
   return (
     <ButtonGroup>
       <Button variant="outline">
-        <span aria-hidden="true">•</span> Copilot
+        <Icon icon={BotIcon} data-icon="inline-start" /> Copilot
       </Button>
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="icon" aria-label="Open Popover">
-            <span aria-hidden="true">•</span>
+            <Icon icon={ChevronDownIcon} />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" class="rounded-xl text-sm">

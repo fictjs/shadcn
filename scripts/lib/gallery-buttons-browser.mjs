@@ -9,6 +9,9 @@ export async function checkGalleryButtons(page, mount) {
 
   await mount('button-group-orientation')
   const stack = page.getByRole('group', { name: 'Media controls' }).getByRole('button')
+  await expect(stack.first()).toHaveAccessibleName('Increase volume')
+  await expect(stack.last()).toHaveAccessibleName('Decrease volume')
+  await expect(stack.locator('svg')).toHaveCount(2)
   await expect(stack.first()).toHaveCSS('border-bottom-left-radius', '0px')
   await expect(stack.last()).toHaveCSS('border-top-right-radius', '0px')
   await expect(stack.last()).toHaveCSS('border-top-width', '0px')
@@ -27,6 +30,8 @@ export async function checkGalleryButtons(page, mount) {
   await expect(pair.last()).toHaveCSS('border-left-width', '0px')
 
   await mount('button-group-example')
+  await expect(page.getByRole('button', { name: '', exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('Amount', { exact: true })).toHaveAttribute('id', 'amount')
   const voice = page.getByRole('button', { name: 'Voice mode' })
   const input = page.getByRole('textbox', { name: 'Message draft' })
   await input.scrollIntoViewIfNeeded()
