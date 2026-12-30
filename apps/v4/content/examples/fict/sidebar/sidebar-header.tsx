@@ -1,7 +1,27 @@
-import { ChevronsUpDownIcon, FileTextIcon, GalleryVerticalEndIcon, HomeIcon, InboxIcon } from '@/lib/example-icons'
 import { $state } from 'fict'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@/components/ui/sidebar'
+import { ChevronDownIcon, FileTextIcon, GalleryVerticalEndIcon, HomeIcon, InboxIcon } from '@/lib/example-icons'
 
 export default function SidebarHeaderExample() {
   let active = $state('Overview')
@@ -10,10 +30,19 @@ export default function SidebarHeaderExample() {
     active = page
     mobile = false
   }
-  let team = $state('North Studio')
-  function changeTeam(name: string) { team = name }
+  let team = $state('Select workspace')
+  function changeTeam(name: string) {
+    team = name
+  }
   return (
-    <SidebarProvider class="min-h-0 overflow-hidden rounded-xl border" cookieName={false} openMobile={mobile} onOpenMobileChange={value => { mobile = value }}>
+    <SidebarProvider
+      class="min-h-0 overflow-hidden rounded-xl border"
+      cookieName={false}
+      openMobile={mobile}
+      onOpenMobileChange={value => {
+        mobile = value
+      }}
+    >
       <Sidebar position="sticky" class="h-80">
         <SidebarHeader>
           <SidebarMenu>
@@ -23,12 +52,14 @@ export default function SidebarHeaderExample() {
                   <SidebarMenuButton aria-label="Change workspace" size="lg">
                     <GalleryVerticalEndIcon />
                     <span>{team}</span>
-                    <ChevronsUpDownIcon class="ms-auto" />
+                    <ChevronDownIcon class="ms-auto" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
                   <DropdownMenuRadioGroup value={team} onValueChange={changeTeam}>
+                    <DropdownMenuRadioItem value="Acme Inc">Acme Inc</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="Acme Corp.">Acme Corp.</DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="North Studio">North Studio</DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="Design Lab">Design Lab</DropdownMenuRadioItem>
                   </DropdownMenuRadioGroup>
@@ -43,7 +74,11 @@ export default function SidebarHeaderExample() {
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Overview" isActive={active === 'Overview'} onClick={() => choose('Overview')}>
+                  <SidebarMenuButton
+                    tooltip="Overview"
+                    isActive={active === 'Overview'}
+                    onClick={() => choose('Overview')}
+                  >
                     <HomeIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Overview</span>
                   </SidebarMenuButton>
@@ -55,7 +90,11 @@ export default function SidebarHeaderExample() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Documents" isActive={active === 'Documents'} onClick={() => choose('Documents')}>
+                  <SidebarMenuButton
+                    tooltip="Documents"
+                    isActive={active === 'Documents'}
+                    onClick={() => choose('Documents')}
+                  >
                     <FileTextIcon class="size-4 shrink-0" />
                     <span class="group-data-[collapsible=icon]:sr-only">Documents</span>
                   </SidebarMenuButton>
@@ -68,7 +107,9 @@ export default function SidebarHeaderExample() {
       <SidebarInset class="min-h-80">
         <header class="flex min-h-12 items-center gap-3 border-b px-3">
           <SidebarTrigger />
-          <span class="truncate text-sm font-medium" aria-live="polite">{active}</span>
+          <span class="truncate text-sm font-medium" aria-live="polite">
+            {active}
+          </span>
         </header>
         <div class="m-3 flex-1 rounded-lg bg-muted/40" />
       </SidebarInset>
