@@ -210,3 +210,17 @@ export const dashboardTableRows: DashboardTableRow[] = [
   { id: 67, header: "Capacity Planning", type: "Planning", status: "In Process", target: "21", limit: "24", reviewer: "Jamik Tashpulatov" },
   { id: 68, header: "Service Level Agreements", type: "Legal", status: "Done", target: "26", limit: "29", reviewer: "Assign reviewer" },
 ]
+
+export const chart = {
+  mobile: { label: 'Mobile', color: 'color-mix(in srgb, currentColor 80%, transparent)' },
+  desktop: { label: 'Desktop', color: 'currentColor' },
+}
+
+export const monthlyVisits = [
+  { label: 'January', desktop: 186, mobile: 80 },
+  { label: 'February', desktop: 305, mobile: 200 },
+  { label: 'March', desktop: 237, mobile: 120 },
+  { label: 'April', desktop: 73, mobile: 190 },
+  { label: 'May', desktop: 209, mobile: 130 },
+  { label: 'June', desktop: 214, mobile: 140 },
+]

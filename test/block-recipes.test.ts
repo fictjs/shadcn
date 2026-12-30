@@ -7,12 +7,13 @@ import { renderRegistryEntryFiles } from '../src/registry/render'
 
 function recipe(name: string) {
   const block = getBuiltinBlock(name)!
-  const [file] = renderRegistryEntryFiles(block, { ...DEFAULT_CONFIG, componentsDir: 'src/ui', aliases: { base: '~' } })
-  expect(file.content, name).not.toContain('@/components/ui')
-  expect(file.content, name).toContain('~/ui/')
-  const imports = Array.from(file.content.matchAll(/from ['"]~\/(?:ui|lib\/hooks|lib)\/([\w-]+)['"]/g), match => match[1])
+  const files = renderRegistryEntryFiles(block, { ...DEFAULT_CONFIG, componentsDir: 'src/ui', aliases: { base: '~' } })
+  const source = files.map(file => file.content).join('\n')
+  expect(source, name).not.toContain('@/components/ui')
+  expect(source, name).toContain('~/ui/')
+  const imports = Array.from(source.matchAll(/from ['"]~\/(?:ui|lib\/hooks|lib)\/([\w-]+)['"]/g), match => match[1])
   expect(new Set(block.registryDependencies), name).toEqual(new Set(imports))
-  return file.content
+  return source
 }
 
 describe('Authentication forms', () => {
@@ -106,10 +107,25 @@ describe('Button showcase', () => {
 describe('Dashboard', () => {
   it('includes the visitor series and all report rows beside the dashboard in a custom blocks directory', () => {
     const files = renderRegistryEntryFiles(getBuiltinBlock('dashboard-01')!, { ...DEFAULT_CONFIG, componentsDir: 'src/screens/ui' })
-    expect(files.map(file => file.relativePath)).toEqual(['src/screens/blocks/dashboard-01.tsx', 'src/screens/blocks/dashboard-01-data.ts'])
-    expect(files[0].content).toContain("from './dashboard-01-data'")
-    expect(files[1].content.match(/date: "2024-/g)).toHaveLength(91)
-    expect(files[1].content.match(/id: \d+, header:/g)).toHaveLength(68)
+    expect(files.map(file => file.relativePath)).toEqual([
+      'src/screens/blocks/dashboard-01.tsx', 'src/screens/blocks/dashboard-01-analytics.tsx',
+      'src/screens/blocks/dashboard-01-reports.tsx', 'src/screens/blocks/dashboard-01-data.ts',
+    ])
+    expect(files[0].content).toContain("from './dashboard-01-reports'")
+    expect(files[2].content).toContain("from './dashboard-01-data'")
+    expect(files[3].content.match(/date: "2024-/g)).toHaveLength(91)
+    expect(files[3].content.match(/id: \d+, header:/g)).toHaveLength(68)
+  })
+
+  it('converts all dashboard modules for JavaScript consumers', () => {
+    const files = renderRegistryEntryFiles(getBuiltinBlock('dashboard-01')!, { ...DEFAULT_CONFIG, tsx: false })
+    expect(files.map(file => file.relativePath.split('/').pop())).toEqual([
+      'dashboard-01.jsx', 'dashboard-01-analytics.jsx', 'dashboard-01-reports.jsx', 'dashboard-01-data.js',
+    ])
+    expect(files[0].content).toContain('./dashboard-01-analytics')
+    expect(files[2].content).toContain('./dashboard-01-data')
+    expect(files[2].content).not.toContain('type ReportActions')
+    expect(files[3].content).not.toContain('interface DashboardTableRow')
   })
 
   it('installs the table and sorting adapters alongside dashboard controls', () => {

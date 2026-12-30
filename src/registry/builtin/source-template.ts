@@ -62,9 +62,16 @@ export function componentSource(name: string, description: string, source: strin
 
 /** Built-in recipes use the same import paths as examples. Resolve aliases after
  * collecting their direct registry dependencies, including custom directories. */
-export function blockSource(name: string, description: string, source: string, dependencies: string[] = []): RegistryEntry {
-  const imported = [...source.matchAll(/\bfrom ['"]@\/(?:(?:components\/ui|lib\/hooks)\/([\w-]+)|lib\/((?:example|component)-icons))['"]/g)]
-    .map(([, component, icons]) => component ?? icons)
+export function blockSource(
+  name: string,
+  description: string,
+  source: string,
+  dependencies: string[] = [],
+  companions: Record<string, string> = {},
+): RegistryEntry {
+  const modules = [source, ...Object.values(companions)]
+  const imported = modules.flatMap(code => [...code.matchAll(/\bfrom ['"]@\/(?:(?:components\/ui|lib\/hooks)\/([\w-]+)|lib\/((?:example|component)-icons))['"]/g)]
+    .map(([, component, icons]) => component ?? icons))
   return {
     name,
     type: 'block',
@@ -72,6 +79,9 @@ export function blockSource(name: string, description: string, source: string, d
     description,
     dependencies,
     registryDependencies: [...new Set(imported)].sort(),
-    files: [sourceFile('{{blocksDir}}/' + name + '.tsx', source.trim() + '\n')],
+    files: [
+      sourceFile('{{blocksDir}}/' + name + '.tsx', source.trim() + '\n'),
+      ...Object.entries(companions).map(([suffix, code]) => sourceFile('{{blocksDir}}/' + name + '-' + suffix, code)),
+    ],
   }
 }
