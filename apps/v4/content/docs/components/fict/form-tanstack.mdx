@@ -110,3 +110,9 @@ export default function FormTanstackDemoExample() {
 ### Complex
 
 <ComponentPreview name="form-tanstack-complex" />
+
+## API Reference
+
+- Type the draft with `z.input<typeof schema>` and pass the schema to `useForm`. Read `form.value(path)` in the view and pass typed values to `form.setValue(path, next)`. For arrays, return a new array from the updater.
+- Pass `form.issues(path)` to `FieldError`. Call `form.validate()` to check the draft without saving it, or `form.submit(event)` to validate and run the submit callback.
+- Use `form.submitting()` to disable duplicate saves and `form.submitted()` to show success for the current values. An edit clears that success.

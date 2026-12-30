@@ -70,3 +70,10 @@ export default function UseFormDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `useForm({ defaultValues, schema, validateOn, onSubmit })` uses TanStack Form Core. A synchronous Standard Schema checks the input. By default validation starts on submit and repeats on edits. Set `validateOn` to `change` for immediate feedback.
+- Read `value(path)` or `values()`. Pass a replacement or updater to `setValue(path, next)`. Nested paths such as `emails[0].address` work with `control(path)`, `issues(path)` and `error(path)`. Omit the path to read form-level issues.
+- `submit(event)` returns a promise of a boolean. It calls `onSubmit({ value, signal })` with the original input values. Edits and `reset(values?)` abort a pending request. Pass the signal to your transport and read `failure()` for submission errors.
+- `reset(values)` replaces the defaults and clears dirty and validation state. Call `dispose()` for a standalone `createForm` binding. The hook cleans up on unmount.

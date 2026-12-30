@@ -110,3 +110,8 @@ export default function FormFormischDemoExample() {
 ### Complex
 
 <ComponentPreview name="form-formisch-complex" />
+
+## API Reference
+
+- Type `defaultValues` with Valibot’s `InferInput<typeof schema>`. A synchronous schema checks the values you pass to `form.setValue`. Apply any output transformations explicitly when saving.
+- Set `aria-invalid` from `form.error(path)` and give `FieldError` the full `form.issues(path)` list. Use the error element’s ID in the control’s `aria-describedby`.

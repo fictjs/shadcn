@@ -86,3 +86,8 @@ export default function FormNextDemoExample() {
 ### Complex
 
 <ComponentPreview name="form-next-complex" />
+
+## API Reference
+
+- Each successful control needs a `name`. Read single fields with `data.get(name)` and repeated choices with `data.getAll(name)`. Use the submitter’s name and value to distinguish actions.
+- Return field errors and a summary from the action to update `action.state()`. Reserve `action.error()` for thrown errors. Pass `action.reset` to the form’s `onReset` so native controls and action state reset together.

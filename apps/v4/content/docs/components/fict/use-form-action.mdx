@@ -61,3 +61,9 @@ export default function UseFormActionDemoExample() {
   )
 }
 ```
+
+## API Reference
+
+- `useFormAction(action, initial)` supplies `action(previous, data, signal)` with the last result, a `FormData` snapshot and an abort signal. Return the next state or a promise of it.
+- `submit(event)` prevents navigation and includes the submit button in the form data. Use `dispatch(data)` to provide the data directly. Duplicate submissions are ignored while `pending()` is true.
+- `state()` exposes the latest result. A thrown error is available through `error()`. `reset()` restores the initial state and cancels outstanding work. Dispose a standalone `createFormAction` binding when its owner goes away.

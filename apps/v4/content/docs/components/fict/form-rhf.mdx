@@ -125,3 +125,8 @@ export default function FormRhfDemoExample() {
 ### Password
 
 <ComponentPreview name="form-rhf-password" />
+
+## API Reference
+
+- `FormField` accepts `control={form.control(path)}` and a `render` callback. Read `field.value` inside the view and call `field.onChange(next)` with the control’s value or a typed updater.
+- Wrap one control in `FormControl`. `FormLabel`, `FormDescription` and `FormMessage` share its field identity. Use `fieldState.invalid` to style a custom field.
