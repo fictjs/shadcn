@@ -1,0 +1,53 @@
+---
+title: Forms
+description: Choose a Fict form binding, validate input and submit a typed draft.
+---
+
+## Choose a starting point
+
+- Use [Field](/docs/components/fict/field) to associate a control with its label, description and validation message.
+- Use [useForm](/docs/components/fict/use-form) to bind a typed draft, submit a snapshot and reset values.
+- Use [TanStack Form](/docs/components/fict/form-tanstack) with Zod or [Valibot](/docs/components/fict/form-formisch) with a Standard Schema validator.
+- Use [controlled fields](/docs/components/fict/form-rhf) to pass a value, error and change handler to a custom input.
+- Use [form actions](/docs/components/fict/form-next) when a native form should submit `FormData` to an asynchronous handler.
+
+The registry keeps the original example names for discovery. The implementations use Fict bindings and events. The `form-next` recipes run a local action that you can replace with an API call.
+
+## Install a runnable example
+
+```bash
+fictcn add form-tanstack-demo
+fictcn add form-formisch-array
+fictcn add form-next-demo
+```
+
+Each example includes the schema or action and the imports for its controls. Review the generated file in `src/examples`. Use `fictcn view form-tanstack-demo --dependencies` to see which packages are required before installation.
+
+## Bind a field
+
+Install `use-form-demo` to try a complete version with a submit button. Supply the initial values when creating the form. Read current values in the JSX and pass DOM changes back to the binding.
+
+```tsx
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useForm } from '@/lib/hooks/use-form'
+
+export function DisplayName(props: { save: (name: string) => Promise<void> }) {
+  const form = useForm({
+    defaultValues: { name: '' },
+    onSubmit: ({ value }) => props.save(value.name),
+  })
+  return (
+    <form onSubmit={event => { void form.submit(event) }}>
+      <Label for="display-name">Display name</Label>
+      <Input id="display-name" required value={form.value('name')}
+        onInput={event => form.setValue('name', event.currentTarget.value)} />
+      <button type="submit" disabled={form.submitting()}>Save</button>
+    </form>
+  )
+}
+```
+
+## Validate and recover
+
+The schema examples validate on submit and recheck edits after the first attempt. Set `aria-invalid` on the control and associate the error text with `aria-describedby`. Keep the draft visible while the user fixes it. Disable repeat submission while a request is pending and report a rejected request next to the form. Validate again in the server handler.

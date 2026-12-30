@@ -74,7 +74,7 @@ for (const filePath of walkFiles(docsRoot).filter(file => file.endsWith('.mdx'))
   }
 }
 
-const staleRoutes = ['/docs/directory', '/docs/forms', '/docs/changelog', '/docs/components/radix', '/docs/components/base']
+const staleRoutes = ['/docs/directory', '/docs/changelog', '/docs/components/radix', '/docs/components/base']
 for (const filePath of [...walkFiles(docsRoot), ...walkFiles(siteSourceRoot)]) {
   if (!/\.(?:mdx|[cm]?[jt]sx?)$/.test(filePath)) continue
   const source = fs.readFileSync(filePath, 'utf8')
