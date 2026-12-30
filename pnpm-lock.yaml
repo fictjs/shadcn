@@ -108,6 +108,9 @@ importers:
       '@fictjs/shadcn-themes':
         specifier: workspace:*
         version: link:packages/themes
+      '@fictjs/shadcn-typeset':
+        specifier: workspace:*
+        version: link:packages/typeset
       '@fictjs/slot':
         specifier: ^0.5.0
         version: 0.5.0(@fictjs/runtime@0.40.0)
@@ -477,6 +480,15 @@ importers:
       fict:
         specifier: ^0.40.0
         version: 0.40.0(@fictjs/ssr@0.40.0)
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/typeset:
+    devDependencies:
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(typescript@5.9.3)

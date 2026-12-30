@@ -15,6 +15,7 @@ export default defineConfig([
       'bin/fictcn': 'src/bin/fictcn.ts',
     },
     async onSuccess() {
+      await copyFile('packages/typeset/typeset.css', 'dist/typeset.css')
       await copyFile('templates/tailwind.css.txt', 'dist/tailwind.css')
       await mkdir('dist/styles', { recursive: true })
       const styles = JSON.parse(await readFile('packages/styles/src/classes.json', 'utf8'))

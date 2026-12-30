@@ -50,6 +50,7 @@
       "import": { "types": "./dist/utils.d.ts", "default": "./dist/utils.js" },
       "require": { "types": "./dist/utils.d.cts", "default": "./dist/utils.cjs" }
     },
+    "./typeset.css": "./dist/typeset.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },
@@ -77,6 +78,7 @@
     "build:message-parts": "pnpm --filter @fictjs/shadcn-message-parts build",
     "build:registry": "pnpm --filter @fictjs/shadcn-registry build",
     "build:styles": "pnpm --filter @fictjs/shadcn-styles build",
+    "build:typeset": "pnpm --filter @fictjs/shadcn-typeset build",
     "build:packages": "pnpm -r --filter './packages/*' build",
     "clean": "rimraf dist coverage",
     "dev": "tsup --config tsup.config.ts --watch",
@@ -136,6 +138,7 @@
     "@fictjs/shadcn-table": "workspace:*",
     "@fictjs/shadcn-tanstack-ai": "workspace:*",
     "@fictjs/shadcn-themes": "workspace:*",
+    "@fictjs/shadcn-typeset": "workspace:*",
     "@fictjs/slot": "^0.5.0",
     "@fictjs/ssr": "^0.40.0",
     "@fictjs/vite-plugin": "^0.40.0",

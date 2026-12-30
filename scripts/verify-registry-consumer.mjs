@@ -63,6 +63,8 @@ function checkPackageTypes() {
     import icons = require('@fictjs/shadcn-icons')
     import lucide = require('lucide')
     const Download = icons.createIcon(lucide.Download)
+    import typeset = require('@fictjs/shadcn-typeset')
+    const rhythm: typeset.Typeset = typeset.parseTypeset('?scale=18')
     import themes = require('@fictjs/shadcn-themes')
     const themeScript: string = themes.getThemeScript({ defaultTheme: 'system' })
     import markdown = require('@fictjs/shadcn-markdown')
@@ -122,6 +124,8 @@ function checkPackageTypes() {
     Icon({ icon: ArrowLeft, absoluteStrokeWidth: true, size: 32 })
     // @ts-expect-error only named Lucide nodes
     Icon({ icon: 'ArrowLeft' })
+    import { createTypeset } from '@fictjs/shadcn-typeset'
+    const presetCss: string = createTypeset({ heading: 'inherit' }).css
     import { useTheme, ThemeProvider } from '@fictjs/shadcn-themes'
     useTheme().setTheme(previous => previous === 'dark' ? 'light' : 'dark')
     // @ts-expect-error unknown preference
@@ -166,6 +170,11 @@ function checkPackageTypes() {
 
 async function prepareConsumer() {
   write('package.json', JSON.stringify({ name: 'registry-consumer', private: true, type: 'module' }))
+  for (const mod of [require('@fictjs/shadcn-typeset'), await import('@fictjs/shadcn-typeset')]) {
+    assert.equal(mod.createTypeset().className, 'typeset typeset-docs')
+  }
+  assert.equal(readFileSync(require.resolve('@fictjs/shadcn-typeset/typeset.css'), 'utf8'),
+    readFileSync(require.resolve('@fictjs/shadcn/typeset.css'), 'utf8'))
   for (const utils of [require('@fictjs/shadcn/utils'), await import('@fictjs/shadcn/utils')]) {
     const styleMap = utils.createStyleMap('.wrapper .cn-card { @apply flex; }')
     assert.equal(utils.transformStyle('<div class="cn-card" />', { styleMap }), '<div class="flex" />')

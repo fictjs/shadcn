@@ -1,0 +1,32 @@
+{
+  "name": "@fictjs/shadcn-typeset",
+  "version": "0.1.0",
+  "description": "Scoped typography for Fict Markdown, documentation and streaming chat",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fictjs/shadcn.git",
+    "directory": "packages/typeset"
+  },
+  "publishConfig": { "access": "public" },
+  "files": ["dist", "typeset.css", "LICENSE.shadcn"],
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./typeset.css": "./typeset.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}
