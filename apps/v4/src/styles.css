@@ -1071,6 +1071,18 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
 }
 
+.create-font-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 0.4rem;
+  max-height: 14rem;
+}
+
+.create-font-grid .create-option-card {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+}
+
 .footer-row {
   height: var(--footer-height);
   display: flex;

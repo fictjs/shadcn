@@ -6136,7 +6136,7 @@ function wireCreateRoute(): void {
     badgeSpans[1].textContent = state.theme
     badgeSpans[2].textContent = state.font
     badgeSpans[3].textContent = state.template
-    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme)
+    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme, state.font)
     if (copy) copy.dataset.copied = "false"
 
     if (!activeItem.block) {
@@ -6155,6 +6155,7 @@ function wireCreateRoute(): void {
         previewStageShell.replaceChildren(stage)
       }
       frame.dataset.theme = state.theme
+      frame.dataset.font = state.font
       return
     }
 

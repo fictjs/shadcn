@@ -20,6 +20,7 @@ import {
   buildCreateInstallCommand,
   createCatalog,
   createDefaults,
+  createFontOptions,
   createKindLabels,
   createKindOrder,
   installThemes,
@@ -195,13 +196,6 @@ const createBaseOptions: CreateOption[] = [
     title: "Fict Radix UI",
     description: "Accessible Fict primitives from @fictjs/radix-ui.",
   },
-]
-
-const createFontOptions: CreateOption[] = [
-  { name: "inter", title: "Inter", description: "Neutral, readable, and close to upstream defaults." },
-  { name: "geist", title: "Geist", description: "Tighter modern spacing with product-grade polish." },
-  { name: "figtree", title: "Figtree", description: "Soft, open letterforms for lighter interfaces." },
-  { name: "jetbrains-mono", title: "JetBrains Mono", description: "Monospaced rhythm for technical surfaces." },
 ]
 
 const createTemplateOptions: CreateOption[] = [
@@ -1034,7 +1028,7 @@ function CreatePage() {
   const { kind: activeKind, itemId: activeId, base, theme, font, template: starterTemplate } = createDefaults
   const activeItems = createCatalog[activeKind]
   const activeItem = activeItems[0]
-  const createInstallCommand = buildCreateInstallCommand(activeItem, theme)
+  const createInstallCommand = buildCreateInstallCommand(activeItem, theme, font)
 
   return (
     <div class="create-route-shell">
@@ -1174,7 +1168,7 @@ function CreatePage() {
               <p class="eyebrow">Customizer</p>
               <h2>Design system settings</h2>
               <p class="lead create-customizer-copy">
-                The CLI installs the selected theme. Add its class to your app and configure the font and project template separately.
+                Run these commands in your project, then add the selected theme class to the root element.
               </p>
             </div>
 
@@ -1220,7 +1214,7 @@ function CreatePage() {
               <div class="create-option-group-head">
                 <h3>Font</h3>
               </div>
-              <div class="create-option-grid">
+              <div class="create-option-grid create-font-grid">
                 {createFontOptions.map((option) => (
                   <button
                     type="button"
@@ -1229,7 +1223,6 @@ function CreatePage() {
                     class={font === option.name ? "create-option-card is-active" : "create-option-card"}
                   >
                     <span class="create-option-title">{option.title}</span>
-                    <span class="create-option-description">{option.description}</span>
                   </button>
                 ))}
               </div>

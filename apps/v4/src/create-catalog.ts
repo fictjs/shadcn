@@ -1,3 +1,4 @@
+import { fonts } from "../../../packages/styles/src/preset"
 import items from "../registry/create-items.json"
 
 export type CreateCatalogKind = "component" | "example" | "block" | "chart"
@@ -144,6 +145,8 @@ export const createCatalog: Record<CreateCatalogKind, CreateCatalogItem[]> = {
 export const installThemes = ["theme-default", ...items.theme.filter(name => name !== "theme-default")]
   .map(name => ({ name, title: displayName(name.slice(6)) }))
 
+export const createFontOptions = [...fonts].sort((a, b) => a.title.localeCompare(b.title))
+
 export const createDefaults = {
   kind: "component" as CreateCatalogKind,
   itemId: createCatalog.component[0].id,
@@ -153,9 +156,9 @@ export const createDefaults = {
   template: "vite",
 }
 
-export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string): string {
+export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string, font = createDefaults.font): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
   const direct = item.kind === "component" || (item.kind === "example" && !item.block)
   const install = direct ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
-  return [`${cli} init`, `${cli} theme apply ${theme}`, `${cli} ${install}`].join("\n")
+  return [`${cli} init --font ${font}`, `${cli} theme apply ${theme}`, `${cli} ${install}`].join("\n")
 }

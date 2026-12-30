@@ -7162,7 +7162,7 @@ test.describe("Fict shadcn website", () => {
     const code = page.locator(".create-command-code code")
     const copy = page.locator("[data-create-copy]")
     const cli = "pnpm dlx @fictjs/shadcn@latest"
-    const initial = [`${cli} init`, `${cli} theme apply theme-default`, `${cli} add button`].join("\n")
+    const initial = [`${cli} init --font inter`, `${cli} theme apply theme-default`, `${cli} add button`].join("\n")
 
     await expect(page.getByRole("heading", { name: "Customize everything." })).toBeVisible()
     await expect(page.getByLabel("Search items")).toBeVisible()
@@ -7182,7 +7182,7 @@ test.describe("Fict shadcn website", () => {
     await page.locator('[data-value="geist"]').click()
     await page.locator('[data-value="start"]').click()
     await expect(page.locator(".create-preview-badges span")).toHaveText(["radix", "theme-stone", "geist", "start"])
-    const selected = [`${cli} init`, `${cli} theme apply theme-stone`, `${cli} blocks add tables/users-table`].join("\n")
+    const selected = [`${cli} init --font geist`, `${cli} theme apply theme-stone`, `${cli} blocks add tables/users-table`].join("\n")
     await expect(code).toHaveText(selected)
     await copy.press("Enter")
     await expect.poll(clipboard).toEqual([initial, selected])

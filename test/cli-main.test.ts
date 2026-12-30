@@ -26,7 +26,7 @@ vi.mock('../src/commands/search', () => ({ runSearchFromRegistry: mocked.runSear
 vi.mock('../src/commands/blocks', () => ({ runBlocksInstall: mocked.runBlocksInstall }))
 vi.mock('../src/commands/theme', () => ({ runThemeApply: mocked.runThemeApply }))
 
-import { buildCreateInstallCommand, createCatalog, installThemes } from '../apps/v4/src/create-catalog'
+import { buildCreateInstallCommand, createCatalog, createFontOptions, installThemes } from '../apps/v4/src/create-catalog'
 import { getBuiltinExample } from '../src/registry/examples'
 import { main } from '../src/cli/main'
 import { getBuiltinBlock, getBuiltinComponent, getBuiltinTheme } from '../src/registry'
@@ -123,14 +123,15 @@ describe('CLI main command routing', () => {
       const { name } = installThemes[index % installThemes.length]
       vi.clearAllMocks()
       expect(getBuiltinTheme(name)).toMatchObject({ name })
-      const lines = buildCreateInstallCommand(item, name).split('\n')
+      const font = createFontOptions[index % createFontOptions.length].name
+      const lines = buildCreateInstallCommand(item, name, font).split('\n')
       expect(lines).toHaveLength(3)
       for (const line of lines) {
         const args = line.split(' ')
         expect(args.splice(0, 3)).toEqual(['pnpm', 'dlx', '@fictjs/shadcn@latest'])
         await main(['node', 'fictcn', ...args])
       }
-      expect(mocked.runInit).toHaveBeenCalledOnce()
+      expect(mocked.runInit).toHaveBeenCalledWith(expect.objectContaining({ font }))
       expect(mocked.runThemeApply).toHaveBeenCalledWith(expect.objectContaining({ themes: [name] }))
       if (component || example) {
         expect(mocked.runAdd).toHaveBeenCalledWith(expect.objectContaining({ components: [id] }))
