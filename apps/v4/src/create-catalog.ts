@@ -143,6 +143,10 @@ export const createCatalog: Record<CreateCatalogKind, CreateCatalogItem[]> = {
   chart: catalog("chart", createChartItems),
 }
 
+export const previewLayouts = ["preview-02", "preview", "preview-03"].filter(id =>
+  createCatalog.block.some(item => item.id === id),
+)
+
 export const installThemes = ["theme-default", ...items.theme.filter(name => name !== "theme-default")]
   .map(name => ({ name, title: displayName(name.slice(6)) }))
 

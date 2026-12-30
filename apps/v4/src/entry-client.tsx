@@ -16,6 +16,7 @@ import {
   createDefaults,
   createKindLabels,
   createKindOrder,
+  previewLayouts,
   type CreateCatalogItem,
   type CreateCatalogKind,
 } from "./create-catalog"
@@ -6075,9 +6076,10 @@ function wireCreateRoute(): void {
   const params = new URLSearchParams(window.location.search)
   let design = readCreateDesign(params)
   const kind = createKindOrder.find(candidate => candidate === params.get("kind"))
-  if (kind) state.kind = kind
+  const requested = params.get("item") ?? (design.preset && !kind ? previewLayouts[0] : null)
+  state.kind = kind ?? createKindOrder.find(key => createCatalog[key].some(item => item.id === requested)) ?? state.kind
   const items = createCatalog[state.kind]
-  state.itemId = items.find(item => item.id === params.get("item"))?.id || items[0].id
+  state.itemId = items.find(item => item.id === requested)?.id || items[0].id
 
   // Only accept values rendered by the server. Never interpolate a shared query
   // into selectors, the preview source, or CLI commands.
@@ -6093,7 +6095,7 @@ function wireCreateRoute(): void {
     const url = new URL(window.location.href)
     for (const key of ["kind", "itemId", ...settings] as const) {
       const param = key === "itemId" ? "item" : key
-      if (state[key] === createDefaults[key]) url.searchParams.delete(param)
+      if (state[key] === createDefaults[key] && !(key === "itemId" && design.preset)) url.searchParams.delete(param)
       else url.searchParams.set(param, state[key])
     }
     writeCreateDesign(url.searchParams, design)
@@ -6136,6 +6138,13 @@ function wireCreateRoute(): void {
   const renderPreview = async () => {
     syncLocation()
     const activeItem = getActiveItem()
+    const switcher = routeShell.querySelector<HTMLElement>(".create-preview-layouts")
+    if (switcher) {
+      switcher.hidden = state.kind !== "block" || !previewLayouts.includes(activeItem.id)
+      switcher.querySelectorAll<HTMLButtonElement>("[data-preview-layout]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.previewLayout === activeItem.id))
+      })
+    }
     previewTitle.textContent = activeItem.title
     previewDescription.textContent = activeItem.description
     badgeSpans[0].textContent = design.preset?.style ?? state.base
@@ -6239,6 +6248,15 @@ function wireCreateRoute(): void {
     if (target.closest("[data-create-reset]")) {
       design = readCreateDesign(new URLSearchParams())
       Object.assign(state, createDefaults)
+      filterInput.value = ""
+      void render()
+      return
+    }
+
+    const layout = target.closest<HTMLButtonElement>("[data-preview-layout]")?.dataset.previewLayout
+    if (layout && previewLayouts.includes(layout)) {
+      state.kind = "block"
+      state.itemId = layout
       filterInput.value = ""
       void render()
       return

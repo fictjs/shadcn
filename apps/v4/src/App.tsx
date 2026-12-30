@@ -25,6 +25,7 @@ import {
   createKindLabels,
   createKindOrder,
   installThemes,
+  previewLayouts,
 } from "./create-catalog"
 
 interface AppProps {
@@ -1138,6 +1139,12 @@ function CreatePage() {
               </div>
             </div>
 
+            <div class="create-preview-layouts" role="group" aria-label="Preview layouts" hidden>
+              {previewLayouts.map((name, index) => (
+                <button key={name} type="button" class="button button-ghost" data-preview-layout={name}
+                  aria-label={`Preview layout ${index + 1}`} aria-pressed="false">0{index + 1}</button>
+              ))}
+            </div>
             <div class="create-preview-stage-shell">
               <div class="create-preview-stage create-preview-stage-component">
                 <RegistryPreview name={activeId} />

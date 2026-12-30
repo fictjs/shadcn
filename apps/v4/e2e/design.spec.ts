@@ -181,3 +181,25 @@ test("Create shuffle keeps locked fields, supports shortcuts and expands random 
   await page.keyboard.press("r")
   await expect(lock).toHaveAttribute("aria-pressed", "false")
 })
+
+test("Create preview links resolve item kinds and keep the design across all layouts", async ({ page }) => {
+  await page.goto("/create?preset=mira")
+  const preview = page.frameLocator(".create-preview-stage iframe").locator("#preview")
+  const preset = page.getByRole("combobox", { name: "Preset", exact: true })
+  await expect(preview).toHaveAttribute("data-ready", "preview-02")
+  for (const [index, id] of ["preview-02", "preview", "preview-03"].entries()) {
+    const option = page.getByRole("button", { name: "Preview layout " + (index + 1) })
+    await option.click()
+    await expect(option).toHaveAttribute("aria-pressed", "true")
+    await expect(preview).toHaveAttribute("data-ready", id)
+    await expect(preset).toHaveValue("mira")
+    await expect(page.locator(".create-command-code code")).toContainText("blocks add " + id)
+    expect(new URL(page.url()).searchParams.get("item")).toBe(id)
+  }
+  await page.getByRole("button", { name: "Components", exact: true }).click()
+  await page.reload()
+  await expect(preview).toHaveAttribute("data-ready", "button")
+  await page.goto("/create?preset=vega&item=select-demo")
+  await expect(preview).toHaveAttribute("data-ready", "select-demo")
+  await expect(page.locator(".create-command-code code")).toContainText("latest add select-demo")
+})
