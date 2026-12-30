@@ -37,13 +37,18 @@ export function renderRegistryCss(item: { cssVars?: unknown; css?: unknown }) {
   const sections: string[] = []
   for (const mode of ['light', 'dark'] as const) {
     const declarations: Record<string, string> = {}
-    for (const [key, value] of Object.entries(vars[mode] ?? {})) {
-      const name = variable(key)
+    const inputs = new Map(Object.entries(vars[mode] ?? {}).map(([key, value]) => [variable(key), value]))
+    for (const [name, value] of inputs) {
       const token = '--' + name
       const asHsl = channels.test(value.trim())
       const standalone = /^(?:chart-|sidebar)/.test(name)
       declarations[token] = asHsl && standalone ? 'hsl(' + value + ')' : value
-      if (name === 'radius') {
+      // A Fict design may provide both HSL channels and the exact v4 color.
+      // Retain that pair regardless of key order and avoid a second prefix.
+      if (name.startsWith('fictcn-') && inputs.has(name.slice(7))) continue
+      if (inputs.has('fictcn-' + name)) {
+        theme['--color-' + name] = 'var(--fictcn-' + name + ')'
+      } else if (name === 'radius') {
         for (const [key, scale] of Object.entries(radiusScale)) {
           theme['--radius-' + key] = scale === 1 ? 'var(--radius)' : 'calc(var(--radius) * ' + scale + ')'
         }

@@ -8,6 +8,19 @@ import { buildRegistry, renderRegistryCss } from '../packages/registry/src'
 import { runAdd, runDiff, runRemove, runUpdate, runView } from '../src'
 import palettes from '../src/registry/builtin/palettes.json'
 
+it('preserves paired fallback channels and exact Fict colors in either key order', () => {
+  for (const values of [
+    { '--primary': '0 0% 20%', '--fictcn-primary': 'oklch(0.3 0 0)' },
+    { 'fictcn-primary': 'oklch(0.3 0 0)', 'primary': '0 0% 20%' },
+  ]) {
+    const css = renderRegistryCss({ cssVars: { light: values } })
+    expect(css).toContain('--color-primary: var(--fictcn-primary);')
+    expect(css).toContain('--primary: 0 0% 20%;')
+    expect(css).toContain('--fictcn-primary: oklch(0.3 0 0);')
+    expect(css).not.toContain('--fictcn-fictcn-')
+  }
+})
+
 it('renders nested CSS, plugins and variables in Tailwind 4 order', () => {
   const text = renderRegistryCss({
     cssVars: {
