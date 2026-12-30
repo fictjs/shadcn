@@ -131,7 +131,7 @@ function Links(props: { items: readonly (readonly string[])[]; columns?: boolean
     <ul
       class={
         props.columns
-          ? 'grid max-h-64 w-[37.5rem] max-w-[calc(100vw-4rem)] gap-2 overflow-y-auto p-1 sm:grid-cols-2'
+          ? 'grid max-h-64 w-[37.5rem] max-w-[calc(100vw-4rem)] grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-2 overflow-y-auto p-1'
           : 'grid max-h-60 w-96 max-w-[calc(100vw-4rem)] overflow-y-auto p-1'
       }
     >
