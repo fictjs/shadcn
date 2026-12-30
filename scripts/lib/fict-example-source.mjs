@@ -27,6 +27,7 @@ export function loadFictExampleSource({ exampleRoot, componentName, previewName 
 
 // Only these exact external entry points are distributed in example source.
 const packages = new Map([
+  ['@fictjs/id', '@fictjs/id@^0.5.0'],
   ['@shadcn/helpers/ai-sdk', '@shadcn/helpers@0.3.0'],
   ['ai/ui', 'ai@7.1.22'],
   ['lucide', 'lucide@0.474.0'],

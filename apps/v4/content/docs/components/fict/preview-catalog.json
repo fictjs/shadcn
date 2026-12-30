@@ -780,7 +780,8 @@
     "questionnaire-card",
     "questionnaire-dialog",
     "questionnaire-animated",
-    "questionnaire-navigation-state"
+    "questionnaire-navigation-state",
+    "questionnaire-example"
   ],
   "code-block": [
     "code-block-demo",

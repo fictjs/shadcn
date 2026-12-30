@@ -1,3 +1,4 @@
+import { checkGalleryQuestionnaire } from './gallery-questionnaire-browser.mjs'
 import { checkGalleryConversation } from './gallery-conversation-browser.mjs'
 import { checkPaginationLabels } from './pagination-labels-browser.mjs'
 import { checkGalleryItems } from './gallery-items-browser.mjs'
@@ -150,6 +151,7 @@ export async function checkBrowserExamples(url, names) {
     }
     expect(errors).toEqual([])
     await checkInteractions(page, mount)
+    await checkGalleryQuestionnaire(page, mount)
     await checkGalleryConversation(page, mount)
     await checkPaginationLabels(page, mount)
     await checkGalleryItems(page, mount)

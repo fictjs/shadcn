@@ -82,6 +82,8 @@ export default function Demo() { return null }`
     expect(extractFictPackageDependencies(sample)).toEqual(['valibot@1.5.0', 'zod@^4.1.8'])
     expect(extractFictPackageDependencies("import { createChat } from '@shadcn/helpers/ai-sdk'")).toEqual(['@shadcn/helpers@0.3.0'])
     expect(extractFictPackageDependencies("import { isToolUIPart } from 'ai/ui'")).toEqual(['ai@7.1.22'])
+    expect(extractFictPackageDependencies("import { useId } from '@fictjs/id'")).toEqual(['@fictjs/id@^0.5.0'])
+    expect(() => validateFictExampleSource(sample + "\nimport '@fictjs/id/private'")).toThrow('non-registry')
     expect(extractFictPackageDependencies("import { Check } from 'lucide'")).toEqual(['lucide@0.474.0'])
     expect(() => validateFictExampleSource(sample)).not.toThrow()
     expect(() => validateFictExampleSource(sample.replace("'zod'", "'zod/internal'"))).toThrow('non-registry')
@@ -132,6 +134,7 @@ export default function Demo() { return <Button>{mobile()() ? 'Tap' : 'Click'}</
     expectCuratedFamily('message')
     expectCuratedFamily('message-scroller')
     expectCuratedFamily('questionnaire')
+    expect(loadFictExampleSource({ exampleRoot: repositoryExampleRoot, componentName: 'questionnaire', previewName: 'questionnaire-example' })).toContain("QuestionnaireCardQuestions")
     expectCuratedFamily('trace')
     const demos = {
       'qr-code': ['<QRCode value={value}', 'title="Share a link"', '<Input aria-label="QR code text"'],
