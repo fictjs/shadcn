@@ -43,4 +43,24 @@ export async function checkGallerySelect(page, mount) {
     }
     await expect(trigger).toHaveText(label)
   }
+
+  await mount('field-rtl')
+  await expect(trigger).toHaveCount(2)
+  for (const [lang, dir, month] of [['ar', 'rtl', '١'], ['en', 'ltr', '01'], ['he', 'rtl', '01']]) {
+    await page.getByLabel('Preview language').selectOption(lang)
+    for (const [index, value] of [month, '2024'].entries()) {
+      const current = trigger.nth(index)
+      await expect(current).toHaveCSS('direction', dir)
+      await current.click()
+      await expect(panel).toHaveCSS('direction', dir)
+      const choice = panel.getByRole('option').first()
+      await expect(choice).toHaveText(value)
+      if (lang === 'ar') await choice.click()
+      else {
+        await expect(choice).toHaveAttribute('aria-selected', 'true')
+        await page.keyboard.press('Escape')
+      }
+      await expect(current).toHaveText(value)
+    }
+  }
 }
