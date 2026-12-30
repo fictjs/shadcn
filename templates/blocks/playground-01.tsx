@@ -1,7 +1,6 @@
 import { useClipboard } from '@fictjs/hooks'
 import { onDestroy, onMount } from 'fict'
 import { createSignal } from 'fict/advanced'
-import { Check, Code, Copy, MoreHorizontal, RotateCcw } from 'lucide'
 import { Button } from '@/components/ui/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import {
@@ -10,7 +9,6 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/components/ui/native-select'
@@ -20,6 +18,13 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { playgroundModels, playgroundPresets, playgroundSliders } from './playground-01-data'
+import {
+  CheckIcon,
+  CodeIcon,
+  CopyIcon,
+  MoreHorizontalIcon,
+  RotateCcwIcon,
+} from '@/lib/example-icons'
 
 const modes = ['Complete', 'Insert', 'Edit']
 type Parameter = (typeof playgroundSliders)[number]['name']
@@ -106,7 +111,7 @@ function CopyButton(props: { value: string; label: string }) {
   return (
     <div class="flex flex-wrap items-center gap-2">
       <Button type="button" size="sm" variant="outline" onClick={copy}>
-        <Icon icon={clipboard.copied() ? Check : Copy} size={16} /> {props.label}
+        {clipboard.copied() ? <CheckIcon size={16} /> : <CopyIcon size={16} />} {props.label}
       </Button>
       <span role="status" class="text-xs">{failed() ? 'Copy failed. Select the text to copy it.' : clipboard.copied() ? 'Copied' : ''}</span>
     </div>
@@ -214,11 +219,11 @@ export function Playground01Block() {
           </PopoverContent>
         </Popover>
         <Button variant="secondary" onClick={() => { message(''); modal('Save preset') }}>Save</Button>
-        <Button variant="secondary" onClick={() => modal('View code')}><Icon icon={Code} size={16} /> View code</Button>
+        <Button variant="secondary" onClick={() => modal('View code')}><CodeIcon size={16} /> View code</Button>
         <Button variant="secondary" onClick={() => { link(shareLink(settings())); modal('Share preset') }}>Share</Button>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <Button variant="secondary" size="icon" aria-label="Preset actions"><Icon icon={MoreHorizontal} size={16} /></Button>
+            <Button variant="secondary" size="icon" aria-label="Preset actions"><MoreHorizontalIcon size={16} /></Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" onCloseAutoFocus={(event: Event) => { if (opened()) event.preventDefault() }}>
             <DropdownMenuItem onSelect={() => modal('Preferences')}>Preferences</DropdownMenuItem>
@@ -254,7 +259,7 @@ export function Playground01Block() {
           </Tabs>
           <div class="flex flex-wrap items-center gap-2">
             <Button onClick={submit}>Submit</Button>
-            <Button variant="secondary" size="icon" aria-label="Reset playground" onClick={reset}><Icon icon={RotateCcw} size={16} /></Button>
+            <Button variant="secondary" size="icon" aria-label="Reset playground" onClick={reset}><RotateCcwIcon size={16} /></Button>
             <span class="min-w-0 text-xs text-muted-foreground">Local request preview. No model is connected.</span>
           </div>
           {message() && !opened() && <p role="alert" class="text-sm text-destructive">{message()}</p>}

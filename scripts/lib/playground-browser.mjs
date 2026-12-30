@@ -6,6 +6,7 @@ export async function checkPlayground(page, mount, example) {
   const tab = name => page.getByRole('tab', { name, exact: true })
   const preview = page.getByRole('region', { name: 'Request preview' })
   const dialog = page.getByRole('dialog')
+  await expect(button('View code').locator('svg[data-icon-library]')).toBeVisible()
   const model = page.getByRole('combobox', { name: 'Model' })
   const temperature = page.getByRole('slider', { name: 'Temperature' })
   await button('Submit').click()
