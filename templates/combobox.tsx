@@ -178,7 +178,7 @@ function TextControl(props: ControlProps) {
       disabled={disabled || model.disabled}
       readOnly={model.readOnly}
       required={required() && !model.values().length}
-      data-slot={chips ? 'combobox-chip-input' : 'combobox-input-control'}
+      data-slot={chips ? 'combobox-chip-input' : 'input-group-control'}
       class={cn('min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', chips && 'min-w-16 py-1', className)}
       ref={node => { input.current = node; attach(ref, node) }}
       onFocus={event => {
@@ -221,6 +221,10 @@ export function ComboboxClear(props: ButtonProps) {
   )
 }
 
+function ComboboxChevron() {
+  return <svg data-slot="combobox-trigger-icon" aria-hidden="true" class="cn-combobox-trigger-icon pointer-events-none size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg>
+}
+
 export function ComboboxInput(props: InputProps & { showClear?: boolean; showTrigger?: boolean }) {
   const { model, input } = useCombobox()
   const { class: classProp, className = classProp, children, showClear, showTrigger = true, ...rest } = props
@@ -234,6 +238,8 @@ export function ComboboxInput(props: InputProps & { showClear?: boolean; showTri
       {showClear && (model.values().length || model.query()) ? <ComboboxClear disabled={props.disabled || model.disabled || model.readOnly} /> : null}
       {showTrigger ? (
         <button
+          data-slot='input-group-button'
+          class='inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted'
           type='button' aria-label='Toggle options' tabIndex={-1} disabled={props.disabled || model.disabled}
           onMouseDown={event => event.preventDefault()}
           onClick={() => {
@@ -241,7 +247,7 @@ export function ComboboxInput(props: InputProps & { showClear?: boolean; showTri
             if (next) input.current?.focus()
             model.setOpen(next)
           }}
-        >⌄</button>
+        ><ComboboxChevron /></button>
       ) : null}
     </div>
   )
@@ -263,7 +269,7 @@ export function ComboboxCollection<T = string>(props: CollectionProps<T>) {
     const items = props.items ?? group?.() ?? model.items()
     return items.map((item, index) => children(item as T, index))
   }
-  return <>{render()}</>
+  return <div data-slot='combobox-collection' class='contents'>{render()}</div>
 }
 
 export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & CollectionProps<T> & { forceMount?: boolean }) {
@@ -278,7 +284,7 @@ export function ComboboxList<T = string>(props: Omit<DivProps, 'children'> & Col
       class={cn('max-h-64 overflow-auto rounded-md bg-popover p-1 text-popover-foreground outline-none', className)}
       {...rest}
     >
-      <ComboboxCollection items={items}>{children}</ComboboxCollection>
+      {typeof children === 'function' ? <ComboboxCollection items={items}>{children}</ComboboxCollection> : children}
     </div>
   ) : null
 }
@@ -477,7 +483,7 @@ export function ComboboxTrigger(props: TriggerProps) {
     onClick: click,
     onKeyDown: handleKey,
     ...rest,
-    children: <>{children}<svg aria-hidden="true" class="cn-combobox-trigger-icon pointer-events-none size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></>,
+    children: <>{children}<ComboboxChevron /></>,
   }, {
     get open() { return model.open() },
     get disabled() { return unavailable() },
@@ -508,7 +514,7 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       data-state={model.contains(value) ? 'selected' : 'idle'}
       data-highlighted={model.activeId() === optionId ? 'true' : undefined}
       class={cn(
-        'relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-start text-sm outline-none',
+        'relative flex w-full cursor-pointer select-none items-center rounded-sm ps-2 pe-8 py-1.5 text-start text-sm outline-none',
         'hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
@@ -526,6 +532,13 @@ export function ComboboxItem<T = string>(props: ItemProps<T>) {
       {...rest}
     >
       {children ?? model.label(value)}
+      {model.contains(value) ? (
+        <span data-slot='combobox-item-indicator' class='pointer-events-none absolute end-2 flex size-4 items-center justify-center' aria-hidden='true'>
+          <svg class='size-4' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+            <path d='m5 12 4 4L19 6' />
+          </svg>
+        </span>
+      ) : null}
     </button>
   ) : null
 }
