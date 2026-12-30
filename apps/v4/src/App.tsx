@@ -203,7 +203,7 @@ const createBaseOptions: CreateOption[] = [
 const createTemplateOptions: CreateOption[] = [
   { name: "kit", title: "Fict Kit", description: "Server rendering and file-based routing with Fict Kit." },
   { name: "vite", title: "Vite", description: "Fast client-first setup for focused Fict experiments." },
-  { name: "start", title: "Starter", description: "Minimal baseline with fewer assumptions up front." },
+  { name: "start", title: "Starter", description: "A minimal Fict Kit site pre-rendered for static hosting." },
 ]
 
 const colorModeStorageKey = "shadcn-v4-color-mode"
@@ -1160,6 +1160,28 @@ function CreatePage() {
               <div class="create-command-copy">
                 <p class="eyebrow">CLI</p>
                 <h3>Install in your Fict project</h3>
+              </div>
+              <div class="create-project-settings">
+                <div class="create-project-target" role="group" aria-label="Install destination">
+                  <button type="button" data-create-target="current" aria-pressed="true">Current project</button>
+                  <button type="button" data-create-target="new" aria-pressed="false">New project</button>
+                </div>
+                <div class="create-project-fields" hidden>
+                  <label>
+                    Project name
+                    <input value="my-app" data-project-name autoComplete="off" spellCheck={false} maxLength={128}
+                      aria-describedby="project-name-error" />
+                  </label>
+                  <label>
+                    Template
+                    <select data-project-template>
+                      {createTemplateOptions.map(option => (
+                        <option key={option.name} value={option.name}>{option.title}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <p role="alert" id="project-name-error" hidden>Use a project name like my-app, without spaces or paths.</p>
+                </div>
               </div>
               <pre class="doc-code create-command-code">
                 <code>{createInstallCommand}</code>

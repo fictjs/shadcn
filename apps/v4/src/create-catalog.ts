@@ -1,3 +1,4 @@
+import { isProjectName, isProjectTemplate } from "../../../src/core/starter"
 import type { CreateDesign } from "./create-design"
 import { encodePreset, fonts } from "../../../packages/styles/src/preset"
 import items from "../registry/create-items.json"
@@ -161,12 +162,21 @@ export const createDefaults = {
   template: "vite",
 }
 
-export function buildCreateInstallCommand(item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign): string {
+export function buildCreateInstallCommand(
+  item: CreateCatalogItem, theme: string, font = createDefaults.font, design?: CreateDesign,
+  project?: { name: string; template: string },
+): string {
   const cli = "pnpm dlx @fictjs/shadcn@latest"
   const direct = item.kind === "component" || (item.kind === "example" && !item.block)
   const install = direct ? `add ${item.id}` : `blocks add ${item.block ?? item.id}`
+  const flags = [design?.rtl && "--rtl", design?.pointer && "--pointer"].filter(Boolean)
+  if (project) {
+    if (!isProjectTemplate(project.template) || !isProjectName(project.name)) return ""
+    const settings = design?.preset ? ["--preset", encodePreset(design.preset), ...flags] : ["--font", font, theme]
+    const init = [cli, "init --template", project.template, "--name", project.name, ...settings, item.block ?? item.id].join(" ")
+    return [init, `cd ${project.name}`, "pnpm dev"].join("\n")
+  }
   if (design?.preset) {
-    const flags = [design.rtl && "--rtl", design.pointer && "--pointer"].filter(Boolean)
     const init = [cli, "init --preset", encodePreset(design.preset), ...flags].join(" ")
     return [init, `${cli} ${install}`].join("\n")
   }

@@ -6,6 +6,7 @@ import { loadConfig } from '../core/config'
 import { getBuiltinTheme } from '../registry'
 import { assertPackageSpec } from '../core/dependency'
 import { readJsonFile, readTextIfExists, resolvePathWithinRoot, upsertTextFile, writeJsonFile } from '../core/io'
+import { isProjectName, isProjectTemplate } from '../core/starter'
 import { detectPackageManager, installProject } from '../core/project'
 import type { InitOptions } from '../core/types'
 
@@ -113,8 +114,8 @@ async function checkTarget(target: string) {
 
 export async function createProject(options: InitOptions, initialize: Initialize) {
   const { template = 'vite', name = 'my-app' } = options
-  if (!['vite', 'kit', 'start'].includes(template)) throw new Error('Choose a vite, kit or start template.')
-  if (!/^[a-z0-9][a-z0-9._-]{0,127}$/i.test(name) || /^(node_modules|favicon\.ico)$/i.test(name)) {
+  if (!isProjectTemplate(template)) throw new Error('Choose a vite, kit or start template.')
+  if (!isProjectName(name)) {
     throw new Error('Use a project name such as my-app under the working directory.')
   }
   const parent = path.resolve(options.cwd ?? process.cwd())

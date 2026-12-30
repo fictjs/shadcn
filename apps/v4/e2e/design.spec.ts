@@ -253,3 +253,19 @@ test.describe("Create mobile workspace", () => {
     await expect(page.getByRole("combobox", { name: "Theme color" })).toHaveValue("blue")
   })
 })
+
+test("Create starter command carries the complete design on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 720 })
+  await page.goto("/create?preset=mira&rtl=true&pointer=true&item=button&project=my-kit&template=kit")
+  const code = page.locator(".create-command-code code")
+  await expect(code).toHaveText([
+    `pnpm dlx @fictjs/shadcn@latest init --template kit --name my-kit --preset ${encodePreset(resolvePreset("mira"))} --rtl --pointer button`,
+    "cd my-kit",
+    "pnpm dev",
+  ].join("\n"))
+  await page.getByRole("textbox", { name: "Project name" }).fill("compact")
+  await expect(code).toContainText("--name compact")
+  await expect(page.locator(".create-command-card")).toBeVisible()
+  expect(await page.locator(".create-command-code").evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})

@@ -8,10 +8,10 @@ import { withSiteBasePath } from "./site-path"
 import {
   configurePreview, previewKey, readCreateDesign, showCreateDesign, writeCreateDesign,
 } from "./create-design"
+import { wireProjectControls } from "./create-project"
 import { wireDesignActions } from "./create-design-actions"
 import { writeClipboardText } from "./clipboard"
 import {
-  buildCreateInstallCommand,
   createCatalog,
   createDefaults,
   createKindLabels,
@@ -6114,6 +6114,7 @@ function wireCreateRoute(): void {
       else url.searchParams.set(param, state[key])
     }
     writeCreateDesign(url.searchParams, design)
+    project.write(url.searchParams)
     if (url.href !== window.location.href) {
       if (share) share.dataset.copied = "false"
       history.replaceState(history.state, "", url)
@@ -6128,6 +6129,13 @@ function wireCreateRoute(): void {
 
   const getActiveItems = (): CreateCatalogItem[] => createCatalog[state.kind]
   const getActiveItem = (): CreateCatalogItem => getActiveItems().find((item) => item.id === state.itemId) || getActiveItems()[0]
+
+  const project = wireProjectControls(routeShell, params, state, () => {
+    syncLocation()
+    renderControls()
+    badgeSpans[3].textContent = state.template
+    commandCode.textContent = project.render(getActiveItem(), design)
+  })
 
   const renderList = () => {
     const normalizedQuery = filterInput.value.trim().toLowerCase()
@@ -6166,8 +6174,7 @@ function wireCreateRoute(): void {
     badgeSpans[1].textContent = design.preset?.theme ?? state.theme
     badgeSpans[2].textContent = design.preset?.font ?? state.font
     badgeSpans[3].textContent = state.template
-    commandCode.textContent = buildCreateInstallCommand(activeItem, state.theme, state.font, design)
-    if (copy) copy.dataset.copied = "false"
+    commandCode.textContent = project.render(activeItem, design)
 
     // A customized showcase renders the same starter block the command installs.
     if (!activeItem.block || design.preset) {
@@ -6264,6 +6271,7 @@ function wireCreateRoute(): void {
       choosePanel("preview")
       design = readCreateDesign(new URLSearchParams())
       Object.assign(state, createDefaults)
+      project.reset()
       filterInput.value = ""
       void render()
       return
