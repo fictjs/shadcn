@@ -3,6 +3,7 @@ import comboboxSource from '../../../templates/combobox.tsx?raw'
 import selectSource from '../../../templates/select.tsx?raw'
 import formSource from '../../../templates/form.tsx?raw'
 import { componentSource, sourceFile } from './source-template'
+import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
 export const formComponentRegistry: RegistryEntry[] = [
@@ -289,10 +290,13 @@ import { createContext, useContext } from 'fict'
 import { cn } from '${context.imports.cn}'
 import { toggleVariants } from '${context.uiImport('toggle')}'
 
-type GroupProps = (
+type NativeProps =
   | Omit<ToggleGroupPrimitive.ToggleGroupSingleProps, 'style'>
   | Omit<ToggleGroupPrimitive.ToggleGroupMultipleProps, 'style'>
-) & {
+
+${groupSelection('ToggleGroup')}
+
+type GroupProps = SelectionProps & {
   class?: string
   className?: string
   variant?: 'default' | 'outline'
@@ -313,6 +317,7 @@ type ToggleGroupContextValue = Pick<GroupProps, 'variant' | 'size' | 'spacing'>
 const ToggleGroupContext = createContext<ToggleGroupContextValue>({ spacing: 2 })
 
 export function ToggleGroup(props: GroupProps) {
+  const mode = selection(props)
   const {
     class: classProp, className = classProp,
     children,
@@ -320,6 +325,7 @@ export function ToggleGroup(props: GroupProps) {
     size,
     spacing = 2,
     orientation = 'horizontal',
+    type, multiple, value, defaultValue, onValueChange,
     style,
     ...rest
   } = props
@@ -338,6 +344,7 @@ export function ToggleGroup(props: GroupProps) {
         className,
       )}
       {...rest}
+      {...mode}
     >
       <ToggleGroupContext.Provider value={{ variant, size, spacing }}>
         {children}

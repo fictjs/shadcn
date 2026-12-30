@@ -1,5 +1,6 @@
 import navigationMenuSource from '../../../templates/navigation-menu.tsx?raw'
 import { componentSource } from './source-template'
+import { groupSelection } from './group-selection'
 import type { RegistryEntry } from '../types'
 
 const menuCheckboxState = `const [current, change] = useControllableState<CheckState>({
@@ -755,9 +756,13 @@ import { ChevronDownIcon, ChevronUpIcon } from '${context.aliasFor(context.confi
 
 import { cn } from '${context.imports.cn}'
 
-export function Accordion(props: Parameters<typeof AccordionPrimitive.Root>[0]) {
-  const { class: classProp, className = classProp, ...rest } = props
-  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} />
+type NativeProps = Parameters<typeof AccordionPrimitive.Root>[0]
+${groupSelection('Accordion')}
+
+export function Accordion(props: SelectionProps) {
+  const mode = selection(props)
+  const { class: classProp, className = classProp, type, multiple, value, defaultValue, onValueChange, ...rest } = props
+  return <AccordionPrimitive.Root data-slot='accordion' class={cn('flex w-full flex-col', 'cn-accordion', className)} {...rest} {...mode} />
 }
 
 type SlotProps = { asChild?: boolean }

@@ -101,3 +101,4 @@ export default function AccordionExample() {
 
 - `type="single"` allows one expanded item. Set `collapsible` to allow it to close. With `type="multiple"` several items can open independently.
 - Give each `AccordionItem` a stable `value`. Use `defaultValue` for the initial selection or `value` and `onValueChange` to control it.
+- For the array-based API, omit `type` and pass `defaultValue={["first"]}` or `value` with `onValueChange`. The default allows one selection or an empty array. Add `multiple` to select more than one item.

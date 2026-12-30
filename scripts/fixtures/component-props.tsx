@@ -2,7 +2,8 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger } from '@/components/ui/trace'
 import { TabsList, tabsListVariants } from '@/components/ui/tabs'
-import { AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
+import { ToggleGroup } from '@/components/ui/toggle-group'
+import { Accordion, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Toggle } from '@/components/ui/toggle'
 import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
@@ -15,6 +16,14 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ContextMenuContent, ContextMenuSeparator, ContextMenuLabel } from '@/components/ui/context-menu'
 import { MenubarTrigger, MenubarSubContent, MenubarShortcut } from '@/components/ui/menubar'
+
+export const singleAccordion = <Accordion type="single" onValueChange={next => next.toUpperCase()} />
+export const multipleAccordion = <Accordion multiple defaultValue={['a']} onValueChange={next => next.join(',')} />
+export const clearableToggle = <ToggleGroup defaultValue={['top']} onValueChange={next => next.join(',')} />
+// @ts-expect-error array and string selection modes cannot be mixed
+export const invalidGroup = <ToggleGroup type="single" multiple value={['a']} />
+// @ts-expect-error the shorthand takes arrays even with one selected item
+export const invalidAccordion = <Accordion value="one" />
 
 export function Disclosure() {
   return (
