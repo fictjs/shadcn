@@ -1,4 +1,4 @@
-import { CN_PACKAGE, RUNTIME_DEPENDENCIES } from "../../../src/core/constants"
+import { CN_PACKAGE, RUNTIME_DEPENDENCIES } from "../../../src/core/runtime-dependencies"
 import { isProjectName, isProjectTemplate } from "../../../src/core/starter"
 import { designSheet, parseDesignParts, type Design, type DesignPart } from "../../../packages/styles/src/design"
 import {
