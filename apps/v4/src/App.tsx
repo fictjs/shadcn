@@ -5053,17 +5053,17 @@ function DocCalendar(props: { variant: string; year: number; month: number; sele
   const rangeEndDate = rangeEnd === undefined ? undefined : toDateKey(new Date(year, month + (variant === "range" ? 1 : 0), rangeEnd))
   return (
     <div class={`doc-calendar is-${variant}`} data-slot="calendar" data-doc-calendar data-calendar-variant={variant} data-calendar-year={year} data-calendar-month={month} data-calendar-mode={variant === "range" || variant === "custom" ? "range" : "single"} data-selected-date={variant === "range" || variant === "custom" ? undefined : rangeStart} data-range-start={rangeStart} data-range-end={rangeEndDate} dir={variant === "rtl" || variant === "hijri" ? "rtl" : "ltr"} data-doc-rtl-direction={variant === "rtl" ? "true" : undefined}>
-      {Array.from({ length: months }, (_, index) => <DocCalendarMonth variant={variant} year={year} month={month + index} selectedDay={selectedDay} rangeEnd={rangeEnd} dropdown={dropdown && index === 0} showWeekNumbers={showWeekNumbers} monthIndex={index} />)}
+      {Array.from({ length: months }, (_, index) => <DocCalendarMonth variant={variant} year={year} month={month + index} startKey={rangeStart} endKey={rangeEndDate} dropdown={dropdown && index === 0} showWeekNumbers={showWeekNumbers} monthIndex={index} />)}
     </div>
   )
 }
 
-function DocCalendarMonth(props: { variant: string; year: number; month: number; selectedDay?: number; rangeEnd?: number; dropdown?: boolean; showWeekNumbers?: boolean; monthIndex: number }) {
+function DocCalendarMonth(props: { variant: string; year: number; month: number; startKey?: string; endKey?: string; dropdown?: boolean; showWeekNumbers?: boolean; monthIndex: number }) {
   const variant = untrack(() => props.variant)
   const sourceYear = untrack(() => props.year)
   const sourceMonth = untrack(() => props.month)
-  const selectedDay = untrack(() => props.selectedDay)
-  const rangeEndValue = untrack(() => props.rangeEnd)
+  const startKey = untrack(() => props.startKey)
+  const endKey = untrack(() => props.endKey)
   const dropdown = untrack(() => props.dropdown)
   const showWeekNumbers = untrack(() => props.showWeekNumbers)
   const monthIndex = untrack(() => props.monthIndex)
@@ -5094,12 +5094,10 @@ function DocCalendarMonth(props: { variant: string; year: number; month: number;
         {showWeekNumbers ? <span class="doc-calendar-week-heading">#</span> : null}{weekdays.map((label, index) => <span key={index} class="doc-calendar-weekday" role="columnheader" data-doc-rtl-text={isArabic ? "true" : undefined} data-text-ar={isArabic ? label : undefined} data-text-he={isArabic ? ["א", "ב", "ג", "ד", "ה", "ו", "ש"][index] : undefined} data-text-en={isArabic ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][index] : undefined}>{label}</span>)}
         {cells.map((cell, index) => {
           const dateKey = `${cell.date.getFullYear()}-${String(cell.date.getMonth() + 1).padStart(2, "0")}-${String(cell.date.getDate()).padStart(2, "0")}`
-          const startDate = selectedDay === undefined ? undefined : new Date(sourceYear, sourceMonth, selectedDay)
-          const endDate = rangeEndValue === undefined ? undefined : new Date(sourceYear, sourceMonth + (variant === "range" ? 1 : 0), rangeEndValue)
-          const rangeStart = startDate !== undefined && cell.date.getTime() === startDate.getTime()
-          const rangeEnd = endDate !== undefined && cell.date.getTime() === endDate.getTime()
-          const rangeMiddle = startDate !== undefined && endDate !== undefined && cell.date > startDate && cell.date < endDate
-          const selected = endDate !== undefined ? rangeStart || rangeEnd || rangeMiddle : !cell.outside && cell.day === selectedDay
+          const rangeStart = endKey !== undefined && dateKey === startKey
+          const rangeEnd = dateKey === endKey
+          const rangeMiddle = startKey !== undefined && endKey !== undefined && dateKey > startKey && dateKey < endKey
+          const selected = endKey !== undefined ? rangeStart || rangeEnd || rangeMiddle : !cell.outside && dateKey === startKey
           const booked = variant === "booked" && !cell.outside && cell.day >= 12 && cell.day <= 26
           const today = !cell.outside && cell.date.toDateString() === new Date().toDateString()
           return <Fragment key={dateKey}>{showWeekNumbers && index % 7 === 0 ? <span class="doc-calendar-week-number">{String(6 + index / 7).padStart(2, "0")}</span> : null}<button type="button" class={`doc-calendar-day${cell.outside ? " is-outside" : ""}${booked ? " is-booked" : ""}${today ? " is-today" : ""}${rangeStart ? " is-range-start" : ""}${rangeEnd ? " is-range-end" : ""}${rangeMiddle ? " is-range-middle" : ""}`} role="gridcell" data-doc-calendar-day data-day={cell.day} data-date={dateKey} data-outside={cell.outside ? "true" : undefined} aria-selected={selected ? "true" : "false"} disabled={booked}>{isHijri ? String(cell.day).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]) : cell.day}{variant === "custom" && !cell.outside ? <small>{new Date(year, month, cell.day).getDay() % 6 === 0 ? "$120" : "$100"}</small> : null}</button></Fragment>

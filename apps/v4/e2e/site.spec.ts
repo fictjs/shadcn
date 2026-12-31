@@ -1162,6 +1162,18 @@ test.describe("Fict shadcn website", () => {
     }
   })
 
+  test.describe("calendar before hydration", () => {
+    test.use({ javaScriptEnabled: false })
+
+    test("both months share the same selected range", async ({ page }) => {
+      await page.goto("/docs/components/fict/calendar")
+      const range = page.locator('[data-doc-preview-name="calendar-range"] [data-slot="calendar"]')
+      const year = await range.getAttribute("data-calendar-year")
+      await expect(range.locator(".is-range-start")).toHaveAttribute("data-date", `${year}-01-12`)
+      await expect(range.locator(".is-range-end")).toHaveAttribute("data-date", `${year}-02-11`)
+    })
+  })
+
   test("calendar docs match Fict geometry and date interactions", async ({ page }) => {
     await page.goto("/docs/components/fict/calendar")
     await waitForClientReady(page)
