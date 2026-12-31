@@ -7,7 +7,7 @@
 
 [Fict](https://github.com/fictjs/fict) components and tools inspired by [shadcn/ui](https://ui.shadcn.com). Use `fictcn` to copy source files into an application, customize them and review upstream changes before updating.
 
-## What's in this checkout
+## Features
 
 - Browse [1,136 registry entries](#built-in-registry), including 792 examples and 166 blocks.
 - Create a Vite, Node Kit or static Kit app in TypeScript or JavaScript. Share the UI package across a monorepo.
@@ -17,24 +17,12 @@
 - See [React shadcn/ui coverage](docs/react-parity.md) for the source revision, package mapping and compatibility limits.
 - Use [the website](apps/v4/README.md) for guides and interactive previews, or [Storybook](#storybook) for component development.
 
-### Try the source CLI
+### Create an app
 
-The new commands, templates and registry entries described here target the next release. The published 0.6.0 package supports the [existing application quick start](#quick-start). To try this checkout, run these commands in Bash or Zsh at the repository root.
-
-```bash
-pnpm install --frozen-lockfile
-pnpm build:packages
-pnpm build
-FICTCN_CLI="$PWD/dist/bin/fictcn.js"
-fictcn() {
-  node "$FICTCN_CLI" "$@"
-}
-```
-
-Change to your projects directory in the same terminal, then create an app.
+Run the CLI from your projects directory.
 
 ```bash
-fictcn create -t vite -n studio --preset nova button-group-example
+npx @fictjs/shadcn@latest create -t vite -n studio --preset nova button-group-example
 cd studio
 pnpm dev
 ```
@@ -105,13 +93,13 @@ export default defineConfig({
 })
 ```
 
-## Upgrading from 0.5.0
+## Upgrading from 0.5 or 0.6
 
 Update the existing entries in your app's `package.json` together to keep peer dependencies aligned. Keep each package in its current dependency section.
 
 | Package | Version |
 | --- | --- |
-| `@fictjs/shadcn` | `^0.6.0` |
+| `@fictjs/shadcn` | `^0.7.0` |
 | `fict`, `@fictjs/runtime` | `^0.40.0` |
 | `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/vite-plugin`, `@fictjs/webpack-plugin` if installed | `^0.40.0` |
 | `@fictjs/radix-ui` | `^0.5.0` |
@@ -440,7 +428,7 @@ pnpm storybook:smoke    # CI smoke test
 
 ## Development
 
-Install from the workspace root so the CLI can resolve the local packages.
+Install from the workspace root so the CLI can resolve the local packages. See the [publishing guide](docs/publishing.md) for CLI and standalone releases.
 
 ```bash
 pnpm install --frozen-lockfile

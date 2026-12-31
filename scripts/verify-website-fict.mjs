@@ -72,7 +72,7 @@ for (const page of pages) {
   // absent from the CLI commands that a reader would copy for this page.
   const installation = source.split('## Usage')[0].replace(/<TabsContent value="manual">[\s\S]*?<\/TabsContent>/g, '')
   if (/^fictcn add /m.test(installation)) {
-    assert.match(installation, /\(\/docs\/installation#use-the-source-cli\)/, `Missing CLI setup in ${page}`)
+    assert.match(installation, /\(\/docs\/installation#set-up-fictcn\)/, `Missing CLI setup in ${page}`)
   }
   const items = [...installation.matchAll(/(?:^|`)(?:fictcn|npx @fictjs\/shadcn(?:@latest)?) add ([^\n`]+)/gm)]
     .flatMap(match => match[1].trim().split(/\s+/))

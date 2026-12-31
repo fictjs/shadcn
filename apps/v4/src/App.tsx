@@ -1008,7 +1008,7 @@ function CreatePage() {
                   <span class="copy-icon-idle">Copy Command</span>
                   <span class="copy-icon-done">Copied</span>
                 </button>
-                <a class="button button-ghost" href={withSiteBasePath("/docs/installation#use-the-source-cli")}>
+                <a class="button button-ghost" href={withSiteBasePath("/docs/installation#set-up-fictcn")}>
                   Set up fictcn
                 </a>
               </div>
@@ -6581,7 +6581,7 @@ function ComponentsPage(props: { components: string[] }) {
         <p class="eyebrow">Components</p>
         <h1>Browse Components</h1>
         <p class="lead">
-          <a href={withSiteBasePath("/docs/installation#use-the-source-cli")}>Set up fictcn</a> to add the component source to your app.
+          <a href={withSiteBasePath("/docs/installation#set-up-fictcn")}>Set up fictcn</a> to add the component source to your app.
         </p>
       </div>
 

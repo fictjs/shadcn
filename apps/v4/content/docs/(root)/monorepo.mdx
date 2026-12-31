@@ -5,7 +5,7 @@ description: Share Fict components, tokens and dependencies across applications.
 
 ## Start with two packages
 
-The monorepo template in this checkout creates a web app and a shared, private UI package. Run the built CLI from the directory that should contain your new workspace.
+The monorepo template creates a web app and a shared, private UI package. Run the [CLI](/docs/installation) from the directory that should contain your new workspace.
 
 ```bash
 fictcn init --template kit --name studio --monorepo --preset mira button-group-example
@@ -31,7 +31,7 @@ export function SaveAction() {
 
 ## Add and maintain components
 
-Run these from the workspace root. A command inside `apps/web` selects the same UI package. Use a CLI on your PATH, or pass `--cwd` to the built binary from this checkout.
+Run these from the workspace root. A command inside `apps/web` selects the same UI package. Pass `--cwd` to select a project from another directory.
 
 ```bash
 fictcn add calendar-demo

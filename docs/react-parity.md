@@ -1,6 +1,6 @@
 # React shadcn/ui coverage in Fict
 
-The comparison uses [shadcn-ui/ui at 00d00f6a](https://github.com/shadcn-ui/ui/tree/00d00f6a6c64c5854dcfa5be1351d9f00c57383c), including `shadcn` 4.24.1. The [reference fixture](../test/fixtures/react-registry.json) records the exact revision. The changes in this checkout are unreleased. Use the [local CLI](../README.md#try-the-source-cli) to reproduce them.
+The comparison uses [shadcn-ui/ui at 00d00f6a](https://github.com/shadcn-ui/ui/tree/00d00f6a6c64c5854dcfa5be1351d9f00c57383c), including `shadcn` 4.24.1. The [reference fixture](../test/fixtures/react-registry.json) records the exact revision. Use [Fict shadcn 0.7.0](../README.md#install) to reproduce the examples.
 
 ## Registry and examples
 

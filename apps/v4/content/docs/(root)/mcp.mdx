@@ -3,16 +3,16 @@ title: MCP
 description: Connect a coding assistant to the Fict registry through a read-only MCP server.
 ---
 
-## Start from this checkout
+## Start the server
 
-The server uses stdio. Build the CLI as described in [Installation](/docs/installation) and configure your editor to start Node with the built file. Replace both paths in this example. This works before the new CLI is published.
+The server uses stdio. Configure your editor to start the [CLI](/docs/installation) in your project. Replace `/path/to/app` with the absolute project directory.
 
 ```json
 {
   "mcpServers": {
     "fictcn": {
-      "command": "node",
-      "args": ["/path/to/shadcn/dist/bin/fictcn.js", "--cwd", "/path/to/app", "mcp"]
+      "command": "npx",
+      "args": ["-y", "@fictjs/shadcn@0.7.0", "--cwd", "/path/to/app", "mcp"]
     }
   }
 }

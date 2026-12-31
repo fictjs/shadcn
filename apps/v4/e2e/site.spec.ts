@@ -7475,7 +7475,7 @@ test.describe("Fict shadcn website", () => {
     await expect(page.getByRole("heading", { name: "Customize everything." })).toBeVisible()
     await expect(page.getByLabel("Search items")).toBeVisible()
     await expect(code).toHaveText(initial)
-    await expect(page.getByRole("link", { name: "Set up fictcn" })).toHaveAttribute("href", "/docs/installation#use-the-source-cli")
+    await expect(page.getByRole("link", { name: "Set up fictcn" })).toHaveAttribute("href", "/docs/installation#set-up-fictcn")
     await copy.click()
     await expect.poll(clipboard).toEqual([initial])
 
@@ -7526,14 +7526,14 @@ test("navigation links remain clickable across header breakpoints", async ({ pag
   }
 })
 
-test("component guides lead to the source CLI used by the install commands", async ({ page }) => {
+test("component guides link to the npm CLI setup used by the install commands", async ({ page }) => {
   await page.goto("/docs/components/fict/calendar")
   const panel = page.locator(".doc-tabs-panel:visible")
   await expect(panel.locator("pre:visible")).toContainText("fictcn add calendar")
-  await panel.getByRole("link", { name: "source CLI" }).click()
-  await expect(page).toHaveURL(/\/docs\/installation#use-the-source-cli$/)
-  await expect(page.locator("#use-the-source-cli")).toBeVisible()
-  await expect(page.locator("pre").filter({ hasText: "FICTCN_CLI=" })).toBeVisible()
+  await panel.getByRole("link", { name: "Set up fictcn" }).click()
+  await expect(page).toHaveURL(/\/docs\/installation#set-up-fictcn$/)
+  await expect(page.locator("#set-up-fictcn")).toBeVisible()
+  await expect(page.locator("pre").filter({ hasText: "npm install --global @fictjs/shadcn@latest" })).toBeVisible()
 })
 
 test("manual installation exposes the component, supporting dependencies and every implementation file", async ({ page }) => {
