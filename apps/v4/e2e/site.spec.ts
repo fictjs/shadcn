@@ -1171,7 +1171,7 @@ test.describe("Fict shadcn website", () => {
     await expect(previews).toHaveCount(previewCatalog["calendar"].length)
     await expect(calendars).toHaveCount(11)
 
-    const expectedSizes = [
+    const minimumSizes = [
       ["214px", "297.188px"],
       ["250px", "333.188px"],
       ["214px", "297.188px"],
@@ -1184,10 +1184,18 @@ test.describe("Fict shadcn website", () => {
       ["240px", "222.281px"],
       ["270px", "353.188px"],
     ]
-    for (let index = 0; index < expectedSizes.length; index += 1) {
-      await expect(calendars.nth(index)).toHaveCSS("width", expectedSizes[index][0])
-      await expect(calendars.nth(index)).toHaveCSS("height", expectedSizes[index][1])
+    for (const [index, [width, height]] of minimumSizes.entries()) {
+      await expect(calendars.nth(index)).toHaveCSS("width", width)
+      await expect(calendars.nth(index)).toHaveCSS("min-height", height)
     }
+    const clippedDays = () => calendars.evaluateAll(elements => elements.flatMap(calendar => {
+      const card = calendar.closest(".doc-calendar-card") ?? calendar
+      const bottom = Math.min(calendar.getBoundingClientRect().bottom, card.getBoundingClientRect().bottom)
+      return Array.from(calendar.querySelectorAll("[data-doc-calendar-day]"))
+        .filter(day => day.getBoundingClientRect().bottom > bottom)
+        .map(day => day.getAttribute("data-date"))
+    }))
+    expect(await clippedDays()).toEqual([])
 
     const demo = calendars.nth(0)
     const initialDate = await demo.locator('[aria-selected="true"]').getAttribute("data-date")
@@ -1206,15 +1214,24 @@ test.describe("Fict shadcn website", () => {
     await expect(demo.locator('[aria-selected="true"]')).toHaveAttribute("data-date", targetDate)
 
     const range = calendars.nth(3)
-    await expect(range.locator('[data-doc-calendar-day]')).toHaveCount(63)
-    await expect(range.locator(".is-range-start")).toHaveAttribute("data-date", "2026-01-12")
-    await expect(range.locator(".is-range-end")).toHaveAttribute("data-date", "2026-02-11")
+    // The server renders the current year, which may differ from the browser's
+    // local year at midnight. Count complete Sunday-to-Saturday weeks.
+    const weeksInMonth = (month: number) => {
+      const start = new Date(Date.UTC(initialYear, month, 1))
+      const end = new Date(Date.UTC(initialYear, month + 1, 0))
+      return Math.ceil((start.getUTCDay() + end.getUTCDate()) / 7)
+    }
+    const februaryWeeks = weeksInMonth(1)
+    await expect(range.locator('[data-doc-calendar-day]')).toHaveCount(7 * (weeksInMonth(0) + februaryWeeks))
+    await expect(range.locator(".is-range-start")).toHaveAttribute("data-date", `${initialYear}-01-12`)
+    await expect(range.locator(".is-range-end")).toHaveAttribute("data-date", `${initialYear}-02-11`)
     await expect(range.locator('[data-doc-calendar-nav="previous"]').first()).toBeVisible()
     await expect(range.locator('[data-doc-calendar-nav="next"]').last()).toBeVisible()
-    await range.locator('[data-date="2026-01-20"]').click()
-    await range.locator('[data-date="2026-02-05"]').click()
-    await expect(range.locator(".is-range-start")).toHaveAttribute("data-date", "2026-01-20")
-    await expect(range.locator(".is-range-end")).toHaveAttribute("data-date", "2026-02-05")
+    // The first week of February can also appear in January's trailing cells.
+    await range.locator(`[data-date="${initialYear}-01-20"]:not([data-outside])`).click()
+    await range.locator(`[data-date="${initialYear}-02-05"]:not([data-outside])`).click()
+    await expect(range.locator(".is-range-start:not([data-outside])")).toHaveAttribute("data-date", `${initialYear}-01-20`)
+    await expect(range.locator(".is-range-end:not([data-outside])")).toHaveAttribute("data-date", `${initialYear}-02-05`)
 
     const presets = calendars.nth(5)
     const presetDate = await page.evaluate(() => {
@@ -1229,7 +1246,11 @@ test.describe("Fict shadcn website", () => {
     await expect(time.getByLabel("End Time")).toHaveValue("12:30:00")
     await expect(calendars.nth(7).locator("button:disabled")).toHaveCount(15)
     await expect(calendars.nth(8).locator("small").first()).toHaveText(/\$1(?:00|20)/)
-    await expect(calendars.nth(9).locator(".doc-calendar-week-number")).toHaveCount(4)
+    await expect(calendars.nth(9).locator(".doc-calendar-week-number")).toHaveCount(februaryWeeks)
+    // March needs at least five rows even when February fits in four.
+    await calendars.nth(7).getByRole("button", { name: "Go to the Next Month" }).click()
+    await expect(calendars.nth(7).locator("[data-doc-calendar-day]")).toHaveCount(7 * weeksInMonth(2))
+    expect(await clippedDays()).toEqual([])
 
     const rtl = page.locator('[data-doc-preview-name="calendar-rtl"]')
     await rtl.getByLabel("Preview language").selectOption("he")

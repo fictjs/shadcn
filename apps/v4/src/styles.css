@@ -4068,11 +4068,12 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-card-rtl-preview[data-lang="ar"] { font-family: "Noto Sans Arabic Variable", sans-serif; }
 .doc-card-rtl-preview[data-lang="he"] { font-family: "Noto Sans Hebrew Variable", sans-serif; }
 
+/* A month can span four, five or six rows. Let the card grow with the grid. */
 .doc-calendar {
   --doc-calendar-cell: 28px;
   display: flex;
   width: 214px;
-  height: 297.1875px;
+  min-height: 297.1875px;
   gap: 1rem;
   padding: 0.5rem;
   border: 1px solid var(--border);
@@ -4081,14 +4082,14 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
   background: var(--background);
   font-size: 0.875rem;
 }
-.doc-calendar.is-hijri { --doc-calendar-cell: 32px; width: 250px; height: 333.1875px; padding: 0.75rem; font-family: "Noto Sans Arabic Variable", sans-serif; }
-.doc-calendar.is-range { width: 424px; height: 258.28125px; padding: 0.5rem; border: 0; border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--border); }
-.doc-calendar.is-presets { --doc-calendar-cell: 38px; width: 266px; height: 348.28125px; padding: 0; border: 0; }
-.doc-calendar.is-time { width: 196px; height: 278.28125px; padding: 0; border: 0; }
-.doc-calendar.is-booked { width: 212px; height: 222.28125px; padding: 0.5rem; border: 0; }
-.doc-calendar.is-custom { --doc-calendar-cell: 48px; width: 352px; height: 378.28125px; padding: 0.5rem; border: 0; }
-.doc-calendar.is-week { width: 240px; height: 222.28125px; padding: 0.5rem; border: 0; }
-.doc-calendar.is-rtl { --doc-calendar-cell: 36px; width: 270px; height: 353.1875px; font-family: inherit; }
+.doc-calendar.is-hijri { --doc-calendar-cell: 32px; width: 250px; min-height: 333.1875px; padding: 0.75rem; font-family: "Noto Sans Arabic Variable", sans-serif; }
+.doc-calendar.is-range { width: 424px; min-height: 258.28125px; padding: 0.5rem; border: 0; border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--border); }
+.doc-calendar.is-presets { --doc-calendar-cell: 38px; width: 266px; min-height: 348.28125px; padding: 0; border: 0; }
+.doc-calendar.is-time { width: 196px; min-height: 278.28125px; padding: 0; border: 0; }
+.doc-calendar.is-booked { width: 212px; min-height: 222.28125px; padding: 0.5rem; border: 0; }
+.doc-calendar.is-custom { --doc-calendar-cell: 48px; width: 352px; min-height: 378.28125px; padding: 0.5rem; border: 0; }
+.doc-calendar.is-week { width: 240px; min-height: 222.28125px; padding: 0.5rem; border: 0; }
+.doc-calendar.is-rtl { --doc-calendar-cell: 36px; width: 270px; min-height: 353.1875px; font-family: inherit; }
 .doc-calendar-month { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 0.75rem; }
 .doc-calendar-caption { position: relative; display: flex; height: var(--doc-calendar-cell); flex: 0 0 auto; align-items: center; justify-content: space-between; }
 .doc-calendar-caption > button {
@@ -4131,11 +4132,11 @@ a.doc-item:hover { background: color-mix(in oklab, var(--accent) 50%, transparen
 .doc-calendar.is-range .doc-calendar-day.is-range-middle:nth-of-type(7n) { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
 
 .doc-calendar-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--card); }
-.doc-calendar-card.is-presets { width: 300px; height: 461.28125px; padding: 0.75rem; }
-.doc-calendar-card.is-time { width: 220px; height: 465.78125px; padding: 0.75rem; }
-.doc-calendar-card.is-compact { width: 212px; height: 222.28125px; border-radius: var(--radius); }
-.doc-calendar-card.is-custom { width: 352px; height: 378.28125px; border-radius: var(--radius); }
-.doc-calendar-card.is-week { width: 240px; height: 222.28125px; border-radius: var(--radius); }
+.doc-calendar-card.is-presets { width: 300px; min-height: 461.28125px; padding: 0.75rem; }
+.doc-calendar-card.is-time { width: 220px; min-height: 465.78125px; padding: 0.75rem; }
+.doc-calendar-card.is-compact { width: 212px; min-height: 222.28125px; border-radius: var(--radius); }
+.doc-calendar-card.is-custom { width: 352px; min-height: 378.28125px; border-radius: var(--radius); }
+.doc-calendar-card.is-week { width: 240px; min-height: 222.28125px; border-radius: var(--radius); }
 .doc-calendar-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem -0.75rem -0.75rem; padding: 0.75rem; border-top: 1px solid var(--border); }
 .doc-calendar-presets button { flex: 1 1 30%; height: 1.75rem; border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--foreground); background: var(--background); font: inherit; font-size: 0.8rem; }
 .doc-calendar-time-fields { display: grid; gap: 1rem; margin: 0.75rem -0.75rem -0.75rem; padding: 1rem 0.75rem; border-top: 1px solid var(--border); }
