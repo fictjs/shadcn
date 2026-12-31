@@ -13336,6 +13336,28 @@ body[data-dashboard-drawer-open="true"] {
 }
 
 @media (min-width: 861px) {
+  /* Font metrics vary across platforms. Let search yield space to the links. */
+  .header-row { column-gap: .5rem; }
+
+  .header-actions {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .header-actions > :not(.header-search-button) { flex-shrink: 0; }
+
+  .header-search-button {
+    min-width: 5rem;
+    flex-shrink: 1;
+  }
+
+  .header-search-copy,
+  .header-search-short {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   .create-workspace {
     grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
   }

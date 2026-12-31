@@ -7513,7 +7513,7 @@ test.describe("Fict shadcn website", () => {
 test("navigation links remain clickable across header breakpoints", async ({ page }) => {
   await page.goto("/typeset")
   await page.evaluate(() => document.fonts.ready)
-  for (const width of [320, 390, 768, 860, 861, 912, 1023, 1024, 1100, 1139, 1140, 1280]) {
+  const checkHeader = async (width: number) => {
     await page.setViewportSize({ width, height: 760 })
     const hidden = await page.locator(".site-header :is(a,button):visible").evaluateAll(controls =>
       controls.flatMap(control => {
@@ -7524,6 +7524,12 @@ test("navigation links remain clickable across header breakpoints", async ({ pag
       }))
     expect(hidden, "blocked controls at " + width).toEqual([])
   }
+  for (const width of [320, 390, 768, 860, 861, 912, 1023, 1024, 1100, 1139, 1140, 1280]) {
+    await checkHeader(width)
+  }
+  // Reproduce wider glyphs independently of the runner's text rasterizer.
+  await page.addStyleTag({ content: ".site-header { letter-spacing: 0.4px }" })
+  for (const width of [861, 1024, 1140]) await checkHeader(width)
 })
 
 test("component guides link to the npm CLI setup used by the install commands", async ({ page }) => {
