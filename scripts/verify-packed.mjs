@@ -41,7 +41,8 @@ function pack(dir) {
   const result = execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', cwd, '--json'], {
     cwd: dir, encoding: 'utf8', env: options.env,
   })
-  const [{ filename }] = JSON.parse(result)
+  const [{ filename, files }] = JSON.parse(result)
+  assert.ok(files.some(file => file.path === 'LICENSE'), 'Missing LICENSE in ' + filename)
   return './' + filename
 }
 
