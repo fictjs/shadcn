@@ -44,7 +44,7 @@ test("the release feed links to dated changelog entries only", async ({ page }) 
       }
     })
   })
-  expect(releases).toEqual([["0.6.0", "2026-12-29"], ["0.5.0", "2026-12-27"]].map(([version, date]) => ({
+  expect(releases).toEqual([["0.7.0", "2026-12-31"], ["0.6.0", "2026-12-29"], ["0.5.0", "2026-12-27"]].map(([version, date]) => ({
     title: "Fict shadcn " + version, date, heading: version + " (" + date + ")", path: origin + "/docs/changelog",
   })))
 })
