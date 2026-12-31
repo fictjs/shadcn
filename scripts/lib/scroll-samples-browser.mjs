@@ -51,6 +51,10 @@ export async function checkScrollSamples(page, mount) {
   await expect(box.getByText('Morning, shadcn!')).toBeVisible()
   await button('Add files').click()
   await page.getByRole('menuitem', { name: 'Create Image' }).click()
+  // Menu dismissal restores focus asynchronously. Sending Enter during that
+  // handoff can reopen the menu instead of submitting the form.
+  await expect(button('Add files')).toBeFocused()
+  await expect(button('Clear context')).toBeVisible()
   await button('Send').press('Enter')
   await expect(box.getByText('Create Image')).toBeVisible()
   await expect(box.getByText('Yes, starting with the sidebar.')).toBeVisible()
