@@ -119,8 +119,7 @@ test.describe("Fict shadcn website", () => {
     expect(snapshot).not.toMatch(/"highlightedCode"\s*:|"tokens"\s*:/)
   })
 
-  test("every component documentation route renders real previews and complete source", async ({ page }) => {
-    test.setTimeout(120_000)
+  test("component navigation links to the full preview catalog", async ({ page }) => {
     await page.goto("/docs/components/fict/accordion")
     await waitForClientReady(page)
     const routes = await page.locator('a[href^="/docs/components/fict/"]').evaluateAll(links =>
@@ -128,16 +127,17 @@ test.describe("Fict shadcn website", () => {
     )
     const expectedRoutes = Object.keys(previewCatalog).map(name => "/docs/components/fict/" + name)
     expect(routes.sort()).toEqual(expectedRoutes.sort())
+  })
 
-    for (const route of routes) {
+  // Keep each route independent so a slow runner does not have to load the
+  // entire catalog within one timeout or repeat it for a single failure.
+  for (const [family, names] of Object.entries(previewCatalog)) {
+    test(`${family} documentation renders real previews and complete source`, async ({ page }) => {
+      const route = "/docs/components/fict/" + family
       const response = await page.goto(route)
       expect(response?.ok(), route).toBe(true)
       await waitForClientReady(page)
       const previews = page.locator(".doc-component-card:not(.doc-component-card-source)")
-      const family = route.split("/").at(-1) as keyof typeof previewCatalog
-      // Read each page in batches. Thousands of individual round trips for the
-      // full catalog can exhaust the timeout on busy machines.
-      const names = previewCatalog[family]
       const buttons = previews.getByRole("button", { name: "View Code" })
       await expect(buttons, route).toHaveCount(names.length)
       const owners = await buttons.evaluateAll(nodes => nodes.map(node =>
@@ -165,8 +165,8 @@ test.describe("Fict shadcn website", () => {
         name, path: "/preview/index.html", item: name, frameMatches: true,
         placeholder: false, sources: 1, hasCode: true, highlighted: true,
       })))
-    }
-  })
+    })
+  }
 
   test("the compiled gallery supports keyboard tooltips and follows the site color mode", async ({ page }) => {
     await page.goto("/docs/components/fict/button-group#example-button-group-example")
