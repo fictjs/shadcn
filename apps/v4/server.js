@@ -1,4 +1,5 @@
 import fs from "node:fs"
+import { createServer as createHttpServer } from "node:http"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -24,6 +25,7 @@ globalThis.__FICT_SSR_BASE__ = __dirname
 
 async function createServer() {
   const app = express()
+  const server = createHttpServer(app)
 
   let vite
   let template
@@ -125,7 +127,8 @@ async function createServer() {
     app.use("/preview", express.static(path.resolve(__dirname, "dist/client/preview")))
     const { createServer: createViteServer } = await import("vite")
     vite = await createViteServer({
-      server: { middlewareMode: true },
+      // Share this instance's port even when a test requests an ephemeral port.
+      server: { middlewareMode: true, hmr: { server } },
       appType: "custom",
     })
     app.use(vite.middlewares)
@@ -163,7 +166,7 @@ async function createServer() {
     }
   })
 
-  const server = app.listen(port, () => {
+  server.listen(port, () => {
     console.log(`[v4] SSR server listening on http://localhost:${server.address().port}`)
     console.log(`[v4] mode=${isProduction ? "production" : "development"}`)
   })
