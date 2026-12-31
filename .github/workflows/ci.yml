@@ -101,6 +101,8 @@ jobs:
         run: pnpm lint
         env:
           CI: true
+      - name: Test npm release planning
+        run: node --test scripts/npm-release.test.mjs
       - name: Typecheck
         run: pnpm typecheck
         env:

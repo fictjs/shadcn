@@ -3,6 +3,9 @@ name: Publish npm package
 on:
   release:
     types: [published]
+  # Standalone packages have their own versions and npm trust settings.
+  # Dispatch on the matching stable CLI tag after npm has indexed the CLI.
+  workflow_dispatch:
 
 concurrency:
   group: npm-publish
@@ -10,6 +13,8 @@ concurrency:
 
 jobs:
   publish-npm:
+    name: ${{ github.event_name == 'release' && 'Publish CLI' || 'Publish standalone packages' }}
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
       - name: Use Node.js 24
@@ -31,8 +36,8 @@ jobs:
       - name: Verify release metadata
         id: release
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-          RELEASE_IS_PRERELEASE: ${{ github.event.release.prerelease }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_IS_PRERELEASE: ${{ github.event.release.prerelease || false }}
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync, readFileSync } from 'node:fs'
@@ -65,11 +70,15 @@ jobs:
         run: pnpm typecheck
       - name: Test
         run: pnpm test
-      - name: Build
-        run: pnpm build
-      - name: Inspect package contents
-        run: npm pack --dry-run
-      - name: Publish to npm
-        run: npm publish --tag "${{ steps.release.outputs.npm-tag }}"
+      - name: Build and verify the CLI and standalone tarballs in a clean consumer
+        run: pnpm verify:packed
+      - name: Publish CLI to npm
+        if: github.event_name == 'release'
+        run: npm publish --ignore-scripts --provenance --tag "${{ steps.release.outputs.npm-tag }}"
+        env:
+          CI: true
+      - name: Publish missing standalone versions to npm
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/publish-packages.mjs
         env:
           CI: true
