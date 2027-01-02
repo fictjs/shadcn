@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { parse, type ParseError } from 'jsonc-parser'
@@ -13,7 +14,7 @@ import { getAliasPathKey, getAliasPathTarget, getExamplesDir, getTailwindContent
 import { packageImports } from '../registry/package-imports'
 import { rewriteModuleSpecifiers } from '../../packages/registry/src/module-specifiers'
 import { publicRegistry } from '../registry/addresses'
-import { findProjectRoot } from '../core/project'
+import { findPackageRoot, findProjectRoot } from '../core/project'
 
 const FICT_MINIMUM = '0.40.0'
 const NATIVE_NODE_MINIMUM = '22.18.0'
@@ -23,7 +24,7 @@ const BUILTIN_MINIMUMS = {
   '@fictjs/runtime': FICT_MINIMUM,
   '@fictjs/compiler': FICT_MINIMUM,
   '@fictjs/ssr': FICT_MINIMUM,
-  '@fictjs/vite-plugin': FICT_MINIMUM,
+  '@fictjs/vite-plugin': '0.40.1',
   '@fictjs/webpack-plugin': FICT_MINIMUM,
   '@fictjs/hooks': '0.32.0',
   '@fictjs/radix-ui': '0.5.0',
@@ -38,6 +39,20 @@ export interface DoctorIssue {
 export interface DoctorResult {
   ok: boolean
   issues: DoctorIssue[]
+}
+
+// A compatible range like ^0.40.0 can still have the affected plugin locked.
+// Resolve from the app without loading the plugin or assuming a flat node_modules.
+async function installedVitePluginVersion(manifest: string) {
+  try {
+    const entry = createRequire(manifest).resolve('@fictjs/vite-plugin')
+    const root = await findPackageRoot(path.dirname(entry))
+    const pkg = await readJsonFile<{ name: string; version: string }>(path.join(root, 'package.json'))
+    return pkg.name === '@fictjs/vite-plugin' ? semver.valid(pkg.version) : null
+  } catch {
+    // Doctor also runs before the first install.
+    return null
+  }
 }
 
 // When a project deliberately omits the TypeScript fallback alias, verify
@@ -291,11 +306,16 @@ export async function runDoctor(cwd = process.cwd()): Promise<DoctorResult> {
           const declared = dependencies[name]
           // Workspace protocols, local paths and tags do not identify a semver range.
           if (!declared || !semver.validRange(declared)) continue
-          if (!semver.intersects(declared, `>=${minimum}`)) {
+          const installed = name === '@fictjs/vite-plugin' ? await installedVitePluginVersion(packageJsonPath) : null
+          const outdated = installed && semver.lt(installed, minimum)
+          if (outdated || !semver.intersects(declared, `>=${minimum}`)) {
+            const detail = outdated
+              ? `Version ${installed} is installed. Update the plugin and reinstall dependencies.`
+              : `Found ${declared}.`
             issues.push({
               level: 'error',
               code: 'incompatible-dependency',
-              message: `The built-in registry requires ${name} >=${minimum}. Found ${declared}.`,
+              message: `The built-in registry requires ${name} >=${minimum}. ${detail}`,
             })
           }
         }

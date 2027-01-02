@@ -13,11 +13,11 @@ cd studio
 pnpm dev
 ```
 
-Open the URL printed by Vite. The Vite configuration excludes `@fictjs/hooks` from dependency pre-bundling so derived values keep updating after a dev server restart. The starter imports `src/styles/globals.css` in `src/main.tsx` and renders the example from `src/App.tsx`. Replace the app body with your own composition when ready.
+Open the URL printed by Vite. The starter imports `src/styles/globals.css` in `src/main.tsx` and renders the example from `src/App.tsx`. Replace the app body with your own composition when ready.
 
 ## Add to an existing Vite project
 
-Use `@fictjs/vite-plugin` and the Fict JSX import source. Follow the [Vite configuration](/docs/installation) for the alias and dependency optimizer. Run these commands from the application directory.
+Use `@fictjs/vite-plugin` 0.40.1 or later and the Fict JSX import source. Follow the [Vite configuration](/docs/installation#configure-vite) for the source alias. Run these commands from the application directory.
 
 ```bash
 fictcn init

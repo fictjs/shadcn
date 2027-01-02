@@ -58,8 +58,6 @@ import fict from '@fictjs/vite-plugin'
 
 export default defineConfig({
   plugins: [fict()],
-  // Preserve the signal metadata for hooks across development server restarts.
-  optimizeDeps: { exclude: ['@fictjs/hooks'] },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 })
 `)
@@ -89,10 +87,11 @@ async function kitProject(root: string, minimal: boolean) {
   await scaffoldProject(root, {
     yes: true, adapter: minimal ? 'static' : 'node', vitest: !minimal, eslint: !minimal, tailwind: false,
   })
-  // Kit 0.2 disables Vite config files in its dev CLI. Use the public plugin
-  // so both Kit starters keep hook metadata visible on warm starts, too.
   const manifest = path.join(root, 'package.json')
-  const pkg = await readJsonFile<{ scripts: Record<string, string> }>(manifest)
+  const pkg = await readJsonFile<Manifest & { scripts: Record<string, string> }>(manifest)
+  // create-fict 0.2 still allows the plugin that loses pre-bundled Hooks metadata.
+  include(pkg.devDependencies, ['@fictjs/vite-plugin'])
+  // Keep the editable Vite config and the original Kit CLI entry point.
   pkg.scripts['dev:kit'] = pkg.scripts.dev
   pkg.scripts.dev = 'vite'
   await writeJsonFile(manifest, pkg)
@@ -109,7 +108,6 @@ export default defineConfig(async () => {
   return {
     appType: 'custom' as const,
     plugins: fictKit({ compiler: kit.compiler, resumable: kit.ssr.resumable }),
-    optimizeDeps: { exclude: ['@fictjs/hooks'] },
   }
 })
 `)

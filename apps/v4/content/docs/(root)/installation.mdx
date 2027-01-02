@@ -56,7 +56,7 @@ Kit projects with the recommended TypeScript ESLint rules can use `ignoreRestSib
 
 ## Configure Vite
 
-Map `@` to your source directory in Vite to match the default TypeScript alias. If you import `@fictjs/hooks`, add it to `optimizeDeps.exclude` and restart the dev server. With Vite 7.3.8 and the Fict 0.40.0 plugin, pre-bundling Hooks can leave derived values stale after a restart.
+Use `@fictjs/vite-plugin` 0.40.1 or later so Vite 7 and 8 can pre-bundle Hooks without losing reactive updates after a restart. Map `@` to your source directory in Vite to match the default TypeScript alias.
 
 ```js
 import { fileURLToPath } from 'node:url'
@@ -66,7 +66,6 @@ import fict from '@fictjs/vite-plugin'
 export default defineConfig({
   plugins: [fict()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  optimizeDeps: { exclude: ['@fictjs/hooks'] },
 })
 ```
 
@@ -74,7 +73,9 @@ export default defineConfig({
 
 If you still have a Tailwind 3 setup or customized the generated stylesheet, read the [upgrade guide](/docs/legacy) and check the [Tailwind 4 integration](/docs/tailwind-v4) before changing the scaffold.
 
-Update your app's dependencies together. Use `@fictjs/shadcn` 0.7 and `@fictjs/radix-ui` 0.5. Keep `fict`, `@fictjs/runtime` and any Fict compiler, SSR, Vite or webpack plugin packages on the same 0.40 release. If installed, upgrade `@fictjs/hooks` to 0.32.
+Update your app's dependencies together. Use `@fictjs/shadcn` 0.7 and `@fictjs/radix-ui` 0.5. Keep `fict`, `@fictjs/runtime` and any Fict compiler, SSR, Vite or webpack plugin packages on the 0.40 release line. If installed, upgrade `@fictjs/hooks` to 0.32.
+
+For an older Vite, Kit or Start app, set `@fictjs/vite-plugin` to `^0.40.1` in the app's `package.json` and run `pnpm install`. Check the installed version with `pnpm list @fictjs/vite-plugin`. Once it is at least 0.40.1, remove only `@fictjs/hooks` from `optimizeDeps.exclude` in the Vite config and restart the dev server.
 
 After installing the dependencies, review the [release notes](/docs/changelog) and refresh the generated files.
 

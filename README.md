@@ -77,9 +77,11 @@ export default function App() {
 
 ### Vite development with Hooks
 
-Map `@` to the same source directory as the alias in `tsconfig.json`. If your app imports `@fictjs/hooks`, keep that package out of Vite's dependency pre-bundling. With Vite 7.3.8 and `@fictjs/vite-plugin` 0.40.0, a warm development server can lose the metadata for a derived value such as `const twice = counter.count() * 2`. The count updates but the derived text stays at its initial value.
+Use `@fictjs/vite-plugin` 0.40.1 or later. Vite 7 and 8 can pre-bundle `@fictjs/hooks` and keep derived values reactive across development server restarts.
 
-Merge these settings into `vite.config.mjs` and restart the development server. Omit the `optimizeDeps` entry if you do not import Hooks.
+For an older starter, update the plugin in the app's `package.json` and reinstall dependencies. Check the installed version with `pnpm list @fictjs/vite-plugin` before removing only `@fictjs/hooks` from `optimizeDeps.exclude`. Keep any other exclusions and restart the development server.
+
+Map `@` in your Vite config to the same source directory as the alias in `tsconfig.json`.
 
 ```js
 import { fileURLToPath } from 'node:url'
@@ -89,7 +91,6 @@ import fict from '@fictjs/vite-plugin'
 export default defineConfig({
   plugins: [fict()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  optimizeDeps: { exclude: ['@fictjs/hooks'] },
 })
 ```
 
@@ -101,7 +102,8 @@ Update the existing entries in your app's `package.json` together to keep peer d
 | --- | --- |
 | `@fictjs/shadcn` | `^0.7.0` |
 | `fict`, `@fictjs/runtime` | `^0.40.0` |
-| `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/vite-plugin`, `@fictjs/webpack-plugin` if installed | `^0.40.0` |
+| `@fictjs/vite-plugin` if installed | `^0.40.1` |
+| `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/webpack-plugin` if installed | `^0.40.0` |
 | `@fictjs/radix-ui` | `^0.5.0` |
 | `@fictjs/hooks` if installed | `^0.32.0` |
 
@@ -147,7 +149,7 @@ fictcn create -t kit -n dashboard --monorepo dashboard-01
 fictcn create -t start -n handbook calendar-01
 ```
 
-Use `pnpm dev` in the generated app. Both Kit templates run the Kit Vite plugin with Hooks excluded from pre-bundling. `pnpm dev:kit` runs the Kit CLI directly and bypasses `vite.config.ts`. Production builds and previews use the selected Kit adapter.
+Use `pnpm dev` in the generated app. Both Kit templates use the Kit Vite plugin. `pnpm dev:kit` runs the Kit CLI directly and bypasses the Vite config. Production builds and previews use the selected Kit adapter.
 
 ### Explore and configure a project
 

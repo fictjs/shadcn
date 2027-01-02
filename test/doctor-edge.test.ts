@@ -115,10 +115,36 @@ describe('runDoctor edge coverage', () => {
       expect(messages).toContainEqual(expect.stringContaining(name + ' >='))
     }
     expect(await check(['0.40.0', '^0.40.0', '~0.40.0', '^0.32.0', '^0.40.0'])).toEqual([])
+    expect(await check(['0.40.0', '0.40.0', '0.40.0', '0.32.0', '0.40.0'])).toEqual([
+      expect.stringContaining('@fictjs/vite-plugin >=0.40.1'),
+    ])
+    expect(await check(['0.40.0', '^0.40.1', '0.40.0', '0.32.0', '0.40.0'])).toEqual([])
     expect(await check(['workspace:*', 'file:../vite', 'latest', '^0.31.0 || ^0.32.0', 'workspace:*'])).toEqual([])
 
     await writeFile(path.join(cwd, 'fictcn.json'), JSON.stringify({ registry: 'https://example.com/registry.json' }))
     expect(await check(['0.39.0', '0.39.0', '0.39.0', '0.31.0', '0.39.0'])).toEqual([])
+  })
+
+  it('detects an installed Vite plugin still locked to 0.40.0 under a compatible range', async () => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'fictcn-doctor-vite-'))
+    const plugin = path.join(cwd, 'node_modules/@fictjs/vite-plugin')
+    await mkdir(plugin, { recursive: true })
+    await writeFile(path.join(cwd, 'package.json'), JSON.stringify({
+      dependencies: { fict: '^0.40.0', '@fictjs/hooks': '^0.32.0' },
+      devDependencies: { '@fictjs/vite-plugin': '^0.40.0' },
+    }))
+    await writeFile(path.join(plugin, 'index.js'), 'throw new Error("doctor must not run plugin code")')
+    const check = async (version: string) => {
+      await writeFile(path.join(plugin, 'package.json'), JSON.stringify({
+        name: '@fictjs/vite-plugin', version, exports: './index.js',
+      }))
+      const result = await runDoctor(cwd)
+      return result.issues.filter(issue => issue.code === 'incompatible-dependency')
+    }
+    expect(await check('0.40.0')).toEqual([
+      expect.objectContaining({ message: expect.stringContaining('@fictjs/vite-plugin >=0.40.1') }),
+    ])
+    expect(await check('0.40.1')).toEqual([])
   })
 
   it('distinguishes the CLI Node floor from the native Fict compiler requirement', async () => {
