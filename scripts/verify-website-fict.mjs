@@ -104,6 +104,7 @@ for (const filePath of walkFiles(docsRoot).filter(file => file.endsWith('.mdx'))
 }
 
 const changelog = fs.readFileSync(path.join(docsRoot, '(root)/changelog.mdx'), 'utf8')
+assert.match(changelog, /^## 0\.7\.1 \(2027-01-02\)$/m)
 assert.match(changelog, /^## 0\.7\.0 \(2026-12-31\)$/m)
 assert.match(changelog, /^## 0\.6\.0 \(2026-12-29\)$/m)
 const staleRoutes = ['/docs/components/radix', '/docs/components/base']

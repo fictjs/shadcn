@@ -5,6 +5,12 @@ description: Release notes and upgrade guidance for the Fict shadcn CLI, compone
 
 Use the notes for your installed CLI version or [subscribe to release notes](/rss.xml). Generated files belong to your project. Review local edits before updating a component, including changes to its dependencies.
 
+## 0.7.1 (2027-01-02)
+
+New Vite, Kit and Start projects use `@fictjs/vite-plugin` 0.40.1 or later. Vite can pre-bundle `@fictjs/hooks` and keep derived values reactive after a dev server restart.
+
+For an existing app, [upgrade the Vite plugin](/docs/installation#upgrade-an-existing-project) before removing `@fictjs/hooks` from `optimizeDeps.exclude`. Run `fictcn doctor` to catch an installed copy of 0.40.0 even when your dependency range allows the fix.
+
 ## 0.7.0 (2026-12-31)
 
 The CLI now creates Vite and Kit projects in TypeScript or JavaScript. The built-in registry includes 792 runnable examples and 166 blocks. Try a [design preset](/create), the [Typeset playground](/typeset) or the [Sera workspace](/sera).

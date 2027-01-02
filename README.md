@@ -100,7 +100,7 @@ Update the existing entries in your app's `package.json` together to keep peer d
 
 | Package | Version |
 | --- | --- |
-| `@fictjs/shadcn` | `^0.7.0` |
+| `@fictjs/shadcn` | `^0.7.1` |
 | `fict`, `@fictjs/runtime` | `^0.40.0` |
 | `@fictjs/vite-plugin` if installed | `^0.40.1` |
 | `@fictjs/compiler`, `@fictjs/ssr`, `@fictjs/webpack-plugin` if installed | `^0.40.0` |

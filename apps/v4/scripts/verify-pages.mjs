@@ -63,7 +63,10 @@ const listed = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => mat
 assert.deepEqual(listed.sort(), [...canonical].sort(), 'Sitemap does not match exported documents')
 assert.ok(readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('https://fictjs.github.io/shadcn/sitemap.xml'))
 const feed = readFileSync(path.join(root, 'rss.xml'), 'utf8')
-assert.ok(feed.includes('Fict shadcn 0.7.0') && feed.includes('Fict shadcn 0.6.0') && !feed.includes('Unreleased'))
+for (const version of ['0.7.1', '0.7.0', '0.6.0']) {
+  assert.ok(feed.includes('Fict shadcn ' + version), 'Missing RSS release ' + version)
+}
+assert.ok(!feed.includes('Unreleased'))
 console.log(`Verified ${canonical.size} canonical pages and the RSS feed`)
 
 const presets = JSON.parse(readFileSync(path.join(root, 'r/config.json'), 'utf8')).presets

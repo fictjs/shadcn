@@ -1,6 +1,6 @@
 {
   "name": "@fictjs/shadcn",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Official shadcn-style code distribution system for Fict",
   "publishConfig": {
     "access": "public",
